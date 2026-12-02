@@ -193,6 +193,7 @@ jobs:
       run: |
         cd ${{ github.workspace }}/cacti
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-queue-db-check.php
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-worker-check.php
 
     - name: Check PHP Syntax for Plugin
       run: |
