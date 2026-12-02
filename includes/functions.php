@@ -9799,8 +9799,6 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
 	$one_email = read_config_option('alert_deadnotify_one_mail') == 'on' ? true : false;
 	$emails    = [];
 
-	fwrite(STDERR, 'THOLD_CI_DEBUG process_device_notifications: one_email=' . var_export($one_email, true) . ' raw=' . var_export(read_config_option('alert_deadnotify_one_mail'), true) . PHP_EOL);
-
 	if (!defined('TXT_SEP')) {
 		define('TXT_SEP', '----------------------------------------------------------');
 	}
@@ -9820,8 +9818,6 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
 		ORDER BY event_time ASC
 		$sql_limit",
 		[$pid]);
-
-	fwrite(STDERR, 'THOLD_CI_DEBUG process_device_notifications: records=' . var_export($records, true) . ' prev_suspended=' . var_export($prev_suspended, true) . PHP_EOL);
 
 	if ($prev_suspended == 0) {
 		foreach ($records as $index => $r) {
