@@ -166,6 +166,14 @@ while (true) {
 
 			thold_daemon_debug('Getting current values and normalizing multi-item Data Sources for Thresholds', $thread);
 
+			/**
+			 * One transaction per batch: each sample is an UPDATE, and as an
+			 * autocommit each one waited for its own log flush. If the worker
+			 * dies mid-batch the samples roll back and, as the queue rows are
+			 * deleted only after the commit, the next cycle reads them again.
+			 */
+			db_execute('START TRANSACTION');
+
 			foreach ($tholds as $thold_data) {
 				$item = [];
 
@@ -221,6 +229,8 @@ while (true) {
 					thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $thold_data['thold_id']), $thread);
 				}
 			}
+
+			db_execute('COMMIT');
 
 			$tholds = thold_daemon_queue_checks($thread, $ids);
 
