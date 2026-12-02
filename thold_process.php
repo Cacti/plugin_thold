@@ -33,6 +33,8 @@ chdir('../../');
 
 require_once('./include/cli_check.php');
 require_once($config['base_path'] . '/lib/rrd.php');
+// thold_mail() calls get_timespan() for alerts with a <GRAPH> tag.
+require_once($config['base_path'] . '/lib/time.php');
 require($config['base_path'] . '/plugins/thold/includes/arrays.php');
 require_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 require_once($config['library_path'] . '/snmp.php');
