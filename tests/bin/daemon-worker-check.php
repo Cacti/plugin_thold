@@ -123,7 +123,9 @@ try {
 	}
 } finally {
 	if (is_resource($worker)) {
-		proc_terminate($worker);
+		// SIGKILL rather than SIGTERM: the worker's SIGTERM handler logs a
+		// WARNING, which the CI log check treats as a failure.
+		proc_terminate($worker, 9);
 		proc_close($worker);
 	}
 

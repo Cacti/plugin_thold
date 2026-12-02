@@ -200,62 +200,99 @@ final class DaemonQueueTest extends TestCase {
 	}
 
 	/**
-	 * @return void
-	 */
-	public function testPurgeRemovesRowsWithoutAThreshold(): void {
-		CactiStubs::willReturn('db_affected_rows', 4);
-
-		$this->assertSame(4, thold_daemon_queue_purge_orphans());
-		$this->assertStringContainsString('LEFT JOIN thold_data AS td ON td.id = tdd.id WHERE td.id IS NULL', $this->flat($this->lastCall('db_execute')['sql']));
-	}
-
-	/**
-	 * A tick with nothing unassigned only clears stale threads above the
-	 * process count: no full reset and no per-device updates.
+	 * Orphans are found with a plain read and deleted by id, so the scan
+	 * takes no locks on the queue.
 	 *
 	 * @return void
 	 */
-	public function testAssignmentWithNothingUnassignedLeavesThreadsAlone(): void {
-		$this->assertSame(0, thold_prime_distribution('4'));
+	public function testPurgeReadsOrphansThenDeletesThemById(): void {
+		CactiStubs::willReturn('db_fetch_assoc', [['id' => '99'], ['id' => '104']]);
+		CactiStubs::willReturn('db_affected_rows', 4);
 
+		$this->assertSame(4, thold_daemon_queue_purge_orphans(50));
+
+		$this->assertStringContainsString('LEFT JOIN thold_data AS td ON td.id = tdd.id WHERE td.id IS NULL LIMIT 50', $this->flat($this->lastCall('db_fetch_assoc')['sql']));
 		$this->assertSame([], CactiStubs::callsTo('db_execute'));
 
-		$updates = CactiStubs::callsTo('db_execute_prepared');
+		$delete = $this->lastCall('db_execute_prepared');
 
-		$this->assertCount(1, $updates);
-		$this->assertStringContainsString('SET thread_id = 0 WHERE thread_id > ?', $this->flat($updates[0]['sql']));
-		$this->assertSame([4], $updates[0]['params']);
+		$this->assertSame('DELETE FROM plugin_thold_daemon_data WHERE id IN (?, ?)', trim($this->flat($delete['sql'])));
+		$this->assertSame([99, 104], $delete['params']);
 	}
 
 	/**
 	 * @return void
 	 */
-	public function testAChangedProcessCountReassignsEverything(): void {
-		thold_prime_distribution(2, true);
+	public function testPurgeWithoutOrphansWritesNothing(): void {
+		CactiStubs::willReturn('db_fetch_assoc', false);
 
-		$this->assertSame('UPDATE thold_data SET thread_id = 0', $this->lastCall('db_execute')['sql']);
+		$this->assertSame(0, thold_daemon_queue_purge_orphans(0));
+		$this->assertStringContainsString('LIMIT 1', $this->lastCall('db_fetch_assoc')['sql']);
 		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
 	}
 
 	/**
+	 * When every threshold is on a valid thread, a heartbeat is one read and
+	 * no writes, so it holds no row locks against the workers.
+	 *
+	 * @return void
+	 */
+	public function testAssignmentWithEveryThresholdPlacedOnlyReads(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [
+			['thread_id' => 1, 'total' => 5],
+			['thread_id' => 4, 'total' => 7],
+		]);
+
+		$this->assertSame(0, thold_prime_distribution('4'));
+
+		$this->assertCount(1, CactiStubs::callsTo('db_fetch_assoc'));
+		$this->assertSame([], CactiStubs::callsTo('db_execute'));
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	}
+
+	/**
+	 * A count that changed reassigns everything without reading the current
+	 * placement first.
+	 *
+	 * @return void
+	 */
+	public function testAChangedProcessCountReassignsEverything(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT DISTINCT host_id', [['host_id' => 10], ['host_id' => 20]]);
+		CactiStubs::willReturn('db_affected_rows', 3);
+		CactiStubs::willReturn('db_affected_rows', 4);
+
+		$this->assertSame(7, thold_prime_distribution(2, true));
+
+		$this->assertSame('UPDATE thold_data SET thread_id = 0', $this->lastCall('db_execute')['sql']);
+		$this->assertCount(1, CactiStubs::callsTo('db_fetch_assoc'));
+
+		$assignments = array_map(static function ($call) {
+			return $call['params'];
+		}, CactiStubs::callsTo('db_execute_prepared'));
+
+		$this->assertSame([[1, 10], [2, 20]], $assignments);
+	}
+
+	/**
 	 * Existing devices keep their thread; new devices go to the least-loaded
-	 * thread, and the load counts what each assignment added.
+	 * thread, and the load counts what each assignment added. A thread above
+	 * the process count is cleared first and does not count toward the load.
 	 *
 	 * @return void
 	 */
 	public function testUnassignedThresholdsJoinTheirDeviceOrTheLeastLoadedThread(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [
+			['thread_id' => 0, 'total' => 52],
+			['thread_id' => 1, 'total' => 50],
+			['thread_id' => 2, 'total' => 10],
+			['thread_id' => 3, 'total' => 40],
+			['thread_id' => 9, 'total' => 1],
+		]);
 		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT DISTINCT host_id', [
 			['host_id' => 10], ['host_id' => 20], ['host_id' => 30], ['host_id' => 40],
 		]);
 		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT host_id, MIN(thread_id)', [
 			['host_id' => 10, 'thread_id' => 3],
-		]);
-		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [
-			['thread_id' => 1, 'total' => 50],
-			['thread_id' => 2, 'total' => 10],
-			['thread_id' => 3, 'total' => 40],
-			// A thread above the process count does not count toward the load.
-			['thread_id' => 9, 'total' => 1],
 		]);
 
 		// Rows each per-device update assigns: host 10, 20, 30, 40.
@@ -265,21 +302,40 @@ final class DaemonQueueTest extends TestCase {
 
 		$this->assertSame(53, thold_prime_distribution(3));
 
+		$updates = CactiStubs::callsTo('db_execute_prepared');
+
+		$this->assertStringContainsString('SET thread_id = 0 WHERE thread_id > ?', $this->flat($updates[0]['sql']));
+		$this->assertSame([3], $updates[0]['params']);
+
 		$assignments = array_map(static function ($call) {
 			return $call['params'];
-		}, array_slice(CactiStubs::callsTo('db_execute_prepared'), 1));
+		}, array_slice($updates, 1));
 
 		// Host 10 keeps thread 3. Host 20 goes to thread 2 (10 thresholds),
 		// which then holds 55, so host 30 goes to thread 3 (42) and host 40
 		// to thread 3 again (47 against 50 and 55).
 		$this->assertSame([[3, 10], [2, 20], [3, 30], [3, 40]], $assignments);
-		$this->assertStringContainsString('WHERE host_id = ? AND thread_id = 0', $this->flat($this->lastCall('db_execute_prepared')['sql']));
+		$this->assertStringContainsString('WHERE host_id = ? AND thread_id = 0', $this->flat(end($updates)['sql']));
+	}
+
+	/**
+	 * Unassigned thresholds with no thread above the process count need no
+	 * reset; a pending count whose devices were assigned meanwhile is a no-op.
+	 *
+	 * @return void
+	 */
+	public function testUnassignedThresholdsNeedNoResetAndMayAlreadyBeGone(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [['thread_id' => 0, 'total' => 1]]);
+
+		$this->assertSame(0, thold_prime_distribution(2));
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
 	}
 
 	/**
 	 * @return void
 	 */
 	public function testAZeroProcessCountStillAssignsToOneThread(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [['thread_id' => 0, 'total' => 1]]);
 		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT DISTINCT host_id', [['host_id' => 5]]);
 
 		$this->assertSame(1, thold_prime_distribution(0));

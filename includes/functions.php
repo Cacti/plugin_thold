@@ -1491,14 +1491,30 @@ function thold_daemon_queue_delete(array $ids, $cutoff) {
  * not, and a poll in flight can queue a row for a threshold just removed. No
  * worker can match such a row, so it would stay until the daemon restarts.
  *
+ * The orphans are found with a plain read and deleted by id, so the scan
+ * takes no locks on the queue the poller and workers are writing to.
+ *
+ * @param int $limit The most orphaned thresholds to clear in one call.
+ *
  * @return int The number of rows removed.
  */
-function thold_daemon_queue_purge_orphans() {
-	db_execute('DELETE tdd
+function thold_daemon_queue_purge_orphans($limit = 1000) {
+	$rows = db_fetch_assoc('SELECT DISTINCT tdd.id
 		FROM plugin_thold_daemon_data AS tdd
 		LEFT JOIN thold_data AS td
 		ON td.id = tdd.id
-		WHERE td.id IS NULL');
+		WHERE td.id IS NULL
+		LIMIT ' . max(1, (int) $limit));
+
+	$ids = array_map('intval', array_column(is_array($rows) ? $rows : [], 'id'));
+
+	if (!cacti_sizeof($ids)) {
+		return 0;
+	}
+
+	db_execute_prepared('DELETE FROM plugin_thold_daemon_data
+		WHERE id IN (' . thold_daemon_queue_placeholders($ids) . ')',
+		$ids);
 
 	return (int) db_affected_rows();
 }
@@ -1511,6 +1527,10 @@ function thold_daemon_queue_purge_orphans() {
  * thresholds. Thresholds on a thread above $processes are reassigned, and all
  * of them are when $truncate is set (the number of processes changed).
  *
+ * The daemon calls this every heartbeat. When every threshold is on a valid
+ * thread it costs one read of thold_data and writes nothing, so it does not
+ * hold row locks against the workers' updates.
+ *
  * @param int  $processes The number of worker threads.
  * @param bool $truncate  Reassign every threshold.
  *
@@ -1518,14 +1538,37 @@ function thold_daemon_queue_purge_orphans() {
  */
 function thold_prime_distribution($processes, $truncate = false) {
 	$processes = max(1, (int) $processes);
+	$load      = array_fill(1, $processes, 0);
 
 	if ($truncate) {
 		db_execute('UPDATE thold_data SET thread_id = 0');
 	} else {
-		db_execute_prepared('UPDATE thold_data
-			SET thread_id = 0
-			WHERE thread_id > ?',
-			[$processes]);
+		$pending = false;
+		$stale   = false;
+
+		foreach (db_fetch_assoc('SELECT thread_id, COUNT(*) AS total
+			FROM thold_data
+			GROUP BY thread_id') as $row) {
+			$thread = (int) $row['thread_id'];
+
+			if (isset($load[$thread])) {
+				$load[$thread] = (int) $row['total'];
+			} else {
+				$pending = true;
+				$stale   = $stale || $thread > $processes;
+			}
+		}
+
+		if (!$pending) {
+			return 0;
+		}
+
+		if ($stale) {
+			db_execute_prepared('UPDATE thold_data
+				SET thread_id = 0
+				WHERE thread_id > ?',
+				[$processes]);
+		}
 	}
 
 	$unassigned = db_fetch_assoc('SELECT DISTINCT host_id
@@ -1537,24 +1580,13 @@ function thold_prime_distribution($processes, $truncate = false) {
 		return 0;
 	}
 
-	$host_threads = array_rekey(
+	$host_threads = $truncate ? [] : array_rekey(
 		db_fetch_assoc('SELECT host_id, MIN(thread_id) AS thread_id
 			FROM thold_data
 			WHERE thread_id > 0
 			GROUP BY host_id'),
 		'host_id', 'thread_id'
 	);
-
-	$load = array_fill(1, $processes, 0);
-
-	foreach (db_fetch_assoc('SELECT thread_id, COUNT(*) AS total
-		FROM thold_data
-		WHERE thread_id > 0
-		GROUP BY thread_id') as $row) {
-		if (isset($load[(int) $row['thread_id']])) {
-			$load[(int) $row['thread_id']] = (int) $row['total'];
-		}
-	}
 
 	$assigned = 0;
 
