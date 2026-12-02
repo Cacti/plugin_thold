@@ -1331,6 +1331,258 @@ function thold_daemon_persist_sample(array $thold_data, array $item, $currentval
 }
 
 /**
+ * Restrict a daemon queue query to this poller when remote storage is in use.
+ *
+ * @return array{0:string,1:array<int,int>} The SQL fragment and its parameters.
+ */
+function thold_daemon_queue_poller_filter() {
+	global $config;
+
+	if (read_config_option('remote_storage_method') == 1) {
+		return [' AND tdd.poller_id = ?', [(int) $config['poller_id']]];
+	}
+
+	return ['', []];
+}
+
+/**
+ * One positional placeholder per id, for an IN () list.
+ *
+ * @param array<int,int> $ids
+ *
+ * @return string
+ */
+function thold_daemon_queue_placeholders(array $ids) {
+	return implode(', ', array_fill(0, count($ids), '?'));
+}
+
+/**
+ * The next batch of threshold ids queued for a daemon worker thread.
+ *
+ * Ids come back in ascending order after $after_id, so the worker walks its
+ * queue in bounded batches and still moves forward if a delete fails.
+ *
+ * @param int $thread   The worker thread.
+ * @param int $cutoff   Only rows queued at or before this Unix time.
+ * @param int $after_id Only ids greater than this.
+ * @param int $limit    The most ids to return: the thresholds a worker
+ *                       handles at a time.
+ *
+ * @return array<int,int>
+ */
+function thold_daemon_queue_batch_ids($thread, $cutoff, $after_id, $limit = 1000) {
+	[$poller_sql, $poller_params] = thold_daemon_queue_poller_filter();
+
+	$rows = db_fetch_assoc_prepared('SELECT DISTINCT tdd.id
+		FROM plugin_thold_daemon_data AS tdd
+		INNER JOIN thold_data AS td
+		ON td.id = tdd.id
+		WHERE td.thread_id = ?
+		AND tdd.time <= FROM_UNIXTIME(?)
+		AND tdd.id > ?' . $poller_sql . '
+		ORDER BY tdd.id
+		LIMIT ' . max(1, (int) $limit),
+		array_merge([(int) $thread, (int) $cutoff, (int) $after_id], $poller_params));
+
+	return array_map('intval', array_column(is_array($rows) ? $rows : [], 'id'));
+}
+
+/**
+ * The queued samples for a batch of thresholds, oldest first per threshold.
+ *
+ * @param array<int,int> $ids    Threshold ids from thold_daemon_queue_batch_ids().
+ * @param int            $cutoff Only rows queued at or before this Unix time.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function thold_daemon_queue_samples(array $ids, $cutoff) {
+	if (!cacti_sizeof($ids)) {
+		return [];
+	}
+
+	[$poller_sql, $poller_params] = thold_daemon_queue_poller_filter();
+
+	$rows = db_fetch_assoc_prepared('SELECT tdd.id, tdd.rrd_reindexed, tdd.rrd_time_reindexed,
+		td.id AS thold_id, td.name_cache AS thold_name, td.local_graph_id,
+		td.percent_ds, td.expression, td.upper_ds, td.data_type, td.cdef, td.local_data_id,
+		td.data_template_rrd_id, td.lastread,
+		UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
+		dtr.data_source_name AS name, dtr.data_source_type_id,
+		dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
+		FROM plugin_thold_daemon_data AS tdd
+		INNER JOIN thold_data AS td
+		ON td.id = tdd.id
+		LEFT JOIN data_template_rrd AS dtr
+		ON dtr.id = td.data_template_rrd_id
+		LEFT JOIN data_template_data AS dtd
+		ON dtd.local_data_id = td.local_data_id
+		WHERE tdd.id IN (' . thold_daemon_queue_placeholders($ids) . ')
+		AND tdd.time <= FROM_UNIXTIME(?)
+		AND dtr.data_source_name != \'\'' . $poller_sql . '
+		ORDER BY tdd.id, tdd.time',
+		array_merge($ids, [(int) $cutoff], $poller_params));
+
+	return is_array($rows) ? $rows : [];
+}
+
+/**
+ * The thresholds of a batch that are due a breach check, one row each.
+ *
+ * A threshold with several queued samples is checked once: the samples have
+ * already been folded into its stored value.
+ *
+ * @param int            $thread The worker thread.
+ * @param array<int,int> $ids    Threshold ids from thold_daemon_queue_batch_ids().
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function thold_daemon_queue_checks($thread, array $ids) {
+	if (!cacti_sizeof($ids)) {
+		return [];
+	}
+
+	$rows = db_fetch_assoc_prepared('SELECT td.*, h.hostname,
+		h.description, h.notes AS dnotes, h.snmp_engine_id
+		FROM thold_data AS td
+		LEFT JOIN host AS h
+		ON td.host_id = h.id
+		WHERE td.id IN (' . thold_daemon_queue_placeholders($ids) . ')
+		AND td.thread_id = ?
+		AND td.thold_enabled = \'on\'
+		AND td.thold_per_enabled = \'on\'
+		AND td.tcheck = 1
+		AND h.status = 3
+		ORDER BY td.id',
+		array_merge($ids, [(int) $thread]));
+
+	return api_plugin_hook_function('thold_get_live_hosts', is_array($rows) ? $rows : []);
+}
+
+/**
+ * Remove the queued rows a worker has processed for a batch of thresholds.
+ *
+ * The delete names the rows by threshold id and queue time, not by the
+ * threshold's current thread, so a rebalance during the cycle cannot strand
+ * them.
+ *
+ * @param array<int,int> $ids    Threshold ids from thold_daemon_queue_batch_ids().
+ * @param int            $cutoff Rows queued at or before this Unix time.
+ *
+ * @return bool
+ */
+function thold_daemon_queue_delete(array $ids, $cutoff) {
+	if (!cacti_sizeof($ids)) {
+		return true;
+	}
+
+	[$poller_sql, $poller_params] = thold_daemon_queue_poller_filter();
+
+	return db_execute_prepared('DELETE tdd
+		FROM plugin_thold_daemon_data AS tdd
+		WHERE tdd.id IN (' . thold_daemon_queue_placeholders($ids) . ')
+		AND tdd.time <= FROM_UNIXTIME(?)' . $poller_sql,
+		array_merge($ids, [(int) $cutoff], $poller_params));
+}
+
+/**
+ * Remove queued rows whose threshold no longer exists.
+ *
+ * thold_api_thold_remove() clears a threshold's queue, but other deletes do
+ * not, and a poll in flight can queue a row for a threshold just removed. No
+ * worker can match such a row, so it would stay until the daemon restarts.
+ *
+ * @return int The number of rows removed.
+ */
+function thold_daemon_queue_purge_orphans() {
+	db_execute('DELETE tdd
+		FROM plugin_thold_daemon_data AS tdd
+		LEFT JOIN thold_data AS td
+		ON td.id = tdd.id
+		WHERE td.id IS NULL');
+
+	return (int) db_affected_rows();
+}
+
+/**
+ * Assign unassigned thresholds to daemon worker threads.
+ *
+ * A device's thresholds share one thread. Thresholds on a device that already
+ * has a thread join it; a new device goes to the thread with the fewest
+ * thresholds. Thresholds on a thread above $processes are reassigned, and all
+ * of them are when $truncate is set (the number of processes changed).
+ *
+ * @param int  $processes The number of worker threads.
+ * @param bool $truncate  Reassign every threshold.
+ *
+ * @return int The number of thresholds assigned.
+ */
+function thold_prime_distribution($processes, $truncate = false) {
+	$processes = max(1, (int) $processes);
+
+	if ($truncate) {
+		db_execute('UPDATE thold_data SET thread_id = 0');
+	} else {
+		db_execute_prepared('UPDATE thold_data
+			SET thread_id = 0
+			WHERE thread_id > ?',
+			[$processes]);
+	}
+
+	$unassigned = db_fetch_assoc('SELECT DISTINCT host_id
+		FROM thold_data
+		WHERE thread_id = 0
+		ORDER BY host_id');
+
+	if (!cacti_sizeof($unassigned)) {
+		return 0;
+	}
+
+	$host_threads = array_rekey(
+		db_fetch_assoc('SELECT host_id, MIN(thread_id) AS thread_id
+			FROM thold_data
+			WHERE thread_id > 0
+			GROUP BY host_id'),
+		'host_id', 'thread_id'
+	);
+
+	$load = array_fill(1, $processes, 0);
+
+	foreach (db_fetch_assoc('SELECT thread_id, COUNT(*) AS total
+		FROM thold_data
+		WHERE thread_id > 0
+		GROUP BY thread_id') as $row) {
+		if (isset($load[(int) $row['thread_id']])) {
+			$load[(int) $row['thread_id']] = (int) $row['total'];
+		}
+	}
+
+	$assigned = 0;
+
+	foreach ($unassigned as $row) {
+		$host_id = (int) $row['host_id'];
+
+		if (!isset($host_threads[$host_id])) {
+			$host_threads[$host_id] = array_search(min($load), $load, true);
+		}
+
+		$thread = (int) $host_threads[$host_id];
+
+		db_execute_prepared('UPDATE thold_data
+			SET thread_id = ?
+			WHERE host_id = ?
+			AND thread_id = 0',
+			[$thread, $host_id]);
+
+		$count = (int) db_affected_rows();
+
+		$load[$thread] += $count;
+		$assigned      += $count;
+	}
+
+	return $assigned;
+}
+
+/**
  * Build one pure poller batching result for sample or status-only updates.
  *
  * @param array<string,mixed> $thold_data

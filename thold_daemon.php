@@ -185,7 +185,7 @@ $processes = read_config_option('thold_max_concurrent_processes');
 
 thold_truncate_daemon_data();
 
-thold_prime_distribution($processes);
+thold_daemon_debug(sprintf('Assigned %u Thresholds to Threads', thold_prime_distribution($processes)));
 
 thold_daemon_debug('Forking Thold Daemon Child Processes');
 
@@ -243,10 +243,16 @@ while (true) {
 
 			$new_processes = read_config_option('thold_max_concurrent_processes', true);
 
-			if ($new_processes != $processes) {
-				thold_prime_distribution($new_processes, true);
-			} else {
-				thold_prime_distribution($new_processes);
+			$assigned = thold_prime_distribution($new_processes, $new_processes != $processes);
+
+			if ($assigned > 0) {
+				thold_daemon_debug(sprintf('Assigned %u Thresholds to Threads', $assigned));
+			}
+
+			$orphans = thold_daemon_queue_purge_orphans();
+
+			if ($orphans > 0) {
+				thold_daemon_debug(sprintf('Removed %u queued rows for deleted Thresholds', $orphans));
 			}
 
 			thold_heartbeat_processes($processes, $new_processes);
@@ -447,71 +453,6 @@ function thold_heartbeat_processes($processes, $new_processes) {
 			}
 		}
 	}
-}
-
-/**
- * (Re)assigns each threshold's thread_id so that thresholds are evenly
- * distributed across the configured number of worker threads, grouped
- * by host (so all thresholds for a given host are always processed by
- * the same thread); only assigns thread ids to thresholds that
- * currently have none (thread_id = 0), unless a full rebalance is
- * forced.
- *
- * @param int  $processes The current/target number of worker
- *                       threads/processes to distribute across.
- * @param bool $truncate  Whether to force a full rebalance by
- *                       resetting all thread assignments first, even
- *                       if the thread count appears unchanged (default
- *                       false).
- *
- * @return void
- */
-function thold_prime_distribution($processes, $truncate = false) {
-	thold_daemon_debug('Rebalancing Thread Allocation by Device');
-
-	$seen_processes = db_fetch_cell('SELECT COUNT(DISTINCT thread_id) FROM thold_data');
-
-	if ($truncate || $seen_processes != $processes) {
-		db_execute('UPDATE thold_data SET thread_id = 0');
-	}
-
-	$not_set_threads = db_fetch_cell('SELECT COUNT(id) FROM thold_data WHERE thread_id = 0');
-
-	if ($not_set_threads > 0) {
-		// Get the current distribution of threads
-		$threads = array_rekey(
-			db_fetch_assoc('SELECT thread_id, host_id
-				FROM thold_data
-				WHERE thread_id > 0'),
-			'host_id', 'thread_id'
-		);
-
-		$tholds = db_fetch_assoc('SELECT id, host_id
-			FROM thold_data
-			WHERE thread_id = 0');
-
-		$thread_num = 1;
-
-		foreach ($tholds as $t) {
-			if (!isset($threads[$t['host_id']])) {
-				$threads[$t['host_id']] = $thread_num;
-				$thread_num++;
-			}
-
-			if ($thread_num > $processes) {
-				$thread_num = 1;
-			}
-		}
-
-		foreach ($threads as $host_id => $thread) {
-			db_execute_prepared('UPDATE thold_data
-				SET thread_id = ?
-				WHERE host_id = ?',
-				[$thread, $host_id]);
-		}
-	}
-
-	thold_daemon_debug('Thread Rebalancing Allocation by Device Completed');
 }
 
 /**
