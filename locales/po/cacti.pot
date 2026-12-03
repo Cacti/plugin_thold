@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -634,6 +634,10 @@ msgid "Created Threshold: %s"
 msgstr ""
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr ""
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr ""
 
@@ -683,10 +687,6 @@ msgstr ""
 
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr ""
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
 msgstr ""
 
 #: includes/functions.php
