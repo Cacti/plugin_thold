@@ -50,8 +50,8 @@ final class SafeRedirectTargetTest extends TestCase {
 			'scheme-relative'         => ['//evil.example.net/x', 'fallback.php'],
 			'backslash host trick'    => ['/\\evil.example.net', '/evil.example.net'],
 			'javascript scheme'       => ['javascript:alert(1)', 'fallback.php'],
-			'scheme without host'     => ['http:thold.php', 'fallback.php'],
-			'unparseable'             => ['http:///thold.php', 'fallback.php'],
+			'scheme without host'     => ['https:thold.php', 'fallback.php'],
+			'unparseable'             => ['https:///thold.php', 'fallback.php'],
 		];
 	}
 
