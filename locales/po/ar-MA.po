@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Arabic (Morocco)\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "تم إنشاء العتبة: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "نوع عتبة غير معروف!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "يجب عليك تحديد إما \"عتبة التنبيه العالية\" أو \"عتبة التنبيه المنخفضة\" أو كليهما!"
 
@@ -683,10 +687,6 @@ msgstr "الحد المستحيل: يجب أن يكون عدد مشغلات ال
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "الحد المستحيل: \"عتبة التحذير المنخفضة\" أصغر من \"عتبة الإنذار المنخفضة\"!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "نوع عتبة غير معروف!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "قالب العتبة لم يتم العثور على بيانات ال�
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "قالب العتبة لم تكن بيانات الاستيراد صحيحة أثناء استيراد قالب العتبة."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "الرسم البياني Timespan"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "سيتم تعيين وقت انتهاء الرسم البياني في وقت التشغيل.  سيكون وقت بدء الرسم البياني هو وقت الانتهاء مطروحا منه الفترة الزمنية للرسم البياني."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "خيارات الإقرار"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "هناك ثلاثة مستويات إقرار تتحكم في كيفية الاستجابة لشرط خرق العتبة.  هم انهم:<br><br><ul><li><i>لا شيء مطلوب</i> - عند تحديد هذا الخيار، لا يلزم الإقرار لخرق العتبة.</li><li><i>إشعار قابل للتعليق</i> - باستخدام هذا الخيار ، بمجرد الإقرار أو تعليق الإشعارات على الحد الأدنى ، لن تتلقى إشعارات بعد الآن أثناء اختراقها.  يمكنك بعد ذلك استئناف الإخطارات أثناء خرقها.</li><li><i>إقرار مستمر</i> - باستخدام هذا الخيار ، حتى بعد عودة الحد إلى طبيعته ، يجب عليك الإقرار بالحد وتقديم رسالة مشغل اختيارية.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "لا شيء مطلوب"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "إشعار قابل للتعليق"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "شكر وتقدير مستمر"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "عتبة CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "قم بتطبيق CDEF هذا قبل إرجاع البيانات."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2707,14 +2743,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "الرجاء اختيار لون للرسم البياني HRULE لعتبات التنبيه.  اختر \"بلا\" ل No HRULE.  ملاحظة: هذه الميزات مدعومة لأنواع معالجة البيانات \"القيمة الدقيقة\" و \"النسبة المئوية\" فقط في الوقت الحالي."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "الرسم البياني Timespan"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "سيتم تعيين وقت انتهاء الرسم البياني في وقت التشغيل.  سيكون وقت بدء الرسم البياني هو وقت الانتهاء مطروحا منه الفترة الزمنية للرسم البياني."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "تخطي التحجيم على HRULEs"
 
@@ -2737,26 +2765,6 @@ msgstr "تعطيل استعادة البريد الإلكتروني"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "إذا تم تحديد ذلك ، فلن يرسل Threshold تنبيها عندما يعود الحد إلى الحالة الطبيعية."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "خيارات الإقرار"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "هناك ثلاثة مستويات إقرار تتحكم في كيفية الاستجابة لشرط خرق العتبة.  هم انهم:<br><br><ul><li><i>لا شيء مطلوب</i> - عند تحديد هذا الخيار، لا يلزم الإقرار لخرق العتبة.</li><li><i>إشعار قابل للتعليق</i> - باستخدام هذا الخيار ، بمجرد الإقرار أو تعليق الإشعارات على الحد الأدنى ، لن تتلقى إشعارات بعد الآن أثناء اختراقها.  يمكنك بعد ذلك استئناف الإخطارات أثناء خرقها.</li><li><i>إقرار مستمر</i> - باستخدام هذا الخيار ، حتى بعد عودة الحد إلى طبيعته ، يجب عليك الإقرار بالحد وتقديم رسالة مشغل اختيارية.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "لا شيء مطلوب"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "إشعار قابل للتعليق"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "شكر وتقدير مستمر"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2924,14 +2932,6 @@ msgstr "نوع البيانات"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "تنسيق خاص للبيانات المحددة."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "عتبة CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "قم بتطبيق CDEF هذا قبل إرجاع البيانات."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3721,4 +3721,3 @@ msgstr "ملاحظة:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "خطأ:"
-
