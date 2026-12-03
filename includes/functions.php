@@ -11210,20 +11210,23 @@ function thold_template_import($xml_data) {
 					$error                  = true;
 				}
 
+				// Without a hash the template is always imported as a new one.
+				$is_update = ($save['id'] ?? 0) > 0;
+
 				if (!$error) {
 					$id = sql_save($save, 'thold_template');
 
 					if ($id) {
 						if ($config['is_web']) {
-							$debug_data['success'][] = __esc('Threshold Template \'%s\' %s!', $tname, ($save['id'] > 0 ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
+							$debug_data['success'][] = __esc('Threshold Template \'%s\' %s!', $tname, ($is_update ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
 						} else {
-							$debug_data['success'][] = __('Threshold Template \'%s\' %s!', $tname, ($save['id'] > 0 ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
+							$debug_data['success'][] = __('Threshold Template \'%s\' %s!', $tname, ($is_update ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
 						}
 					} else {
 						if ($config['is_web']) {
-							$debug_data['failure'][] = __esc('Threshold Template \'%s\' %s Failed!', $tname, ($save['id'] > 0 ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
+							$debug_data['failure'][] = __esc('Threshold Template \'%s\' %s Failed!', $tname, ($is_update ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
 						} else {
-							$debug_data['failure'][] = __('Threshold Template \'%s\' %s Failed!', $tname, ($save['id'] > 0 ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
+							$debug_data['failure'][] = __('Threshold Template \'%s\' %s Failed!', $tname, ($is_update ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
 						}
 					}
 				} else {

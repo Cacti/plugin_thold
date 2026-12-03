@@ -127,4 +127,41 @@ final class UnassignedVariableTest extends TestCase {
 			"Threshold Template '' Imported!",
 		], $result['success']);
 	}
+
+	/**
+	 * A template without a hash has no id to update, so it is reported as an
+	 * import in every message variant, without reading a missing id key.
+	 *
+	 * @return void
+	 */
+	public function testTemplateWithoutAHashIsReportedAsAnImport(): void {
+		$cases = [
+			[false, 1, 'success', "Threshold Template 'T' Imported!"],
+			[true, 1, 'success', 'Threshold Template &#039;T&#039; Imported!'],
+			[false, 0, 'failure', "Threshold Template 'T' Import Failed!"],
+			[true, 0, 'failure', 'Threshold Template &#039;T&#039; Import Failed!'],
+		];
+
+		foreach ($cases as [$is_web, $saved, $key, $message]) {
+			CactiStubs::reset();
+			$GLOBALS['config']['is_web'] = $is_web;
+
+			CactiStubs::willReturn('xml2array', ['thold_template_1' => ['name' => 'T', 'thold_type' => '0']]);
+			CactiStubs::willReturn('sql_save', $saved);
+
+			$this->assertSame([$message], thold_template_import('<xml/>')[$key]);
+		}
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testTemplateWithAKnownHashIsReportedAsAnUpdate(): void {
+		$GLOBALS['config']['is_web'] = false;
+
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM thold_template', 5);
+		CactiStubs::willReturn('xml2array', ['thold_template_1' => ['hash' => 'aaa', 'name' => 'T', 'thold_type' => '0']]);
+
+		$this->assertSame(["Threshold Template 'T' Updated!"], thold_template_import('<xml/>')['success']);
+	}
 }
