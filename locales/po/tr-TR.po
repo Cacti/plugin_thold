@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Turkish <https://translate.cacti.net/projects/cacti/thold/tr/>\nLanguage: tr-TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Turkish <https://translate.cacti.net/projects/cacti/thold/tr/>\n"
+"Language: tr-TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Eşik Şablonu İçe Aktarma verileri XML verisi olarak bulunamadı."
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Eşik Şablonu içe aktarılırken Eşik Şablonu İçe Aktarma verileri doğru değildi."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Grafik Zaman Aralığı"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Grafik Bitiş zamanı tetiklenme anına ayarlanır. Grafik Başlangıç zamanı, Bitiş Zamanından Grafik Zaman Aralığı çıkarılarak hesaplanır."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Teşekkür Seçenekleri"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Eşik ihlali durumuna nasıl cevap vermeniz gerektiğini kontrol eden üç Onay düzeyi vardır. Onlar: <br><br><ul><li> <i>Yok Gerekli</i> - Bu seçeneği seçtiğinizde, bir Eşik ihlali için Onay gerekmez. </li><li> <i>Onaylamayı Sıfırla</i> - Bu seçenekle, Eşiği Onayladığınızda, ihlal edildiğinde Artık Bildirimler almayacaksınız. </li><li> <i>Kalıcı Onay</i> - Bu seçenekle, Eşik normale döndükten sonra bile, Eşiği Onaylamanız ve isteğe bağlı bir Operatör Mesajı sağlamanız gerekir. </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Yok Gerekli"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Askıya Alınabilir Bildirim"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Israrcı Onay"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Eşik CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Verileri döndürmeden önce bu CDEF'i uygulayın."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Lütfen Uyarı Eşikleri için Grafik HRULE için bir Renk seçin. HRULE yok için 'Yok' seçeneğini seçin. Not: Bu özellikler yalnızca şu anda 'Tam Değer' ve 'Yüzde' Veri İşleme türleri için desteklenir."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Grafik Zaman Aralığı"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Grafik Bitiş zamanı tetiklenme anına ayarlanır. Grafik Başlangıç zamanı, Bitiş Zamanından Grafik Zaman Aralığı çıkarılarak hesaplanır."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "HRULE'lerde Ölçeklendirmeyi Atla"
 
@@ -2718,26 +2758,6 @@ msgstr "Restorasyon E-postasını Devre Dışı Bırak"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Bu işaretliyse, Eşik normal durumuna döndüğünde Eşik bir uyarı göndermez."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Teşekkür Seçenekleri"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Eşik ihlali durumuna nasıl cevap vermeniz gerektiğini kontrol eden üç Onay düzeyi vardır. Onlar: <br><br><ul><li> <i>Yok Gerekli</i> - Bu seçeneği seçtiğinizde, bir Eşik ihlali için Onay gerekmez. </li><li> <i>Onaylamayı Sıfırla</i> - Bu seçenekle, Eşiği Onayladığınızda, ihlal edildiğinde Artık Bildirimler almayacaksınız. </li><li> <i>Kalıcı Onay</i> - Bu seçenekle, Eşik normale döndükten sonra bile, Eşiği Onaylamanız ve isteğe bağlı bir Operatör Mesajı sağlamanız gerekir. </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Yok Gerekli"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Askıya Alınabilir Bildirim"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Israrcı Onay"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Veri tipi"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Verilen veriler için özel biçimlendirme."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Eşik CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Verileri döndürmeden önce bu CDEF'i uygulayın."
 
 #: thold.php
 msgid "Percent Data Source"
