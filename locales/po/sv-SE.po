@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-25 17:18+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/thold/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-25 17:18+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Swedish <https://translate.cacti.net/projects/cacti/thold/sv/>\n"
+"Language: sv-SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Importdata för tröskelvärdesmallar visade sig inte vara XML-data."
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Importdata för tröskelvärdesmall var inte korrekta vid import av tröskelvärdesmall."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Grafens tidsintervall"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Grafens sluttid kommer att ställas in vid tidpunkten för utlösningen.  Grafens starttid kommer att vara sluttiden minus grafens tidsintervall."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Bekräftelsemöjligheter"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Det finns tre bekräftelsenivåer som styr hur en överträdelse av tröskelvärdet ska hanteras:<br><br><ul><li><i>Ingen krävs</i> – Ingen bekräftelse krävs vid en överträdelse.</li><li><i>Avisering som kan pausas</i> – När du bekräftar tröskelvärdet eller pausar aviseringarna får du inga fler aviseringar så länge värdet överträds. Du kan återuppta aviseringarna medan överträdelsen pågår.</li><li><i>Bestående bekräftelse</i> – Du måste bekräfta tröskelvärdet även efter att det har återgått till normal status och kan ange ett valfritt operatörsmeddelande.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Ingen krävs"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Avisering som kan pausas"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Bestående bekräftelse"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF för tröskelvärde"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Tillämpa denna CDEF innan data returneras."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Välj färg för grafens HRULE vid larmtrösklar. Välj ”Ingen” om ingen HRULE ska visas. OBS: Funktionen stöds för närvarande endast för databearbetningstyperna ”Exakt värde” och ”Procent”."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Grafens tidsintervall"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Grafens sluttid kommer att ställas in vid tidpunkten för utlösningen.  Grafens starttid kommer att vara sluttiden minus grafens tidsintervall."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Utelämna HRULE från skalning"
 
@@ -2718,26 +2758,6 @@ msgstr "Inaktivera e-post vid återställning"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Om detta är markerat skickas inget larm när tröskelvärdet återgår till normal status."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Bekräftelsemöjligheter"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Det finns tre bekräftelsenivåer som styr hur en överträdelse av tröskelvärdet ska hanteras:<br><br><ul><li><i>Ingen krävs</i> – Ingen bekräftelse krävs vid en överträdelse.</li><li><i>Avisering som kan pausas</i> – När du bekräftar tröskelvärdet eller pausar aviseringarna får du inga fler aviseringar så länge värdet överträds. Du kan återuppta aviseringarna medan överträdelsen pågår.</li><li><i>Bestående bekräftelse</i> – Du måste bekräfta tröskelvärdet även efter att det har återgått till normal status och kan ange ett valfritt operatörsmeddelande.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Ingen krävs"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Avisering som kan pausas"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Bestående bekräftelse"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Datatyp"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Speciell formatering för angivna data."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF för tröskelvärde"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Tillämpa denna CDEF innan data returneras."
 
 #: thold.php
 msgid "Percent Data Source"
