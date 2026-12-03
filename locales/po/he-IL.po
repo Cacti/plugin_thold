@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/thold/he_IL/>\nLanguage: he-IL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/thold/he_IL/>\n"
+"Language: he-IL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "נתוני ייבוא תבנית הסף לא נמצאו כנתוני XML
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "נתוני ייבוא תבנית הסף לא היו תקינים בעת ייבוא תבנית הסף."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "טווח זמן של הגרף"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "שעת הסיום של הגרף תיקבע בזמן ההפעלה.  שעת ההתחלה של הגרף תהיה שעת הסיום פחות טווח הזמן של הגרף."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "אפשרויות תודות"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "ישנן שלוש רמות הכרה אשר שולטות איך אתה חייב להגיב על תנאי פריצה סף. הם: <br><br><ul style=\";text-align:right;direction:rtl\"><li style=\";text-align:right;direction:rtl\"> <i>אין צורך</i> - כאשר אתה בוחר באפשרות זו, לא נדרשת הכרה עבור הפרת סף. </li><li style=\";text-align:right;direction:rtl\"> <i>איפוס הכרה</i> - עם אפשרות זו, לאחר שתוודע לסף, לא תקבל עוד התראות כאשר הוא נפרץ. </li><li style=\";text-align:right;direction:rtl\"> <i>אישור מתמשך</i> - עם אפשרות זו, גם לאחר שהסף חזר למצב רגיל, עליך להכיר בסף ולספק הודעת אופציונלית למפעיל. </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "אין צורך"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "הודעה הניתנת להשהיה"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "הכרה מתמשכת"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "סף CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "החל CDEF זה לפני החזרת הנתונים."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2692,14 +2740,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "בחר צבע עבור גרף HRULE עבור סף ההתראה. בחר 'ללא' עבור No HRULE. הערה: תכונות אלה נתמכות עבור סוגי מניפולציות 'ערך מדויק' ו'אחוז 'רק בשלב זה."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "טווח זמן של הגרף"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "שעת הסיום של הגרף תיקבע בזמן ההפעלה.  שעת ההתחלה של הגרף תהיה שעת הסיום פחות טווח הזמן של הגרף."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "דלג על שינוי קנה מידה ב- HRULEs"
 
@@ -2722,26 +2762,6 @@ msgstr "השבת שחזור דוא\"ל"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "אם אפשרות זו מסומנת, סף לא ישלח התראה כאשר הסף יחזור למצב רגיל."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "אפשרויות תודות"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "ישנן שלוש רמות הכרה אשר שולטות איך אתה חייב להגיב על תנאי פריצה סף. הם: <br><br><ul style=\";text-align:right;direction:rtl\"><li style=\";text-align:right;direction:rtl\"> <i>אין צורך</i> - כאשר אתה בוחר באפשרות זו, לא נדרשת הכרה עבור הפרת סף. </li><li style=\";text-align:right;direction:rtl\"> <i>איפוס הכרה</i> - עם אפשרות זו, לאחר שתוודע לסף, לא תקבל עוד התראות כאשר הוא נפרץ. </li><li style=\";text-align:right;direction:rtl\"> <i>אישור מתמשך</i> - עם אפשרות זו, גם לאחר שהסף חזר למצב רגיל, עליך להכיר בסף ולספק הודעת אופציונלית למפעיל. </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "אין צורך"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "הודעה הניתנת להשהיה"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "הכרה מתמשכת"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2909,14 +2929,6 @@ msgstr "טיפוס נתונים"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "עיצוב מיוחד לנתונים הנתונים."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "סף CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "החל CDEF זה לפני החזרת הנתונים."
 
 #: thold.php
 msgid "Percent Data Source"

@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Italian <https://translate.cacti.net/projects/cacti/thold/it/>\nLanguage: it-IT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Italian <https://translate.cacti.net/projects/cacti/thold/it/>\n"
+"Language: it-IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "I dati di importazione del modello di Soglia non risultano essere dati X
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "I dati di importazione del modello di Soglia non erano corretti durante l'importazione del modello di Soglia."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Intervallo temporale del grafico"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "L'ora di fine del grafico verrà impostata al momento dell'attivazione. L'ora di inizio del grafico sarà l'ora di fine meno l'intervallo di tempo del grafico."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Opzioni di riconoscimento"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Esistono tre livelli di conferma che controllano come rispondere a una condizione di violazione della Soglia. Sono:<br><br><ul><li><i>Nessuna richiesta</i> - Selezionando questa opzione, non è richiesta alcuna conferma per la violazione di una Soglia.</li><li><i>Notifica sospendibile</i> - Con questa opzione, una volta confermata la Soglia o sospese le notifiche su di essa, non riceverai più notifiche finché rimane violata. Successivamente potrai riprendere le notifiche mentre è ancora violata.</li><li><i>Conferma persistente</i> - Con questa opzione, anche dopo che la Soglia è tornata alla normalità, devi confermare la Soglia e fornire un messaggio operatore facoltativo.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Nessuno Richiesto"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Notifica sospendibile"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Persistere Riconoscimento"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Soglia CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Applicare questo CDEF prima di restituire i dati."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Scegliere un colore per il grafico HRULE per le soglie di allarme.  Scegliere \"Nessuno\" per Nessun HRULE.  Nota: Questa funzione è supportata per i tipi di manipolazione dei dati 'Valore esatto' e 'Percentuale' solo in questo momento."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Intervallo temporale del grafico"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "L'ora di fine del grafico verrà impostata al momento dell'attivazione. L'ora di inizio del grafico sarà l'ora di fine meno l'intervallo di tempo del grafico."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Salta il ridimensionamento sulle HRULE"
 
@@ -2718,26 +2758,6 @@ msgstr "Disattivare Restauro Email"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Se questa opzione è selezionata, Soglia non invia un avviso quando la Soglia è tornata allo stato normale."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Opzioni di riconoscimento"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Esistono tre livelli di conferma che controllano come rispondere a una condizione di violazione della Soglia. Sono:<br><br><ul><li><i>Nessuna richiesta</i> - Selezionando questa opzione, non è richiesta alcuna conferma per la violazione di una Soglia.</li><li><i>Notifica sospendibile</i> - Con questa opzione, una volta confermata la Soglia o sospese le notifiche su di essa, non riceverai più notifiche finché rimane violata. Successivamente potrai riprendere le notifiche mentre è ancora violata.</li><li><i>Conferma persistente</i> - Con questa opzione, anche dopo che la Soglia è tornata alla normalità, devi confermare la Soglia e fornire un messaggio operatore facoltativo.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Nessuno Richiesto"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Notifica sospendibile"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Persistere Riconoscimento"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Tipo data"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Formattazione speciale per i dati forniti."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Soglia CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Applicare questo CDEF prima di restituire i dati."
 
 #: thold.php
 msgid "Percent Data Source"

@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Greek <https://translate.cacti.net/projects/cacti/thold/el/>\nLanguage: el-GR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Greek <https://translate.cacti.net/projects/cacti/thold/el/>\n"
+"Language: el-GR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Δεν διαπιστώθηκε ότι τα δεδομένα εισαγ�
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Τα δεδομένα εισαγωγής του προτύπου κατωφλίου δεν ήταν σωστά κατά την εισαγωγή του προτύπου κατωφλίου."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Πρότυπο γραφήματος"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Η ώρα λήξης του γραφήματος θα οριστεί τη στιγμή της ενεργοποίησης.  Η ώρα έναρξης του γραφήματος θα είναι η ώρα λήξης μείον το χρονικό διάστημα του γραφήματος."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Επιλογές επιβεβαίωσης"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Υπάρχουν τρία επίπεδα επιβεβαίωσης που ελέγχουν τον τρόπο με τον οποίο πρέπει να ανταποκριθείτε σε μια κατάσταση παραβίασης του Threshold. Αυτοί είναι: <br><br><ul><li> <i>Κανένα Απαιτείται</i> - Όταν επιλέγετε αυτή την επιλογή, δεν απαιτείται επιβεβαίωση για παραβίαση ορίων. </li><li> <i>Επαναφορά επιβεβαίωσης</i> - Με αυτήν την επιλογή, μόλις αναγνωρίσετε το κατώφλι, δεν θα λαμβάνετε πλέον Ειδοποιήσεις ενώ παραβιάζεται. </li><li> <i>Διατήρηση της επιβεβαίωσης</i> - Με αυτήν την επιλογή, ακόμα και μετά την επαναφορά του κατώτατου ορίου στο φυσιολογικό, πρέπει να επιβεβαιώσετε το κατώφλι και να δώσετε ένα προαιρετικό μήνυμα χειριστή. </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Δεν απαιτείται"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Ειδοποίηση με δυνατότητα αναστολής"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Διατηρήστε την επιβεβαίωση"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Κατώφλι CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Εφαρμόστε αυτό το CDEF πριν επιστρέψετε τα δεδομένα."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Επιλέξτε ένα χρώμα για το γράφημα HRULE για τα όρια ειδοποίησης. Επιλέξτε 'Κανένας' για Χωρίς ΧΡΟΝΟ. Σημείωση: Αυτή η λειτουργία υποστηρίζεται μόνο για τους τύπους χειρισμού δεδομένων \"Exact Value\" και \"Percentage\" μόνο αυτή τη στιγμή."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Πρότυπο γραφήματος"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Η ώρα λήξης του γραφήματος θα οριστεί τη στιγμή της ενεργοποίησης.  Η ώρα έναρξης του γραφήματος θα είναι η ώρα λήξης μείον το χρονικό διάστημα του γραφήματος."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Παράλειψη κλιμάκωσης σε HRULEs"
 
@@ -2718,26 +2758,6 @@ msgstr "Απενεργοποίηση ηλεκτρονικού ταχυδρομε
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Εάν αυτό είναι επιλεγμένο, το Threshold δεν θα στείλει ειδοποίηση όταν το Threshold έχει επιστρέψει στην κανονική κατάσταση."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Επιλογές επιβεβαίωσης"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Υπάρχουν τρία επίπεδα επιβεβαίωσης που ελέγχουν τον τρόπο με τον οποίο πρέπει να ανταποκριθείτε σε μια κατάσταση παραβίασης του Threshold. Αυτοί είναι: <br><br><ul><li> <i>Κανένα Απαιτείται</i> - Όταν επιλέγετε αυτή την επιλογή, δεν απαιτείται επιβεβαίωση για παραβίαση ορίων. </li><li> <i>Επαναφορά επιβεβαίωσης</i> - Με αυτήν την επιλογή, μόλις αναγνωρίσετε το κατώφλι, δεν θα λαμβάνετε πλέον Ειδοποιήσεις ενώ παραβιάζεται. </li><li> <i>Διατήρηση της επιβεβαίωσης</i> - Με αυτήν την επιλογή, ακόμα και μετά την επαναφορά του κατώτατου ορίου στο φυσιολογικό, πρέπει να επιβεβαιώσετε το κατώφλι και να δώσετε ένα προαιρετικό μήνυμα χειριστή. </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Δεν απαιτείται"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Ειδοποίηση με δυνατότητα αναστολής"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Διατηρήστε την επιβεβαίωση"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Τύπος δεδομένων"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Ειδική μορφοποίηση για τα δεδομένα δεδομένα."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Κατώφλι CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Εφαρμόστε αυτό το CDEF πριν επιστρέψετε τα δεδομένα."
 
 #: thold.php
 msgid "Percent Data Source"

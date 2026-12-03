@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Japanese <https://translate.cacti.net/projects/cacti/thold/ja/>\nLanguage: ja-JP\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Japanese <https://translate.cacti.net/projects/cacti/thold/ja/>\n"
+"Language: ja-JP\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "しきい値テンプレートのインポートデータが XML デー�
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "しきい値テンプレートのインポート中に、しきい値テンプレートのインポートデータが正しくありませんでした。"
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "グラフのテンプレート"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "グラフ終了時刻はトリガー発生時の時刻に設定されます。グラフ開始時刻は終了時刻からグラフ期間を引いた時刻になります。"
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "確認オプション"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "しきい値違反状態にどのように対応する必要があるかを制御する3つの承認レベルがあります。彼らです： <br><br><ul><li> <i>なし必須</i> - このオプションを選択すると、しきい値違反に対して確認応答は不要になります。 </li><li> <i>確認のリセット</i> - このオプションを使用すると、しきい値を確認すると、違反している間は通知が表示されなくなります。 </li><li> <i>確認を保持</i> - このオプションでは、しきい値が正常に戻った後でも、しきい値を確認し、オプションのオペレータメッセージを入力する必要があります。 </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "なし必須"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "一時停止可能な通知"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "永続的確認"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "しきい値CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "データを返す前にこのCDEFを適用してください。"
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2686,14 +2734,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "アラートしきい値のグラフHRULEの色を選択してください。 No HRULEには 'None'を選択してください。注：この機能は、現時点でのみデータ操作タイプの「正確な値」と「割合」でサポートされています。"
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "グラフのテンプレート"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "グラフ終了時刻はトリガー発生時の時刻に設定されます。グラフ開始時刻は終了時刻からグラフ期間を引いた時刻になります。"
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "HRULE のスケーリングをスキップ"
 
@@ -2716,26 +2756,6 @@ msgstr "復元用メールを無効にする"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "これがチェックされていると、Thresholdが通常の状態に戻ったときにThresholdはアラートを送信しません。"
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "確認オプション"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "しきい値違反状態にどのように対応する必要があるかを制御する3つの承認レベルがあります。彼らです： <br><br><ul><li> <i>なし必須</i> - このオプションを選択すると、しきい値違反に対して確認応答は不要になります。 </li><li> <i>確認のリセット</i> - このオプションを使用すると、しきい値を確認すると、違反している間は通知が表示されなくなります。 </li><li> <i>確認を保持</i> - このオプションでは、しきい値が正常に戻った後でも、しきい値を確認し、オプションのオペレータメッセージを入力する必要があります。 </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "なし必須"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "一時停止可能な通知"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "永続的確認"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2903,14 +2923,6 @@ msgstr "データ型"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "与えられたデータのための特別なフォーマット。"
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "しきい値CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "データを返す前にこのCDEFを適用してください。"
 
 #: thold.php
 msgid "Percent Data Source"

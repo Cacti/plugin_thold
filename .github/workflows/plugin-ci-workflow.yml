@@ -195,6 +195,15 @@ jobs:
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-queue-db-check.php
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-worker-check.php
 
+    # The real daemon worker sends a <GRAPH> alert; the unit suite cannot load
+    # thold_process.php.
+    - name: Check the Threshold Daemon worker sends a graph alert
+      env:
+        THOLD_DAEMON_DB_CHECK: '1'
+      run: |
+        cd ${{ github.workspace }}/cacti
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-graph-alert-check.php
+
     - name: Check PHP Syntax for Plugin
       run: |
         cd ${{ github.workspace }}/cacti/plugins/thold

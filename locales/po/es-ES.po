@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Spanish <https://translate.cacti.net/projects/cacti/thold/es/>\nLanguage: es-ES\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Spanish <https://translate.cacti.net/projects/cacti/thold/es/>\n"
+"Language: es-ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "No se encontraron datos XML en los datos importados para la plantilla de
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Los datos de importación de la plantilla de umbral no eran correctos al importar la plantilla de umbral."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Intervalo de tiempo del gráfico"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "La hora de finalización del gráfico se establecerá en el momento de la activación.  La hora de inicio del gráfico será la hora de finalización menos el intervalo de tiempo del gráfico."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Opciones de reconocimiento"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Hay tres niveles de Reconocimiento que controlan cómo debe responder a una condición de traspaso del Umbral.  Son:<br><br><ul><li><i>Ninguno Requerido</i> - Cuando usted selecciona esta opción, no se requiere ningún Reconocimiento para una violación del Umbral.</li><li><i>Notificación suspendible</i> - Con esta opción, una vez que reconozcas o suspendas las notificaciones en el umbral, no recibirás mas notificaciones mientras este sea traspasado.  Puedes resumir las notificaciones subsecuentemente mientras sea traspasado.</li><li><i>Reconocimiento persistente</i> - Con esta opción, aún después de que el umbral ha regresado a la normalidad, debes reconocer el umbral y proveer un mensaje opcional de Operador.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Ninguno Requerido"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Notificación suspendible"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Reconocimiento Persistente"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Umbral CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Aplique este CDEF antes de devolver los datos."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Por favor, elija un color para el gráfico HRULE para los umbrales de alerta.  Seleccione'Ninguno' para No HRULE.  Nota: Esta función sólo es compatible con los tipos de manipulación de datos 'Valor exacto' y 'Porcentaje' en este momento."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Intervalo de tiempo del gráfico"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "La hora de finalización del gráfico se establecerá en el momento de la activación.  La hora de inicio del gráfico será la hora de finalización menos el intervalo de tiempo del gráfico."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Omitir el escalado en HRULE"
 
@@ -2718,26 +2758,6 @@ msgstr "Desactivar correo electrónico de restauración"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Si esta opción está seleccionada, Threshold no enviará una alerta cuando el Threshold haya vuelto a su estado normal."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Opciones de reconocimiento"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Hay tres niveles de Reconocimiento que controlan cómo debe responder a una condición de traspaso del Umbral.  Son:<br><br><ul><li><i>Ninguno Requerido</i> - Cuando usted selecciona esta opción, no se requiere ningún Reconocimiento para una violación del Umbral.</li><li><i>Notificación suspendible</i> - Con esta opción, una vez que reconozcas o suspendas las notificaciones en el umbral, no recibirás mas notificaciones mientras este sea traspasado.  Puedes resumir las notificaciones subsecuentemente mientras sea traspasado.</li><li><i>Reconocimiento persistente</i> - Con esta opción, aún después de que el umbral ha regresado a la normalidad, debes reconocer el umbral y proveer un mensaje opcional de Operador.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Ninguno Requerido"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Notificación suspendible"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Reconocimiento Persistente"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Tipo de Datos"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Formato especial para los datos dados."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Umbral CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Aplique este CDEF antes de devolver los datos."
 
 #: thold.php
 msgid "Percent Data Source"

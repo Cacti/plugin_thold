@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: Cacti\n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\n"
+"Language: ka-GE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "ზღვრის შაბლონის იმპორტის მ
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "ზღვრის შაბლონის იმპორტისას ზღვრის შაბლონის საიმპორტო მონაცემები არასწორი იყო."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "გრაფიკის ინტერვალი"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "გრაფიკის დასრულების დრო დაყენდება ამოქმედების მომენტზე. გრაფიკის დაწყების დრო იქნება დასრულების დროს გამოკლებული გრაფიკის დროის ინტერვალი."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "დადასტურების პარამეტრები"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "არსებობს დადასტურების სამი დონე, რომლებიც აკონტროლებს, როგორ უნდა უპასუხოთ ზღვრის დარღვევის მდგომარეობას. ესენია:<br><br><ul><li><i>არ არის საჭირო</i> - ამ პარამეტრის არჩევისას ზღვრის დარღვევისთვის დადასტურება საჭირო არ არის.</li><li><i>შეჩერებადი შეტყობინება</i> - ამ პარამეტრით, მას შემდეგ რაც დაადასტურებთ ან შეაჩერებთ ზღვრის შეტყობინებებს, დარღვევის პერიოდში შეტყობინებებს აღარ მიიღებთ. შემდგომში შეგიძლიათ განაახლოთ შეტყობინებები დარღვევის განმავლობაში.</li><li><i>მუდმივი დადასტურება</i> - ამ პარამეტრით, ზღვრის ნორმალურ მდგომარეობაში დაბრუნების შემდეგაც კი უნდა დაადასტუროთ ზღვარი და მიუთითოთ არასავალდებულო ოპერატორის შეტყობინება.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "აუცილებელი არცერთია"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "გაჩერებადი გაფრთხილება"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "მუდმივი დადასტურება"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "ზღვრული CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "ამ CDEF-ის გამოყენება მონაცემების დაბრუნებამდე."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "გთხოვთ, აირჩიოთ ფერი გრაფიკის HRULE ხაზისთვის განგაშის ზღვრებისთვის. HRULE-ის გარეშე აირჩიეთ „არცერთი“. შენიშვნა: ეს ფუნქცია ამჟამად მხარდაჭერილია მხოლოდ მონაცემთა მანიპულაციის „ზუსტი მნიშვნელობა“ და „პროცენტი“ ტიპებისთვის."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "გრაფიკის ინტერვალი"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "გრაფიკის დასრულების დრო დაყენდება ამოქმედების მომენტზე. გრაფიკის დაწყების დრო იქნება დასრულების დროს გამოკლებული გრაფიკის დროის ინტერვალი."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "HRULE-ებზე მასშტაბირების გამოტოვება"
 
@@ -2718,26 +2758,6 @@ msgstr "აღდგენის ელფოსტის გამორთვ�
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "თუ ეს მონიშნულია, ზღვარი არ გააგზავნის განგაშს ნორმალურ სტატუსში დაბრუნებისას."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "დადასტურების პარამეტრები"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "არსებობს დადასტურების სამი დონე, რომლებიც აკონტროლებს, როგორ უნდა უპასუხოთ ზღვრის დარღვევის მდგომარეობას. ესენია:<br><br><ul><li><i>არ არის საჭირო</i> - ამ პარამეტრის არჩევისას ზღვრის დარღვევისთვის დადასტურება საჭირო არ არის.</li><li><i>შეჩერებადი შეტყობინება</i> - ამ პარამეტრით, მას შემდეგ რაც დაადასტურებთ ან შეაჩერებთ ზღვრის შეტყობინებებს, დარღვევის პერიოდში შეტყობინებებს აღარ მიიღებთ. შემდგომში შეგიძლიათ განაახლოთ შეტყობინებები დარღვევის განმავლობაში.</li><li><i>მუდმივი დადასტურება</i> - ამ პარამეტრით, ზღვრის ნორმალურ მდგომარეობაში დაბრუნების შემდეგაც კი უნდა დაადასტუროთ ზღვარი და მიუთითოთ არასავალდებულო ოპერატორის შეტყობინება.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "აუცილებელი არცერთია"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "გაჩერებადი გაფრთხილება"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "მუდმივი დადასტურება"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "მონაცემების ტიპი"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "სპეციალური ფორმატირება მოცემული მონაცემებისთვის."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "ზღვრული CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "ამ CDEF-ის გამოყენება მონაცემების დაბრუნებამდე."
 
 #: thold.php
 msgid "Percent Data Source"

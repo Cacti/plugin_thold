@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Portuguese (Portugal) <https://translate.cacti.net/projects/cacti/thold/pt_PT/>\nLanguage: pt-PT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Portuguese (Portugal) <https://translate.cacti.net/projects/cacti/thold/pt_PT/>\n"
+"Language: pt-PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Os dados de importação do modelo de limiar não foram identificados co
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Os dados de importação do modelo de limiar não estavam corretos ao importar o modelo de limiar."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Intervalo de tempo do gráfico"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "A hora de fim do gráfico será definida no momento do disparo. A hora de início do gráfico será a hora de fim menos o intervalo de tempo do gráfico."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Opções de confirmação"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Existem três níveis de confirmação que controlam a forma como deve responder a uma condição de violação de Limiar.  São:<br><br><ul><li><i>Não requerida</i> - Quando seleciona esta opção, não é necessária qualquer confirmação para uma violação de Limiar.</li><li><i>Notificação suspendível</i> - Com esta opção, depois de confirmar ou suspender as notificações no Limiar, deixará de receber notificações enquanto este estiver violado.  Pode posteriormente retomar as notificações enquanto estiver violado.</li><li><i>Confirmação persistente</i> - Com esta opção, mesmo após o Limiar regressar ao normal, tem de confirmar o Limiar e fornecer uma mensagem de operador opcional.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Nenhum Necessário"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Notificação suspendível"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Reconhecimento de Persistência"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Limiar CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Aplique este CDEF antes de retornar os dados."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Escolha uma Cor para o Gráfico HRULE para os Limiares de Alerta.  Selecione 'Nenhum' para Nenhum HRULE.  Nota: Este recurso é suportado para os tipos de manipulação de dados 'Valor Exato' e 'Porcentagem' somente neste momento."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Intervalo de tempo do gráfico"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "A hora de fim do gráfico será definida no momento do disparo. A hora de início do gráfico será a hora de fim menos o intervalo de tempo do gráfico."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Ignorar escala em HRULEs"
 
@@ -2718,26 +2758,6 @@ msgstr "Desativar e-mail de restauração"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Se isto for verificado, o Threshold não enviará um alerta quando o Threshold voltar ao estado normal."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Opções de confirmação"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Existem três níveis de confirmação que controlam a forma como deve responder a uma condição de violação de Limiar.  São:<br><br><ul><li><i>Não requerida</i> - Quando seleciona esta opção, não é necessária qualquer confirmação para uma violação de Limiar.</li><li><i>Notificação suspendível</i> - Com esta opção, depois de confirmar ou suspender as notificações no Limiar, deixará de receber notificações enquanto este estiver violado.  Pode posteriormente retomar as notificações enquanto estiver violado.</li><li><i>Confirmação persistente</i> - Com esta opção, mesmo após o Limiar regressar ao normal, tem de confirmar o Limiar e fornecer uma mensagem de operador opcional.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Nenhum Necessário"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Notificação suspendível"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Reconhecimento de Persistência"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Tipo de dados"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Formatação especial para os dados fornecidos."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Limiar CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Aplique este CDEF antes de retornar os dados."
 
 #: thold.php
 msgid "Percent Data Source"

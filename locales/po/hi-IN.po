@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hindi <https://translate.cacti.net/projects/cacti/thold/hi/>\n"
@@ -792,6 +792,42 @@ msgstr "थ्रेशोल्ड टेम्पलेट आयात डे
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "थ्रेशोल्ड टेम्पलेट आयात करते समय थ्रेशोल्ड टेम्पलेट आयात डेटा सही नहीं था।"
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "ग्राफ टेम्पलेट"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "ग्राफ़ का समाप्ति समय ट्रिगर होने के समय पर सेट किया जाएगा। ग्राफ़ का प्रारंभ समय, समाप्ति समय में से ग्राफ़ समय-अवधि घटाकर निर्धारित होगा।"
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "पावती विकल्प"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "पावती (Acknowledgment) के तीन स्तर हैं जो यह नियंत्रित करते हैं कि आपको थ्रेशोल्ड उल्लंघन की स्थिति में कैसे प्रतिक्रिया देनी होगी। वे हैं:<br><br><ul><li><i>कोई आवश्यकता नहीं (None Required)</i> - जब आप इस विकल्प को चुनते हैं, तो थ्रेशोल्ड उल्लंघन के लिए किसी पावती की आवश्यकता नहीं होती है।</li><li><i>निलंबन योग्य सूचना (Suspendible Notification)</i> - इस विकल्प के साथ, एक बार जब आप थ्रेशोल्ड पर सूचनाओं को स्वीकार (Acknowledge) या निलंबित कर देते हैं, तो उल्लंघन की स्थिति बने रहने तक आपको आगे सूचनाएँ नहीं मिलेंगी। इसके बाद उल्लंघन की स्थिति में आप सूचनाओं को फिर से शुरू कर सकते हैं।</li><li><i>स्थायी पावती (Persistent Acknowledgment)</i> - इस विकल्प के साथ, थ्रेशोल्ड के सामान्य होने के बाद भी, आपको थ्रेशोल्ड को स्वीकार करना होगा और एक वैकल्पिक ऑपरेटर संदेश प्रदान करना होगा।</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "कोई आवश्यकता नहीं"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "निलंबित करने योग्य अधिसूचना"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "अनुनय विनय"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "थ्रेसहोल्ड सीडीईएफ"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "डेटा वापस करने से पहले इस सीडीईएफ को लागू करें।"
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2700,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "कृपया अलर्ट थ्रेशोल्ड के लिए ग्राफ HRULE के लिए एक रंग चुनें। बिना HRULE के 'कोई नहीं' चुनें। नोट: यह सुविधाएँ केवल इस समय डेटा हेरफेर प्रकार 'सटीक मान' और 'प्रतिशत' के लिए समर्थित है।"
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "ग्राफ टेम्पलेट"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "ग्राफ़ का समाप्ति समय ट्रिगर होने के समय पर सेट किया जाएगा। ग्राफ़ का प्रारंभ समय, समाप्ति समय में से ग्राफ़ समय-अवधि घटाकर निर्धारित होगा।"
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "HRULEs पर स्केलिंग छोड़ें"
 
@@ -2730,26 +2758,6 @@ msgstr "बहाली ईमेल अक्षम करें"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "यदि इसकी जाँच की जाती है, तो थ्रेशोल्ड सामान्य स्थिति में वापस आने पर थ्रेसहोल्ड अलर्ट नहीं भेजेगा।"
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "पावती विकल्प"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "पावती (Acknowledgment) के तीन स्तर हैं जो यह नियंत्रित करते हैं कि आपको थ्रेशोल्ड उल्लंघन की स्थिति में कैसे प्रतिक्रिया देनी होगी। वे हैं:<br><br><ul><li><i>कोई आवश्यकता नहीं (None Required)</i> - जब आप इस विकल्प को चुनते हैं, तो थ्रेशोल्ड उल्लंघन के लिए किसी पावती की आवश्यकता नहीं होती है।</li><li><i>निलंबन योग्य सूचना (Suspendible Notification)</i> - इस विकल्प के साथ, एक बार जब आप थ्रेशोल्ड पर सूचनाओं को स्वीकार (Acknowledge) या निलंबित कर देते हैं, तो उल्लंघन की स्थिति बने रहने तक आपको आगे सूचनाएँ नहीं मिलेंगी। इसके बाद उल्लंघन की स्थिति में आप सूचनाओं को फिर से शुरू कर सकते हैं।</li><li><i>स्थायी पावती (Persistent Acknowledgment)</i> - इस विकल्प के साथ, थ्रेशोल्ड के सामान्य होने के बाद भी, आपको थ्रेशोल्ड को स्वीकार करना होगा और एक वैकल्पिक ऑपरेटर संदेश प्रदान करना होगा।</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "कोई आवश्यकता नहीं"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "निलंबित करने योग्य अधिसूचना"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "अनुनय विनय"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2917,14 +2925,6 @@ msgstr "डाटा प्रकार"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "दिए गए डेटा के लिए विशेष स्वरूपण।"
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "थ्रेसहोल्ड सीडीईएफ"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "डेटा वापस करने से पहले इस सीडीईएफ को लागू करें।"
 
 #: thold.php
 msgid "Percent Data Source"

@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Vietnamese <https://translate.cacti.net/projects/cacti/thold/vi/>\nLanguage: vi-VN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/thold/vi/>\n"
+"Language: vi-VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Dữ liệu nhập Mẫu ngưỡng không phải là dữ liệu XML."
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Dữ liệu nhập Mẫu ngưỡng không chính xác khi đang nhập Mẫu ngưỡng."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Biểu đồ thời gian"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Thời gian kết thúc biểu đồ sẽ được đặt tại thời điểm kích hoạt.  Thời gian bắt đầu biểu đồ sẽ bằng Thời gian kết thúc trừ đi Khoảng thời gian biểu đồ."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Tùy chọn công nhận"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Có ba cấp độ Xác nhận kiểm soát cách bạn phải phản ứng với điều kiện vi phạm Ngưỡng. Họ đang: <br><br><ul><li> <i>Không bắt buộc</i> - Khi bạn chọn tùy chọn này, không yêu cầu Xác nhận đối với vi phạm Ngưỡng. </li><li> <i>Đặt lại xác nhận</i> - Với tùy chọn này, một khi bạn xác nhận Ngưỡng, bạn sẽ không còn nhận được Thông báo trong khi nó bị vi phạm. </li><li> <i>Xác nhận bền bỉ</i> - Với tùy chọn này, ngay cả sau khi Ngưỡng trở lại bình thường, bạn phải Xác nhận Ngưỡng và cung cấp Thông báo Người vận hành tùy chọn. </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Không cần thiết"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Thông báo có thể tạm ngưng"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Lời cảm ơn bền bỉ"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Ngưỡng CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Áp dụng CDEF này trước khi trả lại dữ liệu."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2686,14 +2734,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Vui lòng chọn Màu cho Biểu đồ HRULE cho Ngưỡng cảnh báo. Chọn 'Không' cho Không có HRULE. Lưu ý: Tính năng này được hỗ trợ cho các loại Thao tác dữ liệu 'Giá trị chính xác' và 'Tỷ lệ phần trăm' chỉ tại thời điểm này."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Biểu đồ thời gian"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Thời gian kết thúc biểu đồ sẽ được đặt tại thời điểm kích hoạt.  Thời gian bắt đầu biểu đồ sẽ bằng Thời gian kết thúc trừ đi Khoảng thời gian biểu đồ."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Bỏ qua tự động điều chỉnh tỷ lệ trên các HRULE"
 
@@ -2716,26 +2756,6 @@ msgstr "Vô hiệu hóa email khôi phục"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Nếu điều này được chọn, Ngưỡng sẽ không gửi cảnh báo khi Ngưỡng đã trở lại trạng thái bình thường."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Tùy chọn công nhận"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Có ba cấp độ Xác nhận kiểm soát cách bạn phải phản ứng với điều kiện vi phạm Ngưỡng. Họ đang: <br><br><ul><li> <i>Không bắt buộc</i> - Khi bạn chọn tùy chọn này, không yêu cầu Xác nhận đối với vi phạm Ngưỡng. </li><li> <i>Đặt lại xác nhận</i> - Với tùy chọn này, một khi bạn xác nhận Ngưỡng, bạn sẽ không còn nhận được Thông báo trong khi nó bị vi phạm. </li><li> <i>Xác nhận bền bỉ</i> - Với tùy chọn này, ngay cả sau khi Ngưỡng trở lại bình thường, bạn phải Xác nhận Ngưỡng và cung cấp Thông báo Người vận hành tùy chọn. </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Không cần thiết"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Thông báo có thể tạm ngưng"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Lời cảm ơn bền bỉ"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2903,14 +2923,6 @@ msgstr "Loại dữ liệu"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Định dạng đặc biệt cho dữ liệu đã cho."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Ngưỡng CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Áp dụng CDEF này trước khi trả lại dữ liệu."
 
 #: thold.php
 msgid "Percent Data Source"

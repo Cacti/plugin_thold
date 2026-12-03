@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Bulgarian <https://translate.cacti.net/projects/cacti/thold/bg/>\nLanguage: bg-BG\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Bulgarian <https://translate.cacti.net/projects/cacti/thold/bg/>\n"
+"Language: bg-BG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Данните за импортиране на шаблон за пра
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Идентификационният номер на шаблона за прага не е зададен, докато се опитва да създаде графика и праг."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Времеви обхват на графиката"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Крайният час на графиката ще бъде зададен в момента на задействане.  Началният час на графиката ще бъде крайният час минус времевия интервал на графиката."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Опции за потвърждение"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Има три нива на потвърждение, които контролират начина, по който трябва да отговорите на условие за нарушаване на прага. Те са: <br><br><ul><li> <i>None Required</i> - Когато изберете тази опция, не се изисква потвърждение за нарушение на Прага. </li><li> <i>Нулиране на потвърждението</i> - с тази опция, след като потвърдите прага, няма да получавате известия, докато е нарушен. </li><li> <i>Постоянно потвърждаване</i> - При тази опция, дори след като Прагът се върне към нормалното, трябва да потвърдите прага и да предоставите незадължително операторско съобщение. </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Не е задължително"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Известие с възможност за временно спиране"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Постоянно признание"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Праг CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Приложете този CDEF преди да върнете данните."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2688,14 +2736,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Моля, изберете Цвят за Графика HRULE за Праговете на предупрежденията. Изберете „Няма“ за Не HRULE. Забележка: Тази функция се поддържа за типове манипулиране на данни „Точна стойност“ и „Процент“ само в този момент."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Времеви обхват на графиката"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Крайният час на графиката ще бъде зададен в момента на задействане.  Началният час на графиката ще бъде крайният час минус времевия интервал на графиката."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Пропускане на мащабирането на HRULEs"
 
@@ -2718,26 +2758,6 @@ msgstr "Деактивиране на имейла за възстановява
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Ако това е отметнато, Прагът няма да изпрати сигнал, когато Прагът се върне към нормалното състояние."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Опции за потвърждение"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Има три нива на потвърждение, които контролират начина, по който трябва да отговорите на условие за нарушаване на прага. Те са: <br><br><ul><li> <i>None Required</i> - Когато изберете тази опция, не се изисква потвърждение за нарушение на Прага. </li><li> <i>Нулиране на потвърждението</i> - с тази опция, след като потвърдите прага, няма да получавате известия, докато е нарушен. </li><li> <i>Постоянно потвърждаване</i> - При тази опция, дори след като Прагът се върне към нормалното, трябва да потвърдите прага и да предоставите незадължително операторско съобщение. </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Не е задължително"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Известие с възможност за временно спиране"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Постоянно признание"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2905,14 +2925,6 @@ msgstr "Тип данни"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Специално форматиране за дадените данни."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Праг CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Приложете този CDEF преди да върнете данните."
 
 #: thold.php
 msgid "Percent Data Source"
