@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Korean <https://translate.cacti.net/projects/cacti/thold/ko/>\nLanguage: ko-KR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Korean <https://translate.cacti.net/projects/cacti/thold/ko/>\n"
+"Language: ko-KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "임계값 템플릿 가져오기 데이터가 XML 데이터로 확인되
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "임계값 템플릿을 가져오는 동안 임계값 템플릿 가져오기 데이터가 올바르지 않았습니다."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "그래프 템플릿"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "그래프 종료 시간은 트리거 시점으로 설정됩니다. 그래프 시작 시간은 종료 시간에서 그래프 기간을 뺀 값입니다."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "수신 확인 옵션"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "임계 값 위반 조건에 응답해야하는 방법을 제어하는 세 가지 승인 수준이 있습니다. 그들은: <br><br><ul><li> <i>없음 필수</i> -이 옵션을 선택하면 임계 값 위반에 대해 확인 응답이 필요하지 않습니다. </li><li> <i>Reset Acknowledgement (수신 확인 재설정)</i> -이 옵션을 사용하면 임계 값을 확인하면 더 이상 알림이 수신되지 않습니다. </li><li> <i>Persistent Acknowledgement</i> -이 옵션을 사용하면 Threshold가 정상으로 돌아온 후에도 Threshold를 확인하고 선택적 Operator Message를 제공해야합니다. </li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "필요 없음"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "일시 중지 가능한 알림"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "지속적 확인"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "임계 값 CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "데이터를 반환하기 전에이 CDEF를 적용하십시오."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2686,14 +2734,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "경고 임계 값에 대한 그래프 HRULE의 색상을 선택하십시오. HRULE 없음에 대해 '없음'을 선택하십시오. 참고 :이 기능은 현재 데이터 조작 유형 '정확한 값'과 '백분율'에서만 지원됩니다."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "그래프 템플릿"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "그래프 종료 시간은 트리거 시점으로 설정됩니다. 그래프 시작 시간은 종료 시간에서 그래프 기간을 뺀 값입니다."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "HRULE에서 크기 조정 건너뛰기"
 
@@ -2716,26 +2756,6 @@ msgstr "복원 전자 메일 사용 안 함"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "이 옵션을 선택하면 임계 값이 정상 상태로 돌아 왔을 때 임계 값은 경고를 보내지 않습니다."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "수신 확인 옵션"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "임계 값 위반 조건에 응답해야하는 방법을 제어하는 세 가지 승인 수준이 있습니다. 그들은: <br><br><ul><li> <i>없음 필수</i> -이 옵션을 선택하면 임계 값 위반에 대해 확인 응답이 필요하지 않습니다. </li><li> <i>Reset Acknowledgement (수신 확인 재설정)</i> -이 옵션을 사용하면 임계 값을 확인하면 더 이상 알림이 수신되지 않습니다. </li><li> <i>Persistent Acknowledgement</i> -이 옵션을 사용하면 Threshold가 정상으로 돌아온 후에도 Threshold를 확인하고 선택적 Operator Message를 제공해야합니다. </li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "필요 없음"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "일시 중지 가능한 알림"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "지속적 확인"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2903,14 +2923,6 @@ msgstr "데이터 유형"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "주어진 데이터에 대한 특수 서식."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "임계 값 CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "데이터를 반환하기 전에이 CDEF를 적용하십시오."
 
 #: thold.php
 msgid "Percent Data Source"
