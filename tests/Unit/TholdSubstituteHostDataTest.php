@@ -149,6 +149,17 @@ final class TholdSubstituteHostDataTest extends TestCase {
 	}
 
 	/**
+	 * Without a data source there is nothing to look up, so the text comes
+	 * back as given rather than as null.
+	 *
+	 * @return void
+	 */
+	public function testNoLocalDataIdReturnsTheTextUnchanged(): void {
+		$this->assertSame('alert |custom_snmp_community|', thold_substitute_custom_data('alert |custom_snmp_community|', '|', '|', ''));
+		$this->assertCount(0, CactiStubs::callsTo('db_fetch_assoc'));
+	}
+
+	/**
 	 * A |custom_ token with no closing escape is left as typed. The scan used
 	 * to restart from offset 0 when the closing escape was missing, so it found
 	 * the same token forever and the poller ran out of memory.

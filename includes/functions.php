@@ -1939,7 +1939,7 @@ function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data
 	if (is_array($local_data_id)) {
 		$local_data_ids = $local_data_id;
 	} elseif ($local_data_id == '') {
-		return;
+		return $string;
 	} else {
 		$local_data_ids = [$local_data_id];
 	}
