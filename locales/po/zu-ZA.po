@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Zulu\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Umkhawulo Odaliwe: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Uhlobo Lomkhawulo Olungaziwa!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Kufanele ucacise noma 'Umkhawulo Omkhulu Wesixwayiso Esiphuthumayo' noma 'Umkhawulo Omncane Wesixwayiso Esiphuthumayo' noma kokubili!"
 
@@ -683,10 +687,6 @@ msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isexwayiso kumele sibe sincane n
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphansi' mncane kuno-'Umkhawulo Wesaziso Esiphansi'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Uhlobo Lomkhawulo Olungaziwa!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Idatha yokungenisa Isifanekiso Somkhawulo ayitholakalanga njengedatha ye
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Idatha yokungenisa Isifanekiso Somkhawulo ibingalungile ngenkathi kungeniswa Isifanekiso Somkhawulo."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Ububanzi Besikhathi Segrafu"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Isikhathi Sokuphela Kwegrafu sizosethwa ngesikhathi sokuvula.  Isikhathi Sokuqala Kwegrafu sizoba Isikhathi Sokuphela kususwe Isikhathi Segrafu."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Izinketho Zokuqinisekisa"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Kunamazinga amathathu Okuvuma alawula indlela okumele uphendule ngayo esimweni sokwephulwa Komkhawulo. Yilawa:<br><br><ul><li><i>Akukho Okudingekayo</i> - Uma ukhetha le nketho, akukho Ukuvuma okudingekayo ekwephulweni Komkhawulo.</li><li><i>Isaziso Esingamiswa Okwesikhashana</i> - Ngale nketho, uma usuke Wavuma noma Wamisa Okwesikhashana Izaziso kuMkhawulo, ngeke usazithola izaziso ngesikhathi usaphuliwe. Ungakwazi kamuva, ukuthi Uqhubeke Nezaziso ngesikhathi usaphuliwe.</li><li><i>Ukuvuma Okuphikelelayo</i> - Ngale nketho, ngisho nangemva kokuba Umkhawulo usubuyele esimweni esijwayelekile, kumele Uvume Umkhawulo futhi unikeze Umlayezo Womsebenzisi ongenza ukhethe ukuwufaka.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Akukho Okudingekayo"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Isaziso Esimisekayo Okwesikhashana"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Ukuvuma Okuhlala Njalo"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "I-CDEF Yomkhawulo"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Sebenzisa le CDEF ngaphambi kokubuyisa idatha."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2699,14 +2735,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Sicela ukhethe Umbala we-HRULE Yegrafu wemikhawulo ye-Alamu. Khetha u-'Akukho' ukuze kungabi na-HRULE. Qaphela: Lesi sici sisekelwa ezinhlotsheni Zokuphathwa Kwedatha zika-'Inani Eliqondile' kanye no-'Iphesenti' kuphela ngalesi sikhathi."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Ububanzi Besikhathi Segrafu"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Isikhathi Sokuphela Kwegrafu sizosethwa ngesikhathi sokuvula.  Isikhathi Sokuqala Kwegrafu sizoba Isikhathi Sokuphela kususwe Isikhathi Segrafu."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Yeqa Ukulinganisa kuma-HRULE"
 
@@ -2729,26 +2757,6 @@ msgstr "Khubaza I-imeyili Yokubuyisela"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Uma lokhu kukhethiwe, Umkhawulo ngeke uthumele isexwayiso esiphuthumayo lapho Umkhawulo ubuyele esimweni esijwayelekile."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Izinketho Zokuqinisekisa"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Kunamazinga amathathu Okuvuma alawula indlela okumele uphendule ngayo esimweni sokwephulwa Komkhawulo. Yilawa:<br><br><ul><li><i>Akukho Okudingekayo</i> - Uma ukhetha le nketho, akukho Ukuvuma okudingekayo ekwephulweni Komkhawulo.</li><li><i>Isaziso Esingamiswa Okwesikhashana</i> - Ngale nketho, uma usuke Wavuma noma Wamisa Okwesikhashana Izaziso kuMkhawulo, ngeke usazithola izaziso ngesikhathi usaphuliwe. Ungakwazi kamuva, ukuthi Uqhubeke Nezaziso ngesikhathi usaphuliwe.</li><li><i>Ukuvuma Okuphikelelayo</i> - Ngale nketho, ngisho nangemva kokuba Umkhawulo usubuyele esimweni esijwayelekile, kumele Uvume Umkhawulo futhi unikeze Umlayezo Womsebenzisi ongenza ukhethe ukuwufaka.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Akukho Okudingekayo"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Isaziso Esimisekayo Okwesikhashana"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Ukuvuma Okuhlala Njalo"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2916,14 +2924,6 @@ msgstr "Uhlobo Lwedatha"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Ukufometha okukhethekile kwedatha enikeziwe."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "I-CDEF Yomkhawulo"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Sebenzisa le CDEF ngaphambi kokubuyisa idatha."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3713,4 +3713,3 @@ msgstr "QAPHELA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "IPHUTHA:"
-
