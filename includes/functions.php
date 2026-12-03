@@ -114,13 +114,9 @@ function get_time_since_last_event($thold) {
 	switch($thold['thold_alert']) {
 		case '0':
 			return get_daysfromtime($thold['instate']);
-
-			break;
 		case '1':
 		case '2':
 			return get_daysfromtime($thold['instate']);
-
-			break;
 		default:
 			return __('Never', 'thold');
 	}
@@ -2593,16 +2589,10 @@ function plugin_thold_duration_convert($rra, $data, $type, $field = 'local_data_
 	switch ($type) {
 		case 'repeat':
 			return (isset($repeatarray[$data]) ? $repeatarray[$data] : $data);
-
-			break;
 		case 'alert':
 			return (isset($alertarray[$data]) ? $alertarray[$data] : $data);
-
-			break;
 		case 'time':
 			return (isset($timearray[$data]) ? $timearray[$data] : $data);
-
-			break;
 	}
 
 	return $data;
@@ -6236,8 +6226,6 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
 					cacti_log('WARNING: Issues with CDEF property: ' . $cdef['value'] . ', CDEF ID: ' . $cdef['id'] . ', Returning Original Data: ' . $oldvalue, false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
 
 					return $oldvalue;
-
-					break;
 				}
 			} elseif ($cdef['type'] == 6) {
 				if ($cdef['value'] != '') {
@@ -6303,8 +6291,6 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
 				cacti_log('Unknown RPN type: ' . $cdef_array[$cursor]['type'], false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
 
 				return ($oldvalue);
-
-				break;
 		}
 
 		$cursor++;
@@ -6353,16 +6339,10 @@ function thold_rpn($x, $y, $z, $local_data_id = 0) {
 	switch ($z) {
 		case 1:
 			return $x + $y;
-
-			break;
 		case 2:
 			return $x - $y;
-
-			break;
 		case 3:
 			return $x * $y;
-
-			break;
 		case 4:
 			if ($y == 0) {
 				cacti_log("WARNING: Erroneous CDEF logic, division by zero. Data ID $local_data_id", false, 'THOLD');
@@ -6371,8 +6351,6 @@ function thold_rpn($x, $y, $z, $local_data_id = 0) {
 			}
 
 			return $x / $y;
-
-			break;
 		case 5:
 			if ((int) $y == 0) {
 				cacti_log("WARNING: Erroneous CDEF logic, modulo by zero. Data ID $local_data_id", false, 'THOLD');
@@ -6381,8 +6359,6 @@ function thold_rpn($x, $y, $z, $local_data_id = 0) {
 			}
 
 			return $x % $y;
-
-			break;
 	}
 
 	return '';
@@ -6879,25 +6855,17 @@ function get_bl_type($type, $cf) {
 		case '4':
 		case '6':
 			return str_replace(['Deviation', 'Absolute'], ['Dev', 'Abs'], $bl_types[$type]);
-
-			break;
 		case '1':
 			return __('%% Dev [TIP:%s]', $cf, 'thold');
-
-			break;
 		case '3':
 			return __('Abs Val [TIP:%s]', $cf, 'thold');
-
-			break;
 		case '5':
 			return __('%% Dev [AOT:%s]', $cf, 'thold');
-
-			break;
 		case '7':
 			return __('Abs Val [AOT:%s]', $cf, 'thold');
-
-			break;
 	}
+
+	return '';
 }
 
 /**

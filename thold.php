@@ -753,7 +753,7 @@ function list_tholds() {
 	?>
 						</select>
 					</td>
-					<?php print html_host_filter(get_request_var('host_id')); ?>
+					<?php html_host_filter(get_request_var('host_id')); ?>
 					<td>
 						<input type='submit' id='refresh' value='<?php print __esc('Go', 'thold'); ?>' title='<?php print __esc('Apply Filters', 'thold'); ?>'>
 					</td>
@@ -1371,9 +1371,6 @@ function thold_edit() {
 	?>
 	<tr>
 		<td class='textArea' style='vertical-align:text-top;padding:5px;'>
-			<?php if (isset($banner)) {
-				print $banner . '<br><br>';
-			} ?>
 			<?php print $template_edit; ?>
 			<br>
 			<br>

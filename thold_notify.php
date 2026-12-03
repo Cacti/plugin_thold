@@ -129,8 +129,6 @@ function sig_handler($signo) {
 			thold_notification_shutdown();
 
 			exit;
-
-			break;
 		default:
 			// ignore all other signals
 	}

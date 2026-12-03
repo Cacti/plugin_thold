@@ -56,8 +56,6 @@ switch (get_request_var('action')) {
 
 		header('Location: notify_queue.php');
 		exit();
-
-		break;
 	case 'resume':
 		$user = get_username($_SESSION['sess_user_id']);
 
@@ -70,8 +68,6 @@ switch (get_request_var('action')) {
 
 		header('Location: notify_queue.php');
 		exit();
-
-		break;
 	case 'purge':
 		$user = get_username($_SESSION['sess_user_id']);
 
@@ -85,8 +81,6 @@ switch (get_request_var('action')) {
 
 		header('Location: notify_queue.php');
 		exit();
-
-		break;
 	default:
 		top_header();
 
