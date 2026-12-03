@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Malagasy\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Fetra noforonina: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Karazana Fetra tsy fantatra!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Tsy maintsy mamaritra ny 'Fetra Fanairana Ambony' na 'Fetra Fanairana Ambany' na izy roa ianao!"
 
@@ -683,10 +687,6 @@ msgstr "Fetra tsy azo atao: Ny Isan'ny Fandrisihana Fampitandremana dia tsy main
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Fetra tsy azo atao: 'Fetra Fampitandremana Ambany' kely noho ny 'Fetra Fanairana Ambany'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Karazana Fetra tsy fantatra!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Tsy hita ho angona XML ny angona fampidirana Modely Fetra."
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Tsy marina ny angona fampidirana Modely Fetra nandritra ny fampidirana ny Modely Fetra."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Elanelam-potoanan'ny kisary"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Ny ora fiafaran'ny Kisary dia hapetraka amin'ny fotoana fipoahan'ny fetra. Ny ora fanombohan'ny Kisary dia ny ora fiafarana analana ny elanelam-potoanan'ny Kisary."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Safidy fankatoavana"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Misy ambaratonga Fanekena telo izay mifehy ny fomba tsy maintsy hamalianao ny fihoarana Fetra. Ireto avy izy ireo:<br><br><ul><li><i>Tsy Ilaina</i> - Rehefa misafidy ity safidy ity ianao dia tsy ilaina ny Fanekena rehefa misy fihoarana Fetra.</li><li><i>Fampahafantarana Azo Ajanona</i> - Amin'ity safidy ity, raha vao Manaiky na Manajanona ny Fampahafantarana amin'ny Fetra ianao dia tsy hahazo fampahafantarana intsony mandritra ny fihoarany. Azonao atao ny Mamerina ny Fampahafantarana avy eo mandritra ny fihoarany.</li><li><i>Fanekena Maharitra</i> - Amin'ity safidy ity, na dia efa niverina amin'ny laoniny aza ny Fetra, dia tsy maintsy Manaiky ny Fetra ianao ary manome Hafatry ny Mpandrindra raha tiana.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Tsy misy ilaina"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Fampandrenesana azo aato"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Fankatoavana maharitra"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF Fetra"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Ampiharo ity CDEF ity alohan'ny hamerenana ny angona."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2699,14 +2735,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Misafidiana loko ho an'ny HRULE amin'ny Kisary ho an'ny Fetra fampandrenesana azafady.  Safidio ny 'Tsy misy' raha tsy hisy HRULE.  Fanamarihana: Ity endri-javatra ity dia tohana ho an'ny karazana fanodinana angona 'Sandany marina' sy 'Isan-jato' ihany amin'izao fotoana izao."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Elanelam-potoanan'ny kisary"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Ny ora fiafaran'ny Kisary dia hapetraka amin'ny fotoana fipoahan'ny fetra. Ny ora fanombohan'ny Kisary dia ny ora fiafarana analana ny elanelam-potoanan'ny Kisary."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Dingano ny fandrefesana ambaratonga amin'ny HRULEs"
 
@@ -2729,26 +2757,6 @@ msgstr "Ataovy tsy mavitrika ny mailaka famerenana amin'ny laoniny"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Raha voamarika ity, dia tsy handefa fanairana ny Fetra rehefa niverina amin'ny sata ara-dalàna ny Fetra."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Safidy fankatoavana"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Misy ambaratonga Fanekena telo izay mifehy ny fomba tsy maintsy hamalianao ny fihoarana Fetra. Ireto avy izy ireo:<br><br><ul><li><i>Tsy Ilaina</i> - Rehefa misafidy ity safidy ity ianao dia tsy ilaina ny Fanekena rehefa misy fihoarana Fetra.</li><li><i>Fampahafantarana Azo Ajanona</i> - Amin'ity safidy ity, raha vao Manaiky na Manajanona ny Fampahafantarana amin'ny Fetra ianao dia tsy hahazo fampahafantarana intsony mandritra ny fihoarany. Azonao atao ny Mamerina ny Fampahafantarana avy eo mandritra ny fihoarany.</li><li><i>Fanekena Maharitra</i> - Amin'ity safidy ity, na dia efa niverina amin'ny laoniny aza ny Fetra, dia tsy maintsy Manaiky ny Fetra ianao ary manome Hafatry ny Mpandrindra raha tiana.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Tsy misy ilaina"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Fampandrenesana azo aato"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Fankatoavana maharitra"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2916,14 +2924,6 @@ msgstr "Karazan'angona"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Fandrafetana manokana ho an'ny angona nomena."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF Fetra"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Ampiharo ity CDEF ity alohan'ny hamerenana ny angona."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3713,4 +3713,3 @@ msgstr "FANAMARIHANA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "HADISOANA:"
-
