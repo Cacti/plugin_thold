@@ -2363,6 +2363,7 @@ function thold_get_thold_notification_format_file($thold_id, $notify_list) {
  */
 function thold_get_device_notification_format_file($host_id, $notify_list) {
 	$device_format_file = '';
+	$notify_format_file = '';
 
 	if ($notify_list > 0) {
 		$notify_format_file = db_fetch_cell_prepared('SELECT format_file
@@ -6708,7 +6709,9 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 	$blt_low  = '';
 	$blt_high = '';
 
-	// setup for CF based deviations
+	// setup for CF based deviations; an unset CF leaves no reference value
+	$ref_value = '';
+
 	switch($thold_data['bl_cf']) {
 		case 'AVG':
 			$ref_value = $ref_value_avg;
@@ -8349,6 +8352,9 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
 
 	$subject = trim($subject);
 	$message = thold_str_replace('<SUBJECT>', $subject, $message);
+
+	// A caller-supplied sender has no display name.
+	$from_name = '';
 
 	if ($from_email == '') {
 		$from_email = read_config_option('thold_from_email');
@@ -11169,6 +11175,7 @@ function thold_template_import($xml_data) {
 			foreach ($xml_array as $template => $contents) {
 				$error = false;
 				$save  = [];
+				$tname = '';
 
 				if (cacti_sizeof($contents)) {
 					foreach ($contents as $name => $value) {

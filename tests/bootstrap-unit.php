@@ -508,6 +508,35 @@ if (!function_exists('sql_save')) {
 	}
 }
 
+if (!function_exists('db_column_exists')) {
+	/**
+	 * @param string $table
+	 * @param string $column
+	 * @param bool   $log
+	 * @param mixed  $db_conn
+	 *
+	 * @return bool
+	 */
+	function db_column_exists($table, $column, $log = true, $db_conn = false) {
+		CactiStubs::record('db_column_exists', $table, [$column]);
+
+		return CactiStubs::nextReturn('db_column_exists', true);
+	}
+}
+
+if (!function_exists('xml2array')) {
+	/**
+	 * @param string $data
+	 *
+	 * @return mixed
+	 */
+	function xml2array($data) {
+		CactiStubs::record('xml2array', (string) $data);
+
+		return CactiStubs::nextReturn('xml2array', []);
+	}
+}
+
 if (!function_exists('db_affected_rows')) {
 	function db_affected_rows($db_conn = false) {
 		return CactiStubs::nextReturn('db_affected_rows', 1);
@@ -545,6 +574,7 @@ if (!function_exists('get_selected_theme')) {
 if (!function_exists('mailer')) {
 	function mailer($from, $to, $cc = '', $bcc = '', $replyto = '', $subject = '', $body = '', $body_text = '', $attachments = null, $headers = [], $html = true) {
 		CactiStubs::$mail[] = [
+			'from'    => $from,
 			'to'      => is_array($to) ? implode(',', $to) : (string) $to,
 			'bcc'     => is_array($bcc) ? implode(',', $bcc) : (string) $bcc,
 			'subject' => (string) $subject,

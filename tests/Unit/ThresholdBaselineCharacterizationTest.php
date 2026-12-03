@@ -119,6 +119,24 @@ final class ThresholdBaselineCharacterizationTest extends TestCase {
 	}
 
 	/**
+	 * A CF deviation type with no consolidation function set has no reference
+	 * value, so there is no band to breach. That used to read an undefined
+	 * variable.
+	 *
+	 * @return void
+	 */
+	public function testCfDeviationWithoutAConsolidationFunctionEmitsNothing(): void {
+		$outcome = $this->baseline([
+			'bl_type'  => 1,
+			'bl_cf'    => '',
+			'lastread' => 500,
+		])->poll();
+
+		$this->assertSame(0, $outcome->thold['bl_alert']);
+		$this->assertTrue($outcome->isSilent());
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testBreachBelowTheTriggerDoesNotNotify(): void {
