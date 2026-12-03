@@ -93,8 +93,16 @@ switch(get_request_var('action')) {
 
 		break;
 	case 'save':
-		$id = save_thold();
-		header('Location: thold.php?action=edit&id=' . $id . '&header=false');
+		$return_url = null;
+		$id         = save_thold($return_url);
+
+		if ($return_url !== null) {
+			header('Location: ' . $return_url);
+		} elseif ($id === false) {
+			header('Location: thold.php?header=false');
+		} else {
+			header('Location: thold.php?action=edit&id=' . $id . '&header=false');
+		}
 
 		break;
 	case 'autocreate':

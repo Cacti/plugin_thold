@@ -4,6 +4,7 @@ Documentation update (unreleased): Refresh README release/source compatibility,
 installation guidance and source-checked behavior.
 
 --- develop ---
+* issue#691: Validate a new threshold's values before its first save, so one created from Console > Data Sources can no longer be saved with impossible or missing limits; only the non-templated wizard's empty first save skips validation. A rejected save now returns to the edit form with its data source instead of a blank page
 * issue#882: Replace triple percent (`%%%`) format specifiers with `%%` in `includes/arrays.php`, `includes/functions.php`, and `setup.php` so PHP 8 `sprintf()` and `msgfmt --check-format` handle percent signs cleanly, and refresh `locales/po/cacti.pot`; also fold the four alert/warning percentage HRULE blocks in `setup.php` into one loop with no behavior change, to keep new-code duplication under the project's quality gate; remove orphan `locales/LC_MESSAGES/ka.mo` and `locales/LC_MESSAGES/uk.mo`
 * dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
 * security: Escape the data template name in the Associated Thresholds Template filter, and skip data sources whose RRD file name contains whitespace or quote characters instead of passing the path to rrdtool

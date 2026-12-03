@@ -7053,9 +7053,12 @@ function thold_raw_to_display($number) {
  *
  * @global array $banner Used by the underlying save/validation helpers for form messaging.
  *
- * @return int The saved threshold's id.
+ * @param string|null $return_url Set, when the submitted values fail validation, to the edit
+ *   form the caller should send the browser back to.
+ *
+ * @return int|false The saved threshold's id, or false when nothing was saved.
  */
-function save_thold() {
+function save_thold(&$return_url = null) {
 	global $banner;
 
 	$data_query_id     = get_filter_request_var('data_query_id');
@@ -7560,9 +7563,10 @@ function save_thold() {
 
 	$save = api_plugin_hook_function('thold_edit_save_thold', $save);
 
-	if (!thold_validate_save($save, 'thold')) {
-		header('Location: thold.php?action=edit&header=false&id=' . ($save['id'] > 0 ? $save['id'] : ''));
-		exit;
+	if (!thold_validate_save($save, 'thold', thold_request_is_value_free())) {
+		$return_url = thold_edit_url($save);
+
+		return false;
 	}
 
 	$id = sql_save($save , 'thold_data');
@@ -7735,11 +7739,13 @@ function thold_save_threshold_contacts($id, $contacts) {
  *
  * @param array $save The submitted threshold/template data to validate.
  * @param string $type Which entity is being validated: 'thold_template' or 'thold'.
+ * @param bool $skip_new Let a new threshold (empty id) through unvalidated. Only for the
+ *   wizard's empty first save, which carries no values of the user's.
  *
- * @return bool True when valid (or when validation is skipped for a not-yet-created threshold);
+ * @return bool True when valid (or when validation is skipped for a new threshold);
  *   false when one or more rules failed.
  */
-function thold_validate_save($save, $type = 'thold_template') {
+function thold_validate_save($save, $type = 'thold_template', $skip_new = false) {
 	/**
 	 * Type Types:
 	 * 0 - Hi / Low
@@ -7749,12 +7755,20 @@ function thold_validate_save($save, $type = 'thold_template') {
 	$banner = '';
 
 	/**
-	 * Only validate thresholds once they are created
-	 * This is required due to the wizard control on the
-	 * Thold page.
+	 * The non-templated wizard's 'Create' step posts only the device, graph
+	 * and data source, saves an empty threshold, and then opens it in the
+	 * edit form, so that first save carries no values to validate. Every
+	 * other new threshold, such as one created from Console > Data Sources,
+	 * is validated like an edit (#691).
 	 */
-	if ($type == 'thold' && empty($save['id'])) {
+	if ($type == 'thold' && empty($save['id']) && $skip_new) {
 		return true;
+	}
+
+	if (!isset($save['thold_type']) || $save['thold_type'] === '') {
+		thold_raise_message(__('Unknown Threshold Type!', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
 	}
 
 	if ($save['thold_type'] == 0) {
@@ -7902,6 +7916,59 @@ function thold_validate_save($save, $type = 'thold_template') {
 	}
 
 	return true;
+}
+
+/**
+ * thold_request_is_value_free - whether a threshold save request carries no threshold values.
+ *
+ * The non-templated wizard's 'Create' step posts only the device, graph and data source.
+ * Any request that submits a threshold type or a limit, trigger or baseline value came from
+ * the edit form (or was crafted) and must be validated, even when thold_type was dropped.
+ *
+ * @return bool True when none of the threshold value fields were submitted with a value.
+ */
+function thold_request_is_value_free() {
+	$fields = [
+		'thold_type',
+		'thold_hi', 'thold_low', 'thold_fail_trigger',
+		'thold_warning_hi', 'thold_warning_low', 'thold_warning_fail_trigger',
+		'time_hi', 'time_low', 'time_fail_trigger', 'time_fail_length',
+		'time_warning_hi', 'time_warning_low', 'time_warning_fail_trigger', 'time_warning_fail_length',
+		'bl_pct_up', 'bl_pct_down', 'bl_ref_time_range', 'bl_fail_trigger',
+	];
+
+	foreach ($fields as $field) {
+		if (isset_request_var($field) && trim((string) get_nfilter_request_var($field)) !== '') {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+/**
+ * thold_edit_url - the edit form a threshold save is sent back to when it fails validation.
+ *
+ * A saved threshold reopens by id. A new one has no id yet, so it reopens from the data
+ * source, graph and device it was being created for: thold_edit() needs all five to draw
+ * an empty form, and "&id=" alone gives a blank page.
+ *
+ * @param array $save The threshold save array that failed validation.
+ *
+ * @return string A thold.php URL relative to the plugin directory.
+ */
+function thold_edit_url($save) {
+	if (!empty($save['id'])) {
+		return 'thold.php?action=edit&header=false&id=' . (int) $save['id'];
+	}
+
+	$url = 'thold.php?action=edit&header=false';
+
+	foreach (['local_data_id', 'local_graph_id', 'host_id', 'data_template_id', 'data_template_rrd_id', 'thold_template_id'] as $column) {
+		$url .= '&' . $column . '=' . (isset($save[$column]) ? (int) $save[$column] : 0);
+	}
+
+	return $url;
 }
 
 // populate the save structure from a thold template
@@ -8225,7 +8292,7 @@ function autocreate($device_ids, $graph_ids = '', $graph_template_id = '', $thol
  * @param string &$message Appended with a created-threshold summary line on success.
  *
  * @return bool True when a new threshold was created; false when it already existed, the data
- *   source didn't match the template, or the save failed validation.
+ *   source didn't match the template, or the save failed.
  */
 function thold_create_from_template($local_data_id, $local_graph_id, $data_template_rrd_id, $template_or_id, &$message) {
 	if (is_array($template_or_id)) {
@@ -8288,11 +8355,11 @@ function thold_create_from_template($local_data_id, $local_graph_id, $data_templ
 
 			$save = api_plugin_hook_function('thold_edit_save_thold', $save);
 
-			if (!thold_validate_save($save, 'thold')) {
-				header('Location: thold.php?action=edit&header=false&id=' . ($save['id'] > 0 ? $save['id'] : ''));
-				exit;
-			}
-
+			/**
+			 * Not validated again here: the values come from the Threshold
+			 * Template, which was validated when it was saved, and this runs
+			 * from device automation and the CLI, where a redirect is useless.
+			 */
 			$id = sql_save($save, 'thold_data');
 
 			set_config_option('time_last_change_thold', time());
