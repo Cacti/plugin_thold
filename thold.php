@@ -1690,6 +1690,8 @@ function thold_edit() {
 		WHERE local_data_id = ?',
 		[$thold_data['local_data_id']]);
 
+	$dsname = [];
+
 	if (cacti_sizeof($dss)) {
 		foreach ($dss as $ds) {
 			$dsname[] = "<span class='deviceUp'>|ds:" . $ds['data_source_name'] . '|</span>';

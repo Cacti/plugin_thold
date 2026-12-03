@@ -1203,6 +1203,8 @@ function template_edit() {
 		AND local_data_id=0',
 		[$thold_data['data_template_id']]);
 
+	$dsname = [];
+
 	if (cacti_sizeof($dss)) {
 		foreach ($dss as $ds) {
 			$dsname[] = "<span style='color:blue;'>|ds:" . $ds['data_source_name'] . '|</span>';
