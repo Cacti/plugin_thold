@@ -2478,8 +2478,8 @@ function templates() {
 				case 2:					// time
 					$value_hi         = thold_format_number($template['time_hi'], 2, 1000);
 					$value_lo         = thold_format_number($template['time_low'], 2, 1000);
-					$value_warning_hi = thold_format_number($template['thold_warning_hi'], 2, 1000);
-					$value_warning_lo = thold_format_number($template['thold_warning_low'], 2, 1000);
+					$value_warning_hi = thold_format_number($template['time_warning_hi'], 2, 1000);
+					$value_warning_lo = thold_format_number($template['time_warning_low'], 2, 1000);
 					$value_trig       = $template['time_fail_trigger'];
 					$value_duration   = $template['time_fail_length'];
 
