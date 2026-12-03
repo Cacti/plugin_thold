@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: French (Senegal)\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Seuil créé : %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Type de seuil inconnu !"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Vous devez spécifier « Seuil d'alerte haut » ou « Seuil d'alerte bas », ou les deux !"
 
@@ -683,10 +687,6 @@ msgstr "Seuil impossible : le nombre de déclenchements d'avertissement doit êt
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Seuil impossible : 'Seuil d'avertissement bas' inférieur au 'Seuil d'alerte bas' !"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Type de seuil inconnu !"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Les données d'importation du modèle de seuil ne sont pas des données 
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Durée du graphique"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "L’heure de fin du graphique sera définie au moment du déclenchement.  L’heure de début du graphique sera l’heure de fin moins la durée du graphique."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Options d'accusé de réception"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Il existe trois niveaux d'acquittement qui contrôlent la manière dont vous devez répondre à un dépassement de Seuil. Ce sont :<br><br><ul><li><i>Aucun requis</i> - Lorsque vous sélectionnez cette option, aucun acquittement n'est requis pour un dépassement de Seuil.</li><li><i>Notification suspendable</i> - Avec cette option, une fois que vous acquittez ou suspendez les notifications sur le Seuil, vous ne recevrez plus de notifications tant qu'il est dépassé. Vous pouvez par la suite reprendre les notifications pendant qu'il est dépassé.</li><li><i>Acquittement persistant</i> - Avec cette option, même après le retour à la normale du Seuil, vous devez acquitter le Seuil et fournir un message d'opérateur facultatif.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Aucune recommandation requise"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Notifications SNMP"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Reconnaissance persistante"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Seuil CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Appliquer ce CDEF avant de renvoyer les données."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2699,14 +2735,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Veuillez choisir une couleur pour le graphique HRULE pour les seuils d'alerte.  Choisissez'Aucun' pour Non HRULE.  Remarque : Cette fonction n'est prise en charge que pour les types de manipulation de données'Valeur exacte' et'Pourcentage' pour le moment."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Durée du graphique"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "L’heure de fin du graphique sera définie au moment du déclenchement.  L’heure de début du graphique sera l’heure de fin moins la durée du graphique."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Ignorer la mise à l’échelle sur les RÈGLES"
 
@@ -2729,26 +2757,6 @@ msgstr "Désactiver le courriel de restauration"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Si cette case est cochée, Threshold n'enverra pas d'alerte lorsque le seuil sera redevenu normal."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Options d'accusé de réception"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Il existe trois niveaux d'acquittement qui contrôlent la manière dont vous devez répondre à un dépassement de Seuil. Ce sont :<br><br><ul><li><i>Aucun requis</i> - Lorsque vous sélectionnez cette option, aucun acquittement n'est requis pour un dépassement de Seuil.</li><li><i>Notification suspendable</i> - Avec cette option, une fois que vous acquittez ou suspendez les notifications sur le Seuil, vous ne recevrez plus de notifications tant qu'il est dépassé. Vous pouvez par la suite reprendre les notifications pendant qu'il est dépassé.</li><li><i>Acquittement persistant</i> - Avec cette option, même après le retour à la normale du Seuil, vous devez acquitter le Seuil et fournir un message d'opérateur facultatif.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Aucune recommandation requise"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Notifications SNMP"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Reconnaissance persistante"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2916,14 +2924,6 @@ msgstr "Type de donnés"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Formatage spécial pour les données données données."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Seuil CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Appliquer ce CDEF avant de renvoyer les données."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3713,4 +3713,3 @@ msgstr "NOTE :"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ERREUR :"
-
