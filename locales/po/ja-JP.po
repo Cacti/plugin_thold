@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Japanese <https://translate.cacti.net/projects/cacti/thold/ja/>\n"
@@ -634,6 +634,10 @@ msgid "Created Threshold: %s"
 msgstr "作成されたしきい値: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "未知のしきい値タイプ！"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "'High Alert Threshold'または 'Low Alert Threshold'、あるいはその両方を指定する必要があります！"
 
@@ -684,10 +688,6 @@ msgstr "不可能なしきい値：警告トリガー数はトリガー数以下
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "不可能なしきい値：「低警告しきい値」が「低アラートしきい値」より小さくなっています！"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "未知のしきい値タイプ！"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
