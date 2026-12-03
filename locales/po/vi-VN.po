@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/thold/vi/>\n"
@@ -634,6 +634,10 @@ msgid "Created Threshold: %s"
 msgstr "Đã tạo ngưỡng: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Loại ngưỡng không xác định!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Bạn phải chỉ định 'Ngưỡng cảnh báo cao' hoặc 'Ngưỡng cảnh báo thấp' hoặc cả hai!"
 
@@ -684,10 +688,6 @@ msgstr "Ngưỡng không hợp lệ: Số lần kích hoạt cảnh báo phải 
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Ngưỡng không hợp lệ: 'Ngưỡng cảnh báo thấp' nhỏ hơn 'Ngưỡng báo động thấp'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Loại ngưỡng không xác định!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
