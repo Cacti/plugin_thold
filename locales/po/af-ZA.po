@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Afrikaans\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Drempel geskep: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Onbekende drempeltipe!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Jy moet óf 'Hoë Alarmdrempel' óf 'Lae Alarmdrempel' óf beide spesifiseer!"
 
@@ -683,10 +687,6 @@ msgstr "Onmoontlike drempel: Die Waarskuwing-snellertelling moet minder as of ge
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Onmoontlike drempel: 'Lae Waarskuwingsdrempel' is kleiner as die 'Lae Alarmdrempel'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Onbekende drempeltipe!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Invoerdata vir drempelsjabloon is nie as XML-data gevind nie."
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Invoerdata vir drempelsjabloon was nie korrek tydens die invoer van die drempelsjabloon nie."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Grafiektydperk"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Die Grafiek-eindtyd sal gestel word op die tyd van snellering.  Die Grafiek-begintyd sal die eindtyd minus die Grafiek-tydspan wees."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Erkenningsopsies"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Daar is drie Erkenningsvlakke wat beheer hoe u op 'n Drempeloorskrydingstoestand moet reageer. Hulle is:<br><br><ul><li><i>Geen vereis nie</i> - Wanneer u hierdie opsie kies, word geen Erkenning vir 'n Drempeloorskryding vereis nie.</li><li><i>Opskortbare Kennisgewing</i> - Met hierdie opsie, sodra u Kennisgewings op die Drempel Erken of Opskort, sal u nie meer kennisgewings ontvang terwyl dit oorskry word nie. U kan daarna Kennisgewings Hervat terwyl dit oorskry word.</li><li><i>Volgehoue Erkenning</i> - Met hierdie opsie, selfs nadat die Drempel na normaal teruggekeer het, moet u die Drempel Erken en 'n opsionele Operateur-boodskap verskaf.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Geen nodig"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Opskortbare kennisgewing"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Volgehoue erkenning"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Drempel-CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Pas hierdie CDEF toe voordat die data teruggestuur word."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2699,14 +2735,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Kies asseblief 'n kleur vir die Grafiek-HRULE vir die alarmdrempels. Kies 'Geen' vir geen HRULE nie. Let wel: Hierdie kenmerk word tans slegs vir datamanipulasietipes 'Presiese waarde' en 'Persentasie' ondersteun."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Grafiektydperk"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Die Grafiek-eindtyd sal gestel word op die tyd van snellering.  Die Grafiek-begintyd sal die eindtyd minus die Grafiek-tydspan wees."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Slaan skalering op HRULEs oor"
 
@@ -2729,26 +2757,6 @@ msgstr "Deaktiveer herstel-e-pos"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Indien dit gemerk is, sal Drempel nie 'n alarm stuur wanneer die Drempel na normale status teruggekeer het nie."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Erkenningsopsies"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Daar is drie Erkenningsvlakke wat beheer hoe u op 'n Drempeloorskrydingstoestand moet reageer. Hulle is:<br><br><ul><li><i>Geen vereis nie</i> - Wanneer u hierdie opsie kies, word geen Erkenning vir 'n Drempeloorskryding vereis nie.</li><li><i>Opskortbare Kennisgewing</i> - Met hierdie opsie, sodra u Kennisgewings op die Drempel Erken of Opskort, sal u nie meer kennisgewings ontvang terwyl dit oorskry word nie. U kan daarna Kennisgewings Hervat terwyl dit oorskry word.</li><li><i>Volgehoue Erkenning</i> - Met hierdie opsie, selfs nadat die Drempel na normaal teruggekeer het, moet u die Drempel Erken en 'n opsionele Operateur-boodskap verskaf.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Geen nodig"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Opskortbare kennisgewing"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Volgehoue erkenning"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2916,14 +2924,6 @@ msgstr "Datatipe"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Spesiale formatering vir die gegewe data."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Drempel-CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Pas hierdie CDEF toe voordat die data teruggestuur word."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3713,4 +3713,3 @@ msgstr "LET WEL:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "FOUT:"
-
