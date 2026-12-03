@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hindi <https://translate.cacti.net/projects/cacti/thold/hi/>\n"
@@ -634,6 +634,10 @@ msgid "Created Threshold: %s"
 msgstr "बनाया गया सीमा: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "अज्ञात थ्रेशोल्ड प्रकार!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "आपको या तो 'उच्च अलर्ट थ्रेशोल्ड' या 'निम्न अलर्ट थ्रेशोल्ड' या दोनों को निर्दिष्ट करना होगा!"
 
@@ -684,10 +688,6 @@ msgstr "असंभव थ्रेशोल्ड: चेतावनी ट�
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "असंभव थ्रेशोल्ड: 'निम्न चेतावनी थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "अज्ञात थ्रेशोल्ड प्रकार!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
