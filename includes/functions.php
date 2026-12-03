@@ -1955,6 +1955,12 @@ function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data
 
 		if ($start_pos !== false) {
 			$cur_pos    = strpos($string, $r_escape, $start_pos + 1);
+
+			// An unterminated token: a false offset would restart the scan at 0 forever.
+			if ($cur_pos === false) {
+				break;
+			}
+
 			$cfield     = substr($string, $start_pos, $cur_pos - $start_pos + 1);
 			$cfield     = trim(str_replace($match, '', $cfield), " \n\r\t$r_escape");
 			$matches[]  = $cfield;
