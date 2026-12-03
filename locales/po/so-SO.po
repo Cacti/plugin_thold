@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Somali\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Xadka la abuuray: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Nooca Xadka Aan La Aqoon!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Waa inaad cayimtaa midkood 'Xadka Qaylo-dhaanta Sare' ama 'Xadka Qaylo-dhaanta Hoose' ama labadaba!"
 
@@ -683,10 +687,6 @@ msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Digniinta waa in ay ka yar t
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Hoose' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Nooca Xadka Aan La Aqoon!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Xogta soo dejinta Qaab-dhismeedka Xadka looma helin inay tahay xog XML a
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Xogta soo dejinta Qaab-dhismeedka Xadka sax ma ahayn intii lagu guda jiray soo dejinta Qaab-dhismeedka Xadka."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Muddada Garaafka"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Waqtiga Dhammaadka Garaafka waxaa la dejin doonaa waqtiga kicinta.  Waqtiga Bilowga Garaafka wuxuu noqon doonaa Waqtiga Dhammaadka oo laga jaray Muddada Garaafka."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Ikhtiyaarrada Qirashada"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Waxaa jira saddex heer oo Qirasho ah kuwaas oo xakameeya sida ay tahay inaad uga jawaabto xaaladda jabinta Xadka. Waxay kala yihiin:<br><br><ul><li><i>Looma Baahna</i> - Marka aad doorato ikhtiyaarkan, looma baahna wax Qirasho ah marka Xadka la jabiyo.</li><li><i>Ogeysiis La Hakin Karo</i> - Ikhtiyaarkan, marka aad Qirato ama Hakiso Ogeysiisyada Xadka, mar dambe heli maysid ogeysiisyo inta uu jaban yahay. Waxaad dib u bilaabi kartaa Ogeysiisyada inta uu jaban yahay.</li><li><i>Qirasho Joogto Ah</i> - Ikhtiyaarkan, xitaa ka dib marka Xadka uu ku soo noqdo xaaladda caadiga ah, waa inaad Qirataa Xadka oo aad bixisaa Fariin Hawlwadeen oo ikhtiyaari ah.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Midna Looma Baahna"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Ogeysiis la Hakin Karo"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Aqoonsi Joogto ah"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF-ka Xadka"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Dabbaq CDEF-kan ka hor inta aanad soo celin xogta."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2699,14 +2735,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Fadlan u dooro Midab HRULE-ka Garaafka ee Xadka Qaylo-dhaanta.  Dooro 'Waxba' haddii aadan rabin HRULE.  Fiiro gaar ah: Astaantan waxaa lagu taageeraa noocyada Maamulka Xogta ee 'Qiimaha Saxda ah' iyo 'Boqolleyda' oo keliya waqtigan."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Muddada Garaafka"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Waqtiga Dhammaadka Garaafka waxaa la dejin doonaa waqtiga kicinta.  Waqtiga Bilowga Garaafka wuxuu noqon doonaa Waqtiga Dhammaadka oo laga jaray Muddada Garaafka."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Ka bood cabbiridda HRULEs"
 
@@ -2729,26 +2757,6 @@ msgstr "Jooji Iimaylka Soo-celinta"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Haddii tan la calaamadeeyo, Xadka ma diri doono qaylo-dhaan marka Xadku ku soo noqdo Xaaladda caadiga ah."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Ikhtiyaarrada Qirashada"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Waxaa jira saddex heer oo Qirasho ah kuwaas oo xakameeya sida ay tahay inaad uga jawaabto xaaladda jabinta Xadka. Waxay kala yihiin:<br><br><ul><li><i>Looma Baahna</i> - Marka aad doorato ikhtiyaarkan, looma baahna wax Qirasho ah marka Xadka la jabiyo.</li><li><i>Ogeysiis La Hakin Karo</i> - Ikhtiyaarkan, marka aad Qirato ama Hakiso Ogeysiisyada Xadka, mar dambe heli maysid ogeysiisyo inta uu jaban yahay. Waxaad dib u bilaabi kartaa Ogeysiisyada inta uu jaban yahay.</li><li><i>Qirasho Joogto Ah</i> - Ikhtiyaarkan, xitaa ka dib marka Xadka uu ku soo noqdo xaaladda caadiga ah, waa inaad Qirataa Xadka oo aad bixisaa Fariin Hawlwadeen oo ikhtiyaari ah.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Midna Looma Baahna"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Ogeysiis la Hakin Karo"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Aqoonsi Joogto ah"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2916,14 +2924,6 @@ msgstr "Nooca Xogta"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Qaabayn gaar ah oo loogu talagalay xogta la bixiyay."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF-ka Xadka"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Dabbaq CDEF-kan ka hor inta aanad soo celin xogta."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3713,4 +3713,3 @@ msgstr "FIIRO GAAR AH:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "KHALAD:"
-
