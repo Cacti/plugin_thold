@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.cacti.net/projects/cacti/thold/zh_Hant/>\n"
@@ -634,6 +634,10 @@ msgid "Created Threshold: %s"
 msgstr "已建立閾值：%s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "未知的閾值類型！"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "您必須指定“高警報閾值”或“低警報閾值”或兩者！"
 
@@ -684,10 +688,6 @@ msgstr "不可能的閾值：警告觸發計數必須小於或等於觸發計數
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "不可能的閾值：'低警告閾值' 小於 '低警報閾值'！"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "未知的閾值類型！"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
