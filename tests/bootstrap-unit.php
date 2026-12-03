@@ -703,9 +703,13 @@ if (!function_exists('rrdtool_function_interface_speed')) {
 	}
 }
 
-// Cacti's lib/functions.php sanitize_uri() strips these characters from a URI.
+// Cacti's lib/functions.php sanitize_uri() URL-decodes an encoded URI, then strips these characters.
 if (!function_exists('sanitize_uri')) {
 	function sanitize_uri($uri) {
+		if ($uri != urldecode($uri)) {
+			$uri = urldecode($uri);
+		}
+
 		return str_replace(['^', '$', '<', '>', '`', "'", '"', '[', ']', '{', '}', ';', '!', '\\', "\0", "\r", "\n"], '', $uri);
 	}
 }

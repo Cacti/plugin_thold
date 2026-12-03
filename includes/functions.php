@@ -8984,6 +8984,11 @@ function thold_safe_redirect_target($url, $fallback) {
 		return $fallback;
 	}
 
+	// Browsers drop tabs and other control characters inside a URL, so "/\t/host" would become "//host".
+	if (preg_match('/[\x00-\x1f\x7f]/', $url)) {
+		return $fallback;
+	}
+
 	$parts = parse_url($url);
 
 	if ($parts === false) {

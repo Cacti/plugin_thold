@@ -52,6 +52,10 @@ final class SafeRedirectTargetTest extends TestCase {
 			'javascript scheme'       => ['javascript:alert(1)', 'fallback.php'],
 			'scheme without host'     => ['https:thold.php', 'fallback.php'],
 			'unparseable'             => ['https:///thold.php', 'fallback.php'],
+			'raw tab before host'     => ["/\t/evil.example.net/thold.php", 'fallback.php'],
+			'encoded tab before host' => ['/%09/evil.example.net/thold.php', 'fallback.php'],
+			'other control character' => ["/\x0b/evil.example.net/thold.php", 'fallback.php'],
+			'encoded query value'     => ['thold.php?rfilter=a%2Fb', 'thold.php?rfilter=a/b'],
 		];
 	}
 
