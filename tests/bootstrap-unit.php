@@ -703,6 +703,13 @@ if (!function_exists('rrdtool_function_interface_speed')) {
 	}
 }
 
+// Cacti's lib/functions.php sanitize_uri() strips these characters from a URI.
+if (!function_exists('sanitize_uri')) {
+	function sanitize_uri($uri) {
+		return str_replace(['^', '$', '<', '>', '`', "'", '"', '[', ']', '{', '}', ';', '!', '\\', "\0", "\r", "\n"], '', $uri);
+	}
+}
+
 if (!function_exists('substitute_snmp_query_data')) {
 	function substitute_snmp_query_data($value, $host_id, $snmp_query_id, $snmp_index) {
 		CactiStubs::record('substitute_snmp_query_data', (string) $value, [$host_id, $snmp_query_id, $snmp_index]);

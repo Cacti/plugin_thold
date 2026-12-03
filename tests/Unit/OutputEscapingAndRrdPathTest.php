@@ -86,4 +86,17 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 		$this->assertStringContainsString("'>' . html_escape(\$row['name']) . '</option>'", $source);
 		$this->assertStringNotContainsString("'>' . \$row['name'] . '</option>'", $source);
 	}
+
+	/**
+	 * The notification list id is printed into JavaScript strings, so it must
+	 * be forced to an integer there (#763).
+	 *
+	 * @return void
+	 */
+	public function testNotifyListIdIsAnIntegerInJavaScript(): void {
+		$source = (string) file_get_contents(__DIR__ . '/../../notify_lists.php');
+
+		$this->assertStringNotContainsString("<?php print get_request_var('id'); ?>", $source);
+		$this->assertSame(6, substr_count($source, "<?php print intval(get_request_var('id')); ?>"));
+	}
 }

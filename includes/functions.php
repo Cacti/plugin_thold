@@ -8920,7 +8920,7 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
  * @param string $topic The notification_queue topic identifying the delivery type.
  * @param array &$data The notification payload to persist (JSON-encoded).
  * @param string $id The key within $data['data'] holding the source object's id.
- * @param int $list_id The notification list id this entry belongs to.
+ * @param int|null $list_id The notification list id this entry belongs to; null is stored as 0 (no list).
  * @param array &$host The originating device row, if any.
  *
  * @return void
@@ -8960,10 +8960,51 @@ function thold_notification_add($topic, &$data, $id = 'id', $list_id = 0, &$host
 		$hostname = 'unknown';
 	}
 
+	// thold_data.notify_alert/notify_warning are nullable, but the queue column is NOT NULL; no list is 0.
 	db_execute_prepared('INSERT INTO notification_queue
 		(topic, notification_list_id, object_id, object_name, host_id, hostname, event_time, event_data) VALUES
 		(?, ?, ?, ?, ?, ?, ?, ?)',
-		[$topic, $list_id, $id, $name, $host_id, $hostname, $now, json_encode($data, JSON_PRETTY_PRINT)]);
+		[$topic, (int) $list_id, $id, $name, $host_id, $hostname, $now, json_encode($data, JSON_PRETTY_PRINT)]);
+}
+
+/**
+ * thold_safe_redirect_target - vets a session- or referrer-supplied return URL
+ * before it is used in a Location header. Only relative URLs and http(s) URLs
+ * for the current host are accepted; anything else yields the fallback.
+ *
+ * @param mixed  $url      The candidate return URL.
+ * @param string $fallback The URL to use when the candidate is empty or unsafe.
+ *
+ * @return string The URL to redirect to.
+ */
+function thold_safe_redirect_target($url, $fallback) {
+	$url = trim(sanitize_uri((string) $url));
+
+	if ($url === '') {
+		return $fallback;
+	}
+
+	$parts = parse_url($url);
+
+	if ($parts === false) {
+		return $fallback;
+	}
+
+	if (isset($parts['scheme']) && !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+		return $fallback;
+	}
+
+	if (isset($parts['host'])) {
+		$host = $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
+
+		if (!isset($_SERVER['HTTP_HOST']) || strcasecmp($host, $_SERVER['HTTP_HOST']) !== 0) {
+			return $fallback;
+		}
+	} elseif (isset($parts['scheme'])) {
+		return $fallback;
+	}
+
+	return $url;
 }
 
 /**
@@ -11767,6 +11808,11 @@ function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $av
 				$rrdfile = str_replace(':', '\\:', $rrdfile);
 			}
 
+			// the RRA consolidation function to average for the baseline, when the RRDfile has one
+			$cfa_present = ['AVG' => $average, 'MAX' => $max, 'MIN' => $min, 'LAST' => $last];
+			$cfa_names   = ['AVG' => 'AVERAGE', 'MAX' => 'MAX', 'MIN' => 'MIN', 'LAST' => 'LAST'];
+			$cfa         = !empty($cfa_present[$avg_of_cf]) ? $cfa_names[$avg_of_cf] : '';
+
 			// setup the graph command by parsing through the internal data source names
 			if (cacti_sizeof($dsnames)) {
 				foreach ($dsnames as $dsname => $present) {
@@ -11794,47 +11840,17 @@ function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $av
 						$i++;
 					}
 
+					// The CF average is printed per data source, in the same slot $position assigns it below.
+					if ($cfa != '') {
+						$def .= 'DEF:' . $defs[$j] . $defs[$i] . '="' . $rrdfile . '":' . $dsname . ':' . $cfa . ' ';
+						$command .= ' VDEF:' . $defs[$j] . $defs[$i] . '_cfa=' . $defs[$j] . $defs[$i] . ',AVERAGE PRINT:' . $defs[$j] . $defs[$i] . '_cfa:%lf';
+						$i++;
+					}
+
 					if ($i > 50) {
 						$j++;
 						$i = 0;
 					}
-				}
-			}
-
-			if ($avg_of_cf != '') {
-				switch($avg_of_cf) {
-					case 'MIN':
-						if ($min) {
-							$def .= 'DEF:' . $defs[$j] . $defs[$i] . '="' . $rrdfile . '":' . $dsname . ':MIN ';
-							$command .= ' VDEF:' . $defs[$j] . $defs[$i] . '_cfa=' . $defs[$j] . $defs[$i] . ',AVERAGE PRINT:' . $defs[$j] . $defs[$i] . '_cfa:%lf';
-							$i++;
-						}
-
-						break;
-					case 'MAX':
-						if ($max) {
-							$def .= 'DEF:' . $defs[$j] . $defs[$i] . '="' . $rrdfile . '":' . $dsname . ':MAX ';
-							$command .= ' VDEF:' . $defs[$j] . $defs[$i] . '_cfa=' . $defs[$j] . $defs[$i] . ',AVERAGE PRINT:' . $defs[$j] . $defs[$i] . '_cfa:%lf';
-							$i++;
-						}
-
-						break;
-					case 'AVG':
-						if ($average) {
-							$def .= 'DEF:' . $defs[$j] . $defs[$i] . '="' . $rrdfile . '":' . $dsname . ':AVERAGE ';
-							$command .= ' VDEF:' . $defs[$j] . $defs[$i] . '_cfa=' . $defs[$j] . $defs[$i] . ',AVERAGE PRINT:' . $defs[$j] . $defs[$i] . '_cfa:%lf';
-							$i++;
-						}
-
-						break;
-					case 'LAST':
-						if ($last) {
-							$def .= 'DEF:' . $defs[$j] . $defs[$i] . '="' . $rrdfile . '":' . $dsname . ':LAST ';
-							$command .= ' VDEF:' . $defs[$j] . $defs[$i] . '_cfa=' . $defs[$j] . $defs[$i] . ',AVERAGE PRINT:' . $defs[$j] . $defs[$i] . '_cfa:%lf';
-							$i++;
-						}
-
-						break;
 				}
 			}
 
@@ -11876,7 +11892,7 @@ function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $av
 					$position[] = [$dsname => 'LAST'];
 				}
 
-				if ($avg_of_cf != '') {
+				if ($cfa != '') {
 					$position[] = [$dsname => 'CFA'];
 				}
 			}
