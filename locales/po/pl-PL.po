@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-10-13 09:23-0400\nPO-Revision-Date: 2026-11-26 05:53+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Polish <https://translate.cacti.net/projects/cacti/thold/pl/>\nLanguage: pl-PL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"PO-Revision-Date: 2026-11-26 05:53+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Polish <https://translate.cacti.net/projects/cacti/thold/pl/>\n"
+"Language: pl-PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -780,6 +792,42 @@ msgstr "Nie stwierdzono, aby dane importu szablonu progu były danymi XML."
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Dane importu szablonu progu były nieprawidłowe podczas importowania szablonu progu."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Zakres czasu wykresu"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Czas końcowy wykresu zostanie ustawiony na moment wyzwolenia. Czas początkowy wykresu będzie równy czasowi końcowemu minus przedział czasowy wykresu."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Opcje potwierdzenia"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Istnieją trzy poziomy potwierdzeń określające sposób reagowania na naruszenie progu:<br><br><ul><li><i>Niewymagane</i> - po wybraniu tej opcji potwierdzenie naruszenia progu nie jest wymagane.</li><li><i>Wstrzymywalne powiadomienia</i> - po potwierdzeniu progu lub wstrzymaniu powiadomień nie będziesz otrzymywać kolejnych powiadomień w trakcie trwania naruszenia. Następnie możesz wznowić powiadomienia w czasie naruszenia.</li><li><i>Trwałe potwierdzenie</i> - nawet po powrocie wartości progu do normy musisz potwierdzić próg i podać opcjonalną wiadomość operatora.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Niewymagane"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Powiadomienie możliwe do wstrzymania"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Trwałe potwierdzanie"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Próg CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Zastosuj to CDEF przed zwróceniem danych."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2690,14 +2738,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Proszę wybrać kolor dla wykresu HRULE dla progów alarmowych.  Wybierz 'Brak' dla No HRULE.  Uwaga: Funkcje te są obsługiwane dla typów manipulacji danymi \"Dokładna wartość\" i \"Procent\" tylko w tym momencie."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Zakres czasu wykresu"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Czas końcowy wykresu zostanie ustawiony na moment wyzwolenia. Czas początkowy wykresu będzie równy czasowi końcowemu minus przedział czasowy wykresu."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Pomiń skalowanie na liniach HRULE"
 
@@ -2720,26 +2760,6 @@ msgstr "Wyłącz Email Restoration"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Jeśli to pole jest zaznaczone, Próg nie będzie wysyłał powiadomienia, gdy Próg powróci do normalnego stanu."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Opcje potwierdzenia"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Istnieją trzy poziomy potwierdzeń określające sposób reagowania na naruszenie progu:<br><br><ul><li><i>Niewymagane</i> - po wybraniu tej opcji potwierdzenie naruszenia progu nie jest wymagane.</li><li><i>Wstrzymywalne powiadomienia</i> - po potwierdzeniu progu lub wstrzymaniu powiadomień nie będziesz otrzymywać kolejnych powiadomień w trakcie trwania naruszenia. Następnie możesz wznowić powiadomienia w czasie naruszenia.</li><li><i>Trwałe potwierdzenie</i> - nawet po powrocie wartości progu do normy musisz potwierdzić próg i podać opcjonalną wiadomość operatora.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Niewymagane"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Powiadomienie możliwe do wstrzymania"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Trwałe potwierdzanie"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2907,14 +2927,6 @@ msgstr "Typ danych"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Specjalne formatowanie danych."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Próg CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Zastosuj to CDEF przed zwróceniem danych."
 
 #: thold.php
 msgid "Percent Data Source"
