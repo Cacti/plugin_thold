@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-26 03:54-0800\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Korean <https://translate.cacti.net/projects/cacti/thold/ko/>\n"
@@ -634,6 +634,10 @@ msgid "Created Threshold: %s"
 msgstr "생성 된 임계 값 : %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "알 수 없는 임계값 유형!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "'높은 경고 임계 값'또는 '낮은 경고 임계 값'또는 둘 모두를 지정해야합니다!"
 
@@ -684,10 +688,6 @@ msgstr "불가능한 임계값: 경고 트리거 횟수는 트리거 횟수 이�
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "불가능한 임계값: '하한 경고 임계값'이 '하한 경보 임계값'보다 작습니다!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "알 수 없는 임계값 유형!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
