@@ -517,7 +517,7 @@ function do_actions() {
 		}
 	} else {
 		raise_message(40);
-		header('Location: tholds.php?header=false');
+		header('Location: thold.php?header=false');
 		exit;
 	}
 
