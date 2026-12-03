@@ -82,7 +82,7 @@ final class CactiStubs {
 	/**
 	 * Mail handed to Cacti's mailer(), in order.
 	 *
-	 * @var array<int, array{to: string, bcc: string, subject: string}>
+	 * @var array<int, array{from: mixed, to: string, bcc: string, subject: string}>
 	 */
 	public static $mail = [];
 

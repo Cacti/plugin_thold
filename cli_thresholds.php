@@ -171,14 +171,14 @@ thold_cli_autocreate($hids, $gids, $gtemplate, $ttemplate);
  * to autocreate(), then prints any resulting session flash messages
  * (stripped of HTML) to stdout.
  *
- * @param string $hids      Space-delimited host ids to create
- *                          thresholds for (default '').
- * @param string $gids      Space-delimited graph ids to create
- *                          thresholds for (default '').
- * @param int    $gtemplate The graph template id to filter by (default
- *                          0).
- * @param int    $ttemplate The threshold template id to apply (default
- *                          0).
+ * @param array|string $hids      Host ids, split from the space-delimited
+ *                                --host-ids value, or '' for none.
+ * @param array|string $gids      Graph ids, split from the space-delimited
+ *                                --graph-ids value, or '' for none.
+ * @param int|string   $gtemplate The numeric graph template id to filter by
+ *                                (default 0).
+ * @param int|string   $ttemplate The numeric threshold template id to apply
+ *                                (default 0).
  *
  * @return void
  */

@@ -169,7 +169,7 @@ function form_thold_filter() {
 	?>
 						</select>
 					</td>
-					<?php print html_host_filter(get_request_var('host_id')); ?>
+					<?php html_host_filter(get_request_var('host_id')); ?>
 					<td>
 						<span>
 							<input id='refresh' type='submit' value='<?php print __esc('Go', 'thold'); ?>'>
@@ -602,7 +602,7 @@ function tholds() {
 		]
 	];
 
-	html_header_sort($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), false, 'thold_graph.php?action=thold');
+	html_header_sort($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), 1, 'thold_graph.php?action=thold');
 
 	$c = 0;
 
@@ -953,24 +953,14 @@ function get_uncolored_device_status(&$host) {
 		switch ($status) {
 			case HOST_DOWN:
 				return __('Down', 'thold');
-
-				break;
 			case HOST_RECOVERING:
 				return __('Recovering', 'thold');
-
-				break;
 			case HOST_UP:
 				return __('Up', 'thold');
-
-				break;
 			case HOST_ERROR:
 				return __('Error', 'thold');
-
-				break;
 			default:
 				return __('Unknown', 'thold');
-
-				break;
 		}
 	}
 }
@@ -1193,7 +1183,7 @@ function hosts() {
 		]
 	];
 
-	html_header_sort($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), false, 'thold_graph.php?action=hoststat');
+	html_header_sort($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), 1, 'thold_graph.php?action=hoststat');
 
 	if (cacti_sizeof($hosts)) {
 		foreach ($hosts as $host) {
@@ -1750,7 +1740,7 @@ function thold_show_log() {
 		]
 	];
 
-	html_header_sort($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), false, 'thold_graph.php?action=log');
+	html_header_sort($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), 1, 'thold_graph.php?action=log');
 
 	$thold_types[99] = __('Acknowledgment', 'thold');
 
@@ -1863,7 +1853,7 @@ function form_thold_log_filter() {
 	?>
 						</select>
 					</td>
-					<?php print html_host_filter(get_request_var('host_id')); ?>
+					<?php html_host_filter(get_request_var('host_id')); ?>
 					<td>
 						<span>
 							<input id='refresh' type='submit' value='<?php print __esc('Go', 'thold'); ?>'>

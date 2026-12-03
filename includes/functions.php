@@ -66,9 +66,9 @@ if (!defined('THOLD_SEVERITY_NORMAL')) {
  * sanitize_thold_sort_string - cleans up a search string submitted by the user to be passed
  * to the database. NOTE: some of the code for this function came from the phpBB project.
  *
- * @param $string - the original raw search string
+ * @param string $string The original raw search string.
  *
- * @return - the sanitized search string
+ * @return string The sanitized search string.
  */
 function sanitize_thold_sort_string($string) {
 	static $drop_char_match   = ['^', '$', '<', '>', '`', '\'', '"', '|', '?', '+', '[', ']', '{', '}', '#', ';', '!', '=', '*'];
@@ -114,13 +114,9 @@ function get_time_since_last_event($thold) {
 	switch($thold['thold_alert']) {
 		case '0':
 			return get_daysfromtime($thold['instate']);
-
-			break;
 		case '1':
 		case '2':
 			return get_daysfromtime($thold['instate']);
-
-			break;
 		default:
 			return __('Never', 'thold');
 	}
@@ -2204,14 +2200,15 @@ function thold_substitute_host_data($string, $l_escape_string, $r_escape_string,
 /**
  * thold_substitute_custom_data - takes a string and substitutes all custom data variables contained in it
  *
- * @param       $string          - the string to make custom data variable substitutions on
- * @param       $l_escape_string - the character used to escape each variable on the left side
- * @param       $r_escape_string - the character used to escape each variable on the right side
- * @param       $local_data_id   - (int) the local_data_id to match
- * @param mixed $l_escape
- * @param mixed $r_escape
+ * @param string           $string        The string to make custom data variable substitutions on.
+ * @param string           $l_escape      The character used to escape each variable on the left side.
+ * @param string           $r_escape      The character used to escape each variable on the right side.
+ * @param int|string|array $local_data_id The local_data_id, or list of them, to match.
+ * @param bool             $shell         Whether to shell-escape each substituted value.
+ * @param array|null       $deferred      When given, collects placeholder => value pairs for the
+ *                                        caller to resolve instead of substituting them here.
  *
- * @return - the original string with all of the variable substitutions made
+ * @return string The string with all of the variable substitutions made.
  */
 function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data_id, $shell = false, ?array &$deferred = null) {
 	$defer_internally = $deferred === null;
@@ -2223,7 +2220,7 @@ function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data
 	if (is_array($local_data_id)) {
 		$local_data_ids = $local_data_id;
 	} elseif ($local_data_id == '') {
-		return;
+		return $string;
 	} else {
 		$local_data_ids = [$local_data_id];
 	}
@@ -2239,6 +2236,12 @@ function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data
 
 		if ($start_pos !== false) {
 			$cur_pos    = strpos($string, $r_escape, $start_pos + 1);
+
+			// An unterminated token: a false offset would restart the scan at 0 forever.
+			if ($cur_pos === false) {
+				break;
+			}
+
 			$cfield     = substr($string, $start_pos, $cur_pos - $start_pos + 1);
 			$cfield     = trim(str_replace($match, '', $cfield), " \n\r\t$r_escape");
 			$matches[]  = $cfield;
@@ -2641,6 +2644,7 @@ function thold_get_thold_notification_format_file($thold_id, $notify_list) {
  */
 function thold_get_device_notification_format_file($host_id, $notify_list) {
 	$device_format_file = '';
+	$notify_format_file = '';
 
 	if ($notify_list > 0) {
 		$notify_format_file = db_fetch_cell_prepared('SELECT format_file
@@ -2869,16 +2873,10 @@ function plugin_thold_duration_convert($rra, $data, $type, $field = 'local_data_
 	switch ($type) {
 		case 'repeat':
 			return (isset($repeatarray[$data]) ? $repeatarray[$data] : $data);
-
-			break;
 		case 'alert':
 			return (isset($alertarray[$data]) ? $alertarray[$data] : $data);
-
-			break;
 		case 'time':
 			return (isset($timearray[$data]) ? $timearray[$data] : $data);
-
-			break;
 	}
 
 	return $data;
@@ -5726,7 +5724,8 @@ function thold_putenv($name_value_pair, $reset = false) {
  *
  * @global array $thold_types Threshold-type code => display label map.
  *
- * @return void
+ * @return array The queued NAME=value pairs when the notification queue is enabled,
+ *               otherwise an empty array (the variables were exported directly).
  */
 function thold_set_environ($text, &$thold, &$h, $currentval, $local_graph_id, $data_source_name) {
 	global $thold_types;
@@ -6511,8 +6510,6 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
 					cacti_log('WARNING: Issues with CDEF property: ' . $cdef['value'] . ', CDEF ID: ' . $cdef['id'] . ', Returning Original Data: ' . $oldvalue, false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
 
 					return $oldvalue;
-
-					break;
 				}
 			} elseif ($cdef['type'] == 6) {
 				if ($cdef['value'] != '') {
@@ -6578,8 +6575,6 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
 				cacti_log('Unknown RPN type: ' . $cdef_array[$cursor]['type'], false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
 
 				return ($oldvalue);
-
-				break;
 		}
 
 		$cursor++;
@@ -6628,16 +6623,10 @@ function thold_rpn($x, $y, $z, $local_data_id = 0) {
 	switch ($z) {
 		case 1:
 			return $x + $y;
-
-			break;
 		case 2:
 			return $x - $y;
-
-			break;
 		case 3:
 			return $x * $y;
-
-			break;
 		case 4:
 			if ($y == 0) {
 				cacti_log("WARNING: Erroneous CDEF logic, division by zero. Data ID $local_data_id", false, 'THOLD');
@@ -6646,8 +6635,6 @@ function thold_rpn($x, $y, $z, $local_data_id = 0) {
 			}
 
 			return $x / $y;
-
-			break;
 		case 5:
 			if ((int) $y == 0) {
 				cacti_log("WARNING: Erroneous CDEF logic, modulo by zero. Data ID $local_data_id", false, 'THOLD');
@@ -6656,8 +6643,6 @@ function thold_rpn($x, $y, $z, $local_data_id = 0) {
 			}
 
 			return $x % $y;
-
-			break;
 	}
 
 	return '';
@@ -6986,7 +6971,9 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 	$blt_low  = '';
 	$blt_high = '';
 
-	// setup for CF based deviations
+	// setup for CF based deviations; an unset CF leaves no reference value
+	$ref_value = '';
+
 	switch($thold_data['bl_cf']) {
 		case 'AVG':
 			$ref_value = $ref_value_avg;
@@ -7152,25 +7139,17 @@ function get_bl_type($type, $cf) {
 		case '4':
 		case '6':
 			return str_replace(['Deviation', 'Absolute'], ['Dev', 'Abs'], $bl_types[$type]);
-
-			break;
 		case '1':
 			return __('%% Dev [TIP:%s]', $cf, 'thold');
-
-			break;
 		case '3':
 			return __('Abs Val [TIP:%s]', $cf, 'thold');
-
-			break;
 		case '5':
 			return __('%% Dev [AOT:%s]', $cf, 'thold');
-
-			break;
 		case '7':
 			return __('Abs Val [AOT:%s]', $cf, 'thold');
-
-			break;
 	}
+
+	return '';
 }
 
 /**
@@ -8695,6 +8674,9 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
 	$subject = trim($subject);
 	$message = thold_str_replace('<SUBJECT>', $subject, $message);
 
+	// A caller-supplied sender has no display name.
+	$from_name = '';
+
 	if ($from_email == '') {
 		$from_email = read_config_option('thold_from_email');
 		$from_name  = read_config_option('thold_from_name');
@@ -9169,17 +9151,13 @@ function pre_process_device_notifications() {
  *   the status of the hosts in question, and if they are still in a down
  *   state, a final notification will be sent via Email and or Command with
  *
- * @param array - Any active triggers that may or may not remain active
- * @param array - Any new triggers that may be part of an existing delay
- *                or a new delay based upon the ruleset.
- * @param int   - The Unix Timestamp of the start time for the sample period
- * @param int   - The Unix Timestamp of the last time that a check was performed.
- * @param mixed $last_trigger
- * @param mixed $triggers
- * @param mixed $now
- * @param mixed $last_check
+ * @param array $last_trigger Any active triggers that may or may not remain active.
+ * @param array $triggers     Any new triggers that may be part of an existing delay
+ *                            or a new delay based upon the ruleset.
+ * @param int   $now          The Unix Timestamp of the start time for the sample period.
+ * @param int   $last_check   The Unix Timestamp of the last time that a check was performed.
  *
- * @return null - Though the two trigger variables that were passed by reference
+ * @return void Though the trigger variable that was passed by reference
  *              will be modified based upon the findings.  For example, if a
  *              delay has expired and we provided notification the delay will
  *              be unset, also if we find additional events for and existing
@@ -9278,17 +9256,13 @@ function check_for_expired_delays(&$last_trigger, $triggers, $now, $last_check) 
  *   end will set the config option for the next sampling interval to
  *   evaluate.
  *
- * @param array - Any active triggers that may or may not remain active
- * @param array - Any new triggers that may be part of an existing delay
- *                or a new delay based upon the ruleset.
- * @param int   - The Unix Timestamp of the start time for the sample period
- * @param int   - The Unix Timestamp of the last time that a check was performed.
- * @param mixed $last_trigger
- * @param mixed $triggers
- * @param mixed $now
- * @param mixed $last_check
+ * @param array $last_trigger Any active triggers that may or may not remain active.
+ * @param array $triggers     Any new triggers that may be part of an existing delay
+ *                            or a new delay based upon the ruleset.
+ * @param int   $now          The Unix Timestamp of the start time for the sample period.
+ * @param int   $last_check   The Unix Timestamp of the last time that a check was performed.
  *
- * @return null
+ * @return void
  */
 function check_for_new_delays($last_trigger, $triggers, $now, $last_check) {
 	$delay_period   = read_config_option('alert_notification_delay');
@@ -11514,6 +11488,7 @@ function thold_template_import($xml_data) {
 			foreach ($xml_array as $template => $contents) {
 				$error = false;
 				$save  = [];
+				$tname = '';
 
 				if (cacti_sizeof($contents)) {
 					foreach ($contents as $name => $value) {
@@ -11586,20 +11561,23 @@ function thold_template_import($xml_data) {
 					$error                  = true;
 				}
 
+				// Without a hash the template is always imported as a new one.
+				$is_update = ($save['id'] ?? 0) > 0;
+
 				if (!$error) {
 					$id = sql_save($save, 'thold_template');
 
 					if ($id) {
 						if ($config['is_web']) {
-							$debug_data['success'][] = __esc('Threshold Template \'%s\' %s!', $tname, ($save['id'] > 0 ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
+							$debug_data['success'][] = __esc('Threshold Template \'%s\' %s!', $tname, ($is_update ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
 						} else {
-							$debug_data['success'][] = __('Threshold Template \'%s\' %s!', $tname, ($save['id'] > 0 ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
+							$debug_data['success'][] = __('Threshold Template \'%s\' %s!', $tname, ($is_update ? __('Updated', 'thold') : __('Imported', 'thold')), 'thold');
 						}
 					} else {
 						if ($config['is_web']) {
-							$debug_data['failure'][] = __esc('Threshold Template \'%s\' %s Failed!', $tname, ($save['id'] > 0 ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
+							$debug_data['failure'][] = __esc('Threshold Template \'%s\' %s Failed!', $tname, ($is_update ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
 						} else {
-							$debug_data['failure'][] = __('Threshold Template \'%s\' %s Failed!', $tname, ($save['id'] > 0 ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
+							$debug_data['failure'][] = __('Threshold Template \'%s\' %s Failed!', $tname, ($is_update ? __('Update', 'thold') : __('Import', 'thold')), 'thold');
 						}
 					}
 				} else {
@@ -11703,12 +11681,12 @@ function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
  * thold_get_rrd_statistics - given the local_data_id, the data source name, the interval and
  *   consolidation function.  Return some statistics to the caller.
  *
- * @param $local_data_id - (int) The local_data_id of the data source
- * @param $current_time  - (int) The end time for the RRDtool call
- * @param $prev_time     - (int) The start time for the RRDtool call
- * @param $avg_of_cf     - (string) Get the Average of the chosen CF
+ * @param int    $local_data_id The local_data_id of the data source.
+ * @param int    $current_time  The end time for the RRDtool call.
+ * @param int    $prev_time     The start time for the RRDtool call.
+ * @param string $avg_of_cf     Get the Average of the chosen CF.
  *
- * @return - (boolean|array) The value requested by the caller
+ * @return array|false The value requested by the caller, or false on failure.
  */
 function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $avg_of_cf) {
 	global $config;

@@ -906,7 +906,7 @@ function thold_update_host_status() {
 					thold_putenv('THOLD_DATE_RFC822=' . date(DATE_RFC822));
 
 					thold_putenv('THOLD_UPTIME=');
-					thold_putenv('THOLD_DOWNTIME=' . $last_time_duration);
+					thold_putenv('THOLD_DOWNTIME=' . $last_state_duration);
 					thold_putenv('THOLD_MESSAGE=' . $host['status_last_error']);
 					thold_putenv('THOLD_DOWNUP=' . 'DOWN');
 

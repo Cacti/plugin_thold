@@ -147,4 +147,37 @@ final class TholdSubstituteHostDataTest extends TestCase {
 			$result
 		);
 	}
+
+	/**
+	 * Without a data source there is nothing to look up, so the text comes
+	 * back as given rather than as null.
+	 *
+	 * @return void
+	 */
+	public function testNoLocalDataIdReturnsTheTextUnchanged(): void {
+		$this->assertSame('alert |custom_snmp_community|', thold_substitute_custom_data('alert |custom_snmp_community|', '|', '|', ''));
+		$this->assertCount(0, CactiStubs::callsTo('db_fetch_assoc'));
+	}
+
+	/**
+	 * A |custom_ token with no closing escape is left as typed. The scan used
+	 * to restart from offset 0 when the closing escape was missing, so it found
+	 * the same token forever and the poller ran out of memory.
+	 *
+	 * @return void
+	 */
+	public function testUnterminatedCustomTokenIsLeftAlone(): void {
+		CactiStubs::willReturn('db_fetch_assoc', [['id' => 9]]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [
+			['name' => 'snmp_community', 'value' => 'public'],
+		]);
+
+		$result = thold_substitute_custom_data('cmd |custom_snmp_community| then |custom_open', '|', '|', 4, false);
+
+		$this->assertSame('cmd public then |custom_open', $result);
+
+		$lookups = CactiStubs::callsTo('db_fetch_assoc_prepared');
+		$this->assertCount(1, $lookups);
+		$this->assertSame(['snmp_community'], $lookups[0]['params']);
+	}
 }

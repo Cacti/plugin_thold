@@ -305,7 +305,7 @@ function thold_wizard() {
 			set_request_var('data_query_id', $data_query_id);
 			set_request_var('snmp_index', urlencode($snmp_index));
 		} else {
-			return false;
+			return;
 		}
 	} else {
 		$type_id              = get_nfilter_request_var('type_id');

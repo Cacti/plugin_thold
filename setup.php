@@ -481,7 +481,7 @@ function thold_rrd_graph_graph_options($g) {
 						FROM thold_data
 						WHERE data_template_rrd_id = ?',
 						[$data_template_rrd_id]);
-				} elseif ($thold_type == 1) {  // Time Based
+				} elseif ($thold_type == 2) { // Time Based
 					$value = db_fetch_cell_prepared('SELECT time_' . $matches[1] . '
 						FROM thold_data
 						WHERE data_template_rrd_id = ?',
@@ -522,7 +522,7 @@ function thold_rrd_graph_graph_options($g) {
 						FROM thold_data
 						WHERE data_template_rrd_id = ?',
 						[$data_template_rrd_id]);
-				} elseif ($thold_type == 1) { // Time Based
+				} elseif ($thold_type == 2) { // Time Based
 					$value = db_fetch_cell_prepared('SELECT time_' . $matches[1] . '
 						FROM thold_data
 						WHERE data_template_rrd_id = ?',
