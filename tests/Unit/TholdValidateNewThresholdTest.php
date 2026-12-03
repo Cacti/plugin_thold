@@ -171,4 +171,31 @@ final class TholdValidateNewThresholdTest extends TestCase {
 		$this->assertNull($return_url);
 		$this->assertCount(1, CactiStubs::callsTo('sql_save'));
 	}
+
+	/**
+	 * Dropping thold_type must not turn a post with limits into the wizard's empty save.
+	 *
+	 * @return void
+	 */
+	public function testSaveTholdRejectsLimitsPostedWithoutAType() {
+		$this->postNewThreshold();
+		unset(CactiStubs::$requestVars['thold_type']);
+
+		$return_url = null;
+
+		$this->assertFalse(save_thold($return_url));
+		$this->assertSame([], CactiStubs::callsTo('sql_save'));
+		$this->assertNotNull($return_url);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testMissingTypeIsRejectedWhenValidated() {
+		$save = $this->save();
+		unset($save['thold_type']);
+
+		$this->assertFalse(thold_validate_save($save, 'thold'));
+		$this->assertFalse(thold_validate_save(['thold_type' => ''] + $save, 'thold'));
+	}
 }

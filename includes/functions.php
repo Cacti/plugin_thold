@@ -7563,8 +7563,7 @@ function save_thold(&$return_url = null) {
 
 	$save = api_plugin_hook_function('thold_edit_save_thold', $save);
 
-	// Only the wizard's empty first save omits the edit form's thold_type.
-	if (!thold_validate_save($save, 'thold', !isset_request_var('thold_type'))) {
+	if (!thold_validate_save($save, 'thold', thold_request_is_value_free())) {
 		$return_url = thold_edit_url($save);
 
 		return false;
@@ -7766,6 +7765,12 @@ function thold_validate_save($save, $type = 'thold_template', $skip_new = false)
 		return true;
 	}
 
+	if (!isset($save['thold_type']) || $save['thold_type'] === '') {
+		thold_raise_message(__('Unknown Threshold Type!', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
+	}
+
 	if ($save['thold_type'] == 0) {
 		/**
 		 * Hi / Low Checks
@@ -7908,6 +7913,34 @@ function thold_validate_save($save, $type = 'thold_template', $skip_new = false)
 		thold_raise_message($banner, MESSAGE_LEVEL_ERROR);
 
 		return false;
+	}
+
+	return true;
+}
+
+/**
+ * thold_request_is_value_free - whether a threshold save request carries no threshold values.
+ *
+ * The non-templated wizard's 'Create' step posts only the device, graph and data source.
+ * Any request that submits a threshold type or a limit, trigger or baseline value came from
+ * the edit form (or was crafted) and must be validated, even when thold_type was dropped.
+ *
+ * @return bool True when none of the threshold value fields were submitted with a value.
+ */
+function thold_request_is_value_free() {
+	$fields = [
+		'thold_type',
+		'thold_hi', 'thold_low', 'thold_fail_trigger',
+		'thold_warning_hi', 'thold_warning_low', 'thold_warning_fail_trigger',
+		'time_hi', 'time_low', 'time_fail_trigger', 'time_fail_length',
+		'time_warning_hi', 'time_warning_low', 'time_warning_fail_trigger', 'time_warning_fail_length',
+		'bl_pct_up', 'bl_pct_down', 'bl_ref_time_range', 'bl_fail_trigger',
+	];
+
+	foreach ($fields as $field) {
+		if (isset_request_var($field) && trim((string) get_nfilter_request_var($field)) !== '') {
+			return false;
+		}
 	}
 
 	return true;
