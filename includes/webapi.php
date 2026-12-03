@@ -167,7 +167,7 @@ function thold_add_graphs_action_execute() {
 	}
 
 	if (isset($_SESSION['graph_return'])) {
-		$return_to = $_SESSION['graph_return'];
+		$return_to = thold_safe_redirect_target($_SESSION['graph_return'], $config['url_path'] . 'plugins/thold/thold.php');
 
 		unset($_SESSION['graph_return']);
 

@@ -113,7 +113,7 @@ switch(get_request_var('action')) {
 		}
 
 		if (isset($_SESSION['data_return'])) {
-			$return_to = $_SESSION['data_return'];
+			$return_to = thold_safe_redirect_target($_SESSION['data_return'], $config['url_path'] . 'graphs_new.php?header=false&host_id=' . get_request_var('host_id'));
 			unset($_SESSION['data_return']);
 			kill_session_var('data_return');
 
@@ -126,11 +126,7 @@ switch(get_request_var('action')) {
 	case 'disable':
 		thold_threshold_disable(get_filter_request_var('id'));
 
-		if (isset($_SERVER['HTTP_REFERER'])) {
-			$return_to = $_SERVER['HTTP_REFERER'];
-		} else {
-			$return_to = 'thold.php';
-		}
+		$return_to = thold_safe_redirect_target($_SERVER['HTTP_REFERER'] ?? '', 'thold.php');
 
 		header('Location: ' . $return_to . (strpos($return_to, '?') !== false ? '&' : '?') . 'header=false');
 
@@ -138,11 +134,7 @@ switch(get_request_var('action')) {
 	case 'enable':
 		thold_threshold_enable(get_filter_request_var('id'));
 
-		if (isset($_SERVER['HTTP_REFERER'])) {
-			$return_to = $_SERVER['HTTP_REFERER'];
-		} else {
-			$return_to = 'thold.php';
-		}
+		$return_to = thold_safe_redirect_target($_SERVER['HTTP_REFERER'] ?? '', 'thold.php');
 
 		header('Location: ' . $return_to . (strpos($return_to, '?') !== false ? '&' : '?') . 'header=false');
 
@@ -1419,6 +1411,11 @@ function thold_edit() {
 	// Tabs (if more than one item)
 	// -----------------------------
 	if (isset($template_data_rrds)) {
+		// a single data source has nothing to choose between, so mark it as the selected tab
+		if (cacti_sizeof($template_data_rrds) == 1 && !isset_request_var('data_template_rrd_id')) {
+			set_request_var('data_template_rrd_id', $template_data_rrds[0]['id']);
+		}
+
 		if (cacti_sizeof($template_data_rrds)) {
 			// draw the data source tabs on the top of the page
 			print "<br><div class='tabs'><nav><ul>";
@@ -1563,8 +1560,6 @@ function thold_edit() {
 			print "<li class=''><a class='hyperLink' href='" . html_escape('thold.php?action=add' . '&local_graph_id=' . $thold_data['local_graph_id'] . '&my_host_id=' . $thold_data['host_id'] . '&type_id=thold') . "'>new thold<br>n/a</a></li>";
 
 			print '</ul></nav></div>';
-		} elseif (cacti_sizeof($template_data_rrds) == 1) {
-			set_request_var('data_template_rrd_id', $template_data_rrds[0]['id']);
 		}
 	}
 

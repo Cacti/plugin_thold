@@ -995,7 +995,15 @@ function form_actions() {
 
 		bottom_footer();
 	} else {
-		$save = ['post' => $_POST, 'selected_items' => isset($selected_items) ? $selected_items : ''];
+		$selected_items = [];
+
+		foreach ($_POST as $var => $val) {
+			if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+				$selected_items[] = $matches[1];
+			}
+		}
+
+		$save = ['post' => $_POST, 'selected_items' => $selected_items];
 		api_plugin_hook_function('notify_list_form_confirm', $save);
 	}
 }
@@ -1331,7 +1339,7 @@ function hosts($header_label) {
 		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 
 		function applyFilter() {
-			strURL  = '?header=false&action=edit&id=<?php print get_request_var('id'); ?>'
+			strURL  = '?header=false&action=edit&id=<?php print intval(get_request_var('id')); ?>'
 			strURL += '&rows=' + encodeURIComponent($('#rows').val());
 			strURL += '&host_template_id=' + encodeURIComponent($('#host_template_id').val());
 			strURL += '&site_id=' + encodeURIComponent($('#site_id').val());
@@ -1341,7 +1349,7 @@ function hosts($header_label) {
 		}
 
 		function clearFilter() {
-			strURL = 'notify_lists.php?header=false&action=edit&id=<?php print get_request_var('id'); ?>&clear=true'
+			strURL = 'notify_lists.php?header=false&action=edit&id=<?php print intval(get_request_var('id')); ?>&clear=true'
 			loadPageNoHeader(strURL);
 		}
 
@@ -1722,7 +1730,7 @@ function tholds($header_label) {
 		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 
 		function applyFilter() {
-			strURL  = 'notify_lists.php?header=false&action=edit&tab=tholds&id=<?php print get_request_var('id'); ?>'
+			strURL  = 'notify_lists.php?header=false&action=edit&tab=tholds&id=<?php print intval(get_request_var('id')); ?>'
 			strURL += '&associated=' + $('#associated').is(':checked');
 			strURL += '&state=' + encodeURIComponent($('#state').val());
 			strURL += '&site_id=' + encodeURIComponent($('#site_id').val());
@@ -1733,7 +1741,7 @@ function tholds($header_label) {
 		}
 
 		function clearFilter() {
-			strURL = 'notify_lists.php?header=false&action=edit&tab=tholds&id=<?php print get_request_var('id'); ?>&clear=true'
+			strURL = 'notify_lists.php?header=false&action=edit&tab=tholds&id=<?php print intval(get_request_var('id')); ?>&clear=true'
 			loadPageNoHeader(strURL);
 		}
 
@@ -2033,7 +2041,7 @@ function templates($header_label) {
 		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 
 		function applyFilter() {
-			strURL  = 'notify_lists.php?header=false&action=edit&tab=templates&id=<?php print get_request_var('id'); ?>'
+			strURL  = 'notify_lists.php?header=false&action=edit&tab=templates&id=<?php print intval(get_request_var('id')); ?>'
 			strURL += '&associated=' + $('#associated').is(':checked');
 			strURL += '&rows=' + encodeURIComponent($('#rows').val());
 			strURL += '&rfilter=' + encodeURIComponent(base64_encode($('#rfilter').val()));
@@ -2041,7 +2049,7 @@ function templates($header_label) {
 		}
 
 		function clearFilter() {
-			strURL = 'notify_lists.php?header=false&action=edit&tab=templates&id=<?php print get_request_var('id'); ?>&clear=true'
+			strURL = 'notify_lists.php?header=false&action=edit&tab=templates&id=<?php print intval(get_request_var('id')); ?>&clear=true'
 			loadPageNoHeader(strURL);
 		}
 

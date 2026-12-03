@@ -1019,7 +1019,7 @@ function template_save_edit() {
 	}
 
 	if (isset($_SESSION['graph_return'])) {
-		$return_to = $_SESSION['graph_return'];
+		$return_to = thold_safe_redirect_target($_SESSION['graph_return'], 'thold_templates.php?header=false&action=edit&id=' . (empty($id) ? get_request_var('id') : $id));
 		unset($_SESSION['graph_return']);
 		kill_session_var('graph_return');
 		header('Location: ' . $return_to);
