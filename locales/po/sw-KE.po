@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Swahili\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Kizingiti Kimeundwa: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Aina ya Kizingiti Isiyojulikana!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Lazima ubainishe 'Kizingiti cha Arifa ya Juu' au 'Kizingiti cha Arifa ya Chini' au zote mbili!"
 
@@ -683,10 +687,6 @@ msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Onyo lazima iwe chini
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Chini' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Aina ya Kizingiti Isiyojulikana!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Data ya Uingizaji wa Kiolezo cha Kizingiti haikupatikana kuwa data ya XM
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Data ya Uingizaji wa Kiolezo cha Kizingiti haikuwa sahihi wakati wa kuingiza Kiolezo cha Kizingiti."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Kipindi cha Muda wa Grafu"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Muda wa Mwisho wa Grafu utawekwa wakati wa kuwashwa.  Muda wa Kuanza kwa Grafu utakuwa Muda wa Mwisho ukitoa Muda wa Jumla wa Grafu."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Chaguo za Uthibitisho"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Kuna viwango vitatu vya Uthibitishaji wa Kupokea vinavyodhibiti jinsi unavyopaswa kujibu hali ya ukiukaji wa Kizingiti.  Navyo ni:<br><br><ul><li><i>Haihitajiki</i> - Unapochagua chaguo hili, hakuna Uthibitishaji wa Kupokea unaohitajika kwa ukiukaji wa Kizingiti.</li><li><i>Arifa Inayoweza Kusitishwa</i> - Kwa chaguo hili, ukishathibitisha Kupokea au Kusitisha Arifa kwenye Kizingiti, hutapokea tena arifa kikiwa bado kimekiukwa.  Baadaye unaweza Kuendeleza Arifa kikiwa bado kimekiukwa.</li><li><i>Uthibitishaji wa Kudumu</i> - Kwa chaguo hili, hata baada ya Kizingiti kurudi katika hali ya kawaida, lazima Uthibitishe Kizingiti na utoe Ujumbe wa hiari wa Mwendeshaji.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Hakuna Kinachohitajika"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Arifa Inayoweza Kusitishwa"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Uthibitisho wa Kudumu"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF ya Kizingiti"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Tumia CDEF hii kabla ya kurejesha data."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2699,14 +2735,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Tafadhali chagua Rangi ya HRULE ya Grafu kwa Vizingiti vya Tahadhari. Chagua 'Hakuna' ikiwa hutaki HRULE. Kumbuka: Kipengele hiki kinatumika kwa aina za Udhibiti wa Data za 'Thamani Halisi' na 'Asilimia' pekee kwa sasa."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Kipindi cha Muda wa Grafu"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Muda wa Mwisho wa Grafu utawekwa wakati wa kuwashwa.  Muda wa Kuanza kwa Grafu utakuwa Muda wa Mwisho ukitoa Muda wa Jumla wa Grafu."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Ruka Upimaji kwenye HRULEs"
 
@@ -2729,26 +2757,6 @@ msgstr "Zima Barua Pepe ya Urejeshaji"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Ikiwa hii imeteuliwa, Kizingiti hakitatuma tahadhari wakati Kizingiti kimerudi kwenye hali ya kawaida."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Chaguo za Uthibitisho"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Kuna viwango vitatu vya Uthibitishaji wa Kupokea vinavyodhibiti jinsi unavyopaswa kujibu hali ya ukiukaji wa Kizingiti.  Navyo ni:<br><br><ul><li><i>Haihitajiki</i> - Unapochagua chaguo hili, hakuna Uthibitishaji wa Kupokea unaohitajika kwa ukiukaji wa Kizingiti.</li><li><i>Arifa Inayoweza Kusitishwa</i> - Kwa chaguo hili, ukishathibitisha Kupokea au Kusitisha Arifa kwenye Kizingiti, hutapokea tena arifa kikiwa bado kimekiukwa.  Baadaye unaweza Kuendeleza Arifa kikiwa bado kimekiukwa.</li><li><i>Uthibitishaji wa Kudumu</i> - Kwa chaguo hili, hata baada ya Kizingiti kurudi katika hali ya kawaida, lazima Uthibitishe Kizingiti na utoe Ujumbe wa hiari wa Mwendeshaji.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Hakuna Kinachohitajika"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Arifa Inayoweza Kusitishwa"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Uthibitisho wa Kudumu"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2916,14 +2924,6 @@ msgstr "Aina ya Data"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Uumbizaji maalum kwa data iliyotolewa."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF ya Kizingiti"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Tumia CDEF hii kabla ya kurejesha data."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3713,4 +3713,3 @@ msgstr "KUMBUKA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "HITILAFU:"
-
