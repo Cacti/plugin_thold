@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-10-13 09:23-0400\n"
+"POT-Creation-Date: 2026-12-02 23:13-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Igbo\n"
@@ -633,6 +633,10 @@ msgid "Created Threshold: %s"
 msgstr "Ọnụ ụzọ Emepụtara: %s"
 
 #: includes/functions.php
+msgid "Unknown Threshold Type!"
+msgstr "Ụdị Ọnụ ụzọ Amaghị!"
+
+#: includes/functions.php
 msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
 msgstr "Ị ga-akọwapụta ma ọ bụ 'Ọnụ ụzọ Mkpu Dị Elu' ma ọ bụ 'Ọnụ ụzọ Mkpu Dị Ala' ma ọ bụ ha abụọ!"
 
@@ -683,10 +687,6 @@ msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Ịd
 #: includes/functions.php
 msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
 msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'!"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Ụdị Ọnụ ụzọ Amaghị!"
 
 #: includes/functions.php
 msgid "No Thresholds Templates associated with the Device's Template."
@@ -791,6 +791,42 @@ msgstr "Achọpụtaghị na data mbubata Nlereanya Ọnụ ụzọ bụ data XM
 #: includes/functions.php
 msgid "Threshold Template Import data was not correct while importing Threshold Template."
 msgstr "Data mbubata Nlereanya Ọnụ ụzọ ezighị ezi mgbe a na-ebubata Nlereanya Ọnụ ụzọ."
+
+#: includes/functions.php
+msgid "Graph Timespan"
+msgstr "Ogologo Oge Eserese"
+
+#: includes/functions.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "A ga-edozi Oge Njedebe Eserese n'oge mkpalite.  Oge Mmalite Eserese ga-abụ Oge Njedebe ewepụ Oge Eserese."
+
+#: includes/functions.php
+msgid "Acknowledgment Options"
+msgstr "Nhọrọ Nkwenye"
+
+#: includes/functions.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "E nwere ọkwa Nkwenye atọ na-achịkwa otu ị ga-esi zaghachi ọnọdụ mmebi Ọnụ ụzọ. Ha bụ:<br><br><ul><li><i>Ọ dịghị nke chọrọ</i> - Mgbe ị họọrọ nhọrọ a, ọ dịghị Nkwenye chọrọ maka mmebi Ọnụ ụzọ.</li><li><i>Ọkwa a pụrụ ịkwụsịtụ</i> - Site na nhọrọ a, ozugbo i Kwenyere ma ọ bụ Kwụsịtụ Ọkwa na Ọnụ ụzọ ahụ, ị gaghị enwetakwa ọkwa ọzọ mgbe a mebiri ya. Ị nwere ike ịmaliteghachi Ọkwa mgbe emechara ka a ka na-emebi ya.</li><li><i>Nkwenye na-adịgide adịgide</i> - Site na nhọrọ a, ọbụlagodi mgbe Ọnụ ụzọ laghachiri n'ọnọdụ nkịtị, ị ga-ekwenyerịrị Ọnụ ụzọ ahụ ma nye Ozi Onye Ọrụ nhọrọ.</li></ul>"
+
+#: includes/functions.php
+msgid "None Required"
+msgstr "Ọ Dịghị Nke Achọrọ"
+
+#: includes/functions.php
+msgid "Suspendible Notification"
+msgstr "Ọkwa Enwere Ike Ịkwụsịtụ"
+
+#: includes/functions.php
+msgid "Persistent Acknowledgment"
+msgstr "Nkwenye Na-adịgide adịgide"
+
+#: includes/functions.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Ọnụ ụzọ CDEF"
+
+#: includes/functions.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Tinye CDEF a tupu ịweghachi data ahụ."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -2697,14 +2733,6 @@ msgid "Please choose a Color for the Graph HRULE for the Alert Thresholds.  Choo
 msgstr "Biko họrọ Agba maka Eserese HRULE maka Ọnụ ụzọ Mkpu.  Họrọ 'Ọ dịghị' maka Enweghị HRULE.  Rịba ama: A na-akwado atụmatụ a maka ụdị Njikwa Data 'Ọnụọgụ Ziri Ezi' na 'Pasentị' naanị n'oge a."
 
 #: thold.php thold_templates.php
-msgid "Graph Timespan"
-msgstr "Ogologo Oge Eserese"
-
-#: thold.php thold_templates.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "A ga-edozi Oge Njedebe Eserese n'oge mkpalite.  Oge Mmalite Eserese ga-abụ Oge Njedebe ewepụ Oge Eserese."
-
-#: thold.php thold_templates.php
 msgid "Skip Scaling on HRULEs"
 msgstr "Wụfee Ịtụle nha na HRULEs"
 
@@ -2727,26 +2755,6 @@ msgstr "Gbanyụọ Ozi-e Mweghachi"
 #: thold.php thold_templates.php
 msgid "If this is checked, Threshold will not send an alert when the Threshold has returned to normal status."
 msgstr "Ọ bụrụ na a kaa nke a akara, Ọnụ ụzọ agaghị ezipụ mkpu mgbe Ọnụ ụzọ laghachiri n'ọnọdụ nkịtị."
-
-#: thold.php thold_templates.php
-msgid "Acknowledgment Options"
-msgstr "Nhọrọ Nkwenye"
-
-#: thold.php thold_templates.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "E nwere ọkwa Nkwenye atọ na-achịkwa otu ị ga-esi zaghachi ọnọdụ mmebi Ọnụ ụzọ. Ha bụ:<br><br><ul><li><i>Ọ dịghị nke chọrọ</i> - Mgbe ị họọrọ nhọrọ a, ọ dịghị Nkwenye chọrọ maka mmebi Ọnụ ụzọ.</li><li><i>Ọkwa a pụrụ ịkwụsịtụ</i> - Site na nhọrọ a, ozugbo i Kwenyere ma ọ bụ Kwụsịtụ Ọkwa na Ọnụ ụzọ ahụ, ị gaghị enwetakwa ọkwa ọzọ mgbe a mebiri ya. Ị nwere ike ịmaliteghachi Ọkwa mgbe emechara ka a ka na-emebi ya.</li><li><i>Nkwenye na-adịgide adịgide</i> - Site na nhọrọ a, ọbụlagodi mgbe Ọnụ ụzọ laghachiri n'ọnọdụ nkịtị, ị ga-ekwenyerịrị Ọnụ ụzọ ahụ ma nye Ozi Onye Ọrụ nhọrọ.</li></ul>"
-
-#: thold.php thold_templates.php
-msgid "None Required"
-msgstr "Ọ Dịghị Nke Achọrọ"
-
-#: thold.php thold_templates.php
-msgid "Suspendible Notification"
-msgstr "Ọkwa Enwere Ike Ịkwụsịtụ"
-
-#: thold.php thold_templates.php
-msgid "Persistent Acknowledgment"
-msgstr "Nkwenye Na-adịgide adịgide"
 
 #: thold.php thold_templates.php
 msgid "Threshold Type"
@@ -2914,14 +2922,6 @@ msgstr "Ụdị Data"
 #: thold.php thold_templates.php
 msgid "Special formatting for the given data."
 msgstr "Nhazi pụrụ iche maka data e nyere."
-
-#: thold.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Ọnụ ụzọ CDEF"
-
-#: thold.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Tinye CDEF a tupu ịweghachi data ahụ."
 
 #: thold.php
 msgid "Percent Data Source"
@@ -3711,4 +3711,3 @@ msgstr "RỊBA AMA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "NJEHIE:"
-
