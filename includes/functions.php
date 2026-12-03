@@ -66,9 +66,9 @@ if (!defined('THOLD_SEVERITY_NORMAL')) {
  * sanitize_thold_sort_string - cleans up a search string submitted by the user to be passed
  * to the database. NOTE: some of the code for this function came from the phpBB project.
  *
- * @param $string - the original raw search string
+ * @param string $string The original raw search string.
  *
- * @return - the sanitized search string
+ * @return string The sanitized search string.
  */
 function sanitize_thold_sort_string($string) {
 	static $drop_char_match   = ['^', '$', '<', '>', '`', '\'', '"', '|', '?', '+', '[', ']', '{', '}', '#', ';', '!', '=', '*'];
@@ -1920,14 +1920,15 @@ function thold_substitute_host_data($string, $l_escape_string, $r_escape_string,
 /**
  * thold_substitute_custom_data - takes a string and substitutes all custom data variables contained in it
  *
- * @param       $string          - the string to make custom data variable substitutions on
- * @param       $l_escape_string - the character used to escape each variable on the left side
- * @param       $r_escape_string - the character used to escape each variable on the right side
- * @param       $local_data_id   - (int) the local_data_id to match
- * @param mixed $l_escape
- * @param mixed $r_escape
+ * @param string           $string        The string to make custom data variable substitutions on.
+ * @param string           $l_escape      The character used to escape each variable on the left side.
+ * @param string           $r_escape      The character used to escape each variable on the right side.
+ * @param int|string|array $local_data_id The local_data_id, or list of them, to match.
+ * @param bool             $shell         Whether to shell-escape each substituted value.
+ * @param array|null       $deferred      When given, collects placeholder => value pairs for the
+ *                                        caller to resolve instead of substituting them here.
  *
- * @return - the original string with all of the variable substitutions made
+ * @return string The string with all of the variable substitutions made.
  */
 function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data_id, $shell = false, ?array &$deferred = null) {
 	$defer_internally = $deferred === null;
@@ -5449,7 +5450,8 @@ function thold_putenv($name_value_pair, $reset = false) {
  *
  * @global array $thold_types Threshold-type code => display label map.
  *
- * @return void
+ * @return array The queued NAME=value pairs when the notification queue is enabled,
+ *               otherwise an empty array (the variables were exported directly).
  */
 function thold_set_environ($text, &$thold, &$h, $currentval, $local_graph_id, $data_source_name) {
 	global $thold_types;
@@ -8830,17 +8832,13 @@ function pre_process_device_notifications() {
  *   the status of the hosts in question, and if they are still in a down
  *   state, a final notification will be sent via Email and or Command with
  *
- * @param array - Any active triggers that may or may not remain active
- * @param array - Any new triggers that may be part of an existing delay
- *                or a new delay based upon the ruleset.
- * @param int   - The Unix Timestamp of the start time for the sample period
- * @param int   - The Unix Timestamp of the last time that a check was performed.
- * @param mixed $last_trigger
- * @param mixed $triggers
- * @param mixed $now
- * @param mixed $last_check
+ * @param array $last_trigger Any active triggers that may or may not remain active.
+ * @param array $triggers     Any new triggers that may be part of an existing delay
+ *                            or a new delay based upon the ruleset.
+ * @param int   $now          The Unix Timestamp of the start time for the sample period.
+ * @param int   $last_check   The Unix Timestamp of the last time that a check was performed.
  *
- * @return null - Though the two trigger variables that were passed by reference
+ * @return void Though the trigger variable that was passed by reference
  *              will be modified based upon the findings.  For example, if a
  *              delay has expired and we provided notification the delay will
  *              be unset, also if we find additional events for and existing
@@ -8939,17 +8937,13 @@ function check_for_expired_delays(&$last_trigger, $triggers, $now, $last_check) 
  *   end will set the config option for the next sampling interval to
  *   evaluate.
  *
- * @param array - Any active triggers that may or may not remain active
- * @param array - Any new triggers that may be part of an existing delay
- *                or a new delay based upon the ruleset.
- * @param int   - The Unix Timestamp of the start time for the sample period
- * @param int   - The Unix Timestamp of the last time that a check was performed.
- * @param mixed $last_trigger
- * @param mixed $triggers
- * @param mixed $now
- * @param mixed $last_check
+ * @param array $last_trigger Any active triggers that may or may not remain active.
+ * @param array $triggers     Any new triggers that may be part of an existing delay
+ *                            or a new delay based upon the ruleset.
+ * @param int   $now          The Unix Timestamp of the start time for the sample period.
+ * @param int   $last_check   The Unix Timestamp of the last time that a check was performed.
  *
- * @return null
+ * @return void
  */
 function check_for_new_delays($last_trigger, $triggers, $now, $last_check) {
 	$delay_period   = read_config_option('alert_notification_delay');
@@ -11365,12 +11359,12 @@ function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
  * thold_get_rrd_statistics - given the local_data_id, the data source name, the interval and
  *   consolidation function.  Return some statistics to the caller.
  *
- * @param $local_data_id - (int) The local_data_id of the data source
- * @param $current_time  - (int) The end time for the RRDtool call
- * @param $prev_time     - (int) The start time for the RRDtool call
- * @param $avg_of_cf     - (string) Get the Average of the chosen CF
+ * @param int    $local_data_id The local_data_id of the data source.
+ * @param int    $current_time  The end time for the RRDtool call.
+ * @param int    $prev_time     The start time for the RRDtool call.
+ * @param string $avg_of_cf     Get the Average of the chosen CF.
  *
- * @return - (boolean|array) The value requested by the caller
+ * @return array|false The value requested by the caller, or false on failure.
  */
 function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $avg_of_cf) {
 	global $config;
