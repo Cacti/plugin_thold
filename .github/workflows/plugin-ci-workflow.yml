@@ -185,6 +185,16 @@ jobs:
         cd ${{ github.workspace }}/cacti
         sudo php cli/plugin_manage.php --plugin=thold --install --enable
 
+    # The unit suite stubs the database; this runs the daemon queue and thread
+    # assignment SQL against the real one, before the poller fills thold_data.
+    - name: Check the Threshold Daemon queue against the database
+      env:
+        THOLD_DAEMON_DB_CHECK: '1'
+      run: |
+        cd ${{ github.workspace }}/cacti
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-queue-db-check.php
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-worker-check.php
+
     # The real daemon worker sends a <GRAPH> alert; the unit suite cannot load
     # thold_process.php.
     - name: Check the Threshold Daemon worker sends a graph alert

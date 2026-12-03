@@ -147,18 +147,34 @@ while (true) {
 		usleep(1);
 
 		$start_time = time();
+		$after_id   = 0;
+		$batches    = 0;
 
-		$tholds = thold_get_thresholds_precheck($thread, $start_time);
+		/**
+		 * Walk this thread's queue in bounded batches, so a backlog costs time
+		 * rather than memory. Each batch reads the queued samples, checks each
+		 * threshold once, and deletes the rows it read.
+		 */
+		while (cacti_sizeof($ids = thold_daemon_queue_batch_ids($thread, $start_time, $after_id))) {
+			$after_id = end($ids);
+			$batches++;
 
-		$total_tholds = cacti_sizeof($tholds);
+			$tholds = thold_daemon_queue_samples($ids, $start_time);
 
-		thold_daemon_debug(sprintf('Found %u Thresholds to check for current values.', $total_tholds), $thread);
+			thold_daemon_debug(sprintf('Found %u queued samples for %u Thresholds to check for current values.', cacti_sizeof($tholds), cacti_sizeof($ids)), $thread);
 
-		if (cacti_sizeof($tholds)) {
 			$rrd_reindexed      = [];
 			$rrd_time_reindexed = [];
 
 			thold_daemon_debug('Getting current values and normalizing multi-item Data Sources for Thresholds', $thread);
+
+			/**
+			 * One transaction per batch: each sample is an UPDATE, and as an
+			 * autocommit each one waited for its own log flush. If the worker
+			 * dies mid-batch the samples roll back and, as the queue rows are
+			 * deleted only after the commit, the next cycle reads them again.
+			 */
+			db_execute('START TRANSACTION');
 
 			foreach ($tholds as $thold_data) {
 				$item = [];
@@ -216,7 +232,9 @@ while (true) {
 				}
 			}
 
-			$tholds = thold_get_thresholds_tholdcheck($thread, $start_time);
+			db_execute('COMMIT');
+
+			$tholds = thold_daemon_queue_checks($thread, $ids);
 
 			$total_tholds = cacti_sizeof($tholds);
 
@@ -234,26 +252,15 @@ while (true) {
 				}
 			}
 
-			$end = microtime(true);
-
-			if (read_config_option('remote_storage_method') == 1) {
-				db_execute_prepared('DELETE ptdd
-					FROM plugin_thold_daemon_data AS ptdd
-					INNER JOIN thold_data AS td
-					ON ptdd.id = td.id
-					WHERE ptdd.poller_id = ?
-					AND td.thread_id = ?
-					AND ptdd.time <= FROM_UNIXTIME(?)',
-					[$config['poller_id'], $thread, $start_time]);
-			} else {
-				db_execute_prepared('DELETE ptdd
-					FROM plugin_thold_daemon_data AS ptdd
-					INNER JOIN thold_data AS td
-					ON ptdd.id = td.id
-					WHERE td.thread_id = ?
-					AND ptdd.time <= FROM_UNIXTIME(?)',
-					[$thread, $start_time]);
+			if (!thold_daemon_queue_delete($ids, $start_time)) {
+				thold_cacti_log('WARNING: Failed to remove processed rows from the Threshold Daemon queue.', $thread);
 			}
+
+			unset($tholds, $rrd_reindexed, $rrd_time_reindexed);
+		}
+
+		if ($batches > 0) {
+			thold_daemon_debug(sprintf('Processed %u batches, peak memory %u bytes.', $batches, memory_get_peak_usage(true)), $thread);
 		} else {
 			sleep(5);
 
@@ -311,142 +318,6 @@ function thold_daemon_debug($message, $thread) {
 	if ($debug || $daemon_debug) {
 		thold_cacti_log($message, $thread);
 	}
-}
-
-/**
- * Fetches the set of "live" percent/expression-based thresholds
- * (thold_enabled and thold_per_enabled, flagged for a tcheck-style
- * evaluation) queued for a worker thread by the daemon's data
- * distribution step, restricted to hosts reporting as up. Uses the
- * remote-poller-aware host status join when remote storage is
- * configured. Filtered further via the 'thold_get_live_hosts' plugin
- * hook.
- *
- * @param int   $thread     The worker thread id to fetch queued
- *                         thresholds for.
- * @param float $start_time The batch's start timestamp; only rows
- *                         queued at or before this time are included.
- *
- * @return array The matching threshold records.
- *
- * @global array $config Cacti global configuration array; used when
- *                       remote storage is configured.
- */
-function thold_get_thresholds_tholdcheck($thread, $start_time) {
-	global $config;
-
-	// check all thresholds
-	if (read_config_option('remote_storage_method') == 1) {
-		$sql_query = "SELECT td.*, h.hostname,
-			h.description, h.notes AS dnotes, h.snmp_engine_id
-			FROM plugin_thold_daemon_data AS tdd
-			INNER JOIN thold_data AS td
-			ON td.id = tdd.id
-			LEFT JOIN data_template_rrd AS dtr
-			ON dtr.id = td.data_template_rrd_id
-			LEFT JOIN host as h
-			ON td.host_id = h.id
-			WHERE td.thread_id = ?
-			AND tdd.poller_id = ?
-			AND tdd.time <= FROM_UNIXTIME(?)
-			AND td.thold_enabled = 'on'
-			AND td.thold_per_enabled = 'on'
-			AND td.tcheck = 1
-			AND h.status = 3";
-
-		$tholds = api_plugin_hook_function('thold_get_live_hosts',
-			db_fetch_assoc_prepared($sql_query, [$thread, $config['poller_id'], $start_time])
-		);
-	} else {
-		$sql_query = "SELECT td.*, h.hostname,
-			h.description, h.notes AS dnotes, h.snmp_engine_id
-			FROM plugin_thold_daemon_data AS tdd
-			INNER JOIN thold_data AS td
-			ON td.id = tdd.id
-			LEFT JOIN data_template_rrd AS dtr
-			ON dtr.id = td.data_template_rrd_id
-			LEFT JOIN host as h
-			ON td.host_id = h.id
-			WHERE td.thread_id = ?
-			AND tdd.time <= FROM_UNIXTIME(?)
-			AND td.thold_enabled = 'on'
-			AND td.thold_per_enabled = 'on'
-			AND td.tcheck = 1
-			AND h.status = 3";
-
-		$tholds = api_plugin_hook_function('thold_get_live_hosts',
-			db_fetch_assoc_prepared($sql_query, [$thread, $start_time])
-		);
-	}
-
-	return $tholds;
-}
-
-/**
- * Fetches the set of thresholds (with their associated data source
- * details) queued for a worker thread by the daemon's data
- * distribution step, for standard (non-percent/expression) threshold
- * evaluation. Uses the remote-poller-aware query variant when remote
- * storage is configured.
- *
- * @param int   $thread     The worker thread id to fetch queued
- *                         thresholds for.
- * @param float $start_time The batch's start timestamp; only rows
- *                         queued at or before this time are included.
- *
- * @return array The matching threshold records joined with data source
- *               details.
- *
- * @global array $config Cacti global configuration array; used when
- *                       remote storage is configured.
- */
-function thold_get_thresholds_precheck($thread, $start_time) {
-	global $config;
-
-	if (read_config_option('remote_storage_method') == 1) {
-		$sql_query = "SELECT tdd.id, tdd.rrd_reindexed, tdd.rrd_time_reindexed,
-			td.id AS thold_id, td.name_cache AS thold_name, td.local_graph_id,
-			td.percent_ds, td.expression, td.upper_ds, td.data_type, td.cdef, td.local_data_id,
-			td.data_template_rrd_id, td.lastread,
-			UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
-			dtr.data_source_name AS name, dtr.data_source_type_id,
-			dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
-			FROM plugin_thold_daemon_data AS tdd
-			INNER JOIN thold_data AS td
-			ON td.id = tdd.id
-			LEFT JOIN data_template_rrd AS dtr
-			ON dtr.id = td.data_template_rrd_id
-			LEFT JOIN data_template_data AS dtd
-			ON dtd.local_data_id = td.local_data_id
-			WHERE td.thread_id = ?
-			AND tdd.poller_id = ?
-			AND tdd.time <= FROM_UNIXTIME(?)
-			AND dtr.data_source_name != ''";
-
-		$tholds = db_fetch_assoc_prepared($sql_query, [$thread, $config['poller_id'], $start_time]);
-	} else {
-		$sql_query = "SELECT tdd.id, tdd.rrd_reindexed, tdd.rrd_time_reindexed,
-			td.id AS thold_id, td.name_cache AS thold_name, td.local_graph_id,
-			td.percent_ds, td.expression, td.upper_ds, td.data_type, td.cdef, td.local_data_id,
-			td.data_template_rrd_id, td.lastread,
-			UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
-			dtr.data_source_name AS name, dtr.data_source_type_id,
-			dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
-			FROM plugin_thold_daemon_data AS tdd
-			INNER JOIN thold_data AS td
-			ON td.id = tdd.id
-			LEFT JOIN data_template_rrd AS dtr
-			ON dtr.id = td.data_template_rrd_id
-			LEFT JOIN data_template_data AS dtd
-			ON dtd.local_data_id = td.local_data_id
-			WHERE td.thread_id = ?
-			AND tdd.time <= FROM_UNIXTIME(?)
-			AND dtr.data_source_name != ''";
-
-		$tholds = db_fetch_assoc_prepared($sql_query, [$thread, $start_time]);
-	}
-
-	return $tholds;
 }
 
 /**
