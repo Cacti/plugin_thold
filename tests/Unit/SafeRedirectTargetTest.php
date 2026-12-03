@@ -43,7 +43,7 @@ final class SafeRedirectTargetTest extends TestCase {
 			'relative page'           => ['thold.php?tab=thold', 'thold.php?tab=thold'],
 			'absolute path'           => ['/cacti/graphs_new.php?host_id=3', '/cacti/graphs_new.php?host_id=3'],
 			'same host'               => ['https://cacti.example.com/cacti/thold.php', 'https://cacti.example.com/cacti/thold.php'],
-			'same host, other case'   => ['http://CACTI.example.com/cacti/thold.php', 'http://CACTI.example.com/cacti/thold.php'],
+			'same host, other case'   => ['https://CACTI.example.com/cacti/thold.php', 'https://CACTI.example.com/cacti/thold.php'],
 			'empty'                   => ['', 'fallback.php'],
 			'other host'              => ['https://evil.example.net/cacti/thold.php', 'fallback.php'],
 			'same host, other port'   => ['https://cacti.example.com:8443/cacti/thold.php', 'fallback.php'],
