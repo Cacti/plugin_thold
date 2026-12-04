@@ -29,7 +29,14 @@ chdir($config['base_path']);
 include_once('./plugins/thold/includes/database.php');
 
 print 'Force Running Thold Upgrade' . PHP_EOL;
-thold_upgrade_database(true);
+
+if (thold_upgrade_database(true) === false) {
+	print 'ERROR: This Thold install is older than ' . THOLD_UPGRADE_BASELINE . ' and was not upgraded.' . PHP_EOL;
+	print 'Run \'php plugins/thold/cli/upgrade_legacy.php\' from the Cacti directory first.' . PHP_EOL;
+
+	exit(1);
+}
+
 print 'Upgrade Complete!' . PHP_EOL;
 print 'Check your cacti.log for errors.' . PHP_EOL;
 print 'If you find them, please report on GitHub!' . PHP_EOL;

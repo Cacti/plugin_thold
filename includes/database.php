@@ -43,6 +43,16 @@ function thold_upgrade_needs_legacy($oldv) {
 }
 
 /**
+ * thold_upgrade_legacy_message - the notice shown in the web interface when an install predates the
+ * upgrade baseline.
+ *
+ * @return string
+ */
+function thold_upgrade_legacy_message() {
+	return __('This Thold install is older than %s and cannot be upgraded automatically.  Run \'php plugins/thold/cli/upgrade_legacy.php\' from the Cacti directory, then reload this page.', THOLD_UPGRADE_BASELINE, 'thold');
+}
+
+/**
  * thold_upgrade_blocked_by_legacy - logs and reports an install that predates the upgrade baseline,
  * so callers can stop before registering hooks, changing the schema or pruning files.
  *

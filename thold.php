@@ -1259,7 +1259,14 @@ function thold_edit() {
 		if (!isset($thold_data['local_graph_id'])) {
 			include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
-			thold_upgrade_database(true);
+			if (thold_upgrade_database(true) === false) {
+				// The page header has been sent, so say why here instead of redirecting
+				html_start_box('', '100%', false, '3', 'center', '');
+				print "<tr class='tableRow'><td class='textError'>" . html_escape(thold_upgrade_legacy_message()) . '</td></tr>';
+				html_end_box();
+
+				return;
+			}
 		}
 	} elseif (isset_request_var('local_data_id') &&
 		isset_request_var('local_graph_id') &&
