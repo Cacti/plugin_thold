@@ -48,7 +48,7 @@ from `THOLD_GATE_TREE`, which the runner sets.
 | Tier | Suite | What it checks |
 | --- | --- | --- |
 | `static` | `php-lint` | `php -l` on every PHP file on the oldest and newest PHP in `.github/workflows/plugin-ci-workflow.yml`. |
-| `unit` | `pest-unit` | The Pest suite on every PHP in that matrix, with the locked Pest harness and Cacti 1.2.x the plugin's CI uses. |
+| `unit` | `pest-unit` | The Pest suite on every PHP in that matrix, with the locked Pest harness and Cacti 1.2.x the plugin's CI uses, as an ordinary user so the permission tests run. |
 | `unit` | `tools-python` | The runner and the checks below. |
 | `i18n` | `i18n-pot` | `locales/po/cacti.pot` holds exactly the strings `xgettext` extracts from the source, using the command in `locales/build_gettext.sh`. |
 | `i18n` | `i18n-parity` | Every translation in every catalog keeps the format specifiers of its source string. |
