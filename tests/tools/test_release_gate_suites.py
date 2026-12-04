@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import subprocess
 import sys
 import tempfile
@@ -14,6 +16,7 @@ SUITES = ROOT / "tests/harness/suites"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SUITES))
 
+import bdd_live  # noqa: E402
 import i18n  # noqa: E402
 import live  # noqa: E402
 import package  # noqa: E402
@@ -287,6 +290,94 @@ class GraphAndTagTest(unittest.TestCase):
         self.assertEqual("v1.8", live.choose_from_tag(["v1.8", "v1.10", "v1.9"][:1] + ["v1.2"], head_tags=[]))
         self.assertEqual("v1.10", live.choose_from_tag(["v1.9", "v1.10"], head_tags=[]))
         self.assertIsNone(live.choose_from_tag(["v1.8.2"], head_tags=["v1.8.2"]))
+
+
+class BehaviourLiveTest(unittest.TestCase):
+    PAGE = """
+        <form id='filter' action='thold.php'><input name='rfilter' value='x'></form>
+        <form id='form1' action='/cacti/plugins/thold/thold.php' method='post'>
+            <input type='hidden' name='__csrf_magic' value='sid:abc'>
+            <input type='text' name='thold_hi' value='432'>
+            <input type='checkbox' name='exempt'>
+            <input type='checkbox' name='thold_enabled' value='on' checked>
+            <input type='text' name='locked' value='1' disabled>
+            <input type='submit' name='save' value='Save'>
+            <select name='thold_type'><option value='0'>Hi</option><option value='2' selected>Time</option></select>
+            <select name='cdef'><option value='0'>None</option><option value='5'>Bits</option></select>
+            <select name='notify_accounts[]' multiple><option value='1'>ops</option><option value='2'>noc</option></select>
+            <select name='lists[]' multiple><option value='3' selected>a</option><option value='4' selected>b</option></select>
+            <textarea name='notes'>check &amp; fix</textarea>
+        </form>"""
+
+    def test_a_form_submits_what_a_browser_would(self) -> None:
+        form = bdd_live.find_form(self.PAGE, "thold_hi")
+
+        self.assertEqual("/cacti/plugins/thold/thold.php", form["action"])
+        self.assertEqual([
+            ("__csrf_magic", "sid:abc"), ("thold_hi", "432"), ("thold_enabled", "on"),
+            ("thold_type", "2"), ("cdef", "0"), ("lists[]", "3"), ("lists[]", "4"), ("notes", "check & fix"),
+        ], form["fields"])
+
+    def test_a_form_is_found_by_a_field_it_holds(self) -> None:
+        self.assertEqual("filter", bdd_live.find_form(self.PAGE, "rfilter")["id"])
+        self.assertIsNone(bdd_live.find_form(self.PAGE, "missing"))
+        self.assertEqual({}, bdd_live.form_values(self.PAGE, "missing"))
+
+    def test_sql_literals_are_quoted_and_escaped(self) -> None:
+        self.assertEqual("3", bdd_live.sql_literal(3))
+        self.assertEqual("'it''s'", bdd_live.sql_literal("it's"))
+        self.assertEqual("'a\\\\b'", bdd_live.sql_literal("a\\b"))
+
+    def test_every_live_scenario_has_a_feature_and_a_unique_sentence(self) -> None:
+        titles = [title for _, title, _ in bdd_live.SCENARIOS]
+
+        self.assertEqual(len(titles), len(set(titles)))
+        self.assertTrue(30 <= len(titles) <= 50, len(titles))
+        for feature, title, _ in bdd_live.SCENARIOS:
+            self.assertTrue(feature.startswith("Feature: "), feature)
+            self.assertNotIn("Scenario", title)
+            self.assertEqual(title, title.strip())
+
+    def test_a_failing_scenario_reports_its_steps_and_fails_the_run(self) -> None:
+        def broken(ctx) -> None:
+            ctx.given("a step that runs")
+            ctx.check(False, "the outcome was wrong")
+
+        saved = list(bdd_live.SCENARIOS)
+        self.addCleanup(lambda: bdd_live.SCENARIOS.__setitem__(slice(None), saved))
+        bdd_live.SCENARIOS[:] = [("Feature: f", "a scenario that fails", broken)]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "report.json"
+            with contextlib.redirect_stdout(io.StringIO()) as printed:
+                status = bdd_live.main(["--url", "http://127.0.0.1:9", "--stack", "none", "--secrets", tmp, "--out", str(out)])
+            report = out.read_text(encoding="utf-8")
+
+        self.assertEqual(1, status)
+        self.assertIn('"Given a step that runs"', report)
+        self.assertIn("the outcome was wrong", report)
+        self.assertIn("1 scenarios, 0 passed, 0 skipped, 1 failed.", printed.getvalue())
+
+    def test_a_skipped_scenario_names_its_defect_and_does_not_run(self) -> None:
+        ran = []
+        saved, saved_skips = list(bdd_live.SCENARIOS), dict(bdd_live.SKIPPED)
+        self.addCleanup(lambda: bdd_live.SCENARIOS.__setitem__(slice(None), saved))
+        self.addCleanup(lambda: (bdd_live.SKIPPED.clear(), bdd_live.SKIPPED.update(saved_skips)))
+        bdd_live.SCENARIOS[:] = [("Feature: f", "a known defect", ran.append), ("Feature: f", "a passing one", lambda ctx: None)]
+        bdd_live.SKIPPED.clear()
+        bdd_live.SKIPPED["a known defect"] = "defect: includes/x.php:1 wrong"
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as printed:
+            status = bdd_live.main(["--url", "http://127.0.0.1:9", "--stack", "none", "--secrets", tmp])
+
+        self.assertEqual(0, status)
+        self.assertEqual([], ran)
+        self.assertIn("defect: includes/x.php:1 wrong", printed.getvalue())
+        self.assertIn("2 scenarios, 1 passed, 1 skipped, 0 failed.", printed.getvalue())
+
+    def test_every_skip_reason_names_an_issue_or_a_defect_location(self) -> None:
+        for title, reason in bdd_live.SKIPPED.items():
+            self.assertRegex(reason, r"^(https://github\.com/\S+|defect: \S+:\d+)", title)
 
 
 if __name__ == "__main__":

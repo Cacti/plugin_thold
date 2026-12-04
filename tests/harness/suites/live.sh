@@ -8,6 +8,8 @@
 #                     the tree; the plugin schema equals a fresh install's; no log error
 #   live.sh pages     crawl every plugin page and tab and the Cacti pages it hooks into,
 #                     and draw a graph with a percentage threshold's HRULE colour
+#   live.sh bdd       the behaviour scenarios in bdd_live.py: install, upgrade, forms posted
+#                     with their CSRF token, poller runs, acknowledgment and restricted users
 #
 # THOLD_GATE_PHP picks the interpreter for the web container (default 8.2, the
 # oldest the plugin's CI tests); THOLD_GATE_FROM names the tag to upgrade from.
@@ -146,7 +148,19 @@ pages)
 	check_log || status=1
 	exit "$status"
 	;;
+bdd)
+	stack_up "$php"
+	# The restricted operator's password, generated like the others.
+	stack_secret "$STACK_WORK/secrets/operator"
+	bring_up cacti
+	stack_sql cacti <"$GATE_DIR/suites/seed.sql"
+	stack_exec php poller.php --force >/dev/null 2>&1 || true
+	stack_quiesce
+	stack_serve
+	python3 "$GATE_DIR/suites/bdd_live.py" --url "$STACK_URL" --stack "$STACK" --secrets "$STACK_WORK/secrets" \
+		--out "${THOLD_GATE_RESULTS:-$STACK_WORK/out}/bdd-live.json"
+	;;
 *)
-	die "usage: live.sh install|upgrade|pages"
+	die "usage: live.sh install|upgrade|pages|bdd"
 	;;
 esac

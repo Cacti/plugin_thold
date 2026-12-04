@@ -18,6 +18,10 @@
 			<directory>./tests/Unit</directory>
 			<directory>./tests/Integration</directory>
 		</testsuite>
+		<!-- Behaviour scenarios: one file per feature, run by the release gate's bdd tier. -->
+		<testsuite name="Behaviour">
+			<directory>./tests/Behaviour</directory>
+		</testsuite>
 	</testsuites>
 
 	<!--

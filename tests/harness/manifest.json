@@ -22,7 +22,8 @@
             "title": "Pest unit suite on every PHP in the plugin's CI matrix",
             "command": [
                 "bash",
-                "tests/harness/suites/unit.sh"
+                "tests/harness/suites/unit.sh",
+                "Unit"
             ],
             "profiles": [
                 "nightly",
@@ -52,6 +53,38 @@
             ],
             "blocking": true,
             "timeout_minutes": 10
+        },
+        {
+            "id": "bdd-scenarios",
+            "tier": "bdd",
+            "title": "Behaviour scenarios for threshold evaluation, notification and administration on every PHP in the plugin's CI matrix",
+            "command": [
+                "bash",
+                "tests/harness/suites/unit.sh",
+                "Behaviour"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 60
+        },
+        {
+            "id": "bdd-live",
+            "tier": "bdd",
+            "title": "Behaviour scenarios on live Cacti 1.2.x: install, upgrade, forms with CSRF, a poller-driven breach and restoral, acknowledgment and restricted-user permissions",
+            "command": [
+                "bash",
+                "tests/harness/suites/live.sh",
+                "bdd"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 40
         },
         {
             "id": "i18n-pot",

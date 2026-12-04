@@ -48,8 +48,10 @@ from `THOLD_GATE_TREE`, which the runner sets.
 | Tier | Suite | What it checks |
 | --- | --- | --- |
 | `static` | `php-lint` | `php -l` on every PHP file on the oldest and newest PHP in `.github/workflows/plugin-ci-workflow.yml`. |
-| `unit` | `pest-unit` | The Pest suite on every PHP in that matrix, with the locked Pest harness and Cacti 1.2.x the plugin's CI uses, as an ordinary user so the permission tests run. |
+| `unit` | `pest-unit` | The `Unit` testsuite of `phpunit.xml` on every PHP in that matrix, with the locked Pest harness and Cacti 1.2.x the plugin's CI uses, as an ordinary user so the permission tests run. |
 | `unit` | `tools-python` | The runner and the checks below. |
+| `bdd` | `bdd-scenarios` | The `Behaviour` testsuite, `tests/Behaviour/`, run like `pest-unit`: one file per feature, each scenario a sentence describing a behaviour of the plugin's real functions. |
+| `bdd` | `bdd-live` | The scenarios in `suites/bdd_live.py` on a live Cacti 1.2.x and MariaDB: install and upgrade from the command line and a page, forms posted with their CSRF token, poller runs that drive a breach and a restoral, acknowledgment, and a restricted user who may view only some graphs. |
 | `i18n` | `i18n-pot` | `locales/po/cacti.pot` holds exactly the strings `xgettext` extracts from the source, using the command in `locales/build_gettext.sh`. |
 | `i18n` | `i18n-parity` | Every translation in every catalog keeps the format specifiers of its source string. |
 | `i18n` | `i18n-sprintf` | Every format string in the template and the catalogs runs through `sprintf()` on PHP 8 with the arguments it names. A string such as `100%%%` throws there. |
@@ -60,6 +62,18 @@ from `THOLD_GATE_TREE`, which the runner sets.
 | `package` | `package-version-develop` | The same, but a `develop` heading is accepted (nightly profile). |
 | `package` | `package-manifest` | `manifest.json` lists exactly the top-level files (the plugin's `tests/bin/validate-manifest.php`). |
 | `package` | `package-archive` | `git archive HEAD`, which is what a tag's source archive holds, has no development files. Advisory until `.gitattributes` excludes them. |
+
+The two `bdd` suites correspond to the `behaviour` suite of Cacti core's gate.
+Their scenarios are titled as plain sentences ("an operator acknowledges an
+alerting threshold") and mark their Given, When and Then steps: comments in the
+Pest files, and step lines that `bdd_live.py` prints with a failing scenario and
+writes to `bdd-live.json` in the results directory. A scenario that shows a
+known defect is skipped with a reason that starts with the issue URL, or with
+`defect:` and the file and line, and is written for the correct behaviour, so
+fixing the defect means removing the skip. It is never an expected failure.
+`bdd-live` leaves out the `cacti.log` check described below: its mail scenarios
+hand alerts to Cacti's mailer on a stack with no mail server, which logs a
+mailer warning by design.
 
 Two choices in the live suites are deliberate:
 
@@ -94,7 +108,7 @@ Downloads (a Cacti checkout, the Pest harness) and built images are kept in
 
 | Variable | Default | Use |
 | --- | --- | --- |
-| `THOLD_GATE_PHP` | the CI matrix | Space-separated PHP minors, to narrow `php-lint`, `pest-unit` and the PHP runs of `i18n-sprintf`; for the live suites, the one PHP of the web container (default 8.2). |
+| `THOLD_GATE_PHP` | the CI matrix | Space-separated PHP minors, to narrow `php-lint`, `pest-unit`, `bdd-scenarios` and the PHP runs of `i18n-sprintf`; for the live suites, the one PHP of the web container (default 8.2). |
 | `THOLD_GATE_CACTI` | a clone of Cacti `1.2.x` | A Cacti 1.2.x directory to use instead. |
 | `THOLD_GATE_FROM` | newest release tag that is not the tree | The tag `upgrade-from-release` starts from. |
 | `THOLD_GATE_CACHE` | `tests/harness/cache` | Where downloads are kept. |
