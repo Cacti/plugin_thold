@@ -304,6 +304,8 @@ class BehaviourLiveTest(unittest.TestCase):
             <input type='submit' name='save' value='Save'>
             <select name='thold_type'><option value='0'>Hi</option><option value='2' selected>Time</option></select>
             <select name='cdef'><option value='0'>None</option><option value='5'>Bits</option></select>
+            <select name='notify_accounts[]' multiple><option value='1'>ops</option><option value='2'>noc</option></select>
+            <select name='lists[]' multiple><option value='3' selected>a</option><option value='4' selected>b</option></select>
             <textarea name='notes'>check &amp; fix</textarea>
         </form>"""
 
@@ -313,7 +315,7 @@ class BehaviourLiveTest(unittest.TestCase):
         self.assertEqual("/cacti/plugins/thold/thold.php", form["action"])
         self.assertEqual([
             ("__csrf_magic", "sid:abc"), ("thold_hi", "432"), ("thold_enabled", "on"),
-            ("thold_type", "2"), ("cdef", "0"), ("notes", "check & fix"),
+            ("thold_type", "2"), ("cdef", "0"), ("lists[]", "3"), ("lists[]", "4"), ("notes", "check & fix"),
         ], form["fields"])
 
     def test_a_form_is_found_by_a_field_it_holds(self) -> None:
@@ -354,7 +356,28 @@ class BehaviourLiveTest(unittest.TestCase):
         self.assertEqual(1, status)
         self.assertIn('"Given a step that runs"', report)
         self.assertIn("the outcome was wrong", report)
-        self.assertIn("1 scenarios, 0 passed, 1 failed.", printed.getvalue())
+        self.assertIn("1 scenarios, 0 passed, 0 skipped, 1 failed.", printed.getvalue())
+
+    def test_a_skipped_scenario_names_its_defect_and_does_not_run(self) -> None:
+        ran = []
+        saved, saved_skips = list(bdd_live.SCENARIOS), dict(bdd_live.SKIPPED)
+        self.addCleanup(lambda: bdd_live.SCENARIOS.__setitem__(slice(None), saved))
+        self.addCleanup(lambda: (bdd_live.SKIPPED.clear(), bdd_live.SKIPPED.update(saved_skips)))
+        bdd_live.SCENARIOS[:] = [("Feature: f", "a known defect", ran.append), ("Feature: f", "a passing one", lambda ctx: None)]
+        bdd_live.SKIPPED.clear()
+        bdd_live.SKIPPED["a known defect"] = "defect: includes/x.php:1 wrong"
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as printed:
+            status = bdd_live.main(["--url", "http://127.0.0.1:9", "--stack", "none", "--secrets", tmp])
+
+        self.assertEqual(0, status)
+        self.assertEqual([], ran)
+        self.assertIn("defect: includes/x.php:1 wrong", printed.getvalue())
+        self.assertIn("2 scenarios, 1 passed, 1 skipped, 0 failed.", printed.getvalue())
+
+    def test_every_skip_reason_names_an_issue_or_a_defect_location(self) -> None:
+        for title, reason in bdd_live.SKIPPED.items():
+            self.assertRegex(reason, r"^(https://github\.com/\S+|defect: \S+:\d+)", title)
 
 
 if __name__ == "__main__":

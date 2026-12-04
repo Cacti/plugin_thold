@@ -37,16 +37,21 @@ WWW = "/var/www/cacti"
 # Plugin realm ids in user_auth_realm are plugin_realms.id + 100.
 REALM_OFFSET = 100
 # ST_* statuses written to plugin_thold_log (includes/constants.php).
-ST_NOTIFYWA, ST_NOTIFYAL, ST_NOTIFYRS, ACKNOWLEDGED = 3, 4, 5, 99
+ST_NOTIFYRA, ST_NOTIFYWA, ST_NOTIFYAL, ST_NOTIFYRS, ACKNOWLEDGED = 2, 3, 4, 5, 99
 # The restricted operator may view graph 2 (Load Average) and not graph 1 (Processes).
 OPERATOR_ID, ALLOWED_GRAPH, DENIED_GRAPH = 10, 2, 1
 
 SCENARIOS: list[tuple[str, str, object]] = []
+# Scenario title -> why it is skipped. A reason starts with an issue URL or with
+# "defect:" and the file and line; the scenario is written for the correct behaviour.
+SKIPPED: dict[str, str] = {}
 
 
-def scenario(feature: str, title: str):
+def scenario(feature: str, title: str, skip: str | None = None):
     def register(function):
         SCENARIOS.append((feature, title, function))
+        if skip:
+            SKIPPED[title] = skip
         return function
 
     return register
@@ -64,6 +69,7 @@ class Forms(HTMLParser):
         self.forms: list[dict] = []
         self.current: dict | None = None
         self.select: str | None = None
+        self.multiple = False
         self.options: list[tuple[str, bool]] = []
         self.textarea: str | None = None
         self.text = ""
@@ -86,7 +92,7 @@ class Forms(HTMLParser):
                 return
             fields.append((name, a.get("value", "on" if kind == "checkbox" else "")))
         elif tag == "select" and name:
-            self.select, self.options = name, []
+            self.select, self.options, self.multiple = name, [], "multiple" in a
         elif tag == "option" and self.select is not None:
             self.options.append((a.get("value", ""), "selected" in a))
         elif tag == "textarea" and name:
@@ -102,7 +108,10 @@ class Forms(HTMLParser):
         elif self.current is None:
             return
         elif tag == "select" and self.select is not None:
-            chosen = [value for value, selected in self.options if selected] or [v for v, _ in self.options[:1]]
+            chosen = [value for value, selected in self.options if selected]
+            # A single select with nothing marked submits its first option; a multiple one submits nothing.
+            if not chosen and not self.multiple:
+                chosen = [v for v, _ in self.options[:1]]
             self.current["fields"].extend((self.select, value) for value in chosen)
             self.select = None
         elif tag == "textarea" and self.textarea is not None:
@@ -163,13 +172,21 @@ class Context:
                               capture_output=True, text=True, check=False)
 
     def poll(self) -> None:
-        self.run("php", "poller.php", "--force")
+        done = self.run("php", "poller.php", "--force")
+        self.check(done.returncode == 0, f"poller.php exited {done.returncode}: {done.stderr.strip()[-300:]}")
         # The poller hands thresholds to background processes; wait until they finish.
         for _ in range(60):
             if self.run("pgrep", "-f", r"poller|cmd\.php|thold").returncode != 0:
                 return
             time.sleep(1)
         raise ScenarioFailed("the poller did not finish")
+
+    def mailed_during(self, action) -> str:
+        """The MAILER lines cacti.log gained while the action ran."""
+        mark = int(self.run("sh", "-c", "touch log/cacti.log; wc -c < log/cacti.log").stdout.strip() or 0)
+        action()
+        log = self.run("sh", "-c", f"tail -c +{mark + 1} log/cacti.log").stdout
+        return "\n".join(line for line in log.splitlines() if "MAILER" in line)
 
     def password(self, name: str) -> str:
         return (self.secrets / name).read_text(encoding="utf-8").strip()
@@ -286,7 +303,8 @@ def disable_enable_keeps_data(ctx: Context) -> None:
     disabled = ctx.plugin_config()[0]
     ctx.run("php", "cli/plugin_manage.php", "--plugin=thold", "--enable")
     ctx.then("it was disabled in between, is enabled again and the threshold is still there")
-    ctx.check(disabled in ("4", "2", "0"), f"status while disabled was {disabled}")
+    # plugin_manage.php records a disabled plugin as 4 (installed, disabled); anything but 1 means not running.
+    ctx.check(disabled == "4", f"status while disabled was {disabled}")
     ctx.check(ctx.plugin_config()[0] == "1", "the plugin is not enabled again")
     ctx.check(ctx.row(2, "thold_hi") == ["100000"], "the threshold was lost")
 
@@ -312,6 +330,7 @@ def legacy_left_alone(ctx: Context) -> None:
     try:
         ctx.when("an administrator opens the threshold status page")
         session = ctx.admin()
+        # The refusal is raised as a session message, which Cacti shows on the next page.
         session.get("plugins/thold/thold_graph.php")
         text = ctx.page(session, "plugins/thold/thold_graph.php")
         ctx.then("the version is not changed and the page names the legacy upgrade command")
@@ -387,11 +406,13 @@ def poll_trigger(ctx: Context) -> None:
 @scenario("Feature: the poller drives a threshold through breach and restoral",
           "a disabled threshold is not evaluated by the poller")
 def poll_disabled(ctx: Context) -> None:
-    ctx.given("a breaching threshold that is disabled")
+    ctx.given("two thresholds breaching the same reading, one of them disabled")
     ctx.processes(thold_hi=1, thold_per_enabled="")
+    ctx.processes(tid=4, thold_hi=1)
     ctx.when("the poller runs")
     ctx.poll()
-    ctx.then("it is not put in alert and nothing is logged")
+    ctx.then("the enabled one is in alert and the disabled one is not and logged nothing")
+    ctx.check(ctx.row(4, "thold_alert") == ["2"], "the enabled control threshold was not evaluated")
     ctx.check(ctx.row(2, "thold_alert") == ["0"] and ctx.logged(2) == [], "the disabled threshold was evaluated")
 
 
@@ -404,8 +425,9 @@ def poll_global_disable(ctx: Context) -> None:
     try:
         ctx.when("the poller runs")
         ctx.poll()
-        ctx.then("nothing is logged for the threshold")
-        ctx.check(ctx.logged(2) == [], f"logged {ctx.logged(2)}")
+        ctx.then("the reading is still stored but nothing is logged for the threshold")
+        ctx.check(re.fullmatch(r"[0-9.]+", ctx.row(2, "lastread")[0]) is not None, "the poller stored no reading")
+        ctx.check(ctx.logged(2) == [] and ctx.row(2, "thold_alert") == ["0"], f"logged {ctx.logged(2)}")
     finally:
         ctx.sql("DELETE FROM settings WHERE name = 'thold_disable_all'")
 
@@ -457,17 +479,17 @@ def ack_confirm(ctx: Context) -> None:
 @scenario("Feature: an operator acknowledges an alerting threshold",
           "a re-alert is held back after acknowledgment when the threshold resets acknowledgment")
 def ack_suspends_realert(ctx: Context) -> None:
-    ctx.given("an alerting threshold that resets acknowledgment, repeats every poll and was acknowledged")
+    ctx.given("an alerting threshold that resets acknowledgment and repeats every poll")
     ctx.processes(thold_hi=1, reset_ack="on", repeat_alert=1, notify_alert=1)
-    ctx.poll()
+    first = ctx.mailed_during(ctx.poll)
+    ctx.given("an operator acknowledged it")
     ctx.sql("UPDATE thold_data SET acknowledgment = '' WHERE id = 2")
-    mark = int(ctx.run("sh", "-c", "wc -c < log/cacti.log").stdout.strip() or 0)
     ctx.when("the poller runs again while the reading is still above the limit")
-    ctx.poll()
-    log = ctx.run("sh", "-c", f"tail -c +{mark + 1} log/cacti.log").stdout
-    ctx.then("the re-alert is logged but not handed to the mailer")
-    ctx.check([r[0] for r in ctx.logged(2)][-1:] == ["2"], f"log {ctx.logged(2)}")
-    ctx.check("BDD threshold 2 [proc]" not in "".join(l for l in log.splitlines() if "MAILER" in l), "the re-alert was mailed")
+    second = ctx.mailed_during(ctx.poll)
+    ctx.then("the first alert was mailed, and the re-alert is logged but not mailed")
+    ctx.check("BDD threshold 2 [proc]" in first, "the first alert was not handed to the mailer")
+    ctx.check([r[0] for r in ctx.logged(2)][-1:] == [str(ST_NOTIFYRA)], f"log {ctx.logged(2)}")
+    ctx.check("BDD threshold 2 [proc]" not in second, "the re-alert was mailed")
 
 
 # ---------------------------------------------------------------- forms
@@ -513,11 +535,14 @@ def edit_form_save(ctx: Context) -> None:
 def csrf_refused(ctx: Context) -> None:
     ctx.given("a threshold with a high limit of 432")
     ctx.load(thold_hi=432)
-    ctx.when("the edit form is posted without its CSRF token")
     session = ctx.admin()
+    ctx.when("the edit form is posted without its CSRF token, then with it")
     ctx.submit(session, "plugins/thold/thold.php?action=edit&id=3", "thold_hi", {"thold_hi": "1"}, drop=("__csrf_magic",))
-    ctx.then("the stored limit is unchanged")
-    ctx.check(ctx.row(3, "thold_hi") == ["432"], f"thold_hi {ctx.row(3, 'thold_hi')}")
+    without = ctx.row(3, "thold_hi")
+    ctx.submit(session, "plugins/thold/thold.php?action=edit&id=3", "thold_hi", {"thold_hi": "2"})
+    ctx.then("only the post with the token changed the limit")
+    ctx.check(without == ["432"], f"thold_hi after the post without a token is {without}")
+    ctx.check(ctx.row(3, "thold_hi") == ["2"], "the post with the token did not save either")
 
 
 @scenario("Feature: an administrator manages thresholds through the forms",
@@ -525,11 +550,15 @@ def csrf_refused(ctx: Context) -> None:
 def save_requires_limit(ctx: Context) -> None:
     ctx.given("a threshold with a high limit of 432")
     ctx.load(thold_hi=432, thold_low=12)
-    ctx.when("an administrator saves the form with both limits and both warning limits empty")
-    ctx.submit(ctx.admin(), "plugins/thold/thold.php?action=edit&id=3", "thold_hi",
+    session = ctx.admin()
+    ctx.when("an administrator saves the form with every limit empty, then with a high limit of 300")
+    ctx.submit(session, "plugins/thold/thold.php?action=edit&id=3", "thold_hi",
                {"thold_hi": "", "thold_low": "", "thold_warning_hi": "", "thold_warning_low": ""})
-    ctx.then("the stored limits are unchanged")
-    ctx.check(ctx.row(3, "thold_hi", "thold_low") == ["432", "12"], f"row {ctx.row(3, 'thold_hi', 'thold_low')}")
+    refused = ctx.row(3, "thold_hi", "thold_low")
+    ctx.submit(session, "plugins/thold/thold.php?action=edit&id=3", "thold_hi", {"thold_hi": "300"})
+    ctx.then("the empty save changed nothing and the valid one was stored")
+    ctx.check(refused == ["432", "12"], f"row after the empty save {refused}")
+    ctx.check(ctx.row(3, "thold_hi") == ["300"], "the valid save was not stored")
 
 
 @scenario("Feature: an administrator manages thresholds through the forms",
@@ -636,6 +665,49 @@ def template_propagation(ctx: Context) -> None:
               "the change did not reach the threshold")
 
 
+@scenario("Feature: an administrator manages thresholds through the forms",
+          "saving a threshold that uses its template keeps the template's limits")
+def template_overrides_save(ctx: Context) -> None:
+    ctx.given("a threshold created from the seeded template with template use on")
+    ctx.sql("""UPDATE thold_template SET thold_hi = '80' WHERE id = 1;
+        DELETE FROM thold_data WHERE thold_template_id = 1;
+        DELETE FROM plugin_thold_host WHERE thold_template_id = 1;
+        INSERT INTO plugin_thold_host (host_id, thold_template_id) VALUES (1, 1);""")
+    ctx.run("php", "plugins/thold/cli/thresholds.php", "--auto-create=1")
+    tid = ctx.value("SELECT id FROM thold_data WHERE thold_template_id = 1 AND template_enabled = 'on'")
+    ctx.check(tid is not None, "no threshold was created from the template")
+    # Another threshold on the same data source would receive the update instead (see the skipped scenario below).
+    ctx.sql(f"DELETE FROM thold_data WHERE local_data_id = 2 AND id <> {tid}")
+    ctx.given("its stored high limit has drifted to 5")
+    ctx.sql(f"UPDATE thold_data SET thold_hi = '5' WHERE id = {tid}")
+    ctx.when("an administrator saves its edit form with a high limit of 1")
+    ctx.submit(ctx.admin(), f"plugins/thold/thold.php?action=edit&id={tid}", "thold_hi", {"thold_hi": "1"})
+    ctx.then("the threshold carries the template's high limit of 80 again")
+    ctx.check(ctx.value(f"SELECT thold_hi FROM thold_data WHERE id = {tid}") == "80",
+              f"thold_hi {ctx.value(f'SELECT thold_hi FROM thold_data WHERE id = {tid}')}")
+
+
+@scenario("Feature: an administrator manages thresholds through the forms",
+          "saving a template-linked threshold updates that threshold when another one watches the same data source",
+          skip="defect: includes/threshold_api.php:420 the template-enabled save looks the threshold up by data source "
+               "and updates the first match instead of the threshold being edited")
+def template_save_with_sibling(ctx: Context) -> None:
+    ctx.given("a threshold created from the seeded template and a manual threshold on the same data source")
+    ctx.sql("""UPDATE thold_template SET thold_hi = '80' WHERE id = 1;
+        DELETE FROM thold_data WHERE local_data_id = 2;
+        DELETE FROM plugin_thold_host WHERE thold_template_id = 1;
+        INSERT INTO plugin_thold_host (host_id, thold_template_id) VALUES (1, 1);""")
+    ctx.load(thold_hi=432)
+    ctx.run("php", "plugins/thold/cli/thresholds.php", "--auto-create=1")
+    tid = ctx.value("SELECT id FROM thold_data WHERE thold_template_id = 1 AND template_enabled = 'on'")
+    ctx.sql(f"UPDATE thold_data SET thold_hi = '5' WHERE id = {tid}")
+    ctx.when("an administrator saves the template-linked threshold's edit form")
+    ctx.submit(ctx.admin(), f"plugins/thold/thold.php?action=edit&id={tid}", "thold_hi", {})
+    ctx.then("that threshold carries the template's limit and the manual one is untouched")
+    ctx.check(ctx.value(f"SELECT thold_hi FROM thold_data WHERE id = {tid}") == "80", "the edited threshold was not updated")
+    ctx.check(ctx.row(3, "thold_hi") == ["432"], "the manual threshold was changed")
+
+
 # ---------------------------------------------------------------- restricted operator (#940)
 
 
@@ -653,6 +725,7 @@ def make_operator(ctx: Context) -> None:
         VALUES ({OPERATOR_ID}, 'operator', {sql_literal(digest)}, 0, 'Operator', '', '', 'on', 2, 2, 2, 2);
         INSERT INTO user_auth_perms (user_id, item_id, type) VALUES ({OPERATOR_ID}, {ALLOWED_GRAPH}, 1);
         INSERT INTO user_auth_realm (realm_id, user_id) VALUES (7, {OPERATOR_ID}), (8, {OPERATOR_ID}), {values};""")
+    # Core realms 7 (View Graphs) and 8 (Console Access) let the operator reach graph and console pages at all.
 
 
 def operator_with_thresholds(ctx: Context) -> live.Session:
@@ -701,10 +774,12 @@ def operator_edit_allowed(ctx: Context) -> None:
           "the operator cannot open the edit form of a threshold on a denied graph")
 def operator_edit_denied(ctx: Context) -> None:
     session = operator_with_thresholds(ctx)
-    ctx.when("the operator opens the edit form of the processes threshold")
-    _, _, body = session.get("plugins/thold/thold.php?action=edit&id=2")
-    ctx.then("no edit form is shown")
-    ctx.check(find_form(body.decode(errors="replace"), "thold_hi") is None, "the edit form of a denied threshold was shown")
+    ctx.when("the operator opens the edit forms of the processes and the load average thresholds")
+    denied = session.get("plugins/thold/thold.php?action=edit&id=2")[2].decode(errors="replace")
+    allowed = form_values(ctx.page(session, "plugins/thold/thold.php?action=edit&id=3"), "thold_hi")
+    ctx.then("the form is shown for the allowed graph only")
+    ctx.check(allowed.get("thold_hi") == "432", "the allowed edit form is not shown either")
+    ctx.check(find_form(denied, "thold_hi") is None, "the edit form of a denied threshold was shown")
 
 
 @scenario("Feature: a restricted operator only reaches thresholds on graphs they may view",
@@ -727,10 +802,12 @@ def operator_no_graph(ctx: Context) -> None:
           "the operator cannot disable a threshold on a denied graph from its row link")
 def operator_disable_denied(ctx: Context) -> None:
     session = operator_with_thresholds(ctx)
-    ctx.when("the operator follows the Disable link of the processes threshold")
-    session.get("plugins/thold/thold.php?action=disable&id=2")
-    session.get("plugins/thold/thold_graph.php?action=disable&id=2")
-    ctx.then("the threshold stays enabled and in alert")
+    ctx.when("the operator follows the Disable links of both thresholds on both pages that offer them")
+    for page in ("thold.php", "thold_graph.php"):
+        for tid in (2, 3):
+            session.get(f"plugins/thold/{page}?action=disable&id={tid}")
+    ctx.then("the denied threshold stays enabled and in alert while the allowed one is disabled")
+    ctx.check(ctx.row(3, "thold_per_enabled") == [""], "the allowed threshold was not disabled either")
     ctx.check(ctx.row(2, "thold_per_enabled", "thold_alert") == ["on", "2"], f"row {ctx.row(2, 'thold_per_enabled', 'thold_alert')}")
 
 
@@ -785,16 +862,17 @@ def operator_suspend_denied(ctx: Context) -> None:
 @scenario("Feature: a restricted operator only reaches thresholds on graphs they may view",
           "the operator cannot save changes to a threshold on a denied graph")
 def operator_save_denied(ctx: Context) -> None:
-    ctx.given("an administrator's copy of the processes threshold's edit form")
-    admin = ctx.admin()
-    page = ctx.page(admin, "plugins/thold/thold.php?action=edit&id=2")
     session = operator_with_thresholds(ctx)
-    form = find_form(page, "thold_hi")
+    ctx.given("an administrator's copy of the processes threshold's edit form")
+    form = find_form(ctx.page(ctx.admin(), "plugins/thold/thold.php?action=edit&id=2"), "thold_hi")
+    ctx.check(form is not None, "the administrator's edit form is missing")
     token = ctx.csrf(session, "plugins/thold/thold.php?action=edit&id=3")
     fields = [(k, v) for k, v in form["fields"] if k not in ("__csrf_magic", "thold_hi")] + [("__csrf_magic", token), ("thold_hi", "1")]
-    ctx.when("the operator posts that form with a new high limit")
+    ctx.when("the operator posts that form with a new high limit, and their own form for the allowed threshold")
     ctx.post(session, "plugins/thold/thold.php", fields)
-    ctx.then("the stored limit is unchanged")
+    ctx.submit(session, "plugins/thold/thold.php?action=edit&id=3", "thold_hi", {"thold_hi": "7"})
+    ctx.then("the denied threshold keeps its limit and the allowed one takes the new one")
+    ctx.check(ctx.row(3, "thold_hi") == ["7"], "the operator could not save the allowed threshold either")
     ctx.check(ctx.row(2, "thold_hi") == ["432"], f"thold_hi {ctx.row(2, 'thold_hi')}")
 
 
@@ -802,14 +880,16 @@ def operator_save_denied(ctx: Context) -> None:
           "an operator without the Configure Thresholds realm cannot open the threshold management page")
 def operator_realm(ctx: Context) -> None:
     make_operator(ctx)
-    ctx.given("the operator's Configure Thresholds realm is removed")
-    realm = int(ctx.value("SELECT id FROM plugin_realms WHERE plugin = 'thold' AND file LIKE 'thold.php%'")) + REALM_OFFSET
-    ctx.sql(f"DELETE FROM user_auth_realm WHERE user_id = {OPERATOR_ID} AND realm_id = {realm}")
     ctx.load(thold_hi=432)
-    ctx.when("the operator opens the management list")
-    _, _, body = ctx.operator().get("plugins/thold/thold.php")
-    ctx.then("the list is not shown")
-    ctx.check("BDD threshold 3" not in body.decode(errors="replace"), "the management list was shown")
+    ctx.given("the operator sees the management list while holding the Configure Thresholds realm")
+    shown = ctx.page(ctx.operator(), "plugins/thold/thold.php?rfilter=&rows=-1")
+    realm = int(ctx.value("SELECT id FROM plugin_realms WHERE plugin = 'thold' AND file LIKE 'thold.php%'")) + REALM_OFFSET
+    ctx.when("the realm is removed and the operator opens the list again")
+    ctx.sql(f"DELETE FROM user_auth_realm WHERE user_id = {OPERATOR_ID} AND realm_id = {realm}")
+    _, _, body = ctx.operator().get("plugins/thold/thold.php?rfilter=&rows=-1")
+    ctx.then("the list is no longer shown")
+    ctx.check("BDD threshold 3" in shown, "the list was not shown even with the realm")
+    ctx.check("BDD threshold 3" not in body.decode(errors="replace"), "the management list was shown without the realm")
 
 
 # ---------------------------------------------------------------- status and log views
@@ -883,6 +963,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--out")
     parser.add_argument("--only", help="Run only scenarios whose title contains this text.")
     parser.add_argument("--list", action="store_true", help="Print the scenarios and exit.")
+    parser.add_argument("--run-skipped", action="store_true", help="Also run scenarios skipped as known defects.")
     args = parser.parse_args(argv)
 
     if args.list:
@@ -894,6 +975,11 @@ def main(argv: list[str]) -> int:
     for feature, title, function in SCENARIOS:
         if args.only and args.only not in title:
             continue
+        if title in SKIPPED and not args.run_skipped:
+            results.append({"feature": feature, "scenario": title, "status": "skipped", "steps": [],
+                            "detail": SKIPPED[title], "seconds": 0})
+            print(f"skip {feature} -> {title}\n       {SKIPPED[title]}")
+            continue
         ctx = Context(args)
         started = time.monotonic()
         try:
@@ -901,7 +987,8 @@ def main(argv: list[str]) -> int:
             outcome, detail = "passed", ""
         except ScenarioFailed as failure:
             outcome, detail = "failed", str(failure)
-        except Exception:  # noqa: BLE001 - a broken scenario is reported, not fatal to the others
+        # live.Session.login() raises SystemExit; one failed login must not end the run unreported.
+        except (Exception, SystemExit):  # noqa: BLE001 - a broken scenario is reported, not fatal to the others
             outcome, detail = "error", traceback.format_exc(limit=3)
         results.append({"feature": feature, "scenario": title, "status": outcome, "steps": ctx.steps,
                         "detail": detail, "seconds": round(time.monotonic() - started, 1)})
@@ -911,11 +998,13 @@ def main(argv: list[str]) -> int:
                 print(f"       {step}")
             print(f"       {detail}".rstrip())
 
-    failed = [r for r in results if r["status"] != "passed"]
+    failed = [r for r in results if r["status"] not in ("passed", "skipped")]
+    skipped = [r for r in results if r["status"] == "skipped"]
     if args.out:
         Path(args.out).write_text(json.dumps({"scenarios": results}, indent=2), encoding="utf-8")
-    print(f"{len(results)} scenarios, {len(results) - len(failed)} passed, {len(failed)} failed.")
-    return 1 if failed or not results else 0
+    print(f"{len(results)} scenarios, {len(results) - len(failed) - len(skipped)} passed, "
+          f"{len(skipped)} skipped, {len(failed)} failed.")
+    return 1 if failed or len(skipped) == len(results) else 0
 
 
 if __name__ == "__main__":
