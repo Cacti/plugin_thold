@@ -71,4 +71,14 @@ final class FilterFormMarkupTest extends TestCase {
 
 		$this->assertGreaterThan(0, $found);
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testTemplateAddRowsUseLayoutTables(): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/setup.php');
+
+		$this->assertSame(2, substr_count($source, "<table role='presentation'>"));
+		$this->assertDoesNotMatchRegularExpression('/^\t+<table>$/m', $source);
+	}
 }

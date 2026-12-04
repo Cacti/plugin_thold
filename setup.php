@@ -1720,7 +1720,7 @@ function thold_device_edit_pre_bottom() {
 		?>
 		<tr class='odd'>
 			<td class='saveRow' colspan='3'>
-				<table>
+				<table role='presentation'>
 					<tr style='line-height:10px;'>
 						<td class='nowrap templateAdd' style='padding-right:15px;'>
 							<?php print __('Add Threshold Template', 'thold'); ?>
@@ -1910,7 +1910,7 @@ function thold_device_template_edit() {
 		?>
 		<tr class='odd'>
 			<td colspan='2'>
-				<table>
+				<table role='presentation'>
 					<tr style='line-height:10px;'>
 						<td style='padding-right: 15px;'>
 							<?php print __('Add Threshold Template', 'thold'); ?>
