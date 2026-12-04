@@ -174,9 +174,10 @@ class Context:
     def poll(self) -> None:
         done = self.run("php", "poller.php", "--force")
         self.check(done.returncode == 0, f"poller.php exited {done.returncode}: {done.stderr.strip()[-300:]}")
-        # The poller hands thresholds to background processes; wait until they finish.
+        # The poller hands work to background processes; wait until they finish. Name the scripts,
+        # as stack.sh does, so a long-running thold_daemon.php cannot stall every poll.
         for _ in range(60):
-            if self.run("pgrep", "-f", r"poller|cmd\.php|thold").returncode != 0:
+            if self.run("pgrep", "-f", r"poller\.php|cmd\.php|poller_thold\.php").returncode != 0:
                 return
             time.sleep(1)
         raise ScenarioFailed("the poller did not finish")
@@ -201,9 +202,10 @@ class Context:
         session.login("operator", self.password("operator"))
         return session
 
-    def page(self, session: live.Session, path: str) -> str:
+    def page(self, session: live.Session, path: str, denied_ok: bool = False) -> str:
+        """A page that must load cleanly; denied_ok lets a scenario expect a permission denial."""
         status, headers, body = session.get(path)
-        problems = [p for p in live.judge(status, headers, body) if p != "permission denied"]
+        problems = [p for p in live.judge(status, headers, body) if not (denied_ok and p == "permission denied")]
         self.check(not problems, f"{path}: {'; '.join(problems)}")
         return body.decode(errors="replace")
 
@@ -775,7 +777,7 @@ def operator_edit_allowed(ctx: Context) -> None:
 def operator_edit_denied(ctx: Context) -> None:
     session = operator_with_thresholds(ctx)
     ctx.when("the operator opens the edit forms of the processes and the load average thresholds")
-    denied = session.get("plugins/thold/thold.php?action=edit&id=2")[2].decode(errors="replace")
+    denied = ctx.page(session, "plugins/thold/thold.php?action=edit&id=2", denied_ok=True)
     allowed = form_values(ctx.page(session, "plugins/thold/thold.php?action=edit&id=3"), "thold_hi")
     ctx.then("the form is shown for the allowed graph only")
     ctx.check(allowed.get("thold_hi") == "432", "the allowed edit form is not shown either")
@@ -886,10 +888,10 @@ def operator_realm(ctx: Context) -> None:
     realm = int(ctx.value("SELECT id FROM plugin_realms WHERE plugin = 'thold' AND file LIKE 'thold.php%'")) + REALM_OFFSET
     ctx.when("the realm is removed and the operator opens the list again")
     ctx.sql(f"DELETE FROM user_auth_realm WHERE user_id = {OPERATOR_ID} AND realm_id = {realm}")
-    _, _, body = ctx.operator().get("plugins/thold/thold.php?rfilter=&rows=-1")
+    body = ctx.page(ctx.operator(), "plugins/thold/thold.php?rfilter=&rows=-1", denied_ok=True)
     ctx.then("the list is no longer shown")
     ctx.check("BDD threshold 3" in shown, "the list was not shown even with the realm")
-    ctx.check("BDD threshold 3" not in body.decode(errors="replace"), "the management list was shown without the realm")
+    ctx.check("BDD threshold 3" not in body, "the management list was shown without the realm")
 
 
 # ---------------------------------------------------------------- status and log views
