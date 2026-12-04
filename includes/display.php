@@ -634,9 +634,8 @@ function thold_format_number($value, $digits = 2, $baseu = 1024, $show_suffix = 
 	$units  = '';
 	$suffix = '';
 
-	if ($baseu == 1024 && $show_suffix) {
-		$suffix = 'i';
-	}
+	// Only a scaled value has a binary prefix to mark, so 'i' rides on the prefix rather than the number.
+	$binary = ($baseu == 1024 && $show_suffix) ? 'i' : '';
 
 	if (!is_numeric($value)) {
 		return '-';
@@ -656,63 +655,64 @@ function thold_format_number($value, $digits = 2, $baseu = 1024, $show_suffix = 
 
 	if ($units_suffix != '') {
 		$suffix = " $units_suffix";
+		$binary = '';
 	}
 
 	if (abs($value) < 1) {
-		$units = ' m';
+		$units = ' m' . $binary;
 		$value *= $baseu;
 
 		if (abs($value) < 1) {
-			$units = ' &#181;';
+			$units = ' &#181;' . $binary;
 			$value *= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 
 		if (abs($value) < 1) {
-			$units = ' n';
+			$units = ' n' . $binary;
 			$value *= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 
 		if (abs($value) < 1) {
-			$units = ' p';
+			$units = ' p' . $binary;
 			$value *= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 	} else {
 		if (abs($value) >= $baseu) {
-			$units  = ' K';
+			$units  = ' K' . $binary;
 			$value /= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 
 		if (abs($value) >= $baseu) {
-			$units  = ' M';
+			$units  = ' M' . $binary;
 			$value /= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 
 		if (abs($value) >= $baseu) {
-			$units  = ' G';
+			$units  = ' G' . $binary;
 			$value /= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 
 		if (abs($value) >= $baseu) {
-			$units  = ' T';
+			$units  = ' T' . $binary;
 			$value /= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
 		}
 
 		if (abs($value) >= $baseu) {
-			$units  = ' P';
+			$units  = ' P' . $binary;
 			$value /= $baseu;
 		} else {
 			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
