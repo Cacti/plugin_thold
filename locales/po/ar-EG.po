@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "فشل العثور على عنصر قالب الرسم البياني المرتبط '%d' على العتبة '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "رسالة تنبيه العتبة"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "نوع عتبة غير معروف!"
 
