@@ -37,6 +37,7 @@ it('renders percentage HRULE graph legends for hi/low and time-based thresholds'
 	$baseRow = [
 		'id'                  => 1,
 		'local_graph_id'      => 10,
+		'data_template_rrd_id' => 55,
 		'name_cache'          => 'CPU Usage',
 		'data_type'           => '2',
 		'percent_ds'          => 'cpu',
