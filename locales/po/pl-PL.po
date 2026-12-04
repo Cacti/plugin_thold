@@ -1436,6 +1436,10 @@ msgstr "Brak szablonów progów związanych z szablonem urządzenia."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Nie utworzono progu (progów).  Albo już istnieją, albo nie znaleziono pasujących kombinacji."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Brak uprawnień"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "Tworzenie wykresu nie powiodło się w przypadku szablonu progowego"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Próg został automatycznie utworzony dzięki mapowaniu szablonu urządzenia"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Brak uprawnień"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2639,6 +2639,12 @@ msgstr "Brak progów"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Próg usunięty, nie można edytować!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Nie jesteś upoważniony do modyfikowania jednego lub więcej z wybranych progów"
 
 #: thold.php
 msgid "Graph Data"
