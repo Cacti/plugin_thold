@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Arabic (Morocco)\n"
@@ -239,7 +239,7 @@ msgstr "معلومات"
 msgid "Debug"
 msgstr "التصحيح"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "أبدا"
 
@@ -288,7 +288,7 @@ msgstr "شهريًا"
 msgid "%d Minute"
 msgstr "دقيقة %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d دقيقة (دقائق)"
@@ -298,7 +298,7 @@ msgstr "%d دقيقة (دقائق)"
 msgid "%d Hour"
 msgstr "%d ساعة"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d ساعات"
@@ -512,343 +512,169 @@ msgstr "> %d الأجهزة في الموقع"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% من الأجهزة في موقع"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% ديف [نصيحة:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "عبس فال [نصيحة:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% انحراف [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "عبس فال [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1 دقيقة"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "منذ إنشائها"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "العتبات"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "سجل"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "حالة الجهاز"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "الوقت:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "المستخدم.:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "النظام:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "مقايضه:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "الصفحات:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d ثواني"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "الرسم البياني Timespan"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "سيتم تعيين وقت انتهاء الرسم البياني في وقت التشغيل.  سيكون وقت بدء الرسم البياني هو وقت الانتهاء مطروحا منه الفترة الزمنية للرسم البياني."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "خيارات الإقرار"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "هناك ثلاثة مستويات إقرار تتحكم في كيفية الاستجابة لشرط خرق العتبة.  هم انهم:<br><br><ul><li><i>لا شيء مطلوب</i> - عند تحديد هذا الخيار، لا يلزم الإقرار لخرق العتبة.</li><li><i>إشعار قابل للتعليق</i> - باستخدام هذا الخيار ، بمجرد الإقرار أو تعليق الإشعارات على الحد الأدنى ، لن تتلقى إشعارات بعد الآن أثناء اختراقها.  يمكنك بعد ذلك استئناف الإخطارات أثناء خرقها.</li><li><i>إقرار مستمر</i> - باستخدام هذا الخيار ، حتى بعد عودة الحد إلى طبيعته ، يجب عليك الإقرار بالحد وتقديم رسالة مشغل اختيارية.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "لا شيء مطلوب"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "إشعار قابل للتعليق"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "شكر وتقدير مستمر"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "عتبة CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "قم بتطبيق CDEF هذا قبل إرجاع البيانات."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "فقط تسجيل الدخول ، صيانة الجهاز"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "الوقت:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "المستخدم.:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "النظام:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "مقايضه:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "الصفحات:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "الافتراضي"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "رابط إلى الرسم البياني في الصبار"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>تم إصدار تنبيه يتطلب انتباهك.<br><br><b>الجهاز</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>الرسالة</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>تم إصدار تحذير يتطلب انتباهك.<br><br><b>الجهاز</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>الرسالة</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>عادت العتبة إلى الحالة الطبيعية. <br><br><strong>الجهاز</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>الرسالة</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% ديف [نصيحة:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "عبس فال [نصيحة:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% انحراف [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "عبس فال [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "لم يتم تعيين معرف الجهاز أثناء محاولة إنشاء الرسم البياني والعتبة"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "لم يتم العثور على معرف قالب العتبة أثناء محاولة إنشاء الرسم البياني والعتبة"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "لم يتم تعيين معرف قالب العتبة أثناء محاولة إنشاء الرسم البياني والعتبة"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "فشل إنشاء الرسم البياني لقالب العتبة"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "تم إنشاء العتبة تلقائيا بسبب تعيين قالب الجهاز"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "تم رفض الإذن"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "تم تحديث السجل"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "فشل العثور على عنصر قالب الرسم البياني المرتبط '%d' على العتبة '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "تم إنشاء العتبة: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "نوع عتبة غير معروف!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "يجب عليك تحديد إما \"عتبة التنبيه العالية\" أو \"عتبة التنبيه المنخفضة\" أو كليهما!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "الحد المستحيل: \"عتبة التأهب العالية\" أصغر من \"عتبة التنبيه المنخفضة\"!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "العتبة المستحيلة: \"عتبة التحذير العالية\" أصغر من \"عتبة التحذير المنخفضة\"!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "عتبة مستحيلة: \"عتبة تحذير عالية\" أكبر من \"عتبة الإنذار العالية\"!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "الحد المستحيل: \"عتبة الإنذار المنخفضة\" أكبر من \"عتبة التحذير المنخفض\"!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "يجب تعيين مرجع الوقت في الماضي على قيمة عدد صحيح موجب!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "يجب عليك تحديد إما \"انحراف خط الأساس لأعلى\" أو \"انحراف خط الأساس لأسفل\" أو كليهما!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "الحد المستحيل: \"عتبة التنبيه العالي\" أصغر من \"عتبة التنبيه المنخفضة\""
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "عتبة مستحيلة: يجب أن يكون عدد مشغلات التنبيه أكبر أو يصل إلى 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "الحد المستحيل: يجب أن يكون عدد مشغلات التنبيه أقل من أو يساوي عدد المشغلات أو eval إلى 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "عتبة مستحيلة: يجب أن يكون عدد مشغلات التحذير أكبر أو يصل إلى 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "الحد المستحيل: يجب أن يكون عدد مشغلات التحذير أقل من أو يساوي عدد الزناد أو eval إلى 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "الحد المستحيل: \"عتبة التحذير المنخفضة\" أصغر من \"عتبة الإنذار المنخفضة\"!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "لا توجد قوالب عتبات مرتبطة بقالب الجهاز."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "لم يتم إنشاء عتبة (عتبات).  إما أنها موجودة بالفعل ، أو لم يتم العثور على تطابقات مناسبة."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "خطأ في البريد: لم يتم تعيين عنوان <b>TO</b> !!<br>في حالة استخدام رابط <i>اختبار البريد</i> ، يرجى تعيين إعداد <b>البريد الإلكتروني للتنبيه</b> ."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "تم"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "حدث خطأ"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "N/A"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "نجاح"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "إقرار الحد الأدنى"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "انقر فوق \"متابعة\" للإقرار بالحد (العتبات) التالية."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "إقرار الحد (العتبات)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "إلغاء"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "إستمرار"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "لم يتم العثور على قالب البيانات الثانوية لقالب العتبة!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "لم يتم العثور على مصدر البيانات التابع لقالب العتبة!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "لا تتطابق أعمدة استيراد قالب العتبة مع مخطط قاعدة البيانات"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "تم الاستيراد"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "نموذج العتبة \"%s\" %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "تم التحديث"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "استيراد"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "%s فشل قالب العتبة \"%s\"!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "تحديث"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "الأخطاء التي تمت مواجهتها أثناء محاولة استيراد بيانات قالب العتبة."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "قالب العتبة لم يتم العثور على بيانات الاستيراد لتكون بيانات XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "قالب العتبة لم تكن بيانات الاستيراد صحيحة أثناء استيراد قالب العتبة."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "الرسم البياني Timespan"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "سيتم تعيين وقت انتهاء الرسم البياني في وقت التشغيل.  سيكون وقت بدء الرسم البياني هو وقت الانتهاء مطروحا منه الفترة الزمنية للرسم البياني."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "خيارات الإقرار"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "هناك ثلاثة مستويات إقرار تتحكم في كيفية الاستجابة لشرط خرق العتبة.  هم انهم:<br><br><ul><li><i>لا شيء مطلوب</i> - عند تحديد هذا الخيار، لا يلزم الإقرار لخرق العتبة.</li><li><i>إشعار قابل للتعليق</i> - باستخدام هذا الخيار ، بمجرد الإقرار أو تعليق الإشعارات على الحد الأدنى ، لن تتلقى إشعارات بعد الآن أثناء اختراقها.  يمكنك بعد ذلك استئناف الإخطارات أثناء خرقها.</li><li><i>إقرار مستمر</i> - باستخدام هذا الخيار ، حتى بعد عودة الحد إلى طبيعته ، يجب عليك الإقرار بالحد وتقديم رسالة مشغل اختيارية.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "لا شيء مطلوب"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "إشعار قابل للتعليق"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "شكر وتقدير مستمر"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "عتبة CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "قم بتطبيق CDEF هذا قبل إرجاع البيانات."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "عادت العتبة إلى الحالة الطبيعية. <br><br><str
 #: includes/tab.php
 msgid "Thold"
 msgstr "ثولد"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "لا توجد قوالب عتبات مرتبطة بقالب الجهاز."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "لم يتم إنشاء عتبة (عتبات).  إما أنها موجودة بالفعل ، أو لم يتم العثور على تطابقات مناسبة."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "تم إنشاء العتبة: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "لم يتم العثور على قالب البيانات الثانوية لقالب العتبة!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "لم يتم العثور على مصدر البيانات التابع لقالب العتبة!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "لا تتطابق أعمدة استيراد قالب العتبة مع مخطط قاعدة البيانات"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "تم الاستيراد"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "نموذج العتبة \"%s\" %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "تم التحديث"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "استيراد"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "%s فشل قالب العتبة \"%s\"!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "تحديث"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "الأخطاء التي تمت مواجهتها أثناء محاولة استيراد بيانات قالب العتبة."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "قالب العتبة لم يتم العثور على بيانات الاستيراد لتكون بيانات XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "قالب العتبة لم تكن بيانات الاستيراد صحيحة أثناء استيراد قالب العتبة."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "لم يتم تعيين معرف الجهاز أثناء محاولة إنشاء الرسم البياني والعتبة"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "لم يتم العثور على معرف قالب العتبة أثناء محاولة إنشاء الرسم البياني والعتبة"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "لم يتم تعيين معرف قالب العتبة أثناء محاولة إنشاء الرسم البياني والعتبة"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "فشل إنشاء الرسم البياني لقالب العتبة"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "تم إنشاء العتبة تلقائيا بسبب تعيين قالب الجهاز"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "تم رفض الإذن"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "تم تحديث السجل"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "فشل العثور على عنصر قالب الرسم البياني المرتبط '%d' على العتبة '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "نوع عتبة غير معروف!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "يجب عليك تحديد إما \"عتبة التنبيه العالية\" أو \"عتبة التنبيه المنخفضة\" أو كليهما!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "الحد المستحيل: \"عتبة التأهب العالية\" أصغر من \"عتبة التنبيه المنخفضة\"!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "العتبة المستحيلة: \"عتبة التحذير العالية\" أصغر من \"عتبة التحذير المنخفضة\"!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "عتبة مستحيلة: \"عتبة تحذير عالية\" أكبر من \"عتبة الإنذار العالية\"!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "الحد المستحيل: \"عتبة الإنذار المنخفضة\" أكبر من \"عتبة التحذير المنخفض\"!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "يجب تعيين مرجع الوقت في الماضي على قيمة عدد صحيح موجب!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "يجب عليك تحديد إما \"انحراف خط الأساس لأعلى\" أو \"انحراف خط الأساس لأسفل\" أو كليهما!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "الحد المستحيل: \"عتبة التنبيه العالي\" أصغر من \"عتبة التنبيه المنخفضة\""
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "عتبة مستحيلة: يجب أن يكون عدد مشغلات التنبيه أكبر أو يصل إلى 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "الحد المستحيل: يجب أن يكون عدد مشغلات التنبيه أقل من أو يساوي عدد المشغلات أو eval إلى 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "عتبة مستحيلة: يجب أن يكون عدد مشغلات التحذير أكبر أو يصل إلى 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "الحد المستحيل: يجب أن يكون عدد مشغلات التحذير أقل من أو يساوي عدد الزناد أو eval إلى 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "الحد المستحيل: \"عتبة التحذير المنخفضة\" أصغر من \"عتبة الإنذار المنخفضة\"!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "إقرار الحد الأدنى"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "انقر فوق \"متابعة\" للإقرار بالحد (العتبات) التالية."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "إقرار الحد (العتبات)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "إستمرار"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
