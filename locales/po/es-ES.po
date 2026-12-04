@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Fallo al encontrar el elemento vinculado a la plantilla del gráfico '%d' en el umbral '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Mensaje de alerta de umbral"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "¡Tipo de umbral desconocido!"
 
