@@ -23,13 +23,13 @@ die() { printf '[gate] %s\n' "$*" >&2; exit 1; }
 # on the versions the repository holding the harness tests today.
 # THOLD_GATE_PHP narrows the list for a spot check.
 php_matrix() {
-	if [ -n "${THOLD_GATE_PHP:-}" ]; then
+	if [[ -n "${THOLD_GATE_PHP:-}" ]]; then
 		printf '%s\n' $THOLD_GATE_PHP
 		return
 	fi
 	local workflow="$TREE/.github/workflows/plugin-ci-workflow.yml"
-	[ -f "$workflow" ] || workflow="$REPO_DIR/.github/workflows/plugin-ci-workflow.yml"
-	[ -f "$workflow" ] || die "no CI workflow to read the PHP matrix from: $workflow"
+	[[ -f "$workflow" ]] || workflow="$REPO_DIR/.github/workflows/plugin-ci-workflow.yml"
+	[[ -f "$workflow" ]] || die "no CI workflow to read the PHP matrix from: $workflow"
 	python3 - "$workflow" <<'PY'
 import re, sys
 text = open(sys.argv[1], encoding="utf-8").read()
@@ -58,11 +58,11 @@ image() {
 # A Cacti 1.2.x checkout. It carries the committed runtime vendor tree that
 # the unit suite bootstraps from and the schema the live suites install.
 cacti_tree() {
-	if [ -n "${THOLD_GATE_CACTI:-}" ]; then
+	if [[ -n "${THOLD_GATE_CACTI:-}" ]]; then
 		printf '%s\n' "$THOLD_GATE_CACTI"
 		return
 	fi
-	if [ ! -f "$CACHE/cacti/include/cacti_version" ]; then
+	if [[ ! -f "$CACHE/cacti/include/cacti_version" ]]; then
 		say "cloning Cacti $CACTI_REF"
 		mkdir -p "$CACHE"
 		git clone --quiet --depth 1 --branch "$CACTI_REF" https://github.com/Cacti/cacti.git "$CACHE/cacti" \
@@ -74,7 +74,7 @@ cacti_tree() {
 # The locked Pest harness the plugin's CI installs next to the Cacti fixture.
 pest_tree() {
 	local dir="$CACHE/pest-$PEST_REF"
-	if [ ! -x "$dir/vendor/bin/pest" ]; then
+	if [[ ! -x "$dir/vendor/bin/pest" ]]; then
 		say "installing the locked Pest harness"
 		mkdir -p "$dir"
 		for file in composer.json composer.lock; do

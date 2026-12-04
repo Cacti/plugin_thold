@@ -23,7 +23,9 @@ stack_up() {
 	cacti="$(cacti_tree)"
 	image="$(image live "$php")"
 	STACK_WORK="$(mktemp -d "${TMPDIR:-/tmp}/tholdgate-live.XXXXXX")"
-	chmod 755 "$STACK_WORK"
+	# Only this user may enter the work directory; the containers reach the secrets
+	# through their own mounts, where the files must stay readable to the database user.
+	chmod 700 "$STACK_WORK"
 	mkdir "$STACK_WORK/secrets" "$STACK_WORK/out"
 	chmod 755 "$STACK_WORK/secrets" "$STACK_WORK/out"
 	trap stack_down EXIT
@@ -41,7 +43,9 @@ stack_up() {
 		--max_heap_table_size=128M --tmp_table_size=64M --innodb_buffer_pool_size=256M >/dev/null
 
 	say "starting the web container"
-	docker run -d --name "$STACK-web" --network "$STACK" --publish 127.0.0.1::8080 \
+	# The web container installs Cacti into its volume and runs the poller, so it
+	# runs as root; the image itself defaults to an ordinary user.
+	docker run -d --name "$STACK-web" --user 0:0 --network "$STACK" --publish 127.0.0.1::8080 \
 		--env PHP_CLI_SERVER_WORKERS=4 \
 		--volume "$STACK:$WWW" --volume "$cacti:/cacti-src:ro" --volume "$STACK_WORK/secrets:/run/secrets:ro" \
 		--volume "$GATE_DIR/suites/stack-config.php:/stack-config.php:ro" \
@@ -53,7 +57,7 @@ stack_up() {
 	local tries=0
 	until docker exec "$STACK-db" sh -c 'mariadb -h127.0.0.1 -uroot -p"$(cat /run/secrets/db_root)" -e "SELECT 1"' >/dev/null 2>&1; do
 		tries=$((tries + 1))
-		[ "$tries" -lt 60 ] || { docker logs "$STACK-db" >&2; die "MariaDB did not start"; }
+		[[ "$tries" -lt 60 ]] || { docker logs "$STACK-db" >&2; die "MariaDB did not start"; }
 		sleep 2
 	done
 	say "MariaDB is up"
@@ -65,14 +69,14 @@ stack_down() {
 	docker rm -f "$STACK-web" "$STACK-db" >/dev/null 2>&1 || true
 	docker network rm "$STACK" >/dev/null 2>&1 || true
 	docker volume rm "$STACK" >/dev/null 2>&1 || true
-	[ -z "${STACK_WORK:-}" ] || rm -rf "$STACK_WORK" 2>/dev/null || true
+	[[ -z "${STACK_WORK:-}" ]] || rm -rf "$STACK_WORK" 2>/dev/null || true
 	return "$code"
 }
 
 # stack_sql <database> [SQL]: run SQL given as an argument, or read from stdin, as root.
 stack_sql() {
 	local db=$1
-	if [ $# -gt 1 ]; then
+	if [[ $# -gt 1 ]]; then
 		docker exec -i "$STACK-db" sh -c "mariadb -uroot -p\"\$(cat /run/secrets/db_root)\" --batch --raw --skip-column-names $db" <<<"$2"
 	else
 		docker exec -i "$STACK-db" sh -c "mariadb -uroot -p\"\$(cat /run/secrets/db_root)\" --batch --raw --skip-column-names $db"
@@ -111,7 +115,7 @@ stack_serve() {
 	STACK_URL="http://127.0.0.1:$port/cacti"
 	until curl -fsS -o /dev/null "$STACK_URL/index.php" 2>/dev/null; do
 		tries=$((tries + 1))
-		[ "$tries" -lt 30 ] || die "the web server did not answer at $STACK_URL"
+		[[ "$tries" -lt 30 ]] || die "the web server did not answer at $STACK_URL"
 		sleep 1
 	done
 }
@@ -123,7 +127,7 @@ stack_quiesce() {
 	local tries=0
 	while stack_exec pgrep -f 'poller|cmd\.php' >/dev/null 2>&1; do
 		tries=$((tries + 1))
-		[ "$tries" -lt 60 ] || die "the poller did not finish"
+		[[ "$tries" -lt 60 ]] || die "the poller did not finish"
 		sleep 1
 	done
 }
@@ -134,10 +138,11 @@ stack_plugin() {
 	local tree=$1 tag=${2:-}
 	stack_exec rm -rf "$WWW/plugins/thold"
 	stack_exec mkdir "$WWW/plugins/thold"
-	if [ -n "$tag" ]; then
+	if [[ -n "$tag" ]]; then
 		git -C "$tree" archive --format=tar "$tag" | docker exec -i "$STACK-web" tar --warning=no-unknown-keyword -C "$WWW/plugins/thold" -xf -
 	else
-		tar -C "$tree" --exclude=.git -cf - . | docker exec -i "$STACK-web" tar --warning=no-unknown-keyword -C "$WWW/plugins/thold" -xf -
+		# COPYFILE_DISABLE keeps macOS tar from adding ._* metadata files.
+		COPYFILE_DISABLE=1 tar -C "$tree" --exclude=.git -cf - . | docker exec -i "$STACK-web" tar --warning=no-unknown-keyword -C "$WWW/plugins/thold" -xf -
 	fi
 }
 

@@ -67,7 +67,7 @@ check_enabled() {
 	expected="$(sed -n 's/^version *= *//p' "$TREE/INFO" | head -n 1)"
 	status="$(stack_sql "$1" "SELECT CONCAT(status, '/', version) FROM plugin_config WHERE directory = 'thold'")"
 	say "plugin_config says $status; INFO says $expected"
-	[ "$status" = "1/$expected" ] || { say "expected 1/$expected"; return 1; }
+	[[ "$status" = "1/$expected" ]] || { say "expected 1/$expected"; return 1; }
 }
 
 mode=${1:-}
@@ -124,7 +124,7 @@ upgrade)
 		status=1
 	fi
 	kept="$(stack_sql cacti_upgraded "SELECT COUNT(*) FROM thold_data")"
-	[ "$kept" = 1 ] || { say "the seeded threshold did not survive the upgrade (thold_data has $kept rows)"; status=1; }
+	[[ "$kept" = 1 ]] || { say "the seeded threshold did not survive the upgrade (thold_data has $kept rows)"; status=1; }
 	check_registration cacti_upgraded || status=1
 	check_log || status=1
 	exit "$status"

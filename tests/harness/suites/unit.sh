@@ -10,7 +10,7 @@
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
-[ -f "$TREE/phpunit.xml" ] || die "this tree has no phpunit.xml, so there is no unit suite to run"
+[[ -f "$TREE/phpunit.xml" ]] || die "this tree has no phpunit.xml, so there is no unit suite to run"
 
 cacti="$(cacti_tree)"
 pest="$(pest_tree)"

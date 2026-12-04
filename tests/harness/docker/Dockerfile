@@ -28,3 +28,6 @@ RUN set -eux; \
 RUN set -eux; \
     cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"; \
     printf 'date.timezone=UTC\nmemory_limit=512M\nmax_execution_time=60\npost_max_size=256M\n' > "$PHP_INI_DIR/conf.d/zz-cacti.ini"
+# Containers from this image run as an ordinary user unless the suite asks for
+# root (stack.sh does, for the live web container).
+USER www-data

@@ -61,6 +61,11 @@ from `THOLD_GATE_TREE`, which the runner sets.
 | `package` | `package-manifest` | `manifest.json` lists exactly the top-level files (the plugin's `tests/bin/validate-manifest.php`). |
 | `package` | `package-archive` | `git archive HEAD`, which is what a tag's source archive holds, has no development files. Advisory until `.gitattributes` excludes them. |
 
+Two choices in the live suites are deliberate:
+
+- The `cacti.log` check fails on any error or warning written during the suite, from any component, not only lines that name thold. The stack runs nothing but Cacti and the plugin, so a warning from core or the poller there is still worth a look before a release.
+- A file that the plugin registers for a realm but that is missing from the tree is reported as a note by `pages-crawl`, not a failure (see #935).
+
 ## Left out, and why
 
 Core's `mutation`, `load`, `scale`, `bdd` and `configuration` tiers, its

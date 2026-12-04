@@ -52,7 +52,9 @@ foreach ($rows as $row) {
 	}
 
 	try {
-		sprintf($text, ...array_fill(0, $count, '1'));
+		// Only whether it throws matters; the formatted text is discarded.
+		$formatted = sprintf($text, ...array_fill(0, $count, '1'));
+		unset($formatted);
 	} catch (Throwable $error) {
 		$failed++;
 		fwrite(STDERR, sprintf("%s:%d: %s: %s\n    %s\n", $row['file'], $row['line'], $error::class, $error->getMessage(), json_encode($text, JSON_UNESCAPED_UNICODE)));
