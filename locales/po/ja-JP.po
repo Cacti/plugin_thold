@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Japanese <https://translate.cacti.net/projects/cacti/thold/ja/>\n"
@@ -240,7 +240,7 @@ msgstr "情報"
 msgid "Debug"
 msgstr "デバッグ"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "決して"
 
@@ -289,7 +289,7 @@ msgstr "毎月"
 msgid "%d Minute"
 msgstr "%d分"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d 分"
@@ -299,7 +299,7 @@ msgstr "%d 分"
 msgid "%d Hour"
 msgstr "%d 時間"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d 時間"
@@ -513,343 +513,169 @@ msgstr "サイト内 > %d 台のデバイス"
 msgid "> %d %% of Devices in a Site"
 msgstr "サイト内の %d %% を超えるデバイス"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% 偏差 [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "絶対値 [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% 偏差 [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "絶対値 [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1分"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "作成"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "しきい値"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "ログ"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "デバイスステータス"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "時間:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "ユーザー:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "システム:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "スワップ:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "ページ:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d 秒"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "グラフのテンプレート"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "グラフ終了時刻はトリガー発生時の時刻に設定されます。グラフ開始時刻は終了時刻からグラフ期間を引いた時刻になります。"
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "確認オプション"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "しきい値違反状態にどのように対応する必要があるかを制御する3つの承認レベルがあります。彼らです： <br><br><ul><li> <i>なし必須</i> - このオプションを選択すると、しきい値違反に対して確認応答は不要になります。 </li><li> <i>確認のリセット</i> - このオプションを使用すると、しきい値を確認すると、違反している間は通知が表示されなくなります。 </li><li> <i>確認を保持</i> - このオプションでは、しきい値が正常に戻った後でも、しきい値を確認し、オプションのオペレータメッセージを入力する必要があります。 </li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "なし必須"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "一時停止可能な通知"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "永続的確認"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "しきい値CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "データを返す前にこのCDEFを適用してください。"
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "ログ記録のみ (メンテナンス中のデバイス)"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "時間:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "ユーザー:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "システム:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "スワップ:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "ページ:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "デフォルト"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Cacti のグラフへのリンク"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>注意が必要な警告が出されました。 <br><br> <b>デバイス</b> ： <DESCRIPTION> （ <HOSTNAME> ） <br> <b>URL</b> ： <URL><br> <b>メッセージ</b> ： <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>注意が必要な警告が出されました。 <br><br> <b>デバイス</b> ： <DESCRIPTION> （ <HOSTNAME> ） <br> <b>URL</b> ： <URL><br> <b>メッセージ</b> ： <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>しきい値が正常なステータスに戻りました。<br><br><strong>デバイス</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>メッセージ</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% 偏差 [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "絶対値 [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% 偏差 [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "絶対値 [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "グラフとしきい値の作成中にデバイスIDが設定されませんでした"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "グラフとしきい値を作成しようとしたときに、しきい値テンプレートIDが設定されませんでした"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "グラフとしきい値を作成しようとしたときに、しきい値テンプレートIDが設定されませんでした"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "しきい値テンプレートのグラフ作成に失敗しました"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "デバイステンプレートマッピングによりしきい値が自動作成されました"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "権限がありません"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "レコード更新"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "リンクされたグラフテンプレート項目 '%d' がしきい値 '%d' で見つかりませんでした"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "作成されたしきい値: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "未知のしきい値タイプ！"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "'High Alert Threshold'または 'Low Alert Threshold'、あるいはその両方を指定する必要があります！"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "不可能なしきい値：「低しきい値」以下の「高しきい値」！"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "不可能なしきい値：「低警告しきい値」以下の「高警告しきい値」！"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "不可能なしきい値：「高警告しきい値」が「高アラートしきい値」より大きくなっています！"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "不可能なしきい値：「低アラートしきい値」が「低警告しきい値」より大きくなっています！"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "過去の時間参照は正の整数値に設定する必要があります！"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "'Baseline Deviation UP'または 'Baseline Deviation DOWN'、あるいはその両方を指定する必要があります！"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "不可能なしきい値：「高アラートしきい値」が「低アラートしきい値」より小さいです"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "無効なしきい値: アラートトリガー回数は 1 以上である必要があります！"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "無効なしきい値: アラートトリガー回数はトリガー回数以下または 1 に等しい必要があります！"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "無効なしきい値: 警告トリガー回数は 1 以上である必要があります！"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "不可能なしきい値：警告トリガー数はトリガー数以下であるか、1 と評価される必要があります！"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "不可能なしきい値：「低警告しきい値」が「低アラートしきい値」より小さくなっています！"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "デバイスのテンプレートに関連付けられたしきい値テンプレートはありません。"
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "しきい値が作成されていません。それらはすでに存在するか、一致する組み合わせが見つかりませんでした。"
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "メーラーエラー：<b>宛先 (TO)</b> アドレスが設定されていません！！<br><i>テストメール</i>リンクを使用している場合は、<b>アラートメール</b>の設定を行ってください。"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "完了"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "保留中"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "エラー"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "該当なし"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "成功"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "しきい値を確認応答"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "次のしきい値を承認するには、[続行]をクリックします。"
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "しきい値を確認応答 (複数)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "取り消し"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "続ける"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "しきい値テンプレートの下位データテンプレートが見つかりません！"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "しきい値テンプレートの下位データソースが見つかりません！"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "しきい値テンプレートのインポート列がデータベーススキーマと一致しません"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "インポート済み"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "しきい値テンプレート '%s' を %s しました!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "更新しました"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "インポート"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "しきい値テンプレート '%s' の %s に失敗しました!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "更新"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "しきい値テンプレートデータをインポートしようとしたときにエラーが発生しました。"
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "しきい値テンプレートのインポートデータが XML データではありませんでした。"
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "しきい値テンプレートのインポート中に、しきい値テンプレートのインポートデータが正しくありませんでした。"
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "グラフのテンプレート"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "グラフ終了時刻はトリガー発生時の時刻に設定されます。グラフ開始時刻は終了時刻からグラフ期間を引いた時刻になります。"
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "確認オプション"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "しきい値違反状態にどのように対応する必要があるかを制御する3つの承認レベルがあります。彼らです： <br><br><ul><li> <i>なし必須</i> - このオプションを選択すると、しきい値違反に対して確認応答は不要になります。 </li><li> <i>確認のリセット</i> - このオプションを使用すると、しきい値を確認すると、違反している間は通知が表示されなくなります。 </li><li> <i>確認を保持</i> - このオプションでは、しきい値が正常に戻った後でも、しきい値を確認し、オプションのオペレータメッセージを入力する必要があります。 </li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "なし必須"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "一時停止可能な通知"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "永続的確認"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "しきい値CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "データを返す前にこのCDEFを適用してください。"
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "しきい値が正常なステータスに戻りました。<br><br><str
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "デバイスのテンプレートに関連付けられたしきい値テンプレートはありません。"
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "しきい値が作成されていません。それらはすでに存在するか、一致する組み合わせが見つかりませんでした。"
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "作成されたしきい値: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "しきい値テンプレートの下位データテンプレートが見つかりません！"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "しきい値テンプレートの下位データソースが見つかりません！"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "しきい値テンプレートのインポート列がデータベーススキーマと一致しません"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "インポート済み"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "しきい値テンプレート '%s' を %s しました!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "更新しました"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "インポート"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "しきい値テンプレート '%s' の %s に失敗しました!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "更新"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "しきい値テンプレートデータをインポートしようとしたときにエラーが発生しました。"
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "しきい値テンプレートのインポートデータが XML データではありませんでした。"
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "しきい値テンプレートのインポート中に、しきい値テンプレートのインポートデータが正しくありませんでした。"
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "グラフとしきい値の作成中にデバイスIDが設定されませんでした"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "グラフとしきい値を作成しようとしたときに、しきい値テンプレートIDが設定されませんでした"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "グラフとしきい値を作成しようとしたときに、しきい値テンプレートIDが設定されませんでした"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "しきい値テンプレートのグラフ作成に失敗しました"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "デバイステンプレートマッピングによりしきい値が自動作成されました"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "権限がありません"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "レコード更新"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "リンクされたグラフテンプレート項目 '%d' がしきい値 '%d' で見つかりませんでした"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "未知のしきい値タイプ！"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "'High Alert Threshold'または 'Low Alert Threshold'、あるいはその両方を指定する必要があります！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "不可能なしきい値：「低しきい値」以下の「高しきい値」！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "不可能なしきい値：「低警告しきい値」以下の「高警告しきい値」！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "不可能なしきい値：「高警告しきい値」が「高アラートしきい値」より大きくなっています！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "不可能なしきい値：「低アラートしきい値」が「低警告しきい値」より大きくなっています！"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "過去の時間参照は正の整数値に設定する必要があります！"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "'Baseline Deviation UP'または 'Baseline Deviation DOWN'、あるいはその両方を指定する必要があります！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "不可能なしきい値：「高アラートしきい値」が「低アラートしきい値」より小さいです"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "無効なしきい値: アラートトリガー回数は 1 以上である必要があります！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "無効なしきい値: アラートトリガー回数はトリガー回数以下または 1 に等しい必要があります！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "無効なしきい値: 警告トリガー回数は 1 以上である必要があります！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "不可能なしきい値：警告トリガー数はトリガー数以下であるか、1 と評価される必要があります！"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "不可能なしきい値：「低警告しきい値」が「低アラートしきい値」より小さくなっています！"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "しきい値を確認応答"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "次のしきい値を承認するには、[続行]をクリックします。"
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "しきい値を確認応答 (複数)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "取り消し"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "続ける"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
