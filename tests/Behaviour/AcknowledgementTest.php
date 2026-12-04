@@ -272,7 +272,7 @@ describe('Feature: an operator acknowledges an alerting threshold', function () 
 	});
 
 	test('suspending or resuming acknowledgment is recorded in the change log', function ($action, $needle) {
-		$this->markTestSkipped('defect: includes/logging.php:263 plugin_thold_log_changes() has no case for the suspend_acknowledge_threshold and resume_acknowledge_threshold actions that includes/threshold_api.php:1232 and :1254 pass, so they are never written to the change log');
+		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/945 includes/logging.php:263 plugin_thold_log_changes() has no case for the suspend_acknowledge_threshold and resume_acknowledge_threshold actions that includes/threshold_api.php:1232 and :1254 pass, so they are never written to the change log');
 
 		// Given change logging on
 		bdd_ack_operator();

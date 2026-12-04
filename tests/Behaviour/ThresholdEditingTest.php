@@ -629,7 +629,7 @@ describe('Feature: the edit form is saved as a threshold', function () {
 	]);
 
 	test('a save the database refuses is not reported as a success', function () {
-		$this->markTestSkipped('defect: includes/threshold_api.php:783 a failed sql_save still raises "Created Threshold" / "Record Updated" before returning false');
+		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/945 includes/threshold_api.php:783 a failed sql_save still raises "Created Threshold" / "Record Updated" before returning false');
 
 		// Given a database that refuses the row
 		bdd_editing_post();

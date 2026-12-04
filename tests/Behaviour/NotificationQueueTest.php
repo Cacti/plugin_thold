@@ -570,7 +570,7 @@ describe('Feature: a queued notification keeps what the worker needs to deliver 
 	]);
 
 	test('an unnamed object is stored with the placeholder name spelled correctly', function () {
-		$this->markTestSkipped('defect: includes/notify.php:1395 the placeholder object name is spelled "Not Specfified", so that is what the queue page shows');
+		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/946 includes/notify.php:1395 the placeholder object name is spelled "Not Specfified", so that is what the queue page shows');
 
 		// Given a payload with no name, description or subject
 		$data = ['data' => ['id' => 1]];
@@ -711,7 +711,7 @@ describe('Feature: a mail is queued with its sender, recipients and attachments'
 	});
 
 	test('the object of a queued mail is the threshold when it is named, else the device', function ($host, $id) {
-		$this->markTestSkipped('defect: includes/notify.php:1382 thold_notification_add() reads the object id from $data[\'data\'][\'id\'] but thold_mail() puts it in $data[\'id\'] (notify.php:1281), so every queued mail has Object ID 0');
+		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/946 includes/notify.php:1382 thold_notification_add() reads the object id from $data[\'data\'][\'id\'] but thold_mail() puts it in $data[\'id\'] (notify.php:1281), so every queued mail has Object ID 0');
 
 		// Given a device row, with or without a threshold id
 		// When a mail is queued
@@ -787,7 +787,7 @@ describe('Feature: a mail is queued with its sender, recipients and attachments'
 	});
 
 	test('mail sent separately straight away still reaches the bcc recipients', function () {
-		$this->markTestSkipped('defect: includes/notify.php:1337 the direct send-separately branch passes an empty bcc to mailer(), so the bcc recipients get nothing, while the queued branch keeps the bcc');
+		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/946 includes/notify.php:1337 the direct send-separately branch passes an empty bcc to mailer(), so the bcc recipients get nothing, while the queued branch keeps the bcc');
 
 		// Given separate mail with a bcc, sent without the queue
 		CactiStubs::$configOptions['thold_send_email_separately'] = 'on';

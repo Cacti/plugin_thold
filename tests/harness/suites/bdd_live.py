@@ -689,8 +689,8 @@ def template_overrides_save(ctx: Context) -> None:
 
 @scenario("Feature: an administrator manages thresholds through the forms",
           "saving a template-linked threshold updates that threshold when another one watches the same data source",
-          skip="defect: includes/threshold_api.php:420 the template-enabled save looks the threshold up by data source "
-               "and updates the first match instead of the threshold being edited")
+          skip="https://github.com/Cacti/plugin_thold/issues/945 includes/threshold_api.php:420 the template-enabled save looks the threshold up by data source "
+               "alone and updates whichever row matches, not the threshold being edited")
 def template_save_with_sibling(ctx: Context) -> None:
     ctx.given("a threshold created from the seeded template and a manual threshold on the same data source")
     ctx.sql("""UPDATE thold_template SET thold_hi = '80' WHERE id = 1;
