@@ -14,37 +14,30 @@
  +-------------------------------------------------------------------------+
 */
 
-/**
+/*
  * includes/functions.php is the one file callers include; it loads the
  * function library, which is split into files by function (#906).
  */
-final class FunctionLibraryLoaderTest extends TestCase {
-	/**
-	 * @return void
-	 */
-	public function testTheLoaderLoadsEveryLibraryFile(): void {
-		$includes = dirname(__DIR__, 2) . '/includes';
 
-		// A second plain include re-runs only include_once statements, so nothing is redeclared
-		include $includes . '/functions.php';
+it('loads every library file, constants first', function () {
+	$includes = dirname(__DIR__, 2) . '/includes';
 
-		$loaded = array_map('realpath', get_included_files());
-		$listed = [];
+	// A second plain include re-runs only include_once statements, so nothing is redeclared
+	include $includes . '/functions.php';
 
-		preg_match_all("/include_once\\(__DIR__ \\. '\\/([a-z_]+\\.php)'\\);/", (string) file_get_contents($includes . '/functions.php'), $matches);
+	$loaded = array_map('realpath', get_included_files());
 
-		foreach ($matches[1] as $file) {
-			$listed[] = $file;
+	preg_match_all("/include_once\\(__DIR__ \\. '\\/([a-z_]+\\.php)'\\);/", (string) file_get_contents($includes . '/functions.php'), $matches);
 
-			$this->assertContains(realpath($includes . '/' . $file), $loaded, "$file is listed but was not loaded");
-		}
+	expect($matches[1][0] ?? '')->toBe('constants.php');
 
-		$this->assertSame('constants.php', $listed[0], 'constants must load first');
+	foreach ($matches[1] as $file) {
+		expect($loaded)->toContain(realpath($includes . '/' . $file));
+	}
 
-		foreach (glob($includes . '/*.php') ?: [] as $path) {
-			if (strpos((string) file_get_contents($path), 'Loaded by includes/functions.php') !== false) {
-				$this->assertContains(basename($path), $listed, basename($path) . ' is part of the library but functions.php does not load it');
-			}
+	foreach (glob($includes . '/*.php') ?: [] as $path) {
+		if (strpos((string) file_get_contents($path), 'Loaded by includes/functions.php') !== false) {
+			expect($matches[1])->toContain(basename($path));
 		}
 	}
-}
+});
