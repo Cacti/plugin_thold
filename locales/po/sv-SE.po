@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-25 17:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Swedish <https://translate.cacti.net/projects/cacti/thold/sv/>\n"
@@ -240,7 +240,7 @@ msgstr "Info"
 msgid "Debug"
 msgstr "Felsökning"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Aldrig"
 
@@ -289,7 +289,7 @@ msgstr "Varje månad"
 msgid "%d Minute"
 msgstr "%d minut"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minuter"
@@ -299,7 +299,7 @@ msgstr "%d minuter"
 msgid "%d Hour"
 msgstr "%d timme"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d timmar"
@@ -513,343 +513,169 @@ msgstr "> %d enheter på en plats"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% av enheterna på en plats"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%%-avvikelse [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Absolut värde [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Avv [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Absolut värde [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 minut"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Sedan skapandet"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Tröskelvärden"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Logg"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Enhetsstatus"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Tid:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Användare:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "System:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Växlingsutrymmen:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Sidor:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sekunder"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Grafens tidsintervall"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Grafens sluttid kommer att ställas in vid tidpunkten för utlösningen.  Grafens starttid kommer att vara sluttiden minus grafens tidsintervall."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Bekräftelsemöjligheter"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Det finns tre bekräftelsenivåer som styr hur en överträdelse av tröskelvärdet ska hanteras:<br><br><ul><li><i>Ingen krävs</i> – Ingen bekräftelse krävs vid en överträdelse.</li><li><i>Avisering som kan pausas</i> – När du bekräftar tröskelvärdet eller pausar aviseringarna får du inga fler aviseringar så länge värdet överträds. Du kan återuppta aviseringarna medan överträdelsen pågår.</li><li><i>Bestående bekräftelse</i> – Du måste bekräfta tröskelvärdet även efter att det har återgått till normal status och kan ange ett valfritt operatörsmeddelande.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Ingen krävs"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Avisering som kan pausas"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Bestående bekräftelse"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF för tröskelvärde"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Tillämpa denna CDEF innan data returneras."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Endast loggning, underhållsenhet"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Tid:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Användare:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "System:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Växlingsutrymmen:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Sidor:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Standard"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Länk till graf i Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ett larm har utfärdats och kräver din uppmärksamhet.<br><br><b>Enhet</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Meddelande</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> En varning har utfärdats som kräver din uppmärksamhet. <br><br> <b>Enhet</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>Meddelande</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ett tröskelvärde har återgått till normalt tillstånd.<br><br><strong>Enhet</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Meddelande</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%%-avvikelse [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Absolut värde [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Avv [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Absolut värde [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Enhets-ID:t angavs inte när grafen och tröskelvärdet skulle skapas"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Det gick inte att hitta tröskelmallens ID när grafen och tröskelvärdet skulle skapas"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Tröskelmallens ID angavs inte när grafen och tröskelvärdet skulle skapas"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Det gick inte att skapa grafen för tröskelmallen"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Tröskelvärdet skapades automatiskt på grund av en koppling till enhetsmallen"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Åtkomst nekad"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Post uppdaterad"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Det gick inte att hitta den länkade grafmallsposten '%d' för tröskelvärdet '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Skapat tröskelvärde: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Okänd tröskeltyp!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Du måste ange antingen en övre larmtröskel eller en nedre larmtröskel, eller båda!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Omöjligt tröskelvärde: den övre larmtröskeln är lägre än den nedre larmtröskeln!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Omöjligt tröskelvärde: den övre varningströskeln är lägre än den nedre varningströskeln!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Omöjligt tröskelvärde: den övre varningströskeln är högre än den övre larmtröskeln!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Omöjligt tröskelvärde: den nedre larmtröskeln är högre än den nedre varningströskeln!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Tidsreferens i det förflutna måste anges som ett positivt heltal!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Du måste ange antingen en positiv eller negativ avvikelse från baslinjen, eller båda!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Omöjligt tröskelvärde: den övre larmtröskeln är lägre än den nedre larmtröskeln"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Omöjligt tröskelvärde: antalet larmutlösningar måste vara minst 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Omöjligt tröskelvärde: antalet larmutlösningar måste vara högst antalet utlösningar eller 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Omöjligt tröskelvärde: antalet varningsutlösningar måste vara minst 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Omöjligt tröskelvärde: antalet varningsutlösningar måste vara högst antalet utlösningar eller 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Omöjligt tröskelvärde: den nedre varningströskeln är lägre än den nedre larmtröskeln!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Inga tröskelmallar är kopplade till enhetens mall."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Inga tröskelvärden skapades. De finns antingen redan eller så hittades inga lämpliga matchningar."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "E-postfel: ingen <b>mottagaradress</b> har angetts!<br>Om du använder länken <i>Testa e-post</i> anger du inställningen <b>Larm-e-post</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Klar"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Väntande"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Fel"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Inte tillämpligt"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Lyckades"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Bekräfta tröskelvärde"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Klicka på \"Fortsätt\" för att bekräfta följande tröskelvärden."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Bekräfta tröskelvärden"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Avbryt"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Fortsätt"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Tröskelmallens underordnade datamall hittades inte!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Tröskelmallens underordnade datakälla hittades inte!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Kolumner för import av tröskelmall matchar inte databasschemat"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Importerad"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Tröskelmallen '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Uppdaterad"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Importera"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Tröskelmallen '%s' %s misslyckades!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Uppdatera"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Fel uppstod när du försökte importera data om tröskelmall."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Importdata för tröskelvärdesmallar visade sig inte vara XML-data."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Importdata för tröskelvärdesmall var inte korrekta vid import av tröskelvärdesmall."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Grafens tidsintervall"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Grafens sluttid kommer att ställas in vid tidpunkten för utlösningen.  Grafens starttid kommer att vara sluttiden minus grafens tidsintervall."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Bekräftelsemöjligheter"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Det finns tre bekräftelsenivåer som styr hur en överträdelse av tröskelvärdet ska hanteras:<br><br><ul><li><i>Ingen krävs</i> – Ingen bekräftelse krävs vid en överträdelse.</li><li><i>Avisering som kan pausas</i> – När du bekräftar tröskelvärdet eller pausar aviseringarna får du inga fler aviseringar så länge värdet överträds. Du kan återuppta aviseringarna medan överträdelsen pågår.</li><li><i>Bestående bekräftelse</i> – Du måste bekräfta tröskelvärdet även efter att det har återgått till normal status och kan ange ett valfritt operatörsmeddelande.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Ingen krävs"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Avisering som kan pausas"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Bestående bekräftelse"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF för tröskelvärde"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Tillämpa denna CDEF innan data returneras."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "Ett tröskelvärde har återgått till normalt tillstånd.<br><br><stron
 #: includes/tab.php
 msgid "Thold"
 msgstr "THOLD"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Inga tröskelmallar är kopplade till enhetens mall."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Inga tröskelvärden skapades. De finns antingen redan eller så hittades inga lämpliga matchningar."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Skapat tröskelvärde: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Tröskelmallens underordnade datamall hittades inte!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Tröskelmallens underordnade datakälla hittades inte!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Kolumner för import av tröskelmall matchar inte databasschemat"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Importerad"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Tröskelmallen '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Uppdaterad"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Importera"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Tröskelmallen '%s' %s misslyckades!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Uppdatera"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Fel uppstod när du försökte importera data om tröskelmall."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Importdata för tröskelvärdesmallar visade sig inte vara XML-data."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Importdata för tröskelvärdesmall var inte korrekta vid import av tröskelvärdesmall."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Enhets-ID:t angavs inte när grafen och tröskelvärdet skulle skapas"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Det gick inte att hitta tröskelmallens ID när grafen och tröskelvärdet skulle skapas"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Tröskelmallens ID angavs inte när grafen och tröskelvärdet skulle skapas"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Det gick inte att skapa grafen för tröskelmallen"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Tröskelvärdet skapades automatiskt på grund av en koppling till enhetsmallen"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Åtkomst nekad"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Post uppdaterad"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Det gick inte att hitta den länkade grafmallsposten '%d' för tröskelvärdet '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Okänd tröskeltyp!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Du måste ange antingen en övre larmtröskel eller en nedre larmtröskel, eller båda!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Omöjligt tröskelvärde: den övre larmtröskeln är lägre än den nedre larmtröskeln!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Omöjligt tröskelvärde: den övre varningströskeln är lägre än den nedre varningströskeln!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Omöjligt tröskelvärde: den övre varningströskeln är högre än den övre larmtröskeln!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Omöjligt tröskelvärde: den nedre larmtröskeln är högre än den nedre varningströskeln!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Tidsreferens i det förflutna måste anges som ett positivt heltal!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Du måste ange antingen en positiv eller negativ avvikelse från baslinjen, eller båda!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Omöjligt tröskelvärde: den övre larmtröskeln är lägre än den nedre larmtröskeln"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Omöjligt tröskelvärde: antalet larmutlösningar måste vara minst 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Omöjligt tröskelvärde: antalet larmutlösningar måste vara högst antalet utlösningar eller 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Omöjligt tröskelvärde: antalet varningsutlösningar måste vara minst 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Omöjligt tröskelvärde: antalet varningsutlösningar måste vara högst antalet utlösningar eller 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Omöjligt tröskelvärde: den nedre varningströskeln är lägre än den nedre larmtröskeln!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Bekräfta tröskelvärde"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Klicka på \"Fortsätt\" för att bekräfta följande tröskelvärden."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Bekräfta tröskelvärden"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Fortsätt"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
