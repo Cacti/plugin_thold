@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hindi <https://translate.cacti.net/projects/cacti/thold/hi/>\n"
@@ -240,7 +240,7 @@ msgstr "जानकारी"
 msgid "Debug"
 msgstr "डिबग"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "कभी नहीँ"
 
@@ -289,7 +289,7 @@ msgstr "हर महीने"
 msgid "%d Minute"
 msgstr "%d मिनट"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d मिनट"
@@ -299,7 +299,7 @@ msgstr "%d मिनट"
 msgid "%d Hour"
 msgstr "%d घंटा"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d घंटे"
@@ -513,343 +513,169 @@ msgstr "> किसी साइट में %d डिवाइस"
 msgid "> %d %% of Devices in a Site"
 msgstr "किसी साइट में > %d %% डिवाइस"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% विचलन [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "निरपेक्ष मान [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% विचलन [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "निरपेक्ष मान [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 मिनट"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "सर्जन करना"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "थ्रेशहोल्ड"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "लॉग"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "डिवाइस स्थिति"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "पहर:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "उपयोगकर्ता:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "तंत्रः:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "स्वैप:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "पन्ने:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d सेकंड"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "ग्राफ टेम्पलेट"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "ग्राफ़ का समाप्ति समय ट्रिगर होने के समय पर सेट किया जाएगा। ग्राफ़ का प्रारंभ समय, समाप्ति समय में से ग्राफ़ समय-अवधि घटाकर निर्धारित होगा।"
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "पावती विकल्प"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "पावती (Acknowledgment) के तीन स्तर हैं जो यह नियंत्रित करते हैं कि आपको थ्रेशोल्ड उल्लंघन की स्थिति में कैसे प्रतिक्रिया देनी होगी। वे हैं:<br><br><ul><li><i>कोई आवश्यकता नहीं (None Required)</i> - जब आप इस विकल्प को चुनते हैं, तो थ्रेशोल्ड उल्लंघन के लिए किसी पावती की आवश्यकता नहीं होती है।</li><li><i>निलंबन योग्य सूचना (Suspendible Notification)</i> - इस विकल्प के साथ, एक बार जब आप थ्रेशोल्ड पर सूचनाओं को स्वीकार (Acknowledge) या निलंबित कर देते हैं, तो उल्लंघन की स्थिति बने रहने तक आपको आगे सूचनाएँ नहीं मिलेंगी। इसके बाद उल्लंघन की स्थिति में आप सूचनाओं को फिर से शुरू कर सकते हैं।</li><li><i>स्थायी पावती (Persistent Acknowledgment)</i> - इस विकल्प के साथ, थ्रेशोल्ड के सामान्य होने के बाद भी, आपको थ्रेशोल्ड को स्वीकार करना होगा और एक वैकल्पिक ऑपरेटर संदेश प्रदान करना होगा।</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "कोई आवश्यकता नहीं"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "निलंबित करने योग्य अधिसूचना"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "अनुनय विनय"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "थ्रेसहोल्ड सीडीईएफ"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "डेटा वापस करने से पहले इस सीडीईएफ को लागू करें।"
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "केवल लॉगिंग, रखरखाव (maint) डिवाइस"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "पहर:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "उपयोगकर्ता:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "तंत्रः:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "स्वैप:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "पन्ने:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "चूक"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "कैक्टि में ग्राफ से लिंक"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> एक चेतावनी जारी की गई है जिसे आपके ध्यान की आवश्यकता है। <br><br> <b>डिवाइस</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>संदेश</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> एक चेतावनी जारी की गई है जिसे आपके ध्यान की आवश्यकता है। <br><br> <b>डिवाइस</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>संदेश</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>एक थ्रेशोल्ड सामान्य स्थिति में लौट आया है। <br><br><strong>डिवाइस</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>संदेश</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% विचलन [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "निरपेक्ष मान [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% विचलन [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "निरपेक्ष मान [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "ग्राफ़ और थ्रेशोल्ड बनाने का प्रयास करते समय डिवाइस आईडी सेट नहीं की गई थी"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "ग्राफ़ और थ्रेशोल्ड बनाने के लिए थ्रेशोल्ड टेम्प्लेट आईडी सेट नहीं की गई थी"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "ग्राफ़ और थ्रेशोल्ड बनाने के लिए थ्रेशोल्ड टेम्प्लेट आईडी सेट नहीं की गई थी"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "थ्रेशोल्ड टेम्पलेट के लिए ग्राफ़ निर्माण विफल रहा"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "डिवाइस टेम्पलेट मैपिंग के कारण थ्रेशोल्ड को स्वतः पूर्ण किया गया"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "अनुमति नहीं मिली"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "रिकॉर्ड अपडेट किया गया"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "लिंक किया गया ग्राफ़ टेम्पलेट आइटम '%d' थ्रेशोल्ड '%d' पर नहीं मिला"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "बनाया गया सीमा: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "अज्ञात थ्रेशोल्ड प्रकार!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "आपको या तो 'उच्च अलर्ट थ्रेशोल्ड' या 'निम्न अलर्ट थ्रेशोल्ड' या दोनों को निर्दिष्ट करना होगा!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "असंभव थ्रेशोल्ड: 'उच्च अलर्ट थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "असंभव थ्रेशोल्ड: 'उच्च चेतावनी थ्रेशोल्ड' 'निम्न चेतावनी थ्रेशोल्ड' से छोटा है!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "असंभव थ्रेशोल्ड: 'उच्च चेतावनी थ्रेशोल्ड' 'उच्च अलर्ट थ्रेशोल्ड' से बड़ा है!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "असंभव थ्रेशोल्ड: 'निम्न अलर्ट थ्रेशोल्ड' 'निम्न चेतावनी थ्रेशोल्ड' से बड़ा है!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "अतीत का समय संदर्भ एक धनात्मक पूर्णांक मान पर सेट होना चाहिए!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "आपको 'Baseline Deviation UP' या 'Baseline Deviation DOWN' या दोनों में से कोई एक निर्दिष्ट करना होगा!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "असंभव थ्रेशोल्ड: 'उच्च अलर्ट थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "असंभव थ्रेशोल्ड: अलर्ट ट्रिगर संख्या 1 से अधिक या उसके बराबर होनी चाहिए!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "असंभव थ्रेशोल्ड: अलर्ट ट्रिगर संख्या, ट्रिगर संख्या से कम या उसके बराबर या 1 के बराबर होनी चाहिए!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "असंभव थ्रेशोल्ड: चेतावनी ट्रिगर संख्या 1 से अधिक या उसके बराबर होनी चाहिए!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "असंभव थ्रेशोल्ड: चेतावनी ट्रिगर गणना, ट्रिगर गणना से कम या उसके बराबर होनी चाहिए या इसका मूल्यांकन 1 होना चाहिए!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "असंभव थ्रेशोल्ड: 'निम्न चेतावनी थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "डिवाइस के टेम्प्लेट से जुड़ी कोई थ्रेसहोल्ड टेम्प्लेट नहीं।"
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "कोई थ्रेशोल्ड नहीं बनाया गया। या तो वे पहले से मौजूद हैं, या कोई उपयुक्त मिलान नहीं मिला।"
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "मेलर त्रुटि: कोई <b>TO</b> पता सेट नहीं है!!<br>यदि <i>टेस्ट मेल</i> लिंक का उपयोग कर रहे हैं, तो कृपया <b>अलर्ट ईमेल</b> सेटिंग सेट करें।"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "पूर्ण"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "लंबित"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "त्रुटि"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "लागू नहीं"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "सफलता"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "थ्रेशोल्ड स्वीकार करें"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "निम्न थ्रेसहोल्ड (ओं) को स्वीकार करने के लिए 'जारी रखें' पर क्लिक करें।"
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "थ्रेशोल्ड स्वीकार करें"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "कैंसिल करें"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "जारी रखें"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "थ्रेसहोल्ड टेम्पलेट अधीनस्थ डेटा टेम्पलेट नहीं मिला!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "थ्रेशोल्ड टेम्पलेट अधीनस्थ डेटा स्रोत नहीं मिला!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "थ्रेशोल्ड टेम्पलेट आयात कॉलम डेटाबेस स्कीमा से मेल नहीं खाते"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "आयातित"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "थ्रेशोल्ड टेम्पलेट ' %s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "अपडेट किया गया"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "आयात"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "थ्रेशोल्ड टेम्पलेट ' %s' %s विफल!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "अपडेट करें"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "थ्रेशोल्ड टेम्पलेट डेटा आयात करने का प्रयास करते समय त्रुटियां हुईं।"
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "थ्रेशोल्ड टेम्पलेट आयात डेटा XML डेटा के रूप में नहीं पाया गया।"
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "थ्रेशोल्ड टेम्पलेट आयात करते समय थ्रेशोल्ड टेम्पलेट आयात डेटा सही नहीं था।"
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "ग्राफ टेम्पलेट"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "ग्राफ़ का समाप्ति समय ट्रिगर होने के समय पर सेट किया जाएगा। ग्राफ़ का प्रारंभ समय, समाप्ति समय में से ग्राफ़ समय-अवधि घटाकर निर्धारित होगा।"
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "पावती विकल्प"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "पावती (Acknowledgment) के तीन स्तर हैं जो यह नियंत्रित करते हैं कि आपको थ्रेशोल्ड उल्लंघन की स्थिति में कैसे प्रतिक्रिया देनी होगी। वे हैं:<br><br><ul><li><i>कोई आवश्यकता नहीं (None Required)</i> - जब आप इस विकल्प को चुनते हैं, तो थ्रेशोल्ड उल्लंघन के लिए किसी पावती की आवश्यकता नहीं होती है।</li><li><i>निलंबन योग्य सूचना (Suspendible Notification)</i> - इस विकल्प के साथ, एक बार जब आप थ्रेशोल्ड पर सूचनाओं को स्वीकार (Acknowledge) या निलंबित कर देते हैं, तो उल्लंघन की स्थिति बने रहने तक आपको आगे सूचनाएँ नहीं मिलेंगी। इसके बाद उल्लंघन की स्थिति में आप सूचनाओं को फिर से शुरू कर सकते हैं।</li><li><i>स्थायी पावती (Persistent Acknowledgment)</i> - इस विकल्प के साथ, थ्रेशोल्ड के सामान्य होने के बाद भी, आपको थ्रेशोल्ड को स्वीकार करना होगा और एक वैकल्पिक ऑपरेटर संदेश प्रदान करना होगा।</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "कोई आवश्यकता नहीं"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "निलंबित करने योग्य अधिसूचना"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "अनुनय विनय"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "थ्रेसहोल्ड सीडीईएफ"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "डेटा वापस करने से पहले इस सीडीईएफ को लागू करें।"
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "एक थ्रेशोल्ड सामान्य स्थित
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "डिवाइस के टेम्प्लेट से जुड़ी कोई थ्रेसहोल्ड टेम्प्लेट नहीं।"
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "कोई थ्रेशोल्ड नहीं बनाया गया। या तो वे पहले से मौजूद हैं, या कोई उपयुक्त मिलान नहीं मिला।"
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "बनाया गया सीमा: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "थ्रेसहोल्ड टेम्पलेट अधीनस्थ डेटा टेम्पलेट नहीं मिला!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "थ्रेशोल्ड टेम्पलेट अधीनस्थ डेटा स्रोत नहीं मिला!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "थ्रेशोल्ड टेम्पलेट आयात कॉलम डेटाबेस स्कीमा से मेल नहीं खाते"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "आयातित"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "थ्रेशोल्ड टेम्पलेट ' %s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "अपडेट किया गया"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "आयात"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "थ्रेशोल्ड टेम्पलेट ' %s' %s विफल!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "अपडेट करें"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "थ्रेशोल्ड टेम्पलेट डेटा आयात करने का प्रयास करते समय त्रुटियां हुईं।"
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "थ्रेशोल्ड टेम्पलेट आयात डेटा XML डेटा के रूप में नहीं पाया गया।"
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "थ्रेशोल्ड टेम्पलेट आयात करते समय थ्रेशोल्ड टेम्पलेट आयात डेटा सही नहीं था।"
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "ग्राफ़ और थ्रेशोल्ड बनाने का प्रयास करते समय डिवाइस आईडी सेट नहीं की गई थी"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "ग्राफ़ और थ्रेशोल्ड बनाने के लिए थ्रेशोल्ड टेम्प्लेट आईडी सेट नहीं की गई थी"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "ग्राफ़ और थ्रेशोल्ड बनाने के लिए थ्रेशोल्ड टेम्प्लेट आईडी सेट नहीं की गई थी"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "थ्रेशोल्ड टेम्पलेट के लिए ग्राफ़ निर्माण विफल रहा"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "डिवाइस टेम्पलेट मैपिंग के कारण थ्रेशोल्ड को स्वतः पूर्ण किया गया"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "अनुमति नहीं मिली"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "रिकॉर्ड अपडेट किया गया"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "लिंक किया गया ग्राफ़ टेम्पलेट आइटम '%d' थ्रेशोल्ड '%d' पर नहीं मिला"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "अज्ञात थ्रेशोल्ड प्रकार!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "आपको या तो 'उच्च अलर्ट थ्रेशोल्ड' या 'निम्न अलर्ट थ्रेशोल्ड' या दोनों को निर्दिष्ट करना होगा!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "असंभव थ्रेशोल्ड: 'उच्च अलर्ट थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "असंभव थ्रेशोल्ड: 'उच्च चेतावनी थ्रेशोल्ड' 'निम्न चेतावनी थ्रेशोल्ड' से छोटा है!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "असंभव थ्रेशोल्ड: 'उच्च चेतावनी थ्रेशोल्ड' 'उच्च अलर्ट थ्रेशोल्ड' से बड़ा है!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "असंभव थ्रेशोल्ड: 'निम्न अलर्ट थ्रेशोल्ड' 'निम्न चेतावनी थ्रेशोल्ड' से बड़ा है!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "अतीत का समय संदर्भ एक धनात्मक पूर्णांक मान पर सेट होना चाहिए!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "आपको 'Baseline Deviation UP' या 'Baseline Deviation DOWN' या दोनों में से कोई एक निर्दिष्ट करना होगा!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "असंभव थ्रेशोल्ड: 'उच्च अलर्ट थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "असंभव थ्रेशोल्ड: अलर्ट ट्रिगर संख्या 1 से अधिक या उसके बराबर होनी चाहिए!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "असंभव थ्रेशोल्ड: अलर्ट ट्रिगर संख्या, ट्रिगर संख्या से कम या उसके बराबर या 1 के बराबर होनी चाहिए!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "असंभव थ्रेशोल्ड: चेतावनी ट्रिगर संख्या 1 से अधिक या उसके बराबर होनी चाहिए!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "असंभव थ्रेशोल्ड: चेतावनी ट्रिगर गणना, ट्रिगर गणना से कम या उसके बराबर होनी चाहिए या इसका मूल्यांकन 1 होना चाहिए!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "असंभव थ्रेशोल्ड: 'निम्न चेतावनी थ्रेशोल्ड' 'निम्न अलर्ट थ्रेशोल्ड' से छोटा है!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "थ्रेशोल्ड स्वीकार करें"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "निम्न थ्रेसहोल्ड (ओं) को स्वीकार करने के लिए 'जारी रखें' पर क्लिक करें।"
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "थ्रेशोल्ड स्वीकार करें"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "कैंसिल करें"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "जारी रखें"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
