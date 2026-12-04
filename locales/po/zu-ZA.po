@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Zulu\n"
@@ -239,7 +239,7 @@ msgstr "Ulwazi"
 msgid "Debug"
 msgstr "Lungisa Iziphazamisi"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Akukaze"
 
@@ -288,7 +288,7 @@ msgstr "Njalo Ngenyanga"
 msgid "%d Minute"
 msgstr "%d Umzuzu"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Imizuzu"
@@ -298,7 +298,7 @@ msgstr "%d Imizuzu"
 msgid "%d Hour"
 msgstr "%d Ihora"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d Amahora"
@@ -512,343 +512,169 @@ msgstr "> %d Amadivayisi Esayithini"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% Yamadivayisi Esayithini"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Ukuphambuka [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Inani Eliphelele [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Ukuphambuka [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Inani Eliphelele [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< Umzuzu o-1"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Kusukela Kwakhiwe"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Imikhawulo"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Ilogi"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Isimo Sedivayisi"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Isikhathi:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Umsebenzisi:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Uhlelo:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Ama-Swap:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Amakhasi:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Imizuzwana engu-%d"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Ububanzi Besikhathi Segrafu"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Isikhathi Sokuphela Kwegrafu sizosethwa ngesikhathi sokuvula.  Isikhathi Sokuqala Kwegrafu sizoba Isikhathi Sokuphela kususwe Isikhathi Segrafu."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Izinketho Zokuqinisekisa"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Kunamazinga amathathu Okuvuma alawula indlela okumele uphendule ngayo esimweni sokwephulwa Komkhawulo. Yilawa:<br><br><ul><li><i>Akukho Okudingekayo</i> - Uma ukhetha le nketho, akukho Ukuvuma okudingekayo ekwephulweni Komkhawulo.</li><li><i>Isaziso Esingamiswa Okwesikhashana</i> - Ngale nketho, uma usuke Wavuma noma Wamisa Okwesikhashana Izaziso kuMkhawulo, ngeke usazithola izaziso ngesikhathi usaphuliwe. Ungakwazi kamuva, ukuthi Uqhubeke Nezaziso ngesikhathi usaphuliwe.</li><li><i>Ukuvuma Okuphikelelayo</i> - Ngale nketho, ngisho nangemva kokuba Umkhawulo usubuyele esimweni esijwayelekile, kumele Uvume Umkhawulo futhi unikeze Umlayezo Womsebenzisi ongenza ukhethe ukuwufaka.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Akukho Okudingekayo"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Isaziso Esimisekayo Okwesikhashana"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Ukuvuma Okuhlala Njalo"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "I-CDEF Yomkhawulo"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Sebenzisa le CDEF ngaphambi kokubuyisa idatha."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Ukurekhoda kuphela, idivayisi yokulungisa"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Isikhathi:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Umsebenzisi:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Uhlelo:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Ama-Swap:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Amakhasi:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Okuzenzakalelayo"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Isixhumanisi se-Igrafu ku-Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Isaziso sokuqwashisa sikhishiwe esidinga ukunakwa kwakho.<br><br><b>Idivayisi</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Umlayezo</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Isexwayiso sikhishiwe esidinga ukunakwa kwakho.<br><br><b>Idivayisi</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Umlayezo</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Umkhawulo ubuyele esimweni esivamile. <br><br><strong>Idivayisi</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Umlayezo</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Ukuphambuka [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Inani Eliphelele [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Ukuphambuka [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Inani Eliphelele [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "I-ID Yedivayisi ayizange isethwe ngenkathi kuzanywa ukudala Igrafu Nomkhawulo"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "I-ID Yesifanekiso Somkhawulo ayitholakalanga ngenkathi kuzanywa ukudala Igrafu Nomkhawulo"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "I-ID Yesifanekiso Somkhawulo ayisethwanga ngenkathi kuzanywa ukudala Igrafu Nomkhawulo"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Ukudalwa Kwegrafu kwehlulekile Kwisifanekiso Somkhawulo"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Umkhawulo udalwe ngokuzenzakalelayo ngenxa yokumepha Kwesifanekiso Sedivayisi"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Imvume Yenqatshiwe"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Irekhodi Libuyekeziwe"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Ihlulekile ukuthola Into Yesifanekiso Segrafu exhumene '%d' kuMkhawulo '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Umkhawulo Odaliwe: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Uhlobo Lomkhawulo Olungaziwa!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Kufanele ucacise noma 'Umkhawulo Omkhulu Wesixwayiso Esiphuthumayo' noma 'Umkhawulo Omncane Wesixwayiso Esiphuthumayo' noma kokubili!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesaziso Esiphezulu' mncane kuno-'Umkhawulo Wesaziso Esiphansi'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphezulu' mncane kuno-'Umkhawulo Wesexwayiso Esiphansi'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphezulu' mkhulu kuno-'Umkhawulo Wesaziso Esiphezulu'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesaziso Esiphansi' mkhulu kuno-'Umkhawulo Wesexwayiso Esiphansi'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Inkomba yesikhathi esidlule kufanele isethwe enanini eliphelele elihle!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Kufanele ucacise noma 'Ukuphambuka Kwesisekelo PHEZULU (Baseline Deviation UP)' noma 'Ukuphambuka Kwesisekelo PHANSI (Baseline Deviation DOWN)' noma kokubili!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesaziso Esiphezulu' mncane kuno-'Umkhawulo Wesaziso Esiphansi'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isaziso kumele sibe sikhulu noma silingane no-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isaziso kumele sibe sincane noma silingane neSibalo Sokuqalisa noma silingane no-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isexwayiso kumele sibe sikhulu noma silingane no-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isexwayiso kumele sibe sincane noma silingane neSibalo Sokuqalisa noma silingane no-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphansi' mncane kuno-'Umkhawulo Wesaziso Esiphansi'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Azikho Izifanekiso Zemikhawulo ezihlotshaniswa Nesifanekiso Sedivayisi."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Awukho Umkhawulo (Imikhawulo) Odaliwe.  Kungenzeka ukuthi usuvele ukhona, noma akukho okufanayo okufanelekile okutholakele."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Iphutha Lomthumeli We-imeyili: Alikho ikheli le-<b>TO</b> elisethiwe!!<br>Uma usebenzisa isixhumanisi se-<i>Test Mail</i>, sicela usethe isilungiselelo se-<b>I-imeyili Yesexwayiso</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Kuqediwe"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Kulindile"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Okunephutha"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Akutholakali"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Kuphumelele"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Qinisekisa Umkhawulo"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Chofoza u-'Qhubeka' ukuze uvume Umkhawulo(Imikhawulo) olandelayo."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Qinisekisa Umkhawulo/Imikhawulo"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Khansela"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Qhubeka"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Isifanekiso Sedatha Esingaphansi Kwesifanekiso Somkhawulo Asitholakalanga!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Umthombo Wedatha Ongaphansi Kwesifanekiso Somkhawulo Awutholakalanga!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Amakholomu okungenisa Isifanekiso Somkhawulo awahambisani nesakhiwo sedathabheyisi"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Ingenisiwe"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Isifanekiso Somkhawulo '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Ibuyekeziwe"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Ngenisa"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Isifanekiso Somkhawulo '%s' %s Sihlulekile!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Ukubuyekeza"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Amaphutha atholakele ngenkathi kuzanywa ukungenisa idatha Yesifanekiso Somkhawulo."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Idatha yokungenisa Isifanekiso Somkhawulo ayitholakalanga njengedatha ye-XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Idatha yokungenisa Isifanekiso Somkhawulo ibingalungile ngenkathi kungeniswa Isifanekiso Somkhawulo."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Ububanzi Besikhathi Segrafu"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Isikhathi Sokuphela Kwegrafu sizosethwa ngesikhathi sokuvula.  Isikhathi Sokuqala Kwegrafu sizoba Isikhathi Sokuphela kususwe Isikhathi Segrafu."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Izinketho Zokuqinisekisa"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Kunamazinga amathathu Okuvuma alawula indlela okumele uphendule ngayo esimweni sokwephulwa Komkhawulo. Yilawa:<br><br><ul><li><i>Akukho Okudingekayo</i> - Uma ukhetha le nketho, akukho Ukuvuma okudingekayo ekwephulweni Komkhawulo.</li><li><i>Isaziso Esingamiswa Okwesikhashana</i> - Ngale nketho, uma usuke Wavuma noma Wamisa Okwesikhashana Izaziso kuMkhawulo, ngeke usazithola izaziso ngesikhathi usaphuliwe. Ungakwazi kamuva, ukuthi Uqhubeke Nezaziso ngesikhathi usaphuliwe.</li><li><i>Ukuvuma Okuphikelelayo</i> - Ngale nketho, ngisho nangemva kokuba Umkhawulo usubuyele esimweni esijwayelekile, kumele Uvume Umkhawulo futhi unikeze Umlayezo Womsebenzisi ongenza ukhethe ukuwufaka.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Akukho Okudingekayo"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Isaziso Esimisekayo Okwesikhashana"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Ukuvuma Okuhlala Njalo"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "I-CDEF Yomkhawulo"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Sebenzisa le CDEF ngaphambi kokubuyisa idatha."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Umkhawulo ubuyele esimweni esivamile. <br><br><strong>Idivayisi</strong>
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Azikho Izifanekiso Zemikhawulo ezihlotshaniswa Nesifanekiso Sedivayisi."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Awukho Umkhawulo (Imikhawulo) Odaliwe.  Kungenzeka ukuthi usuvele ukhona, noma akukho okufanayo okufanelekile okutholakele."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Umkhawulo Odaliwe: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Isifanekiso Sedatha Esingaphansi Kwesifanekiso Somkhawulo Asitholakalanga!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Umthombo Wedatha Ongaphansi Kwesifanekiso Somkhawulo Awutholakalanga!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Amakholomu okungenisa Isifanekiso Somkhawulo awahambisani nesakhiwo sedathabheyisi"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Ingenisiwe"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Isifanekiso Somkhawulo '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Ibuyekeziwe"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Ngenisa"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Isifanekiso Somkhawulo '%s' %s Sihlulekile!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Ukubuyekeza"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Amaphutha atholakele ngenkathi kuzanywa ukungenisa idatha Yesifanekiso Somkhawulo."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Idatha yokungenisa Isifanekiso Somkhawulo ayitholakalanga njengedatha ye-XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Idatha yokungenisa Isifanekiso Somkhawulo ibingalungile ngenkathi kungeniswa Isifanekiso Somkhawulo."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "I-ID Yedivayisi ayizange isethwe ngenkathi kuzanywa ukudala Igrafu Nomkhawulo"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "I-ID Yesifanekiso Somkhawulo ayitholakalanga ngenkathi kuzanywa ukudala Igrafu Nomkhawulo"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "I-ID Yesifanekiso Somkhawulo ayisethwanga ngenkathi kuzanywa ukudala Igrafu Nomkhawulo"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Ukudalwa Kwegrafu kwehlulekile Kwisifanekiso Somkhawulo"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Umkhawulo udalwe ngokuzenzakalelayo ngenxa yokumepha Kwesifanekiso Sedivayisi"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Imvume Yenqatshiwe"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Irekhodi Libuyekeziwe"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Ihlulekile ukuthola Into Yesifanekiso Segrafu exhumene '%d' kuMkhawulo '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Uhlobo Lomkhawulo Olungaziwa!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Kufanele ucacise noma 'Umkhawulo Omkhulu Wesixwayiso Esiphuthumayo' noma 'Umkhawulo Omncane Wesixwayiso Esiphuthumayo' noma kokubili!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesaziso Esiphezulu' mncane kuno-'Umkhawulo Wesaziso Esiphansi'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphezulu' mncane kuno-'Umkhawulo Wesexwayiso Esiphansi'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphezulu' mkhulu kuno-'Umkhawulo Wesaziso Esiphezulu'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesaziso Esiphansi' mkhulu kuno-'Umkhawulo Wesexwayiso Esiphansi'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Inkomba yesikhathi esidlule kufanele isethwe enanini eliphelele elihle!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Kufanele ucacise noma 'Ukuphambuka Kwesisekelo PHEZULU (Baseline Deviation UP)' noma 'Ukuphambuka Kwesisekelo PHANSI (Baseline Deviation DOWN)' noma kokubili!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesaziso Esiphezulu' mncane kuno-'Umkhawulo Wesaziso Esiphansi'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isaziso kumele sibe sikhulu noma silingane no-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isaziso kumele sibe sincane noma silingane neSibalo Sokuqalisa noma silingane no-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isexwayiso kumele sibe sikhulu noma silingane no-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Umkhawulo ongenzeki: Isibalo Sokuqalisa Isexwayiso kumele sibe sincane noma silingane neSibalo Sokuqalisa noma silingane no-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphansi' mncane kuno-'Umkhawulo Wesaziso Esiphansi'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Qinisekisa Umkhawulo"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Chofoza u-'Qhubeka' ukuze uvume Umkhawulo(Imikhawulo) olandelayo."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Qinisekisa Umkhawulo/Imikhawulo"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Khansela"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Qhubeka"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
