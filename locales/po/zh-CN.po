@@ -107,8 +107,8 @@ msgstr "在线"
 msgid "Unknown"
 msgstr "未知"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "禁用"
 
@@ -120,7 +120,7 @@ msgstr "未监控"
 msgid "Notify - Alert"
 msgstr "通知 - 警报"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "警报"
 
@@ -136,7 +136,7 @@ msgstr "警报－警告"
 msgid "Notify - Warning"
 msgstr "通知 - 警告"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "警告"
 
@@ -204,23 +204,23 @@ msgstr "警告触发器"
 msgid "Alert-Warn"
 msgstr "警报－警告"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "确认"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "基准警报"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "注意"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "确定"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d秒"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "默认"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "所有"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "无"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "警告触发器"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "冲破"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "已触发"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "在模板中已禁用"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "禁用阈值"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "需要确认"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "按状态"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "图形模板"
@@ -631,11 +683,6 @@ msgstr "交换:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "页:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "默认"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "默认阈值管理过滤器状态。"
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "任何"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "警告触发器"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "冲破"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "已触发"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "已启用"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "搜索"
 msgid "Site"
 msgstr "站点"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "无"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "设备模板"
@@ -2033,11 +2055,6 @@ msgstr "模板"
 #: notify_lists.php
 msgid "State"
 msgstr "状态"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "所有"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2529,22 +2546,6 @@ msgstr "返回到默认值"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "数据模板"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "在模板中已禁用"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "禁用阈值"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "需要确认"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "按状态"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
