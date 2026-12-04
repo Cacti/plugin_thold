@@ -296,8 +296,12 @@ describe('Feature: a duration label states the time its code stands for', functi
 		// Given a data source step with no minute based labels
 		$labels = bdd_i18n_arrays(120)[$type . 'array'];
 
-		// Two codes are known to be mislabelled: see the skipped scenarios below.
-		unset($labels[$type === 'repeat' ? 2 : 48]);
+		// Two codes are known to be mislabelled, repeat 2 and alert 48: see the skipped scenarios below.
+		$known = ['repeat' => 2, 'alert' => 48];
+
+		if (isset($known[$type])) {
+			unset($labels[$known[$type]]);
+		}
 
 		// When each label is read
 		$wrong = [];

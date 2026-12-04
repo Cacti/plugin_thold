@@ -203,8 +203,10 @@ describe('Feature: a Hi / Low threshold warns when a reading is between its warn
 		// When the first warning reading arrives
 		$outcome = bdd_hilow(['lastread' => 85, 'thold_warning_fail_trigger' => 3, 'thold_fail_count' => 2])->poll();
 
-		// Then only the warning counter advances and nothing is sent
-		expect($outcome->persistedFailCounts())->toBe(['alert' => 0, 'warning' => 1])
+		// Then only the warning counter advances, the alert count is written as zero and nothing is sent
+		$columns = $outcome->persistedColumns();
+
+		expect([$columns['thold_fail_count'], $columns['thold_warning_fail_count']])->toBe(['0', '1'])
 			->and($outcome->mailCount())->toBe(0);
 	});
 

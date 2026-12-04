@@ -190,7 +190,7 @@ describe('Feature: a Time Based threshold alerts when the breaches in its window
 	});
 
 	test('a breach past the trigger re-alerts once the repeat interval has passed', function ($last, $status, $mail) {
-		// Given three breaches already logged, a trigger of two and a repeat of two steps
+		// Given three breaches already logged, a trigger of two and a repeat of two steps, so one step must pass
 		// When another breach arrives
 		$outcome = bdd_time(['lastread' => 95, 'time_fail_trigger' => 2, 'repeat_alert' => 2, 'thold_alert' => STAT_HI], 3, 0, $last)->poll();
 
@@ -198,8 +198,9 @@ describe('Feature: a Time Based threshold alerts when the breaches in its window
 		expect($outcome->logStatuses())->toBe([$status])
 			->and($outcome->mailCount())->toBe($mail);
 	})->with([
-		'last notified an hour ago'      => [time() - 3600, ST_NOTIFYRA, 1],
-		'last notified a minute ago'     => [time() - 60, ST_TRIGGERA, 0],
+		'last notified an hour ago'               => [time() - 3600, ST_NOTIFYRA, 1],
+		'last notified just over one step ago'    => [time() - 400, ST_NOTIFYRA, 1],
+		'last notified a minute ago'              => [time() - 60, ST_TRIGGERA, 0],
 	]);
 
 	test('a breach during maintenance is logged but not counted or mailed', function () {

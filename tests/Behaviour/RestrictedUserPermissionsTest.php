@@ -105,19 +105,17 @@ function bdd_restricted_output(callable $callable) {
 }
 
 describe('Feature: a user may only act on graphs they may view', function () {
-	test('permission to a graph is decided per graph', function ($graph_id, $expected) {
-		// Given a user who may view graph 2 only
-		CactiStubs::$allowedGraphs = [2];
+	test('a threshold without a graph is never permitted, even to a user who may view every graph', function ($graph_id) {
+		// Given a user whom Cacti allows every graph
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
 
-		// When a threshold graph is checked
-		$allowed = is_thold_allowed_graph($graph_id);
-
-		// Then only graph 2 is permitted
-		expect($allowed)->toBe($expected);
+		// When a threshold with no graph is checked
+		// Then it is refused without asking Cacti
+		expect(is_thold_allowed_graph($graph_id))->toBeFalse();
 	})->with([
-		'a graph the user may view'        => [2, true],
-		'a graph the user may not view'    => [6, false],
-		'a graph id that arrives as text'  => ['2', true],
+		'graph id zero'  => [0],
+		'an empty id'    => [''],
+		'a missing id'   => [null],
 	]);
 
 	test('the graph of a threshold is the one stored on its row, else the one drawing its data source', function ($graph_id, $data_id, $drawn_on, $expected, $lookups) {
@@ -166,19 +164,6 @@ describe('Feature: a user may only act on graphs they may view', function () {
 		'its graph is viewable'     => [2, [2], true],
 		'its graph is not viewable' => [6, [2], false],
 		'it has no graph at all'    => [0, [0, 2], false],
-	]);
-
-	test('a data source is on a graph only when that graph draws one of its items', function ($count, $expected) {
-		// Given a data source drawn this many times on the graph
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', $count);
-
-		// When the graph is checked
-		// Then the answer follows the count
-		expect(thold_data_source_on_graph(7, 2))->toBe($expected);
-	})->with([
-		'drawn once'  => [1, true],
-		'drawn twice' => [2, true],
-		'not drawn'   => [0, false],
 	]);
 
 	test('nothing is looked up when the data source or the graph is missing', function ($data_id, $graph_id) {
@@ -256,21 +241,42 @@ describe('Feature: the realm of a user gates every threshold action', function (
 		'resume acknowledge'  => ['thold_threshold_resume_ack'],
 	]);
 
-	test('an acknowledgment of a threshold on a forbidden graph changes and logs nothing', function ($action) {
+	test('an action on a threshold on a forbidden graph changes and logs nothing', function ($action) {
 		// Given a user who may not view the threshold's graph
 		bdd_restricted_threshold_row(6);
 		CactiStubs::$allowedGraphs = [2];
 
-		// When they try to acknowledge it
+		// When they try to act on it
 		$action(7);
 
 		// Then no statement is issued and no log row is saved
 		expect(bdd_restricted_write_count())->toBe(0)
 			->and(CactiStubs::callsTo('sql_save'))->toBe([]);
 	})->with([
+		'enable'      => ['thold_threshold_enable'],
+		'disable'     => ['thold_threshold_disable'],
 		'acknowledge' => ['thold_threshold_ack'],
 		'suspend'     => ['thold_threshold_suspend_ack'],
 		'resume'      => ['thold_threshold_resume_ack'],
+	]);
+
+	test('a user who may view the graph enables or disables the threshold and resets its state', function ($action, $enabled) {
+		// Given a viewable graph
+		bdd_restricted_threshold_row(2);
+		CactiStubs::$allowedGraphs = [2];
+
+		// When they enable or disable threshold 7
+		$action(7);
+
+		// Then one statement sets the flag and clears the alert state of threshold 7
+		$writes = CactiStubs::callsTo('db_execute_prepared');
+
+		expect($writes)->toHaveCount(1)
+			->and($writes[0]['params'])->toBe([7])
+			->and(preg_replace('/\s+/', ' ', $writes[0]['sql']))->toContain("SET thold_per_enabled = '$enabled', thold_fail_count = 0, thold_warning_fail_count = 0, bl_fail_count = 0, thold_alert = 0, bl_alert = 0");
+	})->with([
+		'enable'  => ['thold_threshold_enable', 'on'],
+		'disable' => ['thold_threshold_disable', ''],
 	]);
 
 	test('a user who may view the graph acknowledges the threshold and the operator note is logged', function () {

@@ -185,7 +185,7 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 		expect($registered['graph_buttons_thumbnails'])->toBe($registered['graph_buttons']);
 	});
 
-	test('every hook the install registers names a function that exists in its file', function () {
+	test('every hook the install registers names a function the plugin defines and a file it ships', function () {
 		// Given a fresh install
 		plugin_thold_install();
 
