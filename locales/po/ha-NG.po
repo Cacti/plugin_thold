@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hausa\n"
@@ -239,7 +239,7 @@ msgstr "Bayani"
 msgid "Debug"
 msgstr "Binciken Kuskure"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Ba a Taɓa Ba"
 
@@ -288,7 +288,7 @@ msgstr "Kowane Wata"
 msgid "%d Minute"
 msgstr "Minti %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Mintuna %d"
@@ -298,7 +298,7 @@ msgstr "Mintuna %d"
 msgid "%d Hour"
 msgstr "Sa'a %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "Sa'o'i %d"
@@ -512,343 +512,169 @@ msgstr "> Na'urori %d a cikin Wuri"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% na Na'urori a cikin Wuri"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Karkata [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Ƙimar Gaske [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Karkata [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Ƙimar Gaske [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< Minti 1"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Tun Lokacin da Aka Ƙirƙira"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Iyakoki"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Rajista"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Matsayin Na'ura"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Lokaci:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Mai Amfani:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Tsari:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Wuraren Swap:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Shafuka:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Daƙiƙa %d"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Tsawon Lokacin Zane"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Za a saita lokacin Ƙarshen Jadawali a lokacin da aka kunna. Lokacin Fara Jadawali zai zama Lokacin Ƙarshe a cire Tsawon Lokacin Jadawali."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Zaɓuɓɓukan Tabbatarwa"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Akwai matakan Amincewa guda uku da ke sarrafa yadda dole ne ku amsa yanayin karya Iyaka. Su ne:<br><br><ul><li><i>Ba a Buƙata Ba</i> - Idan kun zaɓi wannan zaɓin, ba a buƙatar Amincewa don karya Iyaka.</li><li><i>Sanarwa Mai Dakatarwa</i> - Da wannan zaɓin, da zarar kun Amince ko Dakatar da Sanarwa akan Iyaka, ba za ku sake samun sanarwa ba yayin da aka karya ta. Daga baya za ku iya Ci gaba da Sanarwa yayin da take a karye.</li><li><i>Amincewa Mai Dorewa</i> - Da wannan zaɓin, ko da bayan Iyaka ta dawo daidai, dole ne ku Amince da Iyaka kuma ku bayar da Saƙon Mai Gudanarwa na zaɓi.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Ba A Buƙatar Komai"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Sanarwa Mai Yiwuwar Dakatarwa na Ɗan Lokaci"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Amincewa ta Dindindin"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF na Iyaka"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Aiwatar da wannan CDEF kafin dawo da bayanan."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Rubuta rajista kawai, na'urar gyara"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Lokaci:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Mai Amfani:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Tsari:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Wuraren Swap:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Shafuka:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Na Asali"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Hanyar haɗi zuwa Jadawali a Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>An fitar da faɗakarwa da ke buƙatar kulawarku.<br><br><b>Na'ura</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Saƙo</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>An fitar da gargaɗi da ke buƙatar kulawarku.<br><br><b>Na'ura</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Saƙo</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Wata Iyaka ta koma matsayi na yau da kullun. <br><br><strong>Na'ura</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Saƙo</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Karkata [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Ƙimar Gaske [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Karkata [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Ƙimar Gaske [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Ba a saita ID ɗin Na'ura ba yayin ƙoƙarin ƙirƙirar Jadawali da Iyaka"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Ba a samo ID na Samfurin Iyaka ba yayin ƙoƙarin ƙirƙirar Jadawali da Iyaka"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Ba a saita ID na Samfurin Iyaka ba yayin ƙoƙarin ƙirƙirar Jadawali da Iyaka"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Ƙirƙirar Jadawali ta gaza don Samfurin Iyaka"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "An ƙirƙiri Iyaka ta atomatik saboda haɗin Samfurin Na'ura"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "An Hana Izini"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "An sabunta rikodi"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "An kasa samun Abun Samfurin Jadawali '%d' mai alaƙa a kan Iyaka '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "An ƙirƙiri Iyaka: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Nau'in Iyaka da Ba a Sani Ba!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Dole ne ka ƙayyade ko dai 'Iyakar Faɗakarwa Mai Yawa' ko 'Iyakar Faɗakarwa Ƙarama' ko duka biyun!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Faɗakarwa' ta fi ƙanƙanta da 'Ƙaramar Iyakar Faɗakarwa'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Gargaɗi' ta fi ƙanƙanta da 'Ƙaramar Iyakar Gargaɗi'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Gargaɗi' ta fi girma da 'Babbar Iyakar Faɗakarwa'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Iyaka da ba ta yiwuwa: 'Ƙaramar Iyakar Faɗakarwa' ta fi girma da 'Ƙaramar Iyakar Gargaɗi'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Dole ne a saita ma'aunin lokacin baya zuwa cikakkiyar lamba mai ƙima mai kyau!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Dole ne ka ƙayyade ko dai 'Karkatar Asali SAMA' ko 'Karkatar Asali ƘASA' ko duka biyun!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Faɗakarwa' ta fi ƙanƙanta da 'Ƙaramar Iyakar Faɗakarwa'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Faɗakarwa dole ne ya fi ko ya yi daidai da 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Faɗakarwa dole ne ya zama ƙasa da ko daidai da Adadin Tayarwa ko daidai da 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Gargaɗi dole ne ya fi ko ya yi daidai da 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Gargaɗi dole ne ya zama ƙasa da ko daidai da Adadin Tayarwa ko daidai da 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Iyaka da ba ta yiwuwa: 'Ƙaramar Iyakar Gargaɗi' ta fi ƙanƙanta da 'Ƙaramar Iyakar Faɗakarwa'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Babu Samfuran Iyakoki da ke da alaƙa da Samfurin Na'ura."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Ba a Ƙirƙiri Iyaka/Iyakoki ba. Ko dai sun riga sun wanzu, ko kuma ba a samu waɗanda suka dace ba."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Kuskuren Mai Aika Saƙo: Ba a saita adireshin <b>TO</b> ba!!<br>Idan kuna amfani da hanyar haɗin <i>Gwajin Imel</i>, da fatan za a saita saitin <b>Imel na Faɗakarwa</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "An gama"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Ana jira"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Masu Kuskure"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Babu"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Nasara"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Tabbatar da Sanin Iyaka"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Danna 'Ci gaba' don Amincewa da waɗannan Iyaka(oki) na gaba."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Tabbatar da Sanin Iyaka(oki)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Soke"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Ci gaba"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Ba a Samo Samfurin Bayanai na Ƙarƙashin Samfurin Iyaka ba!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Ba a Samo Tushen Bayanai na Ƙarƙashin Samfurin Iyaka ba!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Ginshiƙan shigo da Samfurin Iyaka ba su dace da tsarin rumbun adana bayanai ba"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "An Shigo Da Shi"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Samfurin Iyaka '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "An Sabunta"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Shigowa"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Samfurin Iyaka '%s' %s Ya Gaza!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Sabunta"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "An ci karo da kurakurai yayin ƙoƙarin shigar da bayanan Samfurin Iyaka."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Ba a ga bayanan shigo da Samfurin Iyaka a matsayin bayanan XML ba."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Bayanan shigo da Samfurin Iyaka ba daidai suke ba yayin shigo da Samfurin Iyaka."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Tsawon Lokacin Zane"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Za a saita lokacin Ƙarshen Jadawali a lokacin da aka kunna. Lokacin Fara Jadawali zai zama Lokacin Ƙarshe a cire Tsawon Lokacin Jadawali."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Zaɓuɓɓukan Tabbatarwa"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Akwai matakan Amincewa guda uku da ke sarrafa yadda dole ne ku amsa yanayin karya Iyaka. Su ne:<br><br><ul><li><i>Ba a Buƙata Ba</i> - Idan kun zaɓi wannan zaɓin, ba a buƙatar Amincewa don karya Iyaka.</li><li><i>Sanarwa Mai Dakatarwa</i> - Da wannan zaɓin, da zarar kun Amince ko Dakatar da Sanarwa akan Iyaka, ba za ku sake samun sanarwa ba yayin da aka karya ta. Daga baya za ku iya Ci gaba da Sanarwa yayin da take a karye.</li><li><i>Amincewa Mai Dorewa</i> - Da wannan zaɓin, ko da bayan Iyaka ta dawo daidai, dole ne ku Amince da Iyaka kuma ku bayar da Saƙon Mai Gudanarwa na zaɓi.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Ba A Buƙatar Komai"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Sanarwa Mai Yiwuwar Dakatarwa na Ɗan Lokaci"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Amincewa ta Dindindin"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF na Iyaka"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Aiwatar da wannan CDEF kafin dawo da bayanan."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Wata Iyaka ta koma matsayi na yau da kullun. <br><br><strong>Na'ura</str
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Babu Samfuran Iyakoki da ke da alaƙa da Samfurin Na'ura."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Ba a Ƙirƙiri Iyaka/Iyakoki ba. Ko dai sun riga sun wanzu, ko kuma ba a samu waɗanda suka dace ba."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "An ƙirƙiri Iyaka: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Ba a Samo Samfurin Bayanai na Ƙarƙashin Samfurin Iyaka ba!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Ba a Samo Tushen Bayanai na Ƙarƙashin Samfurin Iyaka ba!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Ginshiƙan shigo da Samfurin Iyaka ba su dace da tsarin rumbun adana bayanai ba"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "An Shigo Da Shi"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Samfurin Iyaka '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "An Sabunta"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Shigowa"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Samfurin Iyaka '%s' %s Ya Gaza!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Sabunta"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "An ci karo da kurakurai yayin ƙoƙarin shigar da bayanan Samfurin Iyaka."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Ba a ga bayanan shigo da Samfurin Iyaka a matsayin bayanan XML ba."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Bayanan shigo da Samfurin Iyaka ba daidai suke ba yayin shigo da Samfurin Iyaka."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Ba a saita ID ɗin Na'ura ba yayin ƙoƙarin ƙirƙirar Jadawali da Iyaka"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Ba a samo ID na Samfurin Iyaka ba yayin ƙoƙarin ƙirƙirar Jadawali da Iyaka"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Ba a saita ID na Samfurin Iyaka ba yayin ƙoƙarin ƙirƙirar Jadawali da Iyaka"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Ƙirƙirar Jadawali ta gaza don Samfurin Iyaka"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "An ƙirƙiri Iyaka ta atomatik saboda haɗin Samfurin Na'ura"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "An Hana Izini"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "An sabunta rikodi"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "An kasa samun Abun Samfurin Jadawali '%d' mai alaƙa a kan Iyaka '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Nau'in Iyaka da Ba a Sani Ba!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Dole ne ka ƙayyade ko dai 'Iyakar Faɗakarwa Mai Yawa' ko 'Iyakar Faɗakarwa Ƙarama' ko duka biyun!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Faɗakarwa' ta fi ƙanƙanta da 'Ƙaramar Iyakar Faɗakarwa'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Gargaɗi' ta fi ƙanƙanta da 'Ƙaramar Iyakar Gargaɗi'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Gargaɗi' ta fi girma da 'Babbar Iyakar Faɗakarwa'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Iyaka da ba ta yiwuwa: 'Ƙaramar Iyakar Faɗakarwa' ta fi girma da 'Ƙaramar Iyakar Gargaɗi'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Dole ne a saita ma'aunin lokacin baya zuwa cikakkiyar lamba mai ƙima mai kyau!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Dole ne ka ƙayyade ko dai 'Karkatar Asali SAMA' ko 'Karkatar Asali ƘASA' ko duka biyun!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Iyaka da ba ta yiwuwa: 'Babbar Iyakar Faɗakarwa' ta fi ƙanƙanta da 'Ƙaramar Iyakar Faɗakarwa'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Faɗakarwa dole ne ya fi ko ya yi daidai da 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Faɗakarwa dole ne ya zama ƙasa da ko daidai da Adadin Tayarwa ko daidai da 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Gargaɗi dole ne ya fi ko ya yi daidai da 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Iyaka da ba ta yiwuwa: Adadin Tayar da Gargaɗi dole ne ya zama ƙasa da ko daidai da Adadin Tayarwa ko daidai da 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Iyaka da ba ta yiwuwa: 'Ƙaramar Iyakar Gargaɗi' ta fi ƙanƙanta da 'Ƙaramar Iyakar Faɗakarwa'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Tabbatar da Sanin Iyaka"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Danna 'Ci gaba' don Amincewa da waɗannan Iyaka(oki) na gaba."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Tabbatar da Sanin Iyaka(oki)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Soke"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Ci gaba"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
