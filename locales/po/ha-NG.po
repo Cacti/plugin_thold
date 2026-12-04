@@ -220,10 +220,9 @@ msgid "Ok"
 msgstr "To"
 
 #: includes/arrays.php thold.php thold_graph.php
-#, fuzzy
 #| msgid "Recovering"
 msgid "Recovered"
-msgstr "Yana Farfaɗowa"
+msgstr ""
 
 #: includes/arrays.php
 msgid "Emergency"
@@ -556,10 +555,9 @@ msgid "Pages:"
 msgstr "Shafuka:"
 
 #: includes/functions.php
-#, fuzzy
 #| msgid "%d Hour"
 msgid "1 Hour"
-msgstr "Sa'a %d"
+msgstr ""
 
 #: includes/functions.php thold_templates.php
 #, php-format
@@ -567,10 +565,9 @@ msgid "%d Seconds"
 msgstr "Daƙiƙa %d"
 
 #: includes/functions.php
-#, fuzzy
 #| msgid "< 1 Minute"
 msgid "1 Minute"
-msgstr "< Minti 1"
+msgstr ""
 
 #: includes/functions.php
 msgid "Only logging, maint device"
@@ -1082,10 +1079,9 @@ msgid "Breached or Triggered"
 msgstr "An Keta ko An Tada"
 
 #: includes/settings.php thold.php thold_graph.php
-#, fuzzy
 #| msgid "Breached or Triggered"
 msgid "Breached, Triggered or Recovered"
-msgstr "An Keta ko An Tada"
+msgstr ""
 
 #: includes/settings.php notify_lists.php thold.php thold_graph.php
 msgid "Breached"
@@ -1101,10 +1097,9 @@ msgid "Enabled"
 msgstr "An kunna"
 
 #: includes/settings.php
-#, fuzzy
 #| msgid "Event Time"
 msgid "Recent Time"
-msgstr "Lokacin Lamari"
+msgstr ""
 
 #: includes/settings.php
 msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
@@ -3298,10 +3293,10 @@ msgid "No name set"
 msgstr "Ba a saita suna ba"
 
 #: thold_graph.php
-#, fuzzy, php-format
+#, php-format
 #| msgid "Created graph: %s"
 msgid "Last Breach: %s"
-msgstr "An ƙirƙiri zane: %s"
+msgstr ""
 
 #: thold_graph.php
 msgid "No breach logged"
