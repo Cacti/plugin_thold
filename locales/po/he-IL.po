@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "נכשל באיתור פריט תבנית הגרף המקושר '%d' בסף '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "הודעת התראה על סף"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "סוג סף לא ידוע!"
 
