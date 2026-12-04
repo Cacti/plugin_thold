@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Run the plugin's Pest suite on every PHP version in its CI matrix.
+#
+#   unit.sh
+#
+# Core and the plugin are mounted read-only. The plugin is copied under a
+# tmpfs plugins/ directory, as Cacti would lay it out, so the run writes
+# nothing into either tree and a tag can be tested without a clean checkout.
+set -euo pipefail
+source "$(dirname "$0")/lib.sh"
+
+cacti="$(cacti_tree)"
+pest="$(pest_tree)"
+status=0
+
+for php in $(php_matrix); do
+	tag="$(image unit "$php")"
+	say "Pest on PHP $php (Cacti $(cat "$cacti/include/cacti_version"))"
+	if ! docker run --rm --name "tholdgate-unit-$$-${php//./}" \
+		--volume "$cacti:/work:ro" --volume "$pest:/pest:ro" --volume "$TREE:/src:ro" \
+		--tmpfs /work/plugins:exec,mode=1777 \
+		--workdir /work "$tag" \
+		sh -c 'set -eu
+			mkdir plugins/thold
+			tar -C /src --exclude=.git -cf - . | tar -C plugins/thold -xf -
+			# The bootstrap accepts any actual version when told the CI tracks a branch.
+			printf %s 1.2.x > plugins/thold/tests/.cacti-version
+			php /pest/vendor/bin/pest --configuration=plugins/thold/phpunit.xml'; then
+		say "Pest failed on PHP $php"
+		status=1
+	fi
+done
+
+exit "$status"
