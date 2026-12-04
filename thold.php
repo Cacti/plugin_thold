@@ -255,13 +255,8 @@ function do_actions() {
 
 		if ($selected_items != false) {
 			foreach ($selected_items as $var) {
-				$local_graph_id = db_fetch_cell_prepared('SELECT local_graph_id
-					FROM thold_data
-					WHERE id = ?',
-					[$var]);
-
 				input_validate_input_number($var);
-				$tholds[$var] = $local_graph_id;
+				$tholds[$var] = thold_threshold_graph_id($var);
 			}
 
 			switch ($drp_action) {
@@ -1189,6 +1184,12 @@ function thold_edit() {
 			exit;
 		}
 
+		if (!thold_edit_allowed($thold_data)) {
+			raise_message('thold_denied', __('You are not authorized to access this Threshold.', 'thold'), MESSAGE_LEVEL_ERROR);
+			header('Location: thold.php');
+			exit;
+		}
+
 		if (!isset($thold_data['local_graph_id'])) {
 			include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
@@ -1213,6 +1214,12 @@ function thold_edit() {
 		$thold_data['host_id']              = get_filter_request_var('host_id');
 		$thold_data['data_template_rrd_id'] = get_filter_request_var('data_template_rrd_id');
 		$thold_data['thold_template_id']    = get_filter_request_var('thold_template_id');
+
+		if (!thold_edit_allowed($thold_data)) {
+			raise_message('thold_denied', __('You are not authorized to access this Threshold.', 'thold'), MESSAGE_LEVEL_ERROR);
+			header('Location: thold.php');
+			exit;
+		}
 
 		$thold_data['data_source_name'] = db_fetch_cell_prepared('SELECT data_source_name
 			FROM data_template_rrd

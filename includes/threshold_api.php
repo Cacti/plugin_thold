@@ -357,6 +357,49 @@ function save_thold(&$return_url = null) {
 			[$data_template_rrd_id]);
 	}
 
+	// Graph permission checks before anything is written:
+	//
+	//   1. An existing threshold is checked against the graph stored on its row
+	//      (or, when the row has none, the graph of its data source), not the
+	//      graph in the request.
+	//   2. The chosen data source must be on a graph the user may view, and a
+	//      graph in the request must be one that data source is on. This applies
+	//      to new and existing thresholds. A data source on no graph is refused.
+	$posted_id = isset_request_var('id') ? get_filter_request_var('id') : 0;
+
+	if ($posted_id > 0 && !is_thold_allowed($posted_id)) {
+		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
+	}
+
+	if (!empty($data_template_rrd_id)) {
+		// The graphs the edit form offers: every graph that draws any item of the data source.
+		$owner_graphs = thold_data_source_graph_ids($local_data_id);
+
+		if ($local_graph_id > 0) {
+			// A posted graph must be one the data source lives on, and one the user may view;
+			// the threshold is saved against it.
+			$owner_allowed = in_array((int) $local_graph_id, $owner_graphs, true) && is_thold_allowed_graph($local_graph_id);
+		} else {
+			$owner_allowed = false;
+
+			foreach ($owner_graphs as $owner_graph) {
+				if (is_thold_allowed_graph($owner_graph)) {
+					$owner_allowed = true;
+
+					break;
+				}
+			}
+		}
+
+		if (!cacti_sizeof($owner_graphs) || !$owner_allowed) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			return false;
+		}
+	}
+
 	$template_enabled  = isset_request_var('template_enabled') && get_nfilter_request_var('template_enabled') == 'on' ? 'on' : 'off';
 	$thold_per_enabled = isset_request_var('thold_per_enabled') && get_nfilter_request_var('thold_per_enabled') == 'on' ? 'on' : '';
 
@@ -473,7 +516,27 @@ function save_thold(&$return_url = null) {
 			[$local_graph_id]);
 	}
 
-	$save['host_id']              = $device_id;
+	// Take the device from the checked data source (or its graph) rather than
+	// from the request: the threshold's host_id is the device used when alerts
+	// are evaluated and notifications and commands are built, so it must match
+	// the data the threshold watches.
+	$resolved_host_id = 0;
+
+	if (!empty($local_data_id)) {
+		$resolved_host_id = (int) db_fetch_cell_prepared('SELECT host_id
+			FROM data_local
+			WHERE id = ?',
+			[$local_data_id]);
+	}
+
+	if (empty($resolved_host_id) && !empty($local_graph_id)) {
+		$resolved_host_id = (int) db_fetch_cell_prepared('SELECT host_id
+			FROM graph_local
+			WHERE id = ?',
+			[$local_graph_id]);
+	}
+
+	$save['host_id']              = $resolved_host_id > 0 ? $resolved_host_id : $device_id;
 	$save['data_template_rrd_id'] = $data_template_rrd_id;
 	$save['local_data_id']        = $local_data_id;
 
@@ -634,7 +697,7 @@ function save_thold(&$return_url = null) {
 		$save['graph_template_id'] = $grapharr['graph_template_id'];
 	}
 
-	if ($save['id'] > 0 && $save['local_graph_id'] > 0 && !is_thold_allowed_graph($save['local_graph_id'])) {
+	if ($save['local_graph_id'] > 0 && !is_thold_allowed_graph($save['local_graph_id'])) {
 		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
 
 		return false;
@@ -1045,7 +1108,7 @@ function thold_safe_redirect_target($url, $fallback) {
  * @return void
  */
 function thold_threshold_enable($id) {
-	if (api_user_realm_auth('thold.php')) {
+	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
 		db_execute_prepared("UPDATE thold_data
 			SET thold_per_enabled = 'on',
 			thold_fail_count = 0,
@@ -1067,7 +1130,7 @@ function thold_threshold_enable($id) {
  * @return void
  */
 function thold_threshold_disable($id) {
-	if (api_user_realm_auth('thold.php')) {
+	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
 		db_execute_prepared("UPDATE thold_data
 			SET thold_per_enabled = '',
 			thold_fail_count = 0,

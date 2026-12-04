@@ -168,16 +168,17 @@ function do_actions() {
 
 					foreach ($selected_items as $id) {
 						$tholds = array_rekey(
-							db_fetch_assoc_prepared('SELECT id, local_graph_id
+							db_fetch_assoc_prepared('SELECT id
 								FROM thold_data
 								WHERE thold_template_id = ?',
 								[$id]),
-							'id', 'local_graph_id'
+							'id', 'id'
 						);
 
 						if (cacti_sizeof($tholds)) {
-							foreach ($tholds as $thold_id => $local_graph_id) {
-								if (is_thold_allowed_graph($local_graph_id)) {
+							foreach ($tholds as $thold_id) {
+								// Resolves the graph from the data source when the row has none.
+								if (is_thold_allowed($thold_id)) {
 									$thold = db_fetch_row_prepared('SELECT *
 										FROM thold_data
 										WHERE id = ?',

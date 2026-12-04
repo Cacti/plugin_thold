@@ -68,6 +68,12 @@ final class TholdValidateNewThresholdTest extends TestCase {
 			'name'                 => 'Traffic',
 		];
 
+		// The data source behind data_template_rrd_id lives on the posted graph,
+		// which save_thold() now authorizes before writing.
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', [
+			['local_graph_id' => 7],
+		]);
+
 		// save_thold() re-reads the data source behind data_template_rrd_id.
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 4);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'traffic_in');

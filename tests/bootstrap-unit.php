@@ -713,9 +713,15 @@ if (!function_exists('api_user_realm_auth')) {
 	}
 }
 
+if (!function_exists('is_graph_allowed')) {
+	function is_graph_allowed($local_graph_id, $user = 0) {
+		return CactiStubs::graphAllowed($local_graph_id);
+	}
+}
+
 if (!function_exists('raise_message')) {
 	function raise_message($message_id, $message = '', $level = 0) {
-		CactiStubs::record('raise_message', (string) $message_id);
+		CactiStubs::record('raise_message', (string) $message_id, [$message, $level]);
 	}
 }
 
