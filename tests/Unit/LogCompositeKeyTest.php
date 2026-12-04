@@ -63,8 +63,16 @@ final class LogCompositeKeyTest extends TestCase {
 		$this->assertGreaterThan($guardAt, $addAt);
 
 		// Not inside a version gate: develop installs already at the current version need it too
-		$before = substr($upgrade, 0, (int) $guardAt);
-		$this->assertSame(substr_count($before, '{') - 1, substr_count($before, '}'), 'the key is added inside a version gate');
+		foreach (['guard' => $guardAt, 'add' => $addAt] as $what => $at) {
+			$before = substr($upgrade, 0, (int) $at);
+			$depth  = substr_count($before, '{') - substr_count($before, '}');
+
+			// 1 is the function body; the add sits one level deeper, inside its guard only
+			$this->assertSame($what === 'guard' ? 1 : 2, $depth, "the $what is inside a version gate");
+		}
+
+		// Nothing but the guard's opening brace separates the two
+		$this->assertSame('', trim(substr($upgrade, (int) $guardAt + strlen($guard), (int) $addAt - (int) $guardAt - strlen($guard))));
 	}
 
 	/**
