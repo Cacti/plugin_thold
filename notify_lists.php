@@ -2366,13 +2366,13 @@ function lists() {
 			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold')?>
+						<label for='rfilter'><?php print __('Search', 'thold')?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Lists', 'thold')?>
+						<label for='rows'><?php print __('Lists', 'thold')?></label>
 					</td>
 					<td>
 						<select id='rows'>

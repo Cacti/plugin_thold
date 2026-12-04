@@ -62,10 +62,11 @@ final class FilterFormMarkupTest extends TestCase {
 		foreach ($this->pageSources() as $name => $source) {
 			preg_match_all("/<(?:select|input type='text')\\b[^>]*\\bid='([A-Za-z_]+)'/", $source, $matches);
 
-			foreach ($matches[1] as $id) {
-				$found++;
+			// An id repeats across the filter functions of one file, so each use needs its own label.
+			foreach (array_count_values($matches[1]) as $id => $controls) {
+				$found += $controls;
 
-				$this->assertStringContainsString("<label for='$id'>", $source, "$name: control $id has no label");
+				$this->assertSame($controls, substr_count($source, "<label for='$id'>"), "$name: control $id has $controls uses");
 			}
 		}
 
