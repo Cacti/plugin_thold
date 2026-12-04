@@ -1435,6 +1435,10 @@ msgstr "Geen drempelsjablone gekoppel aan die toestel se sjabloon nie."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Geen drempel(s) geskep nie.  Hulle bestaan óf reeds, óf geen geskikte ooreenkomste is gevind nie."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Toestemming Geweier"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Die Grafiekskepping het misluk vir Drempelsjabloon"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Drempel is outomaties geskep weens Toestelsjabloon-kartering"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Toestemming Geweier"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Geen drempels nie"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Drempel geskrap, kan nie wysig nie!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Jy is nie gemagtig om een of meer van die geselekteerde Drempels te wysig nie"
 
 #: thold.php
 msgid "Graph Data"
