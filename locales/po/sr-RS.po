@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Serbian <developers@cacti.net>\n"
@@ -238,7 +238,7 @@ msgstr "Инфо"
 msgid "Debug"
 msgstr "Отклони грешке"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Никада"
 
@@ -287,7 +287,7 @@ msgstr "Сваког месеца"
 msgid "%d Minute"
 msgstr "%d минут"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d минута"
@@ -297,7 +297,7 @@ msgstr "%d минута"
 msgid "%d Hour"
 msgstr "%d сат"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d сати"
@@ -511,343 +511,169 @@ msgstr "> %d уређаја на локацији"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% уређаја на локацији"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% одст. [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Апс. вред. [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% одст. [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Апс. вред. [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 минут"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Од креирања"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Прагови"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Дневник"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Статус уређаја"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Време:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Корисник:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Систем:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Размене:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Странице:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d секунди"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Временски период графикона"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Време завршетка графикона биће постављено на време активирања.  Време почетка графикона биће време завршетка умањено за временски распон графикона."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Опције потврде пријема"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Постоје три нивоа потврде који одређују како морате да одговорите на стање прекорачења прага.  То су:<br><br><ul><li><i>Није потребна</i> - Када изаберете ову опцију, за прекорачење прага није потребна потврда.</li><li><i>Обустављиво обавештавање</i> - Са овом опцијом, када потврдите или обуставите обавештења за праг, више нећете примати обавештења док је праг прекорачен.  Након тога можете поново покренути обавештења док је праг и даље прекорачен.</li><li><i>Трајна потврда</i> - Са овом опцијом, чак и након што се праг врати у нормалу, морате да потврдите праг и наведете опциону поруку оператера.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Није потребна"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Обустављиво обавештавање"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Трајна потврда"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF прага"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Примени овај CDEF пре враћања података."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Само евидентирање, уређај у одржавању"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Време:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Корисник:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Систем:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Размене:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Странице:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Подразумевано"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Веза ка графикону у систему Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Издат је аларм који захтева вашу пажњу.<br><br><b>Уређај</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Порука</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Издато је упозорење које захтева вашу пажњу.<br><br><b>Уређај</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Порука</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Праг се вратио у нормалан статус. <br><br><strong>Уређај</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Порука</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% одст. [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Апс. вред. [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% одст. [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Апс. вред. [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "ID уређаја није био постављен приликом покушаја креирања графикона и прага"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "ID шаблона прага није пронађен приликом покушаја креирања графикона и прага"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "ID шаблона прага није био постављен приликом покушаја креирања графикона и прага"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Креирање графикона није успело за шаблон прага"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Праг је аутоматски креиран услед мапирања шаблона уређаја"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Дозвола одбијена"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Запис је ажуриран"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Није успело проналажење повезане ставке шаблона графикона '%d' на прагу '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Креиран праг: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Непозната врста прага!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Морате навести или 'Горњи праг аларма' или 'Доњи праг аларма' или оба!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Немогућ праг: 'Горњи праг аларма' је мањи од 'Доњег прага аларма'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Немогућ праг: 'Горњи праг упозорења' је мањи од 'Доњег прага упозорења'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Немогућ праг: 'Горњи праг упозорења' је већи од 'Горњег прага аларма'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Немогућ праг: 'Доњи праг аларма' је већи од 'Доњег прага упозорења'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Временска референца у прошлости мора бити постављена на позитивну целобројну вредност!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Морате навести или 'Одступање од основне линије НАГОРЕ' или 'Одступање од основне линије НАДОЛЕ' или оба!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Немогућ праг: 'Горњи праг аларма' је мањи од 'Доњег прага аларма'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Немогућ праг: Број окидача аларма мора бити већи или једнак 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Немогућ праг: Број окидача аларма мора бити мањи или једнак броју окидача или једнак 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Немогућ праг: Број окидача упозорења мора бити већи или једнак 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Немогућ праг: Број окидача упозорења мора бити мањи или једнак броју окидача или једнак 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Немогућ праг: 'Доњи праг упозорења' је мањи од 'Доњег прага аларма'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Нема шаблона прагова повезаних са шаблоном уређаја."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Није креиран ниједан праг. Или већ постоје, или нису пронађена одговарајућа поклапања."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Грешка слања поште: Није постављена адреса <b>Прималац</b>!!<br>Ако користите везу <i>Пробна е-пошта</i>, поставите подешавање <b>Е-пошта за аларме</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Готово"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "На чекању"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Са грешком"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Н/Д"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Успешно"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Потврди праг"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Кликните на 'Настави' да потврдите следеће прагове."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Потврди праг(ове)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Откажи"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Настави"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Подређени шаблон података шаблона прага није пронађен!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Подређени извор података шаблона прага није пронађен!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Колоне за увоз шаблона прага не одговарају шеми базе података"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Увезен"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Шаблон прага '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Ажуриран"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Увези"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Шаблон прага '%s' %s није успео!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Ажурирање"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Дошло је до грешака приликом покушаја увоза података шаблона прага."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Утврђено је да подаци за увоз шаблона прага нису XML подаци."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Подаци за увоз шаблона прага нису били исправни приликом увоза шаблона прага."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Временски период графикона"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Време завршетка графикона биће постављено на време активирања.  Време почетка графикона биће време завршетка умањено за временски распон графикона."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Опције потврде пријема"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Постоје три нивоа потврде који одређују како морате да одговорите на стање прекорачења прага.  То су:<br><br><ul><li><i>Није потребна</i> - Када изаберете ову опцију, за прекорачење прага није потребна потврда.</li><li><i>Обустављиво обавештавање</i> - Са овом опцијом, када потврдите или обуставите обавештења за праг, више нећете примати обавештења док је праг прекорачен.  Након тога можете поново покренути обавештења док је праг и даље прекорачен.</li><li><i>Трајна потврда</i> - Са овом опцијом, чак и након што се праг врати у нормалу, морате да потврдите праг и наведете опциону поруку оператера.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Није потребна"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Обустављиво обавештавање"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Трајна потврда"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF прага"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Примени овај CDEF пре враћања података."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1573,6 +1399,180 @@ msgstr "Праг се вратио у нормално стање. <br><br><stro
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Нема шаблона прагова повезаних са шаблоном уређаја."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Није креиран ниједан праг. Или већ постоје, или нису пронађена одговарајућа поклапања."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Креиран праг: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Подређени шаблон података шаблона прага није пронађен!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Подређени извор података шаблона прага није пронађен!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Колоне за увоз шаблона прага не одговарају шеми базе података"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Увезен"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Шаблон прага '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Ажуриран"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Увези"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Шаблон прага '%s' %s није успео!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Ажурирање"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Дошло је до грешака приликом покушаја увоза података шаблона прага."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Утврђено је да подаци за увоз шаблона прага нису XML подаци."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Подаци за увоз шаблона прага нису били исправни приликом увоза шаблона прага."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "ID уређаја није био постављен приликом покушаја креирања графикона и прага"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "ID шаблона прага није пронађен приликом покушаја креирања графикона и прага"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "ID шаблона прага није био постављен приликом покушаја креирања графикона и прага"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Креирање графикона није успело за шаблон прага"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Праг је аутоматски креиран услед мапирања шаблона уређаја"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Дозвола одбијена"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Запис је ажуриран"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Није успело проналажење повезане ставке шаблона графикона '%d' на прагу '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Непозната врста прага!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Морате навести или 'Горњи праг аларма' или 'Доњи праг аларма' или оба!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Немогућ праг: 'Горњи праг аларма' је мањи од 'Доњег прага аларма'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Немогућ праг: 'Горњи праг упозорења' је мањи од 'Доњег прага упозорења'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Немогућ праг: 'Горњи праг упозорења' је већи од 'Горњег прага аларма'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Немогућ праг: 'Доњи праг аларма' је већи од 'Доњег прага упозорења'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Временска референца у прошлости мора бити постављена на позитивну целобројну вредност!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Морате навести или 'Одступање од основне линије НАГОРЕ' или 'Одступање од основне линије НАДОЛЕ' или оба!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Немогућ праг: 'Горњи праг аларма' је мањи од 'Доњег прага аларма'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Немогућ праг: Број окидача аларма мора бити већи или једнак 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Немогућ праг: Број окидача аларма мора бити мањи или једнак броју окидача или једнак 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Немогућ праг: Број окидача упозорења мора бити већи или једнак 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Немогућ праг: Број окидача упозорења мора бити мањи или једнак броју окидача или једнак 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Немогућ праг: 'Доњи праг упозорења' је мањи од 'Доњег прага аларма'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Потврди праг"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Кликните на 'Настави' да потврдите следеће прагове."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Потврди праг(ове)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Откажи"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Настави"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
