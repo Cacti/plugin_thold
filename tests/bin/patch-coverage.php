@@ -62,9 +62,11 @@ if (!is_readable($clover_path)) {
  * @return array<string, array<int, bool>>
  */
 function changed_lines($base_ref) {
-	// Fixed colours so added lines can be told apart from moved ones whatever the user's git config
+	// Fixed colours so added lines can be told apart from moved ones whatever the user's git config;
+	// interHunkContext=0 keeps --unified=0 from merging hunks with context lines
 	$colors = '-c color.diff.new=green -c color.diff.newMoved=yellow -c color.diff.newMovedAlternative=yellow'
-		. ' -c color.diff.old=red -c color.diff.oldMoved=magenta -c color.diff.oldMovedAlternative=magenta -c diff.colorMoved=false';
+		. ' -c color.diff.old=red -c color.diff.oldMoved=magenta -c color.diff.oldMovedAlternative=magenta -c diff.colorMoved=false'
+		. ' -c diff.interHunkContext=0';
 
 	$command = 'git ' . $colors . ' diff --no-ext-diff --unified=0 --color=always --color-moved=blocks --color-moved-ws=allow-indentation-change --ws-error-highlight=none '
 		. escapeshellarg($base_ref) . '...HEAD -- "*.php"';
@@ -104,6 +106,9 @@ function changed_lines($base_ref) {
 				$changed[$file][$number] = true;
 			}
 
+			$number++;
+		} elseif ($file !== null && strncmp($line, ' ', 1) === 0) {
+			// a context line still occupies a line of the new file
 			$number++;
 		}
 	}
