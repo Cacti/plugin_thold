@@ -25,3 +25,6 @@ locales/LC_MESSAGES/*.mo
 /.phpunit.cache/
 /coverage/
 /.phpunit.result.cache
+/tests/harness/cache/
+/tests/harness/results/
+__pycache__/
