@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "無法在閾值 '%d' 上找到連結的圖表範本項目 '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "閾值警報消息"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "未知的閾值類型！"
 
