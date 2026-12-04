@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-02 23:13-0500\n"
+"POT-Creation-Date: 2026-12-03 20:44-0500\n"
 "PO-Revision-Date: 2026-11-28 02:00+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Latvian <https://translate.cacti.net/projects/cacti/thold/lv/>\n"
@@ -219,6 +219,12 @@ msgstr "Paziņojums"
 msgid "Ok"
 msgstr "Kārtībā"
 
+#: includes/arrays.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Recovering"
+msgid "Recovered"
+msgstr "Atgūstas"
+
 #: includes/arrays.php
 msgid "Emergency"
 msgstr "Ārkārtas"
@@ -284,7 +290,7 @@ msgstr "Katru mēnesi"
 msgid "%d Minute"
 msgstr "%d minūte"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minūtes"
@@ -294,7 +300,7 @@ msgstr "%d minūtes"
 msgid "%d Hour"
 msgstr "%d stunda"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d stundas"
@@ -548,6 +554,23 @@ msgstr "Mijmaiņas:"
 #: includes/functions.php
 msgid "Pages:"
 msgstr "Lapas:"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "%d Hour"
+msgid "1 Hour"
+msgstr "%d stunda"
+
+#: includes/functions.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d sekundes"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "< 1 Minute"
+msgid "1 Minute"
+msgstr "< 1 minūte"
 
 #: includes/functions.php
 msgid "Only logging, maint device"
@@ -1058,6 +1081,12 @@ msgstr "Jebkurš"
 msgid "Breached or Triggered"
 msgstr "Pārkāpts vai nostrādājis"
 
+#: includes/settings.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Breached or Triggered"
+msgid "Breached, Triggered or Recovered"
+msgstr "Pārkāpts vai nostrādājis"
+
 #: includes/settings.php notify_lists.php thold.php thold_graph.php
 msgid "Breached"
 msgstr "Pārkāpts"
@@ -1070,6 +1099,16 @@ msgstr "Aktivizēts"
 #: thold_templates.php
 msgid "Enabled"
 msgstr "Iespējots"
+
+#: includes/settings.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Recent Time"
+msgstr "Notikuma laiks"
+
+#: includes/settings.php
+msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
+msgstr ""
 
 #: includes/settings.php
 msgid "Empty ifHighSpeed Default"
@@ -3193,6 +3232,10 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "Slieksnis atsāks ģenerēt trauksmes."
 
 #: thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: thold_graph.php
 msgid "Threshold Status"
 msgstr "Sliekšņa statuss"
 
@@ -3255,6 +3298,16 @@ msgstr "Apstiprinājumu vēsture"
 #: thold_graph.php
 msgid "No name set"
 msgstr "Nosaukums nav iestatīts"
+
+#: thold_graph.php
+#, fuzzy, php-format
+#| msgid "Created graph: %s"
+msgid "Last Breach: %s"
+msgstr "Izveidots grafiks: %s"
+
+#: thold_graph.php
+msgid "No breach logged"
+msgstr ""
 
 #: thold_graph.php
 msgid "Hover over icons for help"
@@ -3634,11 +3687,6 @@ msgstr "%d minūtes, %d sekundes"
 #, php-format
 msgid "%d Seconds (Average)"
 msgstr "%d sekundes (vidēji)"
-
-#: thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d sekundes"
 
 #: thold_templates.php
 msgid "DS Name"
