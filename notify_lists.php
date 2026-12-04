@@ -1260,16 +1260,16 @@ function hosts($header_label) {
 	<tr class='even'>
 		<td>
 		<form id='form_devices' method='post' action='notify_lists.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Site'); ?>
+						<label for='site_id'><?php print __('Site'); ?></label>
 					</td>
 					<td>
 						<select id='site_id'>
@@ -1287,7 +1287,7 @@ function hosts($header_label) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Device Template', 'thold'); ?>
+						<label for='host_template_id'><?php print __('Device Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='host_template_id'>
@@ -1307,7 +1307,7 @@ function hosts($header_label) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Devices', 'thold'); ?>
+						<label for='rows'><?php print __('Devices', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -1646,16 +1646,16 @@ function tholds($header_label) {
 	<tr class='even'>
 		<td>
 		<form id='listthold' method='get' action='notify_lists.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Site'); ?>
+						<label for='site_id'><?php print __('Site'); ?></label>
 					</td>
 					<td>
 						<select id='site_id'>
@@ -1673,7 +1673,7 @@ function tholds($header_label) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Template', 'thold'); ?>
+						<label for='template'><?php print __('Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='template'>
@@ -1686,7 +1686,7 @@ function tholds($header_label) {
 						</select>
 					</td>
 					<td>
-						<?php print __('State', 'thold'); ?>
+						<label for='state'><?php print __('State', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='state'>
@@ -1698,7 +1698,7 @@ function tholds($header_label) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Thresholds', 'thold'); ?>
+						<label for='rows'><?php print __('Thresholds', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -2000,16 +2000,16 @@ function templates($header_label) {
 	<tr class='even'>
 		<td>
 		<form id='listthold' method='get' action='notify_lists.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Rows', 'thold'); ?>
+						<label for='rows'><?php print __('Rows', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -2363,7 +2363,7 @@ function lists() {
 	<tr class='even'>
 		<td>
 		<form id='lists' action='notify_lists.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
 						<?php print __('Search', 'thold')?>

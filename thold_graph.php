@@ -137,16 +137,16 @@ function form_thold_filter() {
 	<tr class='even'>
 		<td>
 		<form id='thold' action='thold_graph.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Site', 'thold'); ?>
+						<label for='site_id'><?php print __('Site', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='site_id'>
@@ -178,10 +178,10 @@ function form_thold_filter() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Template', 'thold'); ?>
+						<label for='thold_template_id'><?php print __('Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='thold_template_id'>
@@ -199,7 +199,7 @@ function form_thold_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Data Template', 'thold'); ?>
+						<label for='data_template_id'><?php print __('Data Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='data_template_id'>
@@ -226,7 +226,7 @@ function form_thold_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Status', 'thold'); ?>
+						<label for='state'><?php print __('Status', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='state'>
@@ -248,7 +248,7 @@ function form_thold_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Thresholds', 'thold'); ?>
+						<label for='rows'><?php print __('Thresholds', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -267,7 +267,7 @@ function form_thold_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh', 'thold'); ?>
+						<label for='auto_refresh'><?php print __('Refresh', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='auto_refresh'>
@@ -1331,16 +1331,16 @@ function form_host_filter() {
 	<tr class='even'>
 		<td>
 		<form id='form_devices' action='thold_graph.php?action=hoststat'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Site', 'thold'); ?>
+						<label for='site_id'><?php print __('Site', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='site_id'>
@@ -1364,7 +1364,7 @@ function form_host_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Status', 'thold'); ?>
+						<label for='host_status'><?php print __('Status', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='host_status'>
@@ -1388,10 +1388,10 @@ function form_host_filter() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Type', 'thold'); ?>
+						<label for='host_template_id'><?php print __('Type', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='host_template_id'>
@@ -1415,7 +1415,7 @@ function form_host_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Devices', 'thold'); ?>
+						<label for='rows'><?php print __('Devices', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -1434,7 +1434,7 @@ function form_host_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh', 'thold'); ?>
+						<label for='auto_refresh'><?php print __('Refresh', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='auto_refresh'>
@@ -1875,16 +1875,16 @@ function form_thold_log_filter() {
 	<tr class='even'>
 		<td>
 		<form id='form_log' action='thold_graph.php?action=log'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Site', 'thold'); ?>
+						<label for='site_id'><?php print __('Site', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='site_id'>
@@ -1917,10 +1917,10 @@ function form_thold_log_filter() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Template', 'thold'); ?>
+						<label for='thold_template_id'><?php print __('Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='thold_template_id'>
@@ -1938,7 +1938,7 @@ function form_thold_log_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Threshold', 'thold'); ?>
+						<label for='threshold_id'><?php print __('Threshold', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='threshold_id'>
@@ -1964,7 +1964,7 @@ function form_thold_log_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Status', 'thold'); ?>
+						<label for='status'><?php print __('Status', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='status'>
@@ -1983,7 +1983,7 @@ function form_thold_log_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Entries', 'thold'); ?>
+						<label for='rows'><?php print __('Entries', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>

@@ -723,16 +723,16 @@ function list_tholds() {
 	<tr class='even'>
 		<td>
 		<form id='thold' action='thold.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Site', 'thold'); ?>
+						<label for='site_id'><?php print __('Site', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='site_id'>
@@ -764,10 +764,10 @@ function list_tholds() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Template', 'thold'); ?>
+						<label for='thold_template_id'><?php print __('Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='thold_template_id'>
@@ -781,7 +781,7 @@ function list_tholds() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Data Template', 'thold'); ?>
+						<label for='data_template_id'><?php print __('Data Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='data_template_id'>
@@ -794,7 +794,7 @@ function list_tholds() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Status', 'thold'); ?>
+						<label for='state'><?php print __('Status', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='state'>
@@ -816,7 +816,7 @@ function list_tholds() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Thresholds', 'thold'); ?>
+						<label for='rows'><?php print __('Thresholds', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -1390,7 +1390,7 @@ function thold_edit() {
 			<br>
 			<br>
 			<b><?php print __('Data Source Description:', 'thold'); ?></b><br><?php print html_escape($desc); ?><br><br>
-			<b><?php print __('Associated Graph (Graphs using this RRD):', 'thold'); ?></b><br>
+			<b><label for='local_graph_id'><?php print __('Associated Graph (Graphs using this RRD):', 'thold'); ?></label></b><br>
 			<select id='local_graph_id' name='local_graph_id'>
 				<?php
 				foreach ($grapharr as $g) {

@@ -507,10 +507,10 @@ function template_add() {
 		}
 
 		?>
-		<tr><td><table class='filterTable' align='center'>
+		<tr><td><table role='presentation' class='filterTable' align='center'>
 			<tr>
 				<td>
-					<?php print __('Data Template', 'thold'); ?>
+					<label for='data_template_id'><?php print __('Data Template', 'thold'); ?></label>
 				</td>
 				<td>
 					<select id='data_template_id' name='data_template_id'>
@@ -558,7 +558,7 @@ function template_add() {
 			?>
 			<tr>
 				<td>
-					<?php print __('Data Source', 'thold'); ?>
+					<label for='data_source_id'><?php print __('Data Source', 'thold'); ?></label>
 				</td>
 				<td>
 					<select id='data_source_id' name='data_source_id'>
@@ -2257,16 +2257,16 @@ function templates() {
 	<tr class='even'>
 		<td>
 			<form id='listthold' action='thold_templates.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='filter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' id='filter' size='25' value='<?php print html_escape_request_var('filter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Templates', 'thold'); ?>
+						<label for='rows'><?php print __('Templates', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>

@@ -277,16 +277,16 @@ function notify_queue() {
 	<tr class='even'>
 		<td>
 			<form id='form_notify' action='notify_queue.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search', 'thold'); ?>
+						<label for='filter'><?php print __('Search', 'thold'); ?></label>
 					</td>
 					<td>
 						<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print html_escape_request_var('filter'); ?>'>
 					</td>
 					<td>
-						<?php print __('Topic', 'thold'); ?>
+						<label for='topic'><?php print __('Topic', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='topic'>
@@ -305,7 +305,7 @@ function notify_queue() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Processed', 'thold'); ?>
+						<label for='processed'><?php print __('Processed', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='processed'>
@@ -315,7 +315,7 @@ function notify_queue() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Rows', 'thold'); ?>
+						<label for='rows'><?php print __('Rows', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='rows'>
