@@ -1435,6 +1435,10 @@ msgstr "Tsy misy Modely Fetra mifandray amin'ny Modelin'ny Fitaovana."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Tsy misy Fetra noforonina. Efa misy izy ireo, na tsy misy mifanaraka sahaza hita."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Tsy nahazo alalana"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Tsy nahomby ny famoronana Kisary ho an'ny Modely Fetra"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Noforonina ho azy ny Fetra noho ny fampifandraisana ny Modelin'ny Fitaovana"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Tsy nahazo alalana"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Tsy misy Fetra"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Voafafa ny Fetra, tsy azo ovaina!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Tsy mahazo alalana hanova ny iray na maromaro amin'ireo Fetra voafidy ianao"
 
 #: thold.php
 msgid "Graph Data"
