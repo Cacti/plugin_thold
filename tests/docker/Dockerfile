@@ -22,8 +22,24 @@ COPY --from=composer:2@sha256:4d71c3c2109c61d5415544264b59ad4087e4c5b72444817236
 # are stubbed in tests/bootstrap.php.
 WORKDIR /cacti/plugins/thold
 
-ENV COMPOSER_ALLOW_SUPERUSER=1 \
+# Run unprivileged.  The plugin tree is a bind mount owned by whoever checked
+# it out, so the compose file runs the container as that user instead (any
+# uid works: nothing below depends on the account existing) and the files the
+# run writes, vendor/, .phpunit.cache/ and coverage/, stay theirs.
+#
+# git refuses a repository owned by another user; the mount is the only
+# repository this image ever sees.  The Composer directories are created here,
+# writable by any uid, so the named cache volume starts out usable.
+RUN adduser -D -u 1000 thold \
+	&& git config --system --add safe.directory /cacti/plugins/thold \
+	&& mkdir -p /tmp/composer-cache /tmp/composer-home \
+	&& chmod 1777 /tmp/composer-cache /tmp/composer-home
+
+ENV HOME=/tmp \
     COMPOSER_NO_INTERACTION=1 \
+    COMPOSER_HOME=/tmp/composer-home \
     COMPOSER_CACHE_DIR=/tmp/composer-cache
+
+USER thold
 
 CMD ["sh", "-c", "composer install --no-progress --no-ansi && composer test"]
