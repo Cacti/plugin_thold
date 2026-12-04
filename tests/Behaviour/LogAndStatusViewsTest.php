@@ -113,16 +113,74 @@ function bdd_logs_database(array $thresholds, array $log_rows = []) {
 		$pdo->sqliteCreateFunction('UNIX_TIMESTAMP', 'time', 0);
 	}
 
-	$columns = array_keys(bdd_logs_td());
-
 	// NUMERIC affinity turns the bound text of '3' back into a number, as MySQL would compare it.
-	$pdo->exec('CREATE TABLE thold_data (' . implode(' NUMERIC, ', $columns) . ' NUMERIC)');
+	$pdo->exec('CREATE TABLE thold_data (
+		id NUMERIC,
+		thold_enabled NUMERIC,
+		thold_per_enabled NUMERIC,
+		template_enabled NUMERIC,
+		thold_type NUMERIC,
+		thold_alert NUMERIC,
+		thold_hi NUMERIC,
+		thold_low NUMERIC,
+		thold_fail_count NUMERIC,
+		thold_fail_trigger NUMERIC,
+		lastread NUMERIC,
+		thold_warning_hi NUMERIC,
+		thold_warning_low NUMERIC,
+		thold_warning_fail_count NUMERIC,
+		thold_warning_fail_trigger NUMERIC,
+		acknowledgment NUMERIC,
+		bl_alert NUMERIC,
+		bl_fail_count NUMERIC,
+		bl_fail_trigger NUMERIC,
+		time_hi NUMERIC,
+		time_low NUMERIC,
+		time_fail_trigger NUMERIC,
+		time_warning_hi NUMERIC,
+		time_warning_low NUMERIC,
+		time_warning_fail_trigger NUMERIC
+	)');
 	$pdo->exec('CREATE TABLE plugin_thold_log (threshold_id NUMERIC, status NUMERIC, time NUMERIC)');
+
+	$insert = $pdo->prepare('INSERT INTO thold_data (
+		id, thold_enabled, thold_per_enabled, template_enabled, thold_type, thold_alert, thold_hi, thold_low,
+		thold_fail_count, thold_fail_trigger, lastread, thold_warning_hi, thold_warning_low, thold_warning_fail_count, thold_warning_fail_trigger, acknowledgment,
+		bl_alert, bl_fail_count, bl_fail_trigger, time_hi, time_low, time_fail_trigger, time_warning_hi, time_warning_low, time_warning_fail_trigger
+	) VALUES (
+		?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+	)');
 
 	foreach ($thresholds as $row) {
 		$row = bdd_logs_td($row);
-		$pdo->prepare('INSERT INTO thold_data VALUES (' . implode(', ', array_fill(0, count($columns), '?')) . ')')
-			->execute(array_values(array_replace(array_flip($columns), $row)));
+
+		$insert->execute([
+			$row['id'],
+			$row['thold_enabled'],
+			$row['thold_per_enabled'],
+			$row['template_enabled'],
+			$row['thold_type'],
+			$row['thold_alert'],
+			$row['thold_hi'],
+			$row['thold_low'],
+			$row['thold_fail_count'],
+			$row['thold_fail_trigger'],
+			$row['lastread'],
+			$row['thold_warning_hi'],
+			$row['thold_warning_low'],
+			$row['thold_warning_fail_count'],
+			$row['thold_warning_fail_trigger'],
+			$row['acknowledgment'],
+			$row['bl_alert'],
+			$row['bl_fail_count'],
+			$row['bl_fail_trigger'],
+			$row['time_hi'],
+			$row['time_low'],
+			$row['time_fail_trigger'],
+			$row['time_warning_hi'],
+			$row['time_warning_low'],
+			$row['time_warning_fail_trigger'],
+		]);
 	}
 
 	foreach ($log_rows as $row) {
