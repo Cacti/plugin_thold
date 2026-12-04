@@ -105,8 +105,8 @@ msgstr "Dostupan"
 msgid "Unknown"
 msgstr "Nepoznato"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Onemogućeno"
 
@@ -118,7 +118,7 @@ msgstr "Ne prati se"
 msgid "Notify - Alert"
 msgstr "Obavještenje - Uzbuna"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Uzbuna"
 
@@ -134,7 +134,7 @@ msgstr "Uzbuna u upozorenje"
 msgid "Notify - Warning"
 msgstr "Obavještenje - Upozorenje"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Upozorenje"
 
@@ -202,23 +202,23 @@ msgstr "Okidač upozorenja"
 msgid "Alert-Warn"
 msgstr "Uzbuna-Upozorenje"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "Potvrda"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Uzbuna osnovne linije"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Napomena"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "U redu"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -570,6 +570,58 @@ msgstr "%d sekundi"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "Podrazumijevano"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Sve"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Nijedan"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Prekoračen ili aktiviran"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "Prekršeno"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Aktivirano"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Omogućeno"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Onemogućeno na šablonu"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Onemogućeno na pragu"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Potrebna potvrda"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "Po statusu"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Vremenski raspon grafikona"
@@ -629,11 +681,6 @@ msgstr "Zamjene:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Stranice:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "Podrazumijevano"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -900,27 +947,6 @@ msgstr "Podrazumijevani status filtera za upravljanje pragovima."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Bilo koji"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Prekoračen ili aktiviran"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "Prekršeno"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Aktivirano"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Omogućeno"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1954,10 +1980,6 @@ msgstr "Pretraži"
 msgid "Site"
 msgstr "Lokacija"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Nijedan"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Šablon uređaja"
@@ -2031,11 +2053,6 @@ msgstr "Šablon"
 #: notify_lists.php
 msgid "State"
 msgstr "Savezna država"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Sve"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2531,22 +2548,6 @@ msgstr "Vrati na podrazumijevano"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Šablon podataka"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Onemogućeno na šablonu"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Onemogućeno na pragu"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Potrebna potvrda"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "Po statusu"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
