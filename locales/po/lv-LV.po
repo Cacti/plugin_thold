@@ -1435,6 +1435,10 @@ msgstr "Ar ierīces veidni nav saistīta neviena sliekšņa veidne."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Sliekšņi netika izveidoti. Tie jau pastāv vai netika atrasta neviena piemērota atbilstība."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Piekļuve liegta"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Grafika izveide sliekšņa veidnei neizdevās"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Slieksnis tika automātiski izveidots ierīces veidnes kartēšanas dēļ"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Piekļuve liegta"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2638,6 +2638,12 @@ msgstr "Nav sliekšņu"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Slieksnis ir dzēsts, to nevar rediģēt!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Jums nav pilnvaru modificēt vienu vai vairākus atlasītos sliekšņus"
 
 #: thold.php
 msgid "Graph Data"
