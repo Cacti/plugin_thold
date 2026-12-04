@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Neizdevās atrast saistīto grafika veidnes vienumu '%d' slieksnim '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Sliekšņa trauksmes ziņojums"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Nezināms sliekšņa tips!"
 
