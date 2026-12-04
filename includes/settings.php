@@ -508,12 +508,20 @@ function thold_config_settings() {
 			'array'         => [
 				'-1' => __('Any', 'thold'),
 				'0'  => __('Breached or Triggered', 'thold'),
+				'8'  => __('Breached, Triggered or Recovered', 'thold'),
 				'1'  => __('Breached', 'thold'),
 				'3'  => __('Triggered', 'thold'),
 				'6'  => __('Disabled', 'thold'),
 				'2'  => __('Enabled', 'thold'),
 			],
 			'default' => -1
+		],
+		'thold_recent_time' => [
+			'friendly_name' => __('Recent Time', 'thold'),
+			'description'   => __('How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the \'Breached, Triggered or Recovered\' filter.', 'thold'),
+			'method'        => 'drop_array',
+			'array'         => thold_recent_times(),
+			'default'       => 1800
 		],
 		'thold_empty_if_speed_default' => [
 			'friendly_name' => __('Empty ifHighSpeed Default', 'thold'),
