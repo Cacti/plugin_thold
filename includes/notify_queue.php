@@ -1167,88 +1167,6 @@ function thold_notification_record_deliveries(array $records, $pid, $error, $run
 }
 
 /**
- * thold_notification_mail_fields - decodes the mail fields of one claimed mail-topic
- * notification_queue entry, defaulting missing fields to '' and reversing the base64 encoding of
- * the attachments.
- *
- * @param array $r The claimed notification_queue row.
- *
- * @return array The from, to, cc, bcc, replyto, subject, body, body_text, attachments, headers and
- *   html fields.
- */
-function thold_notification_mail_fields($r) {
-	$data   = json_decode($r['event_data'], true);
-	$fields = [];
-
-	foreach (['from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html'] as $a) {
-		if (isset($data[$a])) {
-			$fields[$a] = $data[$a];
-		} else {
-			$fields[$a] = '';
-		}
-	}
-
-	// reverse the base64 encoding
-	if (cacti_sizeof($fields['attachments'])) {
-		foreach ($fields['attachments'] as $index => $attach) {
-			$fields['attachments'][$index]['attachment'] = base64_decode($attach['attachment'], true);
-		}
-	}
-
-	return $fields;
-}
-
-/**
- * thold_notification_run_command - runs the command of one claimed command-topic notification_queue
- * entry with its environment, handles the command output, and records the result.
- *
- * @param array $r The claimed notification_queue row.
- * @param int $pid The worker process id that claimed the row.
- * @param string $topic The row's topic.
- * @param float $nstart The microtime() at which processing of the row started.
- *
- * @return void
- */
-function thold_notification_run_command($r, $pid, $topic, $nstart) {
-	$data = json_decode($r['event_data'], true);
-
-	$attributes = [
-		'environment', 'command', 'data'
-	];
-
-	foreach ($attributes as $a) {
-		if (isset($data[$a])) {
-			$$a = $data[$a];
-		} else {
-			$$a = '';
-		}
-	}
-
-	$output = [];
-	$return = 0;
-
-	if (cacti_sizeof($environment)) {
-		foreach ($environment as $e) {
-			putenv($e);
-		}
-	}
-
-	exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
-
-	thold_process_command_output($output, $return, $topic, $data, $command);
-
-	$nend = microtime(true);
-
-	thold_notification_complete('UPDATE notification_queue
-		SET error_code = ?, error_message = ?, event_processed = 1, event_processed_time=NOW(), event_processed_runtime = ?
-		WHERE id = ?
-		AND process_id = ?',
-		[$return, thold_notification_error_message(implode("\n", $output)), $nend - $nstart, $r['id'], $pid],
-		[$r['id']],
-		$pid);
-}
-
-/**
  * process_device_notifications - drains this worker's claimed device up/down notification_queue
  * entries (mail and command topics), sending mail (optionally consolidating all device
  * notifications for this run into a single digest email) or running the configured command, and
@@ -1320,10 +1238,26 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
 			switch($topic) {
 				case 'thold_dhost_mail':
 				case 'thold_uhost_mail':
-					[
-						'from' => $from, 'to' => $to, 'cc' => $cc, 'bcc' => $bcc, 'replyto' => $replyto, 'subject' => $subject,
-						'body' => $body, 'body_text' => $body_text, 'attachments' => $attachments, 'headers' => $headers, 'html' => $html
-					] = thold_notification_mail_fields($r);
+					$data = json_decode($r['event_data'], true);
+
+					$attributes = [
+						'from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html'
+					];
+
+					foreach ($attributes as $a) {
+						if (isset($data[$a])) {
+							$$a = $data[$a];
+						} else {
+							$$a = '';
+						}
+					}
+
+					// reverse the base64 encoding
+					if (cacti_sizeof($attachments)) {
+						foreach ($attachments as $index => $attach) {
+							$attachments[$index]['attachment'] = base64_decode($attach['attachment'], true);
+						}
+					}
 
 					if (!$one_email) {
 						$error = mailer($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
@@ -1374,7 +1308,42 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
 					break;
 				case 'thold_dhost_cmd':
 				case 'thold_uhost_cmd':
-					thold_notification_run_command($r, $pid, $topic, $nstart);
+					$data = json_decode($r['event_data'], true);
+
+					$attributes = [
+						'environment', 'command', 'data'
+					];
+
+					foreach ($attributes as $a) {
+						if (isset($data[$a])) {
+							$$a = $data[$a];
+						} else {
+							$$a = '';
+						}
+					}
+
+					$output = [];
+					$return = 0;
+
+					if (cacti_sizeof($environment)) {
+						foreach ($environment as $e) {
+							putenv($e);
+						}
+					}
+
+					exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+
+					thold_process_command_output($output, $return, $topic, $data, $command);
+
+					$nend = microtime(true);
+
+					thold_notification_complete('UPDATE notification_queue
+						SET error_code = ?, error_message = ?, event_processed = 1, event_processed_time=NOW(), event_processed_runtime = ?
+						WHERE id = ?
+						AND process_id = ?',
+						[$return, thold_notification_error_message(implode("\n", $output)), $nend - $nstart, $r['id'], $pid],
+						[$r['id']],
+						$pid);
 
 					break;
 				default:
@@ -1485,10 +1454,25 @@ function process_non_device_notifications($pid, $max_records, $prev_suspended, $
 
 			switch($topic) {
 				case 'thold_mail':
-					[
-						'from' => $from, 'to' => $to, 'cc' => $cc, 'bcc' => $bcc, 'replyto' => $replyto, 'subject' => $subject,
-						'body' => $body, 'body_text' => $body_text, 'attachments' => $attachments, 'headers' => $headers, 'html' => $html
-					] = thold_notification_mail_fields($r);
+					$data = json_decode($r['event_data'], true);
+
+					$attributes = [
+						'from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html'
+					];
+
+					foreach ($attributes as $a) {
+						if (isset($data[$a])) {
+							$$a = $data[$a];
+						} else {
+							$$a = '';
+						}
+					}
+
+					if (cacti_sizeof($attachments)) {
+						foreach ($attachments as $index => $attach) {
+							$attachments[$index]['attachment'] = base64_decode($attach['attachment'], true);
+						}
+					}
 
 					$error = mailer($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
 
@@ -1502,7 +1486,42 @@ function process_non_device_notifications($pid, $max_records, $prev_suspended, $
 
 					break;
 				case 'thold_cmd':
-					thold_notification_run_command($r, $pid, $topic, $nstart);
+					$data = json_decode($r['event_data'], true);
+
+					$attributes = [
+						'environment', 'command', 'data'
+					];
+
+					foreach ($attributes as $a) {
+						if (isset($data[$a])) {
+							$$a = $data[$a];
+						} else {
+							$$a = '';
+						}
+					}
+
+					$output = [];
+					$return = 0;
+
+					if (cacti_sizeof($environment)) {
+						foreach ($environment as $e) {
+							putenv($e);
+						}
+					}
+
+					exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+
+					thold_process_command_output($output, $return, $topic, $data, $command);
+
+					$nend = microtime(true);
+
+					thold_notification_complete('UPDATE notification_queue
+						SET error_code = ?, error_message = ?, event_processed = 1, event_processed_time=NOW(), event_processed_runtime = ?
+						WHERE id = ?
+						AND process_id = ?',
+						[$return, thold_notification_error_message(implode("\n", $output)), $nend - $nstart, $r['id'], $pid],
+						[$r['id']],
+						$pid);
 
 					break;
 				default:
