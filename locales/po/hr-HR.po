@@ -1523,6 +1523,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Nije pronađena povezana stavka predloška grafikona '%d' na pragu '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Poruka uzbune praga"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Nepoznata vrsta praga!"
 
