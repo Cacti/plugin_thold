@@ -1436,6 +1436,10 @@ msgstr "Inga tröskelmallar är kopplade till enhetens mall."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Inga tröskelvärden skapades. De finns antingen redan eller så hittades inga lämpliga matchningar."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Åtkomst nekad"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "Det gick inte att skapa grafen för tröskelmallen"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Tröskelvärdet skapades automatiskt på grund av en koppling till enhetsmallen"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Åtkomst nekad"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Inga tröskelvärden"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Tröskelvärdet har tagits bort och kan inte redigeras!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Du är inte behörig att ändra en eller flera av de valda trösklarna"
 
 #: thold.php
 msgid "Graph Data"
