@@ -1436,6 +1436,10 @@ msgstr "Нет пороговых значений Шаблоны, связан�
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Порог не установлен.  Они либо уже существуют, либо не были найдены совпадающие комбинации."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Доступ запрещён"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "Не удалось создать график для Шаблона п
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Порог был автоматически создан благодаря отображению шаблона устройства"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Доступ запрещён"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2639,6 +2639,12 @@ msgstr "Нет пороговых значений"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Порог удалён, редактирование невозможно!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Вы не имеете права изменять один или несколько выбранных пороговых значений"
 
 #: thold.php
 msgid "Graph Data"
