@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Waa lagu guuldareystay in la helo Shayga Qaab-dhismeed Garaafka ku xiran '%d' ee ku yaalla Xadka '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Fariinta Qaylo-dhaanta Xadka"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Nooca Xadka Aan La Aqoon!"
 
