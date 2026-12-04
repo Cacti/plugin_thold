@@ -1436,6 +1436,10 @@ msgstr "Sem modelos de limiares associados ao modelo do dispositivo."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Sem limiar(s) Criado(s).  Ou já existem, ou não foram encontradas combinações correspondentes."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Permissão negada"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "A criação do gráfico falhou para o modelo de limiar"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "O limiar foi criado automaticamente devido ao mapeamento do modelo do dispositivo"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Permissão negada"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Não Limiares"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Limiar eliminado, não é possível editar!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Não está autorizado a modificar um ou mais dos Limiares seleccionados"
 
 #: thold.php
 msgid "Graph Data"
