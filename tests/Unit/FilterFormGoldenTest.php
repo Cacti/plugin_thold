@@ -91,7 +91,7 @@ final class FilterFormGoldenTest extends TestCase {
 		$actual = $this->render($file, $function, $state);
 
 		$name   = preg_replace('/[^a-z0-9]+/', '-', strtolower("$file-$function-$state"));
-		$golden = dirname(__DIR__) . "/Fixtures/filter-markup/$name.html";
+		$golden = dirname(__DIR__) . "/Fixtures/filter-markup/$name.golden";
 
 		if (getenv('THOLD_RECORD_GOLDEN') === '1') {
 			@mkdir(dirname($golden), 0777, true);
@@ -192,13 +192,17 @@ final class FilterFormGoldenTest extends TestCase {
 	private function evaluate(string $template, array $item_rows, array $locals): string {
 		extract($locals);
 
+		// The template is this repository's own page source, never request data.
+		// It is run from a temporary file so the page's PHP blocks see these locals.
+		$file = (string) tempnam(sys_get_temp_dir(), 'thold-form-');
+		file_put_contents($file, $template);
 		ob_start();
 
 		try {
-			// The template is this repository's own page source, never request data.
-			eval('?>' . $template);
+			include $file;
 		} finally {
 			$output = (string) ob_get_clean();
+			unlink($file);
 		}
 
 		return $output;
