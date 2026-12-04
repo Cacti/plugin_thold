@@ -91,12 +91,14 @@ final class ThresholdScenario {
 			'acknowledgment'            => '',
 			'exempt'                    => '',
 
-			'syslog_enabled'            => '',
-			'syslog_priority'           => 5,
-			'syslog_facility'           => 1,
-			'snmp_event_severity'       => 3,
-			'snmp_event_description'    => '',
-			'snmp_engine_id'            => '',
+			'syslog_enabled'              => '',
+			'syslog_priority'             => 5,
+			'syslog_facility'             => 1,
+			'snmp_event_severity'         => 3,
+			'snmp_event_warning_severity' => 2,
+			'snmp_event_category'         => '',
+			'snmp_event_description'      => '',
+			'snmp_engine_id'              => '',
 
 			'trigger_cmd_high'          => '',
 			'trigger_cmd_low'           => '',
@@ -115,6 +117,7 @@ final class ThresholdScenario {
 			'decimals'                  => 2,
 			'format_file'               => '',
 			'thold_enabled'             => 'on',
+			'thold_template_id'         => 0,
 			'thold_daemon_id'           => 0,
 		];
 	}

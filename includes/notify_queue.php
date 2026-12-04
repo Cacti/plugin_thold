@@ -1053,6 +1053,25 @@ function thold_notification_queue_status_cells(array $notification) {
 }
 
 /**
+ * thold_notification_fields - the named fields of a queued notification's event data, with ''
+ * for any that are missing or null.
+ *
+ * @param array|null $data  The decoded event data.
+ * @param array      $names The field names to read.
+ *
+ * @return array<string, mixed> The fields, keyed by name.
+ */
+function thold_notification_fields($data, array $names) {
+	$fields = [];
+
+	foreach ($names as $name) {
+		$fields[$name] = isset($data[$name]) ? $data[$name] : '';
+	}
+
+	return $fields;
+}
+
+/**
  * Record one queued email delivery without losing transient failures.
  *
  * The fifth failed attempt is terminal. Earlier failures release the claim and
@@ -1240,17 +1259,19 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
 				case 'thold_uhost_mail':
 					$data = json_decode($r['event_data'], true);
 
-					$attributes = [
-						'from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html'
-					];
-
-					foreach ($attributes as $a) {
-						if (isset($data[$a])) {
-							$$a = $data[$a];
-						} else {
-							$$a = '';
-						}
-					}
+					[
+						'from'        => $from,
+						'to'          => $to,
+						'cc'          => $cc,
+						'bcc'         => $bcc,
+						'replyto'     => $replyto,
+						'subject'     => $subject,
+						'body'        => $body,
+						'body_text'   => $body_text,
+						'attachments' => $attachments,
+						'headers'     => $headers,
+						'html'        => $html,
+					] = thold_notification_fields($data, ['from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html']);
 
 					// reverse the base64 encoding
 					if (cacti_sizeof($attachments)) {
@@ -1310,17 +1331,7 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
 				case 'thold_uhost_cmd':
 					$data = json_decode($r['event_data'], true);
 
-					$attributes = [
-						'environment', 'command', 'data'
-					];
-
-					foreach ($attributes as $a) {
-						if (isset($data[$a])) {
-							$$a = $data[$a];
-						} else {
-							$$a = '';
-						}
-					}
+					['environment' => $environment, 'command' => $command, 'data' => $data] = thold_notification_fields($data, ['environment', 'command', 'data']);
 
 					$output = [];
 					$return = 0;
@@ -1456,17 +1467,19 @@ function process_non_device_notifications($pid, $max_records, $prev_suspended, $
 				case 'thold_mail':
 					$data = json_decode($r['event_data'], true);
 
-					$attributes = [
-						'from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html'
-					];
-
-					foreach ($attributes as $a) {
-						if (isset($data[$a])) {
-							$$a = $data[$a];
-						} else {
-							$$a = '';
-						}
-					}
+					[
+						'from'        => $from,
+						'to'          => $to,
+						'cc'          => $cc,
+						'bcc'         => $bcc,
+						'replyto'     => $replyto,
+						'subject'     => $subject,
+						'body'        => $body,
+						'body_text'   => $body_text,
+						'attachments' => $attachments,
+						'headers'     => $headers,
+						'html'        => $html,
+					] = thold_notification_fields($data, ['from', 'to', 'cc', 'bcc', 'replyto', 'subject', 'body', 'body_text', 'attachments', 'headers', 'html']);
 
 					if (cacti_sizeof($attachments)) {
 						foreach ($attachments as $index => $attach) {
@@ -1488,17 +1501,7 @@ function process_non_device_notifications($pid, $max_records, $prev_suspended, $
 				case 'thold_cmd':
 					$data = json_decode($r['event_data'], true);
 
-					$attributes = [
-						'environment', 'command', 'data'
-					];
-
-					foreach ($attributes as $a) {
-						if (isset($data[$a])) {
-							$$a = $data[$a];
-						} else {
-							$$a = '';
-						}
-					}
+					['environment' => $environment, 'command' => $command, 'data' => $data] = thold_notification_fields($data, ['environment', 'command', 'data']);
 
 					$output = [];
 					$return = 0;

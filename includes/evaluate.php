@@ -400,3 +400,109 @@ function thold_mark_new_breach(array $thold_data) {
 			[$thold_data['id']]);
 	}
 }
+
+/**
+ * thold_record_transition - writes one row to the threshold log for a state change or notification.
+ *
+ * @param array  $thold_data      The threshold row (host_id, local_graph_id, id, lastread).
+ * @param int    $type            0 Hi / Low, 1 Baseline, 2 Time Based.
+ * @param mixed  $threshold_value The limit that was crossed, or '' for a restoral.
+ * @param int    $status          One of the ST_* constants.
+ * @param string $subject         The notification subject.
+ * @param bool   $maint_dev       Whether the device is in maintenance; notes that only logging happened.
+ * @param string $emails          The recipients.
+ * @param string $bcc_emails      The BCC recipients.
+ *
+ * @return void
+ */
+function thold_record_transition(array $thold_data, $type, $threshold_value, $status, $subject, $maint_dev, $emails, $bcc_emails) {
+	thold_log([
+		'type'            => $type,
+		'time'            => time(),
+		'host_id'         => $thold_data['host_id'],
+		'local_graph_id'  => $thold_data['local_graph_id'],
+		'threshold_id'    => $thold_data['id'],
+		'threshold_value' => $threshold_value,
+		'current'         => $thold_data['lastread'],
+		'status'          => $status,
+		'description'     => ($maint_dev ? $subject . '. ' . __('Only logging, maint device', 'thold') : $subject),
+		'emails'          => $emails,
+		'bcc_emails'      => $bcc_emails]
+	);
+}
+
+/**
+ * thold_fire_action - calls the thold_action hook so other plugins can act on a notification.
+ *
+ * @param string    $class      The action class: alert, warn, alert2warn, warn2normal, alert2normal,
+ *                              blalert or blnormal.
+ * @param array     $thold_data The threshold row.
+ * @param string    $subject    The notification subject.
+ * @param array     $h          The device row.
+ * @param array     $breach     The breach flags to pass on, in order.
+ * @param bool|null $ra         Whether this is a re-alert; null for classes that do not report it.
+ *
+ * @return void
+ */
+function thold_fire_action($class, array $thold_data, $subject, array $h, array $breach = [], $ra = null) {
+	$save = [
+		'class'      => $class,
+		'thold_data' => $thold_data,
+		'subject'    => $subject,
+	];
+
+	if ($ra !== null) {
+		$save['repeat_alert'] = $ra;
+	}
+
+	$save['host_data'] = $h;
+
+	api_plugin_hook_function('thold_action', $save + $breach);
+}
+
+/**
+ * thold_threshold_trap_varbinds - the varbinds for a threshold SNMP notification. Pure. Applies the
+ * event fields over the threshold's base data, sets the device address and fills the fail count
+ * and duration tags in the description when the event reports them.
+ *
+ * @param array  $thold_snmp_data The base data from get_thold_snmp_data().
+ * @param array  $event           The event fields, such as eventClass and eventStatus.
+ * @param string $device_ip       The device address.
+ *
+ * @return array
+ */
+function thold_threshold_trap_varbinds(array $thold_snmp_data, array $event, $device_ip) {
+	foreach ($event as $name => $value) {
+		$thold_snmp_data[$name] = $value;
+	}
+
+	$thold_snmp_data['eventDeviceIp'] = $device_ip;
+
+	if (array_key_exists('eventFailDuration', $event)) {
+		$thold_snmp_data['eventDescription'] = str_replace(
+			['<FAIL_COUNT>', '<FAIL_DURATION>'],
+			[$thold_snmp_data['eventFailCount'], $thold_snmp_data['eventFailDuration']],
+			$thold_snmp_data['eventDescription']
+		);
+	} elseif (array_key_exists('eventFailCount', $event)) {
+		$thold_snmp_data['eventDescription'] = str_replace('<FAIL_COUNT>', $thold_snmp_data['eventFailCount'], $thold_snmp_data['eventDescription']);
+	}
+
+	return $thold_snmp_data;
+}
+
+/**
+ * thold_send_threshold_trap - sends the SNMP notification for a threshold event.
+ *
+ * @param array $thold_data The threshold row.
+ * @param array $h          The device row.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
+ * @param array $event      The event fields; see thold_threshold_trap_varbinds().
+ *
+ * @return void
+ */
+function thold_send_threshold_trap(array $thold_data, array $h, array $overwrite, array $event) {
+	$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
+
+	thold_snmptrap(thold_threshold_trap_varbinds($thold_snmp_data, $event, gethostbyname($h['hostname'])), SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
+}

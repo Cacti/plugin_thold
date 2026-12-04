@@ -1573,7 +1573,7 @@ function thold_notification_list_enabled($list_id) {
  * @param array $varbinds The event varbind data (see get_thold_snmp_data()), with `<HOSTIP>`
  *   resolved into the event description when present.
  * @param int $severity The SNMPAgent event severity to send at.
- * @param bool $overwrite Whether to overwrite any pending notification of the same type.
+ * @param array|bool $overwrite Manager settings to override, such as snmp_engine_id, passed through to snmpagent_notification(); false for none.
  *
  * @return void
  */
