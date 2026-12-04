@@ -146,21 +146,24 @@ function bdd_recipients_fresh_process($body) {
 	$script = tempnam(sys_get_temp_dir(), 'bdd-child-');
 	file_put_contents($script, $code);
 
-	$process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', $script], [
-		0 => ['pipe', 'r'],
-		1 => ['pipe', 'w'],
-		2 => ['pipe', 'w'],
-	], $pipes);
+	try {
+		$process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', $script], [
+			0 => ['pipe', 'r'],
+			1 => ['pipe', 'w'],
+			2 => ['pipe', 'w'],
+		], $pipes);
 
-	fclose($pipes[0]);
+		fclose($pipes[0]);
 
-	$stdout = stream_get_contents($pipes[1]);
-	$stderr = stream_get_contents($pipes[2]);
+		$stdout = stream_get_contents($pipes[1]);
+		$stderr = stream_get_contents($pipes[2]);
 
-	fclose($pipes[1]);
-	fclose($pipes[2]);
-	proc_close($process);
-	unlink($script);
+		fclose($pipes[1]);
+		fclose($pipes[2]);
+		proc_close($process);
+	} finally {
+		unlink($script);
+	}
 
 	$parts = explode('@@JSON@@', (string) $stdout);
 
