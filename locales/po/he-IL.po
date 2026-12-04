@@ -1436,6 +1436,10 @@ msgstr "אין תבניות סף המשויכות לתבנית של המכשיר
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "לא נוצר סף. הם כבר קיימים, או שלא נמצאו שילובים תואמים."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "ההרשאה נדחתה"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "יצירת התרשים נכשלה עבור תבנית סף"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "הסף נוצר באופן אוטומטי בגלל מיפוי תבניות המכשיר"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "ההרשאה נדחתה"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2641,6 +2641,12 @@ msgstr "אין ערכי סף"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "הסף נמחק, לא ניתן לערוך!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "אינך מורשה לשנות אחת או יותר מהספים שנבחרו"
 
 #: thold.php
 msgid "Graph Data"
