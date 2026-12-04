@@ -1436,6 +1436,10 @@ msgstr "Geen Drempelwaarden Sjablonen geassocieerd met de Template van het appar
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Geen drempel(s) Gemaakt.  Ze bestaan al, of er zijn geen overeenkomende combinaties gevonden."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Toegang geweigerd"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "De Graph Creation is mislukt voor Threshold Template"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Drempel werd automatisch gecreëerd dankzij Device Template mapping"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Toegang geweigerd"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Geen drempelwaarden"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Drempel verwijderd, kan niet bewerken!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "U bent niet bevoegd om een of meer van de geselecteerde drempels te wijzigen"
 
 #: thold.php
 msgid "Graph Data"
