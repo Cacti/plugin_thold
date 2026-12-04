@@ -114,3 +114,37 @@ it('draws the raw rule when the CDEF never uses the data source', function () {
 		['type' => 6, 'value' => '8'],
 	]))->toContain('CDEF:th0ahi=b,90,100,/,* ');
 });
+
+it('strips whitespace around a numeric CDEF value', function (string $value) {
+	$defs = thold_percent_hrule_defs([
+		['type' => 4, 'value' => 'CURRENT_DATA_SOURCE'],
+		['type' => 6, 'value' => $value],
+		['type' => 2, 'value' => '3'],
+	]);
+
+	expect($defs)->toContain('CDEF:th0ahi=b,90,100,/,*,8,* ');
+})->with([
+	'trailing newline' => ["8\n"],
+	'leading newline'  => ["\n8"],
+	'trailing space'   => ['8 '],
+	'tab and space'    => ["\t8 "],
+	'form feed'        => ["8\f"],
+]);
+
+it('follows the first drawn graph item that has a CDEF', function () {
+	thold_percent_hrule_defs([
+		['type' => 4, 'value' => 'CURRENT_DATA_SOURCE'],
+		['type' => 6, 'value' => '8'],
+		['type' => 2, 'value' => '3'],
+	]);
+
+	$lookups = array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'), function ($call) {
+		return strpos($call['sql'], 'FROM graph_templates_item') !== false;
+	}));
+
+	expect($lookups)->not->toBeEmpty();
+	expect(end($lookups)['sql'])->not->toContain('MAX(')
+		->toContain('gti.cdef_id > 0')
+		->toContain('ORDER BY gti.sequence, gti.id')
+		->toContain('LIMIT 1');
+});

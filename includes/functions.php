@@ -6542,19 +6542,25 @@ function ack_logging($thold_id, $desc = '') {
  * substitute. Only CDEFs built from CURRENT_DATA_SOURCE, numeric constants and the arithmetic
  * operators can be expressed this way; anything else (functions, other special data sources,
  * |query_*| values, nested CDEFs) yields '' so the caller draws the untransformed value.
+ * When the data source is drawn by several items, the first one in graph order with a CDEF is used.
  *
  * @param array $thold_data The threshold row (local_graph_id, data_template_rrd_id).
  *
  * @return string The RPN template, or '' when no translatable CDEF applies.
  */
 function thold_graph_item_cdef_rpn($thold_data) {
-	$cdef_id = db_fetch_cell_prepared('SELECT MAX(cdef_id)
+	// A data source can be drawn more than once with different CDEFs. Follow the first drawn item
+	// that has one, so the choice does not depend on which CDEF happens to have the higher id.
+	$cdef_id = db_fetch_cell_prepared('SELECT gti.cdef_id
 		FROM graph_templates_item AS gti
 		INNER JOIN data_template_rrd AS dtr
 		ON gti.task_item_id = dtr.id
 		WHERE gti.local_graph_id = ?
 		AND dtr.id = ?
-		AND gti.graph_type_id IN (4, 5, 6, 7, 8, 20)',
+		AND gti.cdef_id > 0
+		AND gti.graph_type_id IN (4, 5, 6, 7, 8, 20)
+		ORDER BY gti.sequence, gti.id
+		LIMIT 1',
 		[$thold_data['local_graph_id'], $thold_data['data_template_rrd_id']]);
 
 	if (empty($cdef_id)) {
@@ -6577,7 +6583,9 @@ function thold_graph_item_cdef_rpn($thold_data) {
 			$rpn[]   = 'CURRENT_DATA_SOURCE';
 			$current = true;
 		} elseif ($item['type'] == 6 && is_numeric($item['value'])) {
-			$rpn[] = $item['value'];
+			// is_numeric() accepts surrounding whitespace, and a newline here would split the
+			// rrdtool argument. Form feed is named because trim() skips it before PHP 8.6.
+			$rpn[] = trim($item['value'], " \t\n\r\0\x0B\f");
 		} elseif ($item['type'] == 2 && isset($operators[$item['value']])) {
 			$rpn[] = $operators[$item['value']];
 		} else {
