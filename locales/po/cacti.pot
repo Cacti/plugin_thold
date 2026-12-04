@@ -1525,6 +1525,10 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr ""
 
 #: includes/threshold_api.php
+msgid "The Threshold could not be saved"
+msgstr ""
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr ""
 
