@@ -78,4 +78,66 @@ final class TholdGraphButtonTest extends TestCase {
 
 		$this->assertStringContainsString('Toggle Threshold VRULES Off', $html);
 	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function toggleLinkProvider(): array {
+		return [
+			'page with a query string'    => ['/cacti/graph_view.php?action=preview', '/cacti/graph_view.php?action=preview&amp;thold_vrule=off'],
+			'page without a query string' => ['/cacti/graph_view.php', '/cacti/graph_view.php?thold_vrule=off'],
+			'earlier toggle is replaced'  => ['/cacti/graph_view.php?action=preview&thold_vrule=off', '/cacti/graph_view.php?action=preview&amp;thold_vrule=off'],
+			'markup characters'           => ['/graph_view.php?a="><b>', '/graph_view.php?a=&quot;&gt;&lt;b&gt;&amp;thold_vrule=off'],
+			'doubled leading slash'       => ['//other.example/graph_view.php?action=preview', '/other.example/graph_view.php?action=preview&amp;thold_vrule=off'],
+			'leading backslash'           => ['/\\other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
+			'slashes joined by removal'   => ['/&thold_vrule=on/other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
+			'backslash left by removal'   => ['/&thold_vrule=off\\other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
+			'absolute request target'     => ['http://other.example/graph_view.php', '/http://other.example/graph_view.php?thold_vrule=off'],
+			'tab between the slashes'     => ["/\t/other.example/graph_view.php", '/other.example/graph_view.php?thold_vrule=off'],
+			'empty request target'        => ['', '/?thold_vrule=off'],
+		];
+	}
+
+	/**
+	 * The toggle link is fetched by the page script, so it has to stay a
+	 * path on the serving host whatever shape the request target had.
+	 *
+	 * @dataProvider toggleLinkProvider
+	 *
+	 * @param string $request_uri
+	 * @param string $expected_href
+	 *
+	 * @return void
+	 */
+	public function test_the_toggle_link_is_a_path_on_the_serving_host(string $request_uri, string $expected_href): void {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'thold_data', 123);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'aggregate_graphs', 5);
+
+		$_SERVER['REQUEST_URI'] = $request_uri;
+		$_SESSION               = [];
+
+		ob_start();
+		thold_graph_button([1 => ['local_graph_id' => 10, 'rra' => 5]]);
+		$html = ob_get_clean();
+
+		$this->assertStringContainsString('<a class="iconLink tholdVRule" href="' . $expected_href . '" title=', $html);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function test_the_create_link_carries_the_graph_id_as_an_integer(): void {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'thold_data', 0);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'aggregate_graphs', 0);
+
+		$_SERVER['REQUEST_URI'] = '/cacti/graph_view.php';
+		$_SESSION               = [];
+
+		ob_start();
+		thold_graph_button([1 => ['local_graph_id' => '10"><b>', 'rra' => 5]]);
+		$html = ob_get_clean();
+
+		$this->assertStringContainsString('thold.php?action=add&amp;usetemplate=1&amp;local_graph_id=10" title=', $html);
+		$this->assertStringNotContainsString('<b>', $html);
+	}
 }

@@ -7,6 +7,11 @@ services:
       dockerfile: Dockerfile
     image: cacti-thold-test:php8.1
     working_dir: /cacti/plugins/thold
+    # Run as the owner of the mounted tree so the files the run writes stay
+    # theirs.  Compose only reads exported variables, and shells do not export
+    # UID or GID, so without this prefix the run is 1000:1000:
+    #   UID=$(id -u) GID=$(id -g) docker compose ... run --rm phpunit
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ../..:/cacti/plugins/thold
       - composer-cache:/tmp/composer-cache

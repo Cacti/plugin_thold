@@ -305,7 +305,7 @@ function plugin_thold_check_strict() {
 function thold_graph_button($data) {
 	global $config;
 
-	$local_graph_id = $data[1]['local_graph_id'];
+	$local_graph_id = (int) $data[1]['local_graph_id'];
 
 	$thold_id = db_fetch_cell_prepared('SELECT id
 		FROM thold_data
@@ -355,6 +355,14 @@ function thold_graph_button($data) {
 	$url = $_SERVER['REQUEST_URI'];
 	$url = str_replace('&thold_vrule=on', '', $url);
 	$url = str_replace('&thold_vrule=off', '', $url);
+
+	// The page script fetches this link and renders the response, so it must
+	// stay a path on the serving host: a request target can begin with two
+	// slashes, a backslash or a scheme, and a browser reads those as naming
+	// another host.  Browsers drop tabs and line breaks from a link, so
+	// leading control characters and spaces go too.  This runs last because
+	// the removals above can bring such a prefix together.
+	$url = '/' . ltrim($url, "\x00..\x20/\\");
 
 	if (!substr_count($url, '?')) {
 		$separator = '?';
