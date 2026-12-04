@@ -24,7 +24,8 @@
 		Pest reads this PHPUnit-compatible configuration through Cacti's
 		Composer-managed vendor tree.
 
-		includes/functions.php, includes/polling.php, and setup.php are the only
+		includes/functions.php (and the library files it loads, listed below),
+		includes/arrays.php, includes/polling.php, and setup.php are the only
 		plugin sources that load without a running Cacti (no top-level side
 		effects); every other file includes ./include/auth.php and dispatches
 		on the request at top level. tests/Integration/PluginLifecycleTest.php
@@ -33,8 +34,20 @@
 	<source>
 		<include>
 			<file>includes/arrays.php</file>
+			<file>includes/baseline.php</file>
+			<file>includes/constants.php</file>
+			<file>includes/display.php</file>
+			<file>includes/evaluate.php</file>
+			<file>includes/expression.php</file>
 			<file>includes/functions.php</file>
+			<file>includes/logging.php</file>
+			<file>includes/notify.php</file>
+			<file>includes/notify_queue.php</file>
 			<file>includes/polling.php</file>
+			<file>includes/queries.php</file>
+			<file>includes/sampling.php</file>
+			<file>includes/templates.php</file>
+			<file>includes/threshold_api.php</file>
 			<file>setup.php</file>
 
 		</include>
