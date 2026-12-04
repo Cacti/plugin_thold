@@ -60,7 +60,7 @@ final class FilterFormMarkupTest extends TestCase {
 		$found = 0;
 
 		foreach ($this->pageSources() as $name => $source) {
-			preg_match_all("/<(?:select|input type='text')\\b[^>]*\\bid='([A-Za-z_]+)'/", $source, $matches);
+			preg_match_all("/<(?:select\\b|input type='text')[^>]*\\bid='([A-Za-z_]+)'/", $source, $matches);
 
 			// An id repeats across the filter functions of one file, so each use needs its own label.
 			foreach (array_count_values($matches[1]) as $id => $controls) {
@@ -90,5 +90,20 @@ final class FilterFormMarkupTest extends TestCase {
 		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
 
 		$this->assertStringNotContainsString('<center>', $source);
+	}
+
+	/**
+	 * Without the center element the empty-list message is centred by the class,
+	 * and its cell still spans every column plus the checkbox column.
+	 *
+	 * @return void
+	 */
+	public function testEmptyThresholdListCellIsCentredByClassAndSpansAllColumns(): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
+
+		$this->assertStringContainsString(
+			"<td class='center' colspan='\" . (cacti_sizeof(\$display_text) + 1) . \"'>\" . __('No Thresholds', 'thold') . '</td>",
+			$source
+		);
 	}
 }
