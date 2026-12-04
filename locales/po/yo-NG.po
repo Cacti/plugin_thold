@@ -1435,6 +1435,10 @@ msgstr "Kò sí Àwọn Àdàkọ Àlà tí ó ní ìbáṣepọ̀ pẹ̀lú Àd
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Kò sí Àlà kankan tí a Dá.  Yálà wọ́n ti wà tẹ́lẹ̀, tàbí kò sí àwọn ìbáramu tó yẹ tí a rí."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "A kọ Àṣẹ"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Ìṣẹ̀dá Gíráfù kùnà fún Àdàkọ Àlà"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "A ṣẹ̀dá Àlà fúnra rẹ̀ nítorí ìsopọ̀ Àdàkọ Ẹ̀rọ"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "A kọ Àṣẹ"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2634,6 +2634,12 @@ msgstr "Kò sí Àwọn Àlà"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "A ti Pa Àlà rẹ́, kò ṣe é Ṣàtúnṣe!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "O kò ní àṣẹ láti yí ọ̀kan tàbí jù bẹ́ẹ̀ lọ lára Àwọn Àlà tí a yàn padà"
 
 #: thold.php
 msgid "Graph Data"
