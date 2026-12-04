@@ -277,8 +277,8 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			break;
 		case 'enabled_host':
 			$host = db_fetch_row_prepared('SELECT *
-			FROM host
-			WHERE id = ?',
+				FROM host
+				WHERE id = ?',
 				[$id]);
 
 			$desc = "Device Enabled by User[$user] Device[$id]";
@@ -286,8 +286,8 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			break;
 		case 'disabled_host':
 			$host = db_fetch_row_prepared('SELECT *
-			FROM host
-			WHERE id = ?',
+				FROM host
+				WHERE id = ?',
 				[$id]);
 
 			$desc = "Device Disabled by User[$user] Device[$id]";
@@ -295,8 +295,8 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			break;
 		case 'deleted_template':
 			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_template
-			WHERE id = ?',
+				FROM thold_template
+				WHERE id = ?',
 				[$id]);
 
 			$desc  = "Template Deleted by User[$user] TH[$id]";
@@ -306,15 +306,15 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			break;
 		case 'modified':
 			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
+				FROM thold_data
+				WHERE id = ?',
 				[$id]);
 
 			$rows  = db_fetch_assoc_prepared('SELECT ptc.data
-			FROM plugin_thold_contacts AS ptc
-			INNER JOIN plugin_thold_threshold_contact AS pttc
-			WHERE ptc.id=pttc.contact_id
-			AND pttc.thold_id = ?',
+				FROM plugin_thold_contacts AS ptc
+				INNER JOIN plugin_thold_threshold_contact AS pttc
+				WHERE ptc.id=pttc.contact_id
+				AND pttc.thold_id = ?',
 				[$id]);
 
 			[$alert_emails, $warning_emails] = plugin_thold_log_notify_emails($thold, $rows);
@@ -326,8 +326,8 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			}
 
 			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
+				FROM data_template
+				WHERE id = ?',
 				[$thold['data_template_id']]);
 
 			$desc .= ' DataTemplate[' . $tname . ']';
@@ -387,15 +387,15 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			break;
 		case 'modified_template':
 			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_template
-			WHERE id = ?',
+				FROM thold_template
+				WHERE id = ?',
 				[$id]);
 
 			$rows = db_fetch_assoc_prepared('SELECT ptc.data
-			FROM plugin_thold_contacts AS ptc
-			INNER JOIN plugin_thold_template_contact AS pttc
-			ON ptc.id=pttc.contact_id
-			WHERE pttc.template_id = ?',
+				FROM plugin_thold_contacts AS ptc
+				INNER JOIN plugin_thold_template_contact AS pttc
+				ON ptc.id=pttc.contact_id
+				WHERE pttc.template_id = ?',
 				[$id]);
 
 			[$alert_emails, $warning_emails] = plugin_thold_log_notify_emails($thold, $rows);

@@ -173,10 +173,10 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
 	}
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = ?,
-	thold_fail_count = ?,
-	thold_warning_fail_count = 0
-	WHERE id = ?',
+		SET thold_alert = ?,
+		thold_fail_count = ?,
+		thold_warning_fail_count = 0
+		WHERE id = ?',
 		[$thold_data['thold_alert'], $thold_data['thold_fail_count'], $thold_data['id']]);
 }
 
@@ -272,10 +272,10 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, $main
 	}
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = ?,
-	thold_warning_fail_count = ?,
-	thold_fail_count = 0
-	WHERE id = ?',
+		SET thold_alert = ?,
+		thold_warning_fail_count = ?,
+		thold_fail_count = 0
+		WHERE id = ?',
 		[$thold_data['thold_alert'], $thold_data['thold_warning_fail_count'], $thold_data['id']]);
 }
 
@@ -375,17 +375,17 @@ function thold_hilow_normal(array &$thold_data, array $context, array $h, $maint
 	// if we were at an alert status before
 	if ($alertstat != 0) {
 		db_execute_prepared('UPDATE thold_data
-		SET thold_alert = 0,
-		thold_fail_count = 0,
-		lastchanged = NOW(),
-		thold_warning_fail_count=0
-		WHERE id = ?',
+			SET thold_alert = 0,
+			thold_fail_count = 0,
+			lastchanged = NOW(),
+			thold_warning_fail_count=0
+			WHERE id = ?',
 			[$thold_data['id']]);
 
 		if ($thold_data['reset_ack'] == 'on') {
 			db_execute_prepared('UPDATE thold_data
-			SET acknowledgment=""
-			WHERE id = ?',
+				SET acknowledgment=""
+				WHERE id = ?',
 				[$thold_data['id']]);
 		}
 

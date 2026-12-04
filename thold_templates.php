@@ -1126,15 +1126,15 @@ function template_edit() {
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
 
 	$rra_steps = db_fetch_assoc_prepared('SELECT dspr.steps
-		FROM data_template_data AS dtd
-		INNER JOIN data_source_profiles AS dsp
-	    ON dsp.id=dtd.data_source_profile_id
-		INNER JOIN data_source_profiles_rra AS dspr
-		ON dsp.id=dspr.data_source_profile_id
-	    WHERE dspr.steps > 1
-		AND dtd.data_template_id = ?
-	    AND dtd.local_data_template_data_id=0
-		ORDER BY steps',
+			FROM data_template_data AS dtd
+			INNER JOIN data_source_profiles AS dsp
+		    ON dsp.id=dtd.data_source_profile_id
+			INNER JOIN data_source_profiles_rra AS dspr
+			ON dsp.id=dspr.data_source_profile_id
+		    WHERE dspr.steps > 1
+			AND dtd.data_template_id = ?
+		    AND dtd.local_data_template_data_id=0
+			ORDER BY steps',
 		[$thold_data['data_template_id']]);
 
 	$reference_types = [];
@@ -2463,9 +2463,9 @@ function templates() {
 					$value_trig       = $template['bl_fail_trigger'];
 
 					$step = db_fetch_cell_prepared('SELECT rrd_step
-					FROM data_template_data
-					WHERE data_template_id = ?
-					LIMIT 1',
+						FROM data_template_data
+						WHERE data_template_id = ?
+						LIMIT 1',
 						[$template['data_template_id']]);
 
 					$value_duration = $template['bl_ref_time_range'] / $step;

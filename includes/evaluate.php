@@ -389,14 +389,14 @@ function thold_realert_suspended($ra, array $thold_data) {
  */
 function thold_mark_new_breach(array $thold_data) {
 	db_execute_prepared('UPDATE thold_data
-	SET lastchanged = NOW()
-	WHERE id = ?',
+		SET lastchanged = NOW()
+		WHERE id = ?',
 		[$thold_data['id']]);
 
 	if ($thold_data['persist_ack'] == 'on' || $thold_data['reset_ack'] == 'on') {
 		db_execute_prepared('UPDATE thold_data
-		SET acknowledgment = "on"
-		WHERE id = ?',
+			SET acknowledgment = "on"
+			WHERE id = ?',
 			[$thold_data['id']]);
 	}
 }

@@ -240,4 +240,29 @@ final class PatchCoverageTest extends TestCase {
 		$this->assertSame(0, $status, $output);
 		$this->assertStringContainsString('Patch coverage: 100.00% (1/1 lines)', $output);
 	}
+
+	/**
+	 * A re-indented line is not new code, so it needs no coverage; a real change on the next
+	 * line still does.
+	 *
+	 * @return void
+	 */
+	public function testALineWhoseOnlyChangeIsIndentationIsNotCounted(): void {
+		$this->git(['init', '-q', '-b', 'main']);
+		file_put_contents($this->repo . '/a.php', "<?php\nif (true) {\n\t\$a = 1;\n\t\$b = 1;\n}\n");
+		$this->git(['add', '--', 'a.php']);
+		$this->git(['commit', '-q', '-m', 'base']);
+		$this->git(['branch', 'base']);
+		file_put_contents($this->repo . '/a.php', "<?php\nif (true) {\n\t\t\$a = 1;\n\t\t\$b = 2;\n}\n");
+		$this->git(['add', '--', 'a.php']);
+		$this->git(['commit', '-q', '-m', 'change']);
+
+		file_put_contents($this->repo . '/clover.xml', '<?xml version="1.0"?><coverage><project><file name="a.php">'
+			. '<line num="3" type="stmt" count="0"/><line num="4" type="stmt" count="1"/></file></project></coverage>');
+
+		[$status, $output] = $this->runScript($this->repo . '/clover.xml');
+
+		$this->assertSame(0, $status, $output);
+		$this->assertStringContainsString('Patch coverage: 100.00% (1/1 lines)', $output);
+	}
 }

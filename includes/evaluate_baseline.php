@@ -66,14 +66,14 @@ function thold_check_threshold_baseline(array &$thold_data, array $context, arra
 	}
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = 0,
-	thold_fail_count = 0,
-	bl_alert = ?,
-	bl_fail_count = ?,
-	thold_low = ?,
-	thold_hi = ?,
-	bl_thold_valid = ?
-	WHERE id = ?',
+		SET thold_alert = 0,
+		thold_fail_count = 0,
+		bl_alert = ?,
+		bl_fail_count = ?,
+		thold_low = ?,
+		thold_hi = ?,
+		bl_thold_valid = ?
+		WHERE id = ?',
 		[
 			$thold_data['bl_alert'],
 			$thold_data['bl_fail_count'],
@@ -173,8 +173,8 @@ function thold_baseline_restored(array &$thold_data, array $context, array $h, $
 
 			if ($thold_data['reset_ack'] == 'on') {
 				db_execute_prepared('UPDATE thold_data
-				SET acknowledgment = ""
-				WHERE id = ?',
+					SET acknowledgment = ""
+					WHERE id = ?',
 					[$thold_data['id']]);
 			}
 
@@ -234,14 +234,14 @@ function thold_baseline_breached(array &$thold_data, array $context, array $h, $
 	if ($thold_data['bl_fail_count'] == $bl_fail_trigger || $ra) {
 		if (!$ra) {
 			db_execute_prepared('UPDATE thold_data
-			SET lastchanged = NOW()
-			WHERE id = ?',
+				SET lastchanged = NOW()
+				WHERE id = ?',
 				[$thold_data['id']]);
 
 			if ($thold_data['persist_ack'] == 'on' || $thold_data['reset_ack'] == 'on') {
 				db_execute_prepared('UPDATE thold_data
-				SET acknowledgment = "on"
-				WHERE id = ?',
+					SET acknowledgment = "on"
+					WHERE id = ?',
 					[$thold_data['id']]);
 			}
 		}
