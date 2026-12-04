@@ -219,7 +219,6 @@ msgid "Ok"
 msgstr "U redu"
 
 #: includes/arrays.php thold.php thold_graph.php
-#| msgid "Recovering"
 msgid "Recovered"
 msgstr ""
 
@@ -512,6 +511,11 @@ msgstr "> %d uređaja na lokaciji"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% uređaja na lokaciji"
 
+#: includes/database.php
+#, php-format
+msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
+msgstr ""
+
 #: includes/functions.php
 msgid "< 1 Minute"
 msgstr "< 1 minuta"
@@ -554,7 +558,6 @@ msgid "Pages:"
 msgstr "Stranice:"
 
 #: includes/functions.php
-#| msgid "%d Hour"
 msgid "1 Hour"
 msgstr ""
 
@@ -564,7 +567,6 @@ msgid "%d Seconds"
 msgstr "%d sekundi"
 
 #: includes/functions.php
-#| msgid "< 1 Minute"
 msgid "1 Minute"
 msgstr ""
 
@@ -1078,7 +1080,6 @@ msgid "Breached or Triggered"
 msgstr "Prekoračen ili aktiviran"
 
 #: includes/settings.php thold.php thold_graph.php
-#| msgid "Breached or Triggered"
 msgid "Breached, Triggered or Recovered"
 msgstr ""
 
@@ -1096,7 +1097,6 @@ msgid "Enabled"
 msgstr "Omogućeno"
 
 #: includes/settings.php
-#| msgid "Event Time"
 msgid "Recent Time"
 msgstr ""
 
@@ -3295,7 +3295,6 @@ msgstr "Naziv nije postavljen"
 
 #: thold_graph.php
 #, php-format
-#| msgid "Created graph: %s"
 msgid "Last Breach: %s"
 msgstr ""
 
