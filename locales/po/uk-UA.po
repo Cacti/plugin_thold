@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Не вдалося знайти пов 'язаний елемент шаблону графіка' %d 'на порозі' %d '"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Повідомлення попередження про порогове значення"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Невідомий тип порогу!"
 
