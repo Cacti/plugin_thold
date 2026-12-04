@@ -1436,6 +1436,10 @@ msgstr "Δεν υπάρχουν πρότυπα κατώτατων ορίων π�
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Δεν δημιουργήθηκαν κατώτατα όρια. Αυτά είτε υπάρχουν ήδη, είτε δεν βρέθηκαν συνδυασμοί που να ταιριάζουν."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Δεν επιτρέπεται η πρόσβαση"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "Η δημιουργία γραφήματος απέτυχε για το 
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Το όριο ήταν αυτόματη λόγω της χαρτογράφησης του προτύπου συσκευής"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Δεν επιτρέπεται η πρόσβαση"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Δεν υπάρχουν κατώφλια"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Το όριο διαγράφηκε, δεν είναι δυνατή η επεξεργασία!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Δεν έχετε εξουσιοδότηση να τροποποιήσετε ένα ή περισσότερα από τα Κατώτατα όρια που έχετε επιλέξει"
 
 #: thold.php
 msgid "Graph Data"
