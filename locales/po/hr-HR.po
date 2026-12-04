@@ -219,10 +219,9 @@ msgid "Ok"
 msgstr "U redu"
 
 #: includes/arrays.php thold.php thold_graph.php
-#, fuzzy
 #| msgid "Recovering"
 msgid "Recovered"
-msgstr "Oporavlja se"
+msgstr ""
 
 #: includes/arrays.php
 msgid "Emergency"
@@ -555,10 +554,9 @@ msgid "Pages:"
 msgstr "Stranice:"
 
 #: includes/functions.php
-#, fuzzy
 #| msgid "%d Hour"
 msgid "1 Hour"
-msgstr "%d sat"
+msgstr ""
 
 #: includes/functions.php thold_templates.php
 #, php-format
@@ -566,10 +564,9 @@ msgid "%d Seconds"
 msgstr "%d sekundi"
 
 #: includes/functions.php
-#, fuzzy
 #| msgid "< 1 Minute"
 msgid "1 Minute"
-msgstr "< 1 minute"
+msgstr ""
 
 #: includes/functions.php
 msgid "Only logging, maint device"
@@ -1081,10 +1078,9 @@ msgid "Breached or Triggered"
 msgstr "Prekoračeno ili aktivirano"
 
 #: includes/settings.php thold.php thold_graph.php
-#, fuzzy
 #| msgid "Breached or Triggered"
 msgid "Breached, Triggered or Recovered"
-msgstr "Prekoračeno ili aktivirano"
+msgstr ""
 
 #: includes/settings.php notify_lists.php thold.php thold_graph.php
 msgid "Breached"
@@ -1100,10 +1096,9 @@ msgid "Enabled"
 msgstr "Omogućeno"
 
 #: includes/settings.php
-#, fuzzy
 #| msgid "Event Time"
 msgid "Recent Time"
-msgstr "Vrijeme događaja"
+msgstr ""
 
 #: includes/settings.php
 msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
@@ -3299,10 +3294,10 @@ msgid "No name set"
 msgstr "Naziv nije postavljen"
 
 #: thold_graph.php
-#, fuzzy, php-format
+#, php-format
 #| msgid "Created graph: %s"
 msgid "Last Breach: %s"
-msgstr "Stvoren grafikon: %s"
+msgstr ""
 
 #: thold_graph.php
 msgid "No breach logged"
