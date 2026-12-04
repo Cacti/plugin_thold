@@ -357,6 +357,55 @@ function save_thold(&$return_url = null) {
 			[$data_template_rrd_id]);
 	}
 
+	// Authorize the write against the threshold's real owning graph and data
+	// source, never a graph id supplied only in this request. Two checks:
+	//
+	//   1. An existing threshold is authorized by its stored row, so posting a
+	//      forbidden threshold's id alongside a graph the caller happens to be
+	//      allowed to see cannot edit (or re-home) it.
+	//   2. The chosen data source must live on a graph the caller may access,
+	//      and any posted local_graph_id must be one the data source actually
+	//      belongs to. This blocks binding (or re-binding) a threshold to a
+	//      data source or graph outside the caller's permissions, for both new
+	//      and existing thresholds. It fails closed when the data source
+	//      resolves to no graph.
+	$posted_id = isset_request_var('id') ? get_filter_request_var('id') : 0;
+
+	if ($posted_id > 0 && !is_thold_allowed($posted_id)) {
+		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
+	}
+
+	if (!empty($data_template_rrd_id)) {
+		$owner_graphs = array_map('intval', array_column(db_fetch_assoc_prepared('SELECT DISTINCT local_graph_id
+			FROM graph_templates_item
+			WHERE task_item_id = ?
+			AND local_graph_id > 0',
+			[$data_template_rrd_id]), 'local_graph_id'));
+
+		$owner_allowed = false;
+
+		foreach ($owner_graphs as $owner_graph) {
+			if (is_thold_allowed_graph($owner_graph)) {
+				$owner_allowed = true;
+
+				break;
+			}
+		}
+
+		// A posted graph must be one the data source lives on; a threshold is
+		// created/edited later with this local_graph_id, so it may not name a
+		// graph the data source is not part of.
+		$posted_graph_ok = ($local_graph_id <= 0) || in_array((int) $local_graph_id, $owner_graphs, true);
+
+		if (!cacti_sizeof($owner_graphs) || !$owner_allowed || !$posted_graph_ok) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			return false;
+		}
+	}
+
 	$template_enabled  = isset_request_var('template_enabled') && get_nfilter_request_var('template_enabled') == 'on' ? 'on' : 'off';
 	$thold_per_enabled = isset_request_var('thold_per_enabled') && get_nfilter_request_var('thold_per_enabled') == 'on' ? 'on' : '';
 

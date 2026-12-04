@@ -692,7 +692,7 @@ if (!function_exists('api_user_realm_auth')) {
 
 if (!function_exists('is_graph_allowed')) {
 	function is_graph_allowed($local_graph_id, $user = 0) {
-		return CactiStubs::nextReturn('is_graph_allowed', true);
+		return CactiStubs::graphAllowed($local_graph_id);
 	}
 }
 

@@ -87,6 +87,15 @@ final class CactiStubs {
 	public static $mail = [];
 
 	/**
+	 * Graph ids the current user is permitted to see, or null to defer to the
+	 * programmed is_graph_allowed() return. Used by the bootstrap stub so a
+	 * test can allow one graph while forbidding another.
+	 *
+	 * @var array<int, int>|null
+	 */
+	public static $allowedGraphs = null;
+
+	/**
 	 * Clear all recorded and programmed state.
 	 *
 	 * @return void
@@ -100,6 +109,23 @@ final class CactiStubs {
 		self::$configOptions  = [];
 		self::$log            = [];
 		self::$mail           = [];
+		self::$allowedGraphs  = null;
+	}
+
+	/**
+	 * Decide whether a graph is allowed: an explicit allowlist when set,
+	 * otherwise the programmed is_graph_allowed() return.
+	 *
+	 * @param int $local_graph_id
+	 *
+	 * @return bool
+	 */
+	public static function graphAllowed($local_graph_id) {
+		if (self::$allowedGraphs !== null) {
+			return in_array((int) $local_graph_id, self::$allowedGraphs, true);
+		}
+
+		return (bool) self::nextReturn('is_graph_allowed', true);
 	}
 
 	/**
