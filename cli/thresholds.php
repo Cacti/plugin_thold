@@ -30,7 +30,7 @@ $dir = __DIR__;
 chdir($dir);
 
 if (strpos($dir, 'plugins') !== false) {
-	chdir('../../');
+	chdir('../../../');
 }
 
 include('./include/cli_check.php');
@@ -227,7 +227,7 @@ function display_help() {
 
 	print PHP_EOL;
 
-	print 'usage: cli_thresholds.php --auto-create=N | [--host-ids=\'N1 N2 ...\'] [--graph-template=N] [--thold-template=N] [--graph-ids=\'N1 N2 ...\']' . PHP_EOL . PHP_EOL;
+	print 'usage: thresholds.php --auto-create=N | [--host-ids=\'N1 N2 ...\'] [--graph-template=N] [--thold-template=N] [--graph-ids=\'N1 N2 ...\']' . PHP_EOL . PHP_EOL;
 
 	print 'There are two usage methods:' . PHP_EOL . PHP_EOL;
 

@@ -1,6 +1,9 @@
 {
     "tombstones": [
         ".travis.yml",
+        "cli_import.php",
+        "cli_thresholds.php",
+        "extras/",
         "themes/",
         "thold_functions.php",
         "thold_webapi.php"
@@ -11,10 +14,8 @@
         "INFO",
         "LICENSE",
         "README.md",
-        "cli_import.php",
-        "cli_thresholds.php",
+        "cli/",
         "css/",
-        "extras/",
         "images/",
         "includes/",
         "index.php",

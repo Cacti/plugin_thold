@@ -58,6 +58,13 @@ function plugin_thold_install($upgrade = false) {
 	// @codeCoverageIgnoreStart
 	$plugin = 'thold';
 
+	include_once($config['base_path'] . '/plugins/thold/includes/database.php');
+
+	// Refuse before registering anything when the install predates the upgrade baseline
+	if ($upgrade && thold_upgrade_blocked_by_legacy(db_fetch_cell('SELECT version FROM plugin_config WHERE directory = "thold"'))) {
+		return false;
+	}
+
 	// Insert CSS and JavaScript
 	api_plugin_register_hook($plugin, 'page_head', 'thold_page_head', 'setup.php');
 
@@ -216,6 +223,13 @@ function plugin_thold_upgrade() {
 		WHERE directory="thold"');
 
 	if ($current != $old) {
+		// An install older than the upgrade baseline is left untouched until cli/upgrade_legacy.php runs
+		include_once(__DIR__ . '/includes/database.php');
+
+		if (thold_upgrade_blocked_by_legacy($old)) {
+			return true;
+		}
+
 		plugin_thold_install(true);
 		thold_prune_files();
 	}

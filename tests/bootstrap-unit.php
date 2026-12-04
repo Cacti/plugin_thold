@@ -372,6 +372,13 @@ if (!function_exists('cacti_log')) {
 	}
 }
 
+// Cacti's lib/functions.php version comparison; plain dotted versions compare as PHP does.
+if (!function_exists('cacti_version_compare')) {
+	function cacti_version_compare($version1, $version2, $operator = '>') {
+		return version_compare((string) $version1, (string) $version2, $operator);
+	}
+}
+
 if (!function_exists('cacti_debug_backtrace')) {
 	function cacti_debug_backtrace($delimiter = '', $html = true, $show_args = true, $skip = 0, $depth = 0) {
 		return '';

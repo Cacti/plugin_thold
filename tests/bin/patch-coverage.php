@@ -170,8 +170,13 @@ $unmeasured_allowlist = [
 	'thold_process.php',
 	// CLI entry points: include cli_check.php / chdir and execute at the
 	// top level, so they cannot be require()'d into the isolated unit process.
-	'cli_import.php',
-	'cli_thresholds.php',
+	'cli/import.php',
+	'cli/thresholds.php',
+	'cli/upgrade.php',
+	'cli/apply_realms.php',
+	'cli/upgrade_legacy.php',
+	// Directory-listing guard: a bare Location redirect with no logic.
+	'cli/index.php',
 	// Poller entry point: bootstraps the poller environment and executes
 	// at the top level, so it cannot be require()'d into the isolated unit
 	// process.
