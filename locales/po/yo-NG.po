@@ -106,8 +106,8 @@ msgstr "Ń Ṣiṣẹ́"
 msgid "Unknown"
 msgstr "Àìmọ̀"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Àìṣiṣẹ́"
 
@@ -119,7 +119,7 @@ msgstr "A Kò Ṣàbójútó Rẹ̀"
 msgid "Notify - Alert"
 msgstr "Fitọ́nilétí - Ìtánilólóbó"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Ìfiyèsí"
 
@@ -135,7 +135,7 @@ msgstr "Ìfiyèsí-sí-Ìkìlọ̀"
 msgid "Notify - Warning"
 msgstr "Fitọ́nilétí - Ìkìlọ̀"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Ìkìlọ̀"
 
@@ -203,23 +203,23 @@ msgstr "Okùnfà Ìkìlọ̀"
 msgid "Alert-Warn"
 msgstr "Ìfiyèsí-Ìkìlọ̀"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "Ìjẹ́wọ́"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Ìtanijí Ìpìlẹ̀"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Àkíyèsí"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "Ó dára"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -571,6 +571,58 @@ msgstr "Ìṣẹ́jú-àáyá %d"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "Àìyípadà"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Gbogbo"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Kò Sí"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Ti rékọjá tàbí Ti mú ṣiṣẹ́"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "Ti rékọjá"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Ti Ṣokùnfà"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Ṣiṣẹ́"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Àìṣiṣẹ́ ní Àdàkọ"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Àìṣiṣẹ́ ní Àlà"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ìjẹ́wọ́ Pọndandan"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "Nípa Ipò"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Àkókò Gírífù"
@@ -630,11 +682,6 @@ msgstr "Àwọn Swap:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Àwọn Ojú-ewé:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "Àìyípadà"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -901,27 +948,6 @@ msgstr "Ipò àlẹ̀mọ́ ìṣàkóso Àlà àìyípadà."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Èyíkéyìí"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Ti rékọjá tàbí Ti mú ṣiṣẹ́"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "Ti rékọjá"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Ti Ṣokùnfà"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Ṣiṣẹ́"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1955,10 +1981,6 @@ msgstr "Ṣàwárí"
 msgid "Site"
 msgstr "Ibùdó"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Kò Sí"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Àwòkọ Ẹ̀rọ"
@@ -2032,11 +2054,6 @@ msgstr "Àdàkọ"
 #: notify_lists.php
 msgid "State"
 msgstr "Ìpínlẹ̀"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Gbogbo"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2528,22 +2545,6 @@ msgstr "Padà sí Àṣàyàn Àkọ́kọ́"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Àdàkọ Dátà"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Àìṣiṣẹ́ ní Àdàkọ"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Àìṣiṣẹ́ ní Àlà"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ìjẹ́wọ́ Pọndandan"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "Nípa Ipò"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
