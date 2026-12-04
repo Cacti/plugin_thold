@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Kon nie gekoppelde Grafieksjabloon-item '%d' op Drempel '%d' vind nie"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Drempelalarmboodskap"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Onbekende drempeltipe!"
 
