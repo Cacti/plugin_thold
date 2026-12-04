@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Turkish <https://translate.cacti.net/projects/cacti/thold/tr/>\n"
@@ -240,7 +240,7 @@ msgstr "Bilgi"
 msgid "Debug"
 msgstr "Hata ayıklama"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Asla"
 
@@ -289,7 +289,7 @@ msgstr "Her Ay"
 msgid "%d Minute"
 msgstr "%d Dakika"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Dakika"
@@ -299,7 +299,7 @@ msgstr "%d Dakika"
 msgid "%d Hour"
 msgstr "%d Saat"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d Saat"
@@ -513,343 +513,169 @@ msgstr "Bir Sitede > %d Cihaz"
 msgid "> %d %% of Devices in a Site"
 msgstr "Bir sitedeki > %%%d cihaz"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Sapma [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Mutlak Değer [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Sapma [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Mutlak Değer [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1 dakika boyu"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Oluşturulduğundan Beri"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Eşikler"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Günlük"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Cihaz durumu"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Zaman:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Kullanıcı:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Sistem:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Swap:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Sayfalar:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d saniye"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Grafik Zaman Aralığı"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Grafik Bitiş zamanı tetiklenme anına ayarlanır. Grafik Başlangıç zamanı, Bitiş Zamanından Grafik Zaman Aralığı çıkarılarak hesaplanır."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Teşekkür Seçenekleri"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Eşik ihlali durumuna nasıl cevap vermeniz gerektiğini kontrol eden üç Onay düzeyi vardır. Onlar: <br><br><ul><li> <i>Yok Gerekli</i> - Bu seçeneği seçtiğinizde, bir Eşik ihlali için Onay gerekmez. </li><li> <i>Onaylamayı Sıfırla</i> - Bu seçenekle, Eşiği Onayladığınızda, ihlal edildiğinde Artık Bildirimler almayacaksınız. </li><li> <i>Kalıcı Onay</i> - Bu seçenekle, Eşik normale döndükten sonra bile, Eşiği Onaylamanız ve isteğe bağlı bir Operatör Mesajı sağlamanız gerekir. </li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Yok Gerekli"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Askıya Alınabilir Bildirim"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Israrcı Onay"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Eşik CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Verileri döndürmeden önce bu CDEF'i uygulayın."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Yalnızca günlükleme, bakım cihazı"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Zaman:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Kullanıcı:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Sistem:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Swap:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Sayfalar:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Varsayılan"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Cacti'deki Grafiğe Bağlantı"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> Dikkatinizi gerektiren bir uyarı verildi. <br><br> <b>Cihaz</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>Mesaj</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> Dikkatinizi gerektiren bir uyarı verildi. <br><br> <b>Cihaz</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>Mesaj</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Bir Eşik normal duruma döndü. <br><br><strong>Cihaz</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mesaj</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Sapma [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Mutlak Değer [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Sapma [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Mutlak Değer [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Grafik ve Eşik oluşturmaya çalışırken Cihaz Kimliği ayarlanmadı"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Graph ve Threshold oluşturmaya çalışırken Eşik Şablonu Kimliği ayarlanmadı"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Graph ve Threshold oluşturmaya çalışırken Eşik Şablonu Kimliği ayarlanmadı"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Eşik Şablonu için Grafik Oluşturma başarısız oldu"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Aygıt Şablonu eşlemesi nedeniyle eşik değeri otomatik olarak oluşturuldu"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Izin reddedildi"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Kayıt güncellendi"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Bağlı Grafik Şablonu Öğesi '%d', '%d' Eşiğinde bulunamadı"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Oluşturulan eşik: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Bilinmeyen Eşik Türü!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "'Yüksek Uyarı Eşiği' veya 'Düşük Uyarı Eşiği' veya her ikisini de belirtmelisiniz!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "İmkansız eşikler: 'Düşük Eşik' e eşit veya daha küçük 'Yüksek Eşik'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "İmkansız eşikler: 'Düşük Uyarı Eşiğine' eşit veya daha küçük 'Yüksek Uyarı Eşiği'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "İmkansız eşik: 'Yüksek Uyarı Eşiği', 'Yüksek Alarm Eşiği'nden büyük!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "İmkansız eşik: 'Düşük Alarm Eşiği', 'Düşük Uyarı Eşiği'nden büyük!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Geçmişteki zaman başvurusu pozitif bir tamsayı değerine ayarlanmalıdır!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "'Temel Sapma YUKARI' veya 'Temel Sapma AŞAĞI' veya her ikisini de belirtmelisiniz!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "İmkansız eşik: 'Yüksek Uyarı Eşiği' 'Düşük Uyarı Eşiği'nden küçük"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Geçersiz eşik: Alarm Tetikleme Sayısı 1'den büyük veya 1'e eşit olmalıdır!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Geçersiz eşik: Alarm Tetikleme Sayısı, Tetikleme Sayısından küçük veya ona eşit ya da 1'e eşit olmalıdır!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Geçersiz eşik: Uyarı Tetikleme Sayısı 1'den büyük veya 1'e eşit olmalıdır!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "İmkansız eşik: Uyarı Tetikleme Sayısı, Tetikleme Sayısından küçük veya ona eşit olmalı ya da 1 olarak değerlendirilmelidir!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "İmkansız eşik: 'Düşük Uyarı Eşiği', 'Düşük Alarm Eşiği'nden küçük!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Aygıtın Şablonuyla İlişkili Eşik Yok Şablonları."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Eşik Oluşturulmadı. Ya zaten varlar ya da eşleşen bir kombinasyon bulunamadı."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Posta Gönderici Hatası: <b>ALICI (TO)</b> adresi ayarlanmamış!!<br><i>Test Postası</i> bağlantısını kullanıyorsanız, lütfen <b>Uyarı E-postası</b> ayarını yapın."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Tamamlandı"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Beklemede"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Hata"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Geçerli Değil"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Başarılı"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Eşiği Onayla"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Aşağıdaki Eşikleri Kabul Etmek için 'Devam Et'i tıklayın."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Eşik(leri) Onayla"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "İptal"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Devam et"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Eşik Şablonu Alt Veri Şablonu Bulunamadı!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Eşik Şablonu Alt Veri Kaynağı Bulunamadı!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Eşik Şablonu içe aktarma sütunları, veritabanı şemasıyla eşleşmiyor"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "İçe Aktarıldı"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Eşik Şablonu ' %s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Güncellendi"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "İçe Aktar"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Eşik Şablonu ' %s' %s Başarısız!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Güncelle"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Eşik Şablonu verilerini içe aktarmaya çalışırken hatalar oluştu."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Eşik Şablonu İçe Aktarma verileri XML verisi olarak bulunamadı."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Eşik Şablonu içe aktarılırken Eşik Şablonu İçe Aktarma verileri doğru değildi."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Grafik Zaman Aralığı"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Grafik Bitiş zamanı tetiklenme anına ayarlanır. Grafik Başlangıç zamanı, Bitiş Zamanından Grafik Zaman Aralığı çıkarılarak hesaplanır."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Teşekkür Seçenekleri"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Eşik ihlali durumuna nasıl cevap vermeniz gerektiğini kontrol eden üç Onay düzeyi vardır. Onlar: <br><br><ul><li> <i>Yok Gerekli</i> - Bu seçeneği seçtiğinizde, bir Eşik ihlali için Onay gerekmez. </li><li> <i>Onaylamayı Sıfırla</i> - Bu seçenekle, Eşiği Onayladığınızda, ihlal edildiğinde Artık Bildirimler almayacaksınız. </li><li> <i>Kalıcı Onay</i> - Bu seçenekle, Eşik normale döndükten sonra bile, Eşiği Onaylamanız ve isteğe bağlı bir Operatör Mesajı sağlamanız gerekir. </li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Yok Gerekli"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Askıya Alınabilir Bildirim"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Israrcı Onay"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Eşik CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Verileri döndürmeden önce bu CDEF'i uygulayın."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "Bir Eşik normal duruma döndü. <br><br><strong>Cihaz</strong>: <DESCRI
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Aygıtın Şablonuyla İlişkili Eşik Yok Şablonları."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Eşik Oluşturulmadı. Ya zaten varlar ya da eşleşen bir kombinasyon bulunamadı."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Oluşturulan eşik: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Eşik Şablonu Alt Veri Şablonu Bulunamadı!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Eşik Şablonu Alt Veri Kaynağı Bulunamadı!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Eşik Şablonu içe aktarma sütunları, veritabanı şemasıyla eşleşmiyor"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "İçe Aktarıldı"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Eşik Şablonu ' %s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Güncellendi"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "İçe Aktar"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Eşik Şablonu ' %s' %s Başarısız!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Güncelle"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Eşik Şablonu verilerini içe aktarmaya çalışırken hatalar oluştu."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Eşik Şablonu İçe Aktarma verileri XML verisi olarak bulunamadı."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Eşik Şablonu içe aktarılırken Eşik Şablonu İçe Aktarma verileri doğru değildi."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Grafik ve Eşik oluşturmaya çalışırken Cihaz Kimliği ayarlanmadı"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Graph ve Threshold oluşturmaya çalışırken Eşik Şablonu Kimliği ayarlanmadı"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Graph ve Threshold oluşturmaya çalışırken Eşik Şablonu Kimliği ayarlanmadı"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Eşik Şablonu için Grafik Oluşturma başarısız oldu"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Aygıt Şablonu eşlemesi nedeniyle eşik değeri otomatik olarak oluşturuldu"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Izin reddedildi"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Kayıt güncellendi"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Bağlı Grafik Şablonu Öğesi '%d', '%d' Eşiğinde bulunamadı"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Bilinmeyen Eşik Türü!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "'Yüksek Uyarı Eşiği' veya 'Düşük Uyarı Eşiği' veya her ikisini de belirtmelisiniz!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "İmkansız eşikler: 'Düşük Eşik' e eşit veya daha küçük 'Yüksek Eşik'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "İmkansız eşikler: 'Düşük Uyarı Eşiğine' eşit veya daha küçük 'Yüksek Uyarı Eşiği'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "İmkansız eşik: 'Yüksek Uyarı Eşiği', 'Yüksek Alarm Eşiği'nden büyük!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "İmkansız eşik: 'Düşük Alarm Eşiği', 'Düşük Uyarı Eşiği'nden büyük!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Geçmişteki zaman başvurusu pozitif bir tamsayı değerine ayarlanmalıdır!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "'Temel Sapma YUKARI' veya 'Temel Sapma AŞAĞI' veya her ikisini de belirtmelisiniz!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "İmkansız eşik: 'Yüksek Uyarı Eşiği' 'Düşük Uyarı Eşiği'nden küçük"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Geçersiz eşik: Alarm Tetikleme Sayısı 1'den büyük veya 1'e eşit olmalıdır!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Geçersiz eşik: Alarm Tetikleme Sayısı, Tetikleme Sayısından küçük veya ona eşit ya da 1'e eşit olmalıdır!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Geçersiz eşik: Uyarı Tetikleme Sayısı 1'den büyük veya 1'e eşit olmalıdır!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "İmkansız eşik: Uyarı Tetikleme Sayısı, Tetikleme Sayısından küçük veya ona eşit olmalı ya da 1 olarak değerlendirilmelidir!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "İmkansız eşik: 'Düşük Uyarı Eşiği', 'Düşük Alarm Eşiği'nden küçük!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Eşiği Onayla"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Aşağıdaki Eşikleri Kabul Etmek için 'Devam Et'i tıklayın."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Eşik(leri) Onayla"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "İptal"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Devam et"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
