@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-02 23:13-0500\n"
+"POT-Creation-Date: 2026-12-03 20:44-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Kinyarwanda\n"
@@ -219,6 +219,12 @@ msgstr "Itangazo"
 msgid "Ok"
 msgstr "Emeza"
 
+#: includes/arrays.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Recovering"
+msgid "Recovered"
+msgstr "Kirimo gusubira mu buryo"
+
 #: includes/arrays.php
 msgid "Emergency"
 msgstr "Ibyihutirwa"
@@ -284,7 +290,7 @@ msgstr "Buri kwezi"
 msgid "%d Minute"
 msgstr "Umunota %d"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Iminota %d"
@@ -294,7 +300,7 @@ msgstr "Iminota %d"
 msgid "%d Hour"
 msgstr "Isaha %d"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Hours"
 msgstr "Amasaha %d"
@@ -548,6 +554,23 @@ msgstr "Ibice bya Swap:"
 #: includes/functions.php
 msgid "Pages:"
 msgstr "Impapuro:"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "%d Hour"
+msgid "1 Hour"
+msgstr "Isaha %d"
+
+#: includes/functions.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Amasegonda %d"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "< 1 Minute"
+msgid "1 Minute"
+msgstr "< Umunota 1"
 
 #: includes/functions.php
 msgid "Only logging, maint device"
@@ -1058,6 +1081,12 @@ msgstr "Icyo ari cyo cyose"
 msgid "Breached or Triggered"
 msgstr "Byarenze cyangwa Byakanguwe"
 
+#: includes/settings.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Breached or Triggered"
+msgid "Breached, Triggered or Recovered"
+msgstr "Byarenze cyangwa Byakanguwe"
+
 #: includes/settings.php notify_lists.php thold.php thold_graph.php
 msgid "Breached"
 msgstr "Byarenze"
@@ -1070,6 +1099,16 @@ msgstr "Byatewe imbarutso"
 #: thold_templates.php
 msgid "Enabled"
 msgstr "Byafunguwe"
+
+#: includes/settings.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Recent Time"
+msgstr "Igihe cy'igikorwa"
+
+#: includes/settings.php
+msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
+msgstr ""
 
 #: includes/settings.php
 msgid "Empty ifHighSpeed Default"
@@ -3191,6 +3230,10 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "Urwego ntarengwa ruzongera gutangira gutanga Impuruza."
 
 #: thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: thold_graph.php
 msgid "Threshold Status"
 msgstr "Imiterere y'Urwego ntarengwa"
 
@@ -3253,6 +3296,16 @@ msgstr "Amateka yo kwemeza"
 #: thold_graph.php
 msgid "No name set"
 msgstr "Nta zina ryashyizweho"
+
+#: thold_graph.php
+#, fuzzy, php-format
+#| msgid "Created graph: %s"
+msgid "Last Breach: %s"
+msgstr "Igishushanyo cyakozwe: %s"
+
+#: thold_graph.php
+msgid "No breach logged"
+msgstr ""
 
 #: thold_graph.php
 msgid "Hover over icons for help"
@@ -3632,11 +3685,6 @@ msgstr "Iminota %d, Amasegonda %d"
 #, php-format
 msgid "%d Seconds (Average)"
 msgstr "Amasegonda %d (Impuzandengo)"
-
-#: thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Amasegonda %d"
 
 #: thold_templates.php
 msgid "DS Name"
