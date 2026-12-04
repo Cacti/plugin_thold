@@ -106,8 +106,8 @@ msgstr "Phezulu"
 msgid "Unknown"
 msgstr "Akwaziwa"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Kukhutshaziwe"
 
@@ -119,7 +119,7 @@ msgstr "Akuqashwa"
 msgid "Notify - Alert"
 msgstr "Yazisa - Isexwayiso esiphuthumayo"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Isaziso"
 
@@ -135,7 +135,7 @@ msgstr "Isaziso-kuya-Kusexwayiso"
 msgid "Notify - Warning"
 msgstr "Yazisa - Isexwayiso"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Isexwayiso"
 
@@ -203,23 +203,23 @@ msgstr "Isibangeli Sesexwayiso"
 msgid "Alert-Warn"
 msgstr "Isaziso-Isexwayiso"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "Ukuqinisekisa"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Isexwayiso Sesisekelo"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Isaziso"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "Kulungile"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -571,6 +571,58 @@ msgstr "Imizuzwana engu-%d"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "Okuzenzakalelayo"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Konke"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Akukho"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Kwephuliwe noma Kucushiwe"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "Kwephuliwe"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Kuqalisiwe"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Kunikwe amandla"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Kukhutshaziwe Esifanekisweni"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Kukhutshaziwe Emkhawulweni"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ukuqinisekisa Kuyadingeka"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "Ngesimo"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Ububanzi Besikhathi Segrafu"
@@ -630,11 +682,6 @@ msgstr "Ama-Swap:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Amakhasi:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "Okuzenzakalelayo"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -901,27 +948,6 @@ msgstr "Isimo sesihlungi sokuphathwa koMkhawulo esizenzakalelayo."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Noma yikuphi"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Kwephuliwe noma Kucushiwe"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "Kwephuliwe"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Kuqalisiwe"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Kunikwe amandla"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1955,10 +1981,6 @@ msgstr "Sesha"
 msgid "Site"
 msgstr "Isayithi"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Akukho"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Isifanekiso Sedivayisi"
@@ -2032,11 +2054,6 @@ msgstr "Isifanekiso"
 #: notify_lists.php
 msgid "State"
 msgstr "Isifundazwe"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Konke"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2530,22 +2547,6 @@ msgstr "Buyela Kokuzenzakalelayo"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Ithempleyithi Yedatha"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Kukhutshaziwe Esifanekisweni"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Kukhutshaziwe Emkhawulweni"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ukuqinisekisa Kuyadingeka"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "Ngesimo"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
