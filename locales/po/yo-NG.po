@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Kíkùnà láti rí Ohun Àdàkọ Gíráfù '%d' tí ó sopọ̀ lórí Àlà '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Ìránṣẹ́ Ìtànijí Àlà"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Irú Àlà Àìmọ̀!"
 
