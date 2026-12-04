@@ -1434,6 +1434,10 @@ msgstr "Nema predložaka pragova povezanih s predloškom uređaja."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Nije stvoren nijedan prag. Ili već postoje, ili nije pronađeno nijedno odgovarajuće podudaranje."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Pristup odbijen"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1508,10 +1512,6 @@ msgstr "Stvaranje grafikona za predložak praga nije uspjelo"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Prag je automatski stvoren zbog mapiranja predloška uređaja"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Pristup odbijen"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Nema pragova"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Prag je izbrisan, nije moguće uređivanje!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Nemate ovlasti za izmjenu jednog ili više odabranih pragova"
 
 #: thold.php
 msgid "Graph Data"
