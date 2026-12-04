@@ -1436,6 +1436,10 @@ msgstr "डिवाइस के टेम्प्लेट से जुड�
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "कोई थ्रेशोल्ड नहीं बनाया गया। या तो वे पहले से मौजूद हैं, या कोई उपयुक्त मिलान नहीं मिला।"
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "अनुमति नहीं मिली"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "थ्रेशोल्ड टेम्पलेट के लिए �
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "डिवाइस टेम्पलेट मैपिंग के कारण थ्रेशोल्ड को स्वतः पूर्ण किया गया"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "अनुमति नहीं मिली"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "कोई थ्रेसहोल्ड नहीं"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "थ्रेशोल्ड हटा दिया गया है, संपादित नहीं किया जा सकता!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "आप चयनित थ्रेसहोल्ड में से एक या अधिक को संशोधित करने के लिए अधिकृत नहीं हैं"
 
 #: thold.php
 msgid "Graph Data"
