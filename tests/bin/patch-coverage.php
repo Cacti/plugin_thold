@@ -47,7 +47,12 @@ if (!is_readable($clover_path)) {
  * Line numbers each measured file changed, keyed by repository-relative path.
  *
  * Only added and modified lines count. Deletions have nothing left to cover,
- * and context lines were not part of this change.
+ * and context lines were not part of this change. Lines git reports as moved
+ * (--color-moved=blocks: a block of at least 20 alphanumeric characters that
+ * was removed elsewhere in the same diff) are not new code either, so a pure
+ * move between files, such as splitting includes/functions.php (#906), does
+ * not demand coverage for code that was already there; any line that is
+ * really new still counts.
  *
  * Paths stay repository-relative so the report can be produced in a container
  * and evaluated on the host, where the absolute paths differ.
@@ -57,7 +62,12 @@ if (!is_readable($clover_path)) {
  * @return array<string, array<int, bool>>
  */
 function changed_lines($base_ref) {
-	$command = 'git diff --no-ext-diff --unified=0 --no-color --diff-filter=AM ' . escapeshellarg($base_ref) . '...HEAD -- "*.php"';
+	// Fixed colours so added lines can be told apart from moved ones whatever the user's git config
+	$colors = '-c color.diff.new=green -c color.diff.newMoved=yellow -c color.diff.newMovedAlternative=yellow'
+		. ' -c color.diff.old=red -c color.diff.oldMoved=magenta -c color.diff.oldMovedAlternative=magenta -c diff.colorMoved=false';
+
+	$command = 'git ' . $colors . ' diff --no-ext-diff --unified=0 --color=always --color-moved=blocks --ws-error-highlight=none '
+		. escapeshellarg($base_ref) . '...HEAD -- "*.php"';
 	$output  = [];
 	$status  = 0;
 
@@ -69,31 +79,32 @@ function changed_lines($base_ref) {
 		exit(2);
 	}
 
-	$diff = implode("\n", $output);
-
 	$changed = [];
 	$file    = null;
+	$number  = 0;
 
-	foreach (explode("\n", $diff) as $line) {
-		if (strncmp($line, '+++ b/', 6) === 0) {
-			$file           = substr($line, 6);
+	foreach ($output as $raw) {
+		$line = preg_replace('/\e\[[0-9;]*m/', '', $raw);
 
-			if (strncmp($file, 'tests/', 6) === 0) {
+		if (strncmp($line, '+++ ', 4) === 0) {
+			$file = strncmp($line, '+++ b/', 6) === 0 ? substr($line, 6) : null;
+
+			if ($file !== null && strncmp($file, 'tests/', 6) === 0) {
 				$file = null;
-
-				continue;
 			}
 
-			$changed[$file] = [];
-		} elseif (strncmp($line, '@@', 2) === 0 && $file !== null) {
-			if (preg_match('/\+(\d+)(?:,(\d+))?/', $line, $match)) {
-				$start = (int) $match[1];
-				$count = isset($match[2]) ? (int) $match[2] : 1;
-
-				for ($i = 0; $i < $count; $i++) {
-					$changed[$file][$start + $i] = true;
-				}
+			if ($file !== null) {
+				$changed[$file] = [];
 			}
+		} elseif (strncmp($line, '@@', 2) === 0) {
+			$number = preg_match('/\+(\d+)/', $line, $match) ? (int) $match[1] : 0;
+		} elseif ($file !== null && strncmp($line, '+', 1) === 0) {
+			// yellow (33) is the newMoved colour set above
+			if (strncmp($raw, "\e[33m", 5) !== 0) {
+				$changed[$file][$number] = true;
+			}
+
+			$number++;
 		}
 	}
 

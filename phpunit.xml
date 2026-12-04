@@ -33,8 +33,20 @@
 	<source>
 		<include>
 			<file>includes/arrays.php</file>
+			<file>includes/baseline.php</file>
+			<file>includes/constants.php</file>
+			<file>includes/display.php</file>
+			<file>includes/evaluate.php</file>
+			<file>includes/expression.php</file>
 			<file>includes/functions.php</file>
+			<file>includes/logging.php</file>
+			<file>includes/notify.php</file>
+			<file>includes/notify_queue.php</file>
 			<file>includes/polling.php</file>
+			<file>includes/queries.php</file>
+			<file>includes/sampling.php</file>
+			<file>includes/templates.php</file>
+			<file>includes/threshold_api.php</file>
 			<file>setup.php</file>
 
 		</include>

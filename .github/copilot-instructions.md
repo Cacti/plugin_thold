@@ -28,7 +28,7 @@ When generating code for this repository:
 ```
 thold/                                      # Repository root (install to plugins/thold/ in Cacti)
 ├── cli/                                    # Non-polling CLI tools: thresholds.php, import.php, apply_realms.php, upgrade.php, upgrade_legacy.php
-├── includes/                               # functions.php (core logic), webapi.php (web API), polling.php (poller hooks), settings.php (config UI), tab.php
+├── includes/                               # functions.php (loads the function library, split by function: evaluate, expression, sampling, baseline, notify, notify_queue, queries, display, logging, templates, threshold_api, constants), webapi.php (web API), polling.php (poller hooks), settings.php (config UI), tab.php
 ├── service/                                # systemd unit for thold_daemon
 ├── tests/                                  # Test suite (phpunit.xml)
 ├── css/                                    # CSS theme overlays
@@ -105,7 +105,7 @@ Use `__('String', 'thold')` for all user-facing strings to support international
 1. **Data Collection**: Cacti poller collects data.
 2. **Interception**: `thold_poller_output()` (in `includes/polling.php`) receives the data.
 3. **Processing**: Standard mode processes immediately within the poller hook; Daemon mode queues data for `thold_daemon.php` to process asynchronously.
-4. **Alerting**: If a threshold is breached, `includes/functions.php` handles notification dispatch.
+4. **Alerting**: If a threshold is breached, `thold_check_threshold()` (`includes/evaluate.php`) decides the transition and `includes/notify.php` / `includes/notify_queue.php` dispatch the notification.
 
 ### Plugin Hooks
 Register hooks in `setup.php` (see the full list of ~30 hooks covering device/graph/data-source actions, poller integration, and template change events); keep new hooks registered the same way via `api_plugin_register_hook($plugin, 'hook_name', 'callback', 'file.php')`.
