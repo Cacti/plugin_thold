@@ -307,6 +307,12 @@ function thold_upgrade_database($force = false) {
 			'default' => '0']);
 	}
 
+	// The Recovered status and the severity sort look up a threshold's recent
+	// restoral rows; without this key each lookup reads every log row of the threshold
+	if (!db_index_exists('plugin_thold_log', 'threshold_status_time')) {
+		db_add_index('plugin_thold_log', 'INDEX', 'threshold_status_time', ['threshold_id', 'status', 'time']);
+	}
+
 	if (cacti_version_compare($oldv, '1.8', '<')) {
 		db_execute('INSERT INTO plugin_thold_host (host_id, thold_template_id)
 			SELECT h.id, ptht.thold_template_id
@@ -877,6 +883,7 @@ function thold_setup_database() {
 	$data['keys'][]    = ['name' => 'host_id', 'columns' => 'host_id'];
 	$data['keys'][]    = ['name' => 'local_graph_id', 'columns' => 'local_graph_id'];
 	$data['keys'][]    = ['name' => 'threshold_id', 'columns' => 'threshold_id'];
+	$data['keys'][]    = ['name' => 'threshold_status_time', 'columns' => 'threshold_id`, `status`, `time'];
 	$data['keys'][]    = ['name' => 'status', 'columns' => 'status'];
 	$data['keys'][]    = ['name' => 'type', 'columns' => 'type'];
 	$data['type']      = 'InnoDB';
