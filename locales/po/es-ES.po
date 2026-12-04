@@ -107,8 +107,8 @@ msgstr "Arriba"
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Deshabilitado"
 
@@ -120,7 +120,7 @@ msgstr "No monitorizado"
 msgid "Notify - Alert"
 msgstr "Notificar - Alertar"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Alerta"
 
@@ -136,7 +136,7 @@ msgstr "Alerta-Aviso"
 msgid "Notify - Warning"
 msgstr "Notificar - Advertencia"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Advertencia"
 
@@ -204,23 +204,23 @@ msgstr "Advertir Disparo"
 msgid "Alert-Warn"
 msgstr "Alerta-Aviso"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "Reconocimientos"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Alerta base"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Aviso"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "Ok"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d Segundos"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "Predeterminado"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Todos"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Ninguno"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Advertir Disparo"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "Quebrantado"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Disparado"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Habilitado"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Deshabilitado en la plantilla"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Desactivar umbral"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ack Requerido"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "Por estado"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Intervalo de tiempo del gráfico"
@@ -631,11 +683,6 @@ msgstr "Intercambios:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Páginas:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "Predeterminado"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "Estado predeterminado del filtro de gestión de umbrales."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Cualquiera"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Advertir Disparo"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "Quebrantado"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Disparado"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Habilitado"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "Buscar"
 msgid "Site"
 msgstr "Sitio"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Ninguno"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Plantilla de dispositivo"
@@ -2033,11 +2055,6 @@ msgstr "Plantilla"
 #: notify_lists.php
 msgid "State"
 msgstr "Estado"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Todos"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2531,22 +2548,6 @@ msgstr "Volver a Predeterminados"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Plantilla de datos"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Deshabilitado en la plantilla"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Desactivar umbral"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ack Requerido"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "Por estado"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
