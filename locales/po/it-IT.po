@@ -1436,6 +1436,10 @@ msgstr "No Thresholds Template associato al Template del dispositivo."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "No Threshold(s) Created.  O esistono già, o non sono state trovate combinazioni corrispondenti."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Permesso Negato"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "La creazione del grafico non è riuscita per il modello di soglia"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "La soglia è stata creata automaticamente grazie alla mappatura Device Template"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Permesso Negato"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Nessuna soglia"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Soglia eliminata, impossibile modificare!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Non si è autorizzati a modificare una o più delle Soglie selezionate"
 
 #: thold.php
 msgid "Graph Data"
