@@ -165,3 +165,9 @@ it('does not use create_function() (removed in PHP 8.0)', function () use ($file
         }
 });
 
+
+it('does not use the E_STRICT constant (deprecated in PHP 8.4)', function () use ($files) {
+	$users = array_filter($files, fn ($file) => preg_match('/\bE_STRICT\b/', plugin_test_read_source_file($file)) === 1);
+
+	expect(array_values($users))->toBe([]);
+});
