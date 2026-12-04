@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Das verknüpfte Diagrammvorlagenelement'%d' konnte bei Schwellenwert'%d' nicht gefunden werden"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Schwellenwert-Warnmeldung"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Unbekannter Schwellenwerttyp!"
 
