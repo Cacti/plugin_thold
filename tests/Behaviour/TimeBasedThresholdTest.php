@@ -268,6 +268,18 @@ describe('Feature: a Time Based threshold restores when the reading returns insi
 			->and(bdd_time_logged('description'))->toBe(['NORMAL: CPU utilisation restored to Normal Threshold with value 50.00']);
 	});
 
+	test('a warning restores to the warning recipients once its count reaches the warning trigger exactly', function ($warnings, $mails) {
+		// Given an alerting threshold with a warning address, a warning trigger of three, an alert trigger of five and this many warning breaches
+		$outcome = bdd_time(['lastread' => 50, 'thold_alert' => STAT_HI, 'time_fail_trigger' => 5, 'time_warning_fail_trigger' => 3, 'notify_warning_extra' => 'noc@example.org'], 0, $warnings)->poll();
+
+		// Then only a count that reached the trigger mails the restoral to the warning address
+		expect($outcome->mailCount())->toBe($mails)
+			->and($outcome->logStatuses())->toBe([ST_NOTIFYRS]);
+	})->with([
+		'a count equal to the trigger' => [3, 1],
+		'a count one short'            => [2, 0],
+	]);
+
 	test('an alert that reached its trigger restores to the alert recipients', function () {
 		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/944 includes/evaluate_time.php:439 the warning restoral branch is tested first and the warning count includes alert breaches, so an alert restoral goes to the warning list and the alert recipients never get the all-clear');
 

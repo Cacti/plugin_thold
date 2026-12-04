@@ -157,16 +157,20 @@ describe('Feature: a new breach waits for an operator when acknowledgment is req
 			->and($outcome->acknowledged())->toBeFalse();
 	});
 
-	test('a persistent acknowledgment keeps re-alerting until the operator acknowledges', function ($acknowledgment, $mail) {
-		// Given a persistent-acknowledgment threshold due a re-alert
-		$outcome = bdd_ack_poll(['persist_ack' => 'on', 'repeat_alert' => 2, 'thold_fail_count' => 1, 'thold_alert' => STAT_HI, 'acknowledgment' => $acknowledgment, 'lastread' => 95]);
+	test('a persistent acknowledgment never holds back a re-alert, whether or not the operator acknowledged', function () {
+		// Given a persistent-acknowledgment threshold due a re-alert, first still waiting and then already acknowledged
+		$mails = [];
 
-		// Then the re-alert is mailed whether or not it was acknowledged, because only reset acknowledgment suspends
-		expect($outcome->mailCount())->toBe($mail);
-	})->with([
-		'still waiting for the operator' => ['on', 1],
-		'already acknowledged'           => ['', 1],
-	]);
+		foreach (['on', ''] as $acknowledgment) {
+			CactiStubs::reset();
+
+			// When the re-alert poll runs
+			$mails[] = bdd_ack_poll(['persist_ack' => 'on', 'repeat_alert' => 2, 'thold_fail_count' => 1, 'thold_alert' => STAT_HI, 'acknowledgment' => $acknowledgment, 'lastread' => 95])->mailCount();
+		}
+
+		// Then both re-alerts are mailed, because only reset acknowledgment suspends them
+		expect($mails)->toBe([1, 1]);
+	});
 });
 
 describe('Feature: a restoral resets the acknowledgment only when the threshold says so', function () {

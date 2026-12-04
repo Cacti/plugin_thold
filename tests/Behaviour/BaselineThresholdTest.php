@@ -74,6 +74,26 @@ describe('Feature: a Baseline threshold derives its limits from the reference', 
 		'absolute from the floating average'       => [6, 'AVG', 90, 110],
 	]);
 
+	test('the reference window is a day long past two days of range, an hour long past two hours, and a single point otherwise', function ($range, $window) {
+		// Given a percent-of-consolidation baseline looking back over this range
+		bdd_baseline(['bl_type' => 1, 'bl_ref_time_range' => $range])->poll();
+
+		// When rrdtool is asked for the reference statistics
+		$graph = array_values(array_filter(CactiStubs::callsTo('rrdtool_execute'), function ($call) {
+			return strpos($call['sql'], 'graph x --start') === 0;
+		}));
+
+		preg_match('/--start (\d+) --end (\d+)/', $graph[0]['sql'], $times);
+
+		// Then the window between start and end has the expected length
+		expect((int) $times[2] - (int) $times[1])->toBe($window);
+	})->with([
+		'just over two days'  => [172801, 86400],
+		'exactly two days'    => [172800, 3600],
+		'just over two hours' => [7201, 3600],
+		'exactly two hours'   => [7200, 0],
+	]);
+
 	test('a deviation left empty leaves that side of the baseline open', function ($column, $other) {
 		// Given only one direction configured
 		$outcome = bdd_baseline([$column => ''])->poll();
