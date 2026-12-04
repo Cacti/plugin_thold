@@ -1435,6 +1435,10 @@ msgstr "Hakuna Violezo vya Vizingiti vinavyohusiana na Kiolezo cha Kifaa."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Hakuna Vizingiti Vilivyoundwa.  Ama tayari vipo, au hakuna vinavyolingana vilivyopatikana."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Ruhusa Imekataliwa"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Uundaji wa Grafu umeshindwa kwa Kiolezo cha Kizingiti"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Kizingiti Kiliundwa Kiotomatiki kutokana na uoanishaji wa Kiolezo cha Kifaa"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Ruhusa Imekataliwa"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Hakuna Vizingiti"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Kizingiti Kimefutwa, haiwezekani Kuhariri!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Huna idhini ya kurekebisha Kizingiti kimoja au zaidi kati ya vilivyochaguliwa"
 
 #: thold.php
 msgid "Graph Data"
