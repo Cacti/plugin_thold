@@ -24,7 +24,7 @@
  */
 final class UpgradeSchemaCacheTest extends TestCase {
 	/**
-	 * Declare the core schema helpers the upgrade calls. Each one records whether core's
+	 * Declare the core schema helpers the upgrade calls (tests/Fixtures/upgrade-schema-helpers.php). Each one records whether core's
 	 * schema cache was bypassed at the time, which is what decides whether it can be stale.
 	 *
 	 * @return void
@@ -32,13 +32,7 @@ final class UpgradeSchemaCacheTest extends TestCase {
 	private static function declareSchemaHelpers(): void {
 		$GLOBALS['schema_calls'] = [];
 
-		foreach (['api_plugin_db_table_create', 'api_plugin_db_add_column', 'db_add_column', 'db_add_index', 'api_plugin_upgrade_register'] as $name) {
-			function_exists($name) || eval('function ' . $name . '() { $GLOBALS["schema_calls"][] = ["' . $name . '", defined("IN_PLUGIN_INSTALL")]; return true; }');
-		}
-
-		foreach (['db_index_exists', 'db_table_exists'] as $name) {
-			function_exists($name) || eval('function ' . $name . '() { return true; }');
-		}
+		require_once dirname(__DIR__) . '/Fixtures/upgrade-schema-helpers.php';
 	}
 
 	/**
