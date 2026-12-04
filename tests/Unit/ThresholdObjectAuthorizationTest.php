@@ -194,6 +194,53 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
+	 * The saved host_id is derived from the authorized data source, not taken
+	 * from the request, so it always matches the device of the data the
+	 * threshold watches.
+	 *
+	 * @return void
+	 */
+	public function testHostIdIsDerivedFromTheDataSourceNotTheRequest(): void {
+		// Allowed to create on graph 2; the data source (local_data_id 2) lives
+		// on device 1, while the request carries host_id = 2.
+		CactiStubs::$allowedGraphs = [2];
+
+		CactiStubs::$requestVars = [
+			'id'                   => '0',
+			'host_id'              => '2',
+			'my_host_id'           => '2',
+			'local_data_id'        => '2',
+			'local_graph_id'       => '2',
+			'data_template_rrd_id' => '11',
+			'thold_type'           => '0',
+			'thold_hi'             => '90',
+			'thold_low'            => '10',
+			'name'                 => 'mismatched device',
+		];
+
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', [
+			['local_graph_id' => 2],
+		]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_local', 1);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 2);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
+			'data_template_id' => 2,
+			'data_source_name' => 'load_1min',
+		]);
+
+		$return_url = null;
+
+		$this->assertSame(1, save_thold($return_url), 'A legitimate create must still succeed.');
+
+		$saves = CactiStubs::callsTo('sql_save');
+
+		$this->assertCount(1, $saves);
+		$this->assertSame(1, (int) $saves[0]['params']['host_id'],
+			'host_id must come from the data source (device 1), not the request value.');
+	}
+
+	/**
 	 * An existing threshold is authorized by the graph it actually belongs to,
 	 * not by a graph id supplied in the request. Posting a forbidden
 	 * threshold's id with a graph the caller is allowed to see must not let

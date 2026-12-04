@@ -522,7 +522,27 @@ function save_thold(&$return_url = null) {
 			[$local_graph_id]);
 	}
 
-	$save['host_id']              = $device_id;
+	// Take the device from the checked data source (or its graph) rather than
+	// from the request: the threshold's host_id is the device used when alerts
+	// are evaluated and notifications and commands are built, so it must match
+	// the data the threshold watches.
+	$resolved_host_id = 0;
+
+	if (!empty($local_data_id)) {
+		$resolved_host_id = (int) db_fetch_cell_prepared('SELECT host_id
+			FROM data_local
+			WHERE id = ?',
+			[$local_data_id]);
+	}
+
+	if (empty($resolved_host_id) && !empty($local_graph_id)) {
+		$resolved_host_id = (int) db_fetch_cell_prepared('SELECT host_id
+			FROM graph_local
+			WHERE id = ?',
+			[$local_graph_id]);
+	}
+
+	$save['host_id']              = $resolved_host_id > 0 ? $resolved_host_id : $device_id;
 	$save['data_template_rrd_id'] = $data_template_rrd_id;
 	$save['local_data_id']        = $local_data_id;
 
