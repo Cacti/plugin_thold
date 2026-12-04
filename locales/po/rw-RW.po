@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Kubona Ikintu cy'Inyandikorugero y'Igishushanyo gihujwe '%d' ku Rwego ntarengwa '%d' byanze"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Ubutumwa bw'Imenyesha ry'Urwego ntarengwa"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Ubwoko bw'Urwego ntarengwa Butazwi!"
 
