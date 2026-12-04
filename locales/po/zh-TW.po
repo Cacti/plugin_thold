@@ -1436,6 +1436,10 @@ msgstr "沒有與設備模板關聯的閾值模板。"
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "沒有創建閾值。它們已經存在，或者找不到匹配的組合。"
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "存取被拒"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "閾值模板的圖表創建失敗"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "由於設備模板映射，閾值已自動處理"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "存取被拒"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2635,6 +2635,12 @@ msgstr "沒有門檻"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "閾值已刪除，無法編輯！"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "您無權修改所選的一個或多個閾值"
 
 #: thold.php
 msgid "Graph Data"
