@@ -1436,6 +1436,10 @@ msgstr "Plantillas sin umbrales asociadas a la plantilla del dispositivo."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "No se han creado umbrales.  O bien ya existen, o bien no se encontraron combinaciones coincidentes."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Permiso denegado"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "La Creación de Gráficos falló para la Plantilla de Umbral"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "El umbral fue autocreado debido a la asignación de plantillas de dispositivos"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Permiso denegado"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "No hay umbrales"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Umbral borrado, ¡no puede ser editado!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "No está autorizado a modificar uno o más de los Umbrales seleccionados"
 
 #: thold.php
 msgid "Graph Data"
