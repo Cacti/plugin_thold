@@ -107,8 +107,8 @@ msgstr "أعلى"
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "معطل"
 
@@ -120,7 +120,7 @@ msgstr "غير مراقب"
 msgid "Notify - Alert"
 msgstr "إخطار - تنبيه"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "إشعار"
 
@@ -136,7 +136,7 @@ msgstr "تنبيه2تحذير"
 msgid "Notify - Warning"
 msgstr "إخطار - تحذير"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "تحذير"
 
@@ -204,23 +204,23 @@ msgstr "تحذير الزناد"
 msgid "Alert-Warn"
 msgstr "تنبيه-تحذير"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "الشكر والتقدير"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "تنبيه خط الأساس"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "تنبيه"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "أوك"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d ثواني"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "الافتراضي"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "الكل"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "لا شيء"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "تم اختراقه أو تشغيله"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "تم تجاوزها"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "تم الإطلاق"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "مفعل"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "معطل في القالب"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "معطل عند العتبة"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "مطلوب"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "حسب الحالة"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "النطاق الزمني للرسم البياني"
@@ -631,11 +683,6 @@ msgstr "مقايضه:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "الصفحات:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "الافتراضي"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "حالة عامل تصفية إدارة العتبة الافتراضي�
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "الجميع"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "تم اختراقه أو تشغيله"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "تم تجاوزها"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "تم الإطلاق"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "مفعل"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "بحث"
 msgid "Site"
 msgstr "موضع، موقع، مقر"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "لا شيء"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "قالب الجهاز"
@@ -2033,11 +2055,6 @@ msgstr "قالب"
 #: notify_lists.php
 msgid "State"
 msgstr "الحالة"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "الكل"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2539,22 +2556,6 @@ msgstr "العودة إلى الإعدادات الافتراضية"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "قالب البيانات"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "معطل في القالب"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "معطل عند العتبة"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "مطلوب"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "حسب الحالة"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
