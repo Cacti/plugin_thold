@@ -107,8 +107,8 @@ msgstr "ჩართ"
 msgid "Unknown"
 msgstr "უცნობი"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "გათიშულია"
 
@@ -120,7 +120,7 @@ msgstr "მონიტორინგის გარეშე"
 msgid "Notify - Alert"
 msgstr "შეტყობინება - განგაში"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "განგაში"
 
@@ -136,7 +136,7 @@ msgstr "ყურადღება"
 msgid "Notify - Warning"
 msgstr "ცნობა - გაფრთხილება"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "გაფრთხილება"
 
@@ -204,23 +204,23 @@ msgstr "გაფრთხილების ტრიგერი"
 msgid "Alert-Warn"
 msgstr "განგაში-გაფრთხ"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "დადასტურება"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "საბაზისო ხაზის განგაში"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "ცნობა"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "კარგი"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d წამი"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "ნაგულისხმევი"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "ყველა"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "არცერთი"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "დარღვეულია თუ დატრიგერებული"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "დარღვეულია"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "დატრიგერებულია"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "ჩართულია"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "გათიშულია შაბლონზე"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "გამორთულია ზღვართან"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "დადასტურება აუცილებელია"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "სტატუსის მიხედვით"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "გრაფიკის ინტერვალი"
@@ -631,11 +683,6 @@ msgstr "გაცვლები:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "გვერდები:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "ნაგულისხმევი"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "ზღვრების მართვის ფილტრის ნ
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "ნებისმიერი"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "დარღვეულია თუ დატრიგერებული"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "დარღვეულია"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "დატრიგერებულია"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "ჩართულია"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "ძებნა"
 msgid "Site"
 msgstr "საიტი"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "არცერთი"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "მოწყობილობის შაბლონი"
@@ -2033,11 +2055,6 @@ msgstr "შაბლონი"
 #: notify_lists.php
 msgid "State"
 msgstr "მდგომარეობა"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "ყველა"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2531,22 +2548,6 @@ msgstr "დაბრუნება ნაგულისხმევზე"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "მონაცემების შაბლონი"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "გათიშულია შაბლონზე"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "გამორთულია ზღვართან"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "დადასტურება აუცილებელია"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "სტატუსის მიხედვით"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
