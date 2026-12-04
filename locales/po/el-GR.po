@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Greek <https://translate.cacti.net/projects/cacti/thold/el/>\n"
@@ -240,7 +240,7 @@ msgstr "Πληροφορίες"
 msgid "Debug"
 msgstr "Εντοπισμός σφαλμάτων"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Ποτέ"
 
@@ -289,7 +289,7 @@ msgstr "Κάθε Μήνα"
 msgid "%d Minute"
 msgstr "%d Λεπτό"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d λεπτά"
@@ -299,7 +299,7 @@ msgstr "%d λεπτά"
 msgid "%d Hour"
 msgstr "%d ώρα"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d ώρες"
@@ -513,343 +513,169 @@ msgstr "> %d συσκευές σε μία τοποθεσία"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% των συσκευών σε μια τοποθεσία"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Απόκλιση [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Απόλυτη τιμή [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Απόκλ. [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Απόλυτη τιμή [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1 λεπτό"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Δημιουργία"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Όρια"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Αρχείο Καταγραφής"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Κατάσταση συσκευής"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Ώρα:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Χρήστης:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Σύστημα:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Ανταλλαγές:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Σελίδες:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d δευτερόλεπτα"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Πρότυπο γραφήματος"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Η ώρα λήξης του γραφήματος θα οριστεί τη στιγμή της ενεργοποίησης.  Η ώρα έναρξης του γραφήματος θα είναι η ώρα λήξης μείον το χρονικό διάστημα του γραφήματος."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Επιλογές επιβεβαίωσης"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Υπάρχουν τρία επίπεδα επιβεβαίωσης που ελέγχουν τον τρόπο με τον οποίο πρέπει να ανταποκριθείτε σε μια κατάσταση παραβίασης του Threshold. Αυτοί είναι: <br><br><ul><li> <i>Κανένα Απαιτείται</i> - Όταν επιλέγετε αυτή την επιλογή, δεν απαιτείται επιβεβαίωση για παραβίαση ορίων. </li><li> <i>Επαναφορά επιβεβαίωσης</i> - Με αυτήν την επιλογή, μόλις αναγνωρίσετε το κατώφλι, δεν θα λαμβάνετε πλέον Ειδοποιήσεις ενώ παραβιάζεται. </li><li> <i>Διατήρηση της επιβεβαίωσης</i> - Με αυτήν την επιλογή, ακόμα και μετά την επαναφορά του κατώτατου ορίου στο φυσιολογικό, πρέπει να επιβεβαιώσετε το κατώφλι και να δώσετε ένα προαιρετικό μήνυμα χειριστή. </li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Δεν απαιτείται"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Ειδοποίηση με δυνατότητα αναστολής"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Διατηρήστε την επιβεβαίωση"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Κατώφλι CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Εφαρμόστε αυτό το CDEF πριν επιστρέψετε τα δεδομένα."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Μόνο καταγραφή, maint συσκευή"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Ώρα:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Χρήστης:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Σύστημα:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Ανταλλαγές:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Σελίδες:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Σύνδεση με γράφημα στο Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> Έχει εκδοθεί μια προειδοποίηση που απαιτεί την προσοχή σας. <br><br> <b>Συσκευή</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>Μήνυμα</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body> Έχει εκδοθεί μια προειδοποίηση που απαιτεί την προσοχή σας. <br><br> <b>Συσκευή</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>URL</b> : <URL><br> <b>Μήνυμα</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ένα κατώφλι επανήλθε σε κανονική κατάσταση. <br><br><strong>Συσκευή</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Μήνυμα</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Απόκλιση [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Απόλυτη τιμή [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Απόκλ. [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Απόλυτη τιμή [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Το αναγνωριστικό συσκευής δεν έχει οριστεί κατά την προσπάθεια δημιουργίας γραφήματος και κατωφλίου"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Το αναγνωριστικό προτύπου κατωφλίου δεν βρέθηκε κατά την προσπάθεια δημιουργίας γραφήματος και κατωφλίου"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Το αναγνωριστικό προτύπου ουράς δεν έχει οριστεί κατά την προσπάθεια δημιουργίας γραφήματος και κατωφλίου"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Η δημιουργία γραφήματος απέτυχε για το πρότυπο κατωφλίου"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Το όριο ήταν αυτόματη λόγω της χαρτογράφησης του προτύπου συσκευής"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Δεν επιτρέπεται η πρόσβαση"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Εγγραφή ενημερωμένη"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Αποτυχία εύρεσης συνδεδεμένου στοιχείου προτύπου γραφήματος '%d' στο όριο '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Δημιουργήθηκε όριο: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Άγνωστος τύπος ορίου!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Πρέπει να καθορίσετε είτε το 'Ανώτατο όριο ειδοποίησης' είτε το 'Κατώτατο όριο ειδοποίησης' είτε και τα δύο!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Αδύνατα κατώτατα όρια: \"Υψηλό όριο\" μικρότερο ή ίσο με το \"Χαμηλό όριο\"!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Αδύνατα κατώτατα όρια: «Όριο υψηλής προειδοποίησης» μικρότερο ή ίσο με το «χαμηλό όριο προειδοποίησης»!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Αδύνατο κατώφλι: Το 'Υψηλό όριο προειδοποίησης' είναι μεγαλύτερο από το 'Υψηλό όριο συναγερμού'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Αδύνατο κατώφλι: Το 'Χαμηλό όριο συναγερμού' είναι μεγαλύτερο από το 'Χαμηλό όριο προειδοποίησης'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Η χρονική αναφορά στο παρελθόν πρέπει να οριστεί σε θετική ακέραια τιμή!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Πρέπει να καθορίσετε είτε την \"Απόκλιση βασικής γραμμής UP\" είτε την \"Απόκλιση βασικής γραμμής κάτω\" ή και τα δύο!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Αδύνατο όριο: το 'Υψηλό όριο ειδοποίησης' είναι μικρότερο από το 'Χαμηλό όριο ειδοποίησης'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Αδύνατο όριο: Ο αριθμός ενεργοποίησης ειδοποίησης πρέπει να είναι μεγαλύτερος ή να είναι μεγαλύτερος ή να είναι ίσος με 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Αδύνατο όριο: Ο αριθμός ενεργοποίησης ειδοποίησης πρέπει να είναι μικρότερος ή ίσος με τον αριθμό ενεργοποίησης ή eval με 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Αδύνατο όριο: Ο αριθμός προειδοποιητικών σκανδάλων πρέπει να είναι μεγαλύτερος ή να είναι μεγαλύτερος ή να είναι ίσος με 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Αδύνατο κατώφλι: Ο μετρητής ενεργοποίησης προειδοποίησης πρέπει να είναι μικρότερος ή ίσος με τον μετρητή ενεργοποίησης ή να αποτιμάται σε 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Αδύνατο κατώφλι: Το 'Χαμηλό όριο προειδοποίησης' είναι μικρότερο από το 'Χαμηλό όριο συναγερμού'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Δεν υπάρχουν πρότυπα κατώτατων ορίων που σχετίζονται με το πρότυπο της συσκευής."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Δεν δημιουργήθηκαν κατώτατα όρια. Αυτά είτε υπάρχουν ήδη, είτε δεν βρέθηκαν συνδυασμοί που να ταιριάζουν."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Σφάλμα προγράμματος αλληλογραφίας: Δεν έχει οριστεί διεύθυνση <b>ΠΡΟΣ</b>!!<br>Εάν χρησιμοποιείτε τον σύνδεσμο <i>Δοκιμή αλληλογραφίας</i>, ορίστε τη ρύθμιση <b>Email ειδοποίησης</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Ολοκληρώθηκε"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Σε εκκρεμότητα"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Σφάλμα"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Μη Εφαρμόσιμο"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Επιτυχία"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Άγνωστο όριο"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να επιβεβαιώσετε τα παρακάτω όρια."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Αναγνώριση προτύπου"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Συνέχεια"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Το πρότυπο δεδομένων υποδείγματος κατωφλίου δεν βρέθηκε!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Πρότυπο κατώτατου ορίου προέλευσης δεδομένων δεν βρέθηκε!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Οι στήλες εισαγωγής προτύπου κατωφλίου δεν ταιριάζουν με το σχήμα βάσης δεδομένων"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Εισήχθει"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Πρότυπο καμπύλης ' %s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Ενημερώθηκε"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Εισαγωγή"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Πρότυπο καμπύλης ' %s' %s Αποτυχία!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Ενημέρωση"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Παρουσιάστηκαν σφάλματα κατά την προσπάθεια εισαγωγής δεδομένων προτύπου κατωφλίου."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Δεν διαπιστώθηκε ότι τα δεδομένα εισαγωγής του προτύπου κατωφλίου είναι δεδομένα XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Τα δεδομένα εισαγωγής του προτύπου κατωφλίου δεν ήταν σωστά κατά την εισαγωγή του προτύπου κατωφλίου."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Πρότυπο γραφήματος"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Η ώρα λήξης του γραφήματος θα οριστεί τη στιγμή της ενεργοποίησης.  Η ώρα έναρξης του γραφήματος θα είναι η ώρα λήξης μείον το χρονικό διάστημα του γραφήματος."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Επιλογές επιβεβαίωσης"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Υπάρχουν τρία επίπεδα επιβεβαίωσης που ελέγχουν τον τρόπο με τον οποίο πρέπει να ανταποκριθείτε σε μια κατάσταση παραβίασης του Threshold. Αυτοί είναι: <br><br><ul><li> <i>Κανένα Απαιτείται</i> - Όταν επιλέγετε αυτή την επιλογή, δεν απαιτείται επιβεβαίωση για παραβίαση ορίων. </li><li> <i>Επαναφορά επιβεβαίωσης</i> - Με αυτήν την επιλογή, μόλις αναγνωρίσετε το κατώφλι, δεν θα λαμβάνετε πλέον Ειδοποιήσεις ενώ παραβιάζεται. </li><li> <i>Διατήρηση της επιβεβαίωσης</i> - Με αυτήν την επιλογή, ακόμα και μετά την επαναφορά του κατώτατου ορίου στο φυσιολογικό, πρέπει να επιβεβαιώσετε το κατώφλι και να δώσετε ένα προαιρετικό μήνυμα χειριστή. </li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Δεν απαιτείται"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Ειδοποίηση με δυνατότητα αναστολής"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Διατηρήστε την επιβεβαίωση"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Κατώφλι CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Εφαρμόστε αυτό το CDEF πριν επιστρέψετε τα δεδομένα."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "Ένα κατώφλι επανήλθε σε κανονική κατάσ�
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Δεν υπάρχουν πρότυπα κατώτατων ορίων που σχετίζονται με το πρότυπο της συσκευής."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Δεν δημιουργήθηκαν κατώτατα όρια. Αυτά είτε υπάρχουν ήδη, είτε δεν βρέθηκαν συνδυασμοί που να ταιριάζουν."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Δημιουργήθηκε όριο: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Το πρότυπο δεδομένων υποδείγματος κατωφλίου δεν βρέθηκε!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Πρότυπο κατώτατου ορίου προέλευσης δεδομένων δεν βρέθηκε!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Οι στήλες εισαγωγής προτύπου κατωφλίου δεν ταιριάζουν με το σχήμα βάσης δεδομένων"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Εισήχθει"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Πρότυπο καμπύλης ' %s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Ενημερώθηκε"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Εισαγωγή"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Πρότυπο καμπύλης ' %s' %s Αποτυχία!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Ενημέρωση"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Παρουσιάστηκαν σφάλματα κατά την προσπάθεια εισαγωγής δεδομένων προτύπου κατωφλίου."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Δεν διαπιστώθηκε ότι τα δεδομένα εισαγωγής του προτύπου κατωφλίου είναι δεδομένα XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Τα δεδομένα εισαγωγής του προτύπου κατωφλίου δεν ήταν σωστά κατά την εισαγωγή του προτύπου κατωφλίου."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Το αναγνωριστικό συσκευής δεν έχει οριστεί κατά την προσπάθεια δημιουργίας γραφήματος και κατωφλίου"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Το αναγνωριστικό προτύπου κατωφλίου δεν βρέθηκε κατά την προσπάθεια δημιουργίας γραφήματος και κατωφλίου"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Το αναγνωριστικό προτύπου ουράς δεν έχει οριστεί κατά την προσπάθεια δημιουργίας γραφήματος και κατωφλίου"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Η δημιουργία γραφήματος απέτυχε για το πρότυπο κατωφλίου"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Το όριο ήταν αυτόματη λόγω της χαρτογράφησης του προτύπου συσκευής"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Δεν επιτρέπεται η πρόσβαση"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Εγγραφή ενημερωμένη"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Αποτυχία εύρεσης συνδεδεμένου στοιχείου προτύπου γραφήματος '%d' στο όριο '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Άγνωστος τύπος ορίου!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Πρέπει να καθορίσετε είτε το 'Ανώτατο όριο ειδοποίησης' είτε το 'Κατώτατο όριο ειδοποίησης' είτε και τα δύο!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Αδύνατα κατώτατα όρια: \"Υψηλό όριο\" μικρότερο ή ίσο με το \"Χαμηλό όριο\"!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Αδύνατα κατώτατα όρια: «Όριο υψηλής προειδοποίησης» μικρότερο ή ίσο με το «χαμηλό όριο προειδοποίησης»!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Αδύνατο κατώφλι: Το 'Υψηλό όριο προειδοποίησης' είναι μεγαλύτερο από το 'Υψηλό όριο συναγερμού'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Αδύνατο κατώφλι: Το 'Χαμηλό όριο συναγερμού' είναι μεγαλύτερο από το 'Χαμηλό όριο προειδοποίησης'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Η χρονική αναφορά στο παρελθόν πρέπει να οριστεί σε θετική ακέραια τιμή!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Πρέπει να καθορίσετε είτε την \"Απόκλιση βασικής γραμμής UP\" είτε την \"Απόκλιση βασικής γραμμής κάτω\" ή και τα δύο!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Αδύνατο όριο: το 'Υψηλό όριο ειδοποίησης' είναι μικρότερο από το 'Χαμηλό όριο ειδοποίησης'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Αδύνατο όριο: Ο αριθμός ενεργοποίησης ειδοποίησης πρέπει να είναι μεγαλύτερος ή να είναι μεγαλύτερος ή να είναι ίσος με 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Αδύνατο όριο: Ο αριθμός ενεργοποίησης ειδοποίησης πρέπει να είναι μικρότερος ή ίσος με τον αριθμό ενεργοποίησης ή eval με 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Αδύνατο όριο: Ο αριθμός προειδοποιητικών σκανδάλων πρέπει να είναι μεγαλύτερος ή να είναι μεγαλύτερος ή να είναι ίσος με 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Αδύνατο κατώφλι: Ο μετρητής ενεργοποίησης προειδοποίησης πρέπει να είναι μικρότερος ή ίσος με τον μετρητή ενεργοποίησης ή να αποτιμάται σε 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Αδύνατο κατώφλι: Το 'Χαμηλό όριο προειδοποίησης' είναι μικρότερο από το 'Χαμηλό όριο συναγερμού'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Άγνωστο όριο"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να επιβεβαιώσετε τα παρακάτω όρια."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Αναγνώριση προτύπου"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Συνέχεια"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
