@@ -125,7 +125,10 @@ def hrule_problems(command: str, alert_colour: str, warning_colour: str) -> list
 
 
 def choose_from_tag(tags: list[str], head_tags: list[str]) -> str | None:
-    """The newest release tag that is not the tree itself, so a release is upgraded from its predecessor."""
+    """The newest release tag that is not the tree itself, so a release is upgraded from its predecessor.
+
+    The caller passes only tags merged into the tree, so judging an older release never picks a newer one.
+    """
     def key(tag: str) -> tuple[int, ...]:
         return tuple(int(n) for n in tag[1:].split("."))
 
@@ -245,7 +248,7 @@ def main(argv: list[str]) -> int:
 
     if args.command == "from-tag":
         git = ["git", "-C", str(tree())]
-        tags = subprocess.run([*git, "tag", "--list", "v*"], capture_output=True, text=True, check=False).stdout.split()
+        tags = subprocess.run([*git, "tag", "--merged", "HEAD", "--list", "v*"], capture_output=True, text=True, check=False).stdout.split()
         head = subprocess.run([*git, "tag", "--points-at", "HEAD"], capture_output=True, text=True, check=False).stdout.split()
         chosen = os.environ.get("THOLD_GATE_FROM") or choose_from_tag(tags, head)
         if not chosen:
