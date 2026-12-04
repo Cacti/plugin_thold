@@ -1436,6 +1436,10 @@ msgstr "Aygıtın Şablonuyla İlişkili Eşik Yok Şablonları."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Eşik Oluşturulmadı. Ya zaten varlar ya da eşleşen bir kombinasyon bulunamadı."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Izin reddedildi"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "Eşik Şablonu için Grafik Oluşturma başarısız oldu"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Aygıt Şablonu eşlemesi nedeniyle eşik değeri otomatik olarak oluşturuldu"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Izin reddedildi"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Eşik Yok"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Eşik silindi, düzenlenemez!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Seçilen Eşiklerden birini veya birkaçını değiştirme yetkiniz yok"
 
 #: thold.php
 msgid "Graph Data"
