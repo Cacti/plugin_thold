@@ -724,6 +724,10 @@ function thold_rrd_graph_graph_options($g) {
 				case '2': // Percentage
 					if (isset($data_defs[$t['percent_ds']])) {
 						$is_time = ($t['thold_type'] == '2');
+
+						// the plotted series goes through its graph item's CDEF, so the rule must too (#580)
+						$item_rpn = thold_graph_item_cdef_rpn($t);
+
 						$hrule_specs = [
 							[
 								'color_id' => $t['thold_hrule_alert'],
@@ -756,7 +760,13 @@ function thold_rrd_graph_graph_options($g) {
 							foreach (['hi' => 'hi_fmt', 'low' => 'low_fmt'] as $bound => $fmt_key) {
 								if ($spec[$bound] != '') {
 									$cdef_name = 'th' . $thold_id . $spec['prefix'] . $bound;
-									$g['graph_defs'] .= 'CDEF:' . $cdef_name . '=' . $data_defs[$t['percent_ds']] . ',' . $spec[$bound] . ',100,/,* \\' . "\n";
+									$rule_rpn  = $data_defs[$t['percent_ds']] . ',' . $spec[$bound] . ',100,/,*';
+
+									if ($item_rpn != '') {
+										$rule_rpn = str_replace('CURRENT_DATA_SOURCE', $rule_rpn, $item_rpn);
+									}
+
+									$g['graph_defs'] .= 'CDEF:' . $cdef_name . '=' . $rule_rpn . ' \\' . "\n";
 									$txt_graph_items .= 'LINE1:' . $cdef_name . '#' . $color . ':' . thold_prep_rrd_string($spec[$fmt_key]($t['name_cache'], number_format_i18n($spec[$bound]))) . $skipscale . ' \\' . "\n";
 									$thold_id++;
 								}

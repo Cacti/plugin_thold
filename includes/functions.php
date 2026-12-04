@@ -6370,6 +6370,60 @@ function ack_logging($thold_id, $desc = '') {
 }
 
 /**
+ * thold_graph_item_cdef_rpn - returns the CDEF of the graph item that draws the threshold's data
+ * source as an rrdtool RPN template, with CURRENT_DATA_SOURCE left in place for the caller to
+ * substitute. Only CDEFs built from CURRENT_DATA_SOURCE, numeric constants and the arithmetic
+ * operators can be expressed this way; anything else (functions, other special data sources,
+ * |query_*| values, nested CDEFs) yields '' so the caller draws the untransformed value.
+ *
+ * @param array $thold_data The threshold row (local_graph_id, data_template_rrd_id).
+ *
+ * @return string The RPN template, or '' when no translatable CDEF applies.
+ */
+function thold_graph_item_cdef_rpn($thold_data) {
+	$cdef_id = db_fetch_cell_prepared('SELECT MAX(cdef_id)
+		FROM graph_templates_item AS gti
+		INNER JOIN data_template_rrd AS dtr
+		ON gti.task_item_id = dtr.id
+		WHERE gti.local_graph_id = ?
+		AND dtr.id = ?
+		AND gti.graph_type_id IN (4, 5, 6, 7, 8, 20)',
+		[$thold_data['local_graph_id'], $thold_data['data_template_rrd_id']]);
+
+	if (empty($cdef_id)) {
+		return '';
+	}
+
+	$items = db_fetch_assoc_prepared('SELECT type, value
+		FROM cdef_items
+		WHERE cdef_id = ?
+		ORDER BY sequence',
+		[$cdef_id]);
+
+	// Cacti's cdef_operators codes
+	$operators = [1 => '+', 2 => '-', 3 => '*', 4 => '/', 5 => '%'];
+	$rpn       = [];
+	$current   = false;
+
+	foreach ($items as $item) {
+		if ($item['type'] == 4 && $item['value'] == 'CURRENT_DATA_SOURCE') {
+			$rpn[]   = 'CURRENT_DATA_SOURCE';
+			$current = true;
+		} elseif ($item['type'] == 6 && is_numeric($item['value'])) {
+			$rpn[] = $item['value'];
+		} elseif ($item['type'] == 2 && isset($operators[$item['value']])) {
+			$rpn[] = $operators[$item['value']];
+		} else {
+			cacti_log('NOTE: CDEF ID ' . $cdef_id . ' cannot be applied to the percentage HRULE of TH[' . $thold_data['id'] . ']; drawing it unscaled', false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
+
+			return '';
+		}
+	}
+
+	return $current ? implode(',', $rpn) : '';
+}
+
+/**
  * thold_cdef_get_usable - finds the cdef ids that include a `CURRENT_DATA_SOURCE` item, i.e. the
  * CDEFs usable for threshold value transformation.
  *
