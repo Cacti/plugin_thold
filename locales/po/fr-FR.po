@@ -1436,6 +1436,10 @@ msgstr "Aucun modèle de seuil associé au modèle du dispositif."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Aucun(s) seuil(s) créé(s).  Soit ils existent déjà, soit on n'a pas trouvé de combinaisons correspondantes."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Permission refusée"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "La création du graphique a échoué pour le modèle de seuil"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Le seuil a été créé automatiquement en raison du mappage des modèles de dispositifs"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Permission refusée"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Aucun seuil"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Seuil supprimé, modification impossible !"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Vous n'êtes pas autorisé à modifier un ou plusieurs des Seuils sélectionnés"
 
 #: thold.php
 msgid "Graph Data"
