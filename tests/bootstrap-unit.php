@@ -78,6 +78,11 @@ if (!defined('GT_LAST_DAY')) {
 	define('GT_LAST_DAY', 7);
 }
 
+// Cacti's include/global_constants.php
+if (!defined('SNMPAGENT_EVENT_SEVERITY_MEDIUM')) {
+	define('SNMPAGENT_EVENT_SEVERITY_MEDIUM', 2);
+}
+
 foreach (['MESSAGE_LEVEL_NONE' => 0, 'MESSAGE_LEVEL_INFO' => 1, 'MESSAGE_LEVEL_WARN' => 2, 'MESSAGE_LEVEL_ERROR' => 3] as $name => $value) {
 	if (!defined($name)) {
 		define($name, $value);
@@ -441,6 +446,8 @@ if (!function_exists('cacti_escapeshellarg')) {
 
 if (!function_exists('api_plugin_hook_function')) {
 	function api_plugin_hook_function($name, $data = '') {
+		CactiStubs::record('api_plugin_hook_function', $name, is_array($data) ? $data : []);
+
 		return $data;
 	}
 }
@@ -599,6 +606,22 @@ if (!function_exists('cacti_snmp_send')) {
 	}
 }
 
+// Cacti's lib/snmpagent.php; records the varbinds thold_snmptrap() sends.
+if (!function_exists('snmpagent_notification')) {
+	/**
+	 * @param string                    $notification
+	 * @param string                    $mib
+	 * @param array<string, mixed>      $varbinds
+	 * @param int                       $severity
+	 * @param array<string, mixed>|bool $overwrite
+	 *
+	 * @return void
+	 */
+	function snmpagent_notification($notification, $mib, $varbinds, $severity = SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite = false) {
+		CactiStubs::record('snmpagent_notification', $notification, $varbinds);
+	}
+}
+
 if (!function_exists('debounce_run_notification')) {
 	function debounce_run_notification($id, $frequency = 60, ...$args) {
 		CactiStubs::record('debounce_run_notification', (string) $id);
@@ -743,7 +766,9 @@ if (!function_exists('get_timeinstate')) {
 }
 
 if (!function_exists('get_daysfromtime')) {
-	function get_daysfromtime($timestamp) {
+	// Same parameters as the core function ($format 0 is DAYS_FORMAT_SHORT);
+	// notify_queue.php passes four of them.
+	function get_daysfromtime($time, $secs = false, $pad = '', $format = 0, $all = false) {
 		return CactiStubs::nextReturn('get_daysfromtime', '1 day');
 	}
 }

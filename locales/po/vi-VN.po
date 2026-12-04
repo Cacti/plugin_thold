@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:03-0500\n"
+"POT-Creation-Date: 2026-12-03 22:56-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/thold/vi/>\n"
@@ -107,8 +107,8 @@ msgstr "Lên trên"
 msgid "Unknown"
 msgstr "Không xác định"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Vô hiệu hóa"
 
@@ -120,7 +120,7 @@ msgstr "Không được theo dõi"
 msgid "Notify - Alert"
 msgstr "Thông báo - Thông báo"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Cảnh báo"
 
@@ -136,7 +136,7 @@ msgstr "Cảnh báo"
 msgid "Notify - Warning"
 msgstr "Thông báo - Cảnh báo"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Cảnh báo"
 
@@ -204,23 +204,23 @@ msgstr "Kích hoạt cảnh báo"
 msgid "Alert-Warn"
 msgstr "Cảnh báo"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "Lời xác nhận"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Thông báo cơ bản"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Thông báo"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "Đồng ý"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d Giây"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "Mặc định"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Tất cả"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Không"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Kích hoạt cảnh báo"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "Vi phạm ngưỡng"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Đã kích hoạt"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Bật"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Đã vô hiệu hóa ở cấp mẫu"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Vô hiệu hóa Ngưỡng"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Yêu cầu Ack"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "Theo trạng thái"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Biểu đồ thời gian"
@@ -631,11 +683,6 @@ msgstr "Hoán đổi:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Trang:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "Mặc định"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "Trạng thái bộ lọc quản lý Ngưỡng mặc định."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Bất kỳ"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Kích hoạt cảnh báo"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "Vi phạm ngưỡng"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Đã kích hoạt"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Bật"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "Tìm kiếm"
 msgid "Site"
 msgstr "Trang"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Không"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Mẫu thiết bị"
@@ -2033,11 +2055,6 @@ msgstr "Mẫu"
 #: notify_lists.php
 msgid "State"
 msgstr "Tỉnh"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Tất cả"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2529,22 +2546,6 @@ msgstr "Quay trở lại mặc định"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Mẫu dữ liệu"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Đã vô hiệu hóa ở cấp mẫu"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Vô hiệu hóa Ngưỡng"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Yêu cầu Ack"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "Theo trạng thái"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."

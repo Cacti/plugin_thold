@@ -1,0 +1,45 @@
+<form id='form_notify' action='notify_queue.php'>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='filter'>Search</label>
+					</td>
+					<td>
+						<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='q&lt;&gt;&amp;'>
+					</td>
+					<td>
+						<label for='topic'>Topic</label>
+					</td>
+					<td>
+						<select id='topic'>
+							<option value='-1'>All</option>
+							<option value='thold_mail' selected>Mail &lt;T&gt;</option><option value='thold_cmd'>Cmd</option>						</select>
+					</td>
+					<td>
+						<label for='processed'>Processed</label>
+					</td>
+					<td>
+						<select id='processed'>
+							<option value='-1'>All</option>
+							<option value='0'>No</option>
+							<option value='1' selected>Yes</option>
+						</select>
+					</td>
+					<td>
+						<label for='rows'>Rows</label>
+					</td>
+					<td>
+						<select id='rows'>
+							<option value='-1'>Default</option>
+							<option value='-1'>All</option><option value='10'>10</option><option value='30' selected>30</option><option value='40'>A&amp;B &lt;40&gt;</option>						</select>
+					</td>
+					<td>
+						<span>
+							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='Go' title='Set/Refresh Filters'>
+							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='Clear' title='Clear Filters'>
+														<input type='button' class='ui-button ui-corner-all ui-widget' id='resume' value='Resume' title='Resume Notification Processing'>							<input type='button' class='ui-button ui-corner-all ui-widget' id='purge' value='Purge' title='Purge Notification Queue'>
+						</span>
+					</td>
+				</tr>
+			</table>
+			</form>

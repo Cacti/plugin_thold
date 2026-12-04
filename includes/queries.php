@@ -92,23 +92,22 @@ function thold_template_avail_devices($thold_template_id = 0) {
 }
 
 /**
- * get_allowed_thresholds - fetches the thresholds a user is permitted to see, applying graph
- * authentication policy filtering and optional caller-supplied WHERE/ORDER BY/LIMIT clauses.
+ * thold_allowed_sql_clauses - builds the WHERE, ORDER BY and LIMIT clauses shared by
+ * get_allowed_thresholds() and get_allowed_threshold_logs(), binding the graph id and applying
+ * the graph authentication policy of the resolved user.
  *
  * @param string $sql_where Additional SQL WHERE conditions (without the WHERE keyword).
  * @param string $order_by SQL ORDER BY expression (without the ORDER BY keyword).
  * @param string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
- * @param int &$total_rows Set to the total matching row count (ignoring $sql_limit).
  * @param int $user_id The user id to check permissions for; 0 uses the session user, -1 skips
  *   authentication entirely.
- * @param int $graph_id Optional graph id to restrict results to a single graph.
+ * @param int $graph_id Graph id to restrict results to a single graph, or 0.
  * @param array $sql_params Bound parameters for any placeholders already present in $sql_where.
  *
- * @return array The matching thold_data rows, joined with template/graph/host/data-source info.
+ * @return array|false The WHERE clause, ORDER BY clause, LIMIT clause, bound parameters and
+ *   resolved user id, or false when authentication is on and no user could be resolved.
  */
-function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_limit = '', &$total_rows = 0, $user_id = 0, $graph_id = 0, $sql_params = []) {
-	$graph_id = (int) $graph_id;
-
+function thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, $graph_id, $sql_params) {
 	if ($sql_limit != '') {
 		$sql_limit = "LIMIT $sql_limit";
 	}
@@ -138,7 +137,7 @@ function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_lim
 		if (isset($_SESSION['sess_user_id'])) {
 			$user_id = $_SESSION['sess_user_id'];
 		} else {
-			return [];
+			return false;
 		}
 	}
 
@@ -154,6 +153,34 @@ function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_lim
 	if (!$simple_perms && $auth_method != 0) {
 		$sql_where = get_policy_where($graph_auth_method, $policies, $sql_where);
 	}
+
+	return [$sql_where, $order_by, $sql_limit, $params, $user_id];
+}
+
+/**
+ * get_allowed_thresholds - fetches the thresholds a user is permitted to see, applying graph
+ * authentication policy filtering and optional caller-supplied WHERE/ORDER BY/LIMIT clauses.
+ *
+ * @param string $sql_where Additional SQL WHERE conditions (without the WHERE keyword).
+ * @param string $order_by SQL ORDER BY expression (without the ORDER BY keyword).
+ * @param string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
+ * @param int &$total_rows Set to the total matching row count (ignoring $sql_limit).
+ * @param int $user_id The user id to check permissions for; 0 uses the session user, -1 skips
+ *   authentication entirely.
+ * @param int $graph_id Optional graph id to restrict results to a single graph.
+ * @param array $sql_params Bound parameters for any placeholders already present in $sql_where.
+ *
+ * @return array The matching thold_data rows, joined with template/graph/host/data-source info.
+ */
+function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_limit = '', &$total_rows = 0, $user_id = 0, $graph_id = 0, $sql_params = []) {
+	$graph_id = (int) $graph_id;
+	$clauses  = thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, $graph_id, $sql_params);
+
+	if ($clauses === false) {
+		return [];
+	}
+
+	[$sql_where, $order_by, $sql_limit, $params, $user_id] = $clauses;
 
 	$tholds_sql = ("SELECT
 		td.*, dtd.rrd_step, tt.name AS template_name, dtr.data_source_name AS data_source,
@@ -221,52 +248,13 @@ function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_lim
  */
 function get_allowed_threshold_logs($sql_where = '', $order_by = 'td.name', $sql_limit = '', &$total_rows = 0, $user_id = 0, $graph_id = 0, $sql_params = []) {
 	$graph_id = (int) $graph_id;
+	$clauses  = thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, $graph_id, $sql_params);
 
-	if ($sql_limit != '') {
-		$sql_limit = "LIMIT $sql_limit";
+	if ($clauses === false) {
+		return [];
 	}
 
-	if ($order_by != '') {
-		$order_by = "ORDER BY $order_by";
-	}
-
-	$params = $sql_params;
-
-	if ($graph_id > 0) {
-		$sql_where .= (strlen($sql_where) ? ' AND ' : ' ') . ' gl.id = ?';
-		$params[]   = $graph_id;
-	}
-
-	if (strlen($sql_where)) {
-		$sql_where = "WHERE $sql_where";
-	}
-
-	if ($user_id == -1) {
-		$auth_method = 0;
-	} else {
-		$auth_method = read_config_option('auth_method');
-	}
-
-	if ($auth_method > 0 && $user_id == 0) {
-		if (isset($_SESSION['sess_user_id'])) {
-			$user_id = $_SESSION['sess_user_id'];
-		} else {
-			return [];
-		}
-	}
-
-	// see if permissions are simple
-	$simple_perms = get_simple_graph_perms($user_id);
-
-	// in case we need to review get the graph_auth_method
-	$graph_auth_method = read_config_option('graph_auth_method');
-
-	// get policies for all groups and user
-	$policies = get_policies($user_id);
-
-	if (!$simple_perms && $auth_method != 0) {
-		$sql_where = get_policy_where($graph_auth_method, $policies, $sql_where);
-	}
+	[$sql_where, $order_by, $sql_limit, $params, $user_id] = $clauses;
 
 	$tholds = db_fetch_assoc_prepared("SELECT
 		tl.`id`, tl.`time`, tl.`host_id`, tl.`local_graph_id`, tl.`threshold_id`,

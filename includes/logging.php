@@ -250,73 +250,29 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 		$user = 'unknown';
 	}
 
+	$threshold_actions = [
+		'acknowledge_threshold' => 'Acknowledged',
+		'enabled_threshold'     => 'Enabled',
+		'disabled_threshold'    => 'Disabled',
+		'reapply_name'          => 'Reapply Suggested Name',
+		'auto_created'          => 'Auto-created',
+		'created'               => 'Created',
+		'deleted'               => 'Deleted'
+	];
+
 	switch ($changed) {
 		case 'acknowledge_threshold':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
-
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Acknowledged by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
-
-			break;
 		case 'enabled_threshold':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
-
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Enabled by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
-
-			break;
 		case 'disabled_threshold':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
-
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Disabled by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
-
-			break;
 		case 'reapply_name':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
+		case 'auto_created':
+		case 'created':
+		case 'deleted':
+			$desc = plugin_thold_log_threshold_desc($id, "Threshold {$threshold_actions[$changed]} by User[$user] TH[$id]");
 
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Reapply Suggested Name by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
+			if ($changed == 'deleted' && cacti_sizeof($message)) {
+				$desc .= ' Note[' . implode(', ', $message) . ']';
+			}
 
 			break;
 		case 'enabled_host':
@@ -335,61 +291,6 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 				[$id]);
 
 			$desc = "Device Disabled by User[$user] Device[$id]";
-
-			break;
-		case 'auto_created':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
-
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Auto-created by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
-
-			break;
-		case 'created':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
-
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Created by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
-
-			break;
-		case 'deleted':
-			$thold = db_fetch_row_prepared('SELECT *
-			FROM thold_data
-			WHERE id = ?',
-				[$id]);
-
-			$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-				[$thold['data_template_id']]);
-
-			$desc  = "Threshold Deleted by User[$user] TH[$id]";
-
-			$desc .= ' DataTemplate[' . $tname . ']';
-			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
-
-			if (cacti_sizeof($message)) {
-				$desc .= ' Note[' . implode(', ', $message) . ']';
-			}
 
 			break;
 		case 'deleted_template':
@@ -416,51 +317,7 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			AND pttc.thold_id = ?',
 				[$id]);
 
-			$alert_emails = '';
-
-			if (read_config_option('thold_disable_legacy') != 'on') {
-				$alert_emails = [];
-
-				if (count($rows)) {
-					foreach ($rows as $row) {
-						$alert_emails[] = $row['data'];
-					}
-				}
-
-				$alert_emails = implode(',', $alert_emails);
-
-				if ($alert_emails != '') {
-					$alert_emails .= ',' . $thold['notify_extra'];
-				} else {
-					$alert_emails = $thold['notify_extra'];
-				}
-			}
-
-			$list = get_thold_notification_emails($thold['notify_alert']);
-
-			if ($list != '') {
-				if ($alert_emails != '') {
-					$alert_emails .= ',' . $list;
-				} else {
-					$alert_emails .= $list;
-				}
-			}
-
-			$warning_emails = '';
-
-			if (read_config_option('thold_disable_legacy') != 'on') {
-				$warning_emails = $thold['notify_warning_extra'];
-			}
-
-			$list = get_thold_notification_emails($thold['notify_warning']);
-
-			if ($list != '') {
-				if ($warning_emails != '') {
-					$warning_emails .= ',' . $list;
-				} else {
-					$warning_emails .= $list;
-				}
-			}
+			[$alert_emails, $warning_emails] = plugin_thold_log_notify_emails($thold, $rows);
 
 			if ($message['id'] > 0) {
 				$desc = "Threshold Modified by User[$user] TH[$id]";
@@ -541,51 +398,7 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 			WHERE pttc.template_id = ?',
 				[$id]);
 
-			$alert_emails = '';
-
-			if (read_config_option('thold_disable_legacy') != 'on') {
-				$alert_emails = [];
-
-				if (count($rows)) {
-					foreach ($rows as $row) {
-						$alert_emails[] = $row['data'];
-					}
-				}
-
-				$alert_emails = implode(',', $alert_emails);
-
-				if ($alert_emails != '') {
-					$alert_emails .= ',' . $thold['notify_extra'];
-				} else {
-					$alert_emails = $thold['notify_extra'];
-				}
-			}
-
-			$list = get_thold_notification_emails($thold['notify_alert']);
-
-			if ($list != '') {
-				if ($alert_emails != '') {
-					$alert_emails .= ',' . $list;
-				} else {
-					$alert_emails .= $list;
-				}
-			}
-
-			$warning_emails = '';
-
-			if (read_config_option('thold_disable_legacy') != 'on') {
-				$warning_emails = $thold['notify_warning_extra'];
-			}
-
-			$list = get_thold_notification_emails($thold['notify_warning']);
-
-			if ($list != '') {
-				if ($warning_emails != '') {
-					$warning_emails .= ',' . $list;
-				} else {
-					$warning_emails .= $list;
-				}
-			}
+			[$alert_emails, $warning_emails] = plugin_thold_log_notify_emails($thold, $rows);
 
 			if ($message['id'] > 0) {
 				$desc = "Template Modified by User[$user] TT[$id]";
@@ -649,6 +462,93 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 	if ($desc != '') {
 		thold_cacti_log($desc);
 	}
+}
+
+/**
+ * plugin_thold_log_threshold_desc - builds the change log text for a threshold, naming its data
+ * template and data source.
+ *
+ * @param int $id The threshold id.
+ * @param string $prefix The text describing the change, e.g. "Threshold Created by User[1] TH[5]".
+ *
+ * @return string The prefix followed by the DataTemplate[] and DataSource[] fields.
+ */
+function plugin_thold_log_threshold_desc($id, $prefix) {
+	$thold = db_fetch_row_prepared('SELECT *
+		FROM thold_data
+		WHERE id = ?',
+		[$id]);
+
+	$tname = db_fetch_cell_prepared('SELECT name
+		FROM data_template
+		WHERE id = ?',
+		[$thold['data_template_id']]);
+
+	$desc  = $prefix;
+	$desc .= ' DataTemplate[' . $tname . ']';
+	$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
+
+	return $desc;
+}
+
+/**
+ * plugin_thold_log_notify_emails - lists the alert and warning recipients of a threshold or
+ * template for the change log: legacy contacts and extra addresses (unless legacy notifications
+ * are disabled) followed by the notification list addresses.
+ *
+ * @param array $thold The threshold or template row.
+ * @param array $rows The legacy contact rows, each with a 'data' email address.
+ *
+ * @return array The comma separated alert and warning recipients.
+ */
+function plugin_thold_log_notify_emails($thold, $rows) {
+	$alert_emails = '';
+
+	if (read_config_option('thold_disable_legacy') != 'on') {
+		$alert_emails = [];
+
+		if (count($rows)) {
+			foreach ($rows as $row) {
+				$alert_emails[] = $row['data'];
+			}
+		}
+
+		$alert_emails = implode(',', $alert_emails);
+
+		if ($alert_emails != '') {
+			$alert_emails .= ',' . $thold['notify_extra'];
+		} else {
+			$alert_emails = $thold['notify_extra'];
+		}
+	}
+
+	$list = get_thold_notification_emails($thold['notify_alert']);
+
+	if ($list != '') {
+		if ($alert_emails != '') {
+			$alert_emails .= ',' . $list;
+		} else {
+			$alert_emails .= $list;
+		}
+	}
+
+	$warning_emails = '';
+
+	if (read_config_option('thold_disable_legacy') != 'on') {
+		$warning_emails = $thold['notify_warning_extra'];
+	}
+
+	$list = get_thold_notification_emails($thold['notify_warning']);
+
+	if ($list != '') {
+		if ($warning_emails != '') {
+			$warning_emails .= ',' . $list;
+		} else {
+			$warning_emails .= $list;
+		}
+	}
+
+	return [$alert_emails, $warning_emails];
 }
 
 /**
@@ -865,8 +765,7 @@ function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
 			E_COMPILE_WARNING   => 'Compile Warning',
 			E_USER_ERROR        => 'User Error',
 			E_USER_WARNING      => 'User Warning',
-			E_USER_NOTICE       => 'User Notice',
-			E_STRICT            => 'Runtime Notice'
+			E_USER_NOTICE       => 'User Notice'
 		];
 
 		if (defined('E_RECOVERABLE_ERROR')) {

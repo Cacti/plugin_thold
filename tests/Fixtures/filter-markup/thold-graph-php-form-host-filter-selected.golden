@@ -1,0 +1,73 @@
+<form id='form_devices' action='thold_graph.php?action=hoststat'>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='rfilter'>Search</label>
+					</td>
+					<td>
+						<input type='text' id='rfilter' size='30' value='a&lt;b&gt;&amp;&quot;c'>
+					</td>
+					<td>
+						<label for='site_id'>Site</label>
+					</td>
+					<td>
+						<select id='site_id'>
+							<option value='-1'>All</option>
+							<option value='0'>None</option>
+							<option value='1'>Site &lt;One&gt;</option><option value='2' selected>Site Two</option>						</select>
+					</td>
+					<td>
+						<label for='host_status'>Status</label>
+					</td>
+					<td>
+						<select id='host_status'>
+							<option value='-1'>All</option>
+							<option value='-3'>Enabled</option>
+							<option value='-2''>Disabled</option>							<option value='-4'>Not Up</option>
+							<option value='-5'>Not Monitored</option>
+							<option value='3' selected>Up</option>
+							<option value='1'>Down</option>
+							<option value='2'>Recovering</option>
+							<option value='0'>Unknown</option>
+							<option value='4'>Error</option>
+						</select>
+					</td>
+					<td>
+						<span>
+							<input id='refresh' type='submit' value='Go'>
+							<input id='clear' type='button' value='Clear'>
+						</span>
+					</td>
+				</tr>
+			</table>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='host_template_id'>Type</label>
+					</td>
+					<td>
+						<select id='host_template_id'>
+							<option value='-1'>All</option>
+							<option value='0'>None</option>
+							<option value='5'>Cisco &amp; Co</option><option value='7' selected>Linux</option>						</select>
+					</td>
+					<td>
+						<label for='rows'>Devices</label>
+					</td>
+					<td>
+						<select id='rows'>
+							<option value='-1'>Default</option>
+							<option value='-1'>All</option><option value='10'>10</option><option value='30' selected>30</option><option value='40'>A&B <40></option>						</select>
+					</td>
+					<td>
+						<label for='auto_refresh'>Refresh</label>
+					</td>
+					<td>
+						<select id='auto_refresh'>
+							<option value='0'>Never</option><option value='30'>30 Seconds</option><option value='60' selected>1 Minute</option><option value='120'>2 Minutes</option><option value='300'>5 Minutes</option><option value='600'>10 Minutes</option>						</select>
+					</td>
+				</tr>
+			</table>
+			<input type='hidden' name='page' value='2'>
+			<input type='hidden' name='tab' value='hoststat'>
+		</form>

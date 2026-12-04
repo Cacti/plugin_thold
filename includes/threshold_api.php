@@ -844,6 +844,24 @@ function thold_save_threshold_contacts($id, $contacts) {
 }
 
 /**
+ * thold_validation_error - appends one validation message to the banner and marks the form fields
+ * it concerns as being in error.
+ *
+ * @param string $banner The accumulated validation messages, separated by '<br>'; updated in place.
+ * @param string $message The translated message to append.
+ * @param array $fields The names of the form fields to highlight.
+ *
+ * @return void
+ */
+function thold_validation_error(&$banner, $message, $fields) {
+	$banner .= ($banner != '' ? '<br>' : '') . $message;
+
+	foreach ($fields as $field) {
+		$_SESSION['sess_error_fields'][$field] = $field;
+	}
+}
+
+/**
  * thold_validate_save - validates a submitted threshold/template save against its type's rules
  * (hi/lo, baseline deviation, or time-based bound/trigger consistency), raising a UI error
  * message and flagging the offending fields when invalid.
@@ -890,40 +908,25 @@ function thold_validate_save($save, $type = 'thold_template', $skip_new = false)
 		 */
 		if (isset($save['thold_hi'])) {
 			if ($save['thold_hi'] == '' && $save['thold_low'] == '') {
-				$banner .= ($banner != '' ? '<br>' : '') . __('You must specify either \'High Alert Threshold\' or \'Low Alert Threshold\' or both!', 'thold');
-
-				$_SESSION['sess_error_fields']['thold_hi']  = 'thold_hi';
-				$_SESSION['sess_error_fields']['thold_low'] = 'thold_low';
+				thold_validation_error($banner, __('You must specify either \'High Alert Threshold\' or \'Low Alert Threshold\' or both!', 'thold'), ['thold_hi', 'thold_low']);
 			}
 
 			if ($save['thold_hi'] != '' && $save['thold_low'] != '' && $save['thold_low'] >= $save['thold_hi']) {
-				$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'High Alert Threshold\' smaller than the \'Low Alert Threshold\'!', 'thold');
-
-				$_SESSION['sess_error_fields']['thold_hi']  = 'thold_hi';
-				$_SESSION['sess_error_fields']['thold_low'] = 'thold_low';
+				thold_validation_error($banner, __('Impossible threshold: \'High Alert Threshold\' smaller than the \'Low Alert Threshold\'!', 'thold'), ['thold_hi', 'thold_low']);
 			}
 
 			// Warning is optional.  Check if set!
 			if ($save['thold_warning_hi'] != '' || $save['thold_warning_low'] != '') {
 				if ($save['thold_warning_hi'] != '' && $save['thold_warning_low'] != '' && $save['thold_warning_low'] >= $save['thold_warning_hi']) {
-					$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'High Warning Threshold\' smaller than the \'Low Warning Threshold\'!', 'thold');
-
-					$_SESSION['sess_error_fields']['thold_warning_hi']  = 'thold_warning_hi';
-					$_SESSION['sess_error_fields']['thold_warning_low'] = 'thold_warning_low';
+					thold_validation_error($banner, __('Impossible threshold: \'High Warning Threshold\' smaller than the \'Low Warning Threshold\'!', 'thold'), ['thold_warning_hi', 'thold_warning_low']);
 				}
 
 				if (!empty($save['thold_warning_hi']) && $save['thold_hi'] <= $save['thold_warning_hi']) {
-					$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'High Warning Threshold\' larger than the \'High Alert Threshold\'!', 'thold');
-
-					$_SESSION['sess_error_fields']['thold_hi']         = 'thold_hi';
-					$_SESSION['sess_error_fields']['thold_warning_hi'] = 'thold_warning_hi';
+					thold_validation_error($banner, __('Impossible threshold: \'High Warning Threshold\' larger than the \'High Alert Threshold\'!', 'thold'), ['thold_hi', 'thold_warning_hi']);
 				}
 
 				if (!empty($save['thold_warning_low']) && $save['thold_low'] >= $save['thold_warning_low']) {
-					$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'Low Alert Threshold\' larger than the \'Low Warning Threshold\'!', 'thold');
-
-					$_SESSION['sess_error_fields']['thold_low']         = 'thold_low';
-					$_SESSION['sess_error_fields']['thold_warning_low'] = 'thold_warning_low';
+					thold_validation_error($banner, __('Impossible threshold: \'Low Alert Threshold\' larger than the \'Low Warning Threshold\'!', 'thold'), ['thold_low', 'thold_warning_low']);
 				}
 			}
 		}
@@ -936,16 +939,11 @@ function thold_validate_save($save, $type = 'thold_template', $skip_new = false)
 		 */
 
 		if (empty($save['bl_ref_time_range']) || $save['bl_ref_time_range'] <= 0) {
-			$banner .= ($banner != '' ? '<br>' : '') . __('Time reference in the past must be set to positive integer value!', 'thold');
-
-			$_SESSION['sess_error_fields']['bl_ref_time_range'] = 'bl_ref_time_range';
+			thold_validation_error($banner, __('Time reference in the past must be set to positive integer value!', 'thold'), ['bl_ref_time_range']);
 		}
 
 		if (empty($save['bl_pct_down']) && empty($save['bl_pct_up'])) {
-			$banner .= ($banner != '' ? '<br>' : '') . __('You must specify either \'Baseline Deviation UP\' or \'Baseline Deviation DOWN\' or both!', 'thold');
-
-			$_SESSION['sess_error_fields']['bl_pct_up']   = 'bl_pct_up';
-			$_SESSION['sess_error_fields']['bl_pct_down'] = 'bl_pct_down';
+			thold_validation_error($banner, __('You must specify either \'Baseline Deviation UP\' or \'Baseline Deviation DOWN\' or both!', 'thold'), ['bl_pct_up', 'bl_pct_down']);
 		}
 	} elseif ($save['thold_type'] == 2) {
 		/**
@@ -955,65 +953,41 @@ function thold_validate_save($save, $type = 'thold_template', $skip_new = false)
 		 * do not require an isset in this section.
 		 */
 		if ($save['time_hi'] == '' && $save['time_low'] == '') {
-			$banner .= ($banner != '' ? '<br>' : '') . __('You must specify either \'High Alert Threshold\' or \'Low Alert Threshold\' or both!', 'thold');
-
-			$_SESSION['sess_error_fields']['time_hi']  = 'time_hi';
-			$_SESSION['sess_error_fields']['time_low'] = 'time_low';
+			thold_validation_error($banner, __('You must specify either \'High Alert Threshold\' or \'Low Alert Threshold\' or both!', 'thold'), ['time_hi', 'time_low']);
 		}
 
 		if ($save['time_hi'] != '' && $save['time_low'] != '' && $save['time_low'] >= $save['time_hi']) {
-			$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'High Alert Threshold\' smaller than the \'Low Alert Threshold\'', 'thold');
-
-			$_SESSION['sess_error_fields']['time_hi']  = 'time_hi';
-			$_SESSION['sess_error_fields']['time_low'] = 'time_low';
+			thold_validation_error($banner, __('Impossible threshold: \'High Alert Threshold\' smaller than the \'Low Alert Threshold\'', 'thold'), ['time_hi', 'time_low']);
 		}
 
 		if (empty($save['time_fail_trigger']) || $save['time_fail_trigger'] <= 0) {
-			$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: The Alert Trigger Count must be greater or eval to 1!', 'thold');
-
-			$_SESSION['sess_error_fields']['time_fail_trigger'] = 'time_fail_trigger';
+			thold_validation_error($banner, __('Impossible threshold: The Alert Trigger Count must be greater or eval to 1!', 'thold'), ['time_fail_trigger']);
 		}
 
 		if ($save['time_fail_length'] < $save['time_fail_trigger']) {
-			$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!', 'thold');
-
-			$_SESSION['sess_error_fields']['time_fail_length']  = 'time_fail_length';
-			$_SESSION['sess_error_fields']['time_fail_trigger'] = 'time_fail_trigger';
+			thold_validation_error($banner, __('Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!', 'thold'), ['time_fail_length', 'time_fail_trigger']);
 		}
 
 		// Warning is optional.  Check if set!
 		if ($save['time_warning_hi'] != '' || $save['time_warning_low'] != '') {
 			if ($save['time_warning_hi'] != '' && $save['time_warning_low'] != '' && $save['time_warning_low'] >= $save['time_warning_hi']) {
-				$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'High Warning Threshold\' smaller than the \'Low Warning Threshold\'!', 'thold');
-
-				$_SESSION['sess_error_fields']['time_warning_hi']  = 'time_warning_hi';
-				$_SESSION['sess_error_fields']['time_warning_low'] = 'time_warning_low';
+				thold_validation_error($banner, __('Impossible threshold: \'High Warning Threshold\' smaller than the \'Low Warning Threshold\'!', 'thold'), ['time_warning_hi', 'time_warning_low']);
 			}
 
 			if (empty($save['time_warning_fail_trigger']) || $save['time_warning_fail_trigger'] <= 0) {
-				$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: The Warning Trigger Count must be greater or eval to 1!', 'thold');
-
-				$_SESSION['sess_error_fields']['time_warning_fail_trigger'] = 'time_warning_fail_trigger';
+				thold_validation_error($banner, __('Impossible threshold: The Warning Trigger Count must be greater or eval to 1!', 'thold'), ['time_warning_fail_trigger']);
 			}
 
 			if ($save['time_warning_fail_length'] < $save['time_warning_fail_trigger']) {
-				$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!', 'thold');
-				$_SESSION['sess_error_fields']['time_warning_fail_trigger'] = 'time_warning_fail_trigger';
-				$_SESSION['sess_error_fields']['time_warning_fail_length']  = 'time_warning_fail_length';
+				thold_validation_error($banner, __('Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!', 'thold'), ['time_warning_fail_trigger', 'time_warning_fail_length']);
 			}
 
 			if (!empty($save['time_warning_hi']) && $save['time_hi'] <= $save['time_warning_hi']) {
-				$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'High Warning Threshold\' larger than the \'High Alert Threshold\'!', 'thold');
-
-				$_SESSION['sess_error_fields']['time_hi']         = 'time_hi';
-				$_SESSION['sess_error_fields']['time_warning_hi'] = 'time_warning_hi';
+				thold_validation_error($banner, __('Impossible threshold: \'High Warning Threshold\' larger than the \'High Alert Threshold\'!', 'thold'), ['time_hi', 'time_warning_hi']);
 			}
 
 			if (!empty($save['time_warning_low']) && $save['time_low'] >= $save['time_warning_low']) {
-				$banner .= ($banner != '' ? '<br>' : '') . __('Impossible threshold: \'Low Warning Threshold\' smaller than the \'Low Alert Threshold\'!', 'thold');
-
-				$_SESSION['sess_error_fields']['time_low']         = 'time_low';
-				$_SESSION['sess_error_fields']['time_warning_low'] = 'time_warning_low';
+				thold_validation_error($banner, __('Impossible threshold: \'Low Warning Threshold\' smaller than the \'Low Alert Threshold\'!', 'thold'), ['time_low', 'time_warning_low']);
 			}
 		}
 	} else {

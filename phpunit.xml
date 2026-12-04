@@ -38,6 +38,9 @@
 			<file>includes/constants.php</file>
 			<file>includes/display.php</file>
 			<file>includes/evaluate.php</file>
+			<file>includes/evaluate_baseline.php</file>
+			<file>includes/evaluate_hilow.php</file>
+			<file>includes/evaluate_time.php</file>
 			<file>includes/expression.php</file>
 			<file>includes/functions.php</file>
 			<file>includes/logging.php</file>

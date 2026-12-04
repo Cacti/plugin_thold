@@ -40,194 +40,65 @@
 function thold_draw_navigation_text($nav) {
 	global $config;
 
-	$nav['thold.php:'] = [
-		'title'   => __('Thresholds', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold.php',
-		'level'   => '1'
-	];
-
-	$nav['thold.php:actions'] = [
-		'title'   => __('(actions)', 'thold'),
-		'mapping' => 'index.php:,thold.php:',
-		'url'     => 'thold.php',
-		'level'   => '2'
-	];
-
-	$nav['thold.php:edit'] = [
-		'title'   => __('(edit)', 'thold'),
-		'mapping' => 'index.php:,thold.php:',
-		'url'     => 'thold.php',
-		'level'   => '2'
-	];
-
-	$nav['thold.php:save'] = [
-		'title'   => __('(save)', 'thold'),
-		'mapping' => 'index.php:,thold.php:',
-		'url'     => 'thold.php',
-		'level'   => '2'
-	];
-
-	$nav['thold.php:add'] = [
-		'title'   => __('(add)', 'thold'),
-		'mapping' => 'index.php:,thold.php:',
-		'url'     => 'thold.php',
-		'level'   => '2'
-	];
-
-	$nav['thold.php:autocreate'] = [
-		'title'   => __('Thresholds', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold.php',
-		'level'   => '2'
-	];
-
-	$nav['thold_graph.php:'] = [
-		'title'   => __('Thresholds', 'thold'),
-		'mapping' => '',
-		'url'     => 'thold_graph.php',
-		'level'   => '0'
-	];
-	$nav['thold_graph.php:thold'] = [
-		'title'   => __('Thresholds', 'thold'),
-		'mapping' => '',
-		'url'     => 'thold_graph.php',
-		'level'   => '0'
-	];
-
-	$nav['thold_graph.php:log'] = [
-		'title'   => __('Threshold Logs', 'thold'),
-		'mapping' => '',
-		'url'     => 'thold_graph.php',
-		'level'   => '0'
-	];
-
-	$nav['thold_graph.php:hoststat'] = [
-		'title'   => __('Device Status', 'thold'),
-		'mapping' => '',
-		'url'     => 'thold_graph.php',
-		'level'   => '0'
-	];
-
-	$nav['thold_view_failures.php:'] = [
-		'title'   => __('Thresholds - Failures', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_view_failures.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_view_normal.php:'] = [
-		'title'   => __('Thresholds - Normal', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_view_normal.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_view_recover.php:'] = [
-		'title'   => __('Thresholds - Recovering', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_view_recover.php',
-		'level'   => '1'
-	];
-	$nav['thold_view_recent.php:'] = [
-		'title'   => __('Recent Thresholds', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_view_recent.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_view_host.php:'] = [
-		'title'   => __('Recent Device Failures', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_view_host.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_templates.php:'] = [
-		'title'   => __('Threshold Templates', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_templates.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_templates.php:edit'] = [
-		'title'   => __('Threshold Templates', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_templates.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_templates.php:save'] = [
-		'title'   => __('Threshold Templates', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_templates.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_templates.php:add'] = [
-		'title'   => __('Threshold Templates', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_templates.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_templates.php:actions'] = [
-		'title'   => __('Threshold Templates', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_templates.php',
-		'level'   => '1'
-	];
-
-	$nav['thold_templates.php:import'] = [
-		'title'   => __('Threshold Template Import', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'thold_templates.php',
-		'level'   => '2'
-	];
-
-	$nav['notify_lists.php:'] = [
-		'title'   => __('Notification Lists', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'notify_lists.php',
-		'level'   => '1'
-	];
-
-	$nav['notify_lists.php:edit'] = [
-		'title'   => __('Notification Lists (edit)', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'notify_lists.php',
-		'level'   => '1'
-	];
-
-	$nav['notify_lists.php:save'] = [
-		'title'   => __('Notification Lists', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'notify_lists.php',
-		'level'   => '1'
-	];
-
-	$nav['notify_lists.php:actions'] = [
-		'title'   => __('Notification Lists', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'notify_lists.php',
-		'level'   => '1'
-	];
-
-	$nav['notify_queue.php:'] = [
-		'title'   => __('Notification Queue', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'notify_queue.php',
-		'level'   => '1'
-	];
-
-	$nav['notify_queue.php:actions'] = [
-		'title'   => __('Notification Queue', 'thold'),
-		'mapping' => 'index.php:',
-		'url'     => 'notify_queue.php',
-		'level'   => '1'
-	];
+	// Pages that share a breadcrumb mapping and level are registered together, in their original order
+	thold_navigation_add($nav, 'thold.php', 'index.php:', '1', ['' => __('Thresholds', 'thold')]);
+	thold_navigation_add($nav, 'thold.php', 'index.php:,thold.php:', '2', [
+		'actions' => __('(actions)', 'thold'),
+		'edit'    => __('(edit)', 'thold'),
+		'save'    => __('(save)', 'thold'),
+		'add'     => __('(add)', 'thold')
+	]);
+	thold_navigation_add($nav, 'thold.php', 'index.php:', '2', ['autocreate' => __('Thresholds', 'thold')]);
+	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['' => __('Thresholds', 'thold'), 'thold' => __('Thresholds', 'thold')]);
+	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['log' => __('Threshold Logs', 'thold'), 'hoststat' => __('Device Status', 'thold')]);
+	thold_navigation_add($nav, 'thold_view_failures.php', 'index.php:', '1', ['' => __('Thresholds - Failures', 'thold')]);
+	thold_navigation_add($nav, 'thold_view_normal.php', 'index.php:', '1', ['' => __('Thresholds - Normal', 'thold')]);
+	thold_navigation_add($nav, 'thold_view_recover.php', 'index.php:', '1', ['' => __('Thresholds - Recovering', 'thold')]);
+	thold_navigation_add($nav, 'thold_view_recent.php', 'index.php:', '1', ['' => __('Recent Thresholds', 'thold')]);
+	thold_navigation_add($nav, 'thold_view_host.php', 'index.php:', '1', ['' => __('Recent Device Failures', 'thold')]);
+	thold_navigation_add($nav, 'thold_templates.php', 'index.php:', '1', [
+		''        => __('Threshold Templates', 'thold'),
+		'edit'    => __('Threshold Templates', 'thold'),
+		'save'    => __('Threshold Templates', 'thold'),
+		'add'     => __('Threshold Templates', 'thold'),
+		'actions' => __('Threshold Templates', 'thold')
+	]);
+	thold_navigation_add($nav, 'thold_templates.php', 'index.php:', '2', ['import' => __('Threshold Template Import', 'thold')]);
+	thold_navigation_add($nav, 'notify_lists.php', 'index.php:', '1', [
+		''        => __('Notification Lists', 'thold'),
+		'edit'    => __('Notification Lists (edit)', 'thold'),
+		'save'    => __('Notification Lists', 'thold'),
+		'actions' => __('Notification Lists', 'thold')
+	]);
+	thold_navigation_add($nav, 'notify_queue.php', 'index.php:', '1', [
+		''        => __('Notification Queue', 'thold'),
+		'actions' => __('Notification Queue', 'thold')
+	]);
 
 	return $nav;
+}
+
+/**
+ * Adds breadcrumb navigation entries for actions of one page that share the
+ * same parent mapping and level.
+ *
+ * @param array  $nav     The navigation entries array, updated in place.
+ * @param string $url     The page file name, e.g. 'thold.php'.
+ * @param string $mapping The comma separated parent entries.
+ * @param string $level   The breadcrumb level.
+ * @param array  $titles  Entry titles keyed by action ('' for the page itself).
+ *
+ * @return void
+ */
+function thold_navigation_add(&$nav, $url, $mapping, $level, $titles) {
+	foreach ($titles as $action => $title) {
+		$nav[$url . ':' . $action] = [
+			'title'   => $title,
+			'mapping' => $mapping,
+			'url'     => $url,
+			'level'   => $level
+		];
+	}
 }
 
 /**
@@ -446,29 +317,11 @@ function thold_config_settings() {
 	}
 
 	$settings['alerts'] = [
-		'general_header' => [
-			'friendly_name' => __('General', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_disable_all' => [
-			'friendly_name' => __('Disable All Thresholds', 'thold'),
-			'description'   => __('Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_autocreate' => [
-			'friendly_name' => __('Auto Create Thresholds', 'thold'),
-			'description'   => __('If selected, when running either automation, or when creating/saving a Device, all Thresholds associated with the Device Template will be created.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_consider_unknown_zero' => [
-			'friendly_name' => __('Consider Unknown Data as Zero', 'thold'),
-			'description'   => __('When checking Thresholds, if a Data Source returns Unknown Data (\'U\'), consider the value as zero for the Threshold check. You can also enable log this issue.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_filter_default' => [
+		'general_header'              => thold_settings_spacer(__('General', 'thold')),
+		'thold_disable_all'           => thold_settings_checkbox(__('Disable All Thresholds', 'thold'), __('Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network.', 'thold')),
+		'thold_autocreate'            => thold_settings_checkbox(__('Auto Create Thresholds', 'thold'), __('If selected, when running either automation, or when creating/saving a Device, all Thresholds associated with the Device Template will be created.', 'thold')),
+		'thold_consider_unknown_zero' => thold_settings_checkbox(__('Consider Unknown Data as Zero', 'thold'), __('When checking Thresholds, if a Data Source returns Unknown Data (\'U\'), consider the value as zero for the Threshold check. You can also enable log this issue.', 'thold')),
+		'thold_filter_default'        => [
 			'friendly_name' => __('Default Management Status', 'thold'),
 			'description'   => __('Default Threshold management filter status.', 'thold'),
 			'method'        => 'drop_array',
@@ -490,70 +343,22 @@ function thold_config_settings() {
 			'array'         => thold_recent_times(),
 			'default'       => 1800
 		],
-		'thold_empty_if_speed_default' => [
-			'friendly_name' => __('Empty ifHighSpeed Default', 'thold'),
-			'description'   => __('When calculating Expression Thresholds, if the ifHighSpeed and ifSpeed come back as zero, use the following ifHighSpeed setting instead.  Default ifHighSpeed will be 10000 for 10GE interfaces.', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 6,
-			'max_length'    => 6,
-			'default'       => '10000'
-		],
-		'notification_header' => [
-			'friendly_name' => __('Notification Preferences', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_disable_legacy' => [
-			'friendly_name' => __('Disable Legacy Notifications', 'thold'),
-			'description'   => __('Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'notify_templated' => [
+		'thold_empty_if_speed_default' => thold_settings_textbox(__('Empty ifHighSpeed Default', 'thold'), __('When calculating Expression Thresholds, if the ifHighSpeed and ifSpeed come back as zero, use the following ifHighSpeed setting instead.  Default ifHighSpeed will be 10000 for 10GE interfaces.', 'thold'), 6, 6, '10000'),
+		'notification_header'          => thold_settings_spacer(__('Notification Preferences', 'thold')),
+		'thold_disable_legacy'         => thold_settings_checkbox(__('Disable Legacy Notifications', 'thold'), __('Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List.', 'thold')),
+		'notify_templated'             => [
 			'friendly_name' => __('Threshold Notification Templated', 'thold'),
 			'description'   => __('If checked, when creating at Threshold Template, its Notification Settings will, by default be owned by the Threshold Template.', 'thold'),
 			'method'        => 'checkbox'
 		],
-		'thold_enable_scripts' => [
-			'friendly_name' => __('Enable Command Execution', 'thold'),
-			'description'   => __('Checking this box will enable the ability to run commands on Threshold breach and restoral events.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_enable_per_thold_body' => [
-			'friendly_name' => __('Enable Per Thold Notification', 'thold'),
-			'description'   => __('Checking this box will enable the ability to maintain custom Email bodies for Thresholds.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_notification_queue' => [
-			'friendly_name' => __('Enable Notification Queue', 'thold'),
-			'description'   => __('Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_notify_alerts_to_warning_recipients' => [
-			'friendly_name' => __('Enable Sending Alert Emails to Warning Notification Lists', 'thold'),
-			'description'   => __('Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'daemon_header' => [
-			'friendly_name' => __('Threshold Daemon', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_daemon_enable' => [
-			'friendly_name' => __('Enable Threshold Daemon', 'thold'),
-			'description'   => __('Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_daemon_debug' => [
-			'friendly_name' => __('Force Threshold Daemon Debug', 'thold'),
-			'description'   => __('Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_daemon_dead_notification' => [
+		'thold_enable_scripts'                      => thold_settings_checkbox(__('Enable Command Execution', 'thold'), __('Checking this box will enable the ability to run commands on Threshold breach and restoral events.', 'thold')),
+		'thold_enable_per_thold_body'               => thold_settings_checkbox(__('Enable Per Thold Notification', 'thold'), __('Checking this box will enable the ability to maintain custom Email bodies for Thresholds.', 'thold')),
+		'thold_notification_queue'                  => thold_settings_checkbox(__('Enable Notification Queue', 'thold'), __('Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller.', 'thold')),
+		'thold_notify_alerts_to_warning_recipients' => thold_settings_checkbox(__('Enable Sending Alert Emails to Warning Notification Lists', 'thold'), __('Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management.', 'thold')),
+		'daemon_header'                             => thold_settings_spacer(__('Threshold Daemon', 'thold')),
+		'thold_daemon_enable'                       => thold_settings_checkbox(__('Enable Threshold Daemon', 'thold'), __('Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server.', 'thold')),
+		'thold_daemon_debug'                        => thold_settings_checkbox(__('Force Threshold Daemon Debug', 'thold'), __('Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences.', 'thold')),
+		'thold_daemon_dead_notification'            => [
 			'friendly_name' => __('Daemon Down Notification Frequency', 'thold'),
 			'description'   => __('If the Thold Daemon is found to be down, send out an Email notification at this frequency.', 'thold'),
 			'method'        => 'drop_array',
@@ -585,52 +390,21 @@ function thold_config_settings() {
 			],
 			'default' => read_config_option('concurrent_processes')
 		],
-		'logging_header' => [
-			'friendly_name' => __('Logging', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_log_cacti' => [
-			'friendly_name' => __('Log Threshold Breaches', 'thold'),
-			'description'   => __('Enable logging of all Threshold failures to the Cacti Log.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_show_datasource' => [
-			'friendly_name' => __('Show Data Source in Log', 'thold'),
-			'description'   => __('Show the Data Source name in the Log if not present.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_log_changes' => [
-			'friendly_name' => __('Log Threshold Changes', 'thold'),
-			'description'   => __('Enable logging of all Threshold changes to the Cacti Log.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_log_debug' => [
-			'friendly_name' => __('Debug Log', 'thold'),
-			'description'   => __('Enable logging of debug messages with Threshold', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_log_storage' => [
+		'logging_header'        => thold_settings_spacer(__('Logging', 'thold')),
+		'thold_log_cacti'       => thold_settings_checkbox(__('Log Threshold Breaches', 'thold'), __('Enable logging of all Threshold failures to the Cacti Log.', 'thold')),
+		'thold_show_datasource' => thold_settings_checkbox(__('Show Data Source in Log', 'thold'), __('Show the Data Source name in the Log if not present.', 'thold')),
+		'thold_log_changes'     => thold_settings_checkbox(__('Log Threshold Changes', 'thold'), __('Enable logging of all Threshold changes to the Cacti Log.', 'thold')),
+		'thold_log_debug'       => thold_settings_checkbox(__('Debug Log', 'thold'), __('Enable logging of debug messages with Threshold', 'thold')),
+		'thold_log_storage'     => [
 			'friendly_name' => __('Alert Log Retention', 'thold'),
 			'description'   => __('Keep Threshold Logs for this number of days.', 'thold'),
 			'method'        => 'drop_array',
 			'default'       => '31',
 			'array'         => $thold_log_retention
 		],
-		'thold_log_unknown_to_zero' => [
-			'friendly_name' => __('Log action Consider Unknown Data as Zero', 'thold'),
-			'description'   => __('When \'Consider Unknown Data as Zero\' is enabled, log when it occurs', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'syslog_header' => [
-			'friendly_name' => __('Syslog Settings', 'thold'),
-			'method'        => 'spacer',
-		],
-		'alert_syslog' => [
+		'thold_log_unknown_to_zero' => thold_settings_checkbox(__('Log action Consider Unknown Data as Zero', 'thold'), __('When \'Consider Unknown Data as Zero\' is enabled, log when it occurs', 'thold')),
+		'syslog_header'             => thold_settings_spacer(__('Syslog Settings', 'thold')),
+		'alert_syslog'              => [
 			'friendly_name' => __('Syslog Enabled', 'thold'),
 			'description'   => __('If checked, when creating a new Threshold, by default new Threshold events will be sent to your local syslog.  This setting is a preset.  Threshold settings dictate actual syslog control.', 'thold'),
 			'method'        => 'checkbox'
@@ -649,35 +423,15 @@ function thold_config_settings() {
 			'default'       => $default_facility,
 			'array'         => $syslog_facil_array,
 		],
-		'thold_alerting_header' => [
-			'friendly_name' => __('Alert Presets', 'thold'),
-			'method'        => 'spacer',
-		],
-		'alert_exempt' => [
+		'thold_alerting_header' => thold_settings_spacer(__('Alert Presets', 'thold')),
+		'alert_exempt'          => [
 			'friendly_name' => __('Weekend exemptions', 'thold'),
 			'description'   => __('If this is checked, Thold will not run on weekends.', 'thold'),
 			'method'        => 'checkbox',
 		],
-		'alert_trigger' => [
-			'friendly_name' => __('Default Trigger Count', 'thold'),
-			'description'   => __('Default number of consecutive times the Data Source must be in breach of the Threshold for an Alert to be raised.', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 4,
-			'max_length'    => 4,
-			'default'       => 1
-		],
-		'alert_repeat' => [
-			'friendly_name' => __('Re-Alerting', 'thold'),
-			'description'   => __('Repeat Alert after specified number of poller cycles.', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 4,
-			'max_length'    => 4,
-			'default'       => 12
-		],
-		'thold_baseline_header' => [
-			'friendly_name' => __('Baseline Presets', 'thold'),
-			'method'        => 'spacer',
-		],
+		'alert_trigger'          => thold_settings_textbox(__('Default Trigger Count', 'thold'), __('Default number of consecutive times the Data Source must be in breach of the Threshold for an Alert to be raised.', 'thold'), 4, 4, 1),
+		'alert_repeat'           => thold_settings_textbox(__('Re-Alerting', 'thold'), __('Repeat Alert after specified number of poller cycles.', 'thold'), 4, 4, 12),
+		'thold_baseline_header'  => thold_settings_spacer(__('Baseline Presets', 'thold')),
 		'alert_bl_timerange_def' => [
 			'friendly_name' => __('Baseline Time Range Default', 'thold'),
 			'description'   => __('This is the default value used in creating Thresholds or templates.', 'thold'),
@@ -687,32 +441,10 @@ function thold_config_settings() {
 			'max_length'    => 12,
 			'default'       => 86400
 		],
-		'alert_bl_trigger' => [
-			'friendly_name' => __('Baseline Trigger Count', 'thold'),
-			'description'   => __('Default number of consecutive times the Data Source must be in breach of the calculated Baseline Threshold for an Alert to be raised.', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 4,
-			'max_length'    => 4,
-			'default'       => 2
-		],
-		'alert_bl_percent_def' => [
-			'friendly_name' => __('Baseline Deviation Percentage', 'thold'),
-			'description'   => __('This is the default value used in creating Thresholds or templates.', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 3,
-			'max_length'    => 3,
-			'default'       => 20
-		],
-		'thold_alerting_header3' => [
-			'friendly_name' => __('SNMP Notification Options', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_alert_snmp' => [
-			'friendly_name' => __('SNMP Notifications', 'thold'),
-			'description'   => __('Threshold status messages (informs/traps) will be sent to SNMP notification receivers. This includes Alerts, Warnings and Restoration traps per default. Note: This feature requires the Cacti SNMPAgent plugin.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => '0',
-		],
+		'alert_bl_trigger'         => thold_settings_textbox(__('Baseline Trigger Count', 'thold'), __('Default number of consecutive times the Data Source must be in breach of the calculated Baseline Threshold for an Alert to be raised.', 'thold'), 4, 4, 2),
+		'alert_bl_percent_def'     => thold_settings_textbox(__('Baseline Deviation Percentage', 'thold'), __('This is the default value used in creating Thresholds or templates.', 'thold'), 3, 3, 20),
+		'thold_alerting_header3'   => thold_settings_spacer(__('SNMP Notification Options', 'thold')),
+		'thold_alert_snmp'         => thold_settings_checkbox(__('SNMP Notifications', 'thold'), __('Threshold status messages (informs/traps) will be sent to SNMP notification receivers. This includes Alerts, Warnings and Restoration traps per default. Note: This feature requires the Cacti SNMPAgent plugin.', 'thold'), '0'),
 		'thold_alert_snmp_warning' => [
 			'friendly_name' => __('Disable Warning Notifications', 'thold'),
 			'description'   => __('If this is checked, Threshold will not send a notification when a warning Threshold has been breached.', 'thold'),
@@ -723,29 +455,11 @@ function thold_config_settings() {
 			'description'   => __('If this is checked, Threshold will not send a notification when the Threshold has returned to normal status.', 'thold'),
 			'method'        => 'checkbox'
 		],
-		'thold_email_header' => [
-			'friendly_name' => __('Emailing Options', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_email_prio' => [
-			'friendly_name' => __('Send Emails with Urgent Priority', 'thold'),
-			'description'   => __('Allows you to set Emails with urgent priority', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_send_text_only' => [
-			'friendly_name' => __('Send Alerts as Text', 'thold'),
-			'description'   => __('If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_send_email_separately' => [
-			'friendly_name' => __('Send Email separately for each address', 'thold'),
-			'description'   => __('If checked, this will cause all Emails to be sent separately for each address.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => ''
-		],
-		'thold_from_email' => [
+		'thold_email_header'          => thold_settings_spacer(__('Emailing Options', 'thold')),
+		'thold_email_prio'            => thold_settings_checkbox(__('Send Emails with Urgent Priority', 'thold'), __('Allows you to set Emails with urgent priority', 'thold')),
+		'thold_send_text_only'        => thold_settings_checkbox(__('Send Alerts as Text', 'thold'), __('If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email.', 'thold')),
+		'thold_send_email_separately' => thold_settings_checkbox(__('Send Email separately for each address', 'thold'), __('If checked, this will cause all Emails to be sent separately for each address.', 'thold')),
+		'thold_from_email'            => [
 			'friendly_name' => __('From Email Address', 'thold'),
 			'description'   => __('This is the Email address that the Threshold will appear from.', 'thold'),
 			'method'        => 'textbox',
@@ -759,23 +473,10 @@ function thold_config_settings() {
 			'default'       => read_config_option('settings_from_name'),
 			'max_length'    => 255,
 		],
-		'thold_device_header' => [
-			'friendly_name' => __('Device Notification Options', 'thold'),
-			'method'        => 'spacer',
-		],
-		'alert_deadnotify' => [
-			'friendly_name' => __('Enable Notifications', 'thold'),
-			'description'   => __('Enable Dead/Recovering host notification', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => 'on'
-		],
-		'alert_deadnotify_one_mail' => [
-			'friendly_name' => __('Single Email Notification', 'thold'),
-			'description'   => __('Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices.', 'thold'),
-			'method'        => 'checkbox',
-			'default'       => 'on'
-		],
-		'alert_deadnotify_subject' => [
+		'thold_device_header'       => thold_settings_spacer(__('Device Notification Options', 'thold')),
+		'alert_deadnotify'          => thold_settings_checkbox(__('Enable Notifications', 'thold'), __('Enable Dead/Recovering host notification', 'thold'), 'on'),
+		'alert_deadnotify_one_mail' => thold_settings_checkbox(__('Single Email Notification', 'thold'), __('Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices.', 'thold'), 'on'),
+		'alert_deadnotify_subject'  => [
 			'friendly_name' => __('Single Email Notification Subject', 'thold'),
 			'description'   => __('This is the Email Subject to be used for all Single Email Notification Emails for both Up and Down Devices.', 'thold'),
 			'method'        => 'textbox',
@@ -805,51 +506,18 @@ function thold_config_settings() {
 			// 'method' => 'drop_array',
 			'default' => '-1'
 		],
-		'thold_device_email' => [
-			'friendly_name' => __('Device Notification Email Options', 'thold'),
-			'method'        => 'spacer',
-		],
-		'alert_email' => [
+		'thold_device_email' => thold_settings_spacer(__('Device Notification Email Options', 'thold')),
+		'alert_email'        => [
 			'friendly_name' => __('Global Notification Email', 'thold'),
 			'description'   => __('This is the Email Address that the Dead Device Notifications will be sent to if the Global Notification List is selected.', 'thold'),
 			'method'        => 'textbox',
 			'size'          => 80,
 			'max_length'    => 255,
 		],
-		'thold_down_subject' => [
-			'friendly_name' => __('Down Subject', 'thold'),
-			'description'   => __('This is the Email subject that will be used for Down Device Messages. There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060NOTES&#062', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 100,
-			'max_length'    => 255,
-			'default'       => __('Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN', 'thold'),
-		],
-		'thold_down_text' => [
-			'friendly_name' => __('Down Message', 'thold'),
-			'description'   => __('This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062', 'thold'),
-			'method'        => 'textarea',
-			'class'         => 'textAreaNotes',
-			'textarea_rows' => '7',
-			'textarea_cols' => '80',
-			'default'       => __('System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>', 'thold'),
-		],
-		'thold_up_subject' => [
-			'friendly_name' => __('Recovering Subject', 'thold'),
-			'description'   => __('This is the Email subject that will be used for Recovering Device Messages. There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062', 'thold'),
-			'method'        => 'textbox',
-			'size'          => 100,
-			'max_length'    => 255,
-			'default'       => __('Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state', 'thold'),
-		],
-		'thold_up_text' => [
-			'friendly_name' => __('Recovering Message', 'thold'),
-			'description'   => __('This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062', 'thold'),
-			'method'        => 'textarea',
-			'class'         => 'textAreaNotes',
-			'textarea_rows' => '7',
-			'textarea_cols' => '80',
-			'default'       => __('<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>', 'thold'),
-		],
+		'thold_down_subject'   => thold_settings_textbox(__('Down Subject', 'thold'), __('This is the Email subject that will be used for Down Device Messages. There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060NOTES&#062', 'thold'), 100, 255, __('Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN', 'thold')),
+		'thold_down_text'      => thold_settings_textarea(__('Down Message', 'thold'), __('This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062', 'thold'), '7', __('System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>', 'thold')),
+		'thold_up_subject'     => thold_settings_textbox(__('Recovering Subject', 'thold'), __('This is the Email subject that will be used for Recovering Device Messages. There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062', 'thold'), 100, 255, __('Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state', 'thold')),
+		'thold_up_text'        => thold_settings_textarea(__('Recovering Message', 'thold'), __('This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062', 'thold'), '7', __('<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>', 'thold')),
 		'thold_device_command' => [
 			'friendly_name' => __('Status Change Command', 'thold'),
 			'description'   => __('When a Device changes state from a Cacti perspective (UP to DOWN or DOWN to RECOVERING/UP), run the following command.  This command must NOT include command line arguments.  However, the following variables can be pulled from the environment of the script:<br>&#060THOLD_HOSTNAME&#062 &#060THOLD_SITE&#062 &#060THOLD_LOCATION&#062 &#060THOLD_HOST_ID&#062 &#060THOLD_DESCRIPTION&#062 &#060THOLD_UPTIME&#062 &#060THOLD_UPTIMETEXT&#062 &#060THOLD_DOWNTIME&#062 &#060THOLD_TIME&#062 &#060THOLD_DATE&#062 &#060THOLD_DATE_RFC822&#062 &#060THOLD_BREACHED_ITEMS&#062 &#060THOLD_MESSAGE&#062 &#060THOLD_SUBJECT&#062 &#060THOLD_DOWNUP&#062 &#060THOLD_SNMP_HOSTNAME&#062 &#060THOLD_SNMP_LOCATION&#062 &#060THOLD_SNMP_CONTACT&#062 &#060THOLD_SNMP_SYSTEM&#062 &#060THOLD_LAST_FAIL&#062 &#060THOLD_AVAILABILITY&#062 &#060THOLD_TOT_POLL&#062 &#060THOLD_FAIL_POLL&#062 &#060THOLD_CUR_TIME&#062 &#060THOLD_AVG_TIME&#062 &#060THOLD_NOTES&#062', 'thold'),
@@ -859,40 +527,90 @@ function thold_config_settings() {
 			'max_length'    => '100',
 			'default'       => ''
 		],
-		'thold_notify_header' => [
-			'friendly_name' => __('Alert/Warning Message Defaults', 'thold'),
-			'method'        => 'spacer',
-		],
-		'thold_alert_text' => [
-			'friendly_name' => __('Threshold Alert Message', 'thold'),
-			'description'   => __('This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062', 'thold'),
-			'method'        => 'textarea',
-			'class'         => 'textAreaNotes',
-			'textarea_rows' => '5',
-			'textarea_cols' => '80',
-			'default'       => __('An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>', 'thold'),
-		],
-		'thold_warning_text' => [
-			'friendly_name' => __('Threshold Warning Message', 'thold'),
-			'description'   => __('This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062', 'thold'),
-			'method'        => 'textarea',
-			'class'         => 'textAreaNotes',
-			'textarea_rows' => '5',
-			'textarea_cols' => '80',
-			'default'       => __('A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>', 'thold'),
-		],
-		'thold_restoral_text' => [
-			'friendly_name' => __('Threshold Restoral Message', 'thold'),
-			'description'   => __('This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062', 'thold'),
-			'method'        => 'textarea',
-			'class'         => 'textAreaNotes',
-			'textarea_rows' => '5',
-			'textarea_cols' => '80',
-			'default'       => __('A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>', 'thold'),
-		],
+		'thold_notify_header' => thold_settings_spacer(__('Alert/Warning Message Defaults', 'thold')),
+		'thold_alert_text'    => thold_settings_textarea(__('Threshold Alert Message', 'thold'), __('This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062', 'thold'), '5', __('An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>', 'thold')),
+		'thold_warning_text'  => thold_settings_textarea(__('Threshold Warning Message', 'thold'), __('This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062', 'thold'), '5', __('A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>', 'thold')),
+		'thold_restoral_text' => thold_settings_textarea(__('Threshold Restoral Message', 'thold'), __('This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062', 'thold'), '5', __('A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>', 'thold')),
 	];
 
 	if (isset($temp)) {
 		$settings['alerts'] = array_merge($settings['alerts'], $temp);
 	}
+}
+
+/**
+ * Builds a section header field for the Alerting/Thold settings tab.
+ *
+ * @param string $title The translated section title.
+ *
+ * @return array The settings field definition.
+ */
+function thold_settings_spacer($title) {
+	return [
+		'friendly_name' => $title,
+		'method'        => 'spacer',
+	];
+}
+
+/**
+ * Builds a checkbox field for the Alerting/Thold settings tab.
+ *
+ * @param string $title       The translated field name.
+ * @param string $description The translated field description.
+ * @param string $default     The default value ('' for unchecked).
+ *
+ * @return array The settings field definition.
+ */
+function thold_settings_checkbox($title, $description, $default = '') {
+	return [
+		'friendly_name' => $title,
+		'description'   => $description,
+		'method'        => 'checkbox',
+		'default'       => $default
+	];
+}
+
+/**
+ * Builds a sized textbox field for the Alerting/Thold settings tab.
+ *
+ * @param string     $title       The translated field name.
+ * @param string     $description The translated field description.
+ * @param int        $size        The visible width of the textbox.
+ * @param int        $max_length  The maximum input length.
+ * @param int|string $default     The default value.
+ *
+ * @return array The settings field definition.
+ */
+function thold_settings_textbox($title, $description, $size, $max_length, $default) {
+	return [
+		'friendly_name' => $title,
+		'description'   => $description,
+		'method'        => 'textbox',
+		'size'          => $size,
+		'max_length'    => $max_length,
+		'default'       => $default
+	];
+}
+
+/**
+ * Builds a notification message textarea field for the Alerting/Thold
+ * settings tab.
+ *
+ * @param string $title       The translated field name.
+ * @param string $description The translated field description.
+ * @param string $rows        The number of visible text rows.
+ * @param string $default     The translated default message.
+ *
+ * @return array The settings field definition.
+ */
+function thold_settings_textarea($title, $description, $rows, $default) {
+	return [
+		'friendly_name' => $title,
+		'description'   => $description,
+		'method'        => 'textarea',
+		'class'         => 'textAreaNotes',
+		'textarea_rows' => $rows,
+		'textarea_cols' => '80',
+		'default'       => $default
+	];
 }

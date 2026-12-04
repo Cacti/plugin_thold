@@ -1,0 +1,31 @@
+<form id='listthold' action='thold_templates.php'>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='filter'>Search</label>
+					</td>
+					<td>
+						<input type='text' id='filter' size='25' value=''>
+					</td>
+					<td>
+						<label for='rows'>Templates</label>
+					</td>
+					<td>
+						<select id='rows'>
+							<option value='-1' selected>Default</option>
+							<option value='-1' selected>All</option>
+<option value='10'>10</option>
+<option value='30'>30</option>
+<option value='40'>A&B <40></option>
+						</select>
+					</td>
+					<td>
+						<span>
+							<input id='refresh' type='button' value='Go'>
+							<input id='clear' type='button' value='Clear'>
+							<input id='import' type='button' value='Import'>
+						</span>
+					</td>
+				</tr>
+			</table>
+			</form>

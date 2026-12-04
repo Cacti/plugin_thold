@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:03-0500\n"
+"POT-Creation-Date: 2026-12-03 22:56-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.cacti.net/projects/cacti/thold/zh_Hant/>\n"
@@ -107,8 +107,8 @@ msgstr "向上"
 msgid "Unknown"
 msgstr "未知"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "停用"
 
@@ -120,7 +120,7 @@ msgstr "沒有監控"
 msgid "Notify - Alert"
 msgstr "通知 - 提醒"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "警報"
 
@@ -136,7 +136,7 @@ msgstr "警報，警告"
 msgid "Notify - Warning"
 msgstr "通知 - 警告"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "警告"
 
@@ -204,23 +204,23 @@ msgstr "警告觸發器"
 msgid "Alert-Warn"
 msgstr "警報，警告"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "確認"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "基線警報"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "通知"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "確定"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d 秒"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "預設"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "全部"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "無"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "警告觸發器"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "已超出"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "已觸發"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "啟用"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "已在範本中停用"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "禁用閾值"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "確定需要"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "依狀態"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "圖表時間範圍"
@@ -631,11 +683,6 @@ msgstr "互換:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "頁面:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "預設"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "預設閾值管理篩選器狀態。"
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "任何"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "警告觸發器"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "已超出"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "已觸發"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "啟用"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "搜尋"
 msgid "Site"
 msgstr "網站"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "無"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "設備模板"
@@ -2033,11 +2055,6 @@ msgstr "模板"
 #: notify_lists.php
 msgid "State"
 msgstr "州"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "全部"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2529,22 +2546,6 @@ msgstr "恢復為預設值"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "數據模板"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "已在範本中停用"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "禁用閾值"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "確定需要"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "依狀態"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."

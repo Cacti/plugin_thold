@@ -129,20 +129,24 @@ $covered  = 0;
 $total    = 0;
 $missing  = [];
 $measured = [];
+$tracked  = [];
+
+exec('git ls-files -- "*.php"', $tracked);
 
 foreach ($clover->xpath('//file') as $file) {
 	$path     = (string) $file['name'];
 	$relative = null;
 
-	foreach (array_keys($changed) as $candidate) {
-		if ($path === $candidate || substr($path, -strlen('/' . $candidate)) === '/' . $candidate) {
+	// Match the Clover path to the longest tracked file it ends with, so that
+	// includes/notify_queue.php is not mistaken for the top-level notify_queue.php.
+	foreach ($tracked as $candidate) {
+		if (($path === $candidate || substr($path, -strlen('/' . $candidate)) === '/' . $candidate)
+			&& ($relative === null || strlen($candidate) > strlen($relative))) {
 			$relative = $candidate;
-
-			break;
 		}
 	}
 
-	if ($relative === null) {
+	if ($relative === null || !isset($changed[$relative])) {
 		continue;
 	}
 

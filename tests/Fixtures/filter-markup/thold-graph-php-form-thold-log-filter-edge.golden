@@ -1,0 +1,66 @@
+<form id='form_log' action='thold_graph.php?action=log'>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='rfilter'>Search</label>
+					</td>
+					<td>
+						<input type='text' id='rfilter' size='30' value=''>
+					</td>
+					<td>
+						<label for='site_id'>Site</label>
+					</td>
+					<td>
+						<select id='site_id'>
+							<option value='-1'>All</option>
+							<option value='0' selected>None</option>
+							<option value='1'>Site &lt;One&gt;</option><option value='2'>Site Two</option>						</select>
+					</td>
+					<td class='host-filter' data-host=''></td>					<td>
+						<span>
+							<input id='refresh' type='submit' value='Go'>
+							<input id='clear' type='button' value='Clear'>
+							<input id='export' type='button' value='Export'>
+						</span>
+					</td>
+				</tr>
+			</table>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='thold_template_id'>Template</label>
+					</td>
+					<td>
+						<select id='thold_template_id'>
+							<option value='-1'>All</option>
+							<option value='-2' selected>None</option>
+							<option value='3'>Template &lt;3&gt;</option><option value='4'>Template 4</option>						</select>
+					</td>
+					<td>
+						<label for='threshold_id'>Threshold</label>
+					</td>
+					<td>
+						<select id='threshold_id'>
+							<option value='-1'>All</option>
+							<option value='9'>Threshold &lt;9&gt;</option><option value='10'>Threshold 10</option>						</select>
+					</td>
+					<td>
+						<label for='status'>Status</label>
+					</td>
+					<td>
+						<select id='status'>
+							<option value='-1'>All</option>
+							<option value='4'>Alert &amp; Co</option><option value='5'>Restoral</option>						</select>
+					</td>
+					<td>
+						<label for='rows'>Entries</label>
+					</td>
+					<td>
+						<select id='rows'>
+							<option value='-1' selected>Default</option>
+							<option value='-1' selected>All</option><option value='10'>10</option><option value='30'>30</option><option value='40'>A&B <40></option>						</select>
+					</td>
+				</tr>
+			</table>
+			<input type='hidden' name='tab' value='log'>
+		</form>

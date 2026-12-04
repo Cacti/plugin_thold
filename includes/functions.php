@@ -38,3 +38,6 @@ include_once(__DIR__ . '/notify_queue.php');
 include_once(__DIR__ . '/templates.php');
 include_once(__DIR__ . '/threshold_api.php');
 include_once(__DIR__ . '/evaluate.php');
+include_once(__DIR__ . '/evaluate_hilow.php');
+include_once(__DIR__ . '/evaluate_baseline.php');
+include_once(__DIR__ . '/evaluate_time.php');

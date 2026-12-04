@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:03-0500\n"
+"POT-Creation-Date: 2026-12-03 22:56-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Korean <https://translate.cacti.net/projects/cacti/thold/ko/>\n"
@@ -107,8 +107,8 @@ msgstr "위로"
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "비활성화"
 
@@ -120,7 +120,7 @@ msgstr "모니터되지 않음"
 msgid "Notify - Alert"
 msgstr "알림 - 알리미"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "경고"
 
@@ -136,7 +136,7 @@ msgstr "경고 - 경고"
 msgid "Notify - Warning"
 msgstr "알림 - 경고"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "경고"
 
@@ -204,23 +204,23 @@ msgstr "경고 발생"
 msgid "Alert-Warn"
 msgstr "경고 - 경고"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "인정"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "기본 경고"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "공지"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "확인"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d 초"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "기본값"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "모두"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "없음"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "경고 발생"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "초과됨"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "트리거됨"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "활성화"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "템플릿에서 비활성화됨"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "임계 값 사용 안 함"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "승인 필요"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "상태별"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "그래프 템플릿"
@@ -631,11 +683,6 @@ msgstr "스왑 :"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "페이지:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "기본값"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "기본 임계 값 관리 필터 상태."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "일부"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "경고 발생"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "초과됨"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "트리거됨"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "활성화"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "검색"
 msgid "Site"
 msgstr "사이트"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "없음"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "장치 템플릿"
@@ -2033,11 +2055,6 @@ msgstr "템플릿"
 #: notify_lists.php
 msgid "State"
 msgstr "주"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "모두"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2529,22 +2546,6 @@ msgstr "기본값으로 돌아 가기"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "데이터 템플릿"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "템플릿에서 비활성화됨"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "임계 값 사용 안 함"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "승인 필요"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "상태별"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."

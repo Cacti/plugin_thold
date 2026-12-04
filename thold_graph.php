@@ -137,38 +137,10 @@ function form_thold_filter() {
 	<tr class='even'>
 		<td>
 		<form id='thold' action='thold_graph.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<?php print __('Search', 'thold'); ?>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
-					<td>
-						<?php print __('Site', 'thold'); ?>
-					</td>
-					<td>
-						<select id='site_id'>
-							<option value='-1'<?php if (get_request_var('site_id') == '-1') {?> selected<?php }?>><?php print __('All', 'thold'); ?></option>
-							<option value='0'<?php if (get_request_var('site_id') == '0') {?> selected<?php }?>><?php print __('None', 'thold'); ?></option>
-							<?php
-							$sites = db_fetch_assoc('SELECT id, name
-								FROM sites
-								ORDER BY name');
-
-	if (cacti_sizeof($sites)) {
-		foreach ($sites as $site) {
-			print "<option value='" . $site['id'] . "'";
-
-			if (get_request_var('site_id') == $site['id']) {
-				print ' selected';
-			} print '>' . html_escape($site['name']) . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
+					<?php thold_filter_site_cells(__('Site', 'thold')); ?>
 					<?php html_host_filter(get_request_var('host_id')); ?>
 					<td>
 						<span>
@@ -178,10 +150,10 @@ function form_thold_filter() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Template', 'thold'); ?>
+						<label for='thold_template_id'><?php print __('Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='thold_template_id'>
@@ -199,7 +171,7 @@ function form_thold_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Data Template', 'thold'); ?>
+						<label for='data_template_id'><?php print __('Data Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='data_template_id'>
@@ -225,59 +197,9 @@ function form_thold_filter() {
 	?>
 						</select>
 					</td>
-					<td>
-						<?php print __('Status', 'thold'); ?>
-					</td>
-					<td>
-						<select id='state'>
-							<option value='-1'<?php if (get_request_var('state') == '-1') {?> selected<?php }?>><?php print __('All', 'thold'); ?></option>
-							<option value='0'<?php if (get_request_var('state') == '0') {?> selected<?php }?>><?php print __('Breached or Triggered', 'thold'); ?></option>
-							<option value='8'<?php if (get_request_var('state') == '8') {?> selected<?php }?>><?php print __('Breached, Triggered or Recovered', 'thold'); ?></option>
-							<option value='1'<?php if (get_request_var('state') == '1') {?> selected<?php }?>><?php print __('Breached', 'thold'); ?></option>
-							<option value='3'<?php if (get_request_var('state') == '3') {?> selected<?php }?>><?php print __('Triggered', 'thold'); ?></option>
-							<option value='2'<?php if (get_request_var('state') == '2') {?> selected<?php }?>><?php print __('Enabled', 'thold'); ?></option>
-							<option value='6'<?php if (get_request_var('state') == '6') {?> selected<?php }?>><?php print __('Disabled', 'thold'); ?></option>
-							<option value='7'<?php if (get_request_var('state') == '7') {?> selected<?php }?>><?php print __('Disabled at Template', 'thold'); ?></option>
-							<option value='5'<?php if (get_request_var('state') == '5') {?> selected<?php }?>><?php print __('Disabled at Threshold', 'thold'); ?></option>
-							<option value='4'<?php if (get_request_var('state') == '4') {?> selected<?php }?>><?php print __('Ack Required', 'thold'); ?></option>
-							<optgroup label='<?php print html_escape(__('By Status', 'thold')); ?>'>
-							<?php foreach ([101 => __('Alert', 'thold'), 102 => __('Baseline Alert', 'thold'), 103 => __('Warning', 'thold'), 104 => __('Notice', 'thold'), 105 => __('Ok', 'thold'), 108 => __('Recovered', 'thold'), 106 => __('Acknowledgment', 'thold'), 107 => __('Disabled', 'thold')] as $sev_value => $sev_label) { ?>
-								<option value='<?php print $sev_value; ?>'<?php if (get_request_var('state') == $sev_value) {?> selected<?php }?>><?php print html_escape($sev_label); ?></option>
-							<?php } ?>
-							</optgroup>
-						</select>
-					</td>
-					<td>
-						<?php print __('Thresholds', 'thold'); ?>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-	if (cacti_sizeof($item_rows)) {
-		foreach ($item_rows as $key => $value) {
-			print "<option value='" . $key . "'";
-
-			if (get_request_var('rows') == $key) {
-				print ' selected';
-			} print '>' . $value . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
-					<td>
-						<?php print __('Refresh', 'thold'); ?>
-					</td>
-					<td>
-						<select id='auto_refresh'>
-							<?php
-	foreach (thold_refresh_intervals() as $seconds => $label) {
-		print "<option value='" . $seconds . "'" . (get_request_var('auto_refresh') == $seconds ? ' selected' : '') . '>' . html_escape($label) . '</option>';
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_state_cells(__('Status', 'thold')); ?>
+					<?php thold_filter_rows_cells(__('Thresholds', 'thold'), false, $item_rows); ?>
+					<?php thold_filter_refresh_cells(__('Refresh', 'thold')); ?>
 				</tr>
 			</table>
 			<input type='hidden' id='page' value='<?php print html_escape(get_request_var('page')); ?>'>
@@ -1331,40 +1253,12 @@ function form_host_filter() {
 	<tr class='even'>
 		<td>
 		<form id='form_devices' action='thold_graph.php?action=hoststat'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
+					<?php thold_filter_site_cells(__('Site', 'thold')); ?>
 					<td>
-						<?php print __('Search', 'thold'); ?>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
-					<td>
-						<?php print __('Site', 'thold'); ?>
-					</td>
-					<td>
-						<select id='site_id'>
-							<option value='-1'<?php if (get_request_var('site_id') == '-1') {?> selected<?php }?>><?php print __('All', 'thold'); ?></option>
-							<option value='0'<?php if (get_request_var('site_id') == '0') {?> selected<?php }?>><?php print __('None', 'thold'); ?></option>
-							<?php
-							$sites = db_fetch_assoc('SELECT id, name
-								FROM sites
-								ORDER BY name');
-
-	if (cacti_sizeof($sites)) {
-		foreach ($sites as $site) {
-			print "<option value='" . $site['id'] . "'";
-
-			if (get_request_var('site_id') == $site['id']) {
-				print ' selected';
-			} print '>' . html_escape($site['name']) . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
-					<td>
-						<?php print __('Status', 'thold'); ?>
+						<label for='host_status'><?php print __('Status', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='host_status'>
@@ -1388,10 +1282,10 @@ function form_host_filter() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Type', 'thold'); ?>
+						<label for='host_template_id'><?php print __('Type', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='host_template_id'>
@@ -1414,37 +1308,8 @@ function form_host_filter() {
 	?>
 						</select>
 					</td>
-					<td>
-						<?php print __('Devices', 'thold'); ?>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-	if (cacti_sizeof($item_rows)) {
-		foreach ($item_rows as $key => $value) {
-			print "<option value='" . $key . "'";
-
-			if (get_request_var('rows') == $key) {
-				print ' selected';
-			} print '>' . $value . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
-					<td>
-						<?php print __('Refresh', 'thold'); ?>
-					</td>
-					<td>
-						<select id='auto_refresh'>
-							<?php
-	foreach (thold_refresh_intervals() as $seconds => $label) {
-		print "<option value='" . $seconds . "'" . (get_request_var('auto_refresh') == $seconds ? ' selected' : '') . '>' . html_escape($label) . '</option>';
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_rows_cells(__('Devices', 'thold'), false, $item_rows); ?>
+					<?php thold_filter_refresh_cells(__('Refresh', 'thold')); ?>
 				</tr>
 			</table>
 			<input type='hidden' name='page' value='<?php print html_escape(get_request_var('page')); ?>'>
@@ -1875,38 +1740,10 @@ function form_thold_log_filter() {
 	<tr class='even'>
 		<td>
 		<form id='form_log' action='thold_graph.php?action=log'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<?php print __('Search', 'thold'); ?>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
-					<td>
-						<?php print __('Site', 'thold'); ?>
-					</td>
-					<td>
-						<select id='site_id'>
-							<option value='-1'<?php if (get_request_var('site_id') == '-1') {?> selected<?php }?>><?php print __('All', 'thold'); ?></option>
-							<option value='0'<?php if (get_request_var('site_id') == '0') {?> selected<?php }?>><?php print __('None', 'thold'); ?></option>
-							<?php
-							$sites = db_fetch_assoc('SELECT id, name
-								FROM sites
-								ORDER BY name');
-
-	if (cacti_sizeof($sites)) {
-		foreach ($sites as $site) {
-			print "<option value='" . $site['id'] . "'";
-
-			if (get_request_var('site_id') == $site['id']) {
-				print ' selected';
-			} print '>' . html_escape($site['name']) . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
+					<?php thold_filter_site_cells(__('Site', 'thold')); ?>
 					<?php html_host_filter(get_request_var('host_id')); ?>
 					<td>
 						<span>
@@ -1917,10 +1754,10 @@ function form_thold_log_filter() {
 					</td>
 				</tr>
 			</table>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Template', 'thold'); ?>
+						<label for='thold_template_id'><?php print __('Template', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='thold_template_id'>
@@ -1938,7 +1775,7 @@ function form_thold_log_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Threshold', 'thold'); ?>
+						<label for='threshold_id'><?php print __('Threshold', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='threshold_id'>
@@ -1964,7 +1801,7 @@ function form_thold_log_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Status', 'thold'); ?>
+						<label for='status'><?php print __('Status', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='status'>
@@ -1982,25 +1819,7 @@ function form_thold_log_filter() {
 	?>
 						</select>
 					</td>
-					<td>
-						<?php print __('Entries', 'thold'); ?>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-	if (cacti_sizeof($item_rows)) {
-		foreach ($item_rows as $key => $value) {
-			print "<option value='" . $key . "'";
-
-			if (get_request_var('rows') == $key) {
-				print ' selected';
-			} print '>' . $value . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_rows_cells(__('Entries', 'thold'), false, $item_rows); ?>
 				</tr>
 			</table>
 			<input type='hidden' name='tab' value='log'>
