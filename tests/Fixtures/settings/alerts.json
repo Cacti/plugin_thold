@@ -1,0 +1,518 @@
+{
+    "general_header": {
+        "friendly_name": "General",
+        "method": "spacer"
+    },
+    "thold_disable_all": {
+        "friendly_name": "Disable All Thresholds",
+        "description": "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_autocreate": {
+        "friendly_name": "Auto Create Thresholds",
+        "description": "If selected, when running either automation, or when creating/saving a Device, all Thresholds associated with the Device Template will be created.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_consider_unknown_zero": {
+        "friendly_name": "Consider Unknown Data as Zero",
+        "description": "When checking Thresholds, if a Data Source returns Unknown Data ('U'), consider the value as zero for the Threshold check. You can also enable log this issue.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_filter_default": {
+        "friendly_name": "Default Management Status",
+        "description": "Default Threshold management filter status.",
+        "method": "drop_array",
+        "array": {
+            "-1": "Any",
+            "0": "Breached or Triggered",
+            "8": "Breached, Triggered or Recovered",
+            "1": "Breached",
+            "3": "Triggered",
+            "6": "Disabled",
+            "2": "Enabled"
+        },
+        "default": -1
+    },
+    "thold_recent_time": {
+        "friendly_name": "Recent Time",
+        "description": "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter.",
+        "method": "drop_array",
+        "array": {
+            "600": "10 Minutes",
+            "1200": "20 Minutes",
+            "1800": "30 Minutes",
+            "3600": "1 Hour",
+            "7200": "2 Hours",
+            "14400": "4 Hours",
+            "28800": "8 Hours"
+        },
+        "default": 1800
+    },
+    "thold_empty_if_speed_default": {
+        "friendly_name": "Empty ifHighSpeed Default",
+        "description": "When calculating Expression Thresholds, if the ifHighSpeed and ifSpeed come back as zero, use the following ifHighSpeed setting instead.  Default ifHighSpeed will be 10000 for 10GE interfaces.",
+        "method": "textbox",
+        "size": 6,
+        "max_length": 6,
+        "default": "10000"
+    },
+    "notification_header": {
+        "friendly_name": "Notification Preferences",
+        "method": "spacer"
+    },
+    "thold_disable_legacy": {
+        "friendly_name": "Disable Legacy Notifications",
+        "description": "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "notify_templated": {
+        "friendly_name": "Threshold Notification Templated",
+        "description": "If checked, when creating at Threshold Template, its Notification Settings will, by default be owned by the Threshold Template.",
+        "method": "checkbox"
+    },
+    "thold_enable_scripts": {
+        "friendly_name": "Enable Command Execution",
+        "description": "Checking this box will enable the ability to run commands on Threshold breach and restoral events.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_enable_per_thold_body": {
+        "friendly_name": "Enable Per Thold Notification",
+        "description": "Checking this box will enable the ability to maintain custom Email bodies for Thresholds.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_notification_queue": {
+        "friendly_name": "Enable Notification Queue",
+        "description": "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_notify_alerts_to_warning_recipients": {
+        "friendly_name": "Enable Sending Alert Emails to Warning Notification Lists",
+        "description": "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "daemon_header": {
+        "friendly_name": "Threshold Daemon",
+        "method": "spacer"
+    },
+    "thold_daemon_enable": {
+        "friendly_name": "Enable Threshold Daemon",
+        "description": "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_daemon_debug": {
+        "friendly_name": "Force Threshold Daemon Debug",
+        "description": "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_daemon_dead_notification": {
+        "friendly_name": "Daemon Down Notification Frequency",
+        "description": "If the Thold Daemon is found to be down, send out an Email notification at this frequency.",
+        "method": "drop_array",
+        "array": {
+            "-1": "Disabled",
+            "600": "Every 10 Minutes",
+            "1200": "Every 20 Minutes",
+            "2400": "Every 40 Minutes",
+            "3600": "Every 1 Hour",
+            "7200": "Every 2 Hours"
+        },
+        "default": 7200
+    },
+    "thold_max_concurrent_processes": {
+        "friendly_name": "Daemon Threads",
+        "description": "The number of daemon threads to be handled by the Threshold Daemon.",
+        "method": "drop_array",
+        "array": {
+            "1": "1 Process",
+            "2": "2 Processes",
+            "3": "3 Processes",
+            "4": "4 Processes",
+            "5": "5 Processes",
+            "6": "6 Processes",
+            "7": "7 Processes",
+            "8": "8 Processes",
+            "9": "9 Processes",
+            "10": "10 Processes"
+        },
+        "default": "4"
+    },
+    "logging_header": {
+        "friendly_name": "Logging",
+        "method": "spacer"
+    },
+    "thold_log_cacti": {
+        "friendly_name": "Log Threshold Breaches",
+        "description": "Enable logging of all Threshold failures to the Cacti Log.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_show_datasource": {
+        "friendly_name": "Show Data Source in Log",
+        "description": "Show the Data Source name in the Log if not present.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_log_changes": {
+        "friendly_name": "Log Threshold Changes",
+        "description": "Enable logging of all Threshold changes to the Cacti Log.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_log_debug": {
+        "friendly_name": "Debug Log",
+        "description": "Enable logging of debug messages with Threshold",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_log_storage": {
+        "friendly_name": "Alert Log Retention",
+        "description": "Keep Threshold Logs for this number of days.",
+        "method": "drop_array",
+        "default": "31",
+        "array": {
+            "-1": "Indefinitely",
+            "31": "1 Month",
+            "62": "2 Months",
+            "93": "3 Months",
+            "124": "4 Months",
+            "186": "6 Months",
+            "365": "1 Year"
+        }
+    },
+    "thold_log_unknown_to_zero": {
+        "friendly_name": "Log action Consider Unknown Data as Zero",
+        "description": "When 'Consider Unknown Data as Zero' is enabled, log when it occurs",
+        "method": "checkbox",
+        "default": ""
+    },
+    "syslog_header": {
+        "friendly_name": "Syslog Settings",
+        "method": "spacer"
+    },
+    "alert_syslog": {
+        "friendly_name": "Syslog Enabled",
+        "description": "If checked, when creating a new Threshold, by default new Threshold events will be sent to your local syslog.  This setting is a preset.  Threshold settings dictate actual syslog control.",
+        "method": "checkbox"
+    },
+    "thold_syslog_priority": {
+        "friendly_name": "Default Priority/Level",
+        "description": "This is the default Priority/Level that Thold will use to send syslog messages.  This setting is a preset.  Threshold settings dictate actual syslog control.",
+        "method": "drop_array",
+        "default": 4,
+        "array": [
+            "Emergency",
+            "Alert",
+            "Critical",
+            "Error",
+            "Warning",
+            "Notice",
+            "Info",
+            "Debug"
+        ]
+    },
+    "thold_syslog_facility": {
+        "friendly_name": "Default Facility",
+        "description": "This is the default Facility that Thold will use to send syslog messages.  This setting is a preset.  Threshold settings dictate actual syslog control.",
+        "method": "drop_array",
+        "default": 24,
+        "array": {
+            "32": "Auth",
+            "80": "Auth Private",
+            "72": "Cron",
+            "24": "Daemon",
+            "0": "Kernel",
+            "128": "Local 0",
+            "136": "Local 1",
+            "144": "Local 2",
+            "152": "Local 3",
+            "160": "Local 4",
+            "168": "Local 5",
+            "176": "Local 6",
+            "184": "Local 7",
+            "40": "Syslog",
+            "8": "User"
+        }
+    },
+    "thold_alerting_header": {
+        "friendly_name": "Alert Presets",
+        "method": "spacer"
+    },
+    "alert_exempt": {
+        "friendly_name": "Weekend exemptions",
+        "description": "If this is checked, Thold will not run on weekends.",
+        "method": "checkbox"
+    },
+    "alert_trigger": {
+        "friendly_name": "Default Trigger Count",
+        "description": "Default number of consecutive times the Data Source must be in breach of the Threshold for an Alert to be raised.",
+        "method": "textbox",
+        "size": 4,
+        "max_length": 4,
+        "default": 1
+    },
+    "alert_repeat": {
+        "friendly_name": "Re-Alerting",
+        "description": "Repeat Alert after specified number of poller cycles.",
+        "method": "textbox",
+        "size": 4,
+        "max_length": 4,
+        "default": 12
+    },
+    "thold_baseline_header": {
+        "friendly_name": "Baseline Presets",
+        "method": "spacer"
+    },
+    "alert_bl_timerange_def": {
+        "friendly_name": "Baseline Time Range Default",
+        "description": "This is the default value used in creating Thresholds or templates.",
+        "method": "drop_array",
+        "array": [],
+        "size": 12,
+        "max_length": 12,
+        "default": 86400
+    },
+    "alert_bl_trigger": {
+        "friendly_name": "Baseline Trigger Count",
+        "description": "Default number of consecutive times the Data Source must be in breach of the calculated Baseline Threshold for an Alert to be raised.",
+        "method": "textbox",
+        "size": 4,
+        "max_length": 4,
+        "default": 2
+    },
+    "alert_bl_percent_def": {
+        "friendly_name": "Baseline Deviation Percentage",
+        "description": "This is the default value used in creating Thresholds or templates.",
+        "method": "textbox",
+        "size": 3,
+        "max_length": 3,
+        "default": 20
+    },
+    "thold_alerting_header3": {
+        "friendly_name": "SNMP Notification Options",
+        "method": "spacer"
+    },
+    "thold_alert_snmp": {
+        "friendly_name": "SNMP Notifications",
+        "description": "Threshold status messages (informs/traps) will be sent to SNMP notification receivers. This includes Alerts, Warnings and Restoration traps per default. Note: This feature requires the Cacti SNMPAgent plugin.",
+        "method": "checkbox",
+        "default": "0"
+    },
+    "thold_alert_snmp_warning": {
+        "friendly_name": "Disable Warning Notifications",
+        "description": "If this is checked, Threshold will not send a notification when a warning Threshold has been breached.",
+        "method": "checkbox"
+    },
+    "thold_alert_snmp_normal": {
+        "friendly_name": "Disable Restoration Notifications",
+        "description": "If this is checked, Threshold will not send a notification when the Threshold has returned to normal status.",
+        "method": "checkbox"
+    },
+    "thold_email_header": {
+        "friendly_name": "Emailing Options",
+        "method": "spacer"
+    },
+    "thold_email_prio": {
+        "friendly_name": "Send Emails with Urgent Priority",
+        "description": "Allows you to set Emails with urgent priority",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_send_text_only": {
+        "friendly_name": "Send Alerts as Text",
+        "description": "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_send_email_separately": {
+        "friendly_name": "Send Email separately for each address",
+        "description": "If checked, this will cause all Emails to be sent separately for each address.",
+        "method": "checkbox",
+        "default": ""
+    },
+    "thold_from_email": {
+        "friendly_name": "From Email Address",
+        "description": "This is the Email address that the Threshold will appear from.",
+        "method": "textbox",
+        "default": "cacti@example.org",
+        "max_length": 255
+    },
+    "thold_from_name": {
+        "friendly_name": "From Name",
+        "description": "This is the actual name that the Threshold will appear from.",
+        "method": "textbox",
+        "default": "Cacti",
+        "max_length": 255
+    },
+    "thold_device_header": {
+        "friendly_name": "Device Notification Options",
+        "method": "spacer"
+    },
+    "alert_deadnotify": {
+        "friendly_name": "Enable Notifications",
+        "description": "Enable Dead/Recovering host notification",
+        "method": "checkbox",
+        "default": "on"
+    },
+    "alert_deadnotify_one_mail": {
+        "friendly_name": "Single Email Notification",
+        "description": "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices.",
+        "method": "checkbox",
+        "default": "on"
+    },
+    "alert_deadnotify_subject": {
+        "friendly_name": "Single Email Notification Subject",
+        "description": "This is the Email Subject to be used for all Single Email Notification Emails for both Up and Down Devices.",
+        "method": "textbox",
+        "default": "Thold Device Notification: Up/Down Devices Found",
+        "size": 80,
+        "max_length": 255
+    },
+    "thold_notification_delay": {
+        "friendly_name": "Device Notification Delay Options",
+        "description": "Device Notification Delay Options",
+        "method": "hidden"
+    },
+    "alert_notification_pause": {
+        "friendly_name": "Notification Delay",
+        "description": "If a large influx of Down Device Notifications come in, Cacti can pause sending out those Notifications for a certain period of time to see if the issue is transient before sending them out.  Select the threshold Down Device Notifications before the Pause is Triggered.",
+        "array": {
+            "-1": "Disabled",
+            "10|eg": "> 10 Devices",
+            "30|eg": "> 30 Devices",
+            "50|eg": "> 50 Devices",
+            "100|eg": "> 100 Devices",
+            "1000|eg": "> 1000 Devices",
+            "2000|eg": "> 2000 Devices",
+            "3000|eg": "> 3000 Devices",
+            "10|peg": "> 10 % of Devices Globally",
+            "20|peg": "> 20 % of Devices Globally",
+            "30|peg": "> 30 % of Devices Globally",
+            "40|peg": "> 40 % of Devices Globally",
+            "50|peg": "> 50 % of Devices Globally",
+            "10|es": "> 10 Devices in a Site",
+            "30|es": "> 30 Devices in a Site",
+            "50|es": "> 50 Devices in a Site",
+            "100|es": "> 100 Devices in a Site",
+            "1000|es": "> 1000 Devices in a Site",
+            "2000|es": "> 2000 Devices in a Site",
+            "3000|es": "> 3000 Devices in a Site",
+            "10|pes": "> 10 % of Devices in a Site",
+            "20|pes": "> 20 % of Devices in a Site",
+            "30|pes": "> 30 % of Devices in a Site",
+            "40|pes": "> 40 % of Devices in a Site",
+            "50|pes": "> 50 % of Devices in a Site"
+        },
+        "method": "hidden",
+        "default": "-1"
+    },
+    "alert_notification_delay": {
+        "friendly_name": "Notification Delay",
+        "description": "If you choose to delay Notifications for a large Down Devices Notification inrush, how long are you willing to wait before allowing the notifications to be processed?",
+        "array": {
+            "5": "5 Minutes",
+            "10": "10 Minutes",
+            "15": "15 Minutes",
+            "20": "20 Minutes"
+        },
+        "method": "hidden",
+        "default": "-1"
+    },
+    "thold_device_email": {
+        "friendly_name": "Device Notification Email Options",
+        "method": "spacer"
+    },
+    "alert_email": {
+        "friendly_name": "Global Notification Email",
+        "description": "This is the Email Address that the Dead Device Notifications will be sent to if the Global Notification List is selected.",
+        "method": "textbox",
+        "size": 80,
+        "max_length": 255
+    },
+    "thold_down_subject": {
+        "friendly_name": "Down Subject",
+        "description": "This is the Email subject that will be used for Down Device Messages. There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060NOTES&#062",
+        "method": "textbox",
+        "size": 100,
+        "max_length": 255,
+        "default": "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+    },
+    "thold_down_text": {
+        "friendly_name": "Down Message",
+        "description": "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062",
+        "method": "textarea",
+        "class": "textAreaNotes",
+        "textarea_rows": "7",
+        "textarea_cols": "80",
+        "default": "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+    },
+    "thold_up_subject": {
+        "friendly_name": "Recovering Subject",
+        "description": "This is the Email subject that will be used for Recovering Device Messages. There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062",
+        "method": "textbox",
+        "size": 100,
+        "max_length": 255,
+        "default": "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+    },
+    "thold_up_text": {
+        "friendly_name": "Recovering Message",
+        "description": "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062",
+        "method": "textarea",
+        "class": "textAreaNotes",
+        "textarea_rows": "7",
+        "textarea_cols": "80",
+        "default": "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+    },
+    "thold_device_command": {
+        "friendly_name": "Status Change Command",
+        "description": "When a Device changes state from a Cacti perspective (UP to DOWN or DOWN to RECOVERING/UP), run the following command.  This command must NOT include command line arguments.  However, the following variables can be pulled from the environment of the script:<br>&#060THOLD_HOSTNAME&#062 &#060THOLD_SITE&#062 &#060THOLD_LOCATION&#062 &#060THOLD_HOST_ID&#062 &#060THOLD_DESCRIPTION&#062 &#060THOLD_UPTIME&#062 &#060THOLD_UPTIMETEXT&#062 &#060THOLD_DOWNTIME&#062 &#060THOLD_TIME&#062 &#060THOLD_DATE&#062 &#060THOLD_DATE_RFC822&#062 &#060THOLD_BREACHED_ITEMS&#062 &#060THOLD_MESSAGE&#062 &#060THOLD_SUBJECT&#062 &#060THOLD_DOWNUP&#062 &#060THOLD_SNMP_HOSTNAME&#062 &#060THOLD_SNMP_LOCATION&#062 &#060THOLD_SNMP_CONTACT&#062 &#060THOLD_SNMP_SYSTEM&#062 &#060THOLD_LAST_FAIL&#062 &#060THOLD_AVAILABILITY&#062 &#060THOLD_TOT_POLL&#062 &#060THOLD_FAIL_POLL&#062 &#060THOLD_CUR_TIME&#062 &#060THOLD_AVG_TIME&#062 &#060THOLD_NOTES&#062",
+        "method": "filepath",
+        "file_type": "binary",
+        "size": "100",
+        "max_length": "100",
+        "default": ""
+    },
+    "thold_notify_header": {
+        "friendly_name": "Alert/Warning Message Defaults",
+        "method": "spacer"
+    },
+    "thold_alert_text": {
+        "friendly_name": "Threshold Alert Message",
+        "description": "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062",
+        "method": "textarea",
+        "class": "textAreaNotes",
+        "textarea_rows": "5",
+        "textarea_cols": "80",
+        "default": "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+    },
+    "thold_warning_text": {
+        "friendly_name": "Threshold Warning Message",
+        "description": "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062",
+        "method": "textarea",
+        "class": "textAreaNotes",
+        "textarea_rows": "5",
+        "textarea_cols": "80",
+        "default": "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+    },
+    "thold_restoral_text": {
+        "friendly_name": "Threshold Restoral Message",
+        "description": "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062",
+        "method": "textarea",
+        "class": "textAreaNotes",
+        "textarea_rows": "5",
+        "textarea_cols": "80",
+        "default": "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+    },
+    "extra_setting": {
+        "method": "checkbox"
+    }
+}
