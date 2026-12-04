@@ -338,3 +338,65 @@ function thold_check_threshold(&$thold_data) {
 			break;
 	}
 }
+
+/**
+ * thold_breach_count_step - advances a breach counter for one breaching reading and decides
+ * whether to notify. Pure. A device in maintenance does not count. A re-alert is due when the
+ * count is past the trigger and on a multiple of the repeat interval.
+ *
+ * @param int|string $count        The current fail count.
+ * @param int|string $trigger      The fail count that triggers the first notification.
+ * @param int|string $repeat_alert Re-alert every this many breaches past the trigger; 0 never.
+ * @param bool       $maint_dev    Whether the device is in a maintenance window.
+ *
+ * @return array{count: int|string, ra: bool, notify: bool}
+ */
+function thold_breach_count_step($count, $trigger, $repeat_alert, $maint_dev) {
+	if (!$maint_dev) {
+		$count++;
+	}
+
+	// Re-Alert?
+	$ra = ($count > $trigger && $repeat_alert != 0 && $count % $repeat_alert == 0);
+
+	return [
+		'count'  => $count,
+		'ra'     => $ra,
+		'notify' => ($count == $trigger || $ra) && !$maint_dev,
+	];
+}
+
+/**
+ * thold_realert_suspended - whether a re-alert must be held back because the threshold resets
+ * its acknowledgment and the operator has cleared it. Pure.
+ *
+ * @param bool  $ra         Whether this is a re-alert.
+ * @param array $thold_data The threshold row (reset_ack and acknowledgment).
+ *
+ * @return bool
+ */
+function thold_realert_suspended($ra, array $thold_data) {
+	return $ra && $thold_data['reset_ack'] == 'on' && $thold_data['acknowledgment'] == '';
+}
+
+/**
+ * thold_mark_new_breach - records that a threshold has newly breached: stamps lastchanged and,
+ * when the threshold persists or resets acknowledgments, sets it to require one.
+ *
+ * @param array $thold_data The threshold row.
+ *
+ * @return void
+ */
+function thold_mark_new_breach(array $thold_data) {
+	db_execute_prepared('UPDATE thold_data
+	SET lastchanged = NOW()
+	WHERE id = ?',
+		[$thold_data['id']]);
+
+	if ($thold_data['persist_ack'] == 'on' || $thold_data['reset_ack'] == 'on') {
+		db_execute_prepared('UPDATE thold_data
+		SET acknowledgment = "on"
+		WHERE id = ?',
+			[$thold_data['id']]);
+	}
+}
