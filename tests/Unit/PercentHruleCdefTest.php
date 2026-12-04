@@ -30,7 +30,7 @@ beforeAll(function () {
  *
  * @return string The graph_defs the hook produced.
  */
-function percent_hrule_defs(array $cdefItems, $cdefId = 7) {
+function thold_percent_hrule_defs(array $cdefItems, $cdefId = 7) {
 	$thold = [
 		'id'                   => 1,
 		'local_graph_id'       => 10,
@@ -72,7 +72,7 @@ function percent_hrule_defs(array $cdefItems, $cdefId = 7) {
 }
 
 it('scales the percentage HRULE through the graph item CDEF', function () {
-	$defs = percent_hrule_defs([
+	$defs = thold_percent_hrule_defs([
 		['type' => 4, 'value' => 'CURRENT_DATA_SOURCE'],
 		['type' => 6, 'value' => '8'],
 		['type' => 2, 'value' => '3'],
@@ -82,7 +82,7 @@ it('scales the percentage HRULE through the graph item CDEF', function () {
 });
 
 it('maps every arithmetic operator code', function () {
-	$defs = percent_hrule_defs([
+	$defs = thold_percent_hrule_defs([
 		['type' => 4, 'value' => 'CURRENT_DATA_SOURCE'],
 		['type' => 6, 'value' => '1'],
 		['type' => 2, 'value' => '1'],
@@ -98,11 +98,11 @@ it('maps every arithmetic operator code', function () {
 });
 
 it('draws the raw rule when the graph item has no CDEF', function () {
-	expect(percent_hrule_defs([], 0))->toContain('CDEF:th0ahi=b,90,100,/,* ');
+	expect(thold_percent_hrule_defs([], 0))->toContain('CDEF:th0ahi=b,90,100,/,* ');
 });
 
 it('draws the raw rule when the CDEF cannot be expressed for rrdtool', function () {
-	expect(percent_hrule_defs([
+	expect(thold_percent_hrule_defs([
 		['type' => 4, 'value' => 'CURRENT_GRAPH_MAXIMUM_VALUE'],
 		['type' => 6, 'value' => '8'],
 		['type' => 2, 'value' => '3'],
@@ -110,7 +110,7 @@ it('draws the raw rule when the CDEF cannot be expressed for rrdtool', function 
 });
 
 it('draws the raw rule when the CDEF never uses the data source', function () {
-	expect(percent_hrule_defs([
+	expect(thold_percent_hrule_defs([
 		['type' => 6, 'value' => '8'],
 	]))->toContain('CDEF:th0ahi=b,90,100,/,* ');
 });
