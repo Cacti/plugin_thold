@@ -135,9 +135,9 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
 				logger($subject, $url, $syslog_priority, $syslog_facility);
 			}
 
-			if (trim($alert_emails) != '') {
-				$message = get_thold_alert_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
+			$message = get_thold_alert_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
 
+			if (trim($alert_emails) != '') {
 				thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
 			}
 
@@ -487,9 +487,9 @@ function thold_hilow_restoral_from_alert(array &$thold_data, array $context, arr
 	$notify_list_id = $thold_data['notify_alert'];
 	$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
-	if (trim($alert_emails) != '' && $thold_data['restored_alert'] != 'on') {
-		$message = get_thold_restoral_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
+	$message = get_thold_restoral_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
 
+	if (trim($alert_emails) != '' && $thold_data['restored_alert'] != 'on') {
 		thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
 	}
 

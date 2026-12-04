@@ -35,7 +35,9 @@ if (function_exists('pcntl_async_signals')) {
 chdir(__DIR__);
 chdir('../../');
 
-require_once('./include/cli_check.php');
+global $config;
+
+require_once(__DIR__ . '/../../include/cli_check.php');
 require_once($config['base_path'] . '/lib/rrd.php');
 require($config['base_path'] . '/plugins/thold/includes/arrays.php');
 require_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -115,11 +117,11 @@ exit(0);
 /**
  * sig_handler - provides a generic means to catch exceptions to the Cacti log.
  *
- * @param $signo - (int) the signal that was thrown by the interface.
+ * @param int $signo The signal that was thrown by the interface.
  *
- * @returns - null
+ * @return void
  */
-function sig_handler($signo) {
+function sig_handler(int $signo): void {
 	global $thread;
 
 	switch ($signo) {

@@ -90,6 +90,8 @@ it('describes a threshold change with its data template and data source', functi
 	expect(CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params'])->toBe([3]);
 })->with([
 	['acknowledge_threshold', 'Acknowledged'],
+	['suspend_acknowledge_threshold', 'Acknowledgment Suspended'],
+	['resume_acknowledge_threshold', 'Acknowledgment Resumed'],
 	['enabled_threshold', 'Enabled'],
 	['disabled_threshold', 'Disabled'],
 	['reapply_name', 'Reapply Suggested Name'],

@@ -224,6 +224,8 @@ $thold_states = [
 	]
 ];
 
+global $config;
+
 if ($config['cacti_server_os'] == 'unix') {
 	$syslog_facil_array = [
 		LOG_AUTH     => 'Auth',
@@ -383,7 +385,7 @@ switch($step) {
 			3    => __('Every %d Minutes', 15, 'thold'),
 			4    => __('Every %d Minutes', 20, 'thold'),
 			6    => __('Every %d Minutes', 30, 'thold'),
-			8    => __('Every %d Minutes', 45, 'thold'),
+			8    => __('Every %d Minutes', 40, 'thold'),
 			12   => __('Every Hour', 'thold'),
 			24   => __('Every %d Hours', 2, 'thold'),
 			36   => __('Every %d Hours', 3, 'thold'),
@@ -404,7 +406,7 @@ switch($step) {
 			3    => __('%d Minutes', 15, 'thold'),
 			4    => __('%d Minutes', 20, 'thold'),
 			6    => __('%d Minutes', 30, 'thold'),
-			8    => __('%d Minutes', 45, 'thold'),
+			8    => __('%d Minutes', 40, 'thold'),
 			12   => __('%d Hour', 1, 'thold'),
 			24   => __('%d Hours', 2, 'thold'),
 			36   => __('%d Hours', 3, 'thold'),
@@ -425,7 +427,7 @@ switch($step) {
 			3    => __('%d Minutes', 15, 'thold'),
 			4    => __('%d Minutes', 20, 'thold'),
 			6    => __('%d Minutes', 30, 'thold'),
-			8    => __('%d Minutes', 45, 'thold'),
+			8    => __('%d Minutes', 40, 'thold'),
 			12   => __('%d Hour', 1, 'thold'),
 			24   => __('%d Hours', 2, 'thold'),
 			36   => __('%d Hours', 3, 'thold'),
@@ -445,7 +447,7 @@ switch($step) {
 		$repeatarray = [
 			0    => __('Never', 'thold'),
 			1    => __('Every Polling', 'thold'),
-			2    => __('Every %d Pollings', 1, 'thold'),
+			2    => __('Every %d Pollings', 2, 'thold'),
 			3    => __('Every %d Pollings', 3, 'thold'),
 			4    => __('Every %d Pollings', 4, 'thold'),
 			6    => __('Every %d Pollings', 6, 'thold'),
@@ -472,7 +474,7 @@ switch($step) {
 			12   => __('%d Pollings', 12, 'thold'),
 			24   => __('%d Pollings', 24, 'thold'),
 			36   => __('%d Pollings', 36, 'thold'),
-			48   => __('%d Pollings', 45, 'thold'),
+			48   => __('%d Pollings', 48, 'thold'),
 			72   => __('%d Pollings', 72, 'thold'),
 			96   => __('%d Pollings', 96, 'thold'),
 			144  => __('%d Pollings', 144, 'thold'),

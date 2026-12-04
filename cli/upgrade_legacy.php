@@ -43,7 +43,9 @@ if (strpos($dir, 'plugins') !== false) {
 	chdir('../../../');
 }
 
-include('./include/cli_check.php');
+global $config;
+
+include(__DIR__ . '/../../../include/cli_check.php');
 
 include_once($config['base_path'] . '/plugins/thold/setup.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');

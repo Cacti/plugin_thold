@@ -31,7 +31,9 @@ if (function_exists('pcntl_async_signals')) {
 chdir(__DIR__);
 chdir('../../');
 
-require_once('./include/cli_check.php');
+global $config;
+
+require_once(__DIR__ . '/../../include/cli_check.php');
 require_once($config['base_path'] . '/lib/rrd.php');
 // thold_mail() calls get_timespan() for alerts with a <GRAPH> tag.
 require_once($config['base_path'] . '/lib/time.php');
@@ -117,6 +119,8 @@ if (!register_process_start('thold', 'child', $thread, $timeout)) {
 		AND taskname = "child"
 		AND taskid = ?',
 		[$thread]);
+
+	$running = false;
 
 	if ($config['cacti_server_os'] == 'unix') {
 		if (function_exists('posix_getpgid')) {
@@ -277,11 +281,11 @@ while (true) {
 /**
  * sig_handler - provides a generic means to catch exceptions to the Cacti log.
  *
- * @param $signo - (int) the signal that was thrown by the interface.
+ * @param int $signo The signal that was thrown by the interface.
  *
- * @returns - null
+ * @return void
  */
-function sig_handler($signo) {
+function sig_handler(int $signo): void {
 	global $thread;
 
 	switch ($signo) {
@@ -291,8 +295,6 @@ function sig_handler($signo) {
 			unregister_process('thold', 'child', $thread);
 
 			exit;
-
-			break;
 		default:
 			// ignore all other signals
 	}
@@ -360,12 +362,14 @@ function thold_db_connection() {
  *                           connection handle to close before
  *                           reconnecting (default null).
  *
- * @return object|resource The new database connection handle.
+ * @return object The new database connection handle.
  */
 function thold_db_reconnect($cnn_id = null) {
+	global $database_default, $database_hostname, $database_username, $database_password, $database_port, $database_ssl, $database_type;
+
 	chdir(__DIR__);
 
-	include('../../include/config.php');
+	include(__DIR__ . '/../../include/config.php');
 
 	if (is_object($cnn_id)) {
 		db_close($cnn_id);

@@ -2376,6 +2376,10 @@ msgstr ""
 msgid "Created %s thresholds"
 msgstr ""
 
+#: includes/threshold_api.php
+msgid "Unable to save the Threshold"
+msgstr ""
+
 #: setup.php
 msgid "No Threshold(s) Created.  Threshold(s) Template not found."
 msgstr ""

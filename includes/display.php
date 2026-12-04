@@ -687,7 +687,8 @@ function thold_format_number($value, $digits = 2, $baseu = 1024, $show_suffix = 
 			$units  = ' K';
 			$value /= $baseu;
 		} else {
-			return number_format_i18n($value, $digits, $baseu) . $units . $suffix;
+			// Nothing was scaled, so there is no magnitude for the binary 'i' to qualify
+			return number_format_i18n($value, $digits, $baseu) . ($units_suffix == '' ? '' : $suffix);
 		}
 
 		if (abs($value) >= $baseu) {
@@ -870,6 +871,14 @@ function thold_str_replace(string $search, $replace, ?string $subject): string {
 	return str_replace($search, $replace ?? '', $subject ?? '');
 }
 
+/**
+ * Builds the Graph Timespan form field definition.
+ *
+ * @param array<int, string> $graph_timespans The selectable timespans.
+ * @param mixed              $value           The current value.
+ *
+ * @return array<string, mixed>
+ */
 function thold_graph_timespan_form_field(array $graph_timespans, $value): array {
 	return [
 		'friendly_name' => __('Graph Timespan'),
@@ -881,6 +890,13 @@ function thold_graph_timespan_form_field(array $graph_timespans, $value): array 
 	];
 }
 
+/**
+ * Builds the Acknowledgment Options form field definition.
+ *
+ * @param mixed $acknowledgment The current acknowledgment level.
+ *
+ * @return array<string, mixed>
+ */
 function thold_acknowledgment_form_field($acknowledgment): array {
 	return [
 		'friendly_name' => __('Acknowledgment Options', 'thold'),

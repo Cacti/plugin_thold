@@ -256,9 +256,9 @@ jobs:
         path: ${{ github.workspace }}/cacti/plugins/thold/coverage/
         if-no-files-found: warn
 
-    - name: Remove the plugins directory exclusion from the .phpstan.neon
+    - name: Limit the .phpstan.neon plugins exclusion to the plugin's PHPUnit tests
       if: ${{ env.CACTI != '1.2.x' }}
-      run: sed '/plugins/d' -i .phpstan.neon
+      run: sed 's#- plugins/\*#- plugins/thold/tests/*#' -i .phpstan.neon
       working-directory: ${{ github.workspace }}/cacti
 
     - name: Mark composer scripts executable

@@ -22,6 +22,8 @@
  +-------------------------------------------------------------------------+
 */
 
+global $config;
+
 include_once(__DIR__ . '/../../../include/cli_check.php');
 
 chdir($config['base_path']);

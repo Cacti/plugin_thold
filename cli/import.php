@@ -27,6 +27,8 @@ ini_set('max_execution_time', '0');
 
 error_reporting(E_ALL);
 
+global $config;
+
 include(__DIR__ . '/../../../include/cli_check.php');
 include_once($config['base_path'] . '/lib/xml.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');

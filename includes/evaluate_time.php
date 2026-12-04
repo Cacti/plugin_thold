@@ -232,7 +232,7 @@ function thold_time_alert(array &$thold_data, array $context, array $h, $maint_d
 	$subject = get_email_subject('ALERT', $etrigger, $lastread, $ra, $breach_up, $thold_data);
 
 	if ($notify) {
-		if (!$suspend_notify && !$maint_dev) {
+		if (!$suspend_notify) {
 			thold_debug('Alerting is necessary');
 
 			if ($syslog) {
@@ -360,7 +360,7 @@ function thold_time_warning(array &$thold_data, array $context, array $h, $maint
 	$subject = get_email_subject('WARNING', $etrigger, $lastread, $ra, $warning_breach_up, $thold_data);
 
 	if ($notify) {
-		if (!$suspend_notify && !$maint_dev) {
+		if (!$suspend_notify) {
 			if ($syslog) {
 				logger($subject, $url, $syslog_priority, $syslog_facility);
 			}
@@ -395,7 +395,7 @@ function thold_time_warning(array &$thold_data, array $context, array $h, $maint
 		$subject = get_email_subject('ALERT > WARNING', false, $lastread, false, $warning_breach_up, $thold_data);
 
 		thold_record_transition($thold_data, 2, ($warning_breach_up ? $thold_data['time_warning_hi'] : $thold_data['time_warning_low']),
-			ST_NOTIFYRAW, $subject, $maint_dev, $alert_emails, $alert_bcc_emails);
+			ST_NOTIFYAW, $subject, $maint_dev, $alert_emails, $alert_bcc_emails);
 	} else {
 		thold_record_transition($thold_data, 2, ($warning_breach_up ? $thold_data['time_warning_hi'] : $thold_data['time_warning_low']),
 			ST_TRIGGERW, $subject, $maint_dev, $warning_emails, $warning_bcc_emails);
@@ -436,10 +436,10 @@ function thold_time_normal(array &$thold_data, array $context, array $h, $maint_
 
 	$subject = get_email_subject('NORMAL', false, $lastread, false, false, $thold_data);
 
-	if ($alertstat != 0 && $warning_failures >= $warning_trigger && $thold_data['restored_alert'] != 'on') {
-		thold_time_restoral_from_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
-	} elseif ($alertstat != 0 && $failures >= $trigger && $thold_data['restored_alert'] != 'on') {
+	if ($alertstat != 0 && $failures >= $trigger && $thold_data['restored_alert'] != 'on') {
 		thold_time_restoral_from_alert($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
+	} elseif ($alertstat != 0 && $warning_failures >= $warning_trigger && $thold_data['restored_alert'] != 'on') {
+		thold_time_restoral_from_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
 	} elseif ($alertstat != 0 && $thold_data['restored_alert'] != 'on') {
 		/*
 		 * Neither the warning nor the alert failure counts reached
@@ -589,9 +589,9 @@ function thold_time_restoral_from_alert(array &$thold_data, array $context, arra
 		$notify_list_id = $thold_data['notify_alert'];
 		$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
-		if (trim($alert_emails) != '' && $thold_data['restored_alert'] != 'on') {
-			$message = get_thold_restoral_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
+		$message = get_thold_restoral_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
 
+		if (trim($alert_emails) != '' && $thold_data['restored_alert'] != 'on') {
 			thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
 		}
 

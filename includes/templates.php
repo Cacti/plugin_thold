@@ -194,7 +194,7 @@ function autocreate($device_ids, $graph_ids = '', $graph_template_id = '', $thol
 
 	// Don't autocreate if not asked to
 	if (isset_request_var('save_autocreate') && get_filter_request_var('save_autocreate') == 0) {
-		return;
+		return 0;
 	}
 
 	$sql_where = '';
@@ -676,11 +676,14 @@ function update_suggested_names_from_template($id, $thold_id = -1) {
 	}
 }
 
-/** get_hash_thold_template - returns the current unique hash for a thold_template
- * @param       $id - (int) the ID of the thold template to return a hash for
- * @param mixed $id
- * @returns - a 128-bit, hexadecimal hash */
-function get_hash_thold_template($id) {
+/**
+ * get_hash_thold_template - returns the current unique hash for a thold_template
+ *
+ * @param int|string $id The ID of the thold template to return a hash for.
+ *
+ * @return string A 128-bit, hexadecimal hash.
+ */
+function get_hash_thold_template($id): string {
 	$hash = db_fetch_cell_prepared('SELECT hash
 		FROM thold_template
 		WHERE id = ?',

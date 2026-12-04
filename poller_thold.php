@@ -33,7 +33,9 @@ if (strpos($dir, 'plugins') !== false) {
 	chdir('../../');
 }
 
-include('./include/cli_check.php');
+global $config;
+
+include(__DIR__ . '/../../include/cli_check.php');
 include_once($config['base_path'] . '/plugins/thold/setup.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 include_once($config['base_path'] . '/plugins/thold/includes/polling.php');
@@ -325,8 +327,10 @@ function perform_thold_processes() {
 
 /**
  * display_version - displays version information
+ *
+ * @return void
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -340,8 +344,10 @@ function display_version() {
 
 /**
  * display_help - displays the usage of the function
+ *
+ * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print "\nusage: poller_thold.php [--debug] [--force]\n\n";

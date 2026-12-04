@@ -502,7 +502,7 @@ function thold_threshold_trap_varbinds(array $thold_snmp_data, array $event, $de
  * @return void
  */
 function thold_send_threshold_trap(array $thold_data, array $h, array $overwrite, array $event) {
-	$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
+	$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $event['eventClass'] ?? 3);
 
 	thold_snmptrap(thold_threshold_trap_varbinds($thold_snmp_data, $event, gethostbyname($h['hostname'])), SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
 }

@@ -256,7 +256,7 @@ function get_email_subject($phase, $trigger, $lastread, $ra, $breach_up, &$thold
 		} else {
 			$find = [
 				'<PHASE>',
-				'<THOLDVALUE>',
+				'<THRESHOLDVALUE>',
 				'<CURRENTVALUE>',
 				'<THRESHOLDNAME>',
 				'<DSNAME>',
@@ -384,16 +384,21 @@ function get_email_subject($phase, $trigger, $lastread, $ra, $breach_up, &$thold
  * @param array $thold The threshold row the event is for.
  * @param array $h The device row the threshold belongs to.
  * @param mixed $currentval The threshold's current sample value.
+ * @param int $event_class The CACTI-THOLD-MIB eventClass; 2 reports the Time Based warning limits,
+ *   anything else the alert limits.
  *
  * @global array $thold_types Threshold-type code => display label map, used to validate the
  *   threshold's configured type.
  *
  * @return array The assembled varbind name => value map for thold_snmptrap().
  */
-function get_thold_snmp_data($data_source_name, $thold, $h, $currentval) {
+function get_thold_snmp_data($data_source_name, $thold, $h, $currentval, $event_class = 3) {
 	global $thold_types;
 
 	// Do some replacement of variables
+	$time_hi  = ($event_class == 2 ? ($thold['time_warning_hi'] ?? '') : ($thold['time_hi'] ?? ''));
+	$time_low = ($event_class == 2 ? ($thold['time_warning_low'] ?? '') : ($thold['time_low'] ?? ''));
+
 	$thold_snmp_data = [
 		'eventDateRFC822'			       => date(DATE_RFC822),
 		'eventClass'				           => 3,						// default - see CACTI-THOLD-MIB
@@ -404,8 +409,8 @@ function get_thold_snmp_data($data_source_name, $thold, $h, $currentval) {
 		'eventDevice'				          => $h['hostname'],
 		'eventDataSource'			       => $data_source_name,
 		'eventCurrentValue'			     => $currentval,
-		'eventHigh'					           => ($thold['thold_type'] == 0 ? $thold['thold_hi'] : ($thold['thold_type'] == 2 ? $thold['time_warning_hi'] : '')),
-		'eventLow'					            => ($thold['thold_type'] == 0 ? $thold['thold_low'] : ($thold['thold_type'] == 2 ? $thold['time_warning_low'] : '')),
+		'eventHigh'					           => ($thold['thold_type'] == 0 ? $thold['thold_hi'] : ($thold['thold_type'] == 2 ? $time_hi : '')),
+		'eventLow'					            => ($thold['thold_type'] == 0 ? $thold['thold_low'] : ($thold['thold_type'] == 2 ? $time_low : '')),
 		'eventNotificationType'		  => 5,						// default - see CACTI-THOLD-MIB
 		'eventStatus'				          => 3,						// default - see CACTI-THOLD-MIB
 		'eventRealertStatus'		     => 1,						// default - see CACTI-THOLD-MIB
@@ -448,8 +453,10 @@ function get_thold_snmp_data($data_source_name, $thold, $h, $currentval) {
  * @param string $string The raw string containing tokens to resolve.
  * @param bool $shell When true, substituted values are shell-escaped and deferred via
  *   thold_defer_placeholder() until every substitution phase has run.
- * @param array|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
+ * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
  *   this call resolve its own placeholders before returning.
+ *
+ * @param-out array<string, mixed> $deferred
  *
  * @global array $config Cacti's global configuration array.
  *
@@ -857,10 +864,12 @@ function thold_set_environ($text, &$thold, &$h, $currentval, $local_graph_id, $d
  * @param string $data_source_name The data source name the threshold monitors.
  * @param bool $shell When true, substituted values are shell-escaped and deferred via
  *   thold_defer_placeholder() until every substitution phase has run.
- * @param array|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
+ * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
  *   this call resolve its own placeholders before returning.
  *
  * @global array $thold_types Threshold-type code => display label map.
+ *
+ * @param-out array<string, mixed> $deferred
  *
  * @return string The text with all resolvable tags substituted.
  */
@@ -1104,11 +1113,11 @@ function get_thold_restoral_text($data_source_name, $thold, $h, $currentval, $lo
  *   generated cacti@hostname address) when empty.
  * @param string $subject The message subject line.
  * @param string $message The message body (may contain a `<GRAPH>`/`<SUBJECT>` token).
- * @param array $filename Graph attachment descriptor(s) (local_graph_id/local_data_id), or a
- *   single descriptor array.
- * @param array $headers Additional mail headers to merge in.
+ * @param array|string $filename Graph attachment descriptor(s) (local_graph_id/local_data_id), or a
+ *   single descriptor array; an empty string means no attachment.
+ * @param array|string $headers Additional mail headers to merge in; a non-array value is ignored.
  * @param int $notify_list_id The notification list id this send belongs to, when queuing.
- * @param array &$host The device row associated with this notification.
+ * @param array<string, mixed> &$host The device row associated with this notification.
  * @param string $format_file Optional report format file to wrap the message body in.
  * @param int $graph_timespan The graph attachment's timespan, in days.
  * @param string $topic The notification_queue topic to use when queuing.
@@ -1311,7 +1320,7 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
 		 * each address and drop the empty ones. Untrimmed, " b@example.com"
 		 * fails validation and was skipped without a word (#754).
 		 */
-		$ar_to_email = array_filter(array_map('trim', explode(',', $to_email)), 'strlen');
+		$ar_to_email = array_filter(array_map('trim', explode(',', $to_email)), fn ($address) => $address !== '');
 
 		foreach ($ar_to_email as $to) {
 			if (filter_var($to, FILTER_VALIDATE_EMAIL) == $to) {
@@ -1335,7 +1344,7 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
 						[$from_email, $from_name],
 						$to,
 						'',
-						'',
+						$bcc_email,
 						'',
 						$subject,
 						$text['html'],
@@ -1372,14 +1381,16 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
  * @param array &$data The notification payload to persist (JSON-encoded).
  * @param string $id The key within $data['data'] holding the source object's id.
  * @param int|null $list_id The notification list id this entry belongs to; null is stored as 0 (no list).
- * @param array &$host The originating device row, if any.
+ * @param array<string, mixed> &$host The originating device row, if any.
  *
  * @return void
  */
 function thold_notification_add($topic, &$data, $id = 'id', $list_id = 0, &$host = []) {
 	$now = date('Y-m-d H:i:s');
 
-	if (isset($data['data'][$id])) {
+	if (isset($data[$id])) {
+		$id = $data[$id];
+	} elseif (isset($data['data'][$id])) {
 		$id = $data['data'][$id];
 	} else {
 		$id = 0;
@@ -1392,7 +1403,7 @@ function thold_notification_add($topic, &$data, $id = 'id', $list_id = 0, &$host
 	} elseif (isset($data['subject'])) {
 		$name = $data['subject'];
 	} else {
-		$name = 'Not Specfified';
+		$name = 'Not Specified';
 	}
 
 	if (isset($host['id'])) {

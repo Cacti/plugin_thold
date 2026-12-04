@@ -104,8 +104,10 @@ function thold_get_ref_values($local_data_id, $data_source_name, $current_time, 
  * @param mixed $local_data_id
  * @param mixed $ref_time
  * @param mixed $ref_range
+ *
+ * @return bool
  */
-function thold_check_exception_periods($local_data_id, $ref_time, $ref_range) {
+function thold_check_exception_periods($local_data_id, $ref_time, $ref_range): bool {
 	// TO-DO
 	// Check if the reference time falls into global exceptions
 	// Check if the current time falls into global exceptions
@@ -131,10 +133,10 @@ function thold_check_exception_periods($local_data_id, $ref_time, $ref_range) {
  * for $ref_range seconds. Then it finds minimum and maximum values and calculates
  * allowed deviations from those values.
  *
- * @param $local_data_id    - the data source to check the data
- * @param $data_source_name - the data source name to gather data from
- * @param $current_value    - the current data source value
- * @param $thold_data       - The thold data structure
+ * @param int|string           $local_data_id    - the data source to check the data
+ * @param string               $data_source_name - the data source name to gather data from
+ * @param mixed                $current_value    - the current data source value
+ * @param array<string, mixed> &$thold_data      - The thold data structure
  *
  * @return integer - integer value that indicates status
  *                 -2 if the exception is active
@@ -348,8 +350,8 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 		print 'Ref. value (min): ' . (isset($ref_value_min) ? $ref_value_min : 'N/A') . "\n";
 		print 'Ref. value (max): ' . (isset($ref_value_max) ? $ref_value_max : 'N/A') . "\n";
 		print 'Cur. value: ' . $current_value . "\n";
-		print 'Low bl thresh: ' . (isset($blt_low) ? $blt_low : 'N/A') . "\n";
-		print 'High bl thresh: ' . (isset($blt_high) ? $blt_high : 'N/A') . "\n";
+		print 'Low bl thresh: ' . ($blt_low !== '' ? $blt_low : 'N/A') . "\n";
+		print 'High bl thresh: ' . ($blt_high !== '' ? $blt_high : 'N/A') . "\n";
 		print 'Check against baseline: ';
 
 		switch($failed) {

@@ -793,7 +793,7 @@ function get_current_value($local_data_id, $data_template_rrd_id, $cdef = 0, $mi
 	$last_time_entry = (intval($last_time_entry / 100) * 100) - $step;
 	$last_needed     = $last_time_entry + $step;
 
-	$result = rrdtool_function_fetch($local_data_id, trim($last_time_entry), trim($last_needed));
+	$result = rrdtool_function_fetch($local_data_id, (string) $last_time_entry, (string) $last_needed);
 
 	// Return Blank if the data source is not found (Newly created?)
 	if (!isset($result['data_source_names'])) {

@@ -115,3 +115,14 @@ it('sends one trap describing the transition', function (array $overrides, array
 		'<FAIL_COUNT>/<FAIL_DURATION>',
 	],
 ]);
+
+it('reports the warning limits for a time based warning and the alert limits otherwise', function (int $lastread, float $expectedHigh) {
+	threshold_trap_scenario(['thold_type' => 2, 'time_hi' => 90, 'time_warning_hi' => 80, 'lastread' => $lastread])->poll();
+
+	$traps = CactiStubs::callsTo('snmpagent_notification');
+
+	expect($traps[0]['params']['eventHigh'])->toEqual($expectedHigh);
+})->with([
+	'warning' => [85, 80.0],
+	'alert'   => [95, 90.0],
+]);

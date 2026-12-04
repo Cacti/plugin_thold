@@ -53,11 +53,7 @@ function pre_process_device_notifications() {
 		foreach ($options as $option) {
 			$value_array = explode('|', $option);
 
-			if (isset($value_array[0])) {
-				$value = $value_array[0];
-			} else {
-				$value = '';
-			}
+			$value = $value_array[0];
 
 			if (isset($value_array[1])) {
 				$type = $value_array[1];
@@ -536,8 +532,8 @@ function thold_notification_elapsed_seconds($elapsed) {
 		return false;
 	}
 
-	$days    = isset($parts[1]) && $parts[1] !== '' ? (int) $parts[1] : 0;
-	$hours   = isset($parts[2]) && $parts[2] !== '' ? (int) $parts[2] : 0;
+	$days    = $parts[1] !== '' ? (int) $parts[1] : 0;
+	$hours   = $parts[2] !== '' ? (int) $parts[2] : 0;
 	$minutes = (int) $parts[3];
 	$seconds = (int) $parts[4];
 
@@ -1083,8 +1079,10 @@ function thold_notification_fields($data, array $names) {
  * @param mixed $error
  * @param mixed $runtime
  * @param mixed $previous_attempts
+ *
+ * @return bool
  */
-function thold_notification_record_delivery($id, $pid, $error, $runtime, $previous_attempts = 0) {
+function thold_notification_record_delivery($id, $pid, $error, $runtime, $previous_attempts = 0): bool {
 	return thold_notification_record_deliveries([(int) $id => $previous_attempts], $pid, $error, $runtime);
 }
 

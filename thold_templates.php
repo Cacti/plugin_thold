@@ -24,7 +24,9 @@
 
 chdir('../../');
 
-include_once('./include/auth.php');
+global $config;
+
+include_once(__DIR__ . '/../../include/auth.php');
 include_once($config['base_path'] . '/lib/reports.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 include_once($config['base_path'] . '/plugins/thold/includes/arrays.php');
@@ -250,7 +252,8 @@ function do_actions() {
 		}
 	}
 
-	$tholds     = [];
+	$tholds      = [];
+	$tholds_list = [];
 	$thold_list = '';
 
 	foreach ($_POST as $var => $val) {
@@ -1043,7 +1046,8 @@ function template_save_edit() {
  *                                graph preview.
  */
 function template_edit() {
-	global $config, $graph_timespans;
+	global $config, $graph_timespans, $syslog_facil_array, $syslog_priority_array;
+	global $thold_types, $repeatarray, $alertarray, $timearray, $bl_types, $thold_timespans, $data_types, $thold_decimal_digits, $thold_units_convert_array;
 
 	// ================= input validation =================
 	get_filter_request_var('id');
@@ -2341,7 +2345,7 @@ function templates() {
 	$sql_where = '';
 
 	if (strlen(get_request_var('filter'))) {
-		$sql_where .= (strlen($sql_where) ? ' AND' : 'WHERE') . ' thold_template.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%');
+		$sql_where .= 'WHERE thold_template.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%');
 	}
 
 	$sql_order = get_order_string();
@@ -2443,6 +2447,13 @@ function templates() {
 
 	if (cacti_sizeof($template_list)) {
 		foreach ($template_list as $template) {
+			$value_hi         = '';
+			$value_lo         = '';
+			$value_warning_hi = '';
+			$value_warning_lo = '';
+			$value_trig       = '';
+			$value_duration   = '';
+
 			switch ($template['thold_type']) {
 				case 0:					// hi/lo
 					$value_hi               = thold_format_number($template['thold_hi'], 2, 1000);
@@ -2675,7 +2686,8 @@ function template_import() {
 		$xml_data = validate_upload();
 	}
 
-	$errors = 0;
+	$errors     = 0;
+	$debug_data = [];
 
 	$return_data = thold_template_import($xml_data);
 

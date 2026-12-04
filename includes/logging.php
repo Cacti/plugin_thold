@@ -151,7 +151,7 @@ function thold_log($save) {
 			[$dt]);
 
 		if ($save['type'] != 99) {
-			if ($save['status'] == 0) {
+			if ($save['status'] == ST_RESTORAL || $save['status'] == ST_NOTIFYRS) {
 				$desc = 'Threshold Restored  ID: ' . $save['threshold_id'];
 			} else {
 				$desc = 'Threshold Breached  ID: ' . $save['threshold_id'];
@@ -251,17 +251,21 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 	}
 
 	$threshold_actions = [
-		'acknowledge_threshold' => 'Acknowledged',
-		'enabled_threshold'     => 'Enabled',
-		'disabled_threshold'    => 'Disabled',
-		'reapply_name'          => 'Reapply Suggested Name',
-		'auto_created'          => 'Auto-created',
-		'created'               => 'Created',
-		'deleted'               => 'Deleted'
+		'acknowledge_threshold'          => 'Acknowledged',
+		'suspend_acknowledge_threshold'  => 'Acknowledgment Suspended',
+		'resume_acknowledge_threshold'   => 'Acknowledgment Resumed',
+		'enabled_threshold'              => 'Enabled',
+		'disabled_threshold'             => 'Disabled',
+		'reapply_name'                   => 'Reapply Suggested Name',
+		'auto_created'                   => 'Auto-created',
+		'created'                        => 'Created',
+		'deleted'                        => 'Deleted'
 	];
 
 	switch ($changed) {
 		case 'acknowledge_threshold':
+		case 'suspend_acknowledge_threshold':
+		case 'resume_acknowledge_threshold':
 		case 'enabled_threshold':
 		case 'disabled_threshold':
 		case 'reapply_name':
@@ -749,9 +753,9 @@ function thold_cacti_log($string, $thread = '', $stdout = false) {
  * @param int $linenum The line number the error occurred on.
  * @param array $vars Unused; retained for compatibility with PHP's error handler signature.
  *
- * @return void
+ * @return bool Always true: the error is handled here and PHP's standard handler is skipped.
  */
-function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
+function thold_error_handler(int $errno, string $errmsg, string $filename, int $linenum, $vars = []): bool {
 	if (read_config_option('log_verbosity') >= POLLER_VERBOSITY_DEBUG) {
 		// define all error types
 		$errortype = [
@@ -783,16 +787,16 @@ function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
 
 		// let's ignore some lesser issues
 		if (substr_count($errmsg, 'date_default_timezone')) {
-			return;
+			return true;
 		}
 
 		if (substr_count($errmsg, 'Only variables')) {
-			return;
+			return true;
 		}
 
 		// log the error to the Cacti log
 		cacti_log('PROGERR: ' . $err, false, 'THOLD');
 	}
 
-	return;
+	return true;
 }

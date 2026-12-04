@@ -413,10 +413,9 @@ function thold_graph_button($data) {
  *                           the unified delimiter).
  * @param string $string     The string to split.
  *
- * @return array|false The resulting array of substrings, or false on
- *                      failure.
+ * @return array The resulting array of substrings.
  */
-function thold_multiexplode($delimiters, $string) {
+function thold_multiexplode($delimiters, $string): array {
 	$ready = str_replace($delimiters, $delimiters[0], $string);
 
 	return @explode($delimiters[0], $ready);
@@ -446,8 +445,9 @@ function thold_rrd_graph_graph_options($g) {
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
 	// handle thold replacement variables
-	$needles      = [];
-	$replacements = [];
+	$needles           = [];
+	$replacements      = [];
+	$data_template_rrd = [];
 
 	// map the data_template_rrd_id's to the datasource names
 	$defs = explode("\\\n", $g['graph_defs'], -1);
@@ -501,6 +501,8 @@ function thold_rrd_graph_graph_options($g) {
 					[$data_template_rrd_id]);
 
 				// fetch the value from thold
+				$value = '';
+
 				if ($thold_type == '') {
 					$value = '';
 				} elseif ($thold_type == 0 || $thold_type == 1) { // Hi/Low & Baseline
@@ -542,6 +544,8 @@ function thold_rrd_graph_graph_options($g) {
 					[$data_template_rrd_id]);
 
 				// fetch the value from thold
+				$value = '';
+
 				if ($thold_type == '') {
 					$value = '';
 				} elseif ($thold_type == 0 || $thold_type == 1) { // Hi/Low & Baseline
@@ -1117,6 +1121,22 @@ function thold_user_admin_setup_sql_save($save) {
 }
 
 /**
+ * Reports the outcome of a bulk threshold creation.
+ *
+ * @param int    $created The number of thresholds created.
+ * @param string $message The per-threshold detail message.
+ *
+ * @return void
+ */
+function thold_report_template_creation_result(int $created, string $message): void {
+	if (strlen($message)) {
+		thold_raise_message(__('Created %s thresholds', $created, 'thold') . '<br>' . $message, MESSAGE_LEVEL_INFO);
+	} else {
+		thold_raise_message(__('No Threshold(s) Created.  Either they already exist, or no suitable matches found.', 'thold'), MESSAGE_LEVEL_INFO);
+	}
+}
+
+/**
  * Executes the "Create Threshold from Data Source" bulk data source
  * action: creates thresholds for each selected data source using the
  * threshold template chosen on the confirmation page. Registered as
@@ -1133,15 +1153,7 @@ function thold_user_admin_setup_sql_save($save) {
  *                          functions in this file; not used directly
  *                          here.
  */
-function thold_report_template_creation_result(int $created, string $message): void {
-	if (strlen($message)) {
-		thold_raise_message(__('Created %s thresholds', $created, 'thold') . '<br>' . $message, MESSAGE_LEVEL_INFO);
-	} else {
-		thold_raise_message(__('No Threshold(s) Created.  Either they already exist, or no suitable matches found.', 'thold'), MESSAGE_LEVEL_INFO);
-	}
-}
-
-function thold_data_source_action_execute($action) {
+function thold_data_source_action_execute(string $action): string {
 	global $config, $form_array;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');

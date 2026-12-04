@@ -23,7 +23,9 @@
 */
 
 chdir('../../');
-include_once('./include/auth.php');
+global $config;
+
+include_once(__DIR__ . '/../../include/auth.php');
 
 require_once($config['base_path'] . '/lib/rrd.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -133,6 +135,8 @@ function form_actions() {
 
 	// setup some variables
 	$notify_list = '';
+	$notify_array = [];
+	$save_html = '';
 	$i           = 0;
 
 	// loop through each of the graphs selected on the previous page and get more info about them
@@ -155,7 +159,7 @@ function form_actions() {
 
 	html_start_box($actions[get_nfilter_request_var('drp_action')], '60%', '', '3', 'center', '');
 
-	if (isset($notify_array) && cacti_sizeof($notify_array)) {
+	if (cacti_sizeof($notify_array)) {
 		if (get_nfilter_request_var('drp_action') == '1') { // delete
 			print "<tr>
 				<td class='textArea'>
@@ -175,7 +179,7 @@ function form_actions() {
 	print "<tr>
 		<td class='saveRow'>
 			<input type='hidden' name='action' value='actions'>
-			<input type='hidden' name='selected_items' value='" . (isset($notify_array) ? serialize($notify_array) : '') . "'>
+			<input type='hidden' name='selected_items' value='" . serialize($notify_array) . "'>
 			<input type='hidden' name='drp_action' value='" . html_escape(get_nfilter_request_var('drp_action')) . "'>
 			$save_html
 		</td>
@@ -263,6 +267,7 @@ function notify_queue() {
 
 	if ($state == 1) {
 		$ctime = time();
+		$ago   = '';
 
 		if ($sdate > 0) {
 			$ago = get_daysfromtime(time() - $sdate, true, ' ', DAYS_FORMAT_LONG);

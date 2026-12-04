@@ -297,6 +297,7 @@ function thold_config_form() {
  */
 function thold_config_settings() {
 	global $tabs, $settings, $item_rows, $config, $syslog_facil_array, $syslog_priority_array;
+	global $thold_log_retention, $default_priority, $default_facility, $notification_pause_values, $notification_delay_values;
 
 	if (get_current_page() != 'settings.php') {
 		return;

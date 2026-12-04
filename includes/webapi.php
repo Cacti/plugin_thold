@@ -157,7 +157,7 @@ function thold_add_graphs_action_execute() {
 									[$rrdrow['data_input_field_id']]);
 							}
 
-							plugin_thold_log_changes($id, 'created', " $tname [$name]");
+							plugin_thold_log_changes($id, 'created', ["$tname [$name]"]);
 
 							$message .= "Created Threshold for the Graph '$tname' using the Data Source '$name'<br>";
 						}
@@ -1047,6 +1047,9 @@ function thold_new_graphs_save($host_id) {
 
 	debug_log_clear('new_graphs');
 
+	$snmp_query_array = [];
+	$snmp_index_array = [];
+
 	foreach ($selected_graphs_array as $form_type => $form_array) {
 		$current_form_type = $form_type;
 
@@ -1070,7 +1073,7 @@ function thold_new_graphs_save($host_id) {
 			}
 
 			if ($current_form_type == 'cg') {
-				$return_array = create_complete_graph_from_template($graph_template_id, $host_id, '', $values['cg']);
+				$return_array = create_complete_graph_from_template($graph_template_id, $host_id, [], $values['cg']);
 
 				if (cacti_sizeof($return_array)) {
 					thold_raise_message(__esc('Created graph: %s', get_graph_title($return_array['local_graph_id']), 'thold'), MESSAGE_LEVEL_INFO);

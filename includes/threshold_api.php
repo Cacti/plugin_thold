@@ -164,7 +164,8 @@ function save_thold(&$return_url = null) {
 				$temp = get_nfilter_request_var('host_id');
 
 				foreach ($temp as $t) {
-					set_request_var('host_id', input_validate_input_number($t));
+					input_validate_input_number($t, 'host_id');
+					set_request_var('host_id', $t);
 				}
 			}
 		} else {
@@ -421,8 +422,17 @@ function save_thold(&$return_url = null) {
 		$data = db_fetch_row_prepared('SELECT id, thold_template_id
 			FROM thold_data
 			WHERE local_data_id = ?
-			AND data_template_rrd_id = ?',
-			[$local_data_id, $data_template_rrd_id]);
+			AND data_template_rrd_id = ?
+			AND (id = ? OR ? = 0)
+			ORDER BY id
+			LIMIT 1',
+			[$local_data_id, $data_template_rrd_id, $posted_id, $posted_id]);
+
+		if (!cacti_sizeof($data)) {
+			thold_raise_message(__('Unable to save the Threshold', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			return false;
+		}
 
 		thold_template_update_threshold($data['id'], $data['thold_template_id']);
 
@@ -461,8 +471,9 @@ function save_thold(&$return_url = null) {
 	get_filter_request_var('syslog_priority');
 
 	$save = [];
+	$data_source_info = [];
 
-	if ($thold_template_id > 0 && !isset_request_var('id')) {
+	if ($thold_template_id > 0 && !isset_request_var('id') && isset($template)) {
 		$save = $template;
 
 		unset($save['id']);
@@ -554,8 +565,8 @@ function save_thold(&$return_url = null) {
 
 	$save['exempt']               = isset_request_var('exempt') ? 'on' : '';
 	$save['repeat_alert']         = get_filter_request_var('repeat_alert');
-	$save['data_template_id']     = $data_source_info['data_template_id'];
-	$save['data_source_name']     = $data_source_info['data_source_name'];
+	$save['data_template_id']     = $data_source_info['data_template_id'] ?? 0;
+	$save['data_source_name']     = $data_source_info['data_source_name'] ?? '';
 
 	// Acknowledgment
 	if (isset_request_var('acknowledgment')) {
@@ -772,6 +783,10 @@ function save_thold(&$return_url = null) {
 		set_request_var('id', $id);
 	} else {
 		set_request_var('id', '0');
+
+		thold_raise_message(__('Unable to save the Threshold', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
 	}
 
 	if ($save['id'] == 0) {

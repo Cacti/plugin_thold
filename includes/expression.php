@@ -31,7 +31,7 @@
  * thold_expression_rpn_pop - pops and returns the top value off an RPN evaluation stack,
  * flagging the shared RPN error state when the stack is empty.
  *
- * @param array &$stack The RPN operand stack, modified in place.
+ * @param array<int,mixed> &$stack The RPN operand stack, modified in place.
  *
  * @global bool $rpn_error Set to true when the stack is unexpectedly empty.
  *
@@ -856,10 +856,6 @@ function thold_calculate_expression($thold, $currentval, &$rrd_reindexed, &$rrd_
 	// now let's process the RPN stack
 	$x = count($expression);
 
-	if ($x == 0) {
-		return $currentval;
-	}
-
 	// operation stack for RPN
 	$stack = [];
 
@@ -1026,8 +1022,10 @@ function thold_defer_placeholder() {
  * @param int $device_id The device (host) id to resolve field values against.
  * @param bool $shell When true, substituted values are shell-escaped and deferred via
  *   thold_defer_placeholder() until every substitution phase has run.
- * @param array|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
+ * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
  *   this call resolve its own placeholders before returning.
+ *
+ * @param-out array<string, mixed> $deferred
  *
  * @return string The string with all resolvable `|host_*|` tokens substituted.
  */
@@ -1089,8 +1087,10 @@ function thold_substitute_host_data($string, $l_escape_string, $r_escape_string,
  * @param string           $r_escape      The character used to escape each variable on the right side.
  * @param int|string|array $local_data_id The local_data_id, or list of them, to match.
  * @param bool             $shell         Whether to shell-escape each substituted value.
- * @param array|null       $deferred      When given, collects placeholder => value pairs for the
+ * @param array<string, mixed>|null $deferred      When given, collects placeholder => value pairs for the
  *                                        caller to resolve instead of substituting them here.
+ *
+ * @param-out array<string, mixed> $deferred
  *
  * @return string The string with all of the variable substitutions made.
  */
@@ -1464,7 +1464,7 @@ function thold_cdef_select_usable_names() {
  * @param int $cdef The cdef id to evaluate.
  * @param mixed $value The raw value to transform (used as CURRENT_DATA_SOURCE).
  * @param int $local_data_id The local data source id providing special-property/query context.
- * @param int $data_template_rrd_id Unused directly; retained for call-site symmetry with sibling
+ * @param int|string $data_template_rrd_id Unused directly; retained for call-site symmetry with sibling
  *   CDEF-aware helpers.
  *
  * @return mixed The CDEF-transformed value; the original value on an unrecognized CDEF property
@@ -1542,8 +1542,8 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
 							}
 						}
 
-						$cdef['value'] = str_replace('ALL_DATA_SOURCES_NODUPS', $total, $cdef['value']);
-						$cdef['value'] = str_replace('ALL_DATA_SOURCES_DUPS', $total, $cdef['value']);
+						$cdef['value'] = str_replace('ALL_DATA_SOURCES_NODUPS', (string) $total, $cdef['value']);
+						$cdef['value'] = str_replace('ALL_DATA_SOURCES_DUPS', (string) $total, $cdef['value']);
 					}
 				}
 
