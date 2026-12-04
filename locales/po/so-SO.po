@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Somali\n"
@@ -239,7 +239,7 @@ msgstr "Macluumaad"
 msgid "Debug"
 msgstr "Khalad-saar"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Marna"
 
@@ -288,7 +288,7 @@ msgstr "Bil kasta"
 msgid "%d Minute"
 msgstr "%d Daqiiqo"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Daqiiqo"
@@ -298,7 +298,7 @@ msgstr "%d Daqiiqo"
 msgid "%d Hour"
 msgstr "%d Saac"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d Saacadood"
@@ -512,343 +512,169 @@ msgstr "> %d Aaladaha ku jira Goob"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% ee Aaladaha ku jira Goob"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Leexasho [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Qiimaha Dhabta ah [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Leexasho [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Qiimaha Dhabta ah [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 Daqiiqo"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Tan iyo Markii la Abuuray"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Xadadka"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Diiwaan"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Xaaladda Aaladda"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Waqtiga:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Isticmaalaha:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Nidaamka:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Xusuusta Swap:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Boggaga:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Ilbiriqsi"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Muddada Garaafka"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Waqtiga Dhammaadka Garaafka waxaa la dejin doonaa waqtiga kicinta.  Waqtiga Bilowga Garaafka wuxuu noqon doonaa Waqtiga Dhammaadka oo laga jaray Muddada Garaafka."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Ikhtiyaarrada Qirashada"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Waxaa jira saddex heer oo Qirasho ah kuwaas oo xakameeya sida ay tahay inaad uga jawaabto xaaladda jabinta Xadka. Waxay kala yihiin:<br><br><ul><li><i>Looma Baahna</i> - Marka aad doorato ikhtiyaarkan, looma baahna wax Qirasho ah marka Xadka la jabiyo.</li><li><i>Ogeysiis La Hakin Karo</i> - Ikhtiyaarkan, marka aad Qirato ama Hakiso Ogeysiisyada Xadka, mar dambe heli maysid ogeysiisyo inta uu jaban yahay. Waxaad dib u bilaabi kartaa Ogeysiisyada inta uu jaban yahay.</li><li><i>Qirasho Joogto Ah</i> - Ikhtiyaarkan, xitaa ka dib marka Xadka uu ku soo noqdo xaaladda caadiga ah, waa inaad Qirataa Xadka oo aad bixisaa Fariin Hawlwadeen oo ikhtiyaari ah.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Midna Looma Baahna"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Ogeysiis la Hakin Karo"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Aqoonsi Joogto ah"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF-ka Xadka"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Dabbaq CDEF-kan ka hor inta aanad soo celin xogta."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Kaliya diiwaangelin, qalabka dayactirka"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Waqtiga:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Isticmaalaha:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Nidaamka:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Xusuusta Swap:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Boggaga:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Asal ah"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Xiriirka Garaafka ee Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ogaysiis digniin ah ayaa la soo saaray oo u baahan fiiro gaar ah.<br><br><b>Qalab</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Farriin</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Digniin ayaa la soo saaray oo u baahan fiiro gaar ah.<br><br><b>Qalab</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Farriin</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Xadka ayaa ku soo noqday xaaladda caadiga ah. <br><br><strong>Qalab</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Farriin</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Leexasho [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Qiimaha Dhabta ah [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Leexasho [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Qiimaha Dhabta ah [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Aqoonsiga Qalabka lama dejin intii lagu jiray isku dayga abuurista Garaafka iyo Xadka"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Aqoonsiga Qaab-dhismeedka Xadka lama helin iyadoo la isku dayayo in la abuuro Garaafka iyo Xadka"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Aqoonsiga Qaab-dhismeedka Xadka lama dejin iyadoo la isku dayayo in la abuuro Garaafka iyo Xadka"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Abuurista Garaafka way ku fashilantay Qaab-dhismeedka Xadka"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Xadka si otomaatig ah ayaa loo abuuray sababtoo ah isku xirka Qaab-dhismeedka Qalabka"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Ogolaanshaha Waa La Diiday"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Diiwaanka Waa La Cusboonaysiiyay"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Waa lagu guuldareystay in la helo Shayga Qaab-dhismeed Garaafka ku xiran '%d' ee ku yaalla Xadka '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Xadka la abuuray: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Nooca Xadka Aan La Aqoon!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Waa inaad cayimtaa midkood 'Xadka Qaylo-dhaanta Sare' ama 'Xadka Qaylo-dhaanta Hoose' ama labadaba!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Xadka aan suurtogalka ahayn: 'Xadka Qaylo-dhaanta Sare' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Sare' wuu ka yar yahay 'Xadka Digniinta Hoose'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Sare' wuu ka weyn yahay 'Xadka Qaylo-dhaanta Sare'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Xadka aan suurtogalka ahayn: 'Xadka Qaylo-dhaanta Hoose' wuu ka weyn yahay 'Xadka Digniinta Hoose'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Tixraaca waqtiga ee tagtay waa in lagu dejiyaa tiro togan oo dhan!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Waa inaad cayimtaa midkood 'Ka-leexashada Saldhigga SARE' ama 'Ka-leexashada Saldhigga HOOSE' ama labadaba!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Xadka aan suurtogalka ahayn: 'Xadka Qaylo-dhaanta Sare' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Qaylo-dhaanta waa in ay ka weyn tahay ama la mid tahay 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Qaylo-dhaanta waa in ay ka yar tahay ama la mid tahay Tirada Kicinta ama la mid tahay 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Digniinta waa in ay ka weyn tahay ama la mid tahay 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Digniinta waa in ay ka yar tahay ama la mid tahay Tirada Kicinta ama la mid tahay 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Hoose' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Ma Jiraan Qaab-dhismeedyada Xadadka oo la xiriira Qaab-dhismeedka Qalabka."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Xadka(yada) Lama Abuurin. Hore ayay u jireen, ama lama helin wax ku habboon oo la mid ah."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Khalad Diraha Iimaylka: Ma jiro cinwaan <b>LOO DIRO</b> oo la dejiyay!!<br>Haddii aad isticmaalayso xiriiriyaha <i>Tijaabada Iimaylka</i>, fadlan deji dejinta <b>Iimaylka Digniinta</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "La dhammeeyay"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Sugaya"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Khalad leh"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Ma khuseyso"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Guul"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Qir Xadka"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Guji 'Sii wad' si aad u Qirato Xadka/Xadadka soo socda."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Qir Xadka/Xadadka"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Jooji"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Sii wad"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Qaab-dhismeedka Xogta ee hoos yimaada Qaab-dhismeedka Xadka lama helin!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Isha Xogta ee hoos timaadda Qaab-dhismeedka Xadka lama helin!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Tiirarka soo dejinta Qaab-dhismeedka Xadka ma waafaqsana qaab-dhismeedka xog-kaydka"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "La soo dejiyay"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Qaab-dhismeedka Xadka '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "La cusboonaysiiyay"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Soo dhoofi"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Qaab-dhismeedka Xadka '%s' %s Wuu Fashilmay!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Cusboonaysiin"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Khaladaad baa la kulmay intii la isku dayayay in la soo dejiyo xogta Qaab-dhismeedka Xadka."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Xogta soo dejinta Qaab-dhismeedka Xadka looma helin inay tahay xog XML ah."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Xogta soo dejinta Qaab-dhismeedka Xadka sax ma ahayn intii lagu guda jiray soo dejinta Qaab-dhismeedka Xadka."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Muddada Garaafka"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Waqtiga Dhammaadka Garaafka waxaa la dejin doonaa waqtiga kicinta.  Waqtiga Bilowga Garaafka wuxuu noqon doonaa Waqtiga Dhammaadka oo laga jaray Muddada Garaafka."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Ikhtiyaarrada Qirashada"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Waxaa jira saddex heer oo Qirasho ah kuwaas oo xakameeya sida ay tahay inaad uga jawaabto xaaladda jabinta Xadka. Waxay kala yihiin:<br><br><ul><li><i>Looma Baahna</i> - Marka aad doorato ikhtiyaarkan, looma baahna wax Qirasho ah marka Xadka la jabiyo.</li><li><i>Ogeysiis La Hakin Karo</i> - Ikhtiyaarkan, marka aad Qirato ama Hakiso Ogeysiisyada Xadka, mar dambe heli maysid ogeysiisyo inta uu jaban yahay. Waxaad dib u bilaabi kartaa Ogeysiisyada inta uu jaban yahay.</li><li><i>Qirasho Joogto Ah</i> - Ikhtiyaarkan, xitaa ka dib marka Xadka uu ku soo noqdo xaaladda caadiga ah, waa inaad Qirataa Xadka oo aad bixisaa Fariin Hawlwadeen oo ikhtiyaari ah.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Midna Looma Baahna"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Ogeysiis la Hakin Karo"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Aqoonsi Joogto ah"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF-ka Xadka"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Dabbaq CDEF-kan ka hor inta aanad soo celin xogta."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Xadka ayaa ku soo noqday xaaladda caadiga ah. <br><br><strong>Qalab</str
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Ma Jiraan Qaab-dhismeedyada Xadadka oo la xiriira Qaab-dhismeedka Qalabka."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Xadka(yada) Lama Abuurin. Hore ayay u jireen, ama lama helin wax ku habboon oo la mid ah."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Xadka la abuuray: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Qaab-dhismeedka Xogta ee hoos yimaada Qaab-dhismeedka Xadka lama helin!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Isha Xogta ee hoos timaadda Qaab-dhismeedka Xadka lama helin!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Tiirarka soo dejinta Qaab-dhismeedka Xadka ma waafaqsana qaab-dhismeedka xog-kaydka"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "La soo dejiyay"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Qaab-dhismeedka Xadka '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "La cusboonaysiiyay"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Soo dhoofi"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Qaab-dhismeedka Xadka '%s' %s Wuu Fashilmay!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Cusboonaysiin"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Khaladaad baa la kulmay intii la isku dayayay in la soo dejiyo xogta Qaab-dhismeedka Xadka."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Xogta soo dejinta Qaab-dhismeedka Xadka looma helin inay tahay xog XML ah."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Xogta soo dejinta Qaab-dhismeedka Xadka sax ma ahayn intii lagu guda jiray soo dejinta Qaab-dhismeedka Xadka."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Aqoonsiga Qalabka lama dejin intii lagu jiray isku dayga abuurista Garaafka iyo Xadka"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Aqoonsiga Qaab-dhismeedka Xadka lama helin iyadoo la isku dayayo in la abuuro Garaafka iyo Xadka"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Aqoonsiga Qaab-dhismeedka Xadka lama dejin iyadoo la isku dayayo in la abuuro Garaafka iyo Xadka"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Abuurista Garaafka way ku fashilantay Qaab-dhismeedka Xadka"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Xadka si otomaatig ah ayaa loo abuuray sababtoo ah isku xirka Qaab-dhismeedka Qalabka"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Ogolaanshaha Waa La Diiday"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Diiwaanka Waa La Cusboonaysiiyay"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Waa lagu guuldareystay in la helo Shayga Qaab-dhismeed Garaafka ku xiran '%d' ee ku yaalla Xadka '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Nooca Xadka Aan La Aqoon!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Waa inaad cayimtaa midkood 'Xadka Qaylo-dhaanta Sare' ama 'Xadka Qaylo-dhaanta Hoose' ama labadaba!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Xadka aan suurtogalka ahayn: 'Xadka Qaylo-dhaanta Sare' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Sare' wuu ka yar yahay 'Xadka Digniinta Hoose'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Sare' wuu ka weyn yahay 'Xadka Qaylo-dhaanta Sare'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Xadka aan suurtogalka ahayn: 'Xadka Qaylo-dhaanta Hoose' wuu ka weyn yahay 'Xadka Digniinta Hoose'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Tixraaca waqtiga ee tagtay waa in lagu dejiyaa tiro togan oo dhan!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Waa inaad cayimtaa midkood 'Ka-leexashada Saldhigga SARE' ama 'Ka-leexashada Saldhigga HOOSE' ama labadaba!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Xadka aan suurtogalka ahayn: 'Xadka Qaylo-dhaanta Sare' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Qaylo-dhaanta waa in ay ka weyn tahay ama la mid tahay 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Qaylo-dhaanta waa in ay ka yar tahay ama la mid tahay Tirada Kicinta ama la mid tahay 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Digniinta waa in ay ka weyn tahay ama la mid tahay 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Xadka aan suurtogalka ahayn: Tirada Kicinta Digniinta waa in ay ka yar tahay ama la mid tahay Tirada Kicinta ama la mid tahay 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Hoose' wuu ka yar yahay 'Xadka Qaylo-dhaanta Hoose'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Qir Xadka"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Guji 'Sii wad' si aad u Qirato Xadka/Xadadka soo socda."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Qir Xadka/Xadadka"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Jooji"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Sii wad"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
