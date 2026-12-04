@@ -1436,6 +1436,10 @@ msgstr "임계 값 없음 장치 템플리트와 연관된 템플리트."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "생성 된 임계 값 없음. 이미 존재하거나 일치하는 조합을 찾지 못했습니다."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "사용 권한이 거부되었습니다"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "임계 값 템플릿에 대한 그래프 작성 실패"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "장치 템플릿 매핑으로 인해 임계 값이 자동 생성되었습니다"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "사용 권한이 거부되었습니다"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2635,6 +2635,12 @@ msgstr "임계 값 없음"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "임계값이 삭제되어 편집할 수 없습니다!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "선택한 임계 값 중 하나 이상을 수정할 수있는 권한이 없습니다"
 
 #: thold.php
 msgid "Graph Data"
