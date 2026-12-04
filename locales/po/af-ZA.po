@@ -220,7 +220,6 @@ msgid "Ok"
 msgstr "OK"
 
 #: includes/arrays.php thold.php thold_graph.php
-#| msgid "Recovering"
 msgid "Recovered"
 msgstr ""
 
@@ -513,6 +512,11 @@ msgstr "> %d Toestelle in 'n Terrein"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% van Toestelle in 'n Terrein"
 
+#: includes/database.php
+#, php-format
+msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
+msgstr ""
+
 #: includes/functions.php
 msgid "< 1 Minute"
 msgstr "< 1 Minuut"
@@ -555,7 +559,6 @@ msgid "Pages:"
 msgstr "Bladsye:"
 
 #: includes/functions.php
-#| msgid "%d Hour"
 msgid "1 Hour"
 msgstr ""
 
@@ -565,7 +568,6 @@ msgid "%d Seconds"
 msgstr "%d Sekondes"
 
 #: includes/functions.php
-#| msgid "< 1 Minute"
 msgid "1 Minute"
 msgstr ""
 
@@ -1079,7 +1081,6 @@ msgid "Breached or Triggered"
 msgstr "Oorskry of uitgelos"
 
 #: includes/settings.php thold.php thold_graph.php
-#| msgid "Breached or Triggered"
 msgid "Breached, Triggered or Recovered"
 msgstr ""
 
@@ -1097,7 +1098,6 @@ msgid "Enabled"
 msgstr "Geaktiveer"
 
 #: includes/settings.php
-#| msgid "Event Time"
 msgid "Recent Time"
 msgstr ""
 
@@ -3294,7 +3294,6 @@ msgstr "Geen naam gestel nie"
 
 #: thold_graph.php
 #, php-format
-#| msgid "Created graph: %s"
 msgid "Last Breach: %s"
 msgstr ""
 
