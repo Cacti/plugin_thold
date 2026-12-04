@@ -19,13 +19,16 @@ say() { printf '[gate] %s\n' "$*" >&2; }
 die() { printf '[gate] %s\n' "$*" >&2; exit 1; }
 
 # PHP minor versions the plugin's own CI tests, read from its workflow so the
-# gate cannot drift from it. THOLD_GATE_PHP narrows the list for a spot check.
+# gate cannot drift from it. A tag from before that workflow existed is judged
+# on the versions the repository holding the harness tests today.
+# THOLD_GATE_PHP narrows the list for a spot check.
 php_matrix() {
 	if [ -n "${THOLD_GATE_PHP:-}" ]; then
 		printf '%s\n' $THOLD_GATE_PHP
 		return
 	fi
 	local workflow="$TREE/.github/workflows/plugin-ci-workflow.yml"
+	[ -f "$workflow" ] || workflow="$REPO_DIR/.github/workflows/plugin-ci-workflow.yml"
 	[ -f "$workflow" ] || die "no CI workflow to read the PHP matrix from: $workflow"
 	python3 - "$workflow" <<'PY'
 import re, sys

@@ -97,6 +97,8 @@ stack_install_cacti() {
 		|| { cat "$STACK_WORK/out/install.log" >&2; die "install_cacti.php failed"; }
 	local hash
 	hash="$(stack_exec php -r 'echo password_hash(trim(file_get_contents("/run/secrets/admin")), PASSWORD_DEFAULT);')"
+	# The installer's network discovery would scan the container's subnet for minutes on every poll.
+	stack_sql "$1" "UPDATE automation_networks SET enabled = ''"
 	stack_sql "$1" "UPDATE user_auth SET password='$hash', must_change_password='', password_change='' WHERE username='admin';"
 }
 
@@ -110,6 +112,18 @@ stack_serve() {
 	until curl -fsS -o /dev/null "$STACK_URL/index.php" 2>/dev/null; do
 		tries=$((tries + 1))
 		[ "$tries" -lt 30 ] || die "the web server did not answer at $STACK_URL"
+		sleep 1
+	done
+}
+
+# stack_quiesce: wait for the poller and the processes it starts in the background
+# (maintenance, automation) to finish. They load the plugin, so replacing its files
+# under them would log errors that no administrator could reproduce.
+stack_quiesce() {
+	local tries=0
+	while stack_exec pgrep -f 'poller|cmd\.php' >/dev/null 2>&1; do
+		tries=$((tries + 1))
+		[ "$tries" -lt 60 ] || die "the poller did not finish"
 		sleep 1
 	done
 }

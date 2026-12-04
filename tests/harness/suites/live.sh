@@ -109,6 +109,7 @@ upgrade)
 	bring_up cacti_upgraded "$from"
 	stack_sql cacti_upgraded <"$GATE_DIR/suites/seed.sql"
 	stack_exec php poller.php --force >/dev/null 2>&1 || true
+	stack_quiesce
 	stack_log_mark
 	stack_plugin "$TREE"
 	stack_serve
