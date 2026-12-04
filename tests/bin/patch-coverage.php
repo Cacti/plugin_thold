@@ -49,10 +49,10 @@ if (!is_readable($clover_path)) {
  * Only added and modified lines count. Deletions have nothing left to cover,
  * and context lines were not part of this change. Lines git reports as moved
  * (--color-moved=blocks: a block of at least 20 alphanumeric characters that
- * was removed elsewhere in the same diff) are not new code either, so a pure
- * move between files, such as splitting includes/functions.php (#906), does
- * not demand coverage for code that was already there; any line that is
- * really new still counts.
+ * was removed elsewhere in the same diff, ignoring a change of indentation)
+ * are not new code either, so a pure move between files, such as splitting
+ * includes/functions.php (#906), does not demand coverage for code that was
+ * already there; any line that is really new still counts.
  *
  * Paths stay repository-relative so the report can be produced in a container
  * and evaluated on the host, where the absolute paths differ.
@@ -66,7 +66,7 @@ function changed_lines($base_ref) {
 	$colors = '-c color.diff.new=green -c color.diff.newMoved=yellow -c color.diff.newMovedAlternative=yellow'
 		. ' -c color.diff.old=red -c color.diff.oldMoved=magenta -c color.diff.oldMovedAlternative=magenta -c diff.colorMoved=false';
 
-	$command = 'git ' . $colors . ' diff --no-ext-diff --unified=0 --color=always --color-moved=blocks --ws-error-highlight=none '
+	$command = 'git ' . $colors . ' diff --no-ext-diff --unified=0 --color=always --color-moved=blocks --color-moved-ws=allow-indentation-change --ws-error-highlight=none '
 		. escapeshellarg($base_ref) . '...HEAD -- "*.php"';
 	$output  = [];
 	$status  = 0;
