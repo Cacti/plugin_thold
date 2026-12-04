@@ -81,4 +81,13 @@ final class FilterFormMarkupTest extends TestCase {
 		$this->assertSame(2, substr_count($source, "<table role='presentation'>"));
 		$this->assertDoesNotMatchRegularExpression('/^\t+<table>$/m', $source);
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testThresholdListHasNoCenterElement(): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
+
+		$this->assertStringNotContainsString('<center>', $source);
+	}
 }

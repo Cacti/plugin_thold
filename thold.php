@@ -1193,7 +1193,7 @@ function list_tholds() {
 			form_end_row();
 		}
 	} else {
-		print "<tr class='even'><td colspan='" . (cacti_sizeof($display_text) + 1) . "'><center>" . __('No Thresholds', 'thold') . '</center></td></tr>';
+		print "<tr class='even'><td class='center' colspan='" . (cacti_sizeof($display_text) + 1) . "'>" . __('No Thresholds', 'thold') . '</td></tr>';
 	}
 
 	html_end_box(false);
