@@ -737,7 +737,9 @@ if (!function_exists('get_timeinstate')) {
 }
 
 if (!function_exists('get_daysfromtime')) {
-	function get_daysfromtime($timestamp) {
+	// Same parameters as the core function ($format 0 is DAYS_FORMAT_SHORT);
+	// notify_queue.php passes four of them.
+	function get_daysfromtime($time, $secs = false, $pad = '', $format = 0, $all = false) {
 		return CactiStubs::nextReturn('get_daysfromtime', '1 day');
 	}
 }
