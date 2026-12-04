@@ -257,6 +257,7 @@ function get_email_subject($phase, $trigger, $lastread, $ra, $breach_up, &$thold
 			$find = [
 				'<PHASE>',
 				'<THOLDVALUE>',
+				'<THRESHOLDVALUE>',
 				'<CURRENTVALUE>',
 				'<THRESHOLDNAME>',
 				'<DSNAME>',
@@ -269,6 +270,7 @@ function get_email_subject($phase, $trigger, $lastread, $ra, $breach_up, &$thold
 
 			$replace = [
 				$phase,
+				$value,
 				$value,
 				$lastread,
 				thold_get_cached_name($thold_data),
@@ -404,8 +406,8 @@ function get_thold_snmp_data($data_source_name, $thold, $h, $currentval) {
 		'eventDevice'				          => $h['hostname'],
 		'eventDataSource'			       => $data_source_name,
 		'eventCurrentValue'			     => $currentval,
-		'eventHigh'					           => ($thold['thold_type'] == 0 ? $thold['thold_hi'] : ($thold['thold_type'] == 2 ? $thold['time_warning_hi'] : '')),
-		'eventLow'					            => ($thold['thold_type'] == 0 ? $thold['thold_low'] : ($thold['thold_type'] == 2 ? $thold['time_warning_low'] : '')),
+		'eventHigh'					           => ($thold['thold_type'] == 0 ? $thold['thold_hi'] : ($thold['thold_type'] == 2 ? $thold['time_hi'] : '')),
+		'eventLow'					            => ($thold['thold_type'] == 0 ? $thold['thold_low'] : ($thold['thold_type'] == 2 ? $thold['time_low'] : '')),
 		'eventNotificationType'		  => 5,						// default - see CACTI-THOLD-MIB
 		'eventStatus'				          => 3,						// default - see CACTI-THOLD-MIB
 		'eventRealertStatus'		     => 1,						// default - see CACTI-THOLD-MIB
@@ -1335,7 +1337,7 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
 						[$from_email, $from_name],
 						$to,
 						'',
-						'',
+						$bcc_email,
 						'',
 						$subject,
 						$text['html'],
@@ -1379,8 +1381,11 @@ function thold_mail($to_email, $bcc_email, $from_email, $subject, $message, $fil
 function thold_notification_add($topic, &$data, $id = 'id', $list_id = 0, &$host = []) {
 	$now = date('Y-m-d H:i:s');
 
+	// thold_mail() puts the object id at the top of the payload, command payloads under 'data'
 	if (isset($data['data'][$id])) {
 		$id = $data['data'][$id];
+	} elseif (isset($data[$id])) {
+		$id = $data[$id];
 	} else {
 		$id = 0;
 	}
@@ -1392,7 +1397,7 @@ function thold_notification_add($topic, &$data, $id = 'id', $list_id = 0, &$host
 	} elseif (isset($data['subject'])) {
 		$name = $data['subject'];
 	} else {
-		$name = 'Not Specfified';
+		$name = 'Not Specified';
 	}
 
 	if (isset($host['id'])) {
