@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-02 23:13-0500\n"
+"POT-Creation-Date: 2026-12-03 20:44-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Yoruba\n"
@@ -219,6 +219,12 @@ msgstr "Àkíyèsí"
 msgid "Ok"
 msgstr "Ó dára"
 
+#: includes/arrays.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Recovering"
+msgid "Recovered"
+msgstr "Ń Bọ̀ sípò"
+
 #: includes/arrays.php
 msgid "Emergency"
 msgstr "Pàjáwìrì"
@@ -284,7 +290,7 @@ msgstr "Gbogbo Oṣù"
 msgid "%d Minute"
 msgstr "Ìṣẹ́jú %d"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Ìṣẹ́jú %d"
@@ -294,7 +300,7 @@ msgstr "Ìṣẹ́jú %d"
 msgid "%d Hour"
 msgstr "Wákàtí %d"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Hours"
 msgstr "Wákàtí %d"
@@ -548,6 +554,23 @@ msgstr "Àwọn Swap:"
 #: includes/functions.php
 msgid "Pages:"
 msgstr "Àwọn Ojú-ewé:"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "%d Hour"
+msgid "1 Hour"
+msgstr "Wákàtí %d"
+
+#: includes/functions.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Ìṣẹ́jú-àáyá %d"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "< 1 Minute"
+msgid "1 Minute"
+msgstr "< 1 Ìṣẹ́jú"
 
 #: includes/functions.php
 msgid "Only logging, maint device"
@@ -1058,6 +1081,12 @@ msgstr "Èyíkéyìí"
 msgid "Breached or Triggered"
 msgstr "Ti rékọjá tàbí Ti mú ṣiṣẹ́"
 
+#: includes/settings.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Breached or Triggered"
+msgid "Breached, Triggered or Recovered"
+msgstr "Ti rékọjá tàbí Ti mú ṣiṣẹ́"
+
 #: includes/settings.php notify_lists.php thold.php thold_graph.php
 msgid "Breached"
 msgstr "Ti rékọjá"
@@ -1070,6 +1099,16 @@ msgstr "Ti Ṣokùnfà"
 #: thold_templates.php
 msgid "Enabled"
 msgstr "Ṣiṣẹ́"
+
+#: includes/settings.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Recent Time"
+msgstr "Àkókò Ìṣẹ̀lẹ̀"
+
+#: includes/settings.php
+msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
+msgstr ""
 
 #: includes/settings.php
 msgid "Empty ifHighSpeed Default"
@@ -3189,6 +3228,10 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "Àlà náà yóò tún bẹ̀rẹ̀ sí í mú Àwọn Ìtánilólóbó jáde."
 
 #: thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: thold_graph.php
 msgid "Threshold Status"
 msgstr "Ipò Àlà"
 
@@ -3251,6 +3294,16 @@ msgstr "Ìtàn Ìjẹ́wọ́"
 #: thold_graph.php
 msgid "No name set"
 msgstr "Kò sí orúkọ tí a ṣètò"
+
+#: thold_graph.php
+#, fuzzy, php-format
+#| msgid "Created graph: %s"
+msgid "Last Breach: %s"
+msgstr "A ti ṣẹ̀dá gíráfù: %s"
+
+#: thold_graph.php
+msgid "No breach logged"
+msgstr ""
 
 #: thold_graph.php
 msgid "Hover over icons for help"
@@ -3630,11 +3683,6 @@ msgstr "Ìṣẹ́jú %d, Ìṣẹ́jú-àáyá %d"
 #, php-format
 msgid "%d Seconds (Average)"
 msgstr "Ìṣẹ́jú-àáyá %d (Ìpíndọ́gba)"
-
-#: thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Ìṣẹ́jú-àáyá %d"
 
 #: thold_templates.php
 msgid "DS Name"
