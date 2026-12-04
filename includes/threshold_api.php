@@ -1071,7 +1071,7 @@ function thold_safe_redirect_target($url, $fallback) {
  * @return void
  */
 function thold_threshold_enable($id) {
-	if (api_user_realm_auth('thold.php')) {
+	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
 		db_execute_prepared("UPDATE thold_data
 			SET thold_per_enabled = 'on',
 			thold_fail_count = 0,
@@ -1093,7 +1093,7 @@ function thold_threshold_enable($id) {
  * @return void
  */
 function thold_threshold_disable($id) {
-	if (api_user_realm_auth('thold.php')) {
+	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
 		db_execute_prepared("UPDATE thold_data
 			SET thold_per_enabled = '',
 			thold_fail_count = 0,

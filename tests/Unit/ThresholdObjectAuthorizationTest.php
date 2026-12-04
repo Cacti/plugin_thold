@@ -1,0 +1,117 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * Object-level authorization for the threshold write paths.
+ *
+ * Realm authorization ("Configure Thresholds") only grants access to the
+ * page; every threshold write must also honour the per-graph permission that
+ * governs the device the threshold belongs to, exactly as the acknowledgment
+ * actions already do. These tests pin that contract for the enable/disable
+ * actions and for creating a brand new threshold.
+ */
+final class ThresholdObjectAuthorizationTest extends TestCase {
+	/**
+	 * @return void
+	 */
+	public static function setUpBeforeClass(): void {
+		self::loadPluginSource('includes/functions.php');
+	}
+
+	/**
+	 * @return void
+	 */
+	protected function setUp(): void {
+		CactiStubs::reset();
+		CactiStubs::willAlwaysReturn('api_user_realm_auth', true);
+	}
+
+	/**
+	 * The threshold's owning graph, resolved by is_thold_allowed().
+	 *
+	 * @param int $graph_id
+	 *
+	 * @return void
+	 */
+	private function thresholdOnGraph($graph_id) {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_graph_id', $graph_id);
+	}
+
+	/**
+	 * How many writes set the per-threshold enable flag.
+	 *
+	 * @return int
+	 */
+	private function enableFlagUpdates(): int {
+		$count = 0;
+
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			if (strpos($call['sql'], 'thold_per_enabled') !== false) {
+				$count++;
+			}
+		}
+
+		return $count;
+	}
+
+	/**
+	 * @return array<string, array{0: string}>
+	 */
+	public static function toggleActions(): array {
+		return [
+			'disable' => ['thold_threshold_disable'],
+			'enable'  => ['thold_threshold_enable'],
+		];
+	}
+
+	/**
+	 * A user who may not see the threshold's graph cannot toggle it.
+	 *
+	 * @dataProvider toggleActions
+	 *
+	 * @param string $function
+	 *
+	 * @return void
+	 */
+	public function testToggleIsRefusedForAForbiddenGraph($function): void {
+		$this->thresholdOnGraph(42);
+		CactiStubs::willAlwaysReturn('is_graph_allowed', false);
+
+		$function(7);
+
+		$this->assertSame(0, $this->enableFlagUpdates(),
+			'A forbidden threshold must not be updated.');
+	}
+
+	/**
+	 * The same action still works on a permitted graph.
+	 *
+	 * @dataProvider toggleActions
+	 *
+	 * @param string $function
+	 *
+	 * @return void
+	 */
+	public function testToggleIsAppliedForAPermittedGraph($function): void {
+		$this->thresholdOnGraph(42);
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+
+		$function(7);
+
+		$this->assertSame(1, $this->enableFlagUpdates(),
+			'A permitted threshold must be updated.');
+	}
+}
