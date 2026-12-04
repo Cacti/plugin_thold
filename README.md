@@ -176,6 +176,19 @@ the upgrade so the long-lived process picks up the new code. On upgrade the
 plugin also prunes its own bundled development-only files (for example the
 `tests/` directory) from the installed tree.
 
+The plugin upgrades automatically from Thold 1.5 or later. An install older
+than 1.5 is left untouched and an error is written to the Cacti log until
+you run the legacy upgrade from the Cacti directory:
+
+```
+php plugins/thold/cli/upgrade_legacy.php --dry-run   # show what would run
+php plugins/thold/cli/upgrade_legacy.php
+```
+
+It applies the 1.0.1 to 1.2.4 migrations, records 1.5, and then runs the
+normal upgrade to the current release. Installs older than 1.0 are not
+supported; uninstall Thold and install the current release instead.
+
 Lastly, please note that several forks of the thold plugin are available from
 different sources.  These forks of thold are not necessarily compatible with the
 current version of Cacti's thold plugin.  Please be aware of this when

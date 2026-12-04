@@ -11,6 +11,7 @@
         "INFO",
         "LICENSE",
         "README.md",
+        "cli/",
         "cli_import.php",
         "cli_thresholds.php",
         "css/",

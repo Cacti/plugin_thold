@@ -172,6 +172,9 @@ $unmeasured_allowlist = [
 	// top level, so they cannot be require()'d into the isolated unit process.
 	'cli_import.php',
 	'cli_thresholds.php',
+	'cli/upgrade_legacy.php',
+	// Directory-listing guard: a bare Location redirect with no logic.
+	'cli/index.php',
 	// Poller entry point: bootstraps the poller environment and executes
 	// at the top level, so it cannot be require()'d into the isolated unit
 	// process.
