@@ -526,7 +526,7 @@ function thold_data_source_on_graph($data_template_rrd_id, $local_graph_id) {
  * thold_edit_allowed - checks whether the current user may open the threshold edit form for a
  * threshold row. An existing threshold is checked against its own graph. A new threshold is
  * checked against the requested graph (or the graph of the requested data source), and the
- * chosen data source must be on that graph.
+ * chosen data source item must be on that graph and belong to the requested data source.
  *
  * @param array $thold_data The threshold row, or the request values for a new threshold.
  *
@@ -539,8 +539,22 @@ function thold_edit_allowed(array $thold_data) {
 		return false;
 	}
 
-	if (empty($thold_data['id']) && !thold_data_source_on_graph($thold_data['data_template_rrd_id'] ?? 0, $graph_id)) {
-		return false;
+	if (empty($thold_data['id'])) {
+		$item_id = $thold_data['data_template_rrd_id'] ?? 0;
+
+		if (!thold_data_source_on_graph($item_id, $graph_id)) {
+			return false;
+		}
+
+		// The item must also belong to the requested data source, which the form describes.
+		$item_data_id = (int) db_fetch_cell_prepared('SELECT local_data_id
+			FROM data_template_rrd
+			WHERE id = ?',
+			[$item_id]);
+
+		if (!empty($thold_data['local_data_id']) && $item_data_id !== (int) $thold_data['local_data_id']) {
+			return false;
+		}
 	}
 
 	return true;

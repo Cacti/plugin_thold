@@ -482,11 +482,15 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
-	 * The data source item is displayed on graph 2 and on no other.
+	 * The data source item belongs to a data source (by default 7, the one the
+	 * form requests) and is displayed on graph 2 and on no other.
+	 *
+	 * @param int $item_data_id The local data source id the item belongs to.
 	 *
 	 * @return void
 	 */
-	private function dataSourceItemIsOnGraph2() {
+	private function dataSourceItemIsOnGraph2(int $item_data_id = 7) {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_template_rrd', $item_data_id);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', function () {
 			$calls = CactiStubs::callsTo('db_fetch_cell_prepared');
 
@@ -543,6 +547,19 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		$this->dataSourceItemIsOnGraph2();
 
 		$this->assertFalse(thold_edit_allowed($this->editFormThreshold(['local_graph_id' => 6])));
+	}
+
+	/**
+	 * Opening the form for a new threshold is refused when the chosen data
+	 * source item belongs to a different data source than the one requested.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdIsRefusedForAnItemOfAnotherDataSource(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->dataSourceItemIsOnGraph2(9);
+
+		$this->assertFalse(thold_edit_allowed($this->editFormThreshold()));
 	}
 
 	/**
