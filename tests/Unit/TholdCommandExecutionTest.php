@@ -237,10 +237,13 @@ final class TholdCommandExecutionTest extends TestCase {
 	 * @return array<string, array{0: string, 1: string}>
 	 */
 	public static function inlineOutcomeProvider() {
+		// macOS keeps true and false in /usr/bin only, and Alpine in /bin only
+		$bin = is_executable('/bin/true') ? '/bin' : '/usr/bin';
+
 		return [
-			'success without output' => ['/bin/true', 'NOTE'],
+			'success without output' => [$bin . '/true', 'NOTE'],
 			'success with output'    => ['/bin/echo ok', 'NOTE'],
-			'failure without output' => ['/bin/false', 'WARNING'],
+			'failure without output' => [$bin . '/false', 'WARNING'],
 			'failure with output'    => ["/bin/sh -c 'echo oops; exit 1'", 'WARNING'],
 		];
 	}
