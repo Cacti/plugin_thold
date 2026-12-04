@@ -107,8 +107,8 @@ msgstr "למעלה"
 msgid "Unknown"
 msgstr "לא ידוע"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "מושבת"
 
@@ -120,7 +120,7 @@ msgstr "לא פיקוח"
 msgid "Notify - Alert"
 msgstr "להודיע - התראה"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "התראה"
 
@@ -136,7 +136,7 @@ msgstr "התראה- Warn"
 msgid "Notify - Warning"
 msgstr "להודיע - אזהרה"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "אזהרה"
 
@@ -204,23 +204,23 @@ msgstr "להזהיר טריגר"
 msgid "Alert-Warn"
 msgstr "התראה- Warn"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "תודה"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "התראה בסיסית"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "הודעה"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "OK"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d שניות"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "ברירת מחדל"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "הכל"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "ללא"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "להזהיר טריגר"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "חריגה מסף"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "הופעל"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "מאופשר"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "מושבת בתבנית"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "השבת את סף"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ack חובה"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "לפי סטטוס"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "טווח זמן של הגרף"
@@ -631,11 +683,6 @@ msgstr "החלפות:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "עמודים:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "ברירת מחדל"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "ברירת המחדל של סף ניהול מסנן המצב."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "כלשהו"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "להזהיר טריגר"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "חריגה מסף"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "הופעל"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "מאופשר"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "חיפוש"
 msgid "Site"
 msgstr "אתר"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "ללא"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "תבנית התקן"
@@ -2033,11 +2055,6 @@ msgstr "תבנית"
 #: notify_lists.php
 msgid "State"
 msgstr "מדינה"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "הכל"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2535,22 +2552,6 @@ msgstr "חזור אל ברירות מחדל"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "תבנית נתונים"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "מושבת בתבנית"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "השבת את סף"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ack חובה"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "לפי סטטוס"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
