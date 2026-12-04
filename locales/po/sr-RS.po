@@ -1434,6 +1434,10 @@ msgstr "Нема шаблона прагова повезаних са шабл�
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Није креиран ниједан праг. Или већ постоје, или нису пронађена одговарајућа поклапања."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Дозвола одбијена"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1508,10 +1512,6 @@ msgstr "Креирање графикона није успело за шабл�
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Праг је аутоматски креиран услед мапирања шаблона уређаја"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Дозвола одбијена"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "Нема прагова"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Праг је обрисан, уређивање није могуће!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Нисте овлашћени да мењате један или више изабраних прагова"
 
 #: thold.php
 msgid "Graph Data"
