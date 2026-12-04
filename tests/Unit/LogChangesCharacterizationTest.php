@@ -46,12 +46,15 @@ function thold_log_changes_line($id, $changed, $message = []) {
 	CactiStubs::$configOptions['log_verbosity']     = 3;
 	CactiStubs::$configOptions['path_cactilog']     = $logfile;
 
-	$is_web           = $config['is_web'] ?? false;
-	$config['is_web'] = false;
+	// The log line is only written to the file when the caller is not a web request
+	$saved  = $config;
+	$config = array_merge($config ?? [], ['is_web' => false]);
 
-	plugin_thold_log_changes($id, $changed, $message);
-
-	$config['is_web'] = $is_web;
+	try {
+		plugin_thold_log_changes($id, $changed, $message);
+	} finally {
+		$config = $saved;
+	}
 
 	$line = trim((string) file_get_contents($logfile));
 	unlink($logfile);
