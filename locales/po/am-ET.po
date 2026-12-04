@@ -1435,6 +1435,10 @@ msgstr "ከመሣሪያው አብነት ጋር የተያያዙ ምንም የገ�
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "ምንም ገደብ(ቦች) አልተፈጠሩም። አስቀድመው አሉ፣ ወይም ተስማሚ ተዛማጆች አልተገኙም።"
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "ፈቃድ ተከልክሏል"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "ለገደብ አብነት ግራፍ መፍጠር አልተሳካም"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "በመሣሪያ አብነት ካርታ ስራ ምክንያት ገደብ በራስ-ሰር ተፈጥሯል"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "ፈቃድ ተከልክሏል"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "ምንም ገደቦች የሉም"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "ገደብ ተሰርዟል፣ ማርትዕ አይቻልም!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "ከተመረጡት ገደቦች አንዱን ወይም ከዚያ በላይ ለመቀየር ፈቃድ የለዎትም"
 
 #: thold.php
 msgid "Graph Data"
