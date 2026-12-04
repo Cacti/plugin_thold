@@ -1,0 +1,93 @@
+<form id='thold' action='thold_graph.php'>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='rfilter'>Search</label>
+					</td>
+					<td>
+						<input type='text' id='rfilter' size='30' value='a&lt;b&gt;&amp;&quot;c'>
+					</td>
+					<td>
+						<label for='site_id'>Site</label>
+					</td>
+					<td>
+						<select id='site_id'>
+							<option value='-1'>All</option>
+							<option value='0'>None</option>
+							<option value='1'>Site &lt;One&gt;</option><option value='2' selected>Site Two</option>						</select>
+					</td>
+					<td class='host-filter' data-host='5'></td>					<td>
+						<span>
+							<input id='refresh' type='submit' value='Go'>
+							<input id='clear' type='button' value='Clear'>
+						</span>
+					</td>
+				</tr>
+			</table>
+			<table role='presentation' class='filterTable'>
+				<tr>
+					<td>
+						<label for='thold_template_id'>Template</label>
+					</td>
+					<td>
+						<select id='thold_template_id'>
+							<option value='-1'>All</option>
+							<option value='-2'>None</option>
+							<option value='3' selected>Template &lt;3&gt;</option><option value='4'>Template 4</option>						</select>
+					</td>
+					<td>
+						<label for='data_template_id'>Data Template</label>
+					</td>
+					<td>
+						<select id='data_template_id'>
+							<option value='-1'>All</option>
+							<option value='0'>None</option>
+							<option value='4' selected>Traffic</option><option value='6'>Errors &amp; Drops</option>						</select>
+					</td>
+					<td>
+						<label for='state'>Status</label>
+					</td>
+					<td>
+						<select id='state'>
+							<option value='-1'>All</option>
+							<option value='0'>Breached or Triggered</option>
+							<option value='8'>Breached, Triggered or Recovered</option>
+							<option value='1'>Breached</option>
+							<option value='3'>Triggered</option>
+							<option value='2'>Enabled</option>
+							<option value='6'>Disabled</option>
+							<option value='7'>Disabled at Template</option>
+							<option value='5'>Disabled at Threshold</option>
+							<option value='4'>Ack Required</option>
+							<optgroup label='By Status'>
+															<option value='101' selected>Alert</option>
+															<option value='102'>Baseline Alert</option>
+															<option value='103'>Warning</option>
+															<option value='104'>Notice</option>
+															<option value='105'>Ok</option>
+															<option value='108'>Recovered</option>
+															<option value='106'>Acknowledgment</option>
+															<option value='107'>Disabled</option>
+														</optgroup>
+						</select>
+					</td>
+					<td>
+						<label for='rows'>Thresholds</label>
+					</td>
+					<td>
+						<select id='rows'>
+							<option value='-1'>Default</option>
+							<option value='-1'>All</option><option value='10'>10</option><option value='30' selected>30</option><option value='40'>A&B <40></option>						</select>
+					</td>
+					<td>
+						<label for='auto_refresh'>Refresh</label>
+					</td>
+					<td>
+						<select id='auto_refresh'>
+							<option value='0'>Never</option><option value='30'>30 Seconds</option><option value='60' selected>1 Minute</option><option value='120'>2 Minutes</option><option value='300'>5 Minutes</option><option value='600'>10 Minutes</option>						</select>
+					</td>
+				</tr>
+			</table>
+			<input type='hidden' id='page' value='2'>
+			<input type='hidden' id='tab' value='thold'>
+		</form>

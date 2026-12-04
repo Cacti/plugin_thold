@@ -277,16 +277,11 @@ function notify_queue() {
 	<tr class='even'>
 		<td>
 			<form id='form_notify' action='notify_queue.php'>
-			<table class='filterTable'>
+			<table role='presentation' class='filterTable'>
 				<tr>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'filter', 25, 'ui-state-default ui-corner-all'); ?>
 					<td>
-						<?php print __('Search', 'thold'); ?>
-					</td>
-					<td>
-						<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print html_escape_request_var('filter'); ?>'>
-					</td>
-					<td>
-						<?php print __('Topic', 'thold'); ?>
+						<label for='topic'><?php print __('Topic', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='topic'>
@@ -305,7 +300,7 @@ function notify_queue() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Processed', 'thold'); ?>
+						<label for='processed'><?php print __('Processed', 'thold'); ?></label>
 					</td>
 					<td>
 						<select id='processed'>
@@ -314,25 +309,7 @@ function notify_queue() {
 							<option value='1'<?php print (get_request_var('processed') == '1' ? ' selected>' : '>') . __('Yes', 'thold'); ?></option>
 						</select>
 					</td>
-					<td>
-						<?php print __('Rows', 'thold'); ?>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php print (get_request_var('rows') == '-1' ? ' selected>' : '>') . __('Default', 'thold'); ?></option>
-							<?php
-	if (cacti_sizeof($item_rows) > 0) {
-		foreach ($item_rows as $key => $value) {
-			print "<option value='" . $key . "'";
-
-			if (get_request_var('rows') == $key) {
-				print ' selected';
-			} print '>' . html_escape($value) . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_rows_cells(__('Rows', 'thold'), true, $item_rows); ?>
 					<td>
 						<span>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go'); ?>' title='<?php print __esc('Set/Refresh Filters'); ?>'>

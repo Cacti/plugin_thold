@@ -107,8 +107,8 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr ""
 
@@ -120,7 +120,7 @@ msgstr ""
 msgid "Notify - Alert"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr ""
 
@@ -136,7 +136,7 @@ msgstr ""
 msgid "Notify - Warning"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr ""
 
@@ -204,23 +204,23 @@ msgstr ""
 msgid "Alert-Warn"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr ""
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr ""
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr ""
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr ""
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr ""
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr ""
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr ""
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr ""
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr ""
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr ""
+
+#: includes/display.php
+msgid "By Status"
+msgstr ""
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr ""
@@ -630,11 +682,6 @@ msgstr ""
 
 #: includes/logging.php
 msgid "Pages:"
-msgstr ""
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
 msgstr ""
 
 #: includes/notify.php
@@ -901,27 +948,6 @@ msgstr ""
 
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
-msgstr ""
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr ""
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
 msgstr ""
 
 #: includes/settings.php
@@ -1956,10 +1982,6 @@ msgstr ""
 msgid "Site"
 msgstr ""
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr ""
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr ""
@@ -2032,11 +2054,6 @@ msgstr ""
 
 #: notify_lists.php
 msgid "State"
-msgstr ""
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
 msgstr ""
 
 #: notify_lists.php
@@ -2530,22 +2547,6 @@ msgstr ""
 
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
-msgstr ""
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr ""
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr ""
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr ""
-
-#: thold.php thold_graph.php
-msgid "By Status"
 msgstr ""
 
 #: thold.php thold_graph.php
