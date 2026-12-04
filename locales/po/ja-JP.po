@@ -107,8 +107,8 @@ msgstr "上"
 msgid "Unknown"
 msgstr "不明"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "無効"
 
@@ -120,7 +120,7 @@ msgstr "監視されていない"
 msgid "Notify - Alert"
 msgstr "通知 - アラート"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "アラート"
 
@@ -136,7 +136,7 @@ msgstr "アラート警告"
 msgid "Notify - Warning"
 msgstr "通知 - 警告"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "警告"
 
@@ -204,23 +204,23 @@ msgstr "トリガーを警告する"
 msgid "Alert-Warn"
 msgstr "アラート警告"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "確認"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "ベースラインアラート"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "通知"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "OK"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d 秒"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "デフォルト"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "すべて"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "なし"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "トリガーを警告する"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "超過"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "トリガー済み"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "テンプレートで無効"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "しきい値を無効にする"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "確認が必要"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "ステータス別"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "グラフのテンプレート"
@@ -631,11 +683,6 @@ msgstr "スワップ:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "ページ:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "デフォルト"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "デフォルトのしきい値管理フィルターの状況。"
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "任意"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "トリガーを警告する"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "超過"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "トリガー済み"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "有効"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "検索"
 msgid "Site"
 msgstr "サイト"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "なし"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "デバイステンプレート"
@@ -2033,11 +2055,6 @@ msgstr "テンプレート"
 #: notify_lists.php
 msgid "State"
 msgstr "都道府県"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "すべて"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2529,22 +2546,6 @@ msgstr "デフォルトに戻る"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "このデータテンプレートに名前を与えてください"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "テンプレートで無効"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "しきい値を無効にする"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "確認が必要"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "ステータス別"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
