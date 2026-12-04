@@ -655,17 +655,17 @@ function thold_get_currentval(&$thold_data, &$rrd_reindexed, &$rrd_time_reindexe
 
 						if (strpos((string) $thold_data['rrd_maximum'], '|query_') !== false) {
 							$data_local = db_fetch_row_prepared('SELECT *
-							FROM data_local
-							WHERE id = ?',
+								FROM data_local
+								WHERE id = ?',
 								[$thold_data['local_data_id']]);
 
 							if ($thold_data['rrd_maximum'] == '|query_ifSpeed|' || $thold_data['rrd_maximum'] == '|query_ifHighSpeed|') {
 								$highSpeed = db_fetch_cell_prepared("SELECT field_value
-								FROM host_snmp_cache
-								WHERE host_id = ?
-								AND snmp_query_id = ?
-								AND snmp_index = ?
-								AND field_name = 'ifHighSpeed'",
+									FROM host_snmp_cache
+									WHERE host_id = ?
+									AND snmp_query_id = ?
+									AND snmp_index = ?
+									AND field_name = 'ifHighSpeed'",
 									[$data_local['host_id'], $data_local['snmp_query_id'], $data_local['snmp_index']]);
 
 								if (!empty($highSpeed)) {

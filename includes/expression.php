@@ -681,8 +681,8 @@ function thold_expression_specialtype_rpn($operator, &$stack, $local_data_id, $c
 			$v1 = 0;
 
 			$all_dsns = db_fetch_assoc_prepared('SELECT data_source_name
-			FROM data_template_rrd
-			WHERE local_data_id = ?',
+				FROM data_template_rrd
+				WHERE local_data_id = ?',
 				[$local_data_id]);
 
 			if (cacti_sizeof($all_dsns)) {

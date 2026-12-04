@@ -84,8 +84,8 @@ function thold_time_classify(array $thold_data) {
  */
 function thold_time_window_counts(array $thold_data) {
 	$step = db_fetch_cell_prepared('SELECT rrd_step
-	FROM data_template_data
-	WHERE local_data_id = ?',
+		FROM data_template_data
+		WHERE local_data_id = ?',
 		[$thold_data['local_data_id']]);
 
 	// alerts
@@ -93,10 +93,10 @@ function thold_time_window_counts(array $thold_data) {
 	$time     = time() - ($thold_data['time_fail_length'] * $step);
 
 	$failures = db_fetch_cell_prepared('SELECT COUNT(id)
-	FROM plugin_thold_log
-	WHERE threshold_id = ?
-	AND status IN (?, ?, ?)
-	AND time > ?',
+		FROM plugin_thold_log
+		WHERE threshold_id = ?
+		AND status IN (?, ?, ?)
+		AND time > ?',
 		[
 			$thold_data['id'],
 			ST_TRIGGERA,
@@ -111,10 +111,10 @@ function thold_time_window_counts(array $thold_data) {
 	$warning_time     = time() - ($thold_data['time_warning_fail_length'] * $step);
 
 	$warning_failures = db_fetch_cell_prepared('SELECT COUNT(id)
-	FROM plugin_thold_log
-	WHERE threshold_id = ?
-	AND status IN (?, ?, ?)
-	AND time > ?',
+		FROM plugin_thold_log
+		WHERE threshold_id = ?
+		AND status IN (?, ?, ?)
+		AND time > ?',
 		[
 			$thold_data['id'],
 			ST_NOTIFYWA,
@@ -199,11 +199,11 @@ function thold_time_alert(array &$thold_data, array $context, array $h, $maint_d
 	 */
 	$realerttime   = ($thold_data['repeat_alert'] - 1) * $step;
 	$lastemailtime = db_fetch_cell_prepared('SELECT time
-	FROM plugin_thold_log
-	WHERE threshold_id = ?
-	AND status IN (?, ?)
-	ORDER BY time DESC
-	LIMIT 1',
+		FROM plugin_thold_log
+		WHERE threshold_id = ?
+		AND status IN (?, ?)
+		ORDER BY time DESC
+		LIMIT 1',
 		[$thold_data['id'], ST_NOTIFYRA, ST_NOTIFYAL]);
 
 	$ra = thold_time_realert_due($failures, $trigger, $thold_data['repeat_alert'], $lastemailtime, $realerttime, time());
@@ -275,9 +275,9 @@ function thold_time_alert(array &$thold_data, array $context, array $h, $maint_d
 	}
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = ?,
-	thold_fail_count = ?
-	WHERE id = ?',
+		SET thold_alert = ?,
+		thold_fail_count = ?
+		WHERE id = ?',
 		[$thold_data['thold_alert'], $failures, $thold_data['id']]);
 }
 
@@ -327,11 +327,11 @@ function thold_time_warning(array &$thold_data, array $context, array $h, $maint
 	 */
 	$realerttime   = ($thold_data['repeat_alert'] - 1) * $step;
 	$lastemailtime = db_fetch_cell_prepared('SELECT time
-	FROM plugin_thold_log
-	WHERE threshold_id = ?
-	AND status IN (?, ?)
-	ORDER BY time DESC
-	LIMIT 1',
+		FROM plugin_thold_log
+		WHERE threshold_id = ?
+		AND status IN (?, ?)
+		ORDER BY time DESC
+		LIMIT 1',
 		[$thold_data['id'], ST_NOTIFYRAW, ST_NOTIFYWA]);
 
 	$ra = thold_time_realert_due($warning_failures, $warning_trigger, $thold_data['repeat_alert'], $lastemailtime, $realerttime, time());
@@ -402,10 +402,10 @@ function thold_time_warning(array &$thold_data, array $context, array $h, $maint
 	}
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = ?,
-	thold_warning_fail_count = ?,
-	thold_fail_count = ?
-	WHERE id = ?',
+		SET thold_alert = ?,
+		thold_warning_fail_count = ?,
+		thold_fail_count = ?
+		WHERE id = ?',
 		[$thold_data['thold_alert'], $warning_failures, $failures, $thold_data['id']]);
 }
 
@@ -451,24 +451,24 @@ function thold_time_normal(array &$thold_data, array $context, array $h, $maint_
 		thold_record_transition($thold_data, 2, '', ST_NOTIFYRS, $subject, false, '', '');
 
 		db_execute_prepared('UPDATE thold_data
-		SET thold_alert = 0,
-		lastchanged = NOW(),
-		thold_warning_fail_count = ?,
-		thold_fail_count = ?
-		WHERE id = ?',
+			SET thold_alert = 0,
+			lastchanged = NOW(),
+			thold_warning_fail_count = ?,
+			thold_fail_count = ?
+			WHERE id = ?',
 			[$warning_failures, $failures, $thold_data['id']]);
 
 		if ($thold_data['reset_ack'] == 'on') {
 			db_execute_prepared('UPDATE thold_data
-			SET acknowledgment = ""
-			WHERE id = ?',
+				SET acknowledgment = ""
+				WHERE id = ?',
 				[$thold_data['id']]);
 		}
 	} else {
 		db_execute_prepared('UPDATE thold_data
-		SET thold_fail_count = ?,
-		thold_warning_fail_count = ?
-		WHERE id = ?',
+			SET thold_fail_count = ?,
+			thold_warning_fail_count = ?
+			WHERE id = ?',
 			[$failures, $warning_failures, $thold_data['id']]);
 	}
 }
@@ -531,17 +531,17 @@ function thold_time_restoral_from_warning(array &$thold_data, array $context, ar
 	thold_record_transition($thold_data, 2, '', ST_NOTIFYRS, $subject, $maint_dev, $warning_emails, $warning_bcc_emails);
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = 0,
-	lastchanged = NOW(),
-	thold_warning_fail_count = ?,
-	thold_fail_count = ?
-	WHERE id = ?',
+		SET thold_alert = 0,
+		lastchanged = NOW(),
+		thold_warning_fail_count = ?,
+		thold_fail_count = ?
+		WHERE id = ?',
 		[$warning_failures, $failures, $thold_data['id']]);
 
 	if ($thold_data['reset_ack'] == 'on') {
 		db_execute_prepared('UPDATE thold_data
-		SET acknowledgment = ""
-		WHERE id = ?',
+			SET acknowledgment = ""
+			WHERE id = ?',
 			[$thold_data['id']]);
 	}
 }
@@ -621,17 +621,17 @@ function thold_time_restoral_from_alert(array &$thold_data, array $context, arra
 	thold_record_transition($thold_data, 2, '', ST_NOTIFYRS, $subject, $maint_dev, $alert_emails, $alert_bcc_emails);
 
 	db_execute_prepared('UPDATE thold_data
-	SET thold_alert = 0,
-	lastchanged = NOW(),
-	thold_warning_fail_count = ?,
-	thold_fail_count = ?
-	WHERE id = ?',
+		SET thold_alert = 0,
+		lastchanged = NOW(),
+		thold_warning_fail_count = ?,
+		thold_fail_count = ?
+		WHERE id = ?',
 		[$warning_failures, $failures, $thold_data['id']]);
 
 	if ($thold_data['reset_ack'] == 'on') {
 		db_execute_prepared('UPDATE thold_data
-		SET acknowledgment=""
-		WHERE id = ?',
+			SET acknowledgment=""
+			WHERE id = ?',
 			[$thold_data['id']]);
 	}
 }

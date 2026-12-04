@@ -689,8 +689,8 @@ function thold_rrd_graph_graph_options($g) {
 				case '3': // Upper+Lower
 					if ($t['thold_hrule_alert'] > 0) {
 						$color = db_fetch_cell_prepared('SELECT hex
-						FROM colors
-						WHERE id = ?',
+							FROM colors
+							WHERE id = ?',
 							[$t['thold_hrule_alert']]);
 
 						switch($t['thold_type']) {
@@ -719,8 +719,8 @@ function thold_rrd_graph_graph_options($g) {
 
 					if ($t['thold_hrule_warning'] > 0) {
 						$color = db_fetch_cell_prepared('SELECT hex
-						FROM colors
-						WHERE id = ?',
+							FROM colors
+							WHERE id = ?',
 							[$t['thold_hrule_warning']]);
 
 						switch($t['thold_type']) {
