@@ -730,13 +730,13 @@ function save_thold(&$return_url = null) {
 		set_config_option('time_last_change_thold', time());
 	}
 
-	if (isset_request_var('notify_accounts') && is_array(get_nfilter_request_var('notify_accounts'))) {
-		thold_save_threshold_contacts($id, get_nfilter_request_var('notify_accounts'));
-	} elseif (!isset_request_var('notify_accounts')) {
-		thold_save_threshold_contacts($id, []);
-	}
-
 	if ($id) {
+		if (isset_request_var('notify_accounts') && is_array(get_nfilter_request_var('notify_accounts'))) {
+			thold_save_threshold_contacts($id, get_nfilter_request_var('notify_accounts'));
+		} elseif (!isset_request_var('notify_accounts')) {
+			thold_save_threshold_contacts($id, []);
+		}
+
 		if ($thold_template_id > 0 && $save['template_enabled'] == 'on') {
 			thold_template_update_threshold($id, $thold_template_id);
 		}

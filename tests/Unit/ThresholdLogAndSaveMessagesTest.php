@@ -251,6 +251,12 @@ final class ThresholdLogAndSaveMessagesTest extends TestCase {
 
 		$this->assertCount(1, $messages);
 		$this->assertSame(MESSAGE_LEVEL_ERROR, $messages[0][1]);
+
+		$contactWrites = array_filter(CactiStubs::callsTo('db_execute_prepared'), function ($call) {
+			return strpos($call['sql'], 'plugin_thold_threshold_contact') !== false;
+		});
+
+		$this->assertSame([], array_values($contactWrites), 'A refused save must not rewrite any threshold contacts.');
 	}
 
 	/**
