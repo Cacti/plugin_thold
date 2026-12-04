@@ -721,8 +721,9 @@ if (!function_exists('sanitize_uri')) {
 	}
 }
 
+// Same parameters as Cacti's lib/variables.php substitute_snmp_query_data().
 if (!function_exists('substitute_snmp_query_data')) {
-	function substitute_snmp_query_data($value, $host_id, $snmp_query_id, $snmp_index) {
+	function substitute_snmp_query_data($value, $host_id, $snmp_query_id, $snmp_index, $max_chars = 0, $allow_empty = false) {
 		CactiStubs::record('substitute_snmp_query_data', (string) $value, [$host_id, $snmp_query_id, $snmp_index]);
 
 		return CactiStubs::nextReturn('substitute_snmp_query_data', $value);
