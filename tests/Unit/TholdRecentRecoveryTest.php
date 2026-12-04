@@ -72,15 +72,26 @@ final class TholdRecentRecoveryTest extends TestCase {
 		CactiStubs::$requestVars['state'] = '108';
 		$recovered = thold_get_state_filter('108');
 
-		$this->assertStringContainsString('td.thold_alert = 0 AND td.bl_alert = 0', $recovered);
+		// Recovered is exactly the Ok status plus a recent restoral, so the pill and the filter agree
+		$this->assertSame('(' . thold_severity_sql() . ' = 5 AND ' . thold_recent_restoral_sql() . ')', $recovered);
 		$this->assertStringContainsString('tl.status IN (0, 5)', $recovered);
 		$this->assertStringContainsString('UNIX_TIMESTAMP() - 7200', $recovered);
+
+		CactiStubs::$requestVars['state'] = '105';
+		$this->assertSame('(' . thold_severity_sql() . ' = 5 AND NOT ' . thold_recent_restoral_sql() . ')', thold_get_state_filter('105'));
 
 		CactiStubs::$requestVars['state'] = '0';
 		$breached = thold_get_state_filter('0');
 
 		CactiStubs::$requestVars['state'] = '8';
 		$this->assertSame('(' . $breached . ' OR ' . $recovered . ')', thold_get_state_filter('8'));
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testStatusSortRanksRecoveredBetweenNoticeAndOk(): void {
+		$this->assertSame('(CASE WHEN ' . thold_recently_recovered_sql() . ' THEN 4.5 ELSE ' . thold_severity_sql() . ' END)', thold_status_rank_sql());
 	}
 
 	/**

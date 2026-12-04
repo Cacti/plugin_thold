@@ -482,7 +482,7 @@ function tholds() {
 	$sql_order   = str_replace('ORDER BY ', '', $sql_order);
 
 	if (get_request_var('sort_column') == 'severity') {
-		$sql_order = thold_severity_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
+		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
 	}
 
 	$sql_where   = '(h.status = 3';

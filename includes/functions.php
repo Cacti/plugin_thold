@@ -2707,6 +2707,8 @@ function thold_get_state_filter($state) {
 			$statefilter = '(td.thold_per_enabled = "")';
 		} elseif (get_request_var('state') == '6') { // Disabled all together
 			$statefilter = '(td.thold_per_enabled = "" OR td.thold_enabled = "off")';
+		} elseif (get_request_var('state') == '105') { // Ok, without the rows shown as Recovered
+			$statefilter = '(' . thold_severity_sql() . ' = 5 AND NOT ' . thold_recent_restoral_sql() . ')';
 		} elseif (get_request_var('state') >= 101 && get_request_var('state') <= 107) { // Severity (status pill) 101=Alert .. 107=Disabled
 			$statefilter = '(' . thold_severity_sql() . ' = ' . ((int) get_request_var('state') - 100) . ')';
 		}
@@ -2798,17 +2800,37 @@ function thold_auto_refresh_script($form) {
 }
 
 /**
- * thold_recently_recovered_sql - SQL condition (on thold_data aliased td) for an enabled threshold
- * that is no longer breached and logged a restoral within the Recent Time window.
+ * thold_recent_restoral_sql - SQL condition (on thold_data aliased td) that the threshold logged a
+ * restoral within the Recent Time window.
+ *
+ * @return string
+ */
+function thold_recent_restoral_sql() {
+	return 'EXISTS (SELECT 1 FROM plugin_thold_log AS tl
+		WHERE tl.threshold_id = td.id
+		AND tl.status IN (' . THOLD_LOG_RESTORAL_STATUSES . ')
+		AND tl.time >= UNIX_TIMESTAMP() - ' . thold_recent_seconds() . ')';
+}
+
+/**
+ * thold_recently_recovered_sql - SQL condition (on thold_data aliased td) for the rows shown with
+ * the Recovered pill: the same Ok status the pill replaces (thold_severity_sql() rank 5), plus a
+ * restoral within the Recent Time window.
  *
  * @return string
  */
 function thold_recently_recovered_sql() {
-	return '((td.thold_enabled = "on" AND td.thold_per_enabled = "on") AND td.thold_alert = 0 AND td.bl_alert = 0
-		AND EXISTS (SELECT 1 FROM plugin_thold_log AS tl
-			WHERE tl.threshold_id = td.id
-			AND tl.status IN (' . THOLD_LOG_RESTORAL_STATUSES . ')
-			AND tl.time >= UNIX_TIMESTAMP() - ' . thold_recent_seconds() . '))';
+	return '(' . thold_severity_sql() . ' = 5 AND ' . thold_recent_restoral_sql() . ')';
+}
+
+/**
+ * thold_status_rank_sql - the Status column sort key: thold_severity_sql(), with Recovered ranked
+ * between Notice (4) and Ok (5).
+ *
+ * @return string
+ */
+function thold_status_rank_sql() {
+	return '(CASE WHEN ' . thold_recently_recovered_sql() . ' THEN 4.5 ELSE ' . thold_severity_sql() . ' END)';
 }
 
 /**

@@ -39,6 +39,6 @@ span.thold-pill {
 /* Recovered within the Recent Time window (#709); theme independent */
 .tholdRecovered,
 .tholdLegend .tholdRecovered {
-	background-color: #1f8a8a;
+	background-color: #176d6d;
 	color: #ffffff;
 }

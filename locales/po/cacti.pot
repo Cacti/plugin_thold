@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti 1.8.3\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:33-0500\n"
+"POT-Creation-Date: 2026-12-03 20:44-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -220,7 +220,7 @@ msgstr ""
 msgid "Ok"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php thold.php thold_graph.php
 msgid "Recovered"
 msgstr ""
 
@@ -1076,7 +1076,7 @@ msgstr ""
 msgid "Breached or Triggered"
 msgstr ""
 
-#: includes/settings.php thold_graph.php
+#: includes/settings.php thold.php thold_graph.php
 msgid "Breached, Triggered or Recovered"
 msgstr ""
 
