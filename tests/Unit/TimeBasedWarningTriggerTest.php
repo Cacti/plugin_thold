@@ -74,7 +74,7 @@ final class TimeBasedWarningTriggerTest extends TestCase {
 		], 1)->poll();
 
 		$this->assertSame(0, $outcome->mailCount());
-		$this->assertSame([ST_NOTIFYRAW], $outcome->logStatuses());
+		$this->assertSame([ST_NOTIFYAW], $outcome->logStatuses());
 	}
 
 	/**

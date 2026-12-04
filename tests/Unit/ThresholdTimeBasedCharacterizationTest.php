@@ -74,9 +74,9 @@ final class ThresholdTimeBasedCharacterizationTest extends TestCase {
 	}
 
 	/**
-	 * The hi/low arm mails on restoral. This one writes the restoral to the log
-	 * and clears the state, but sends nothing, so an operator watching a
-	 * time-based threshold sees the alert and never the all-clear.
+	 * Like the hi/low arm, a restoral from an alert is mailed to the alert
+	 * recipients (#944). A zero trigger is met by both the alert and the
+	 * warning count, and the alert restoral takes precedence.
 	 *
 	 * Restoral requires the log-derived fail count to have reached the trigger
 	 * (issue #746) - the harness always stubs that count to 0, so the trigger
@@ -84,7 +84,7 @@ final class ThresholdTimeBasedCharacterizationTest extends TestCase {
 	 *
 	 * @return void
 	 */
-	public function testRestoralLogsButDoesNotMail(): void {
+	public function testRestoralLogsAndMailsTheAlertRecipients(): void {
 		$outcome = $this->bounded([
 			'lastread'                  => 50,
 			'thold_alert'               => STAT_HI,
@@ -95,11 +95,12 @@ final class ThresholdTimeBasedCharacterizationTest extends TestCase {
 
 		$this->assertSame([ST_NOTIFYRS], $outcome->logStatuses());
 		$this->assertSame(STAT_NORMAL, $outcome->persistedAlertState());
-		$this->assertSame(0, $outcome->mailCount());
+		$this->assertSame(1, $outcome->mailCount());
+		$this->assertStringStartsWith('ops@example.org', $outcome->recipients()[0]);
 	}
 
 	/**
-	 * See testRestoralLogsButDoesNotMail() for why the trigger is 0 here.
+	 * See testRestoralLogsAndMailsTheAlertRecipients() for why the trigger is 0 here.
 	 *
 	 * @return void
 	 */
