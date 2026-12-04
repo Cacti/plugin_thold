@@ -221,7 +221,6 @@ msgid "Ok"
 msgstr "확인"
 
 #: includes/arrays.php thold.php thold_graph.php
-#| msgid "Recovering"
 msgid "Recovered"
 msgstr ""
 
@@ -514,6 +513,11 @@ msgstr "> 사이트 내 장치 %d개"
 msgid "> %d %% of Devices in a Site"
 msgstr "> 사이트 내 장치의 %d%%"
 
+#: includes/database.php
+#, php-format
+msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
+msgstr ""
+
 #: includes/functions.php
 msgid "< 1 Minute"
 msgstr "1분"
@@ -556,7 +560,6 @@ msgid "Pages:"
 msgstr "페이지:"
 
 #: includes/functions.php
-#| msgid "%d Hour"
 msgid "1 Hour"
 msgstr ""
 
@@ -566,7 +569,6 @@ msgid "%d Seconds"
 msgstr "%d 초"
 
 #: includes/functions.php
-#| msgid "< 1 Minute"
 msgid "1 Minute"
 msgstr ""
 
@@ -1080,7 +1082,6 @@ msgid "Breached or Triggered"
 msgstr "경고 발생"
 
 #: includes/settings.php thold.php thold_graph.php
-#| msgid "Breached or Triggered"
 msgid "Breached, Triggered or Recovered"
 msgstr ""
 
@@ -1098,7 +1099,6 @@ msgid "Enabled"
 msgstr "활성화"
 
 #: includes/settings.php
-#| msgid "Event Time"
 msgid "Recent Time"
 msgstr ""
 
@@ -3293,7 +3293,6 @@ msgstr "이름이 설정되지 않았습니다"
 
 #: thold_graph.php
 #, php-format
-#| msgid "Created graph: %s"
 msgid "Last Breach: %s"
 msgstr ""
 
