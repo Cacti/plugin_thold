@@ -82,7 +82,7 @@ function thold_hilow_classify(array $thold_data) {
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
  * @param array $h          The device row.
  * @param bool  $maint_dev  Whether the device is in a maintenance window.
- * @param array $overwrite  SNMP trap overrides.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
  * @param array $breach     The breach flags from thold_hilow_classify().
  *
  * @return void
@@ -104,8 +104,6 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
 	$warning_bcc_emails     = $context['warning_bcc_emails'];
 	$breach_up              = $breach['breach_up'];
 	$breach_down            = $breach['breach_down'];
-	$warning_breach_up      = $breach['warning_breach_up'];
-	$warning_breach_down    = $breach['warning_breach_down'];
 
 	thold_debug('Threshold HI / Low check breached HI:' . $thold_data['thold_hi'] . '  LOW:' . $thold_data['thold_low'] . ' VALUE:' . $thold_data['lastread']);
 
@@ -154,55 +152,24 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
 
 			thold_command_execution($thold_data, $h, $breach_up, $breach_down);
 
-			$save = [
-				'class'               => 'alert',
-				'thold_data'          => $thold_data,
-				'subject'             => $subject,
-				'repeat_alert'        => $ra,
-				'host_data'           => $h,
-				'breach_up'           => $breach_up,
-				'breach_down'         => $breach_down,
-				'warning_breach_up'   => $warning_breach_up,
-				'warning_breach_down' => $warning_breach_down
-			];
-
-			api_plugin_hook_function('thold_action', $save);
+			thold_fire_action('alert', $thold_data, $subject, $h, $breach, $ra);
 
 			if ($thold_snmp_traps) {
-				$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
-
-				$thold_snmp_data['eventClass']               = 3;
-				$thold_snmp_data['eventSeverity']            = $thold_data['snmp_event_severity'];
-				$thold_snmp_data['eventStatus']              = $thold_data['thold_alert'] + 1;
-				$thold_snmp_data['eventRealertStatus']       = ($ra ? ($breach_up ? 3 : 2) : 1);
-				$thold_snmp_data['eventNotificationType']    = ($ra ? ST_NOTIFYRA : ST_NOTIFYAL) + 1;
-				$thold_snmp_data['eventFailCount']           = $thold_data['thold_fail_count'];
-				$thold_snmp_data['eventFailDuration']        = $thold_data['thold_fail_count'] * $cacti_polling_interval;
-				$thold_snmp_data['eventFailDurationTrigger'] = $trigger * $cacti_polling_interval;
-				$thold_snmp_data['eventDeviceIp']            = gethostbyname($h['hostname']);
-				$thold_snmp_data['eventDescription']         = str_replace(
-					['<FAIL_COUNT>', '<FAIL_DURATION>'],
-					[$thold_snmp_data['eventFailCount'], $thold_snmp_data['eventFailDuration']],
-					$thold_snmp_data['eventDescription']
-				);
-
-				thold_snmptrap($thold_snmp_data, SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
+				thold_send_threshold_trap($thold_data, $h, $overwrite, [
+					'eventClass'               => 3,
+					'eventSeverity'            => $thold_data['snmp_event_severity'],
+					'eventStatus'              => $thold_data['thold_alert'] + 1,
+					'eventRealertStatus'       => ($ra ? ($breach_up ? 3 : 2) : 1),
+					'eventNotificationType'    => ($ra ? ST_NOTIFYRA : ST_NOTIFYAL) + 1,
+					'eventFailCount'           => $thold_data['thold_fail_count'],
+					'eventFailDuration'        => $thold_data['thold_fail_count'] * $cacti_polling_interval,
+					'eventFailDurationTrigger' => $trigger * $cacti_polling_interval
+				]);
 			}
 		}
 
-		thold_log([
-			'type'            => 0,
-			'time'            => time(),
-			'host_id'         => $thold_data['host_id'],
-			'local_graph_id'  => $thold_data['local_graph_id'],
-			'threshold_id'    => $thold_data['id'],
-			'threshold_value' => ($breach_up ? $thold_data['thold_hi'] : $thold_data['thold_low']),
-			'current'         => $thold_data['lastread'],
-			'status'          => ($ra ? ST_NOTIFYRA : ST_NOTIFYAL),
-			'description'     => ($maint_dev ? $subject . '. ' . __('Only logging, maint device', 'thold') : $subject),
-			'emails'          => $alert_emails,
-			'bcc_emails'      => $alert_bcc_emails]
-		);
+		thold_record_transition($thold_data, 0, ($breach_up ? $thold_data['thold_hi'] : $thold_data['thold_low']),
+			($ra ? ST_NOTIFYRA : ST_NOTIFYAL), $subject, $maint_dev, $alert_emails, $alert_bcc_emails);
 	}
 
 	db_execute_prepared('UPDATE thold_data
@@ -222,7 +189,7 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
  * @param array $h          The device row.
  * @param bool  $maint_dev  Whether the device is in a maintenance window.
- * @param array $overwrite  SNMP trap overrides.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
  * @param array $breach     The breach flags from thold_hilow_classify().
  *
  * @return void
@@ -241,10 +208,7 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, $main
 	$lastread                 = $context['lastread'];
 	$warning_emails           = $context['warning_emails'];
 	$warning_bcc_emails       = $context['warning_bcc_emails'];
-	$breach_up                = $breach['breach_up'];
-	$breach_down              = $breach['breach_down'];
 	$warning_breach_up        = $breach['warning_breach_up'];
-	$warning_breach_down      = $breach['warning_breach_down'];
 
 	thold_debug('Threshold HI / Low Warning check breached HI:' . $thold_data['thold_warning_hi'] .
 		' LOW:' . $thold_data['thold_warning_low'] .
@@ -285,55 +249,24 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, $main
 
 			$message = thold_mail_notification($warning_emails, $warning_bcc_emails, $subject, 'warning', $thold_data['notify_warning'], $file_array, $thold_data, $h, $thold_data['graph_timespan']);
 
-			$save = [
-				'class'               => 'warn',
-				'thold_data'          => $thold_data,
-				'subject'             => $subject,
-				'repeat_alert'        => $ra,
-				'host_data'           => $h,
-				'breach_up'           => $breach_up,
-				'breach_down'         => $breach_down,
-				'warning_breach_up'   => $warning_breach_up,
-				'warning_breach_down' => $warning_breach_down
-			];
-
-			api_plugin_hook_function('thold_action', $save);
+			thold_fire_action('warn', $thold_data, $subject, $h, $breach, $ra);
 
 			if ($thold_snmp_traps && $thold_snmp_warning_traps) {
-				$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
-
-				$thold_snmp_data['eventClass']               = 2;
-				$thold_snmp_data['eventSeverity']            = $thold_data['snmp_event_warning_severity'];
-				$thold_snmp_data['eventStatus']              = $thold_data['thold_alert'] + 1;
-				$thold_snmp_data['eventRealertStatus']       = ($ra ? ($warning_breach_up ? 3 : 2) : 1);
-				$thold_snmp_data['eventNotificationType']    = ($ra ? ST_NOTIFYRAW : ST_NOTIFYWA) + 1;
-				$thold_snmp_data['eventFailCount']           = $thold_data['thold_warning_fail_count'];
-				$thold_snmp_data['eventFailDuration']        = $thold_data['thold_warning_fail_count'] * $cacti_polling_interval;
-				$thold_snmp_data['eventFailDurationTrigger'] = $warning_trigger * $cacti_polling_interval;
-				$thold_snmp_data['eventDeviceIp']            = gethostbyname($h['hostname']);
-				$thold_snmp_data['eventDescription']         = str_replace(
-					['<FAIL_COUNT>', '<FAIL_DURATION>'],
-					[$thold_snmp_data['eventFailCount'], $thold_snmp_data['eventFailDuration']],
-					$thold_snmp_data['eventDescription']
-				);
-
-				thold_snmptrap($thold_snmp_data, SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
+				thold_send_threshold_trap($thold_data, $h, $overwrite, [
+					'eventClass'               => 2,
+					'eventSeverity'            => $thold_data['snmp_event_warning_severity'],
+					'eventStatus'              => $thold_data['thold_alert'] + 1,
+					'eventRealertStatus'       => ($ra ? ($warning_breach_up ? 3 : 2) : 1),
+					'eventNotificationType'    => ($ra ? ST_NOTIFYRAW : ST_NOTIFYWA) + 1,
+					'eventFailCount'           => $thold_data['thold_warning_fail_count'],
+					'eventFailDuration'        => $thold_data['thold_warning_fail_count'] * $cacti_polling_interval,
+					'eventFailDurationTrigger' => $warning_trigger * $cacti_polling_interval
+				]);
 			}
 		}
 
-		thold_log([
-			'type'            => 0,
-			'time'            => time(),
-			'host_id'         => $thold_data['host_id'],
-			'local_graph_id'  => $thold_data['local_graph_id'],
-			'threshold_id'    => $thold_data['id'],
-			'threshold_value' => ($warning_breach_up ? $thold_data['thold_warning_hi'] : $thold_data['thold_warning_low']),
-			'current'         => $thold_data['lastread'],
-			'status'          => ($ra ? ST_NOTIFYRAW : ST_NOTIFYWA),
-			'description'     => ($maint_dev ? $subject . '. ' . __('Only logging, maint device', 'thold') : $subject),
-			'emails'          => $warning_emails,
-			'bcc_emails'      => $warning_bcc_emails]
-		);
+		thold_record_transition($thold_data, 0, ($warning_breach_up ? $thold_data['thold_warning_hi'] : $thold_data['thold_warning_low']),
+			($ra ? ST_NOTIFYRAW : ST_NOTIFYWA), $subject, $maint_dev, $warning_emails, $warning_bcc_emails);
 	} elseif (($thold_data['thold_warning_fail_count'] >= $warning_trigger) && ($thold_data['thold_fail_count'] >= $trigger)) {
 		thold_hilow_alert_to_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $ra);
 	}
@@ -354,7 +287,7 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, $main
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
  * @param array $h          The device row.
  * @param bool  $maint_dev  Whether the device is in a maintenance window.
- * @param array $overwrite  SNMP trap overrides.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
  * @param array $breach     The breach flags from thold_hilow_classify().
  * @param bool  $ra         Whether this is a re-alert.
  *
@@ -372,10 +305,7 @@ function thold_hilow_alert_to_warning(array &$thold_data, array $context, array 
 	$alert_bcc_emails         = $context['alert_bcc_emails'];
 	$warning_emails           = $context['warning_emails'];
 	$warning_bcc_emails       = $context['warning_bcc_emails'];
-	$breach_up                = $breach['breach_up'];
-	$breach_down              = $breach['breach_down'];
 	$warning_breach_up        = $breach['warning_breach_up'];
-	$warning_breach_down      = $breach['warning_breach_down'];
 
 	$subject = get_email_subject('ALERT > WARNING', false, $lastread, $ra, $warning_breach_up, $thold_data);
 
@@ -398,54 +328,23 @@ function thold_hilow_alert_to_warning(array &$thold_data, array $context, array 
 			}
 		}
 
-		$save = [
-			'class'               => 'alert2warn',
-			'thold_data'          => $thold_data,
-			'subject'             => $subject,
-			'repeat_alert'        => $ra,
-			'host_data'           => $h,
-			'breach_up'           => $breach_up,
-			'breach_down'         => $breach_down,
-			'warning_breach_up'   => $warning_breach_up,
-			'warning_breach_down' => $warning_breach_down
-		];
-
-		api_plugin_hook_function('thold_action', $save);
+		thold_fire_action('alert2warn', $thold_data, $subject, $h, $breach, $ra);
 
 		if ($thold_snmp_traps && $thold_snmp_warning_traps) {
-			$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
-
-			$thold_snmp_data['eventClass']               = 2;
-			$thold_snmp_data['eventSeverity']            = $thold_data['snmp_event_warning_severity'];
-			$thold_snmp_data['eventStatus']              = $thold_data['thold_alert'] + 1;
-			$thold_snmp_data['eventNotificationType']    = ST_NOTIFYAW + 1;
-			$thold_snmp_data['eventFailCount']           = $thold_data['thold_warning_fail_count'];
-			$thold_snmp_data['eventFailDuration']        = $thold_data['thold_warning_fail_count'] * $cacti_polling_interval;
-			$thold_snmp_data['eventFailDurationTrigger'] = $trigger * $cacti_polling_interval;
-			$thold_snmp_data['eventDeviceIp']            = gethostbyname($h['hostname']);
-			$thold_snmp_data['eventDescription']         = str_replace(
-				['<FAIL_COUNT>', '<FAIL_DURATION>'],
-				[$thold_snmp_data['eventFailCount'], $thold_snmp_data['eventFailDuration']],
-				$thold_snmp_data['eventDescription']
-			);
-
-			thold_snmptrap($thold_snmp_data, SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
+			thold_send_threshold_trap($thold_data, $h, $overwrite, [
+				'eventClass'               => 2,
+				'eventSeverity'            => $thold_data['snmp_event_warning_severity'],
+				'eventStatus'              => $thold_data['thold_alert'] + 1,
+				'eventNotificationType'    => ST_NOTIFYAW + 1,
+				'eventFailCount'           => $thold_data['thold_warning_fail_count'],
+				'eventFailDuration'        => $thold_data['thold_warning_fail_count'] * $cacti_polling_interval,
+				'eventFailDurationTrigger' => $trigger * $cacti_polling_interval
+			]);
 		}
 	}
 
-	thold_log([
-		'type'            => 0,
-		'time'            => time(),
-		'host_id'         => $thold_data['host_id'],
-		'local_graph_id'  => $thold_data['local_graph_id'],
-		'threshold_id'    => $thold_data['id'],
-		'threshold_value' => ($warning_breach_up ? $thold_data['thold_warning_hi'] : $thold_data['thold_warning_low']),
-		'current'         => $thold_data['lastread'],
-		'status'          => ST_NOTIFYAW,
-		'description'     => ($maint_dev ? $subject . '. ' . __('Only logging, maint device', 'thold') : $subject),
-		'emails'          => $alert_emails,
-		'bcc_emails'      => $alert_bcc_emails]
-	);
+	thold_record_transition($thold_data, 0, ($warning_breach_up ? $thold_data['thold_warning_hi'] : $thold_data['thold_warning_low']),
+		ST_NOTIFYAW, $subject, $maint_dev, $alert_emails, $alert_bcc_emails);
 }
 
 /**
@@ -456,7 +355,7 @@ function thold_hilow_alert_to_warning(array &$thold_data, array $context, array 
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
  * @param array $h          The device row.
  * @param bool  $maint_dev  Whether the device is in a maintenance window.
- * @param array $overwrite  SNMP trap overrides.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
  * @param array $breach     The breach flags from thold_hilow_classify().
  *
  * @return void
@@ -497,19 +396,7 @@ function thold_hilow_normal(array &$thold_data, array $context, array $h, $maint
 		}
 
 		if ($maint_dev) {
-			thold_log([
-				'type'            => 0,
-				'time'            => time(),
-				'host_id'         => $thold_data['host_id'],
-				'local_graph_id'  => $thold_data['local_graph_id'],
-				'threshold_id'    => $thold_data['id'],
-				'threshold_value' => '',
-				'current'         => $thold_data['lastread'],
-				'status'          => ST_NOTIFYRS,
-				'description'     => ($maint_dev ? $subject . '. ' . __('Only logging, maint device', 'thold') : $subject),
-				'emails'          => $alert_emails,
-				'bcc_emails'      => $alert_bcc_emails]
-			);
+			thold_record_transition($thold_data, 0, '', ST_NOTIFYRS, $subject, $maint_dev, $alert_emails, $alert_bcc_emails);
 		}
 	}
 }
@@ -521,7 +408,7 @@ function thold_hilow_normal(array &$thold_data, array $context, array $h, $maint
  * @param array $thold_data The threshold row, updated in place.
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
  * @param array $h          The device row.
- * @param array $overwrite  SNMP trap overrides.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
  * @param array $breach     The breach flags from thold_hilow_classify().
  * @param string $subject   The restoral subject from get_email_subject().
  *
@@ -537,10 +424,6 @@ function thold_hilow_restoral_from_warning(array &$thold_data, array $context, a
 	$url                     = $context['url'];
 	$warning_emails          = $context['warning_emails'];
 	$warning_bcc_emails      = $context['warning_bcc_emails'];
-	$breach_up               = $breach['breach_up'];
-	$breach_down             = $breach['breach_down'];
-	$warning_breach_up       = $breach['warning_breach_up'];
-	$warning_breach_down     = $breach['warning_breach_down'];
 
 	if ($syslog) {
 		logger($subject, $url, $syslog_priority, $syslog_facility);
@@ -555,44 +438,18 @@ function thold_hilow_restoral_from_warning(array &$thold_data, array $context, a
 		thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
 	}
 
-	$save = [
-		'class'               => 'warn2normal',
-		'thold_data'          => $thold_data,
-		'subject'             => $subject,
-		'host_data'           => $h,
-		'breach_up'           => $breach_up,
-		'breach_down'         => $breach_down,
-		'warning_breach_up'   => $warning_breach_up,
-		'warning_breach_down' => $warning_breach_down
-	];
-
-	api_plugin_hook_function('thold_action', $save);
+	thold_fire_action('warn2normal', $thold_data, $subject, $h, $breach);
 
 	if ($thold_snmp_traps && $thold_snmp_normal_traps) {
-		$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
-
-		$thold_snmp_data['eventClass']            = 1;
-		$thold_snmp_data['eventSeverity']         = 1;
-		$thold_snmp_data['eventStatus']           = 1;
-		$thold_snmp_data['eventNotificationType'] = ST_NOTIFYRS + 1;
-		$thold_snmp_data['eventDeviceIp']         = gethostbyname($h['hostname']);
-
-		thold_snmptrap($thold_snmp_data, SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
+		thold_send_threshold_trap($thold_data, $h, $overwrite, [
+			'eventClass'            => 1,
+			'eventSeverity'         => 1,
+			'eventStatus'           => 1,
+			'eventNotificationType' => ST_NOTIFYRS + 1
+		]);
 	}
 
-	thold_log([
-		'type'            => 0,
-		'time'            => time(),
-		'host_id'         => $thold_data['host_id'],
-		'local_graph_id'  => $thold_data['local_graph_id'],
-		'threshold_id'    => $thold_data['id'],
-		'threshold_value' => '',
-		'current'         => $thold_data['lastread'],
-		'status'          => ST_NOTIFYRS,
-		'description'     => $subject,
-		'emails'          => $warning_emails,
-		'bcc_emails'      => $warning_bcc_emails]
-	);
+	thold_record_transition($thold_data, 0, '', ST_NOTIFYRS, $subject, false, $warning_emails, $warning_bcc_emails);
 }
 
 /**
@@ -603,7 +460,7 @@ function thold_hilow_restoral_from_warning(array &$thold_data, array $context, a
  * @param array $thold_data The threshold row, updated in place.
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
  * @param array $h          The device row.
- * @param array $overwrite  SNMP trap overrides.
+ * @param array $overwrite  SNMP manager overrides for thold_snmptrap().
  * @param array $breach     The breach flags from thold_hilow_classify().
  * @param string $subject   The restoral subject from get_email_subject().
  *
@@ -622,10 +479,6 @@ function thold_hilow_restoral_from_alert(array &$thold_data, array $context, arr
 	$alert_bcc_emails        = $context['alert_bcc_emails'];
 	$warning_emails          = $context['warning_emails'];
 	$warning_bcc_emails      = $context['warning_bcc_emails'];
-	$breach_up               = $breach['breach_up'];
-	$breach_down             = $breach['breach_down'];
-	$warning_breach_up       = $breach['warning_breach_up'];
-	$warning_breach_down     = $breach['warning_breach_down'];
 
 	if ($syslog) {
 		logger($subject, $url, $syslog_priority, $syslog_facility);
@@ -651,42 +504,16 @@ function thold_hilow_restoral_from_alert(array &$thold_data, array $context, arr
 
 	thold_command_execution($thold_data, $h, false, false, true);
 
-	$save = [
-		'class'               => 'alert2normal',
-		'thold_data'          => $thold_data,
-		'subject'             => $subject,
-		'host_data'           => $h,
-		'breach_up'           => $breach_up,
-		'breach_down'         => $breach_down,
-		'warning_breach_up'   => $warning_breach_up,
-		'warning_breach_down' => $warning_breach_down
-	];
-
-	api_plugin_hook_function('thold_action', $save);
+	thold_fire_action('alert2normal', $thold_data, $subject, $h, $breach);
 
 	if ($thold_snmp_traps && $thold_snmp_normal_traps) {
-		$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
-
-		$thold_snmp_data['eventClass']            = 1;
-		$thold_snmp_data['eventSeverity']         = 1;
-		$thold_snmp_data['eventStatus']           = 1;
-		$thold_snmp_data['eventNotificationType'] = ST_NOTIFYRS + 1;
-		$thold_snmp_data['eventDeviceIp']         = gethostbyname($h['hostname']);
-
-		thold_snmptrap($thold_snmp_data, SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);
+		thold_send_threshold_trap($thold_data, $h, $overwrite, [
+			'eventClass'            => 1,
+			'eventSeverity'         => 1,
+			'eventStatus'           => 1,
+			'eventNotificationType' => ST_NOTIFYRS + 1
+		]);
 	}
 
-	thold_log([
-		'type'            => 0,
-		'time'            => time(),
-		'host_id'         => $thold_data['host_id'],
-		'local_graph_id'  => $thold_data['local_graph_id'],
-		'threshold_id'    => $thold_data['id'],
-		'threshold_value' => '',
-		'current'         => $thold_data['lastread'],
-		'status'          => ST_NOTIFYRS,
-		'description'     => $subject,
-		'emails'          => $alert_emails,
-		'bcc_emails'      => $alert_bcc_emails]
-	);
+	thold_record_transition($thold_data, 0, '', ST_NOTIFYRS, $subject, false, $alert_emails, $alert_bcc_emails);
 }
