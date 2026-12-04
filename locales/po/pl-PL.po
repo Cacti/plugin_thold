@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Polish <https://translate.cacti.net/projects/cacti/thold/pl/>\n"
@@ -240,7 +240,7 @@ msgstr "Informacja"
 msgid "Debug"
 msgstr "Debugowanie"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Nigdy"
 
@@ -289,7 +289,7 @@ msgstr "Raz na miesiąc"
 msgid "%d Minute"
 msgstr "%d minuta"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minut"
@@ -299,7 +299,7 @@ msgstr "%d minut"
 msgid "%d Hour"
 msgstr "%d godzina"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d godz"
@@ -513,343 +513,169 @@ msgstr "> %d urządzeń w lokalizacji"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d%% ogółu urządzeń w lokalizacji"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Odchylenie [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Wartość bezwzgl. [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Odch. [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Wartość bezwzgl. [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1 minuta"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Od utworzenia"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Progi"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Dziennik"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Stan urządzenia"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Czas:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Użytkownik:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "System:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "swapy:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Strony:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sek"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Zakres czasu wykresu"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Czas końcowy wykresu zostanie ustawiony na moment wyzwolenia. Czas początkowy wykresu będzie równy czasowi końcowemu minus przedział czasowy wykresu."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Opcje potwierdzenia"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Istnieją trzy poziomy potwierdzeń określające sposób reagowania na naruszenie progu:<br><br><ul><li><i>Niewymagane</i> - po wybraniu tej opcji potwierdzenie naruszenia progu nie jest wymagane.</li><li><i>Wstrzymywalne powiadomienia</i> - po potwierdzeniu progu lub wstrzymaniu powiadomień nie będziesz otrzymywać kolejnych powiadomień w trakcie trwania naruszenia. Następnie możesz wznowić powiadomienia w czasie naruszenia.</li><li><i>Trwałe potwierdzenie</i> - nawet po powrocie wartości progu do normy musisz potwierdzić próg i podać opcjonalną wiadomość operatora.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Niewymagane"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Powiadomienie możliwe do wstrzymania"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Trwałe potwierdzanie"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Próg CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Zastosuj to CDEF przed zwróceniem danych."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Tylko rejestrowanie, urządzenie w konserwacji"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Czas:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Użytkownik:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "System:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "swapy:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Strony:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Domyślny"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Łącze do wykresu w Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Wydano alert wymagający Twojej uwagi.<br><br><b>Urządzenie</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Komunikat</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Wydano ostrzeżenie wymagające Twojej uwagi.<br><br><b>Urządzenie</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Komunikat</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Próg powrócił do normalnego stanu. <br><br><strong>Urządzenie</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Komunikat</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Odchylenie [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Wartość bezwzgl. [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Odch. [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Wartość bezwzgl. [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Identyfikator urządzenia nie został ustawiony podczas próby utworzenia wykresu i progu"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Identyfikator szablonu progów nie został ustawiony podczas próby utworzenia wykresu i progu"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Identyfikator szablonu progów nie został ustawiony podczas próby utworzenia wykresu i progu"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Tworzenie wykresu nie powiodło się w przypadku szablonu progowego"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Próg został automatycznie utworzony dzięki mapowaniu szablonu urządzenia"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Brak uprawnień"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Rejestr uaktualniono"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Nie udało się znaleźć powiązanego elementu szablonu wykresu \"%d\" na Progu \"%d"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Utworzony próg: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Nieznany typ progu!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Musisz określić albo 'Wysoki próg alarmowy' lub 'Niski próg alarmowy', albo oba!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Niemożliwe progi: \"Wysoki próg\" mniejszy lub równy \"Niski próg\"!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Niemożliwe progi: \"Wysoki próg ostrzegawczy\" mniejszy lub równy \"Niski próg ostrzegawczy\"!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Niemożliwy próg: 'Wysoki próg ostrzegawczy' jest większy niż 'Wysoki próg alertu'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Niemożliwy próg: 'Niski próg alertu' jest większy niż 'Niski próg ostrzegawczy'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Odniesienie czasowe w przeszłości musi być ustawione jako dodatnia liczba całkowita!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Musisz określić albo \"odchylenie bazowe w górę\" lub \"odchylenie bazowe w dół\", albo oba te elementy!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Niemożliwy próg: 'Wysoki próg alarmu' mniejszy niż 'Niski próg alarmu'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Niemożliwy próg: licznik wyzwalania alertu musi być większy lub równy 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Niemożliwy próg: licznik wyzwalania alertu musi być mniejszy lub równy licznikowi wyzwalania lub równy 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Niemożliwy próg: licznik wyzwalania ostrzeżenia musi być większy lub równy 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Niemożliwy próg: Liczba wyzwoleń ostrzeżenia musi być mniejsza lub równa liczbie wyzwoleń albo wynosić 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Niemożliwy próg: 'Niski próg ostrzegawczy' jest mniejszy niż 'Niski próg alertu'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Brak szablonów progów związanych z szablonem urządzenia."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Nie utworzono progu (progów).  Albo już istnieją, albo nie znaleziono pasujących kombinacji."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Błąd mailingowy: Nie <b>TO</b> adres ustawiony! <br>Jeśli korzystasz z linku <i>Test Mail</i>, ustaw ustawienie <b>Alert Email</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Gotowe"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Oczekujące"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Błąd"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "N/D"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Sukces"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Potwierdź próg"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Kliknij 'Kontynuuj', aby potwierdzić następujący(-e) próg(-y)."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Potwierdź próg (progi)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Anuluj"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Kontynuuj"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Szablon progowy Szablon podrzędny Szablon Danych Nie znaleziono!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Szablon progowy Nie znaleziono podrzędnego źródła danych!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Kolumny importu szablonu progu nie są zgodne ze schematem bazy danych"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Zaimportowane"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Szablon progowy \"%s\" %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Zaktualizowano"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Importuj"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Szablon progowy \"%s\" %s Nie powiodło się!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Aktualizuj"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Błędy napotkane podczas próby zaimportowania danych szablonu progu."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Nie stwierdzono, aby dane importu szablonu progu były danymi XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Dane importu szablonu progu były nieprawidłowe podczas importowania szablonu progu."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Zakres czasu wykresu"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Czas końcowy wykresu zostanie ustawiony na moment wyzwolenia. Czas początkowy wykresu będzie równy czasowi końcowemu minus przedział czasowy wykresu."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Opcje potwierdzenia"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Istnieją trzy poziomy potwierdzeń określające sposób reagowania na naruszenie progu:<br><br><ul><li><i>Niewymagane</i> - po wybraniu tej opcji potwierdzenie naruszenia progu nie jest wymagane.</li><li><i>Wstrzymywalne powiadomienia</i> - po potwierdzeniu progu lub wstrzymaniu powiadomień nie będziesz otrzymywać kolejnych powiadomień w trakcie trwania naruszenia. Następnie możesz wznowić powiadomienia w czasie naruszenia.</li><li><i>Trwałe potwierdzenie</i> - nawet po powrocie wartości progu do normy musisz potwierdzić próg i podać opcjonalną wiadomość operatora.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Niewymagane"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Powiadomienie możliwe do wstrzymania"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Trwałe potwierdzanie"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Próg CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Zastosuj to CDEF przed zwróceniem danych."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "Próg powrócił do normalnego stanu. <br><br><strong>Urządzenie</stron
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Brak szablonów progów związanych z szablonem urządzenia."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Nie utworzono progu (progów).  Albo już istnieją, albo nie znaleziono pasujących kombinacji."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Utworzony próg: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Szablon progowy Szablon podrzędny Szablon Danych Nie znaleziono!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Szablon progowy Nie znaleziono podrzędnego źródła danych!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Kolumny importu szablonu progu nie są zgodne ze schematem bazy danych"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Zaimportowane"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Szablon progowy \"%s\" %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Zaktualizowano"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Importuj"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Szablon progowy \"%s\" %s Nie powiodło się!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Aktualizuj"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Błędy napotkane podczas próby zaimportowania danych szablonu progu."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Nie stwierdzono, aby dane importu szablonu progu były danymi XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Dane importu szablonu progu były nieprawidłowe podczas importowania szablonu progu."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Identyfikator urządzenia nie został ustawiony podczas próby utworzenia wykresu i progu"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Identyfikator szablonu progów nie został ustawiony podczas próby utworzenia wykresu i progu"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Identyfikator szablonu progów nie został ustawiony podczas próby utworzenia wykresu i progu"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Tworzenie wykresu nie powiodło się w przypadku szablonu progowego"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Próg został automatycznie utworzony dzięki mapowaniu szablonu urządzenia"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Brak uprawnień"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Rejestr uaktualniono"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Nie udało się znaleźć powiązanego elementu szablonu wykresu \"%d\" na Progu \"%d"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Nieznany typ progu!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Musisz określić albo 'Wysoki próg alarmowy' lub 'Niski próg alarmowy', albo oba!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Niemożliwe progi: \"Wysoki próg\" mniejszy lub równy \"Niski próg\"!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Niemożliwe progi: \"Wysoki próg ostrzegawczy\" mniejszy lub równy \"Niski próg ostrzegawczy\"!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Niemożliwy próg: 'Wysoki próg ostrzegawczy' jest większy niż 'Wysoki próg alertu'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Niemożliwy próg: 'Niski próg alertu' jest większy niż 'Niski próg ostrzegawczy'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Odniesienie czasowe w przeszłości musi być ustawione jako dodatnia liczba całkowita!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Musisz określić albo \"odchylenie bazowe w górę\" lub \"odchylenie bazowe w dół\", albo oba te elementy!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Niemożliwy próg: 'Wysoki próg alarmu' mniejszy niż 'Niski próg alarmu'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Niemożliwy próg: licznik wyzwalania alertu musi być większy lub równy 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Niemożliwy próg: licznik wyzwalania alertu musi być mniejszy lub równy licznikowi wyzwalania lub równy 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Niemożliwy próg: licznik wyzwalania ostrzeżenia musi być większy lub równy 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Niemożliwy próg: Liczba wyzwoleń ostrzeżenia musi być mniejsza lub równa liczbie wyzwoleń albo wynosić 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Niemożliwy próg: 'Niski próg ostrzegawczy' jest mniejszy niż 'Niski próg alertu'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Potwierdź próg"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Kliknij 'Kontynuuj', aby potwierdzić następujący(-e) próg(-y)."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Potwierdź próg (progi)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Kontynuuj"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
