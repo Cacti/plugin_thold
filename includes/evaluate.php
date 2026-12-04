@@ -173,11 +173,12 @@ function thold_evaluation_context(array $thold_data) {
  * global disable switch, an unavailable reading, and the global and per-threshold weekend
  * exemptions, in that order.
  *
- * @param array $thold_data The threshold row being evaluated.
+ * @param array       $thold_data The threshold row being evaluated.
+ * @param string|null $weekday    The day name to test the weekend exemptions against; today when null.
  *
  * @return string|null The reason to log and skip, or null to go ahead.
  */
-function thold_evaluation_skip_reason(array $thold_data) {
+function thold_evaluation_skip_reason(array $thold_data, $weekday = null) {
 	// Do not proceed if we have chosen to globally disable all alerts
 	if (read_config_option('thold_disable_all') == 'on') {
 		return 'Threshold checking is disabled globally';
@@ -190,7 +191,7 @@ function thold_evaluation_skip_reason(array $thold_data) {
 
 	$alert_exempt = read_config_option('alert_exempt');
 	// check for exemptions
-	$weekday = date('l');
+	$weekday = $weekday ?? date('l');
 
 	if (($weekday == 'Saturday' || $weekday == 'Sunday') && $alert_exempt == 'on') {
 		return 'Threshold checking is disabled by global weekend exemption';
