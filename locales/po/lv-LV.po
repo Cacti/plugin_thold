@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-28 02:00+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Latvian <https://translate.cacti.net/projects/cacti/thold/lv/>\n"
@@ -239,7 +239,7 @@ msgstr "Informācija"
 msgid "Debug"
 msgstr "Atkļūdošana"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Nekad"
 
@@ -288,7 +288,7 @@ msgstr "Katru mēnesi"
 msgid "%d Minute"
 msgstr "%d minūte"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minūtes"
@@ -298,7 +298,7 @@ msgstr "%d minūtes"
 msgid "%d Hour"
 msgstr "%d stunda"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d stundas"
@@ -512,343 +512,169 @@ msgstr "> %d ierīces atrašanās vietā"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% ierīču atrašanās vietā"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% novirze [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Abs. vērt. [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% novirze [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Abs. vērt. [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 minūte"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Kopš izveides"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Sliekšņi"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Žurnāls"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Ierīces statuss"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Laiks:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Lietotājs:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Sistēma:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Mijmaiņas:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Lapas:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sekundes"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Grafika laika posms"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Grafika beigu laiks tiks iestatīts nostrādes brīdī. Grafika sākuma laiks būs beigu laiks mīnus grafika laika posms."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Apstiprināšanas opcijas"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Ir trīs apstiprināšanas līmeņi, kas nosaka, kā jāreaģē uz sliekšņa pārkāpuma stāvokli. Tie ir:<br><br><ul><li><i>Nav nepieciešama</i> - izvēloties šo opciju, sliekšņa pārkāpumam apstiprināšana nav nepieciešama.</li><li><i>Apturami paziņojumi</i> - izmantojot šo opciju, tiklīdz apstiprināsiet slieksni vai apturēsiet tā paziņojumus, pārkāpuma laikā vairs nesaņemsiet paziņojumus. Pārkāpuma laikā vēlāk varat atsākt paziņojumus.</li><li><i>Pastāvīga apstiprināšana</i> - izmantojot šo opciju, pat pēc tam, kad slieksnis ir atgriezies normālā stāvoklī, jums ir jāapstiprina slieksnis un pēc izvēles jānorāda operatora ziņojums.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Nav nepieciešama"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Apturami paziņojumi"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Pastāvīga apstiprināšana"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Sliekšņa CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Pirms datu atgriešanas lietot šo CDEF."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Tikai reģistrēšana žurnālā, ierīce apkopē"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Laiks:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Lietotājs:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Sistēma:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Mijmaiņas:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Lapas:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Noklusējuma"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Saite uz grafiku sistēmā Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ir aktivizēta trauksme, kurai nepieciešama jūsu uzmanība.<br><br><b>Ierīce</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ziņojums</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ir izdots brīdinājums, kuram nepieciešama jūsu uzmanība.<br><br><b>Ierīce</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ziņojums</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Slieksnis ir atgriezies normālā statusā. <br><br><strong>Ierīce</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ziņojums</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% novirze [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Abs. vērt. [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% novirze [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Abs. vērt. [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Mēģinot izveidot grafiku un slieksni, nebija iestatīts ierīces ID"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Mēģinot izveidot grafiku un slieksni, netika atrasts sliekšņa veidnes ID"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Mēģinot izveidot grafiku un slieksni, nebija iestatīts sliekšņa veidnes ID"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Grafika izveide sliekšņa veidnei neizdevās"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Slieksnis tika automātiski izveidots ierīces veidnes kartēšanas dēļ"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Piekļuve liegta"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Ieraksts atjaunināts"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Neizdevās atrast saistīto grafika veidnes vienumu '%d' slieksnim '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Izveidots slieksnis: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Nezināms sliekšņa tips!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Jānorāda 'Augstais trauksmes slieksnis', 'Zemais trauksmes slieksnis' vai abi!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Neiespējams slieksnis: 'Augstais trauksmes slieksnis' ir mazāks nekā 'Zemais trauksmes slieksnis'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Neiespējams slieksnis: 'Augstais brīdinājuma slieksnis' ir mazāks nekā 'Zemais brīdinājuma slieksnis'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Neiespējams slieksnis: 'Augstais brīdinājuma slieksnis' ir lielāks nekā 'Augstais trauksmes slieksnis'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Neiespējams slieksnis: 'Zemais trauksmes slieksnis' ir lielāks nekā 'Zemais brīdinājuma slieksnis'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Laika atsaucei pagātnē jābūt iestatītai kā pozitīvam veselam skaitlim!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Jānorāda 'Bāzes līnijas novirze uz augšu', 'Bāzes līnijas novirze uz leju' vai abas!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Neiespējams slieksnis: 'Augstais trauksmes slieksnis' ir mazāks nekā 'Zemais trauksmes slieksnis'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Neiespējams slieksnis: trauksmes nostrādes skaitam jābūt lielākam par 1 vai vienādam ar 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Neiespējams slieksnis: trauksmes nostrādes skaitam jābūt mazākam vai vienādam ar nostrādes skaitu vai vienādam ar 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Neiespējams slieksnis: brīdinājuma nostrādes skaitam jābūt lielākam par 1 vai vienādam ar 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Neiespējams slieksnis: brīdinājuma nostrādes skaitam jābūt mazākam vai vienādam ar nostrādes skaitu vai vienādam ar 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Neiespējams slieksnis: 'Zemais brīdinājuma slieksnis' ir mazāks nekā 'Zemais trauksmes slieksnis'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Ar ierīces veidni nav saistīta neviena sliekšņa veidne."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Sliekšņi netika izveidoti. Tie jau pastāv vai netika atrasta neviena piemērota atbilstība."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Pasta sūtītāja kļūda: nav iestatīta adrese <b>KAM</b>!!<br>Ja izmantojat saiti <i>Pārbaudes e-pasts</i>, lūdzu, iestatiet parametru <b>Trauksmes e-pasts</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Pabeigts"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Gaida"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Ar kļūdu"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Nav pieejams"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Veiksmīgi"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Apstiprināt slieksni"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Noklikšķiniet uz 'Turpināt', lai apstiprinātu šos sliekšņus."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Apstiprināt sliekšņus"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Atcelt"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Turpināt"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Sliekšņa veidnes pakārtotā datu veidne netika atrasta!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Sliekšņa veidnes pakārtotais datu avots netika atrasts!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Sliekšņa veidnes importa kolonnas neatbilst datubāzes shēmai"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Importēts"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Sliekšņa veidne '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Atjaunināts"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Importēt"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Sliekšņa veidnes '%s' %s neizdevās!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Atjaunināt"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Mēģinot importēt sliekšņa veidnes datus, radās kļūdas."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Sliekšņa veidnes importa dati neatbilst XML datu formātam."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Importējot sliekšņa veidni, sliekšņa veidnes importa dati nebija pareizi."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Grafika laika posms"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Grafika beigu laiks tiks iestatīts nostrādes brīdī. Grafika sākuma laiks būs beigu laiks mīnus grafika laika posms."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Apstiprināšanas opcijas"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Ir trīs apstiprināšanas līmeņi, kas nosaka, kā jāreaģē uz sliekšņa pārkāpuma stāvokli. Tie ir:<br><br><ul><li><i>Nav nepieciešama</i> - izvēloties šo opciju, sliekšņa pārkāpumam apstiprināšana nav nepieciešama.</li><li><i>Apturami paziņojumi</i> - izmantojot šo opciju, tiklīdz apstiprināsiet slieksni vai apturēsiet tā paziņojumus, pārkāpuma laikā vairs nesaņemsiet paziņojumus. Pārkāpuma laikā vēlāk varat atsākt paziņojumus.</li><li><i>Pastāvīga apstiprināšana</i> - izmantojot šo opciju, pat pēc tam, kad slieksnis ir atgriezies normālā stāvoklī, jums ir jāapstiprina slieksnis un pēc izvēles jānorāda operatora ziņojums.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Nav nepieciešama"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Apturami paziņojumi"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Pastāvīga apstiprināšana"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Sliekšņa CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Pirms datu atgriešanas lietot šo CDEF."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Slieksnis ir atgriezies normālā statusā. <br><br><strong>Ierīce</str
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Ar ierīces veidni nav saistīta neviena sliekšņa veidne."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Sliekšņi netika izveidoti. Tie jau pastāv vai netika atrasta neviena piemērota atbilstība."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Izveidots slieksnis: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Sliekšņa veidnes pakārtotā datu veidne netika atrasta!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Sliekšņa veidnes pakārtotais datu avots netika atrasts!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Sliekšņa veidnes importa kolonnas neatbilst datubāzes shēmai"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Importēts"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Sliekšņa veidne '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Atjaunināts"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Importēt"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Sliekšņa veidnes '%s' %s neizdevās!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Atjaunināt"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Mēģinot importēt sliekšņa veidnes datus, radās kļūdas."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Sliekšņa veidnes importa dati neatbilst XML datu formātam."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Importējot sliekšņa veidni, sliekšņa veidnes importa dati nebija pareizi."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Mēģinot izveidot grafiku un slieksni, nebija iestatīts ierīces ID"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Mēģinot izveidot grafiku un slieksni, netika atrasts sliekšņa veidnes ID"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Mēģinot izveidot grafiku un slieksni, nebija iestatīts sliekšņa veidnes ID"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Grafika izveide sliekšņa veidnei neizdevās"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Slieksnis tika automātiski izveidots ierīces veidnes kartēšanas dēļ"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Piekļuve liegta"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Ieraksts atjaunināts"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Neizdevās atrast saistīto grafika veidnes vienumu '%d' slieksnim '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Nezināms sliekšņa tips!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Jānorāda 'Augstais trauksmes slieksnis', 'Zemais trauksmes slieksnis' vai abi!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Neiespējams slieksnis: 'Augstais trauksmes slieksnis' ir mazāks nekā 'Zemais trauksmes slieksnis'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Neiespējams slieksnis: 'Augstais brīdinājuma slieksnis' ir mazāks nekā 'Zemais brīdinājuma slieksnis'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Neiespējams slieksnis: 'Augstais brīdinājuma slieksnis' ir lielāks nekā 'Augstais trauksmes slieksnis'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Neiespējams slieksnis: 'Zemais trauksmes slieksnis' ir lielāks nekā 'Zemais brīdinājuma slieksnis'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Laika atsaucei pagātnē jābūt iestatītai kā pozitīvam veselam skaitlim!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Jānorāda 'Bāzes līnijas novirze uz augšu', 'Bāzes līnijas novirze uz leju' vai abas!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Neiespējams slieksnis: 'Augstais trauksmes slieksnis' ir mazāks nekā 'Zemais trauksmes slieksnis'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Neiespējams slieksnis: trauksmes nostrādes skaitam jābūt lielākam par 1 vai vienādam ar 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Neiespējams slieksnis: trauksmes nostrādes skaitam jābūt mazākam vai vienādam ar nostrādes skaitu vai vienādam ar 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Neiespējams slieksnis: brīdinājuma nostrādes skaitam jābūt lielākam par 1 vai vienādam ar 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Neiespējams slieksnis: brīdinājuma nostrādes skaitam jābūt mazākam vai vienādam ar nostrādes skaitu vai vienādam ar 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Neiespējams slieksnis: 'Zemais brīdinājuma slieksnis' ir mazāks nekā 'Zemais trauksmes slieksnis'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Apstiprināt slieksni"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Noklikšķiniet uz 'Turpināt', lai apstiprinātu šos sliekšņus."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Apstiprināt sliekšņus"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Atcelt"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Turpināt"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
