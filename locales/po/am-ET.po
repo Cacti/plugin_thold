@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Amharic\n"
@@ -239,7 +239,7 @@ msgstr "መረጃ"
 msgid "Debug"
 msgstr "ማረም"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "ፈጽሞ"
 
@@ -288,7 +288,7 @@ msgstr "በየወሩ"
 msgid "%d Minute"
 msgstr "%d ደቂቃ"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d ደቂቃዎች"
@@ -298,7 +298,7 @@ msgstr "%d ደቂቃዎች"
 msgid "%d Hour"
 msgstr "%d ሰዓት"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d ሰዓታት"
@@ -512,343 +512,169 @@ msgstr "> %d መሳሪያዎች በአንድ ጣቢያ ውስጥ"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% በአንድ ጣቢያ ውስጥ ያሉ መሳሪያዎች"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% ልዩነት [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "ፍጹም እሴት [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% ልዩነት [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "ፍጹም እሴት [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 ደቂቃ"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "ከተፈጠረበት ጊዜ ጀምሮ"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "ገደቦች"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "ምዝግብ"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "የመሣሪያ ሁኔታ"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "ጊዜ:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "ተጠቃሚ:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "ሥርዓት:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "ስዋፖች:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "ገጾች:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d ሰከንዶች"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "የግራፍ የጊዜ ገደብ"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "የግራፍ መጨረሻ ሰዓት በመቀስቀሻው ጊዜ ይዘጋጃል። የግራፍ መጀመሪያ ሰዓት የመጨረሻ ሰዓት ሲቀነስ የግራፍ የጊዜ ርዝመት ይሆናል።"
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "የማረጋገጫ አማራጮች"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "የገደብ መጣስ ሁኔታ ሲከሰት እንዴት ምላሽ መስጠት እንዳለብዎ የሚቆጣጠሩ ሦስት የእውቅና ደረጃዎች አሉ። እነሱም፦<br><br><ul><li><i>ምንም አያስፈልግም</i> - ይህን አማራጭ ሲመርጡ ለገደብ መጣስ ምንም እውቅና አያስፈልግም።</li><li><i>ሊታገድ የሚችል ማሳወቂያ</i> - በዚህ አማራጭ አንዴ በገደቡ ላይ እውቅና ከሰጡ ወይም ማሳወቂያዎችን ካገዱ በኋላ፣ ተጥሶ እያለ ከዚያ በኋላ ማሳወቂያዎች አይደርሱዎትም። በመቀጠል ተጥሶ እያለ ማሳወቂያዎችን እንደገና ማስጀመር ይችላሉ።</li><li><i>ቀጣይነት ያለው እውቅና</i> - በዚህ አማራጭ ገደቡ ወደ መደበኛ ሁኔታ ከተመለሰ በኋላም እንኳ ለገደቡ እውቅና መስጠት እና አማራጭ የኦፕሬተር መልእክት ማቅረብ አለብዎት።</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "ምንም አያስፈልግም"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "ሊታገድ የሚችል ማሳወቂያ"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "ቋሚ እውቅና"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "የገደብ CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "ውሂቡን ከመመለስዎ በፊት ይህን CDEF ይተግብሩ።"
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "ምዝገባ ብቻ፣ የጥገና መሣሪያ"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "ጊዜ:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "ተጠቃሚ:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "ሥርዓት:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "ስዋፖች:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "ገጾች:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "ነባሪ"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "በCacti ውስጥ ወደ ግራፍ አገናኝ"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>ትኩረትዎን የሚሻ ማንቂያ ወጥቷል።<br><br><b>መሣሪያ</b>፦ <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>፦ <URL><br><b>መልዕክት</b>፦ <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>ትኩረትዎን የሚሻ ማስጠንቀቂያ ወጥቷል።<br><br><b>መሣሪያ</b>፦ <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>፦ <URL><br><b>መልዕክት</b>፦ <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>አንድ ገደብ ወደ መደበኛ ሁኔታ ተመልሷል። <br><br><strong>መሣሪያ</strong>፦ <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>፦ <URL><br><strong>መልዕክት</strong>፦ <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% ልዩነት [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "ፍጹም እሴት [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% ልዩነት [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "ፍጹም እሴት [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "ግራፍ እና ገደብ ለመፍጠር ሲሞከር የመሣሪያ መታወቂያው አልተዘጋጀም"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "ግራፍ እና ገደብ ለመፍጠር በሚሞከርበት ጊዜ የገደብ አብነት መለያው (ID) አልተገኘም"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "ግራፍ እና ገደብ ለመፍጠር በሚሞከርበት ጊዜ የገደብ አብነት መለያው (ID) አልተዘጋጀም"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "ለገደብ አብነት ግራፍ መፍጠር አልተሳካም"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "በመሣሪያ አብነት ካርታ ስራ ምክንያት ገደብ በራስ-ሰር ተፈጥሯል"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "ፈቃድ ተከልክሏል"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "መዝገቡ ዘምኗል"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "የተገናኘ የግራፍ አብነት ንጥል '%d' በገደብ '%d' ላይ ማግኘት አልተሳካም"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "የተፈጠረ ገደብ፦ %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "ያልታወቀ የገደብ ዓይነት!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "'ከፍተኛ የማንቂያ ገደብ' ወይም 'ዝቅተኛ የማንቂያ ገደብ' ወይም ሁለቱንም መግለጽ አለብዎት!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማንቂያ ገደብ' ከ'ዝቅተኛ የማንቂያ ገደብ' ያነሰ ነው!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማስጠንቀቂያ ገደብ' ከ'ዝቅተኛ የማስጠንቀቂያ ገደብ' ያነሰ ነው!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማስጠንቀቂያ ገደብ' ከ'ከፍተኛ የማንቂያ ገደብ' የበለጠ ነው!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "የማይቻል ገደብ፦ 'ዝቅተኛ የማንቂያ ገደብ' ከ'ዝቅተኛ የማስጠንቀቂያ ገደብ' የበለጠ ነው!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "ያለፈ የጊዜ ማጣቀሻ ወደ አዎንታዊ ሙሉ ቁጥር እሴት መቀናበር አለበት!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "'የመነሻ መስመር መዛባት ወደ ላይ' ወይም 'የመነሻ መስመር መዛባት ወደ ታች' ወይም ሁለቱንም መግለጽ አለብዎት!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማንቂያ ገደብ' ከ'ዝቅተኛ የማንቂያ ገደብ' ያነሰ ነው"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "የማይቻል ገደብ፦ የማንቂያ ቀስቃሽ ቆጠራ ከ 1 የሚበልጥ ወይም እኩል መሆን አለበት!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "የማይቻል ገደብ፦ የማንቂያ ቀስቃሽ ቆጠራ ከቀስቃሽ ቆጠራ ያነሰ ወይም እኩል ወይም ከ 1 ጋር እኩል መሆን አለበት!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "የማይቻል ገደብ፦ የማስጠንቀቂያ ቀስቃሽ ቆጠራ ከ 1 የሚበልጥ ወይም እኩል መሆን አለበት!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "የማይቻል ገደብ፦ የማስጠንቀቂያ ቀስቃሽ ቆጠራ ከቀስቃሽ ቆጠራ ያነሰ ወይም እኩል ወይም ከ 1 ጋር እኩል መሆን አለበት!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "የማይቻል ገደብ፦ 'ዝቅተኛ የማስጠንቀቂያ ገደብ' ከ'ዝቅተኛ የማንቂያ ገደብ' ያነሰ ነው!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "ከመሣሪያው አብነት ጋር የተያያዙ ምንም የገደብ አብነቶች የሉም።"
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "ምንም ገደብ(ቦች) አልተፈጠሩም። አስቀድመው አሉ፣ ወይም ተስማሚ ተዛማጆች አልተገኙም።"
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "የመልዕክት ላኪ ስህተት፦ ምንም የ<b>TO</b> አድራሻ አልተዘጋጀም!!<br>የ<i>ሙከራ ኢሜይል</i> አገናኝን የሚጠቀሙ ከሆነ፣ እባክዎ የ<b>ማንቂያ ኢሜይል</b> ቅንብርን ያዘጋጁ።"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "ተጠናቋል"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "በመጠባበቅ ላይ"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "ስህተት ያለባቸው"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "አይመለከትም"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "ተሳክቷል"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "ገደቡን አረጋግጥ"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "የሚከተሉትን ገደብ(ቦች) እውቅና ለመስጠት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "ገደብ(ቦችን) አረጋግጥ"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "ይቅር"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "ቀጥል"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "የገደብ አብነት ተገዥ የውሂብ አብነት አልተገኘም!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "የገደብ አብነት ተገዥ የውሂብ ምንጭ አልተገኘም!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "የገደብ አብነት ማስመጫ አምዶች ከዳታቤዝ ንድፍ ጋር አይዛመዱም"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "ገብቷል"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "የገደብ አብነት '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "ተዘምኗል"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "አስመጣ"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "የገደብ አብነት '%s' %s አልተሳካም!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "ማዘመን"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "የገደብ አብነት ውሂብን ለማስመጣት ሲሞከር ስህተቶች አጋጥመዋል።"
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "የገደብ አብነት ማስመጫ ውሂብ XML ውሂብ ሆኖ አልተገኘም።"
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "የገደብ አብነት በሚመጣበት ጊዜ የገደብ አብነት ማስመጫ ውሂብ ትክክል አልነበረም።"
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "የግራፍ የጊዜ ገደብ"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "የግራፍ መጨረሻ ሰዓት በመቀስቀሻው ጊዜ ይዘጋጃል። የግራፍ መጀመሪያ ሰዓት የመጨረሻ ሰዓት ሲቀነስ የግራፍ የጊዜ ርዝመት ይሆናል።"
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "የማረጋገጫ አማራጮች"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "የገደብ መጣስ ሁኔታ ሲከሰት እንዴት ምላሽ መስጠት እንዳለብዎ የሚቆጣጠሩ ሦስት የእውቅና ደረጃዎች አሉ። እነሱም፦<br><br><ul><li><i>ምንም አያስፈልግም</i> - ይህን አማራጭ ሲመርጡ ለገደብ መጣስ ምንም እውቅና አያስፈልግም።</li><li><i>ሊታገድ የሚችል ማሳወቂያ</i> - በዚህ አማራጭ አንዴ በገደቡ ላይ እውቅና ከሰጡ ወይም ማሳወቂያዎችን ካገዱ በኋላ፣ ተጥሶ እያለ ከዚያ በኋላ ማሳወቂያዎች አይደርሱዎትም። በመቀጠል ተጥሶ እያለ ማሳወቂያዎችን እንደገና ማስጀመር ይችላሉ።</li><li><i>ቀጣይነት ያለው እውቅና</i> - በዚህ አማራጭ ገደቡ ወደ መደበኛ ሁኔታ ከተመለሰ በኋላም እንኳ ለገደቡ እውቅና መስጠት እና አማራጭ የኦፕሬተር መልእክት ማቅረብ አለብዎት።</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "ምንም አያስፈልግም"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "ሊታገድ የሚችል ማሳወቂያ"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "ቋሚ እውቅና"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "የገደብ CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "ውሂቡን ከመመለስዎ በፊት ይህን CDEF ይተግብሩ።"
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "አንድ ገደብ ወደ መደበኛ ሁኔታ ተመልሷል። <br
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "ከመሣሪያው አብነት ጋር የተያያዙ ምንም የገደብ አብነቶች የሉም።"
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "ምንም ገደብ(ቦች) አልተፈጠሩም። አስቀድመው አሉ፣ ወይም ተስማሚ ተዛማጆች አልተገኙም።"
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "የተፈጠረ ገደብ፦ %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "የገደብ አብነት ተገዥ የውሂብ አብነት አልተገኘም!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "የገደብ አብነት ተገዥ የውሂብ ምንጭ አልተገኘም!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "የገደብ አብነት ማስመጫ አምዶች ከዳታቤዝ ንድፍ ጋር አይዛመዱም"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "ገብቷል"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "የገደብ አብነት '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "ተዘምኗል"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "አስመጣ"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "የገደብ አብነት '%s' %s አልተሳካም!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "ማዘመን"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "የገደብ አብነት ውሂብን ለማስመጣት ሲሞከር ስህተቶች አጋጥመዋል።"
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "የገደብ አብነት ማስመጫ ውሂብ XML ውሂብ ሆኖ አልተገኘም።"
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "የገደብ አብነት በሚመጣበት ጊዜ የገደብ አብነት ማስመጫ ውሂብ ትክክል አልነበረም።"
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "ግራፍ እና ገደብ ለመፍጠር ሲሞከር የመሣሪያ መታወቂያው አልተዘጋጀም"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "ግራፍ እና ገደብ ለመፍጠር በሚሞከርበት ጊዜ የገደብ አብነት መለያው (ID) አልተገኘም"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "ግራፍ እና ገደብ ለመፍጠር በሚሞከርበት ጊዜ የገደብ አብነት መለያው (ID) አልተዘጋጀም"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "ለገደብ አብነት ግራፍ መፍጠር አልተሳካም"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "በመሣሪያ አብነት ካርታ ስራ ምክንያት ገደብ በራስ-ሰር ተፈጥሯል"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "ፈቃድ ተከልክሏል"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "መዝገቡ ዘምኗል"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "የተገናኘ የግራፍ አብነት ንጥል '%d' በገደብ '%d' ላይ ማግኘት አልተሳካም"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "ያልታወቀ የገደብ ዓይነት!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "'ከፍተኛ የማንቂያ ገደብ' ወይም 'ዝቅተኛ የማንቂያ ገደብ' ወይም ሁለቱንም መግለጽ አለብዎት!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማንቂያ ገደብ' ከ'ዝቅተኛ የማንቂያ ገደብ' ያነሰ ነው!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማስጠንቀቂያ ገደብ' ከ'ዝቅተኛ የማስጠንቀቂያ ገደብ' ያነሰ ነው!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማስጠንቀቂያ ገደብ' ከ'ከፍተኛ የማንቂያ ገደብ' የበለጠ ነው!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "የማይቻል ገደብ፦ 'ዝቅተኛ የማንቂያ ገደብ' ከ'ዝቅተኛ የማስጠንቀቂያ ገደብ' የበለጠ ነው!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "ያለፈ የጊዜ ማጣቀሻ ወደ አዎንታዊ ሙሉ ቁጥር እሴት መቀናበር አለበት!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "'የመነሻ መስመር መዛባት ወደ ላይ' ወይም 'የመነሻ መስመር መዛባት ወደ ታች' ወይም ሁለቱንም መግለጽ አለብዎት!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "የማይቻል ገደብ፦ 'ከፍተኛ የማንቂያ ገደብ' ከ'ዝቅተኛ የማንቂያ ገደብ' ያነሰ ነው"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "የማይቻል ገደብ፦ የማንቂያ ቀስቃሽ ቆጠራ ከ 1 የሚበልጥ ወይም እኩል መሆን አለበት!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "የማይቻል ገደብ፦ የማንቂያ ቀስቃሽ ቆጠራ ከቀስቃሽ ቆጠራ ያነሰ ወይም እኩል ወይም ከ 1 ጋር እኩል መሆን አለበት!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "የማይቻል ገደብ፦ የማስጠንቀቂያ ቀስቃሽ ቆጠራ ከ 1 የሚበልጥ ወይም እኩል መሆን አለበት!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "የማይቻል ገደብ፦ የማስጠንቀቂያ ቀስቃሽ ቆጠራ ከቀስቃሽ ቆጠራ ያነሰ ወይም እኩል ወይም ከ 1 ጋር እኩል መሆን አለበት!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "የማይቻል ገደብ፦ 'ዝቅተኛ የማስጠንቀቂያ ገደብ' ከ'ዝቅተኛ የማንቂያ ገደብ' ያነሰ ነው!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "ገደቡን አረጋግጥ"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "የሚከተሉትን ገደብ(ቦች) እውቅና ለመስጠት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "ገደብ(ቦችን) አረጋግጥ"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "ይቅር"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "ቀጥል"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
