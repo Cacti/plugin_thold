@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/thold/he_IL/>\n"
@@ -240,7 +240,7 @@ msgstr "מידע"
 msgid "Debug"
 msgstr "איתור באגים"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "לעולם לא"
 
@@ -289,7 +289,7 @@ msgstr "כל חודש"
 msgid "%d Minute"
 msgstr "%d דקה"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "דקות %d"
@@ -299,7 +299,7 @@ msgstr "דקות %d"
 msgid "%d Hour"
 msgstr "%d שעה"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d שעות"
@@ -513,343 +513,169 @@ msgstr "> %d התקנים באתר"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% מההתקנים באתר"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Dev [טיפ:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Abs Val [טיפ:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% סטייה [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "ערך מוחלט [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1 דקה"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "מאז היצירה"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "ערכי סף"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "יומן"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "מצב התקן"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "שעה:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "משתמש:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "מערכת הפעלה:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "החלפות:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "עמודים:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d שניות"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "טווח זמן של הגרף"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "שעת הסיום של הגרף תיקבע בזמן ההפעלה.  שעת ההתחלה של הגרף תהיה שעת הסיום פחות טווח הזמן של הגרף."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "אפשרויות תודות"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "ישנן שלוש רמות הכרה אשר שולטות איך אתה חייב להגיב על תנאי פריצה סף. הם: <br><br><ul style=\";text-align:right;direction:rtl\"><li style=\";text-align:right;direction:rtl\"> <i>אין צורך</i> - כאשר אתה בוחר באפשרות זו, לא נדרשת הכרה עבור הפרת סף. </li><li style=\";text-align:right;direction:rtl\"> <i>איפוס הכרה</i> - עם אפשרות זו, לאחר שתוודע לסף, לא תקבל עוד התראות כאשר הוא נפרץ. </li><li style=\";text-align:right;direction:rtl\"> <i>אישור מתמשך</i> - עם אפשרות זו, גם לאחר שהסף חזר למצב רגיל, עליך להכיר בסף ולספק הודעת אופציונלית למפעיל. </li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "אין צורך"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "הודעה הניתנת להשהיה"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "הכרה מתמשכת"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "סף CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "החל CDEF זה לפני החזרת הנתונים."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "רק רישום, התקן maint"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "שעה:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "משתמש:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "מערכת הפעלה:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "החלפות:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "עמודים:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "ברירת מחדל"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "קישור לגרף ב Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body style=\";text-align:right;direction:rtl\"> הוצגה התראה המחייבת את תשומת לבך. <br><br> <b>Device</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>כתובת אתר</b> : <URL><br> <b>הודעה</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body style=\";text-align:right;direction:rtl\"> הוצא אזהרה הדורשת את תשומת לבך. <br><br> <b>Device</b> : <DESCRIPTION> ( <HOSTNAME> ) <br> <b>כתובת אתר</b> : <URL><br> <b>הודעה</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>סף חזר למצב תקין. <br><br><strong>התקן</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>כתובת URL</strong>: <URL><br><strong>הודעה</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Dev [טיפ:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Abs Val [טיפ:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% סטייה [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "ערך מוחלט [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "מזהה המכשיר לא הוגדר בעת ניסיון ליצור תרשים וסף"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "המזהה של תבנית הסף לא הוגדר בעת ניסיון ליצור תרשים וסף"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "המזהה של תבנית הסף לא הוגדר בעת ניסיון ליצור תרשים וסף"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "יצירת התרשים נכשלה עבור תבנית סף"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "הסף נוצר באופן אוטומטי בגלל מיפוי תבניות המכשיר"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "ההרשאה נדחתה"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "הרשומה עודכנה"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "נכשל באיתור פריט תבנית הגרף המקושר '%d' בסף '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "סף שנוצר: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "סוג סף לא ידוע!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "עליך לציין 'סף התראה גבוהה' או 'סף התראה נמוכה' או שניהם!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "סף בלתי אפשרי: 'סף גבוה' קטן או שווה ל'סף נמוך '!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "סף בלתי אפשרי: 'סף אזהרה גבוה' קטן או שווה ל 'סף אזהרה נמוך'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "סף בלתי אפשרי: 'סף אזהרה גבוה' גדול מ-'סף התראה גבוה'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "סף בלתי אפשרי: 'סף התראה נמוך' גדול מ-'סף אזהרה נמוך'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "התייחסות זמן בעבר חייבת להיות מוגדרת כמספר שלם חיובי!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "אתה חייב לציין או 'Baseline deviation UP' או 'Baseline Stiation DOWN' או שניהם!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "סף בלתי אפשרי: 'סף התראה גבוה' קטן מ-'סף התראה נמוך'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "סף בלתי אפשרי: ספירת טריגר ההתראה חייבת להיות גדולה יותר או ל-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "סף בלתי אפשרי: ספירת הטריגרים של התראה חייבת להיות קטנה או שווה לספירת הטריגר או שווה ל-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "סף בלתי אפשרי: ספירת טריגר האזהרה חייבת להיות גדולה יותר או גדולה יותר ל-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "סף בלתי אפשרי: ספירת הפעלת האזהרה חייבת להיות קטנה או שווה לספירת ההפעלה או שתוערך ל-1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "סף בלתי אפשרי: 'סף אזהרה נמוך' קטן מ-'סף התראה נמוך'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "אין תבניות סף המשויכות לתבנית של המכשיר."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "לא נוצר סף. הם כבר קיימים, או שלא נמצאו שילובים תואמים."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "שגיאת מיילר: לא כתובת <b>TO</b> מוגדר! <br> אם אתה משתמש בקישור ' <i>בדוק דואר'</i> , הגדר את הגדרת <b>ההתראה בדוא\"ל</b> ."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "בוצע"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "ממתין"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "שגיאה"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "לא רלוונטי"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "הצלחה"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "אשר סף"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "לחץ על 'המשך' כדי לאשר את הספים הבאים."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "אשר סף (ספים)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "ביטול"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "המשך"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "תבנית סף תבנית נתונים כפוף לא נמצא!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "מקור סף מקור נתונים כפוף לא נמצא!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "עמודות ייבוא תבנית סף אינן תואמות לסכמת מסד הנתונים"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "יובא"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "תבנית הסף ' %s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "עודכן"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "ייבוא"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "תבנית סף '%s' %s נכשלה!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "עדכון"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "אירעו שגיאות בעת ניסיון לייבא נתוני תבנית סף."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "נתוני ייבוא תבנית הסף לא נמצאו כנתוני XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "נתוני ייבוא תבנית הסף לא היו תקינים בעת ייבוא תבנית הסף."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "טווח זמן של הגרף"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "שעת הסיום של הגרף תיקבע בזמן ההפעלה.  שעת ההתחלה של הגרף תהיה שעת הסיום פחות טווח הזמן של הגרף."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "אפשרויות תודות"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "ישנן שלוש רמות הכרה אשר שולטות איך אתה חייב להגיב על תנאי פריצה סף. הם: <br><br><ul style=\";text-align:right;direction:rtl\"><li style=\";text-align:right;direction:rtl\"> <i>אין צורך</i> - כאשר אתה בוחר באפשרות זו, לא נדרשת הכרה עבור הפרת סף. </li><li style=\";text-align:right;direction:rtl\"> <i>איפוס הכרה</i> - עם אפשרות זו, לאחר שתוודע לסף, לא תקבל עוד התראות כאשר הוא נפרץ. </li><li style=\";text-align:right;direction:rtl\"> <i>אישור מתמשך</i> - עם אפשרות זו, גם לאחר שהסף חזר למצב רגיל, עליך להכיר בסף ולספק הודעת אופציונלית למפעיל. </li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "אין צורך"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "הודעה הניתנת להשהיה"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "הכרה מתמשכת"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "סף CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "החל CDEF זה לפני החזרת הנתונים."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1575,6 +1401,180 @@ msgstr "סף חזר למצב תקין. <br><br><strong>התקן</strong>: <DESCR
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "אין תבניות סף המשויכות לתבנית של המכשיר."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "לא נוצר סף. הם כבר קיימים, או שלא נמצאו שילובים תואמים."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "סף שנוצר: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "תבנית סף תבנית נתונים כפוף לא נמצא!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "מקור סף מקור נתונים כפוף לא נמצא!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "עמודות ייבוא תבנית סף אינן תואמות לסכמת מסד הנתונים"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "יובא"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "תבנית הסף ' %s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "עודכן"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "ייבוא"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "תבנית סף '%s' %s נכשלה!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "עדכון"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "אירעו שגיאות בעת ניסיון לייבא נתוני תבנית סף."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "נתוני ייבוא תבנית הסף לא נמצאו כנתוני XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "נתוני ייבוא תבנית הסף לא היו תקינים בעת ייבוא תבנית הסף."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "מזהה המכשיר לא הוגדר בעת ניסיון ליצור תרשים וסף"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "המזהה של תבנית הסף לא הוגדר בעת ניסיון ליצור תרשים וסף"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "המזהה של תבנית הסף לא הוגדר בעת ניסיון ליצור תרשים וסף"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "יצירת התרשים נכשלה עבור תבנית סף"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "הסף נוצר באופן אוטומטי בגלל מיפוי תבניות המכשיר"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "ההרשאה נדחתה"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "הרשומה עודכנה"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "נכשל באיתור פריט תבנית הגרף המקושר '%d' בסף '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "סוג סף לא ידוע!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "עליך לציין 'סף התראה גבוהה' או 'סף התראה נמוכה' או שניהם!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "סף בלתי אפשרי: 'סף גבוה' קטן או שווה ל'סף נמוך '!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "סף בלתי אפשרי: 'סף אזהרה גבוה' קטן או שווה ל 'סף אזהרה נמוך'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "סף בלתי אפשרי: 'סף אזהרה גבוה' גדול מ-'סף התראה גבוה'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "סף בלתי אפשרי: 'סף התראה נמוך' גדול מ-'סף אזהרה נמוך'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "התייחסות זמן בעבר חייבת להיות מוגדרת כמספר שלם חיובי!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "אתה חייב לציין או 'Baseline deviation UP' או 'Baseline Stiation DOWN' או שניהם!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "סף בלתי אפשרי: 'סף התראה גבוה' קטן מ-'סף התראה נמוך'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "סף בלתי אפשרי: ספירת טריגר ההתראה חייבת להיות גדולה יותר או ל-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "סף בלתי אפשרי: ספירת הטריגרים של התראה חייבת להיות קטנה או שווה לספירת הטריגר או שווה ל-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "סף בלתי אפשרי: ספירת טריגר האזהרה חייבת להיות גדולה יותר או גדולה יותר ל-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "סף בלתי אפשרי: ספירת הפעלת האזהרה חייבת להיות קטנה או שווה לספירת ההפעלה או שתוערך ל-1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "סף בלתי אפשרי: 'סף אזהרה נמוך' קטן מ-'סף התראה נמוך'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "אשר סף"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "לחץ על 'המשך' כדי לאשר את הספים הבאים."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "אשר סף (ספים)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "ביטול"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "המשך"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
