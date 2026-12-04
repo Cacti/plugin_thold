@@ -73,7 +73,7 @@ function thold_poller_bottom() {
  * Deletes plugin_thold_log entries older than the configured retention
  * period (thold_log_storage days, defaulting to and persisting 31 if
  * unset), and updates the last-change timestamp setting when any rows
- * were actually removed.
+ * were actually removed. A negative retention keeps every entry.
  *
  * @return void
  */
@@ -85,7 +85,13 @@ function thold_cleanup_log() {
 		set_config_option('thold_log_storage', '31');
 	}
 
-	$t = time() - (86400 * $daysToStoreLogs); // Delete Logs over a month old
+	// 'Indefinitely' is stored as -1. Used as a number of days it puts the cutoff in the future,
+	// which matches every row.
+	if ($daysToStoreLogs < 0) {
+		return;
+	}
+
+	$t = time() - (86400 * $daysToStoreLogs);
 
 	db_execute_prepared('DELETE FROM plugin_thold_log
 		WHERE time < ?',
