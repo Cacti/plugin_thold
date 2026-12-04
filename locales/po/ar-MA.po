@@ -1435,6 +1435,10 @@ msgstr "لا توجد قوالب عتبات مرتبطة بقالب الجهاز
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "لم يتم إنشاء عتبة (عتبات).  إما أنها موجودة بالفعل ، أو لم يتم العثور على تطابقات مناسبة."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "تم رفض الإذن"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "فشل إنشاء الرسم البياني لقالب العتبة"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "تم إنشاء العتبة تلقائيا بسبب تعيين قالب الجهاز"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "تم رفض الإذن"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2644,6 +2644,12 @@ msgstr "لا عتبات"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "عتبة حذفها، لا يمكن تحرير!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "لا يحق لك تعديل واحد أو أكثر من الحدود المحددة"
 
 #: thold.php
 msgid "Graph Data"
