@@ -116,6 +116,14 @@ function thold_upgrade_database($force = false) {
 		$oldv = THOLD_UPGRADE_BASELINE;
 	}
 
+	// The schema is reconciled twice below. Core's db_column_exists() and db_table_exists() keep a
+	// negative answer for the rest of the request, so unless this constant is defined the second pass
+	// adds a column the first pass already added and the whole ALTER fails (#933). Core defines it the
+	// same way when an install runs from the plugin manager; a page or CLI upgrade does not.
+	if (!defined('IN_PLUGIN_INSTALL')) {
+		define('IN_PLUGIN_INSTALL', 1);
+	}
+
 	thold_setup_database();
 
 	db_execute('DELETE FROM settings WHERE name="plugin_thold_version"');
