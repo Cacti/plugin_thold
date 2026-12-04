@@ -1435,6 +1435,10 @@ msgstr "Enweghị Nlereanya Gasị nke Ọnụ ụzọ jikọtara na Nlereanya N
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Enweghị Ọnụ ụzọ Emepụtara.  Ma ha adịlarị, ma ọ bụ ahụghị ndị dabara adaba."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Ajụla Ikike"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Mmepụta Eserese kụrụ afọ n'ala maka Nlereanya Ọnụ ụzọ"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "E mepụtara Ọnụ ụzọ na-akpaghị aka n'ihi njikọta Nlereanya Ngwaọrụ"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Ajụla Ikike"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2634,6 +2634,12 @@ msgstr "Enweghị Ọnụ ụzọ"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Ehichapụrụ Ọnụ ụzọ, enweghị ike ịdezi!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Ị nweghị ikike ịgbanwe otu ma ọ bụ karịa n'ime Ọnụ ụzọ ahọpụtara"
 
 #: thold.php
 msgid "Graph Data"
