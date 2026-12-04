@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "Ihlulekile ukuthola Into Yesifanekiso Segrafu exhumene '%d' kuMkhawulo '%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Umlayezo We-alamu Yomkhawulo"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Uhlobo Lomkhawulo Olungaziwa!"
 
