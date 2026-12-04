@@ -1410,7 +1410,7 @@ msgstr ""
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr ""
 
-#: includes/templates.php includes/threshold_api.php
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
 msgid "Permission Denied"
 msgstr ""
 
