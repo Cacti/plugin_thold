@@ -1256,6 +1256,25 @@ function thold_edit() {
 			exit;
 		}
 
+		$check_graph = !empty($thold_data['local_graph_id']) ? $thold_data['local_graph_id'] : 0;
+
+		if (empty($check_graph) && !empty($thold_data['local_data_id'])) {
+			$check_graph = db_fetch_cell_prepared('SELECT gti.local_graph_id
+				FROM graph_templates_item AS gti
+				INNER JOIN data_template_rrd AS dtr
+				ON dtr.id = gti.task_item_id
+				WHERE dtr.local_data_id = ?
+				AND gti.local_graph_id > 0
+				LIMIT 1',
+				[$thold_data['local_data_id']]);
+		}
+
+		if (empty($check_graph) || !is_thold_allowed_graph($check_graph)) {
+			raise_message('thold_denied', __('You are not authorized to access this Threshold.', 'thold'), MESSAGE_LEVEL_ERROR);
+			header('Location: thold.php');
+			exit;
+		}
+
 		if (!isset($thold_data['local_graph_id'])) {
 			include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
