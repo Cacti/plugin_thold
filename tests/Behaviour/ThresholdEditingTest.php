@@ -639,9 +639,13 @@ describe('Feature: the edit form is saved as a threshold', function () {
 		$return_url = null;
 		$result     = save_thold($return_url);
 
-		// Then the administrator is not told a threshold was created
+		// Then the administrator is told the save failed, not that it succeeded
+		$texts = array_column(bdd_editing_messages(), 0);
+
 		expect($result)->toBeFalsy()
-			->and(bdd_editing_messages())->toBe([]);
+			->and($texts)->not->toContain('Created Threshold')
+			->and($texts)->not->toContain('Record Updated')
+			->and($texts)->toContain('The Threshold could not be saved');
 	});
 });
 
