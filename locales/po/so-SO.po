@@ -1435,6 +1435,10 @@ msgstr "Ma Jiraan Qaab-dhismeedyada Xadadka oo la xiriira Qaab-dhismeedka Qalabk
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Xadka(yada) Lama Abuurin. Hore ayay u jireen, ama lama helin wax ku habboon oo la mid ah."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Ogolaanshaha Waa La Diiday"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Abuurista Garaafka way ku fashilantay Qaab-dhismeedka Xadka"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Xadka si otomaatig ah ayaa loo abuuray sababtoo ah isku xirka Qaab-dhismeedka Qalabka"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Ogolaanshaha Waa La Diiday"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Ma Jiraan Xadadka"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Xadka waa la tirtiray, wax lagama beddeli karo!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Looma oggola inaad wax ka beddesho mid ama in ka badan oo ka mid ah Xadadka la doortay"
 
 #: thold.php
 msgid "Graph Data"
