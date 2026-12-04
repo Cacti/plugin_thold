@@ -1435,6 +1435,10 @@ msgstr "Akukho Iitempleyiti zeMida ezinxulunyaniswa neItempleyiti yeSixhobo."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Akukho Mda (Mida) Udaliweyo.  Mhlawumbi sele ikho, okanye akukho zinto zihambelanayo zifunyenweyo."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Imvume Yaliwe"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Ukudalwa kweGrafu akuphumelelanga kwiTempleyiti yoMda"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Umda uyilwe ngokuzenzekelayo ngenxa yokumepha kweTempleyiti yeSixhobo"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Imvume Yaliwe"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Akukho Mida"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Umda Ucinyiwe, akunakwenzeka ukuHlela!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Awugunyaziswanga ukuba uguqule omnye okanye ngaphezulu weMida ekhethiweyo"
 
 #: thold.php
 msgid "Graph Data"
