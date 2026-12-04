@@ -1435,6 +1435,10 @@ msgstr "Nta nyandikorugero z'urwego ntarengwa zihujwe n'Inyandikorugero y'Igikor
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Nta rwego ntarengwa rwashyizweho.  Bishoboka ko bisanzwe bihari, cyangwa nta bihura bikwiye byabonetse."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Uburenganzira bwimwe"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Gukora Igishushanyo byanze ku Nyandikorugero y'Urwego ntarengwa"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Urwego ntarengwa rwaremwe ku buryo bwikora kubera guhuza n'Inyandikorugero y'Igikoresho"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Uburenganzira bwimwe"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Nta nzego ntarengwa"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Urwego ntarengwa rwasibwe, ntushobora guhindura!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Ntabwo ufite uburenganzira bwo guhindura rumwe cyangwa nyinshi mu Nzego ntarengwa zahiswemo"
 
 #: thold.php
 msgid "Graph Data"
