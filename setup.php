@@ -227,6 +227,11 @@ function plugin_thold_upgrade() {
 		include_once(__DIR__ . '/includes/database.php');
 
 		if (thold_upgrade_blocked_by_legacy($old)) {
+			// The log entry alone leaves an administrator with broken pages and no reason
+			if (!empty($config['is_web'])) {
+				raise_message('thold_legacy_upgrade', thold_upgrade_legacy_message(), MESSAGE_LEVEL_ERROR);
+			}
+
 			return true;
 		}
 

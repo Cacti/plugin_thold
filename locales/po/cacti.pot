@@ -513,6 +513,14 @@ msgstr ""
 msgid "> %d %% of Devices in a Site"
 msgstr ""
 
+#: includes/database.php
+#, php-format
+msgid ""
+"This Thold install is older than %s and cannot be upgraded automatically.  "
+"Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, "
+"then reload this page."
+msgstr ""
+
 #: includes/functions.php
 msgid "< 1 Minute"
 msgstr ""

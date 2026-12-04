@@ -110,3 +110,22 @@ it('leaves an install older than the upgrade baseline untouched until the legacy
 		$GLOBALS['config']['base_path'] = $restoreBase;
 	}
 });
+
+it('tells a web user why an install older than the upgrade baseline was left alone', function (bool $isWeb, int $notices) {
+	CactiStubs::willReturn('get_current_page', 'thold.php');
+	CactiStubs::willReturnFor('db_fetch_cell', 'plugin_config', '1.2.4');
+
+	$restoreWeb = $GLOBALS['config']['is_web'] ?? null;
+	$GLOBALS['config']['is_web'] = $isWeb;
+
+	try {
+		expect(plugin_thold_upgrade())->toBeTrue();
+		expect(CactiStubs::callsTo('raise_message'))->toHaveCount($notices);
+		expect(CactiStubs::callsTo('api_plugin_register_hook'))->toBeEmpty();
+	} finally {
+		$GLOBALS['config']['is_web'] = $restoreWeb;
+	}
+})->with([
+	'web page'  => [true, 1],
+	'poller'    => [false, 0],
+]);

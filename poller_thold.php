@@ -126,13 +126,27 @@ function perform_thold_processes() {
 		$empty_value = read_config_option('thold_empty_if_speed_default', true);
 	}
 
+	include_once($config['base_path'] . '/plugins/thold/includes/database.php');
+
+	// An install older than the upgrade baseline still has its old schema. Checking thresholds
+	// against it fails part way through, and Cacti then disables the plugin.
+	$installed = db_fetch_cell('SELECT version
+		FROM plugin_config
+		WHERE directory="thold"');
+
+	if (thold_upgrade_blocked_by_legacy($installed)) {
+		print 'ERROR: Thold ' . $installed . ' must be upgraded with cli/upgrade_legacy.php before thresholds can be checked.' . PHP_EOL;
+
+		return;
+	}
+
 	// Force upgrade the database if there is a problem
 	if (!db_column_exists('thold_data', 'name_cache')) {
 		thold_debug('Upgrading Thold database now.');
 
-		include_once($config['base_path'] . '/plugins/thold/includes/database.php');
-
-		thold_upgrade_database(true);
+		if (thold_upgrade_database(true) === false) {
+			return;
+		}
 	} else {
 		thold_debug('Not upgrading Thold database.');
 	}

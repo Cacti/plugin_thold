@@ -117,4 +117,42 @@ final class UpgradeBaselineTest extends TestCase {
 		$this->assertStringNotContainsString("cacti_version_compare(\$oldv, '1.0', '<')", $source);
 		$this->assertStringNotContainsString("cacti_version_compare(\$oldv, '0.", $source);
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testTheWebNoticeNamesTheLegacyCliAndTheBaseline(): void {
+		$message = thold_upgrade_legacy_message();
+
+		$this->assertStringContainsString('cli/upgrade_legacy.php', $message);
+		$this->assertStringContainsString('older than 1.5', $message);
+	}
+
+	/**
+	 * A refused upgrade returns false. Every caller has to stop there instead of carrying on
+	 * against the old schema or reporting success (#908).
+	 *
+	 * @return void
+	 */
+	public function testCallersStopWhenTheUpgradeIsRefused(): void {
+		$root = dirname(__DIR__, 2);
+
+		foreach (['cli/upgrade.php', 'poller_thold.php', 'thold.php'] as $file) {
+			$source = (string) file_get_contents($root . '/' . $file);
+
+			$this->assertSame(
+				substr_count($source, 'thold_upgrade_database(true)'),
+				substr_count($source, 'thold_upgrade_database(true) === false'),
+				"$file calls thold_upgrade_database() without checking for a refusal"
+			);
+		}
+
+		$poller = (string) file_get_contents($root . '/poller_thold.php');
+
+		// The poller must leave before it reads thresholds from a schema older than the baseline
+		$this->assertLessThan(
+			strpos($poller, "db_column_exists('thold_data', 'name_cache')"),
+			strpos($poller, 'thold_upgrade_blocked_by_legacy($installed)')
+		);
+	}
 }
