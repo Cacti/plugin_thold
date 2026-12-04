@@ -1435,6 +1435,10 @@ msgstr "Babu Samfuran Iyakoki da ke da alaƙa da Samfurin Na'ura."
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Ba a Ƙirƙiri Iyaka/Iyakoki ba. Ko dai sun riga sun wanzu, ko kuma ba a samu waɗanda suka dace ba."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "An Hana Izini"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1509,10 +1513,6 @@ msgstr "Ƙirƙirar Jadawali ta gaza don Samfurin Iyaka"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "An ƙirƙiri Iyaka ta atomatik saboda haɗin Samfurin Na'ura"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "An Hana Izini"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2636,6 +2636,12 @@ msgstr "Babu Iyakoki"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "An Share Iyaka, ba za a iya Gyara ba!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Ba ka da izinin gyara ɗaya ko fiye daga cikin Iyakokin da aka zaɓa"
 
 #: thold.php
 msgid "Graph Data"
