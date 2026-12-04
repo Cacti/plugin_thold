@@ -68,6 +68,28 @@ final class UpgradeBaselineTest extends TestCase {
 	}
 
 	/**
+	 * A forced repair (poller_thold.php forces one when a column is missing) must not mark a legacy
+	 * install current without its legacy migrations.
+	 *
+	 * @return void
+	 */
+	public function testAForcedRepairIsRefusedForAPreBaselineInstall(): void {
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.1');
+
+		$this->assertFalse(thold_upgrade_database(true));
+		$this->assertSame([], CactiStubs::callsTo('db_execute'));
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testACurrentInstallIsNotBlocked(): void {
+		$this->assertFalse(thold_upgrade_blocked_by_legacy('1.8.3'));
+		$this->assertSame([], CactiStubs::$log);
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testDatabasePhpNoLongerCarriesPreBaselineMigrations(): void {

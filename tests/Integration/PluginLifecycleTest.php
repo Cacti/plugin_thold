@@ -63,7 +63,7 @@ it('does not reinstall when the installed version already matches', function () 
 
 it('prunes bundled dev-only files on a version-drift upgrade', function () {
 	CactiStubs::willReturn('get_current_page', 'thold.php');
-	CactiStubs::willReturnFor('db_fetch_cell', 'plugin_config', '0.0.0');
+	CactiStubs::willReturnFor('db_fetch_cell', 'plugin_config', '1.5');
 
 	// Force plugin_thold_install(true) to short-circuit immediately (its
 	// version_compare guard) so this exercises the drift branch + prune call
@@ -85,5 +85,28 @@ it('prunes bundled dev-only files on a version-drift upgrade', function () {
 	} finally {
 		$GLOBALS['config']['base_path']    = $restoreBase;
 		$GLOBALS['config']['cacti_version'] = $restoreCacti;
+	}
+});
+
+it('leaves an install older than the upgrade baseline untouched until the legacy CLI runs', function () {
+	CactiStubs::willReturn('get_current_page', 'thold.php');
+	CactiStubs::willReturnFor('db_fetch_cell', 'plugin_config', '1.2.4');
+
+	// A sandbox with a tombstoned file that a prune would delete
+	$restoreBase = $GLOBALS['config']['base_path'];
+	$base = sys_get_temp_dir() . '/thold-itest-' . uniqid();
+	mkdir($base . '/plugins/thold', 0777, true);
+	copy(dirname(__DIR__, 2) . '/INFO', $base . '/plugins/thold/INFO');
+	file_put_contents($base . '/plugins/thold/manifest.json', json_encode(['tombstones' => ['thold_functions.php'], 'expected' => [], 'whitelist' => []]));
+	touch($base . '/plugins/thold/thold_functions.php');
+	$GLOBALS['config']['base_path'] = $base;
+
+	try {
+		expect(plugin_thold_upgrade())->toBeTrue();
+		expect(CactiStubs::callsTo('api_plugin_register_hook'))->toBeEmpty();
+		expect(file_exists($base . '/plugins/thold/thold_functions.php'))->toBeTrue();
+		expect(implode("\n", CactiStubs::$log))->toContain('cli/upgrade_legacy.php');
+	} finally {
+		$GLOBALS['config']['base_path'] = $restoreBase;
 	}
 });

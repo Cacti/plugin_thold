@@ -43,6 +43,24 @@ function thold_upgrade_needs_legacy($oldv) {
 }
 
 /**
+ * thold_upgrade_blocked_by_legacy - logs and reports an install that predates the upgrade baseline,
+ * so callers can stop before registering hooks, changing the schema or pruning files.
+ *
+ * @param string|null $oldv The version recorded in plugin_config.
+ *
+ * @return bool True when the upgrade must not run.
+ */
+function thold_upgrade_blocked_by_legacy($oldv) {
+	if (!thold_upgrade_needs_legacy($oldv)) {
+		return false;
+	}
+
+	cacti_log('ERROR: Thold ' . $oldv . ' is older than ' . THOLD_UPGRADE_BASELINE . ' and cannot be upgraded automatically. Run \'php plugins/thold/cli/upgrade_legacy.php\' from the Cacti directory first.', false, 'THOLD');
+
+	return true;
+}
+
+/**
  * Runs the plugin's incremental version-to-version schema and settings
  * migrations, comparing the currently installed plugin_config version
  * against the running code's version and applying each intervening
@@ -78,13 +96,14 @@ function thold_upgrade_database($force = false) {
 		FROM plugin_config
 		WHERE directory="thold"');
 
+	// Checked before $force, so a forced repair cannot mark a legacy install current
+	if (thold_upgrade_blocked_by_legacy($oldv)) {
+		return false;
+	}
+
 	if ($force) {
 		// Re-run every migration this file still carries
 		$oldv = THOLD_UPGRADE_BASELINE;
-	} elseif (thold_upgrade_needs_legacy($oldv)) {
-		cacti_log('ERROR: Thold ' . $oldv . ' is older than ' . THOLD_UPGRADE_BASELINE . ' and cannot be upgraded automatically. Run \'php plugins/thold/cli/upgrade_legacy.php\' from the Cacti directory first.', false, 'THOLD');
-
-		return false;
 	}
 
 	thold_setup_database();
