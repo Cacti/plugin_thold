@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: French (Morocco)\n"
@@ -239,7 +239,7 @@ msgstr "Info"
 msgid "Debug"
 msgstr "Débogage"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Jamais"
 
@@ -288,7 +288,7 @@ msgstr "Chaque mois"
 msgid "%d Minute"
 msgstr "%d Minute"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minutes"
@@ -298,7 +298,7 @@ msgstr "%d minutes"
 msgid "%d Hour"
 msgstr "%d heure"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d heures"
@@ -512,343 +512,169 @@ msgstr "> %d appareils d’un site"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% des équipements dans un site"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Dev [ASTUCE : %s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Abs Val [CONSEIL :%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Écart [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Abs Val [AOT :%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "1 minute"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Créer"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Seuils"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Journal"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Statut de l’appareil"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Heure :"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Utilisateur :"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Système :"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Échanges :"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Pages :"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d secondes"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Durée du graphique"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "L’heure de fin du graphique sera définie au moment du déclenchement.  L’heure de début du graphique sera l’heure de fin moins la durée du graphique."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Options d'accusé de réception"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Il existe trois niveaux d'acquittement qui contrôlent la manière dont vous devez répondre à un dépassement de Seuil. Ce sont :<br><br><ul><li><i>Aucun requis</i> - Lorsque vous sélectionnez cette option, aucun acquittement n'est requis pour un dépassement de Seuil.</li><li><i>Notification suspendable</i> - Avec cette option, une fois que vous acquittez ou suspendez les notifications sur le Seuil, vous ne recevrez plus de notifications tant qu'il est dépassé. Vous pouvez par la suite reprendre les notifications pendant qu'il est dépassé.</li><li><i>Acquittement persistant</i> - Avec cette option, même après le retour à la normale du Seuil, vous devez acquitter le Seuil et fournir un message d'opérateur facultatif.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Aucune recommandation requise"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Notifications SNMP"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Reconnaissance persistante"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Seuil CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Appliquer ce CDEF avant de renvoyer les données."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Journalisation uniquement, maint device"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Heure :"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Utilisateur :"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Système :"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Échanges :"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Pages :"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Défaut"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Lien vers le graphique dans Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Une alerte a été émise et requiert votre attention.<br><br><b>Équipement</b> : <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b> : <URL><br><b>Message</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Un avertissement a été émis et requiert votre attention.<br><br><b>Équipement</b> : <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b> : <URL><br><b>Message</b> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Un Seuil est revenu à l'état normal. <br><br><strong>Équipement</strong> : <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong> : <URL><br><strong>Message</strong> : <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Dev [ASTUCE : %s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Abs Val [CONSEIL :%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Écart [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Abs Val [AOT :%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Le Device ID n'a pas été défini lors de la création du graphique et du Threshold"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "La création du graphique a échoué pour le modèle de seuil"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Le seuil a été créé automatiquement en raison du mappage des modèles de dispositifs"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Permission refusée"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Mise à jour du dossier"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "N'a pas réussi à trouver l'élément de modèle graphique lié'%d' sur le seuil'%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Seuil créé : %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Type de seuil inconnu !"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Vous devez spécifier « Seuil d'alerte haut » ou « Seuil d'alerte bas », ou les deux !"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Seuil impossible : 'Seuil d'alerte haut' inférieur au 'Seuil d'alerte bas' !"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Seuil impossible : 'Seuil d'avertissement haut' inférieur au 'Seuil d'avertissement bas' !"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Seuil impossible : 'Seuil d'avertissement haut' supérieur au 'Seuil d'alerte haut' !"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Seuil impossible : 'Seuil d'alerte bas' supérieur au 'Seuil d'avertissement bas' !"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "La référence temporelle dans le passé doit être définie sur une valeur entière positive !"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Vous devez spécifier « Écart de référence HAUT » ou « Écart de référence BAS », ou les deux !"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Seuil impossible : « Seuil d'alerte haut » inférieur à « Seuil d'alerte bas »"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Seuil impossible : le nombre de déclencheurs d’alerte doit être supérieur ou égal à 1 !"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Seuil impossible : le nombre de déclencheurs d’alertes doit être inférieur ou égal au nombre de déclencheurs ou égal à 1 !"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Seuil impossible : le nombre de déclencheurs d’avertissement doit être supérieur ou égal à 1 !"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Seuil impossible : le nombre de déclenchements d'avertissement doit être inférieur ou égal au nombre de déclenchements ou être évalué à 1 !"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Seuil impossible : 'Seuil d'avertissement bas' inférieur au 'Seuil d'alerte bas' !"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Aucun modèle de seuil associé au modèle du dispositif."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Aucun(s) seuil(s) créé(s).  Soit ils existent déjà, soit on n'a pas trouvé de combinaisons correspondantes."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Erreur de messagerie : aucune adresse <b>Destinataire (TO)</b> définie !!<br>Si vous utilisez le lien <i>E-mail de test</i>, veuillez configurer le paramètre <b>E-mail d'alerte</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Terminé"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "En attente"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "En erreur"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "N/A"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Succès"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Seuil inconnu Seuil inconnu"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Cliquez sur'Continuer' pour confirmer le(s) seuil(s) suivant(s)."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Accusé de réception Modèle(s)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Annuler"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Continuer"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Modèle de seuil Modèle de données subordonnées Modèle de données subordonnées introuvable !"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Source de données subordonnée du modèle de seuil introuvable !"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Les colonnes d'importation du modèle de seuil ne correspondent pas au schéma de base de données"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Importé"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Modèle de seuil '%s' %s !"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Mis à jour"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Importer"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Le modèle de seuil '%s' %s échoué !"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Mettre à jour"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Erreurs rencontrées lors de la tentative d'importation des données du modèle de seuil."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Les données d'importation du modèle de seuil ne sont pas des données XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Durée du graphique"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "L’heure de fin du graphique sera définie au moment du déclenchement.  L’heure de début du graphique sera l’heure de fin moins la durée du graphique."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Options d'accusé de réception"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Il existe trois niveaux d'acquittement qui contrôlent la manière dont vous devez répondre à un dépassement de Seuil. Ce sont :<br><br><ul><li><i>Aucun requis</i> - Lorsque vous sélectionnez cette option, aucun acquittement n'est requis pour un dépassement de Seuil.</li><li><i>Notification suspendable</i> - Avec cette option, une fois que vous acquittez ou suspendez les notifications sur le Seuil, vous ne recevrez plus de notifications tant qu'il est dépassé. Vous pouvez par la suite reprendre les notifications pendant qu'il est dépassé.</li><li><i>Acquittement persistant</i> - Avec cette option, même après le retour à la normale du Seuil, vous devez acquitter le Seuil et fournir un message d'opérateur facultatif.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Aucune recommandation requise"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Notifications SNMP"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Reconnaissance persistante"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Seuil CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Appliquer ce CDEF avant de renvoyer les données."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Un Seuil est revenu à l'état normal. <br><br><strong>Équipement</stro
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Aucun modèle de seuil associé au modèle du dispositif."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Aucun(s) seuil(s) créé(s).  Soit ils existent déjà, soit on n'a pas trouvé de combinaisons correspondantes."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Seuil créé : %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Modèle de seuil Modèle de données subordonnées Modèle de données subordonnées introuvable !"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Source de données subordonnée du modèle de seuil introuvable !"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Les colonnes d'importation du modèle de seuil ne correspondent pas au schéma de base de données"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Importé"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Modèle de seuil '%s' %s !"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Mis à jour"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Importer"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Le modèle de seuil '%s' %s échoué !"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Erreurs rencontrées lors de la tentative d'importation des données du modèle de seuil."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Les données d'importation du modèle de seuil ne sont pas des données XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Le Device ID n'a pas été défini lors de la création du graphique et du Threshold"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "L'ID du modèle de seuil n'a pas été défini lors de la création du graphique et du seuil"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "La création du graphique a échoué pour le modèle de seuil"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Le seuil a été créé automatiquement en raison du mappage des modèles de dispositifs"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Permission refusée"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Mise à jour du dossier"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "N'a pas réussi à trouver l'élément de modèle graphique lié'%d' sur le seuil'%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Type de seuil inconnu !"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Vous devez spécifier « Seuil d'alerte haut » ou « Seuil d'alerte bas », ou les deux !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Seuil impossible : 'Seuil d'alerte haut' inférieur au 'Seuil d'alerte bas' !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Seuil impossible : 'Seuil d'avertissement haut' inférieur au 'Seuil d'avertissement bas' !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Seuil impossible : 'Seuil d'avertissement haut' supérieur au 'Seuil d'alerte haut' !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Seuil impossible : 'Seuil d'alerte bas' supérieur au 'Seuil d'avertissement bas' !"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "La référence temporelle dans le passé doit être définie sur une valeur entière positive !"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Vous devez spécifier « Écart de référence HAUT » ou « Écart de référence BAS », ou les deux !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Seuil impossible : « Seuil d'alerte haut » inférieur à « Seuil d'alerte bas »"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Seuil impossible : le nombre de déclencheurs d’alerte doit être supérieur ou égal à 1 !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Seuil impossible : le nombre de déclencheurs d’alertes doit être inférieur ou égal au nombre de déclencheurs ou égal à 1 !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Seuil impossible : le nombre de déclencheurs d’avertissement doit être supérieur ou égal à 1 !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Seuil impossible : le nombre de déclenchements d'avertissement doit être inférieur ou égal au nombre de déclenchements ou être évalué à 1 !"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Seuil impossible : 'Seuil d'avertissement bas' inférieur au 'Seuil d'alerte bas' !"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Seuil inconnu Seuil inconnu"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Cliquez sur'Continuer' pour confirmer le(s) seuil(s) suivant(s)."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Accusé de réception Modèle(s)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Annuler"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Continuer"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
