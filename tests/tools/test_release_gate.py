@@ -244,9 +244,9 @@ class VerdictTest(unittest.TestCase):
 
 class TierTest(unittest.TestCase):
     def test_the_tiers_are_the_ones_a_plugin_release_needs(self) -> None:
-        # Core's mutation, load, scale, bdd and configuration tiers have no plugin counterpart yet.
+        # Core's mutation, load, scale and configuration tiers have no plugin counterpart yet.
         self.assertEqual(
-            ("static", "unit", "i18n", "integration", "upgrade", "ui", "package"), GATE.TIERS
+            ("static", "unit", "bdd", "i18n", "integration", "upgrade", "ui", "package"), GATE.TIERS
         )
 
 

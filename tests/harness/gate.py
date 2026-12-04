@@ -20,9 +20,9 @@ MANIFEST = Path(__file__).resolve().with_name("manifest.json")
 RESULTS = Path(__file__).resolve().with_name("results")
 
 PROFILES = ("nightly", "release")
-# A plugin release needs fewer tiers than core: mutation, load, scale, bdd and
+# A plugin release needs fewer tiers than core: mutation, load, scale and
 # configuration have no plugin counterpart yet, and no suite needs a dedicated host.
-TIERS = ("static", "unit", "i18n", "integration", "upgrade", "ui", "package")
+TIERS = ("static", "unit", "bdd", "i18n", "integration", "upgrade", "ui", "package")
 ID_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
 
 PASS, FAIL, INCOMPLETE = "pass", "fail", "incomplete"
