@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Afrikaans\n"
@@ -239,7 +239,7 @@ msgstr "Inligting"
 msgid "Debug"
 msgstr "Ontfout"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Nooit"
 
@@ -288,7 +288,7 @@ msgstr "Elke maand"
 msgid "%d Minute"
 msgstr "%d minuut"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minute"
@@ -298,7 +298,7 @@ msgstr "%d minute"
 msgid "%d Hour"
 msgstr "%d uur"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d ure"
@@ -512,343 +512,169 @@ msgstr "> %d Toestelle in 'n Terrein"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% van Toestelle in 'n Terrein"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Afw [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Abs Waarde [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Afw [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Abs Waarde [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 Minuut"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Sedert geskep"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Drempels"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Log"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Toestelstatus"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Tyd:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Gebruiker:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Stelsel:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Ruilings:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Bladsye:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Sekondes"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Grafiektydperk"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Die Grafiek-eindtyd sal gestel word op die tyd van snellering.  Die Grafiek-begintyd sal die eindtyd minus die Grafiek-tydspan wees."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Erkenningsopsies"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Daar is drie Erkenningsvlakke wat beheer hoe u op 'n Drempeloorskrydingstoestand moet reageer. Hulle is:<br><br><ul><li><i>Geen vereis nie</i> - Wanneer u hierdie opsie kies, word geen Erkenning vir 'n Drempeloorskryding vereis nie.</li><li><i>Opskortbare Kennisgewing</i> - Met hierdie opsie, sodra u Kennisgewings op die Drempel Erken of Opskort, sal u nie meer kennisgewings ontvang terwyl dit oorskry word nie. U kan daarna Kennisgewings Hervat terwyl dit oorskry word.</li><li><i>Volgehoue Erkenning</i> - Met hierdie opsie, selfs nadat die Drempel na normaal teruggekeer het, moet u die Drempel Erken en 'n opsionele Operateur-boodskap verskaf.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Geen nodig"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Opskortbare kennisgewing"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Volgehoue erkenning"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Drempel-CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Pas hierdie CDEF toe voordat die data teruggestuur word."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Slegs logboekinskrywing, instandhoudingstoestel"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Tyd:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Gebruiker:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Stelsel:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Ruilings:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Bladsye:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Verstek"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Skakel na Grafiek in Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>'n Alarm is uitgereik wat jou aandag vereis.<br><br><b>Toestel</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Boodskap</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>'n Waarskuwing is uitgereik wat jou aandag vereis.<br><br><b>Toestel</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Boodskap</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>'n Drempel het na normale status teruggekeer. <br><br><strong>Toestel</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Boodskap</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Afw [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Abs Waarde [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Afw [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Abs Waarde [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Die Toestel-ID was nie gestel tydens die poging om Grafiek en Drempel te skep nie"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Die Drempel-Sjabloon-ID is nie gevind tydens poging om Grafiek en Drempel te skep nie"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Die Drempel-Sjabloon-ID is nie gestel tydens poging om Grafiek en Drempel te skep nie"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Die Grafiekskepping het misluk vir Drempelsjabloon"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Drempel is outomaties geskep weens Toestelsjabloon-kartering"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Toestemming Geweier"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Rekord bygewerk"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Kon nie gekoppelde Grafieksjabloon-item '%d' op Drempel '%d' vind nie"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Drempel geskep: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Onbekende drempeltipe!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Jy moet óf 'Hoë Alarmdrempel' óf 'Lae Alarmdrempel' óf beide spesifiseer!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Onmoontlike drempel: 'Hoë Alarmdrempel' is kleiner as die 'Lae Alarmdrempel'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Onmoontlike drempel: 'Hoë Waarskuwingsdrempel' is kleiner as die 'Lae Waarskuwingsdrempel'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Onmoontlike drempel: 'Hoë Waarskuwingsdrempel' is groter as die 'Hoë Alarmdrempel'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Onmoontlike drempel: 'Lae Alarmdrempel' is groter as die 'Lae Waarskuwingsdrempel'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Tydverwysing in die verlede moet op 'n positiewe heelgetalwaarde gestel word!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Jy moet óf 'Basislynafwyking OP' óf 'Basislynafwyking AF' óf beide spesifiseer!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Onmoontlike drempel: 'Hoë Alarmdrempel' is kleiner as die 'Lae Alarmdrempel'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Onmoontlike drempel: Die Alarm-snellertelling moet groter as of gelyk aan 1 wees!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Onmoontlike drempel: Die Alarm-snellertelling moet minder as of gelyk aan die Snellertelling wees, of gelyk aan 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Onmoontlike drempel: Die Waarskuwing-snellertelling moet groter as of gelyk aan 1 wees!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Onmoontlike drempel: Die Waarskuwing-snellertelling moet minder as of gelyk aan die Snellertelling wees, of gelyk aan 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Onmoontlike drempel: 'Lae Waarskuwingsdrempel' is kleiner as die 'Lae Alarmdrempel'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Geen drempelsjablone gekoppel aan die toestel se sjabloon nie."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Geen drempel(s) geskep nie.  Hulle bestaan óf reeds, óf geen geskikte ooreenkomste is gevind nie."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Posversenderfout: Geen <b>AAN</b>-adres gestel nie!!<br>As jy die <i>Toetspos</i>-skakel gebruik, stel asseblief die <b>Waarskuwings-e-pos</b>-instelling."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Klaar"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Hangende"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Met foute"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "N.v.t"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Sukses"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Erken drempel"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Klik 'Gaan voort' om die volgende Drempel(s) te erken."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Erken drempel(s)"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Kanselleer"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Gaan voort"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Ondergeskikte datasjabloon vir drempelsjabloon nie gevind nie!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Ondergeskikte databron vir drempelsjabloon nie gevind nie!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Invoerkolomme vir drempelsjabloon stem nie ooreen met die databassisskema nie"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Ingevoer"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Drempelsjabloon '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Opgedateer"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Voer in"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Drempelsjabloon '%s' %s het misluk!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Opdateer"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Foute ondervind tydens poging om Drempelsjabloondata in te voer."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Invoerdata vir drempelsjabloon is nie as XML-data gevind nie."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Invoerdata vir drempelsjabloon was nie korrek tydens die invoer van die drempelsjabloon nie."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Grafiektydperk"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Die Grafiek-eindtyd sal gestel word op die tyd van snellering.  Die Grafiek-begintyd sal die eindtyd minus die Grafiek-tydspan wees."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Erkenningsopsies"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Daar is drie Erkenningsvlakke wat beheer hoe u op 'n Drempeloorskrydingstoestand moet reageer. Hulle is:<br><br><ul><li><i>Geen vereis nie</i> - Wanneer u hierdie opsie kies, word geen Erkenning vir 'n Drempeloorskryding vereis nie.</li><li><i>Opskortbare Kennisgewing</i> - Met hierdie opsie, sodra u Kennisgewings op die Drempel Erken of Opskort, sal u nie meer kennisgewings ontvang terwyl dit oorskry word nie. U kan daarna Kennisgewings Hervat terwyl dit oorskry word.</li><li><i>Volgehoue Erkenning</i> - Met hierdie opsie, selfs nadat die Drempel na normaal teruggekeer het, moet u die Drempel Erken en 'n opsionele Operateur-boodskap verskaf.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Geen nodig"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Opskortbare kennisgewing"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Volgehoue erkenning"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Drempel-CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Pas hierdie CDEF toe voordat die data teruggestuur word."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "'n Drempel het na normale status teruggekeer. <br><br><strong>Toestel</s
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Geen drempelsjablone gekoppel aan die toestel se sjabloon nie."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Geen drempel(s) geskep nie.  Hulle bestaan óf reeds, óf geen geskikte ooreenkomste is gevind nie."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Drempel geskep: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Ondergeskikte datasjabloon vir drempelsjabloon nie gevind nie!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Ondergeskikte databron vir drempelsjabloon nie gevind nie!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Invoerkolomme vir drempelsjabloon stem nie ooreen met die databassisskema nie"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Ingevoer"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Drempelsjabloon '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Opgedateer"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Voer in"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Drempelsjabloon '%s' %s het misluk!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Opdateer"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Foute ondervind tydens poging om Drempelsjabloondata in te voer."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Invoerdata vir drempelsjabloon is nie as XML-data gevind nie."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Invoerdata vir drempelsjabloon was nie korrek tydens die invoer van die drempelsjabloon nie."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Die Toestel-ID was nie gestel tydens die poging om Grafiek en Drempel te skep nie"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Die Drempel-Sjabloon-ID is nie gevind tydens poging om Grafiek en Drempel te skep nie"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Die Drempel-Sjabloon-ID is nie gestel tydens poging om Grafiek en Drempel te skep nie"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Die Grafiekskepping het misluk vir Drempelsjabloon"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Drempel is outomaties geskep weens Toestelsjabloon-kartering"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Toestemming Geweier"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Rekord bygewerk"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Kon nie gekoppelde Grafieksjabloon-item '%d' op Drempel '%d' vind nie"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Onbekende drempeltipe!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Jy moet óf 'Hoë Alarmdrempel' óf 'Lae Alarmdrempel' óf beide spesifiseer!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Onmoontlike drempel: 'Hoë Alarmdrempel' is kleiner as die 'Lae Alarmdrempel'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Onmoontlike drempel: 'Hoë Waarskuwingsdrempel' is kleiner as die 'Lae Waarskuwingsdrempel'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Onmoontlike drempel: 'Hoë Waarskuwingsdrempel' is groter as die 'Hoë Alarmdrempel'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Onmoontlike drempel: 'Lae Alarmdrempel' is groter as die 'Lae Waarskuwingsdrempel'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Tydverwysing in die verlede moet op 'n positiewe heelgetalwaarde gestel word!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Jy moet óf 'Basislynafwyking OP' óf 'Basislynafwyking AF' óf beide spesifiseer!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Onmoontlike drempel: 'Hoë Alarmdrempel' is kleiner as die 'Lae Alarmdrempel'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Onmoontlike drempel: Die Alarm-snellertelling moet groter as of gelyk aan 1 wees!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Onmoontlike drempel: Die Alarm-snellertelling moet minder as of gelyk aan die Snellertelling wees, of gelyk aan 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Onmoontlike drempel: Die Waarskuwing-snellertelling moet groter as of gelyk aan 1 wees!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Onmoontlike drempel: Die Waarskuwing-snellertelling moet minder as of gelyk aan die Snellertelling wees, of gelyk aan 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Onmoontlike drempel: 'Lae Waarskuwingsdrempel' is kleiner as die 'Lae Alarmdrempel'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Erken drempel"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Klik 'Gaan voort' om die volgende Drempel(s) te erken."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Erken drempel(s)"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Kanselleer"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Gaan voort"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
