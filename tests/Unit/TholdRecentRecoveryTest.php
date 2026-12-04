@@ -139,4 +139,13 @@ final class TholdRecentRecoveryTest extends TestCase {
 		$this->assertSame(2, substr_count($script, '$("#form_devices #auto_refresh")'));
 		$this->assertStringContainsString('applyFilter();', $script);
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testAutoRefreshWaitsWhileTheSearchTextIsBeingEdited(): void {
+		$script = thold_auto_refresh_script('thold');
+
+		$this->assertStringContainsString('$("#thold #rfilter").val() !== $("#thold #rfilter").prop(\'defaultValue\')', $script);
+	}
 }

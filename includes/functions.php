@@ -2766,8 +2766,9 @@ function thold_refresh_intervals() {
 /**
  * thold_auto_refresh_script - JavaScript that reloads a status view through its applyFilter() after
  * the interval chosen in its #auto_refresh select. The timer is page-local rather than Cacti's
- * global refreshMSeconds, so it stops once the form is gone; it waits while rows are selected or
- * a tooltip is open so a reload never discards what the user is doing.
+ * global refreshMSeconds, so it stops once the form is gone; it waits while rows are selected, a
+ * tooltip is open or the form's search text differs from what the page was loaded with, so a
+ * reload never discards what the user is doing or applies a half-typed search.
  *
  * @param string $form The id of the filter form that owns the #auto_refresh select.
  *
@@ -2775,6 +2776,7 @@ function thold_refresh_intervals() {
  */
 function thold_auto_refresh_script($form) {
 	$selector = json_encode('#' . $form . ' #auto_refresh');
+	$search   = json_encode('#' . $form . ' #rfilter');
 
 	return "function tholdScheduleRefresh() {
 			if (typeof window.tholdRefreshTimer !== 'undefined') {
@@ -2789,7 +2791,7 @@ function thold_auto_refresh_script($form) {
 						return;
 					}
 
-					if ($('tr.selected').length || $('div.ui-tooltip').length) {
+					if ($('tr.selected').length || $('div.ui-tooltip').length || $($search).val() !== $($search).prop('defaultValue')) {
 						tholdScheduleRefresh();
 					} else {
 						applyFilter();
