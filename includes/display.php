@@ -285,6 +285,133 @@ function thold_refresh_intervals() {
 }
 
 /**
+ * thold_filter_search_cells - the labelled Search text input shared by the filter rows. Prints two
+ * table cells at the indentation the pages use, so their markup stays as it was when written inline.
+ *
+ * @param string $label The caption, already translated; printed as given.
+ * @param string $id    The input id, which is also the request variable it is filled from.
+ * @param int    $size  The input width in characters.
+ * @param string $class Optional class attribute value for the input.
+ *
+ * @return void
+ */
+function thold_filter_search_cells($label, $id, $size, $class = '') {
+	print "<td>\n\t\t\t\t\t\t<label for='" . $id . "'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
+	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<input type='text'" . ($class !== '' ? " class='" . $class . "'" : '') . " id='" . $id . "' size='" . $size . "' value='" . html_escape_request_var($id) . "'>\n\t\t\t\t\t</td>\n";
+}
+
+/**
+ * thold_filter_rows_cells - the labelled rows-per-page select shared by the filter rows.
+ *
+ * @param string $label     The caption, already translated; printed as given.
+ * @param bool   $escape    Whether the option captions are HTML escaped. The pages that never
+ *                          escaped them keep printing them as they are.
+ * @param array  $item_rows The rows-per-page choices, value => caption.
+ *
+ * @return void
+ */
+function thold_filter_rows_cells($label, $escape, $item_rows) {
+	print "<td>\n\t\t\t\t\t\t<label for='rows'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
+	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<select id='rows'>\n";
+	print "\t\t\t\t\t\t\t<option value='-1'" . (get_request_var('rows') == '-1' ? ' selected' : '') . '>' . __('Default', 'thold') . "</option>\n\t\t\t\t\t\t\t";
+
+	if (cacti_sizeof($item_rows)) {
+		foreach ($item_rows as $key => $value) {
+			print "<option value='" . $key . "'" . (get_request_var('rows') == $key ? ' selected' : '') . '>' . ($escape ? html_escape($value) : $value) . '</option>';
+		}
+	}
+
+	print "\t\t\t\t\t\t</select>\n\t\t\t\t\t</td>\n";
+}
+
+/**
+ * thold_filter_site_cells - the labelled Site select of the Threshold and Device Status filter rows.
+ *
+ * @param string $label The caption, already translated; printed as given.
+ *
+ * @return void
+ */
+function thold_filter_site_cells($label) {
+	$site_id = get_request_var('site_id');
+
+	print "<td>\n\t\t\t\t\t\t<label for='site_id'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
+	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<select id='site_id'>\n";
+	print "\t\t\t\t\t\t\t<option value='-1'" . ($site_id == '-1' ? ' selected' : '') . '>' . __('All', 'thold') . "</option>\n";
+	print "\t\t\t\t\t\t\t<option value='0'" . ($site_id == '0' ? ' selected' : '') . '>' . __('None', 'thold') . "</option>\n\t\t\t\t\t\t\t";
+
+	$sites = db_fetch_assoc('SELECT id, name
+		FROM sites
+		ORDER BY name');
+
+	if (cacti_sizeof($sites)) {
+		foreach ($sites as $site) {
+			print "<option value='" . $site['id'] . "'" . ($site_id == $site['id'] ? ' selected' : '') . '>' . html_escape($site['name']) . '</option>';
+		}
+	}
+
+	print "\t\t\t\t\t\t</select>\n\t\t\t\t\t</td>\n";
+}
+
+/**
+ * thold_filter_state_cells - the labelled Status select of the Threshold list filter rows: the
+ * breach and enablement states, then the severities under a By Status group.
+ *
+ * @param string $label The caption, already translated; printed as given.
+ *
+ * @return void
+ */
+function thold_filter_state_cells($label) {
+	$state  = get_request_var('state');
+	$states = [
+		'-1' => __('All', 'thold'),
+		'0'  => __('Breached or Triggered', 'thold'),
+		'8'  => __('Breached, Triggered or Recovered', 'thold'),
+		'1'  => __('Breached', 'thold'),
+		'3'  => __('Triggered', 'thold'),
+		'2'  => __('Enabled', 'thold'),
+		'6'  => __('Disabled', 'thold'),
+		'7'  => __('Disabled at Template', 'thold'),
+		'5'  => __('Disabled at Threshold', 'thold'),
+		'4'  => __('Ack Required', 'thold'),
+	];
+	$severities = [101 => __('Alert', 'thold'), 102 => __('Baseline Alert', 'thold'), 103 => __('Warning', 'thold'), 104 => __('Notice', 'thold'), 105 => __('Ok', 'thold'), 108 => __('Recovered', 'thold'), 106 => __('Acknowledgment', 'thold'), 107 => __('Disabled', 'thold')];
+
+	print "<td>\n\t\t\t\t\t\t<label for='state'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
+	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<select id='state'>\n";
+
+	foreach ($states as $value => $caption) {
+		print "\t\t\t\t\t\t\t<option value='" . $value . "'" . ($state == (string) $value ? ' selected' : '') . '>' . $caption . "</option>\n";
+	}
+
+	print "\t\t\t\t\t\t\t<optgroup label='" . html_escape(__('By Status', 'thold')) . "'>\n\t\t\t\t\t\t\t";
+
+	foreach ($severities as $value => $caption) {
+		print "\t\t\t\t\t\t\t\t<option value='" . $value . "'" . ($state == $value ? ' selected' : '') . '>' . html_escape($caption) . "</option>\n\t\t\t\t\t\t\t";
+	}
+
+	print "\t\t\t\t\t\t\t</optgroup>\n\t\t\t\t\t\t</select>\n\t\t\t\t\t</td>\n";
+}
+
+/**
+ * thold_filter_refresh_cells - the labelled auto-refresh select of the Threshold and Device Status
+ * filter rows.
+ *
+ * @param string $label The caption, already translated; printed as given.
+ *
+ * @return void
+ */
+function thold_filter_refresh_cells($label) {
+	print "<td>\n\t\t\t\t\t\t<label for='auto_refresh'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
+	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<select id='auto_refresh'>\n\t\t\t\t\t\t\t";
+
+	foreach (thold_refresh_intervals() as $seconds => $caption) {
+		print "<option value='" . $seconds . "'" . (get_request_var('auto_refresh') == $seconds ? ' selected' : '') . '>' . html_escape($caption) . '</option>';
+	}
+
+	print "\t\t\t\t\t\t</select>\n\t\t\t\t\t</td>\n";
+}
+
+/**
  * thold_auto_refresh_script - JavaScript that reloads a status view through its applyFilter() after
  * the interval chosen in its #auto_refresh select. The timer is page-local rather than Cacti's
  * global refreshMSeconds, so it stops once the form is gone; it waits while rows are selected, a

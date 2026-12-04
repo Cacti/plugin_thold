@@ -2259,12 +2259,7 @@ function templates() {
 			<form id='listthold' action='thold_templates.php'>
 			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<label for='filter'><?php print __('Search', 'thold'); ?></label>
-					</td>
-					<td>
-						<input type='text' id='filter' size='25' value='<?php print html_escape_request_var('filter'); ?>'>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'filter', 25); ?>
 					<td>
 						<label for='rows'><?php print __('Templates', 'thold'); ?></label>
 					</td>

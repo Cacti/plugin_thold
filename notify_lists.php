@@ -1262,12 +1262,7 @@ function hosts($header_label) {
 		<form id='form_devices' method='post' action='notify_lists.php'>
 			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
 					<td>
 						<label for='site_id'><?php print __('Site'); ?></label>
 					</td>
@@ -1306,21 +1301,7 @@ function hosts($header_label) {
 	?>
 						</select>
 					</td>
-					<td>
-						<label for='rows'><?php print __('Devices', 'thold'); ?></label>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-	if (cacti_sizeof($item_rows)) {
-		foreach ($item_rows as $key => $value) {
-			print "<option value='" . $key . "'" . (get_request_var('rows') == $key ? ' selected' : '') . '>' . html_escape($value) . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_rows_cells(__('Devices', 'thold'), true, $item_rows); ?>
 					<td>
 						<span>
 							<input type='checkbox' id='associated' <?php print(get_request_var('associated') == 'true' || get_request_var('associated') == 'on' ? 'checked' : ''); ?>>
@@ -1648,12 +1629,7 @@ function tholds($header_label) {
 		<form id='listthold' method='get' action='notify_lists.php'>
 			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
 					<td>
 						<label for='site_id'><?php print __('Site'); ?></label>
 					</td>
@@ -1697,21 +1673,7 @@ function tholds($header_label) {
 							<option value='0'<?php if (get_request_var('state') == '0') {?> selected<?php }?>><?php print __('Disabled', 'thold'); ?></option>
 						</select>
 					</td>
-					<td>
-						<label for='rows'><?php print __('Thresholds', 'thold'); ?></label>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-	if (cacti_sizeof($item_rows)) {
-		foreach ($item_rows as $key => $value) {
-			print "<option value='" . $key . "'" . (get_request_var('rows') == $key ? ' selected' : '') . '>' . html_escape($value) . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_rows_cells(__('Thresholds', 'thold'), true, $item_rows); ?>
 					<td>
 						<span>
 							<input type='checkbox' id='associated' <?php print(get_request_var('associated') == 'true' || get_request_var('associated') == 'on' ? 'checked' : ''); ?>>
@@ -2002,27 +1964,8 @@ function templates($header_label) {
 		<form id='listthold' method='get' action='notify_lists.php'>
 			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<label for='rfilter'><?php print __('Search', 'thold'); ?></label>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
-					<td>
-						<label for='rows'><?php print __('Rows', 'thold'); ?></label>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-							if (cacti_sizeof($item_rows)) {
-								foreach ($item_rows as $key => $value) {
-									print "<option value='" . $key . "'" . (get_request_var('rows') == $key ? ' selected' : '') . '>' . html_escape($value) . '</option>';
-								}
-							}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
+					<?php thold_filter_rows_cells(__('Rows', 'thold'), true, $item_rows); ?>
 					<td>
 						<span>
 							<input type='checkbox' id='associated' <?php print(get_request_var('associated') == 'true' || get_request_var('associated') == 'on' ? 'checked' : ''); ?>>
@@ -2365,27 +2308,8 @@ function lists() {
 		<form id='lists' action='notify_lists.php'>
 			<table role='presentation' class='filterTable'>
 				<tr>
-					<td>
-						<label for='rfilter'><?php print __('Search', 'thold')?></label>
-					</td>
-					<td>
-						<input type='text' id='rfilter' size='30' value='<?php print html_escape_request_var('rfilter'); ?>'>
-					</td>
-					<td>
-						<label for='rows'><?php print __('Lists', 'thold')?></label>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php if (get_request_var('rows') == '-1') {?> selected<?php }?>><?php print __('Default', 'thold'); ?></option>
-							<?php
-							if (cacti_sizeof($item_rows)) {
-								foreach ($item_rows as $key => $value) {
-									print "<option value='" . $key . "'" . (get_request_var('rows') == $key ? ' selected' : '') . '>' . html_escape($value) . '</option>';
-								}
-							}
-	?>
-						</select>
-					</td>
+					<?php thold_filter_search_cells(__('Search', 'thold'), 'rfilter', 30); ?>
+					<?php thold_filter_rows_cells(__('Lists', 'thold'), true, $item_rows); ?>
 					<td>
 						<input id='refresh' type='button' value='<?php print __esc('Go', 'thold'); ?>' title='<?php print __esc('Set/Refresh Filters', 'thold'); ?>'>
 					</td>
