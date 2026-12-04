@@ -52,7 +52,8 @@ if (!is_readable($clover_path)) {
  * was removed elsewhere in the same diff, ignoring a change of indentation)
  * are not new code either, so a pure move between files, such as splitting
  * includes/functions.php (#906), does not demand coverage for code that was
- * already there; any line that is really new still counts.
+ * already there; any line that is really new still counts. A line whose only
+ * change is the amount of whitespace, such as a re-indent, is not counted.
  *
  * Paths stay repository-relative so the report can be produced in a container
  * and evaluated on the host, where the absolute paths differ.
@@ -68,7 +69,8 @@ function changed_lines($base_ref) {
 		. ' -c color.diff.old=red -c color.diff.oldMoved=magenta -c color.diff.oldMovedAlternative=magenta -c diff.colorMoved=false'
 		. ' -c diff.interHunkContext=0';
 
-	$command = 'git ' . $colors . ' diff --no-ext-diff --unified=0 --color=always --color-moved=blocks --color-moved-ws=allow-indentation-change --ws-error-highlight=none '
+	// --ignore-space-change: a line whose only change is its indentation is not new code
+	$command = 'git ' . $colors . ' diff --no-ext-diff --unified=0 --ignore-space-change --color=always --color-moved=blocks --color-moved-ws=allow-indentation-change --ws-error-highlight=none '
 		. escapeshellarg($base_ref) . '...HEAD -- "*.php"';
 	$output  = [];
 	$status  = 0;
