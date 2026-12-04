@@ -246,13 +246,15 @@ describe('Feature: a Time Based threshold warns when warning breaches reach the 
 	});
 
 	test('an alert easing into the warning band below both triggers logs the change to warning', function () {
+		$this->markTestSkipped('defect: includes/evaluate_time.php:398 an alert easing to warning is logged as ST_NOTIFYRAW (warning re-alert) instead of ST_NOTIFYAW, unlike the Hi / Low arm');
+
 		// Given an alerting threshold with no breaches left in either window
 		$outcome = bdd_time(['lastread' => 85, 'thold_alert' => STAT_HI, 'time_fail_trigger' => 3, 'time_warning_fail_trigger' => 3], 0, 0)->poll();
 
 		// Then the change is logged as alert to warning
 		expect($outcome->logStatuses())->toBe([ST_NOTIFYAW])
 			->and(bdd_time_logged('description'))->toBe(['ALERT > WARNING: CPU utilisation changed to Warning Threshold with value 85.00']);
-	})->skip('defect: includes/evaluate_time.php:398 an alert easing to warning is logged as ST_NOTIFYRAW (warning re-alert) instead of ST_NOTIFYAW, unlike the Hi / Low arm');
+	});
 });
 
 describe('Feature: a Time Based threshold restores when the reading returns inside its limits', function () {
@@ -267,13 +269,15 @@ describe('Feature: a Time Based threshold restores when the reading returns insi
 	});
 
 	test('an alert that reached its trigger restores to the alert recipients', function () {
+		$this->markTestSkipped('defect: includes/evaluate_time.php:439 the warning restoral branch is tested first and the warning count includes alert breaches, so an alert restoral goes to the warning list and the alert recipients never get the all-clear');
+
 		// Given an alerting threshold whose alert window met its trigger of two, with the default warning trigger
 		$outcome = bdd_time(['lastread' => 50, 'thold_alert' => STAT_HI, 'time_fail_trigger' => 2, 'time_warning_fail_trigger' => 1], 2, 0)->poll();
 
 		// Then the alert recipients receive the restoral
 		expect($outcome->mailCount())->toBe(1)
 			->and($outcome->logStatuses())->toBe([ST_NOTIFYRS]);
-	})->skip('defect: includes/evaluate_time.php:439 the warning restoral branch is tested first and the warning count includes alert breaches, so an alert restoral goes to the warning list and the alert recipients never get the all-clear');
+	});
 
 	test('an alert restores to the alert recipients when the warning trigger is above the alert count', function () {
 		// Given an alerting threshold with two alert breaches and a warning trigger of five

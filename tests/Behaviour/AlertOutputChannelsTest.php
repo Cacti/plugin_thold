@@ -54,19 +54,24 @@ beforeEach(function () {
  */
 function bdd_channels_fresh_process($body) {
 	$root = dirname(__DIR__, 2);
-	$code = "<?php\nrequire " . var_export($root . '/tests/bootstrap-unit.php', true) . ";\n"
+	// The child loads PHPUnit from wherever this run found it: Cacti's own vendor tree may not carry it.
+	$autoload = dirname((new ReflectionClass(PHPUnit\Framework\TestCase::class))->getFileName(), 5) . '/autoload.php';
+	$code     = "<?php\nrequire_once " . var_export($autoload, true) . ";\nrequire " . var_export($root . '/tests/bootstrap-unit.php', true) . ";\n"
 		. 'thold_test_load(' . var_export($root . '/includes/functions.php', true) . ");\n"
 		. 'thold_test_load_always(' . var_export($root . '/includes/arrays.php', true) . ");\n"
 		. 'require_once ' . var_export($root . '/includes/settings.php', true) . ";\nthold_config_insert();\n"
 		. $body;
 
-	$process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr'], [
+	// A script read from standard input has no STDERR constant, so the code runs from a file.
+	$script = tempnam(sys_get_temp_dir(), 'bdd-child-');
+	file_put_contents($script, $code);
+
+	$process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', $script], [
 		0 => ['pipe', 'r'],
 		1 => ['pipe', 'w'],
 		2 => ['pipe', 'w'],
 	], $pipes);
 
-	fwrite($pipes[0], $code);
 	fclose($pipes[0]);
 
 	$stdout = stream_get_contents($pipes[1]);
@@ -75,6 +80,7 @@ function bdd_channels_fresh_process($body) {
 	fclose($pipes[1]);
 	fclose($pipes[2]);
 	proc_close($process);
+	unlink($script);
 
 	$parts  = explode('@@JSON@@', (string) $stdout);
 	$result = json_decode((string) end($parts), true);
@@ -544,6 +550,8 @@ describe('Feature: the trap description is filled in from the threshold and the 
 	});
 
 	test('a time based trap reports the limits of its alert', function () {
+		$this->markTestSkipped('defect: includes/notify.php:407 a time based trap reports time_warning_hi and time_warning_low as eventHigh and eventLow, where a hi / low trap reports its alert limits and the <HI> mail tag is time_hi');
+
 		// Given a time based threshold with an alert limit of 70 and a warning limit of 60
 		$thold = bdd_channels_snmp_thold(['thold_type' => 2]);
 
@@ -553,7 +561,7 @@ describe('Feature: the trap description is filled in from the threshold and the 
 		// Then eventHigh and eventLow are the alert limits, as they are for a hi / low trap
 		expect($data['eventHigh'])->toBe(70)
 			->and($data['eventLow'])->toBe(30);
-	})->skip('defect: includes/notify.php:407 a time based trap reports time_warning_hi and time_warning_low as eventHigh and eventLow, where a hi / low trap reports its alert limits and the <HI> mail tag is time_hi');
+	});
 
 	test('a hi / low trap reports its alert limits and a baseline trap none', function ($type, $high, $low) {
 		// Given a threshold of this type

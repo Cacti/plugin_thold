@@ -565,6 +565,8 @@ describe('Feature: the log records what happened to a threshold', function () {
 	});
 
 	test('a restoral notification is summarised as a restoral in the Cacti log', function () use ($entry, $known_threshold) {
+		$this->markTestSkipped('defect: includes/logging.php:154 a restoral notification (status 5, what Hi / Low and time based thresholds log) is summarised as "Threshold Breached" in the Cacti log');
+
 		// Given a Hi / Low threshold whose restoral was notified (the status Hi / Low and time based evaluation log)
 		$known_threshold();
 
@@ -575,7 +577,7 @@ describe('Feature: the log records what happened to a threshold', function () {
 
 		// Then the line says restored
 		expect($lines[0])->toStartWith('Threshold Restored  ID: 5');
-	})->skip('defect: includes/logging.php:154 a restoral notification (status 5, what Hi / Low and time based thresholds log) is summarised as "Threshold Breached" in the Cacti log');
+	});
 
 	test('a time based restoral carries its trigger counts and lengths and a baseline one only the reading', function ($type, array $present, array $absent) use ($entry, $known_threshold) {
 		// Given a threshold of this type

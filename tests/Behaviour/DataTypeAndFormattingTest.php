@@ -331,13 +331,15 @@ describe('Feature: numbers are written with units for people to read', function 
 	]);
 
 	test('a binary-base value below the first prefix carries no stray i', function () {
+		$this->markTestSkipped('defect: includes/display.php:690 a binary-base value below the first prefix is labelled with a bare "i" (900.00i)');
+
 		// Given a binary base and a value with no prefix letter to attach an i to
 		// When it is formatted with units
 		$text = thold_format_number(900, 2, 1024, true, true);
 
 		// Then no bare i is appended
 		expect($text)->toBe('900.00');
-	})->skip('defect: includes/display.php:690 a binary-base value below the first prefix is labelled with a bare "i" (900.00i)');
+	});
 
 	test('a fixed units suffix is appended and replaces the binary prefix', function ($value, $base, $units, $expected) {
 		// Given a threshold with a units suffix, whether or not it shows units

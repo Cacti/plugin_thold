@@ -136,17 +136,22 @@ function bdd_recipients_split($list) {
  */
 function bdd_recipients_fresh_process($body) {
 	$root = dirname(__DIR__, 2);
-	$code = "<?php\nrequire " . var_export($root . '/tests/bootstrap-unit.php', true) . ";\n"
+	// The child loads PHPUnit from wherever this run found it: Cacti's own vendor tree may not carry it.
+	$autoload = dirname((new ReflectionClass(PHPUnit\Framework\TestCase::class))->getFileName(), 5) . '/autoload.php';
+	$code     = "<?php\nrequire_once " . var_export($autoload, true) . ";\nrequire " . var_export($root . '/tests/bootstrap-unit.php', true) . ";\n"
 		. 'thold_test_load(' . var_export($root . '/includes/functions.php', true) . ");\n"
 		. $body;
 
-	$process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr'], [
+	// A script read from standard input has no STDERR constant, so the code runs from a file.
+	$script = tempnam(sys_get_temp_dir(), 'bdd-child-');
+	file_put_contents($script, $code);
+
+	$process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', $script], [
 		0 => ['pipe', 'r'],
 		1 => ['pipe', 'w'],
 		2 => ['pipe', 'w'],
 	], $pipes);
 
-	fwrite($pipes[0], $code);
 	fclose($pipes[0]);
 
 	$stdout = stream_get_contents($pipes[1]);
@@ -155,6 +160,7 @@ function bdd_recipients_fresh_process($body) {
 	fclose($pipes[1]);
 	fclose($pipes[2]);
 	proc_close($process);
+	unlink($script);
 
 	$parts = explode('@@JSON@@', (string) $stdout);
 
@@ -687,6 +693,8 @@ describe('Feature: a poll mails the audiences the threshold names', function () 
 
 describe('Feature: the warning audience hears an alert even when the alert list is empty', function () {
 	test('an alert with no alert recipients still gives the warning recipients a message', function () {
+		$this->markTestSkipped('defect: includes/evaluate_hilow.php:149 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
+
 		// Given only a warning list, and alerts copied to warning recipients
 		CactiStubs::$configOptions['thold_notification_queue']                  = 'on';
 		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
@@ -701,9 +709,11 @@ describe('Feature: the warning audience hears an alert even when the alert list 
 		expect($mail)->toHaveCount(1)
 			->and($mail[0]['to'])->toBe('warn@example.org')
 			->and($mail[0]['body_text'])->toContain('An alert has been issued');
-	})->skip('defect: includes/evaluate_hilow.php:149 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
+	});
 
 	test('a restoral from an alert with no alert recipients still gives the warning recipients a message', function () {
+		$this->markTestSkipped('defect: includes/evaluate_hilow.php:501 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
+
 		// Given only a warning list, alerts copied to warning recipients, and an alerting threshold
 		CactiStubs::$configOptions['thold_notification_queue']                  = 'on';
 		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
@@ -718,9 +728,11 @@ describe('Feature: the warning audience hears an alert even when the alert list 
 		expect($mail)->toHaveCount(1)
 			->and($mail[0]['to'])->toBe('warn@example.org')
 			->and($mail[0]['body_text'])->toContain('returned to normal');
-	})->skip('defect: includes/evaluate_hilow.php:501 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
+	});
 
 	test('a time based restoral from an alert with no alert recipients still gives the warning recipients a message', function () {
+		$this->markTestSkipped('defect: includes/evaluate_time.php:603 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
+
 		// Given only a warning list, alerts copied to warning recipients, and an alerting time based threshold
 		CactiStubs::$configOptions['thold_notification_queue']                  = 'on';
 		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
@@ -744,5 +756,5 @@ describe('Feature: the warning audience hears an alert even when the alert list 
 		expect($mail)->toHaveCount(1)
 			->and($mail[0]['to'])->toBe('warn@example.org')
 			->and($mail[0]['body_text'])->toContain('returned to normal');
-	})->skip('defect: includes/evaluate_time.php:603 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
+	});
 });

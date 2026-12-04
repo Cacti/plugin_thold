@@ -570,6 +570,8 @@ describe('Feature: a queued notification keeps what the worker needs to deliver 
 	]);
 
 	test('an unnamed object is stored with the placeholder name spelled correctly', function () {
+		$this->markTestSkipped('defect: includes/notify.php:1395 the placeholder object name is spelled "Not Specfified", so that is what the queue page shows');
+
 		// Given a payload with no name, description or subject
 		$data = ['data' => ['id' => 1]];
 		$host = [];
@@ -579,7 +581,7 @@ describe('Feature: a queued notification keeps what the worker needs to deliver 
 
 		// Then the placeholder reads "Not Specified"
 		expect(bdd_queue_inserts()[0]['object_name'])->toBe('Not Specified');
-	})->skip('defect: includes/notify.php:1395 the placeholder object name is spelled "Not Specfified", so that is what the queue page shows');
+	});
 
 	test('the object id is read from the key the caller names', function ($key, $id) {
 		// Given a payload with two possible id fields
@@ -709,6 +711,8 @@ describe('Feature: a mail is queued with its sender, recipients and attachments'
 	});
 
 	test('the object of a queued mail is the threshold when it is named, else the device', function ($host, $id) {
+		$this->markTestSkipped('defect: includes/notify.php:1382 thold_notification_add() reads the object id from $data[\'data\'][\'id\'] but thold_mail() puts it in $data[\'id\'] (notify.php:1281), so every queued mail has Object ID 0');
+
 		// Given a device row, with or without a threshold id
 		// When a mail is queued
 		$row = bdd_queue_mail(['host' => $host]);
@@ -718,7 +722,7 @@ describe('Feature: a mail is queued with its sender, recipients and attachments'
 	})->with([
 		'a threshold id on the row' => [['id' => 2, 'thold_id' => 41], 41],
 		'only a device id'          => [['id' => 2], 2],
-	])->skip('defect: includes/notify.php:1382 thold_notification_add() reads the object id from $data[\'data\'][\'id\'] but thold_mail() puts it in $data[\'id\'] (notify.php:1281), so every queued mail has Object ID 0');
+	]);
 
 	test('a different topic is queued when the caller asks for one', function () {
 		// Given a device mail
@@ -783,6 +787,8 @@ describe('Feature: a mail is queued with its sender, recipients and attachments'
 	});
 
 	test('mail sent separately straight away still reaches the bcc recipients', function () {
+		$this->markTestSkipped('defect: includes/notify.php:1337 the direct send-separately branch passes an empty bcc to mailer(), so the bcc recipients get nothing, while the queued branch keeps the bcc');
+
 		// Given separate mail with a bcc, sent without the queue
 		CactiStubs::$configOptions['thold_send_email_separately'] = 'on';
 		CactiStubs::$configOptions['thold_from_email']            = 'cacti@example.org';
@@ -793,7 +799,7 @@ describe('Feature: a mail is queued with its sender, recipients and attachments'
 
 		// Then the bcc address is on at least one of the mails, as it is when the same mail is queued
 		expect(array_filter(array_column(CactiStubs::$mail, 'bcc')))->not->toBe([]);
-	})->skip('defect: includes/notify.php:1337 the direct send-separately branch passes an empty bcc to mailer(), so the bcc recipients get nothing, while the queued branch keeps the bcc');
+	});
 
 	test('a mail sent straight away is not queued', function () {
 		// Given the queue is off

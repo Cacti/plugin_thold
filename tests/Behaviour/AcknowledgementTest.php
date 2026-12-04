@@ -272,6 +272,8 @@ describe('Feature: an operator acknowledges an alerting threshold', function () 
 	});
 
 	test('suspending or resuming acknowledgment is recorded in the change log', function ($action, $needle) {
+		$this->markTestSkipped('defect: includes/logging.php:263 plugin_thold_log_changes() has no case for the suspend_acknowledge_threshold and resume_acknowledge_threshold actions that includes/threshold_api.php:1232 and :1254 pass, so they are never written to the change log');
+
 		// Given change logging on
 		bdd_ack_operator();
 		bdd_ack_change_log();
@@ -284,7 +286,7 @@ describe('Feature: an operator acknowledges an alerting threshold', function () 
 	})->with([
 		'suspend' => ['thold_threshold_suspend_ack', 'by User[7] TH[5]'],
 		'resume'  => ['thold_threshold_resume_ack', 'by User[7] TH[5]'],
-	])->skip('defect: includes/logging.php:263 plugin_thold_log_changes() has no case for the suspend_acknowledge_threshold and resume_acknowledge_threshold actions that includes/threshold_api.php:1232 and :1254 pass, so they are never written to the change log');
+	]);
 
 	test('nothing is acknowledged for a threshold that does not exist', function () {
 		// Given an operator and no threshold 404
