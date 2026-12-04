@@ -107,8 +107,8 @@ msgstr "Hoch"
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Deaktiviert"
 
@@ -120,7 +120,7 @@ msgstr "Unkontrolliert"
 msgid "Notify - Alert"
 msgstr "Benachrichtigen - Benachrichtigen - Alarmieren"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Alarm"
 
@@ -136,7 +136,7 @@ msgstr "Alert-Warnung"
 msgid "Notify - Warning"
 msgstr "Benachrichtigen - Warnung"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Warnung"
 
@@ -204,23 +204,23 @@ msgstr "Warnauslösung"
 msgid "Alert-Warn"
 msgstr "Alert-Warnung"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "Anerkennung"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Basislinien-Alarm"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Hinweis"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "Ok"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d Sekunden"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "Voreinstellung"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Alle"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Nichts"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Warnauslösung"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "Überschritten"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Ausgelöst"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Aktiviert"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Element der Datenschablone"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Schwellenwert deaktivieren"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ack erforderlich"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "Nach Status"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Graph-Zeitspanne"
@@ -631,11 +683,6 @@ msgstr "Wechsel:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Seiten:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "Voreinstellung"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "Standard-Schwellenwert Management Filterstatus."
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Beliebig"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Warnauslösung"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "Überschritten"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Ausgelöst"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Aktiviert"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "Suche"
 msgid "Site"
 msgstr "Standort"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Nichts"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Zielsystem Schablone"
@@ -2033,11 +2055,6 @@ msgstr "Vorlage"
 #: notify_lists.php
 msgid "State"
 msgstr "Zustand"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Alle"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2531,22 +2548,6 @@ msgstr "Zurück zu den Standardeinstellungen"
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Element der Datenschablone"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Element der Datenschablone"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Schwellenwert deaktivieren"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ack erforderlich"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "Nach Status"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
