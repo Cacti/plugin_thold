@@ -165,3 +165,13 @@ it('does not use create_function() (removed in PHP 8.0)', function () use ($file
         }
 });
 
+
+it('does not use the E_STRICT constant (deprecated in PHP 8.4)', function () use ($files) {
+        foreach ($files as $relativeFile) {
+                $contents = plugin_test_read_source_file($relativeFile);
+
+                expect(preg_match('/\bE_STRICT\b/', $contents))->toBe(0,
+                        "{$relativeFile} uses E_STRICT which is deprecated since PHP 8.4"
+                );
+        }
+});
