@@ -232,6 +232,7 @@ function form_thold_filter() {
 						<select id='state'>
 							<option value='-1'<?php if (get_request_var('state') == '-1') {?> selected<?php }?>><?php print __('All', 'thold'); ?></option>
 							<option value='0'<?php if (get_request_var('state') == '0') {?> selected<?php }?>><?php print __('Breached or Triggered', 'thold'); ?></option>
+							<option value='8'<?php if (get_request_var('state') == '8') {?> selected<?php }?>><?php print __('Breached, Triggered or Recovered', 'thold'); ?></option>
 							<option value='1'<?php if (get_request_var('state') == '1') {?> selected<?php }?>><?php print __('Breached', 'thold'); ?></option>
 							<option value='3'<?php if (get_request_var('state') == '3') {?> selected<?php }?>><?php print __('Triggered', 'thold'); ?></option>
 							<option value='2'<?php if (get_request_var('state') == '2') {?> selected<?php }?>><?php print __('Enabled', 'thold'); ?></option>
@@ -240,7 +241,7 @@ function form_thold_filter() {
 							<option value='5'<?php if (get_request_var('state') == '5') {?> selected<?php }?>><?php print __('Disabled at Threshold', 'thold'); ?></option>
 							<option value='4'<?php if (get_request_var('state') == '4') {?> selected<?php }?>><?php print __('Ack Required', 'thold'); ?></option>
 							<optgroup label='<?php print html_escape(__('By Status', 'thold')); ?>'>
-							<?php foreach ([101 => __('Alert', 'thold'), 102 => __('Baseline Alert', 'thold'), 103 => __('Warning', 'thold'), 104 => __('Notice', 'thold'), 105 => __('Ok', 'thold'), 106 => __('Acknowledgment', 'thold'), 107 => __('Disabled', 'thold')] as $sev_value => $sev_label) { ?>
+							<?php foreach ([101 => __('Alert', 'thold'), 102 => __('Baseline Alert', 'thold'), 103 => __('Warning', 'thold'), 104 => __('Notice', 'thold'), 105 => __('Ok', 'thold'), 108 => __('Recovered', 'thold'), 106 => __('Acknowledgment', 'thold'), 107 => __('Disabled', 'thold')] as $sev_value => $sev_label) { ?>
 								<option value='<?php print $sev_value; ?>'<?php if (get_request_var('state') == $sev_value) {?> selected<?php }?>><?php print html_escape($sev_label); ?></option>
 							<?php } ?>
 							</optgroup>
@@ -265,6 +266,18 @@ function form_thold_filter() {
 	?>
 						</select>
 					</td>
+					<td>
+						<?php print __('Refresh', 'thold'); ?>
+					</td>
+					<td>
+						<select id='auto_refresh'>
+							<?php
+	foreach (thold_refresh_intervals() as $seconds => $label) {
+		print "<option value='" . $seconds . "'" . (get_request_var('auto_refresh') == $seconds ? ' selected' : '') . '>' . html_escape($label) . '</option>';
+	}
+	?>
+						</select>
+					</td>
 				</tr>
 			</table>
 			<input type='hidden' id='page' value='<?php print html_escape(get_request_var('page')); ?>'>
@@ -280,6 +293,7 @@ function form_thold_filter() {
 			strURL += '&host_id=' + encodeURIComponent($('#host_id').val());
 			strURL += '&site_id=' + encodeURIComponent($('#site_id').val());
 			strURL += '&rows=' + encodeURIComponent($('#rows').val());
+			strURL += '&auto_refresh=' + encodeURIComponent($('#auto_refresh').val());
 			strURL += '&rfilter=' + encodeURIComponent(base64_encode($('#rfilter').val()));
 			loadPageNoHeader(strURL);
 		}
@@ -289,13 +303,18 @@ function form_thold_filter() {
 			loadPageNoHeader(strURL);
 		}
 
+		// Reload only while this filter is on screen, and wait while rows are selected or a tooltip is open.
+		<?php print thold_auto_refresh_script('thold'); ?>
+
 		$(function() {
+			tholdScheduleRefresh();
+
 			$('#thold').submit(function(event) {
 				event.preventDefault();
 				applyFilter();
 			});
 
-			$('#site_id, #thold_template_id, #data_template_id, #state, #rows').change(function() {
+			$('#site_id, #thold_template_id, #data_template_id, #state, #rows, #auto_refresh').change(function() {
 				applyFilter();
 			});
 
@@ -437,6 +456,10 @@ function tholds() {
 			'filter'  => FILTER_VALIDATE_INT,
 			'pageset' => true,
 			'default' => $default_status
+		],
+		'auto_refresh' => [
+			'filter'  => FILTER_VALIDATE_INT,
+			'default' => '0'
 		]
 	];
 
@@ -459,7 +482,7 @@ function tholds() {
 	$sql_order   = str_replace('ORDER BY ', '', $sql_order);
 
 	if (get_request_var('sort_column') == 'severity') {
-		$sql_order = thold_severity_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
+		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
 	}
 
 	$sql_where   = '(h.status = 3';
@@ -502,6 +525,8 @@ function tholds() {
 	}
 
 	$tholds = get_allowed_thresholds($sql_where, $sql_order, $sql_limit, $total_rows);
+
+	$event_times = cacti_sizeof($tholds) ? thold_get_event_times(array_column($tholds, 'id')) : [];
 
 	$nav = html_nav_bar('thold_graph.php?action=thold', MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 13, 'Thresholds', 'page', 'main');
 
@@ -652,6 +677,11 @@ function tholds() {
 					break;
 			}
 
+			// Back to normal, but restored within the Recent Time window
+			if ($bgcolor == 'green' && !empty($event_times[$thold_data['id']]['restoral'])) {
+				$bgcolor = 'recovered';
+			}
+
 			if ($thold_data['thold_type'] == 0) {
 				if ($thold_data['thold_alert'] != 0) {
 					$alertstat = __('Yes', 'thold');
@@ -781,7 +811,7 @@ function tholds() {
 
 			form_selectable_cell($thold_data['name_cache'] != '' ? filter_value($thold_data['name_cache'], get_request_var('rfilter')) : __('No name set', 'thold'), $thold_data['id'], '', 'left');
 
-			form_selectable_cell("<span class='thold-pill " . $thold_states[$bgcolor]['class'] . "' data-state='" . ['red' => 101, 'orange' => 102, 'warning' => 103, 'yellow' => 104, 'green' => 105, 'purple' => 106, 'grey' => 107][$bgcolor] . "' tabindex='0' role='button'>" . html_escape($thold_states[$bgcolor]['display']) . '</span>', $thold_data['id'], '', 'left');
+			form_selectable_cell("<span class='thold-pill " . $thold_states[$bgcolor]['class'] . "' data-state='" . ['red' => 101, 'orange' => 102, 'warning' => 103, 'yellow' => 104, 'green' => 105, 'purple' => 106, 'grey' => 107, 'recovered' => 108][$bgcolor] . "' tabindex='0' role='button'>" . html_escape($thold_states[$bgcolor]['display']) . '</span>', $thold_data['id'], '', 'left');
 			form_selectable_cell($thold_data['external_id'], $thold_data['id'], '', 'left');
 
 			if ((($thold_data['template_enabled'] == 'on' && $thold_data['thold_enabled'] == 'on') || $thold_data['template_enabled'] != 'on') && $thold_data['thold_per_enabled'] == 'on') {
@@ -854,8 +884,11 @@ function tholds() {
 
 			form_selectable_cell($alertstat, $thold_data['id'], '', 'right');
 
-			// The time since this threshold was triggered
-			form_selectable_cell('<i>' . get_time_since_last_event($thold_data) . '</i>',  $thold_data['id'], '', 'right');
+			// The time since this threshold was triggered; hovering shows when it last breached
+			$last_breach = $event_times[$thold_data['id']]['breach'] ?? null;
+			$breach_tip  = $last_breach === null ? __('No breach logged', 'thold') : __('Last Breach: %s', date('Y-m-d H:i:s', $last_breach), 'thold');
+
+			form_selectable_cell("<i title='" . html_escape($breach_tip) . "'>" . get_time_since_last_event($thold_data) . '</i>',  $thold_data['id'], '', 'right');
 
 			form_selectable_cell(($thold_data['acknowledgment'] == '' ? __('No', 'thold') : __('Yes', 'thold')), $thold_data['id'], '', 'right ' . ($thold_data['acknowledgment'] == '' ? '' : 'tholdAckCol'));
 
@@ -1024,6 +1057,10 @@ function hosts() {
 			'filter'  => FILTER_VALIDATE_INT,
 			'pageset' => true,
 			'default' => '-4'
+			],
+		'auto_refresh' => [
+			'filter'  => FILTER_VALIDATE_INT,
+			'default' => '0'
 			]
 	];
 
@@ -1396,6 +1433,18 @@ function form_host_filter() {
 	?>
 						</select>
 					</td>
+					<td>
+						<?php print __('Refresh', 'thold'); ?>
+					</td>
+					<td>
+						<select id='auto_refresh'>
+							<?php
+	foreach (thold_refresh_intervals() as $seconds => $label) {
+		print "<option value='" . $seconds . "'" . (get_request_var('auto_refresh') == $seconds ? ' selected' : '') . '>' . html_escape($label) . '</option>';
+	}
+	?>
+						</select>
+					</td>
 				</tr>
 			</table>
 			<input type='hidden' name='page' value='<?php print html_escape(get_request_var('page')); ?>'>
@@ -1409,6 +1458,7 @@ function form_host_filter() {
 			strURL += '&host_template_id=' + encodeURIComponent($('#host_template_id').val());
 			strURL += '&site_id=' + encodeURIComponent($('#site_id').val());
 			strURL += '&rows=' + encodeURIComponent($('#rows').val());
+			strURL += '&auto_refresh=' + encodeURIComponent($('#auto_refresh').val());
 			strURL += '&rfilter=' + encodeURIComponent(base64_encode($('#rfilter').val()));
 			loadPageNoHeader(strURL);
 		}
@@ -1418,13 +1468,17 @@ function form_host_filter() {
 			loadPageNoHeader(strURL);
 		}
 
+		<?php print thold_auto_refresh_script('form_devices'); ?>
+
 		$(function() {
+			tholdScheduleRefresh();
+
 			$('#form_devices').submit(function(event) {
 				event.preventDefault();
 				applyFilter();
 			});
 
-			$('#site_id, #host_status, #host_template_id, #rows').change(function() {
+			$('#site_id, #host_status, #host_template_id, #rows, #auto_refresh').change(function() {
 				applyFilter();
 			});
 

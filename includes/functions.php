@@ -62,6 +62,12 @@ if (!defined('THOLD_SEVERITY_NORMAL')) {
 	define('THOLD_SEVERITY_BASELINE', 6);
 }
 
+if (!defined('THOLD_LOG_BREACH_STATUSES')) {
+	// plugin_thold_log.status values (the ST_* codes) that record a breach, and those that record a restoral
+	define('THOLD_LOG_BREACH_STATUSES', '1, 2, 3, 4, 6, 7, 8');
+	define('THOLD_LOG_RESTORAL_STATUSES', '0, 5');
+}
+
 /**
  * sanitize_thold_sort_string - cleans up a search string submitted by the user to be passed
  * to the database. NOTE: some of the code for this function came from the phpBB project.
@@ -2675,12 +2681,18 @@ function thold_get_device_notification_format_file($host_id, $notify_list) {
 function thold_get_state_filter($state) {
 	$statefilter = '';
 
+	$breached_or_triggered = '((td.thold_enabled = "on" AND td.thold_per_enabled = "on") AND
+				(td.thold_alert != 0 OR td.bl_alert > 0 OR ((td.thold_alert != 0 AND td.thold_fail_count >= td.thold_fail_trigger) OR (td.bl_alert > 0 AND td.bl_fail_count >= td.bl_fail_trigger))))';
+
 	if ($state != '') {
 		if (get_request_var('state') == '-1') { // All
 			$statefilter = '';
 		} elseif (get_request_var('state') == '0') { // Breached or Triggered
-			$statefilter = '((td.thold_enabled = "on" AND td.thold_per_enabled = "on") AND
-				(td.thold_alert != 0 OR td.bl_alert > 0 OR ((td.thold_alert != 0 AND td.thold_fail_count >= td.thold_fail_trigger) OR (td.bl_alert > 0 AND td.bl_fail_count >= td.bl_fail_trigger))))';
+			$statefilter = $breached_or_triggered;
+		} elseif (get_request_var('state') == '8') { // Breached, Triggered or Recently Recovered
+			$statefilter = '(' . $breached_or_triggered . ' OR ' . thold_recently_recovered_sql() . ')';
+		} elseif (get_request_var('state') == '108') { // Recently Recovered (status pill)
+			$statefilter = thold_recently_recovered_sql();
 		} elseif (get_request_var('state') == '7') { // Disabled at Template
 			$statefilter = '(td.thold_enabled = "off")';
 		} elseif (get_request_var('state') == '2') { // Enabled
@@ -2695,12 +2707,165 @@ function thold_get_state_filter($state) {
 			$statefilter = '(td.thold_per_enabled = "")';
 		} elseif (get_request_var('state') == '6') { // Disabled all together
 			$statefilter = '(td.thold_per_enabled = "" OR td.thold_enabled = "off")';
+		} elseif (get_request_var('state') == '105') { // Ok, without the rows shown as Recovered
+			$statefilter = '(' . thold_severity_sql() . ' = 5 AND NOT ' . thold_recent_restoral_sql() . ')';
 		} elseif (get_request_var('state') >= 101 && get_request_var('state') <= 107) { // Severity (status pill) 101=Alert .. 107=Disabled
 			$statefilter = '(' . thold_severity_sql() . ' = ' . ((int) get_request_var('state') - 100) . ')';
 		}
 	}
 
 	return $statefilter;
+}
+
+/**
+ * thold_recent_times - the choices for the Settings > Alerting/Thold "Recent Time" window that
+ * decides how long a restored threshold is shown as Recovered.
+ *
+ * @return array seconds => display label.
+ */
+function thold_recent_times() {
+	return [
+		600   => __('%d Minutes', 10, 'thold'),
+		1200  => __('%d Minutes', 20, 'thold'),
+		1800  => __('%d Minutes', 30, 'thold'),
+		3600  => __('1 Hour', 'thold'),
+		7200  => __('%d Hours', 2, 'thold'),
+		14400 => __('%d Hours', 4, 'thold'),
+		28800 => __('%d Hours', 8, 'thold'),
+	];
+}
+
+/**
+ * thold_recent_seconds - the configured Recent Time window in seconds, falling back to 30 minutes
+ * when the setting is unset or not one of thold_recent_times().
+ *
+ * @return int
+ */
+function thold_recent_seconds() {
+	$seconds = (int) read_config_option('thold_recent_time');
+
+	return array_key_exists($seconds, thold_recent_times()) ? $seconds : 1800;
+}
+
+/**
+ * thold_refresh_intervals - the auto-refresh choices for the Threshold and Device Status views.
+ *
+ * @return array seconds => display label; 0 means never.
+ */
+function thold_refresh_intervals() {
+	return [
+		0   => __('Never', 'thold'),
+		30  => __('%d Seconds', 30, 'thold'),
+		60  => __('1 Minute', 'thold'),
+		120 => __('%d Minutes', 2, 'thold'),
+		300 => __('%d Minutes', 5, 'thold'),
+		600 => __('%d Minutes', 10, 'thold'),
+	];
+}
+
+/**
+ * thold_auto_refresh_script - JavaScript that reloads a status view through its applyFilter() after
+ * the interval chosen in its #auto_refresh select. The timer is page-local rather than Cacti's
+ * global refreshMSeconds, so it stops once the form is gone; it waits while rows are selected or
+ * a tooltip is open so a reload never discards what the user is doing.
+ *
+ * @param string $form The id of the filter form that owns the #auto_refresh select.
+ *
+ * @return string
+ */
+function thold_auto_refresh_script($form) {
+	$selector = json_encode('#' . $form . ' #auto_refresh');
+
+	return "function tholdScheduleRefresh() {
+			if (typeof window.tholdRefreshTimer !== 'undefined') {
+				clearTimeout(window.tholdRefreshTimer);
+			}
+
+			var seconds = parseInt($($selector).val(), 10);
+
+			if (seconds > 0) {
+				window.tholdRefreshTimer = setTimeout(function() {
+					if ($($selector).length == 0) {
+						return;
+					}
+
+					if ($('tr.selected').length || $('div.ui-tooltip').length) {
+						tholdScheduleRefresh();
+					} else {
+						applyFilter();
+					}
+				}, seconds * 1000);
+			}
+		}";
+}
+
+/**
+ * thold_recent_restoral_sql - SQL condition (on thold_data aliased td) that the threshold logged a
+ * restoral within the Recent Time window.
+ *
+ * @return string
+ */
+function thold_recent_restoral_sql() {
+	return 'EXISTS (SELECT 1 FROM plugin_thold_log AS tl
+		WHERE tl.threshold_id = td.id
+		AND tl.status IN (' . THOLD_LOG_RESTORAL_STATUSES . ')
+		AND tl.time >= UNIX_TIMESTAMP() - ' . thold_recent_seconds() . ')';
+}
+
+/**
+ * thold_recently_recovered_sql - SQL condition (on thold_data aliased td) for the rows shown with
+ * the Recovered pill: the same Ok status the pill replaces (thold_severity_sql() rank 5), plus a
+ * restoral within the Recent Time window.
+ *
+ * @return string
+ */
+function thold_recently_recovered_sql() {
+	return '(' . thold_severity_sql() . ' = 5 AND ' . thold_recent_restoral_sql() . ')';
+}
+
+/**
+ * thold_status_rank_sql - the Status column sort key: thold_severity_sql(), with Recovered ranked
+ * between Notice (4) and Ok (5).
+ *
+ * @return string
+ */
+function thold_status_rank_sql() {
+	return '(CASE WHEN ' . thold_recently_recovered_sql() . ' THEN 4.5 ELSE ' . thold_severity_sql() . ' END)';
+}
+
+/**
+ * thold_get_event_times - for a page of thresholds, the time of each one's last logged breach and
+ * of its last restoral inside the Recent Time window, from plugin_thold_log.
+ *
+ * @param array $ids Threshold ids.
+ *
+ * @return array threshold id => ['breach' => int|null, 'restoral' => int|null].
+ */
+function thold_get_event_times(array $ids) {
+	$ids = array_values(array_filter(array_map('intval', $ids)));
+
+	if (!cacti_sizeof($ids)) {
+		return [];
+	}
+
+	$rows = db_fetch_assoc_prepared('SELECT threshold_id,
+		MAX(CASE WHEN status IN (' . THOLD_LOG_BREACH_STATUSES . ') THEN time END) AS breach,
+		MAX(CASE WHEN status IN (' . THOLD_LOG_RESTORAL_STATUSES . ') AND time >= ? THEN time END) AS restoral
+		FROM plugin_thold_log
+		WHERE threshold_id IN (' . implode(', ', array_fill(0, cacti_sizeof($ids), '?')) . ')
+		GROUP BY threshold_id',
+		array_merge([time() - thold_recent_seconds()], $ids));
+
+	$times = [];
+
+	foreach ($rows as $row) {
+		$times[$row['threshold_id']] = [
+			'breach'   => $row['breach'] === null ? null : (int) $row['breach'],
+			'restoral' => $row['restoral'] === null ? null : (int) $row['restoral'],
+		];
+	}
+
+	return $times;
 }
 
 /**

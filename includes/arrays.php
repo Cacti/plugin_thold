@@ -210,6 +210,10 @@ $thold_states = [
 		'class'   => 'tholdOk',
 		'display' => __('Ok', 'thold')
 	],
+	'recovered' => [
+		'class'   => 'tholdRecovered',
+		'display' => __('Recovered', 'thold')
+	],
 	'purple' => [
 		'class'   => 'tholdAcknowledgment',
 		'display' => __('Acknowledgment', 'thold')
