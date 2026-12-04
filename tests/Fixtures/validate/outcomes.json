@@ -1,0 +1,105 @@
+{
+    "hilo valid": {
+        "result": true,
+        "banner": "",
+        "fields": []
+    },
+    "hilo no limits": {
+        "result": false,
+        "banner": "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!",
+        "fields": {
+            "thold_hi": "thold_hi",
+            "thold_low": "thold_low"
+        }
+    },
+    "hilo inverted with warning": {
+        "result": false,
+        "banner": "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!<br>Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!<br>Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!",
+        "fields": {
+            "thold_hi": "thold_hi",
+            "thold_low": "thold_low",
+            "thold_warning_hi": "thold_warning_hi",
+            "thold_warning_low": "thold_warning_low"
+        }
+    },
+    "hilo warning outside alert": {
+        "result": false,
+        "banner": "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!<br>Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!",
+        "fields": {
+            "thold_hi": "thold_hi",
+            "thold_warning_hi": "thold_warning_hi",
+            "thold_low": "thold_low",
+            "thold_warning_low": "thold_warning_low"
+        }
+    },
+    "hilo without values": {
+        "result": true,
+        "banner": "",
+        "fields": []
+    },
+    "baseline valid": {
+        "result": true,
+        "banner": "",
+        "fields": []
+    },
+    "baseline empty": {
+        "result": false,
+        "banner": "Time reference in the past must be set to positive integer value!<br>You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!",
+        "fields": {
+            "bl_ref_time_range": "bl_ref_time_range",
+            "bl_pct_up": "bl_pct_up",
+            "bl_pct_down": "bl_pct_down"
+        }
+    },
+    "time valid": {
+        "result": true,
+        "banner": "",
+        "fields": []
+    },
+    "time everything wrong": {
+        "result": false,
+        "banner": "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!<br>Impossible threshold: The Alert Trigger Count must be greater or eval to 1!<br>Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!<br>Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!<br>Impossible threshold: The Warning Trigger Count must be greater or eval to 1!<br>Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!<br>Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!",
+        "fields": {
+            "time_hi": "time_hi",
+            "time_low": "time_low",
+            "time_fail_trigger": "time_fail_trigger",
+            "time_fail_length": "time_fail_length",
+            "time_warning_hi": "time_warning_hi",
+            "time_warning_low": "time_warning_low",
+            "time_warning_fail_trigger": "time_warning_fail_trigger",
+            "time_warning_fail_length": "time_warning_fail_length"
+        }
+    },
+    "time inverted": {
+        "result": false,
+        "banner": "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'<br>Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!<br>Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!<br>Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!<br>Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!",
+        "fields": {
+            "time_hi": "time_hi",
+            "time_low": "time_low",
+            "time_fail_length": "time_fail_length",
+            "time_fail_trigger": "time_fail_trigger",
+            "time_warning_hi": "time_warning_hi",
+            "time_warning_low": "time_warning_low",
+            "time_warning_fail_trigger": "time_warning_fail_trigger",
+            "time_warning_fail_length": "time_warning_fail_length"
+        }
+    },
+    "time warning below alert": {
+        "result": false,
+        "banner": "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!",
+        "fields": {
+            "time_low": "time_low",
+            "time_warning_low": "time_warning_low"
+        }
+    },
+    "unknown type": {
+        "result": false,
+        "banner": "Unknown Threshold Type!",
+        "fields": []
+    },
+    "missing type": {
+        "result": false,
+        "banner": "Unknown Threshold Type!",
+        "fields": []
+    }
+}
