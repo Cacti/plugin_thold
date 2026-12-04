@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Kinyarwanda\n"
@@ -239,7 +239,7 @@ msgstr "Amakuru"
 msgid "Debug"
 msgstr "Kemura amakosa"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Nta na rimwe"
 
@@ -288,7 +288,7 @@ msgstr "Buri kwezi"
 msgid "%d Minute"
 msgstr "Umunota %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Iminota %d"
@@ -298,7 +298,7 @@ msgstr "Iminota %d"
 msgid "%d Hour"
 msgstr "Isaha %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "Amasaha %d"
@@ -512,343 +512,169 @@ msgstr "> Ibikoresho %d muri Ahantu"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% by'Ibikoresho muri Ahantu"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Itandukaniro [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Agaciro Nyako [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Itandukaniro [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Agaciro Nyako [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< Umunota 1"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Kuva byaremwa"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Inzego ntarengwa"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Inyandiko y'ibikorwa"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Imimerere y'igikoresho"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Igihe:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Umukoresha:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Sisitemu:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Ibice bya Swap:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Impapuro:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Amasegonda %d"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Igihe cya Grafu"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Igihe cyo kurangiriraho cy'Igishushanyo kizashyirwaho ku gihe cyo gutangizwa.  Igihe cyo gutangiriraho cy'Igishushanyo kizaba ari Igihe cyo kurangiriraho ukuvamo Igihe Igishushanyo kimara."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Amahitamo yo kwemeza"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Hari inzego eshatu zo Kwemeza igenzura zigena uko ugomba gusubiza igihe habaye kurenga Urwego ntarengwa. Izo ni:<br><br><ul><li><i>Ntibisabwa</i> - Iyo uhisemo aya mahitamo, nta Kwemeza igenzura gusabwa igihe habaye kurenga Urwego ntarengwa.</li><li><i>Imenyekanisha Rishobora Guhagarikwa</i> - Muri aya mahitamo, umaze Kwemeza cyangwa Guhagarika Imenyekanisha ku Rwego ntarengwa, ntuzongera kwakira amamenyekanisha igihe rurenzweho. Ushobora nyuma Kongera Gukomeza Imenyekanisha igihe rucyirenzweho.</li><li><i>Kwemeza Guhoraho</i> - Muri aya mahitamo, na nyuma y'uko Urwego ntarengwa rugarutse ku miterere isanzwe, ugomba Kwemeza Urwego ntarengwa kandi ugatanga Ubutumwa bw'Ukoresha butari itegeko.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Nta na kimwe gisabwa"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Imenyesha rishobora guhagarikwa by'agateganyo"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Iyemera rihoraho"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF y'Urwego ntarengwa"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Koresha iyi CDEF mbere yo kugarura amakuru."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Kwandika mu bikorwa gusa, igikoresho kiri mu isana"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Igihe:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Umukoresha:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Sisitemu:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Ibice bya Swap:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Impapuro:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Mburabuzi"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Ihuza ku Gishushanyo muri Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Hatanzwe impuruza isaba ko uyitaho.<br><br><b>Igikoresho</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ubutumwa</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Hatanzwe iburira risaba ko uritaho.<br><br><b>Igikoresho</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ubutumwa</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Urwego ntarengwa rwasubiye ku miterere isanzwe. <br><br><strong>Igikoresho</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ubutumwa</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Itandukaniro [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Agaciro Nyako [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Itandukaniro [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Agaciro Nyako [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Indangamuntu y'Igikoresho ntiyashyizweho ubwo hageragezwaga gukora Igishushanyo n'Urwego ntarengwa"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "ID y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse igihe hageragezwaga gukora Igishushanyo n'Urwego ntarengwa"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "ID y'Inyandikorugero y'Urwego ntarengwa ntiyashyizweho igihe hageragezwaga gukora Igishushanyo n'Urwego ntarengwa"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Gukora Igishushanyo byanze ku Nyandikorugero y'Urwego ntarengwa"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Urwego ntarengwa rwaremwe ku buryo bwikora kubera guhuza n'Inyandikorugero y'Igikoresho"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Uburenganzira bwimwe"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Inyandiko yavuguruwe"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Kubona Ikintu cy'Inyandikorugero y'Igishushanyo gihujwe '%d' ku Rwego ntarengwa '%d' byanze"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Urwego ntarengwa rwahanzwe: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Ubwoko bw'Urwego ntarengwa Butazwi!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Ugomba kugaragaza 'Urwego ntarengwa rw'Impuruza rwo Hejuru' cyangwa 'Urwego ntarengwa rw'Impuruza rwo Hasi' cyangwa byombi!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Impuruza yo Hejuru' ni ruto kuruta 'Urwego ntarengwa rw'Impuruza yo Hasi'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hejuru' ni ruto kuruta 'Urwego ntarengwa rw'Iburira ryo Hasi'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hejuru' ni runini kuruta 'Urwego ntarengwa rw'Impuruza yo Hejuru'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Impuruza yo Hasi' ni runini kuruta 'Urwego ntarengwa rw'Iburira ryo Hasi'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Igihe gishingirwaho mu gihe cyashize kigomba gushyirwamo umubare wuzuye urenga zeru!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Ugomba kugaragaza 'Gutandukira ku Murongo Shingiro HEJURU' cyangwa 'Gutandukira ku Murongo Shingiro HASI' cyangwa byombi!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Impuruza yo Hejuru' ni ruto kuruta 'Urwego ntarengwa rw'Impuruza yo Hasi'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Impuruza ugomba kuba munini cyangwa ungana na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Impuruza ugomba kuba muto cyangwa ungana n'Umubare w'Ibikurura cyangwa ungana na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Iburira ugomba kuba munini cyangwa ungana na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Iburira ugomba kuba muto cyangwa ungana n'Umubare w'Ibikurura cyangwa ungana na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hasi' ni ruto kuruta 'Urwego ntarengwa rw'Impuruza yo Hasi'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Nta nyandikorugero z'urwego ntarengwa zihujwe n'Inyandikorugero y'Igikoresho."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Nta rwego ntarengwa rwashyizweho.  Bishoboka ko bisanzwe bihari, cyangwa nta bihura bikwiye byabonetse."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Ikosa ryo Kohereza Imeyili: Nta aderesi ya <b>TO</b> yashyizweho!!<br>Niba ukoresha ihuza rya <i>Test Mail</i>, nyamuneka shyiraho igenamiterere rya <b>Imeyili y'Imenyesha</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Byarangiye"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Bitegereje"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Bifite ikosa"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Ntibihari"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Byagenze neza"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Emeza Urwego ntarengwa"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Kanda 'Komeza' kugira ngo wemeze ko wabonye Inzego ntarengwa zikurikira."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Emeza Inzego ntarengwa"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Hagarika"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Komeza"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Inyandikorugero y'Amakuru yunganira y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Inkomoko y'Amakuru yunganira y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Inkingi zo kwinjiza Inyandikorugero y'Urwego ntarengwa ntizihura n'imiterere y'ububiko bw'amakuru"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "winjijwe"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Inyandikorugero y'Urwego ntarengwa '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "wavuguruwe"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Injiza"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Inyandikorugero y'Urwego ntarengwa '%s' %s byanze!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Kuvugurura"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Habonetse amakosa mu gihe cyo kugerageza kuzana amakuru y'Inyandikorugero y'Urwego ntarengwa."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Amakuru yo kwinjiza Inyandikorugero y'Urwego ntarengwa ntabwo yabonetse nk'amakuru ya XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Amakuru yo kwinjiza Inyandikorugero y'Urwego ntarengwa ntabwo yari meza mu gihe cyo kwinjiza Inyandikorugero y'Urwego ntarengwa."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Igihe cya Grafu"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Igihe cyo kurangiriraho cy'Igishushanyo kizashyirwaho ku gihe cyo gutangizwa.  Igihe cyo gutangiriraho cy'Igishushanyo kizaba ari Igihe cyo kurangiriraho ukuvamo Igihe Igishushanyo kimara."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Amahitamo yo kwemeza"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Hari inzego eshatu zo Kwemeza igenzura zigena uko ugomba gusubiza igihe habaye kurenga Urwego ntarengwa. Izo ni:<br><br><ul><li><i>Ntibisabwa</i> - Iyo uhisemo aya mahitamo, nta Kwemeza igenzura gusabwa igihe habaye kurenga Urwego ntarengwa.</li><li><i>Imenyekanisha Rishobora Guhagarikwa</i> - Muri aya mahitamo, umaze Kwemeza cyangwa Guhagarika Imenyekanisha ku Rwego ntarengwa, ntuzongera kwakira amamenyekanisha igihe rurenzweho. Ushobora nyuma Kongera Gukomeza Imenyekanisha igihe rucyirenzweho.</li><li><i>Kwemeza Guhoraho</i> - Muri aya mahitamo, na nyuma y'uko Urwego ntarengwa rugarutse ku miterere isanzwe, ugomba Kwemeza Urwego ntarengwa kandi ugatanga Ubutumwa bw'Ukoresha butari itegeko.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Nta na kimwe gisabwa"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Imenyesha rishobora guhagarikwa by'agateganyo"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Iyemera rihoraho"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF y'Urwego ntarengwa"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Koresha iyi CDEF mbere yo kugarura amakuru."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Urwego ntarengwa rwasubiye ku miterere isanzwe. <br><br><strong>Igikores
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Nta nyandikorugero z'urwego ntarengwa zihujwe n'Inyandikorugero y'Igikoresho."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Nta rwego ntarengwa rwashyizweho.  Bishoboka ko bisanzwe bihari, cyangwa nta bihura bikwiye byabonetse."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Urwego ntarengwa rwahanzwe: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Inyandikorugero y'Amakuru yunganira y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Inkomoko y'Amakuru yunganira y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Inkingi zo kwinjiza Inyandikorugero y'Urwego ntarengwa ntizihura n'imiterere y'ububiko bw'amakuru"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "winjijwe"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Inyandikorugero y'Urwego ntarengwa '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "wavuguruwe"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Injiza"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Inyandikorugero y'Urwego ntarengwa '%s' %s byanze!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Kuvugurura"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Habonetse amakosa mu gihe cyo kugerageza kuzana amakuru y'Inyandikorugero y'Urwego ntarengwa."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Amakuru yo kwinjiza Inyandikorugero y'Urwego ntarengwa ntabwo yabonetse nk'amakuru ya XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Amakuru yo kwinjiza Inyandikorugero y'Urwego ntarengwa ntabwo yari meza mu gihe cyo kwinjiza Inyandikorugero y'Urwego ntarengwa."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Indangamuntu y'Igikoresho ntiyashyizweho ubwo hageragezwaga gukora Igishushanyo n'Urwego ntarengwa"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "ID y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse igihe hageragezwaga gukora Igishushanyo n'Urwego ntarengwa"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "ID y'Inyandikorugero y'Urwego ntarengwa ntiyashyizweho igihe hageragezwaga gukora Igishushanyo n'Urwego ntarengwa"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Gukora Igishushanyo byanze ku Nyandikorugero y'Urwego ntarengwa"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Urwego ntarengwa rwaremwe ku buryo bwikora kubera guhuza n'Inyandikorugero y'Igikoresho"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Uburenganzira bwimwe"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Inyandiko yavuguruwe"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Kubona Ikintu cy'Inyandikorugero y'Igishushanyo gihujwe '%d' ku Rwego ntarengwa '%d' byanze"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Ubwoko bw'Urwego ntarengwa Butazwi!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Ugomba kugaragaza 'Urwego ntarengwa rw'Impuruza rwo Hejuru' cyangwa 'Urwego ntarengwa rw'Impuruza rwo Hasi' cyangwa byombi!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Impuruza yo Hejuru' ni ruto kuruta 'Urwego ntarengwa rw'Impuruza yo Hasi'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hejuru' ni ruto kuruta 'Urwego ntarengwa rw'Iburira ryo Hasi'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hejuru' ni runini kuruta 'Urwego ntarengwa rw'Impuruza yo Hejuru'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Impuruza yo Hasi' ni runini kuruta 'Urwego ntarengwa rw'Iburira ryo Hasi'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Igihe gishingirwaho mu gihe cyashize kigomba gushyirwamo umubare wuzuye urenga zeru!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Ugomba kugaragaza 'Gutandukira ku Murongo Shingiro HEJURU' cyangwa 'Gutandukira ku Murongo Shingiro HASI' cyangwa byombi!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Impuruza yo Hejuru' ni ruto kuruta 'Urwego ntarengwa rw'Impuruza yo Hasi'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Impuruza ugomba kuba munini cyangwa ungana na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Impuruza ugomba kuba muto cyangwa ungana n'Umubare w'Ibikurura cyangwa ungana na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Iburira ugomba kuba munini cyangwa ungana na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Urwego ntarengwa rudashoboka: Umubare w'Ibikurura Iburira ugomba kuba muto cyangwa ungana n'Umubare w'Ibikurura cyangwa ungana na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hasi' ni ruto kuruta 'Urwego ntarengwa rw'Impuruza yo Hasi'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Emeza Urwego ntarengwa"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Kanda 'Komeza' kugira ngo wemeze ko wabonye Inzego ntarengwa zikurikira."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Emeza Inzego ntarengwa"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Hagarika"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Komeza"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
