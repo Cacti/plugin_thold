@@ -28,12 +28,14 @@ WORKDIR /cacti/plugins/thold
 # run writes, vendor/, .phpunit.cache/ and coverage/, stay theirs.
 #
 # git refuses a repository owned by another user; the mount is the only
-# repository this image ever sees.  The Composer directories are created here,
-# writable by any uid, so the named cache volume starts out usable.
+# repository this image ever sees.  The Composer directories belong to the
+# image user; a run under another uid sets COMPOSER_HOME and
+# COMPOSER_CACHE_DIR to a directory it owns.
 RUN adduser -D -u 1000 thold \
 	&& git config --system --add safe.directory /cacti/plugins/thold \
 	&& mkdir -p /tmp/composer-cache /tmp/composer-home \
-	&& chmod 1777 /tmp/composer-cache /tmp/composer-home
+	&& chown thold:thold /tmp/composer-cache /tmp/composer-home \
+	&& chmod 0755 /tmp/composer-cache /tmp/composer-home
 
 ENV HOME=/tmp \
     COMPOSER_NO_INTERACTION=1 \

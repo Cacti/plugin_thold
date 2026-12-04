@@ -93,6 +93,8 @@ final class TholdGraphButtonTest extends TestCase {
 			'slashes joined by removal'   => ['/&thold_vrule=on/other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
 			'backslash left by removal'   => ['/&thold_vrule=off\\other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
 			'absolute request target'     => ['http://other.example/graph_view.php', '/http://other.example/graph_view.php?thold_vrule=off'],
+			'tab between the slashes'     => ["/\t/other.example/graph_view.php", '/other.example/graph_view.php?thold_vrule=off'],
+			'empty request target'        => ['', '/?thold_vrule=off'],
 		];
 	}
 
