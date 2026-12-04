@@ -1436,6 +1436,10 @@ msgstr "მოწყობილობის შაბლონთან და�
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "ზღვარ(ებ)ი არ შექმნილა. ისინი ან უკვე არსებობს, ან შესაფერისი დამთხვევა ვერ მოიძებნა."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "წვდომა აკრძალულია"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "ზღვრის შაბლონისთვის გრაფი�
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "ზღვარი ავტომატურად შეიქმნა მოწყობილობის შაბლონის შესაბამისობის გამო"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "წვდომა აკრძალულია"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2637,6 +2637,12 @@ msgstr "შეზღუდვების გარეშე"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "ზღვარი წაშლილია, რედაქტირება შეუძლებელია!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "თქვენ არ გაქვთ უფლებამოსილება შეცვალოთ ერთი ან მეტი არჩეული ზღვარი"
 
 #: thold.php
 msgid "Graph Data"
