@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Swahili\n"
@@ -239,7 +239,7 @@ msgstr "Maelezo"
 msgid "Debug"
 msgstr "Tatua Hitilafu"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Kamwe"
 
@@ -288,7 +288,7 @@ msgstr "Kila Mwezi"
 msgid "%d Minute"
 msgstr "Dakika %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Dakika %d"
@@ -298,7 +298,7 @@ msgstr "Dakika %d"
 msgid "%d Hour"
 msgstr "Saa %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "Saa %d"
@@ -512,343 +512,169 @@ msgstr "> Vifaa %d katika Eneo"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% ya Vifaa katika Eneo"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Mkengeuko [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Thamani Halisi [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Mkengeuko [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Thamani Halisi [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< Dakika 1"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Tangu Ilipoundwa"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Vizingiti"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Kumbukumbu"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Hali ya Kifaa"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Muda:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Mtumiaji:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Mfumo:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Mabadilishano:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Kurasa:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Sekunde %d"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Kipindi cha Muda wa Grafu"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "Muda wa Mwisho wa Grafu utawekwa wakati wa kuwashwa.  Muda wa Kuanza kwa Grafu utakuwa Muda wa Mwisho ukitoa Muda wa Jumla wa Grafu."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Chaguo za Uthibitisho"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Kuna viwango vitatu vya Uthibitishaji wa Kupokea vinavyodhibiti jinsi unavyopaswa kujibu hali ya ukiukaji wa Kizingiti.  Navyo ni:<br><br><ul><li><i>Haihitajiki</i> - Unapochagua chaguo hili, hakuna Uthibitishaji wa Kupokea unaohitajika kwa ukiukaji wa Kizingiti.</li><li><i>Arifa Inayoweza Kusitishwa</i> - Kwa chaguo hili, ukishathibitisha Kupokea au Kusitisha Arifa kwenye Kizingiti, hutapokea tena arifa kikiwa bado kimekiukwa.  Baadaye unaweza Kuendeleza Arifa kikiwa bado kimekiukwa.</li><li><i>Uthibitishaji wa Kudumu</i> - Kwa chaguo hili, hata baada ya Kizingiti kurudi katika hali ya kawaida, lazima Uthibitishe Kizingiti na utoe Ujumbe wa hiari wa Mwendeshaji.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Hakuna Kinachohitajika"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Arifa Inayoweza Kusitishwa"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Uthibitisho wa Kudumu"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF ya Kizingiti"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Tumia CDEF hii kabla ya kurejesha data."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Kurekodi kumbukumbu pekee, kifaa cha matengenezo"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Muda:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Mtumiaji:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Mfumo:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Mabadilishano:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Kurasa:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Chaguo-msingi"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Kiungo kwenda kwenye Grafu katika Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Tahadhari imetolewa ambayo inahitaji umakini wako.<br><br><b>Kifaa</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ujumbe</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Onyo limetolewa ambalo linahitaji umakini wako.<br><br><b>Kifaa</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ujumbe</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Kizingiti kimerudi katika hali ya kawaida. <br><br><strong>Kifaa</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ujumbe</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Mkengeuko [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Thamani Halisi [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Mkengeuko [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Thamani Halisi [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Kitambulisho cha Kifaa hakikuwekwa wakati wa kujaribu kuunda Grafu na Kizingiti"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Kitambulisho cha Kiolezo cha Kizingiti hakikupatikana wakati wa kujaribu kuunda Grafu na Kizingiti"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Kitambulisho cha Kiolezo cha Kizingiti hakikuwekwa wakati wa kujaribu kuunda Grafu na Kizingiti"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Uundaji wa Grafu umeshindwa kwa Kiolezo cha Kizingiti"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "Kizingiti Kiliundwa Kiotomatiki kutokana na uoanishaji wa Kiolezo cha Kifaa"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Ruhusa Imekataliwa"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Rekodi Imesasishwa"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Imeshindwa kupata Kipengee cha Kiolezo cha Grafu kilichounganishwa '%d' kwenye Kizingiti '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Kizingiti Kimeundwa: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Aina ya Kizingiti Isiyojulikana!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Lazima ubainishe 'Kizingiti cha Arifa ya Juu' au 'Kizingiti cha Arifa ya Chini' au zote mbili!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Tahadhari ya Juu' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Juu' ni kidogo kuliko 'Kizingiti cha Onyo la Chini'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Juu' ni kikubwa kuliko 'Kizingiti cha Tahadhari ya Juu'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Tahadhari ya Chini' ni kikubwa kuliko 'Kizingiti cha Onyo la Chini'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Marejeleo ya muda uliopita lazima yawekwe kuwa thamani ya nambari kamili chanya!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Lazima ubainishe 'Mkengeuko wa Msingi JUU' au 'Mkengeuko wa Msingi CHINI' au zote mbili!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Tahadhari ya Juu' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Tahadhari lazima iwe kubwa au sawa na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Tahadhari lazima iwe chini au sawa na Idadi ya Vichochezi au sawa na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Onyo lazima iwe kubwa au sawa na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Onyo lazima iwe chini au sawa na Idadi ya Vichochezi au sawa na 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Chini' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Hakuna Violezo vya Vizingiti vinavyohusiana na Kiolezo cha Kifaa."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Hakuna Vizingiti Vilivyoundwa.  Ama tayari vipo, au hakuna vinavyolingana vilivyopatikana."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Hitilafu ya Mtumaji Barua: Hakuna anwani ya <b>TO</b> iliyowekwa!!<br>Ikiwa unatumia kiungo cha <i>Barua ya Jaribio</i>, tafadhali weka mpangilio wa <b>Barua Pepe ya Tahadhari</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Imekamilika"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Inasubiri"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Zenye Hitilafu"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Haipatikani"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Imefaulu"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Thibitisha Kizingiti"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Bofya 'Endelea' ili Kuthibitisha Kizingiti/Vizingiti vifuatavyo."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Thibitisha Kizingiti/Vizingiti"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Ghairi"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Endelea"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Kiolezo cha Data Tegemezi cha Kiolezo cha Kizingiti Hakijapatikana!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Chanzo cha Data Tegemezi cha Kiolezo cha Kizingiti Hakijapatikana!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Safu wima za uingizaji wa Kiolezo cha Kizingiti hazilingani na muundo wa hifadhidata"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Umeingizwa"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Kiolezo cha Kizingiti '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Umesasishwa"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Ingiza"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Kiolezo cha Kizingiti '%s' %s Imeshindikana!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Usasishaji"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Hitilafu zimejitokeza wakati wa kujaribu kuleta data ya Kiolezo cha Kizingiti."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Data ya Uingizaji wa Kiolezo cha Kizingiti haikupatikana kuwa data ya XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Data ya Uingizaji wa Kiolezo cha Kizingiti haikuwa sahihi wakati wa kuingiza Kiolezo cha Kizingiti."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Kipindi cha Muda wa Grafu"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "Muda wa Mwisho wa Grafu utawekwa wakati wa kuwashwa.  Muda wa Kuanza kwa Grafu utakuwa Muda wa Mwisho ukitoa Muda wa Jumla wa Grafu."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Chaguo za Uthibitisho"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Kuna viwango vitatu vya Uthibitishaji wa Kupokea vinavyodhibiti jinsi unavyopaswa kujibu hali ya ukiukaji wa Kizingiti.  Navyo ni:<br><br><ul><li><i>Haihitajiki</i> - Unapochagua chaguo hili, hakuna Uthibitishaji wa Kupokea unaohitajika kwa ukiukaji wa Kizingiti.</li><li><i>Arifa Inayoweza Kusitishwa</i> - Kwa chaguo hili, ukishathibitisha Kupokea au Kusitisha Arifa kwenye Kizingiti, hutapokea tena arifa kikiwa bado kimekiukwa.  Baadaye unaweza Kuendeleza Arifa kikiwa bado kimekiukwa.</li><li><i>Uthibitishaji wa Kudumu</i> - Kwa chaguo hili, hata baada ya Kizingiti kurudi katika hali ya kawaida, lazima Uthibitishe Kizingiti na utoe Ujumbe wa hiari wa Mwendeshaji.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Hakuna Kinachohitajika"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Arifa Inayoweza Kusitishwa"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Uthibitisho wa Kudumu"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF ya Kizingiti"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Tumia CDEF hii kabla ya kurejesha data."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Kizingiti kimerudi katika hali ya kawaida. <br><br><strong>Kifaa</strong
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Hakuna Violezo vya Vizingiti vinavyohusiana na Kiolezo cha Kifaa."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Hakuna Vizingiti Vilivyoundwa.  Ama tayari vipo, au hakuna vinavyolingana vilivyopatikana."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Kizingiti Kimeundwa: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Kiolezo cha Data Tegemezi cha Kiolezo cha Kizingiti Hakijapatikana!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Chanzo cha Data Tegemezi cha Kiolezo cha Kizingiti Hakijapatikana!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Safu wima za uingizaji wa Kiolezo cha Kizingiti hazilingani na muundo wa hifadhidata"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Umeingizwa"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Kiolezo cha Kizingiti '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Umesasishwa"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Ingiza"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Kiolezo cha Kizingiti '%s' %s Imeshindikana!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Usasishaji"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Hitilafu zimejitokeza wakati wa kujaribu kuleta data ya Kiolezo cha Kizingiti."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Data ya Uingizaji wa Kiolezo cha Kizingiti haikupatikana kuwa data ya XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Data ya Uingizaji wa Kiolezo cha Kizingiti haikuwa sahihi wakati wa kuingiza Kiolezo cha Kizingiti."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Kitambulisho cha Kifaa hakikuwekwa wakati wa kujaribu kuunda Grafu na Kizingiti"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Kitambulisho cha Kiolezo cha Kizingiti hakikupatikana wakati wa kujaribu kuunda Grafu na Kizingiti"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Kitambulisho cha Kiolezo cha Kizingiti hakikuwekwa wakati wa kujaribu kuunda Grafu na Kizingiti"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Uundaji wa Grafu umeshindwa kwa Kiolezo cha Kizingiti"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "Kizingiti Kiliundwa Kiotomatiki kutokana na uoanishaji wa Kiolezo cha Kifaa"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Ruhusa Imekataliwa"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Rekodi Imesasishwa"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Imeshindwa kupata Kipengee cha Kiolezo cha Grafu kilichounganishwa '%d' kwenye Kizingiti '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Aina ya Kizingiti Isiyojulikana!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Lazima ubainishe 'Kizingiti cha Arifa ya Juu' au 'Kizingiti cha Arifa ya Chini' au zote mbili!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Tahadhari ya Juu' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Juu' ni kidogo kuliko 'Kizingiti cha Onyo la Chini'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Juu' ni kikubwa kuliko 'Kizingiti cha Tahadhari ya Juu'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Tahadhari ya Chini' ni kikubwa kuliko 'Kizingiti cha Onyo la Chini'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Marejeleo ya muda uliopita lazima yawekwe kuwa thamani ya nambari kamili chanya!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Lazima ubainishe 'Mkengeuko wa Msingi JUU' au 'Mkengeuko wa Msingi CHINI' au zote mbili!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Tahadhari ya Juu' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Tahadhari lazima iwe kubwa au sawa na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Tahadhari lazima iwe chini au sawa na Idadi ya Vichochezi au sawa na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Onyo lazima iwe kubwa au sawa na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Kizingiti kisichowezekana: Idadi ya Vichochezi vya Onyo lazima iwe chini au sawa na Idadi ya Vichochezi au sawa na 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Kizingiti kisichowezekana: 'Kizingiti cha Onyo la Chini' ni kidogo kuliko 'Kizingiti cha Tahadhari ya Chini'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Thibitisha Kizingiti"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Bofya 'Endelea' ili Kuthibitisha Kizingiti/Vizingiti vifuatavyo."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Thibitisha Kizingiti/Vizingiti"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Ghairi"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Endelea"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
