@@ -863,4 +863,89 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		$this->assertSame([2, 6], $this->createdOnGraphs());
 		$this->assertSame([], array_keys(array_column(CactiStubs::callsTo('raise_message'), 'sql'), 'thold_denied', true));
 	}
+
+	/**
+	 * The Data Sources page links to the form with an empty item id; the form then
+	 * picks the data source's first item. The link is allowed on a permitted graph
+	 * that shows the data source.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdWithNoItemIsAllowedOnAPermittedGraph(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->dataSourceItemIsOnGraph2();
+
+		$this->assertTrue(thold_edit_allowed($this->editFormThreshold(['data_template_rrd_id' => ''])));
+		$this->assertSame([], array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'),
+			fn($call) => strpos($call['sql'], 'FROM data_template_rrd') !== false)), 'No item to look up.');
+	}
+
+	/**
+	 * The form offers every graph of the data source, so the graph is checked for
+	 * the data source, not for the chosen item: a graph that draws only another
+	 * item of the same data source is allowed.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdChecksTheGraphForTheDataSource(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->dataSourceItemIsOnGraph2();
+
+		$this->assertTrue(thold_edit_allowed($this->editFormThreshold(['data_template_rrd_id' => 19])));
+
+		$on_graph = array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'),
+			fn($call) => strpos($call['sql'], 'SELECT COUNT(*)') !== false));
+
+		$this->assertSame([7, 2], $on_graph[0]['params']);
+	}
+
+	/**
+	 * Saving accepts a graph that draws another item of the chosen data source,
+	 * as the form offers it; the graph lookup is bound to the data source.
+	 *
+	 * @return void
+	 */
+	public function testSaveAcceptsAGraphThatShowsAnotherItemOfTheDataSource(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->saveRequest(['data_template_rrd_id' => '19']);
+		$this->dataSourceOnGraphs(7, [2]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_local', 1);
+
+		$return_url = null;
+
+		$this->assertSame(1, save_thold($return_url));
+
+		$lookups = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'),
+			fn($call) => strpos($call['sql'], 'FROM graph_templates_item') !== false));
+
+		$this->assertSame([7], $lookups[0]['params']);
+	}
+
+	/**
+	 * A posted graph must itself be one the user may view, even when the data
+	 * source is also on a graph they may view.
+	 *
+	 * @return void
+	 */
+	public function testSaveRefusesAPostedGraphTheUserMayNotView(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->saveRequest(['local_graph_id' => '6']);
+		$this->dataSourceOnGraphs(7, [2, 6]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_local', 1);
+
+		$this->assertSaveRefused('A threshold may not be saved against a forbidden graph.');
+	}
+
+	/**
+	 * With no data source or no graph there is nothing to look up.
+	 *
+	 * @return void
+	 */
+	public function testNoDataSourceOrGraphIsNeverOnAGraph(): void {
+		$this->assertFalse(thold_data_source_on_graph(0, 2));
+		$this->assertFalse(thold_data_source_on_graph(7, 0));
+		$this->assertSame([], thold_data_source_graph_ids(0));
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	}
 }

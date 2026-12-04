@@ -495,26 +495,55 @@ function is_thold_allowed($id) {
 }
 
 /**
- * thold_data_source_on_graph - checks whether a data source item is displayed on a graph.
+ * thold_data_source_on_graph - checks whether a graph displays any item of a data source.
  *
- * @param int $data_template_rrd_id The data source item id.
- * @param int $local_graph_id       The local graph id.
+ * @param int $local_data_id  The data source id.
+ * @param int $local_graph_id The local graph id.
  *
- * @return bool True if the graph displays the data source item.
+ * @return bool True if the graph displays the data source.
  */
-function thold_data_source_on_graph($data_template_rrd_id, $local_graph_id) {
+function thold_data_source_on_graph($local_data_id, $local_graph_id) {
+	if (empty($local_data_id) || empty($local_graph_id)) {
+		return false;
+	}
+
 	return (int) db_fetch_cell_prepared('SELECT COUNT(*)
-		FROM graph_templates_item
-		WHERE task_item_id = ?
-		AND local_graph_id = ?',
-		[$data_template_rrd_id, $local_graph_id]) > 0;
+		FROM graph_templates_item AS gti
+		INNER JOIN data_template_rrd AS dtr
+		ON dtr.id = gti.task_item_id
+		WHERE dtr.local_data_id = ?
+		AND gti.local_graph_id = ?',
+		[$local_data_id, $local_graph_id]) > 0;
+}
+
+/**
+ * thold_data_source_graph_ids - returns the graphs that draw any item of a data source.
+ *
+ * @param int $local_data_id The data source id.
+ *
+ * @return array<int, int> The local graph ids.
+ */
+function thold_data_source_graph_ids($local_data_id) {
+	if (empty($local_data_id)) {
+		return [];
+	}
+
+	return array_map('intval', array_column(db_fetch_assoc_prepared('SELECT DISTINCT gti.local_graph_id
+		FROM graph_templates_item AS gti
+		INNER JOIN data_template_rrd AS dtr
+		ON dtr.id = gti.task_item_id
+		WHERE dtr.local_data_id = ?
+		AND gti.local_graph_id > 0',
+		[$local_data_id]), 'local_graph_id'));
 }
 
 /**
  * thold_edit_allowed - checks whether the current user may open the threshold edit form for a
  * threshold row. An existing threshold is checked against its own graph. A new threshold is
- * checked against the requested graph (or the graph of the requested data source), and the
- * chosen data source item must be on that graph and belong to the requested data source.
+ * checked against the requested graph (or the graph of the requested data source); that graph
+ * must draw the data source, and a chosen item must belong to it. The form itself picks the
+ * data source's first item when none is given, and offers every graph of the data source, so
+ * the graph need not draw the chosen item itself.
  *
  * @param array $thold_data The threshold row, or the request values for a new threshold.
  *
@@ -528,19 +557,24 @@ function thold_edit_allowed(array $thold_data) {
 	}
 
 	if (empty($thold_data['id'])) {
+		$data_id = (int) ($thold_data['local_data_id'] ?? 0);
 		$item_id = $thold_data['data_template_rrd_id'] ?? 0;
 
-		if (!thold_data_source_on_graph($item_id, $graph_id)) {
-			return false;
+		if (!empty($item_id)) {
+			// A chosen item must belong to the requested data source, which the form describes.
+			$item_data_id = (int) db_fetch_cell_prepared('SELECT local_data_id
+				FROM data_template_rrd
+				WHERE id = ?',
+				[$item_id]);
+
+			if ($data_id > 0 && $item_data_id !== $data_id) {
+				return false;
+			}
+
+			$data_id = $item_data_id;
 		}
 
-		// The item must also belong to the requested data source, which the form describes.
-		$item_data_id = (int) db_fetch_cell_prepared('SELECT local_data_id
-			FROM data_template_rrd
-			WHERE id = ?',
-			[$item_id]);
-
-		if (!empty($thold_data['local_data_id']) && $item_data_id !== (int) $thold_data['local_data_id']) {
+		if (!thold_data_source_on_graph($data_id, $graph_id)) {
 			return false;
 		}
 	}
