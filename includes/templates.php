@@ -373,9 +373,21 @@ function autocreate($device_ids, $graph_ids = '', $graph_template_id = '', $thol
  * @param string &$message Appended with a created-threshold summary line on success.
  *
  * @return bool True when a new threshold was created; false when it already existed, the data
- *   source didn't match the template, or the save failed.
+ *   source didn't match the template, the logged in user may not view the graph, or the save
+ *   failed.
  */
 function thold_create_from_template($local_data_id, $local_graph_id, $data_template_rrd_id, $template_or_id, &$message) {
+	// A logged in user may only create a threshold on a graph they are
+	// permitted to view, as when saving one from the edit form. Device
+	// automation, the poller and the command line run with no logged in user,
+	// for whom Cacti reports every graph as not allowed, so they are not
+	// checked. The fixed message id keeps a multi-graph run to one message.
+	if (isset($_SESSION['sess_user_id']) && !is_thold_allowed_graph($local_graph_id)) {
+		raise_message('thold_denied', __('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
+	}
+
 	if (is_array($template_or_id)) {
 		$template = $template_or_id;
 	} else {
