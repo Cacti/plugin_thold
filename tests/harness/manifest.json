@@ -1,0 +1,215 @@
+{
+    "version": 1,
+    "suites": [
+        {
+            "id": "php-lint",
+            "tier": "static",
+            "title": "PHP syntax on the oldest and newest PHP in the plugin's CI matrix",
+            "command": [
+                "bash",
+                "tests/harness/suites/lint.sh"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 15
+        },
+        {
+            "id": "pest-unit",
+            "tier": "unit",
+            "title": "Pest unit suite on every PHP in the plugin's CI matrix",
+            "command": [
+                "bash",
+                "tests/harness/suites/unit.sh"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 60
+        },
+        {
+            "id": "tools-python",
+            "tier": "unit",
+            "title": "Release gate runner and check contracts",
+            "command": [
+                "python3",
+                "-I",
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "tests/tools",
+                "-p",
+                "test_*.py"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 10
+        },
+        {
+            "id": "i18n-pot",
+            "tier": "i18n",
+            "title": "The committed template holds exactly the strings in the source",
+            "command": [
+                "bash",
+                "tests/harness/suites/i18n.sh",
+                "pot"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 15
+        },
+        {
+            "id": "i18n-parity",
+            "tier": "i18n",
+            "title": "Every translation keeps its source string's format specifiers",
+            "command": [
+                "bash",
+                "tests/harness/suites/i18n.sh",
+                "parity"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 5
+        },
+        {
+            "id": "i18n-sprintf",
+            "tier": "i18n",
+            "title": "Every format string in the template and catalogs runs through sprintf on PHP 8",
+            "command": [
+                "bash",
+                "tests/harness/suites/i18n.sh",
+                "sprintf"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 15
+        },
+        {
+            "id": "install-plugin",
+            "tier": "integration",
+            "title": "Install and enable from the tree on live Cacti 1.2.x; tables, hooks and realms registered; no log error",
+            "command": [
+                "bash",
+                "tests/harness/suites/live.sh",
+                "install"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 30
+        },
+        {
+            "id": "upgrade-from-release",
+            "tier": "upgrade",
+            "title": "Upgrade from the latest earlier release tag: same schema as a fresh install, no log error",
+            "command": [
+                "bash",
+                "tests/harness/suites/live.sh",
+                "upgrade"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 40
+        },
+        {
+            "id": "pages-crawl",
+            "tier": "ui",
+            "title": "Every plugin page and tab loads without PHP errors; a graph with a percentage HRULE renders",
+            "command": [
+                "bash",
+                "tests/harness/suites/live.sh",
+                "pages"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 30
+        },
+        {
+            "id": "package-version-develop",
+            "tier": "package",
+            "title": "INFO version matches the CHANGELOG top entry, or develop while unreleased",
+            "command": [
+                "python3",
+                "tests/harness/suites/package.py",
+                "version",
+                "--unreleased-ok"
+            ],
+            "profiles": [
+                "nightly"
+            ],
+            "blocking": true,
+            "timeout_minutes": 5
+        },
+        {
+            "id": "package-version",
+            "tier": "package",
+            "title": "INFO version matches the CHANGELOG top entry",
+            "command": [
+                "python3",
+                "tests/harness/suites/package.py",
+                "version"
+            ],
+            "profiles": [
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 5
+        },
+        {
+            "id": "package-manifest",
+            "tier": "package",
+            "title": "manifest.json lists exactly the plugin's top-level files",
+            "command": [
+                "bash",
+                "tests/harness/suites/manifest.sh"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": true,
+            "timeout_minutes": 5
+        },
+        {
+            "id": "package-archive",
+            "tier": "package",
+            "title": "A release archive holds no development files",
+            "command": [
+                "python3",
+                "tests/harness/suites/package.py",
+                "archive"
+            ],
+            "profiles": [
+                "nightly",
+                "release"
+            ],
+            "blocking": false,
+            "timeout_minutes": 5
+        }
+    ]
+}
