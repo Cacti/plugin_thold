@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "लिंक किया गया ग्राफ़ टेम्पलेट आइटम '%d' थ्रेशोल्ड '%d' पर नहीं मिला"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "थ्रेसहोल्ड अलर्ट संदेश"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "अज्ञात थ्रेशोल्ड प्रकार!"
 
