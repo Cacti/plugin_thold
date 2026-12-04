@@ -39,6 +39,7 @@ if (!function_exists('db_qstr_rlike')) {
 if (!function_exists('get_total_row_data')) {
 	function get_total_row_data($user_id, $sql, $sql_params = [], $class = '', $timeout = 86400) {
 		CactiStubs::record('get_total_row_data', $sql, $sql_params);
+		CactiStubs::record('get_total_row_data_scope', $class, [$user_id, $timeout]);
 
 		return CactiStubs::nextReturn('get_total_row_data', 0);
 	}
