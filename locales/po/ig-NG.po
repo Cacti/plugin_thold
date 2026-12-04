@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Igbo\n"
@@ -239,7 +239,7 @@ msgstr "Ozi"
 msgid "Debug"
 msgstr "Chọpụta Njehie"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Ọ dịtụbeghị"
 
@@ -288,7 +288,7 @@ msgstr "Ọnwa Ọ Bụla"
 msgid "%d Minute"
 msgstr "Nkeji %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Nkeji %d"
@@ -298,7 +298,7 @@ msgstr "Nkeji %d"
 msgid "%d Hour"
 msgstr "Elekere %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "Elekere %d"
@@ -512,343 +512,169 @@ msgstr "> %d Ngwaọrụ n'ime Saịtị"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% nke Ngwaọrụ n'ime Saịtị"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Ndịiche [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Uru Zuru Oke [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Ndịiche [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Uru Zuru Oke [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< Nkeji 1"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Kemgbe E Kepụtara"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Ọnụ ụzọ Gasị"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Ndekọ"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Ọnọdụ Ngwaọrụ"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Oge:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Onye Ọrụ:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Sistemụ:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Swap Gasị:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Peeji gasị:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Sekọnd %d"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Ogologo Oge Eserese"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "A ga-edozi Oge Njedebe Eserese n'oge mkpalite.  Oge Mmalite Eserese ga-abụ Oge Njedebe ewepụ Oge Eserese."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Nhọrọ Nkwenye"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "E nwere ọkwa Nkwenye atọ na-achịkwa otu ị ga-esi zaghachi ọnọdụ mmebi Ọnụ ụzọ. Ha bụ:<br><br><ul><li><i>Ọ dịghị nke chọrọ</i> - Mgbe ị họọrọ nhọrọ a, ọ dịghị Nkwenye chọrọ maka mmebi Ọnụ ụzọ.</li><li><i>Ọkwa a pụrụ ịkwụsịtụ</i> - Site na nhọrọ a, ozugbo i Kwenyere ma ọ bụ Kwụsịtụ Ọkwa na Ọnụ ụzọ ahụ, ị gaghị enwetakwa ọkwa ọzọ mgbe a mebiri ya. Ị nwere ike ịmaliteghachi Ọkwa mgbe emechara ka a ka na-emebi ya.</li><li><i>Nkwenye na-adịgide adịgide</i> - Site na nhọrọ a, ọbụlagodi mgbe Ọnụ ụzọ laghachiri n'ọnọdụ nkịtị, ị ga-ekwenyerịrị Ọnụ ụzọ ahụ ma nye Ozi Onye Ọrụ nhọrọ.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Ọ Dịghị Nke Achọrọ"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Ọkwa Enwere Ike Ịkwụsịtụ"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Nkwenye Na-adịgide adịgide"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "Ọnụ ụzọ CDEF"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Tinye CDEF a tupu ịweghachi data ahụ."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Naanị idekọ, ngwaọrụ ndozi"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Oge:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Onye Ọrụ:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Sistemụ:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Swap Gasị:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Peeji gasị:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Nke Ndabere"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Njikọ na Eserese na Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>E wepụtala mkpu nke chọrọ nlebara anya gị.<br><br><b>Ngwaọrụ</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ozi</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>E wepụtala ịdọ aka ná ntị nke chọrọ nlebara anya gị.<br><br><b>Ngwaọrụ</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ozi</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ọnụ ụzọ alọghachila n'ọnọdụ nkịtị. <br><br><strong>Ngwaọrụ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ozi</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Ndịiche [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Uru Zuru Oke [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Ndịiche [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Uru Zuru Oke [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "Edoghị ID Ngwaọrụ mgbe a na-anwa ịmepụta Eserese na Ọnụ ụzọ"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "Ahụghị ID Nlereanya Ọnụ ụzọ mgbe a na-anwa imepụta Eserese na Ọnụ ụzọ"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "Etinyereghị ID Nlereanya Ọnụ ụzọ mgbe a na-anwa imepụta Eserese na Ọnụ ụzọ"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Mmepụta Eserese kụrụ afọ n'ala maka Nlereanya Ọnụ ụzọ"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "E mepụtara Ọnụ ụzọ na-akpaghị aka n'ihi njikọta Nlereanya Ngwaọrụ"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "Ajụla Ikike"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Emelitere Ndekọ"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Emezighị ịchọta Ihe Nlereanya Eserese ejikọrọ '%d' na Ọnụ ụzọ '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Ọnụ ụzọ Emepụtara: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Ụdị Ọnụ ụzọ Amaghị!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "Ị ga-akọwapụta ma ọ bụ 'Ọnụ ụzọ Mkpu Dị Elu' ma ọ bụ 'Ọnụ ụzọ Mkpu Dị Ala' ma ọ bụ ha abụọ!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Mgbama Dị Elu' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Elu' dị obere karịa 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Elu' buru ibu karịa 'Ọnụ ụzọ Mgbama Dị Elu'!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Mgbama Dị Ala' buru ibu karịa 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala'!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Ntụaka oge n'oge gara aga ga-abụrịrị ọnụọgụgụ zuru ezu dị mma!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "Ị ga-akọwapụta ma ọ bụ 'Mgbapụ Ntọala ELU' ma ọ bụ 'Mgbapụ Ntọala ALA' ma ọ bụ ha abụọ!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Mgbama Dị Elu' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Mgbama ga-abụrịrị nke karịrị ma ọ bụ hara ka 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Mgbama ga-abụrịrị nke dị obere karịa ma ọ bụ hara ka Ọnụọgụgụ Mkpalite ma ọ bụ hara ka 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Ịdọ aka ná ntị ga-abụrịrị nke karịrị ma ọ bụ hara ka 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Ịdọ aka ná ntị ga-abụrịrị nke dị obere karịa ma ọ bụ hara ka Ọnụọgụgụ Mkpalite ma ọ bụ hara ka 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Enweghị Nlereanya Gasị nke Ọnụ ụzọ jikọtara na Nlereanya Ngwaọrụ ahụ."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Enweghị Ọnụ ụzọ Emepụtara.  Ma ha adịlarị, ma ọ bụ ahụghị ndị dabara adaba."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Njehie Onye Nzipu Ozi: Enweghị adreesị <b>TO</b> edobere!!<br>Ọ bụrụ na ị na-eji njikọ <i>Ozi Nnwale</i>, biko tọọ ntọala <b>Ozi-e Ịma Ọkwa</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Emechara"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Na-echere"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Nwere Njehie"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Ọ dịghị"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Ịga Nke Ọma"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Kwenye Ọnụ ụzọ"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Pịa 'Gaa n'ihu' iji Nabata Ọnụ ụzọ ndị na-esonụ."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Kwenye Ọnụ ụzọ"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Kagbuo"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Gaa n'ihu"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "Ahụghị Nlereanya Data Nke Nlereanya Ọnụ ụzọ!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "Ahụghị Isi Iyi Data Nke Nlereanya Ọnụ ụzọ!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Kọlụm mbubata Nlereanya Ọnụ ụzọ adabaghị na atụmatụ nchekwa data"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Ebubatara"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Nlereanya Ọnụ ụzọ '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Emelitere"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Bubata"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Nlereanya Ọnụ ụzọ '%s' %s Dara!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Mmelite"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "E nwetara njehie mgbe a na-anwa ibubata data Nlereanya Ọnụ ụzọ."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "Achọpụtaghị na data mbubata Nlereanya Ọnụ ụzọ bụ data XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Data mbubata Nlereanya Ọnụ ụzọ ezighị ezi mgbe a na-ebubata Nlereanya Ọnụ ụzọ."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Ogologo Oge Eserese"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "A ga-edozi Oge Njedebe Eserese n'oge mkpalite.  Oge Mmalite Eserese ga-abụ Oge Njedebe ewepụ Oge Eserese."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Nhọrọ Nkwenye"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "E nwere ọkwa Nkwenye atọ na-achịkwa otu ị ga-esi zaghachi ọnọdụ mmebi Ọnụ ụzọ. Ha bụ:<br><br><ul><li><i>Ọ dịghị nke chọrọ</i> - Mgbe ị họọrọ nhọrọ a, ọ dịghị Nkwenye chọrọ maka mmebi Ọnụ ụzọ.</li><li><i>Ọkwa a pụrụ ịkwụsịtụ</i> - Site na nhọrọ a, ozugbo i Kwenyere ma ọ bụ Kwụsịtụ Ọkwa na Ọnụ ụzọ ahụ, ị gaghị enwetakwa ọkwa ọzọ mgbe a mebiri ya. Ị nwere ike ịmaliteghachi Ọkwa mgbe emechara ka a ka na-emebi ya.</li><li><i>Nkwenye na-adịgide adịgide</i> - Site na nhọrọ a, ọbụlagodi mgbe Ọnụ ụzọ laghachiri n'ọnọdụ nkịtị, ị ga-ekwenyerịrị Ọnụ ụzọ ahụ ma nye Ozi Onye Ọrụ nhọrọ.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Ọ Dịghị Nke Achọrọ"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Ọkwa Enwere Ike Ịkwụsịtụ"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Nkwenye Na-adịgide adịgide"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "Ọnụ ụzọ CDEF"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Tinye CDEF a tupu ịweghachi data ahụ."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Ọnụ ụzọ alọghachila n'ọnọdụ nkịtị. <br><br><strong>N
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Enweghị Nlereanya Gasị nke Ọnụ ụzọ jikọtara na Nlereanya Ngwaọrụ ahụ."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Enweghị Ọnụ ụzọ Emepụtara.  Ma ha adịlarị, ma ọ bụ ahụghị ndị dabara adaba."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Ọnụ ụzọ Emepụtara: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "Ahụghị Nlereanya Data Nke Nlereanya Ọnụ ụzọ!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "Ahụghị Isi Iyi Data Nke Nlereanya Ọnụ ụzọ!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Kọlụm mbubata Nlereanya Ọnụ ụzọ adabaghị na atụmatụ nchekwa data"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Ebubatara"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Nlereanya Ọnụ ụzọ '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Emelitere"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Bubata"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Nlereanya Ọnụ ụzọ '%s' %s Dara!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Mmelite"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "E nwetara njehie mgbe a na-anwa ibubata data Nlereanya Ọnụ ụzọ."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "Achọpụtaghị na data mbubata Nlereanya Ọnụ ụzọ bụ data XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Data mbubata Nlereanya Ọnụ ụzọ ezighị ezi mgbe a na-ebubata Nlereanya Ọnụ ụzọ."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "Edoghị ID Ngwaọrụ mgbe a na-anwa ịmepụta Eserese na Ọnụ ụzọ"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "Ahụghị ID Nlereanya Ọnụ ụzọ mgbe a na-anwa imepụta Eserese na Ọnụ ụzọ"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "Etinyereghị ID Nlereanya Ọnụ ụzọ mgbe a na-anwa imepụta Eserese na Ọnụ ụzọ"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Mmepụta Eserese kụrụ afọ n'ala maka Nlereanya Ọnụ ụzọ"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "E mepụtara Ọnụ ụzọ na-akpaghị aka n'ihi njikọta Nlereanya Ngwaọrụ"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "Ajụla Ikike"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Emelitere Ndekọ"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Emezighị ịchọta Ihe Nlereanya Eserese ejikọrọ '%d' na Ọnụ ụzọ '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Ụdị Ọnụ ụzọ Amaghị!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "Ị ga-akọwapụta ma ọ bụ 'Ọnụ ụzọ Mkpu Dị Elu' ma ọ bụ 'Ọnụ ụzọ Mkpu Dị Ala' ma ọ bụ ha abụọ!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Mgbama Dị Elu' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Elu' dị obere karịa 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Elu' buru ibu karịa 'Ọnụ ụzọ Mgbama Dị Elu'!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Mgbama Dị Ala' buru ibu karịa 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala'!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Ntụaka oge n'oge gara aga ga-abụrịrị ọnụọgụgụ zuru ezu dị mma!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "Ị ga-akọwapụta ma ọ bụ 'Mgbapụ Ntọala ELU' ma ọ bụ 'Mgbapụ Ntọala ALA' ma ọ bụ ha abụọ!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Mgbama Dị Elu' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Mgbama ga-abụrịrị nke karịrị ma ọ bụ hara ka 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Mgbama ga-abụrịrị nke dị obere karịa ma ọ bụ hara ka Ọnụọgụgụ Mkpalite ma ọ bụ hara ka 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Ịdọ aka ná ntị ga-abụrịrị nke karịrị ma ọ bụ hara ka 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: Ọnụọgụgụ Mkpalite Ịdọ aka ná ntị ga-abụrịrị nke dị obere karịa ma ọ bụ hara ka Ọnụọgụgụ Mkpalite ma ọ bụ hara ka 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná ntị Dị Ala' dị obere karịa 'Ọnụ ụzọ Mgbama Dị Ala'!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Kwenye Ọnụ ụzọ"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Pịa 'Gaa n'ihu' iji Nabata Ọnụ ụzọ ndị na-esonụ."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Kwenye Ọnụ ụzọ"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Kagbuo"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Gaa n'ihu"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
