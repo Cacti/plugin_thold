@@ -163,12 +163,18 @@ thresholds, note that you must modify and install the thold_daemon.service file
 into your systemd configuration, and then start and test the service.  If you
 fail to perform these steps, thold will appear to not work as expected.
 
-Two command line scripts are included in the plugin directory.  Run
-`cli_thresholds.php --auto-create=N` (or select Devices, Graph Templates,
+Command line scripts that are not part of polling live in the plugin's `cli/`
+directory; run them from the Cacti directory, for example
+`php plugins/thold/cli/thresholds.php --auto-create=N`.  Use
+`cli/thresholds.php --auto-create=N` (or select Devices, Graph Templates,
 Threshold Templates or Graphs with `--host-ids`, `--graph-template`,
 `--thold-template` and `--graph-ids`) to create Thresholds from Threshold
-Templates, and `cli_import.php --filename=N` to import a Threshold Template
-exported from the plugin.
+Templates, `cli/import.php --filename=N` to import a Threshold Template
+exported from the plugin, `cli/apply_realms.php` to grant the Thold realms,
+`cli/upgrade.php` to force a database upgrade, and `cli/upgrade_legacy.php`
+to upgrade an install older than 1.5 (see below).  These scripts were
+previously `cli_thresholds.php`, `cli_import.php` and `extras/`; an upgrade
+removes the old copies.
 
 When upgrading the plugin while the Threshold Daemon is running, restart the
 `thold_daemon` service (for example `systemctl restart thold_daemon`) after

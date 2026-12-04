@@ -27,7 +27,7 @@ ini_set('max_execution_time', '0');
 
 error_reporting(E_ALL);
 
-include(__DIR__ . '/../../include/cli_check.php');
+include(__DIR__ . '/../../../include/cli_check.php');
 include_once($config['base_path'] . '/lib/xml.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
@@ -182,7 +182,7 @@ function display_help() {
 
 	print PHP_EOL;
 
-	print 'usage: cli_import.php --filename=N' . PHP_EOL . PHP_EOL;
+	print 'usage: import.php --filename=N' . PHP_EOL . PHP_EOL;
 
 	print 'Simple CLI command to import a threshold template.' . PHP_EOL . PHP_EOL;
 	print '--filename=N  - A valid threshold template exported using the thold plugin.' . PHP_EOL . PHP_EOL;

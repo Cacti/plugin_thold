@@ -27,12 +27,11 @@ When generating code for this repository:
 
 ```
 thold/                                      # Repository root (install to plugins/thold/ in Cacti)
-├── extras/                                 # Supplementary assets
+├── cli/                                    # Non-polling CLI tools: thresholds.php, import.php, apply_realms.php, upgrade.php, upgrade_legacy.php
 ├── includes/                               # functions.php (core logic), webapi.php (web API), polling.php (poller hooks), settings.php (config UI), tab.php
 ├── service/                                # systemd unit for thold_daemon
 ├── tests/                                  # Test suite (phpunit.xml)
 ├── css/                                    # CSS theme overlays
-├── cli_import.php / cli_thresholds.php     # CLI threshold management utilities
 ├── notify_lists.php / notify_queue.php     # Notification list/queue administration
 ├── thold.php                               # Main threshold administration UI
 ├── thold_daemon.php                        # Standalone high-scale daemon (bypasses poller hook)
