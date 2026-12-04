@@ -195,6 +195,15 @@ jobs:
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-queue-db-check.php
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-worker-check.php
 
+    # The unit suite reads the key definition from the source; this creates it on
+    # install and adds it through the upgrade on the real database.
+    - name: Check the threshold log key on install and upgrade
+      env:
+        THOLD_DAEMON_DB_CHECK: '1'
+      run: |
+        cd ${{ github.workspace }}/cacti
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/log-key-upgrade-check.php
+
     # The real daemon worker sends a <GRAPH> alert; the unit suite cannot load
     # thold_process.php.
     - name: Check the Threshold Daemon worker sends a graph alert
