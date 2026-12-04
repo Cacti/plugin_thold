@@ -352,13 +352,16 @@ function thold_graph_button($data) {
 		$_SESSION['sess_config_array']['thold_draw_vrules'] = $vrules;
 	}
 
+	$url = $_SERVER['REQUEST_URI'];
+	$url = str_replace('&thold_vrule=on', '', $url);
+	$url = str_replace('&thold_vrule=off', '', $url);
+
 	// The page script fetches this link and renders the response, so it must
 	// stay a path on the serving host: a request target can begin with two
 	// slashes, a backslash or a scheme, and a browser reads those as naming
-	// another host.
-	$url = '/' . ltrim($_SERVER['REQUEST_URI'], '/\\');
-	$url = str_replace('&thold_vrule=on', '', $url);
-	$url = str_replace('&thold_vrule=off', '', $url);
+	// another host.  This runs last because the removals above can bring
+	// such a prefix together.
+	$url = '/' . ltrim($url, '/\\');
 
 	if (!substr_count($url, '?')) {
 		$separator = '?';

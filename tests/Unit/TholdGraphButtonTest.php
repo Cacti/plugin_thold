@@ -90,6 +90,8 @@ final class TholdGraphButtonTest extends TestCase {
 			'markup characters'           => ['/graph_view.php?a="><b>', '/graph_view.php?a=&quot;&gt;&lt;b&gt;&amp;thold_vrule=off'],
 			'doubled leading slash'       => ['//other.example/graph_view.php?action=preview', '/other.example/graph_view.php?action=preview&amp;thold_vrule=off'],
 			'leading backslash'           => ['/\\other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
+			'slashes joined by removal'   => ['/&thold_vrule=on/other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
+			'backslash left by removal'   => ['/&thold_vrule=off\\other.example/graph_view.php', '/other.example/graph_view.php?thold_vrule=off'],
 			'absolute request target'     => ['http://other.example/graph_view.php', '/http://other.example/graph_view.php?thold_vrule=off'],
 		];
 	}
