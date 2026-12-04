@@ -1524,6 +1524,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "የተገናኘ የግራፍ አብነት ንጥል '%d' በገደብ '%d' ላይ ማግኘት አልተሳካም"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "የገደብ ማንቂያ መልእክት"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "ያልታወቀ የገደብ ዓይነት!"
 
