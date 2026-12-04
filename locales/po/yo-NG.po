@@ -220,7 +220,6 @@ msgid "Ok"
 msgstr "Ó dára"
 
 #: includes/arrays.php thold.php thold_graph.php
-#| msgid "Recovering"
 msgid "Recovered"
 msgstr ""
 
@@ -513,6 +512,11 @@ msgstr "> %d Àwọn Ẹ̀rọ ní Ibùdó kan"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% lára Àwọn Ẹ̀rọ ní Ibùdó kan"
 
+#: includes/database.php
+#, php-format
+msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
+msgstr ""
+
 #: includes/functions.php
 msgid "< 1 Minute"
 msgstr "< 1 Ìṣẹ́jú"
@@ -555,7 +559,6 @@ msgid "Pages:"
 msgstr "Àwọn Ojú-ewé:"
 
 #: includes/functions.php
-#| msgid "%d Hour"
 msgid "1 Hour"
 msgstr ""
 
@@ -565,7 +568,6 @@ msgid "%d Seconds"
 msgstr "Ìṣẹ́jú-àáyá %d"
 
 #: includes/functions.php
-#| msgid "< 1 Minute"
 msgid "1 Minute"
 msgstr ""
 
@@ -1079,7 +1081,6 @@ msgid "Breached or Triggered"
 msgstr "Ti rékọjá tàbí Ti mú ṣiṣẹ́"
 
 #: includes/settings.php thold.php thold_graph.php
-#| msgid "Breached or Triggered"
 msgid "Breached, Triggered or Recovered"
 msgstr ""
 
@@ -1097,7 +1098,6 @@ msgid "Enabled"
 msgstr "Ṣiṣẹ́"
 
 #: includes/settings.php
-#| msgid "Event Time"
 msgid "Recent Time"
 msgstr ""
 
@@ -3292,7 +3292,6 @@ msgstr "Kò sí orúkọ tí a ṣètò"
 
 #: thold_graph.php
 #, php-format
-#| msgid "Created graph: %s"
 msgid "Last Breach: %s"
 msgstr ""
 
