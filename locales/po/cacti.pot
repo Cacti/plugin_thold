@@ -1411,6 +1411,10 @@ msgid "No Threshold(s) Created.  Either they already exist, or no suitable match
 msgstr ""
 
 #: includes/templates.php includes/threshold_api.php
+msgid "Permission Denied"
+msgstr ""
+
+#: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
 msgstr ""
@@ -1483,10 +1487,6 @@ msgstr ""
 
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr ""
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
 msgstr ""
 
 #: includes/threshold_api.php
@@ -2635,6 +2635,10 @@ msgstr ""
 
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
+msgstr ""
+
+#: thold.php
+msgid "You are not authorized to access this Threshold."
 msgstr ""
 
 #: thold.php
