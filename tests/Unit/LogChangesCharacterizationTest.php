@@ -194,3 +194,66 @@ it('falls back to the extra address when a template has no contacts or lists', f
 
 	expect($line)->toBe('Template Modified by User[poller] TT[6] DataTemplate[Interface Traffic] DataSource[traffic_in] Enabled: on CDEF[] ReAlert[] AlertEmails[extra@example.org] WarnEmails[]');
 });
+
+it('adds no note to a change other than a deletion', function ($changed) {
+	thold_log_changes_threshold();
+
+	expect(thold_log_changes_line(5, $changed, ['first', 'second']))->not->toContain('Note[');
+})->with(['acknowledge_threshold', 'enabled_threshold', 'disabled_threshold', 'reapply_name', 'auto_created', 'created']);
+
+it('adds no note to a deletion without a message', function () {
+	thold_log_changes_threshold();
+
+	expect(thold_log_changes_line(5, 'deleted'))->not->toContain('Note[');
+});
+
+it('lists the contacts of a template', function () {
+	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', [
+		'data_template_id'     => 3,
+		'data_template_name'   => 'Interface Traffic',
+		'data_source_name'     => 'traffic_in',
+		'thold_type'           => 9,
+		'thold_enabled'        => 'on',
+		'notify_extra'         => 'extra@example.org',
+		'notify_alert'         => '',
+		'notify_warning_extra' => '',
+		'notify_warning'       => '',
+	]);
+	CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'plugin_thold_template_contact', [['data' => 'a@example.org'], ['data' => 'b@example.org']]);
+
+	$line = thold_log_changes_line(6, 'modified_template', [
+		'id'           => 6,
+		'thold_type'   => 9,
+		'repeat_alert' => '',
+	]);
+
+	expect($line)->toContain('AlertEmails[a@example.org,b@example.org,extra@example.org] WarnEmails[]');
+});
+
+it('reads the warning recipients from the warning notification list', function () {
+	CactiStubs::$configOptions['thold_disable_legacy'] = 'on';
+	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', [
+		'data_template_id'     => 3,
+		'data_template_name'   => 'Interface Traffic',
+		'data_source_name'     => 'traffic_in',
+		'thold_type'           => 9,
+		'thold_enabled'        => '',
+		'notify_extra'         => '',
+		'notify_alert'         => 7,
+		'notify_warning_extra' => '',
+		'notify_warning'       => 8,
+	]);
+	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'plugin_notification_lists', 'list@example.org');
+
+	thold_log_changes_line(6, 'modified_template', ['id' => 6, 'thold_type' => 9, 'repeat_alert' => '']);
+
+	$lists = [];
+
+	foreach (CactiStubs::callsTo('db_fetch_cell_prepared') as $call) {
+		if (strpos($call['sql'], 'FROM plugin_notification_lists') !== false) {
+			$lists[] = $call['params'];
+		}
+	}
+
+	expect($lists)->toBe([[7], [8]]);
+});

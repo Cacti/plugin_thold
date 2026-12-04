@@ -159,6 +159,20 @@ final class GetAllowedThresholdsTest extends TestCase {
 	 *
 	 * @return void
 	 */
+	public function testOrderByComesBeforeLimit($function): void {
+		$total = 0;
+		$function('', 'td.id DESC', '0,30', $total, -1, 0);
+
+		$this->assertMatchesRegularExpression('/ORDER BY td\.id DESC\s+LIMIT 0,30/', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
+	}
+
+	/**
+	 * @dataProvider accessorProvider
+	 *
+	 * @param string $function
+	 *
+	 * @return void
+	 */
 	public function testResultRowsAreReturnedToTheCaller($function): void {
 		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 5]]);
 
