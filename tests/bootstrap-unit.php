@@ -698,7 +698,7 @@ if (!function_exists('is_graph_allowed')) {
 
 if (!function_exists('raise_message')) {
 	function raise_message($message_id, $message = '', $level = 0) {
-		CactiStubs::record('raise_message', (string) $message_id);
+		CactiStubs::record('raise_message', (string) $message_id, [$message, $level]);
 	}
 }
 

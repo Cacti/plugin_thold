@@ -48,6 +48,7 @@
 			<file>includes/sampling.php</file>
 			<file>includes/templates.php</file>
 			<file>includes/threshold_api.php</file>
+			<file>includes/webapi.php</file>
 			<file>setup.php</file>
 
 		</include>

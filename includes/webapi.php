@@ -45,6 +45,13 @@ function thold_add_graphs_action_execute() {
 	$local_graph_id    = get_filter_request_var('local_graph_id');
 	$thold_template_id = get_filter_request_var('thold_template_id');
 
+	if (!is_thold_allowed_graph($local_graph_id)) {
+		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+		thold_add_graphs_action_return();
+
+		return;
+	}
+
 	$message = '';
 
 	$template = db_fetch_row_prepared('SELECT *
@@ -165,6 +172,19 @@ function thold_add_graphs_action_execute() {
 	} else {
 		thold_raise_message(__('Threshold(s) Already Exists - No Thresholds Created', 'thold'), MESSAGE_LEVEL_INFO);
 	}
+
+	thold_add_graphs_action_return();
+}
+
+/**
+ * Redirects back to the page the graph action was started from.
+ *
+ * @return void
+ *
+ * @global array $config Cacti global configuration array; used to build the redirect URL.
+ */
+function thold_add_graphs_action_return() {
+	global $config;
 
 	if (isset($_SESSION['graph_return'])) {
 		$return_to = thold_safe_redirect_target($_SESSION['graph_return'], $config['url_path'] . 'plugins/thold/thold.php');

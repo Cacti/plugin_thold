@@ -18,10 +18,17 @@
  * Object-level authorization for the threshold write paths.
  *
  * Realm authorization ("Configure Thresholds") only grants access to the
- * page; every threshold write must also honour the per-graph permission that
- * governs the device the threshold belongs to, exactly as the acknowledgment
- * actions already do. These tests pin that contract for the enable/disable
- * actions and for creating a brand new threshold.
+ * page; every threshold action must also honour the per-graph permission that
+ * governs the device the threshold belongs to. These tests cover:
+ *
+ *  - the graph a threshold is checked against: the graph stored on its row, or
+ *    the graph of its data source when the row has none, and no graph at all
+ *    when neither resolves;
+ *  - the enable and disable actions and the three acknowledgment actions;
+ *  - saving a new or existing threshold from the edit form;
+ *  - opening the edit form for a new or existing threshold;
+ *  - creating thresholds from a template for one graph, and through
+ *    thold_create_from_template() and autocreate().
  */
 final class ThresholdObjectAuthorizationTest extends TestCase {
 	/**
@@ -29,6 +36,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 */
 	public static function setUpBeforeClass(): void {
 		self::loadPluginSource('includes/functions.php');
+		self::loadPluginSource('includes/webapi.php');
 	}
 
 	/**
@@ -49,14 +57,29 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
-	 * The threshold's owning graph, resolved by is_thold_allowed().
+	 * The stored row of an existing threshold, as is_thold_allowed() reads it.
+	 *
+	 * @param int $graph_id The graph stored on the row.
+	 * @param int $data_id  The data source stored on the row.
+	 *
+	 * @return void
+	 */
+	private function thresholdRow($graph_id, $data_id = 0) {
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT local_graph_id, local_data_id', [
+			'local_graph_id' => $graph_id,
+			'local_data_id'  => $data_id,
+		]);
+	}
+
+	/**
+	 * The graph that displays a data source, when the row stores none.
 	 *
 	 * @param int $graph_id
 	 *
 	 * @return void
 	 */
-	private function thresholdOnGraph($graph_id) {
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_graph_id', $graph_id);
+	private function dataSourceDisplayedOn($graph_id) {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT gti.local_graph_id', $graph_id);
 	}
 
 	/**
@@ -65,10 +88,28 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return int
 	 */
 	private function enableFlagUpdates(): int {
+		return $this->writesMentioning('thold_per_enabled');
+	}
+
+	/**
+	 * How many writes touch the acknowledgment flag.
+	 *
+	 * @return int
+	 */
+	private function acknowledgmentUpdates(): int {
+		return $this->writesMentioning('acknowledgment');
+	}
+
+	/**
+	 * @param string $column
+	 *
+	 * @return int
+	 */
+	private function writesMentioning($column): int {
 		$count = 0;
 
 		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
-			if (strpos($call['sql'], 'thold_per_enabled') !== false) {
+			if (strpos($call['sql'], $column) !== false) {
 				$count++;
 			}
 		}
@@ -87,6 +128,17 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
+	 * @return array<string, array{0: string}>
+	 */
+	public static function acknowledgeActions(): array {
+		return [
+			'acknowledge' => ['thold_threshold_ack'],
+			'suspend'     => ['thold_threshold_suspend_ack'],
+			'resume'      => ['thold_threshold_resume_ack'],
+		];
+	}
+
+	/**
 	 * A user who may not see the threshold's graph cannot toggle it.
 	 *
 	 * @dataProvider toggleActions
@@ -96,7 +148,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testToggleIsRefusedForAForbiddenGraph($function): void {
-		$this->thresholdOnGraph(42);
+		$this->thresholdRow(42);
 		CactiStubs::willAlwaysReturn('is_graph_allowed', false);
 
 		$function(7);
@@ -115,7 +167,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testToggleIsAppliedForAPermittedGraph($function): void {
-		$this->thresholdOnGraph(42);
+		$this->thresholdRow(42);
 		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
 
 		$function(7);
@@ -123,56 +175,119 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		$this->assertSame(1, $this->enableFlagUpdates(),
 			'A permitted threshold must be updated.');
 	}
+
 	/**
-	 * The edit form posts local_graph_id for a new threshold; creating one on a
-	 * graph the user cannot access must be refused before it is written.
+	 * A threshold with no graph on its row and none for its data source has no
+	 * graph to check, so it is refused for every user.
+	 *
+	 * @dataProvider toggleActions
+	 *
+	 * @param string $function
 	 *
 	 * @return void
 	 */
-	public function testNewThresholdOnAForbiddenGraphIsRefused(): void {
-		CactiStubs::$requestVars = [
-			'id'                   => '0',
-			'host_id'              => '2',
-			'local_data_id'        => '7',
-			'local_graph_id'       => '6',
-			'data_template_rrd_id' => '18',
-			'thold_type'           => '0',
-			'thold_hi'             => '90',
-			'thold_low'            => '10',
-			'name'                 => 'PWNED',
-		];
+	public function testToggleIsRefusedForAThresholdWithNoGraph($function): void {
+		$this->thresholdRow(0, 7);
+		$this->dataSourceDisplayedOn(0);
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
 
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', [
-			['local_graph_id' => 6],
-		]);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 7);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
-			'data_template_id' => 2,
-			'data_source_name' => 'load_1min',
-		]);
+		$function(7);
 
-		CactiStubs::willAlwaysReturn('is_graph_allowed', false);
-
-		$return_url = null;
-
-		$this->assertFalse(save_thold($return_url), 'A new threshold on a forbidden graph must be rejected.');
-		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a forbidden graph.');
+		$this->assertSame(0, $this->enableFlagUpdates());
 	}
 
 	/**
-	 * Editing a threshold the caller owns must not let them re-bind it to a
-	 * data source that lives only on graphs they cannot access.
+	 * A threshold with no graph on its row is checked against the graph that
+	 * displays its data source.
+	 *
+	 * @dataProvider toggleActions
+	 *
+	 * @param string $function
 	 *
 	 * @return void
 	 */
-	public function testExistingThresholdCannotRebindAForbiddenDataSource(): void {
-		// The caller owns threshold id=1 on graph 2 (allowed), but points it at
-		// a data source (rrd 18) that lives on graph 6 (forbidden).
-		CactiStubs::$allowedGraphs = [2];
+	public function testToggleChecksTheDataSourceGraphWhenTheRowHasNone($function): void {
+		$this->thresholdRow(0, 7);
+		$this->dataSourceDisplayedOn(9);
 
-		CactiStubs::$requestVars = [
-			'id'                   => '1',
+		CactiStubs::$allowedGraphs = [9];
+		$function(7);
+		$this->assertSame(1, $this->enableFlagUpdates(), 'A permitted data source graph allows the action.');
+
+		CactiStubs::$allowedGraphs = [2];
+		$function(7);
+		$this->assertSame(1, $this->enableFlagUpdates(), 'A forbidden data source graph must not allow it.');
+	}
+
+	/**
+	 * An unknown threshold id has no graph to check.
+	 *
+	 * @return void
+	 */
+	public function testToggleIsRefusedForAnUnknownThreshold(): void {
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+
+		thold_threshold_enable(99);
+
+		$this->assertSame(0, $this->enableFlagUpdates());
+	}
+
+	/**
+	 * Acknowledgment actions apply the same check to a threshold with no graph.
+	 *
+	 * @dataProvider acknowledgeActions
+	 *
+	 * @param string $function
+	 *
+	 * @return void
+	 */
+	public function testAcknowledgeIsRefusedForAThresholdWithNoGraph($function): void {
+		$this->thresholdRow(0, 0);
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+
+		$function(7);
+
+		$this->assertSame(0, $this->acknowledgmentUpdates());
+	}
+
+	/**
+	 * @return array<string, array{0: mixed}>
+	 */
+	public static function emptyGraphIds(): array {
+		return [
+			'zero'         => [0],
+			'null'         => [null],
+			'empty string' => [''],
+			'false'        => [false],
+		];
+	}
+
+	/**
+	 * An empty graph id is not permitted, whatever the framework answers.
+	 *
+	 * @dataProvider emptyGraphIds
+	 *
+	 * @param mixed $graph_id
+	 *
+	 * @return void
+	 */
+	public function testAnEmptyGraphIdIsNotPermitted($graph_id): void {
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+
+		$this->assertFalse(is_thold_allowed_graph($graph_id));
+		$this->assertSame([], CactiStubs::callsTo('is_graph_allowed'));
+	}
+
+	/**
+	 * Request values of the threshold edit form, with the given overrides.
+	 *
+	 * @param array<string, string> $overrides
+	 *
+	 * @return void
+	 */
+	private function saveRequest(array $overrides = []) {
+		CactiStubs::$requestVars = $overrides + [
+			'id'                   => '0',
 			'host_id'              => '1',
 			'local_data_id'        => '7',
 			'local_graph_id'       => '2',
@@ -180,26 +295,73 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 			'thold_type'           => '0',
 			'thold_hi'             => '1',
 			'thold_low'            => '',
-			'name'                 => 'rebind',
+			'name'                 => 'threshold',
 		];
+	}
 
-		// is_thold_allowed(1) resolves the stored graph (2, allowed).
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_graph_id', 2);
-		// The forbidden data source lives only on graph 6.
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', [
-			['local_graph_id' => 6],
-		]);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 7);
+	/**
+	 * The lookups save_thold() makes about the chosen data source.
+	 *
+	 * @param int            $local_data_id The data source's local data id.
+	 * @param array<int,int> $owner_graphs  The graphs that display it.
+	 *
+	 * @return void
+	 */
+	private function dataSourceOnGraphs($local_data_id, array $owner_graphs) {
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', array_map(function ($graph_id) {
+			return ['local_graph_id' => $graph_id];
+		}, $owner_graphs));
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', $local_data_id);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
 			'data_template_id' => 2,
 			'data_source_name' => 'load_1min',
 		]);
+	}
 
+	/**
+	 * Run save_thold() and assert that it refused without writing.
+	 *
+	 * @param string $reason
+	 *
+	 * @return void
+	 */
+	private function assertSaveRefused($reason) {
 		$return_url = null;
 
-		$this->assertFalse(save_thold($return_url), 'Re-binding to a forbidden data source must be rejected.');
-		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written when the data source is forbidden.');
+		$this->assertFalse(save_thold($return_url), $reason);
+		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written when the save is refused.');
+	}
+
+	/**
+	 * A new threshold on a graph the user may not view is refused before
+	 * anything is written.
+	 *
+	 * @return void
+	 */
+	public function testNewThresholdOnAForbiddenGraphIsRefused(): void {
+		$this->saveRequest(['host_id' => '2', 'local_graph_id' => '6', 'thold_hi' => '90', 'thold_low' => '10']);
+		$this->dataSourceOnGraphs(7, [6]);
+		CactiStubs::willAlwaysReturn('is_graph_allowed', false);
+
+		$this->assertSaveRefused('A new threshold on a forbidden graph must be rejected.');
+	}
+
+	/**
+	 * A threshold on a permitted graph is refused when the chosen data source is
+	 * displayed only on graphs the user may not view.
+	 *
+	 * @return void
+	 */
+	public function testExistingThresholdCannotRebindAForbiddenDataSource(): void {
+		// The threshold is on graph 2 (allowed); the chosen data source lives
+		// on graph 6 only (forbidden).
+		CactiStubs::$allowedGraphs = [2];
+		$this->saveRequest(['id' => '1']);
+		$this->thresholdRow(2);
+		$this->dataSourceOnGraphs(7, [6]);
+
+		$this->assertSaveRefused('Re-binding to a forbidden data source must be rejected.');
 	}
 
 	/**
@@ -213,30 +375,16 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		// Allowed to create on graph 2; the data source (local_data_id 2) lives
 		// on device 1, while the request carries host_id = 2.
 		CactiStubs::$allowedGraphs = [2];
-
-		CactiStubs::$requestVars = [
-			'id'                   => '0',
+		$this->saveRequest([
 			'host_id'              => '2',
 			'my_host_id'           => '2',
 			'local_data_id'        => '2',
-			'local_graph_id'       => '2',
 			'data_template_rrd_id' => '11',
-			'thold_type'           => '0',
 			'thold_hi'             => '90',
 			'thold_low'            => '10',
-			'name'                 => 'mismatched device',
-		];
-
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', [
-			['local_graph_id' => 2],
 		]);
+		$this->dataSourceOnGraphs(2, [2]);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_local', 1);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 2);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
-			'data_template_id' => 2,
-			'data_source_name' => 'load_1min',
-		]);
 
 		$return_url = null;
 
@@ -250,82 +398,251 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
-	 * An existing threshold is authorized by the graph it actually belongs to,
-	 * not by a graph id supplied in the request. Posting a forbidden
-	 * threshold's id with a graph the caller is allowed to see must not let
-	 * the caller edit (or re-home) that threshold.
+	 * A new threshold saved with no graph in the request (the first save from
+	 * the threshold wizard) is checked against the graph of its data source.
 	 *
 	 * @return void
 	 */
-	public function testExistingThresholdIsAuthorizedByItsStoredGraph(): void {
-		// The caller may see graph 2 but not graph 6; the target threshold id=2
-		// is stored on graph 6.
+	public function testNewThresholdWithNoRequestedGraphIsSavedForAPermittedDataSource(): void {
 		CactiStubs::$allowedGraphs = [2];
-
-		CactiStubs::$requestVars = [
-			'id'                   => '2',
-			'host_id'              => '1',
-			'local_data_id'        => '2',
-			'local_graph_id'       => '2',
-			'data_template_rrd_id' => '11',
-			'thold_type'           => '0',
-			'thold_hi'             => '1',
-			'thold_low'            => '',
-			'name'                 => 'HIJACKED',
-		];
-
-		// is_thold_allowed($id) resolves the threshold's real graph (6).
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_graph_id', 6);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 2);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
-			'data_template_id' => 2,
-			'data_source_name' => 'load_1min',
+		$this->saveRequest(['local_graph_id' => '0']);
+		$this->dataSourceOnGraphs(7, [2]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_local', 1);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT DISTINCT local_graph_id, graph_template_id', [
+			'local_graph_id'    => 2,
+			'graph_template_id' => 5,
 		]);
 
 		$return_url = null;
 
-		$this->assertFalse(save_thold($return_url), 'A threshold on a forbidden graph must not be writable.');
-		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a forbidden threshold.');
+		$this->assertSame(1, save_thold($return_url));
+		$this->assertCount(1, CactiStubs::callsTo('sql_save'));
 	}
 
 	/**
-	 * A new threshold may not bind a data source that lives only on graphs the
-	 * caller cannot access, even when the posted local_graph_id is allowed.
+	 * An existing threshold is checked against the graph stored on its row; the
+	 * graph in the request is not used for that check.
+	 *
+	 * @return void
+	 */
+	public function testExistingThresholdIsCheckedAgainstItsStoredGraph(): void {
+		// The caller may see graph 2 but not graph 6; threshold 2 is stored on
+		// graph 6.
+		CactiStubs::$allowedGraphs = [2];
+		$this->saveRequest(['id' => '2', 'local_data_id' => '2', 'data_template_rrd_id' => '11']);
+		$this->thresholdRow(6);
+		$this->dataSourceOnGraphs(2, [2]);
+
+		$this->assertSaveRefused('A threshold on a forbidden graph must not be writable.');
+	}
+
+	/**
+	 * A stored row with no graph and no data source graph has nothing to check,
+	 * so saving it is refused.
+	 *
+	 * @return void
+	 */
+	public function testExistingThresholdWithNoGraphIsRefused(): void {
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+		$this->saveRequest(['id' => '3']);
+		$this->thresholdRow(0, 0);
+		$this->dataSourceOnGraphs(7, [2]);
+
+		$this->assertSaveRefused('A stored threshold with no graph must not be writable.');
+	}
+
+	/**
+	 * A new threshold is refused when its data source is displayed only on
+	 * graphs the user may not view, even if the requested graph is permitted.
 	 *
 	 * @return void
 	 */
 	public function testNewThresholdCannotBindAForbiddenDataSource(): void {
-		// Allowed to see graph 2, but the chosen data source (rrd 18) lives on
-		// graph 6 only.
+		CactiStubs::$allowedGraphs = [2];
+		$this->saveRequest();
+		$this->dataSourceOnGraphs(7, [6]);
+
+		$this->assertSaveRefused('A new threshold on a forbidden data source must be rejected.');
+	}
+
+	/**
+	 * What the edit form checks for a threshold, as thold_edit() builds it.
+	 *
+	 * @param array<string, int> $overrides
+	 *
+	 * @return array<string, int>
+	 */
+	private function editFormThreshold(array $overrides = []): array {
+		return $overrides + [
+			'id'                   => 0,
+			'local_data_id'        => 7,
+			'local_graph_id'       => 2,
+			'data_template_rrd_id' => 18,
+		];
+	}
+
+	/**
+	 * The data source item is displayed on graph 2 and on no other.
+	 *
+	 * @return void
+	 */
+	private function dataSourceItemIsOnGraph2() {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', function () {
+			$calls = CactiStubs::callsTo('db_fetch_cell_prepared');
+
+			return (int) end($calls)['params'][1] === 2 ? 1 : 0;
+		});
+	}
+
+	/**
+	 * Discard programmed answers and let the framework allow any graph, with no
+	 * graph displaying the data source.
+	 *
+	 * @return void
+	 */
+	private function resetWithNoDataSourceGraph() {
+		CactiStubs::reset();
+		CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+		$this->dataSourceDisplayedOn(0);
+	}
+
+	/**
+	 * Opening the form for a new threshold is allowed on a permitted graph the
+	 * data source is displayed on.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdIsAllowedOnAPermittedGraph(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->dataSourceItemIsOnGraph2();
+
+		$this->assertTrue(thold_edit_allowed($this->editFormThreshold()));
+	}
+
+	/**
+	 * Opening the form for a new threshold is refused on a graph the user may
+	 * not view.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdIsRefusedOnAForbiddenGraph(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->dataSourceItemIsOnGraph2();
+
+		$this->assertFalse(thold_edit_allowed($this->editFormThreshold(['local_graph_id' => 6])));
+	}
+
+	/**
+	 * Opening the form for a new threshold is refused when the chosen data
+	 * source is not displayed on the permitted graph.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdIsRefusedForADataSourceOffTheGraph(): void {
+		CactiStubs::$allowedGraphs = [2, 6];
+		$this->dataSourceItemIsOnGraph2();
+
+		$this->assertFalse(thold_edit_allowed($this->editFormThreshold(['local_graph_id' => 6])));
+	}
+
+	/**
+	 * With no graph in the request, the form uses the data source's graph.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForANewThresholdUsesTheDataSourceGraphWhenNoneIsGiven(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->dataSourceItemIsOnGraph2();
+		$this->dataSourceDisplayedOn(2);
+
+		$this->assertTrue(thold_edit_allowed($this->editFormThreshold(['local_graph_id' => 0])));
+
+		$this->resetWithNoDataSourceGraph();
+
+		$this->assertFalse(thold_edit_allowed($this->editFormThreshold(['local_graph_id' => 0, 'local_data_id' => 0])),
+			'No graph for the request means nothing to check.');
+	}
+
+	/**
+	 * An existing threshold is checked against its own graph.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForAnExistingThresholdIsCheckedAgainstItsOwnGraph(): void {
 		CactiStubs::$allowedGraphs = [2];
 
-		CactiStubs::$requestVars = [
-			'id'                   => '0',
-			'host_id'              => '1',
-			'local_data_id'        => '7',
-			'local_graph_id'       => '2',
-			'data_template_rrd_id' => '18',
-			'thold_type'           => '0',
-			'thold_hi'             => '1',
-			'thold_low'            => '',
-			'name'                 => 'XSRC',
-		];
+		$this->assertTrue(thold_edit_allowed($this->editFormThreshold(['id' => 5])));
+		$this->assertFalse(thold_edit_allowed($this->editFormThreshold(['id' => 5, 'local_graph_id' => 6])));
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'),
+			'An existing threshold is not matched to a data source again.');
+	}
 
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM graph_templates_item', [
-			['local_graph_id' => 6],
-		]);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 7);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
-			'data_template_id' => 2,
-			'data_source_name' => 'load_1min',
-		]);
+	/**
+	 * An existing threshold with no stored graph is checked against its data
+	 * source's graph, and refused when there is none.
+	 *
+	 * @return void
+	 */
+	public function testEditFormForAnExistingThresholdWithNoGraphUsesTheDataSourceGraph(): void {
+		CactiStubs::$allowedGraphs = [9];
+		$this->dataSourceDisplayedOn(9);
 
-		$return_url = null;
+		$this->assertTrue(thold_edit_allowed($this->editFormThreshold(['id' => 5, 'local_graph_id' => 0])));
 
-		$this->assertFalse(save_thold($return_url), 'A new threshold on a forbidden data source must be rejected.');
-		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a forbidden data source.');
+		$this->resetWithNoDataSourceGraph();
+
+		$this->assertFalse(thold_edit_allowed($this->editFormThreshold(['id' => 5, 'local_graph_id' => 0])));
+	}
+
+	/**
+	 * Run the single-graph "create from template" action for a graph.
+	 *
+	 * @param int $local_graph_id
+	 *
+	 * @return void
+	 */
+	private function addFromTemplateForGraph($local_graph_id) {
+		CactiStubs::$requestVars = ['host_id' => '1', 'local_graph_id' => (string) $local_graph_id, 'thold_template_id' => '3'];
+
+		// The action ends with a redirect; keep its header call out of the
+		// test output.
+		ob_start();
+		thold_add_graphs_action_execute();
+		ob_end_clean();
+	}
+
+	/**
+	 * Creating thresholds from a template for one graph is refused for a graph
+	 * the user may not view.
+	 *
+	 * @return void
+	 */
+	public function testSingleGraphTemplateAddIsRefusedForAForbiddenGraph(): void {
+		CactiStubs::$allowedGraphs = [2];
+
+		$this->addFromTemplateForGraph(6);
+
+		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a graph the user may not view.');
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'), 'The graph is checked before the template is read.');
+		$this->assertSame(['Permission Denied'], array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0));
+	}
+
+	/**
+	 * The same action goes on to read the template for a graph the user may
+	 * view.
+	 *
+	 * @return void
+	 */
+	public function testSingleGraphTemplateAddProceedsForAPermittedGraph(): void {
+		CactiStubs::$allowedGraphs = [2];
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $this->thresholdTemplate());
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.*', ['data_template_id' => 2, 'local_data_id' => 7]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM data_local', ['data_template_id' => 2, 'host_id' => 1]);
+
+		$this->addFromTemplateForGraph(2);
+
+		$this->assertNotSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
+		$this->assertNotContains('Permission Denied', array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0));
 	}
 
 	/**
@@ -385,6 +702,20 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
+	 * A logged in user who may view graph 2 only, with the template lookups
+	 * for the given graphs.
+	 *
+	 * @param array<int, int> $graph_hosts Device id keyed by local graph id.
+	 *
+	 * @return void
+	 */
+	private function loggedInUserWhoMayViewGraph2(array $graph_hosts): void {
+		$_SESSION['sess_user_id']  = 4;
+		CactiStubs::$allowedGraphs = [2];
+		$this->graphsForTemplateCreation($graph_hosts);
+	}
+
+	/**
 	 * Program autocreate()'s own lookups for one device: a mapped threshold
 	 * template and the data sources it matches.
 	 *
@@ -417,9 +748,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testTemplateCreateIsRefusedForAGraphTheUserMayNotView(): void {
-		$_SESSION['sess_user_id']  = 4;
-		CactiStubs::$allowedGraphs = [2];
-		$this->graphsForTemplateCreation([6 => 2]);
+		$this->loggedInUserWhoMayViewGraph2([6 => 2]);
 
 		$message = '';
 
@@ -435,9 +764,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testTemplateCreateSucceedsForAGraphTheUserMayView(): void {
-		$_SESSION['sess_user_id']  = 4;
-		CactiStubs::$allowedGraphs = [2];
-		$this->graphsForTemplateCreation([2 => 1]);
+		$this->loggedInUserWhoMayViewGraph2([2 => 1]);
 
 		$message = '';
 
@@ -453,9 +780,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testAutocreateCreatesNothingForADeviceTheUserMayNotView(): void {
-		$_SESSION['sess_user_id']  = 4;
-		CactiStubs::$allowedGraphs = [2];
-		$this->graphsForTemplateCreation([6 => 2]);
+		$this->loggedInUserWhoMayViewGraph2([6 => 2]);
 		$this->deviceWithMappedTemplate([
 			['id' => 18, 'local_graph_id' => 6, 'local_data_id' => 7],
 		]);
@@ -470,9 +795,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testAutocreateStillCreatesForADeviceTheUserMayView(): void {
-		$_SESSION['sess_user_id']  = 4;
-		CactiStubs::$allowedGraphs = [2];
-		$this->graphsForTemplateCreation([2 => 1]);
+		$this->loggedInUserWhoMayViewGraph2([2 => 1]);
 		$this->deviceWithMappedTemplate([
 			['id' => 11, 'local_graph_id' => 2, 'local_data_id' => 2],
 		]);
@@ -488,9 +811,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	public function testAutocreateCreatesOnlyForTheGraphsTheUserMayView(): void {
-		$_SESSION['sess_user_id']  = 4;
-		CactiStubs::$allowedGraphs = [2];
-		$this->graphsForTemplateCreation([2 => 1, 6 => 1, 8 => 1]);
+		$this->loggedInUserWhoMayViewGraph2([2 => 1, 6 => 1, 8 => 1]);
 		$this->deviceWithMappedTemplate([
 			['id' => 18, 'local_graph_id' => 6, 'local_data_id' => 7],
 			['id' => 11, 'local_graph_id' => 2, 'local_data_id' => 2],

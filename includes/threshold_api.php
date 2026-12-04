@@ -357,18 +357,14 @@ function save_thold(&$return_url = null) {
 			[$data_template_rrd_id]);
 	}
 
-	// Authorize the write against the threshold's real owning graph and data
-	// source, never a graph id supplied only in this request. Two checks:
+	// Graph permission checks before anything is written:
 	//
-	//   1. An existing threshold is authorized by its stored row, so posting a
-	//      forbidden threshold's id alongside a graph the caller happens to be
-	//      allowed to see cannot edit (or re-home) it.
-	//   2. The chosen data source must live on a graph the caller may access,
-	//      and any posted local_graph_id must be one the data source actually
-	//      belongs to. This blocks binding (or re-binding) a threshold to a
-	//      data source or graph outside the caller's permissions, for both new
-	//      and existing thresholds. It fails closed when the data source
-	//      resolves to no graph.
+	//   1. An existing threshold is checked against the graph stored on its row
+	//      (or, when the row has none, the graph of its data source), not the
+	//      graph in the request.
+	//   2. The chosen data source must be on a graph the user may view, and a
+	//      graph in the request must be one that data source is on. This applies
+	//      to new and existing thresholds. A data source on no graph is refused.
 	$posted_id = isset_request_var('id') ? get_filter_request_var('id') : 0;
 
 	if ($posted_id > 0 && !is_thold_allowed($posted_id)) {
