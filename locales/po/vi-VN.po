@@ -1436,6 +1436,10 @@ msgstr "Không có Mẫu Ngưỡng nào được liên kết với Mẫu của T
 msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
 msgstr "Không có ngưỡng (s) được tạo. Chúng hoặc đã tồn tại hoặc không tìm thấy kết hợp phù hợp."
 
+#: includes/templates.php includes/threshold_api.php includes/webapi.php
+msgid "Permission Denied"
+msgstr "Quyền bị từ chối"
+
 #: includes/templates.php includes/threshold_api.php
 #, php-format
 msgid "Created Threshold: %s"
@@ -1510,10 +1514,6 @@ msgstr "Tạo đồ thị không thành công cho Mẫu ngưỡng"
 #: includes/threshold_api.php
 msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr "Ngưỡng được Tự động xử lý do ánh xạ Mẫu thiết bị"
-
-#: includes/threshold_api.php
-msgid "Permission Denied"
-msgstr "Quyền bị từ chối"
 
 #: includes/threshold_api.php
 msgid "Record Updated"
@@ -2635,6 +2635,12 @@ msgstr "Không có ngưỡng"
 #: thold.php
 msgid "Threshold Deleted, can not Edit!"
 msgstr "Ngưỡng đã bị xóa, không thể chỉnh sửa!"
+
+#: thold.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You are not authorized to access this Threshold."
+msgstr "Bạn không được phép sửa đổi một hoặc nhiều Ngưỡng được chọn"
 
 #: thold.php
 msgid "Graph Data"
