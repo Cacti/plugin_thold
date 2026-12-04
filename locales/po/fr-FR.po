@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "N'a pas réussi à trouver l'élément de modèle graphique lié'%d' sur le seuil'%d'"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "Message d'alerte de seuil"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "Type de seuil inconnu !"
 
