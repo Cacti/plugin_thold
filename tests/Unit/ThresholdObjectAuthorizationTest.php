@@ -114,4 +114,37 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		$this->assertSame(1, $this->enableFlagUpdates(),
 			'A permitted threshold must be updated.');
 	}
+	/**
+	 * The edit form posts local_graph_id for a new threshold; creating one on a
+	 * graph the user cannot access must be refused before it is written.
+	 *
+	 * @return void
+	 */
+	public function testNewThresholdOnAForbiddenGraphIsRefused(): void {
+		CactiStubs::$requestVars = [
+			'id'                   => '0',
+			'host_id'              => '2',
+			'local_data_id'        => '7',
+			'local_graph_id'       => '6',
+			'data_template_rrd_id' => '18',
+			'thold_type'           => '0',
+			'thold_hi'             => '90',
+			'thold_low'            => '10',
+			'name'                 => 'PWNED',
+		];
+
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT local_data_id', 7);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT data_source_name', 'load_1min');
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT data_template_id, data_source_name', [
+			'data_template_id' => 2,
+			'data_source_name' => 'load_1min',
+		]);
+
+		CactiStubs::willAlwaysReturn('is_graph_allowed', false);
+
+		$return_url = null;
+
+		$this->assertFalse(save_thold($return_url), 'A new threshold on a forbidden graph must be rejected.');
+		$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a forbidden graph.');
+	}
 }

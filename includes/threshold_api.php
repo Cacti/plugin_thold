@@ -634,7 +634,7 @@ function save_thold(&$return_url = null) {
 		$save['graph_template_id'] = $grapharr['graph_template_id'];
 	}
 
-	if ($save['id'] > 0 && $save['local_graph_id'] > 0 && !is_thold_allowed_graph($save['local_graph_id'])) {
+	if ($save['local_graph_id'] > 0 && !is_thold_allowed_graph($save['local_graph_id'])) {
 		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
 
 		return false;
