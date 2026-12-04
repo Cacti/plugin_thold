@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-02 23:13-0500\n"
+"POT-Creation-Date: 2026-12-03 20:44-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Arabic (Saudi Arabia) <https://translate.cacti.net/projects/cacti/thold/ar_SA/>\n"
@@ -220,6 +220,12 @@ msgstr "تنبيه"
 msgid "Ok"
 msgstr "أوك"
 
+#: includes/arrays.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Recovering"
+msgid "Recovered"
+msgstr "يستردّ"
+
 #: includes/arrays.php
 msgid "Emergency"
 msgstr "الطوارئ"
@@ -285,7 +291,7 @@ msgstr "شهريًا"
 msgid "%d Minute"
 msgstr "%d دقيقة"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d دقيقة (دقائق)"
@@ -295,7 +301,7 @@ msgstr "%d دقيقة (دقائق)"
 msgid "%d Hour"
 msgstr "%d ساعة"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 #, php-format
 msgid "%d Hours"
 msgstr "%d د ساعات"
@@ -549,6 +555,23 @@ msgstr "مقايضه:"
 #: includes/functions.php
 msgid "Pages:"
 msgstr "الصفحات:"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "%d Hour"
+msgid "1 Hour"
+msgstr "%d ساعة"
+
+#: includes/functions.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d ثواني"
+
+#: includes/functions.php
+#, fuzzy
+#| msgid "< 1 Minute"
+msgid "1 Minute"
+msgstr "1 دقيقة"
 
 #: includes/functions.php
 msgid "Only logging, maint device"
@@ -1059,6 +1082,12 @@ msgstr "الجميع"
 msgid "Breached or Triggered"
 msgstr "تم اختراقه أو تشغيله"
 
+#: includes/settings.php thold.php thold_graph.php
+#, fuzzy
+#| msgid "Breached or Triggered"
+msgid "Breached, Triggered or Recovered"
+msgstr "تم اختراقه أو تشغيله"
+
 #: includes/settings.php notify_lists.php thold.php thold_graph.php
 msgid "Breached"
 msgstr "تم تجاوزها"
@@ -1071,6 +1100,16 @@ msgstr "تم الإطلاق"
 #: thold_templates.php
 msgid "Enabled"
 msgstr "مفعل"
+
+#: includes/settings.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Recent Time"
+msgstr "وقت الفعالية"
+
+#: includes/settings.php
+msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
+msgstr ""
 
 #: includes/settings.php
 msgid "Empty ifHighSpeed Default"
@@ -3200,6 +3239,10 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "سيتم إعادة تشغيل العتبة لإنشاء التنبيهات."
 
 #: thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: thold_graph.php
 msgid "Threshold Status"
 msgstr "حالة العتبة"
 
@@ -3262,6 +3305,16 @@ msgstr "تاريخ أك"
 #: thold_graph.php
 msgid "No name set"
 msgstr "لم يتم تعيين اسم"
+
+#: thold_graph.php
+#, fuzzy, php-format
+#| msgid "Created graph: %s"
+msgid "Last Breach: %s"
+msgstr "تم إنشاء الرسم البياني: %s"
+
+#: thold_graph.php
+msgid "No breach logged"
+msgstr ""
 
 #: thold_graph.php
 msgid "Hover over icons for help"
@@ -3641,11 +3694,6 @@ msgstr "%d دقيقة و %d ثواني"
 #, php-format
 msgid "%d Seconds (Average)"
 msgstr "%d ثانية (متوسط)"
-
-#: thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d ثواني"
 
 #: thold_templates.php
 msgid "DS Name"
