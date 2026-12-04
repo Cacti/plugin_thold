@@ -418,11 +418,13 @@ function save_thold(&$return_url = null) {
 				[$thold_per_enabled, get_request_var('id')]);
 		}
 
+		// Another threshold may watch the same data source, so an edited threshold is found by its id
 		$data = db_fetch_row_prepared('SELECT id, thold_template_id
 			FROM thold_data
 			WHERE local_data_id = ?
-			AND data_template_rrd_id = ?',
-			[$local_data_id, $data_template_rrd_id]);
+			AND data_template_rrd_id = ?' . ($posted_id > 0 ? '
+			AND id = ?' : ''),
+			$posted_id > 0 ? [$local_data_id, $data_template_rrd_id, $posted_id] : [$local_data_id, $data_template_rrd_id]);
 
 		thold_template_update_threshold($data['id'], $data['thold_template_id']);
 
@@ -772,6 +774,10 @@ function save_thold(&$return_url = null) {
 		set_request_var('id', $id);
 	} else {
 		set_request_var('id', '0');
+
+		thold_raise_message(__('The Threshold could not be saved', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
 	}
 
 	if ($save['id'] == 0) {

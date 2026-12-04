@@ -151,7 +151,7 @@ function thold_log($save) {
 			[$dt]);
 
 		if ($save['type'] != 99) {
-			if ($save['status'] == 0) {
+			if ($save['status'] == ST_RESTORAL || $save['status'] == ST_NOTIFYRS) {
 				$desc = 'Threshold Restored  ID: ' . $save['threshold_id'];
 			} else {
 				$desc = 'Threshold Breached  ID: ' . $save['threshold_id'];
@@ -251,17 +251,21 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
 	}
 
 	$threshold_actions = [
-		'acknowledge_threshold' => 'Acknowledged',
-		'enabled_threshold'     => 'Enabled',
-		'disabled_threshold'    => 'Disabled',
-		'reapply_name'          => 'Reapply Suggested Name',
-		'auto_created'          => 'Auto-created',
-		'created'               => 'Created',
-		'deleted'               => 'Deleted'
+		'acknowledge_threshold'         => 'Acknowledged',
+		'suspend_acknowledge_threshold' => 'Acknowledgment Suspended',
+		'resume_acknowledge_threshold'  => 'Acknowledgment Resumed',
+		'enabled_threshold'             => 'Enabled',
+		'disabled_threshold'            => 'Disabled',
+		'reapply_name'                  => 'Reapply Suggested Name',
+		'auto_created'                  => 'Auto-created',
+		'created'                       => 'Created',
+		'deleted'                       => 'Deleted'
 	];
 
 	switch ($changed) {
 		case 'acknowledge_threshold':
+		case 'suspend_acknowledge_threshold':
+		case 'resume_acknowledge_threshold':
 		case 'enabled_threshold':
 		case 'disabled_threshold':
 		case 'reapply_name':
