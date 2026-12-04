@@ -1525,6 +1525,12 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "연결된 그래프 템플릿 항목 '%d'을(를) 임계값 '%d'에서 찾지 못했습니다"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "The Threshold could not be saved"
+msgstr "임계 값 경고 메시지"
+
+#: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
 msgstr "알 수 없는 임계값 유형!"
 
