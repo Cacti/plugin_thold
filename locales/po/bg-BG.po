@@ -107,8 +107,8 @@ msgstr "Нагоре"
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: includes/arrays.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php
+#: includes/arrays.php includes/display.php includes/settings.php
+#: notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Изключен"
 
@@ -120,7 +120,7 @@ msgstr "Не се наблюдава"
 msgid "Notify - Alert"
 msgstr "Уведомяване - Сигнал"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Alert"
 msgstr "Предупреждение"
 
@@ -136,7 +136,7 @@ msgstr "Alert-Предупредете"
 msgid "Notify - Warning"
 msgstr "Уведомяване - Предупреждение"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Warning"
 msgstr "Внимание"
 
@@ -204,23 +204,23 @@ msgstr "Предупреждение"
 msgid "Alert-Warn"
 msgstr "Alert-Предупредете"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php thold_graph.php
 msgid "Acknowledgment"
 msgstr "признание"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Сигнал за изходно ниво"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Notice"
 msgstr "Известие"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Ok"
 msgstr "Добре"
 
-#: includes/arrays.php thold.php thold_graph.php
+#: includes/arrays.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -572,6 +572,58 @@ msgstr "%d секунди"
 msgid "1 Minute"
 msgstr ""
 
+#: includes/display.php includes/notify.php thold_templates.php
+msgid "Default"
+msgstr "По подразбиране"
+
+#: includes/display.php notify_lists.php notify_queue.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "All"
+msgstr "Всички"
+
+#: includes/display.php notify_lists.php setup.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "None"
+msgstr "Няма"
+
+#: includes/display.php includes/settings.php
+msgid "Breached or Triggered"
+msgstr "Нарушен или задействан"
+
+#: includes/display.php includes/settings.php
+msgid "Breached, Triggered or Recovered"
+msgstr ""
+
+#: includes/display.php includes/settings.php notify_lists.php
+msgid "Breached"
+msgstr "нарушени"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php
+msgid "Triggered"
+msgstr "Задействан"
+
+#: includes/display.php includes/settings.php notify_lists.php thold.php
+#: thold_graph.php thold_templates.php
+msgid "Enabled"
+msgstr "Разрешен"
+
+#: includes/display.php
+msgid "Disabled at Template"
+msgstr "Деактивирано в шаблона"
+
+#: includes/display.php
+msgid "Disabled at Threshold"
+msgstr "Деактивиране на прага"
+
+#: includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ack Задължително"
+
+#: includes/display.php
+msgid "By Status"
+msgstr "По състояние"
+
 #: includes/display.php
 msgid "Graph Timespan"
 msgstr "Времеви обхват на графиката"
@@ -631,11 +683,6 @@ msgstr "Суаповете:"
 #: includes/logging.php
 msgid "Pages:"
 msgstr "Страници:"
-
-#: includes/notify.php notify_lists.php notify_queue.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Default"
-msgstr "По подразбиране"
 
 #: includes/notify.php
 msgid "Link to Graph in Cacti"
@@ -902,27 +949,6 @@ msgstr "Състояние на филтъра за управление по п
 #: includes/settings.php notify_lists.php thold.php
 msgid "Any"
 msgstr "Всеки"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached or Triggered"
-msgstr "Нарушен или задействан"
-
-#: includes/settings.php thold.php thold_graph.php
-msgid "Breached, Triggered or Recovered"
-msgstr ""
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Breached"
-msgstr "нарушени"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-msgid "Triggered"
-msgstr "Задействан"
-
-#: includes/settings.php notify_lists.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "Enabled"
-msgstr "Разрешен"
 
 #: includes/settings.php
 msgid "Recent Time"
@@ -1956,10 +1982,6 @@ msgstr "Търсене"
 msgid "Site"
 msgstr "Tочка на продажба"
 
-#: notify_lists.php setup.php thold.php thold_graph.php thold_templates.php
-msgid "None"
-msgstr "Няма"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Шаблон на устройство"
@@ -2033,11 +2055,6 @@ msgstr "Шаблон"
 #: notify_lists.php
 msgid "State"
 msgstr "Област"
-
-#: notify_lists.php notify_queue.php thold.php thold_graph.php
-#: thold_templates.php
-msgid "All"
-msgstr "Всички"
 
 #: notify_lists.php
 msgid "Warning Lists"
@@ -2531,22 +2548,6 @@ msgstr "Връщане към настройките по подразбиран
 #: thold.php thold_graph.php thold_templates.php
 msgid "Data Template"
 msgstr "Шаблон за данни"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Template"
-msgstr "Деактивирано в шаблона"
-
-#: thold.php thold_graph.php
-msgid "Disabled at Threshold"
-msgstr "Деактивиране на прага"
-
-#: thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ack Задължително"
-
-#: thold.php thold_graph.php
-msgid "By Status"
-msgstr "По състояние"
 
 #: thold.php thold_graph.php
 msgid "The current threshold status. Click a status pill to filter the list to that status."
