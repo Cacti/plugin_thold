@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 20:44-0500\n"
+"POT-Creation-Date: 2026-12-03 22:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Yoruba\n"
@@ -239,7 +239,7 @@ msgstr "Ìfitónilétí"
 msgid "Debug"
 msgstr "Wádìí Àṣìṣe"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 msgid "Never"
 msgstr "Kò ṣẹlẹ̀ rí"
 
@@ -288,7 +288,7 @@ msgstr "Gbogbo Oṣù"
 msgid "%d Minute"
 msgstr "Ìṣẹ́jú %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Ìṣẹ́jú %d"
@@ -298,7 +298,7 @@ msgstr "Ìṣẹ́jú %d"
 msgid "%d Hour"
 msgstr "Wákàtí %d"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php includes/display.php
 #, php-format
 msgid "%d Hours"
 msgstr "Wákàtí %d"
@@ -512,343 +512,169 @@ msgstr "> %d Àwọn Ẹ̀rọ ní Ibùdó kan"
 msgid "> %d %% of Devices in a Site"
 msgstr "> %d %% lára Àwọn Ẹ̀rọ ní Ibùdó kan"
 
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [TIP:%s]"
+msgstr "%% Ìyàtọ̀ [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [TIP:%s]"
+msgstr "Iye Gangan [TIP:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "%% Dev [AOT:%s]"
+msgstr "%% Ìyàtọ̀ [AOT:%s]"
+
+#: includes/baseline.php
+#, php-format
+msgid "Abs Val [AOT:%s]"
+msgstr "Iye Gangan [AOT:%s]"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
 msgid "< 1 Minute"
 msgstr "< 1 Ìṣẹ́jú"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Since Created"
 msgstr "Láti ìgbà tí a ti dá a"
 
-#: includes/functions.php includes/settings.php notify_lists.php thold.php
+#: includes/display.php includes/settings.php notify_lists.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Thresholds"
 msgstr "Àwọn Àlà"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "Log"
 msgstr "Àkọsílẹ̀"
 
-#: includes/functions.php includes/settings.php thold_graph.php
+#: includes/display.php includes/settings.php thold_graph.php
 msgid "Device Status"
 msgstr "Ipò Ẹ̀rọ"
 
-#: includes/functions.php
-msgid "Time:"
-msgstr "Àkókò:"
-
-#: includes/functions.php
-msgid "User:"
-msgstr "Olùṣàmúlò:"
-
-#: includes/functions.php
-msgid "System:"
-msgstr "Ètò:"
-
-#: includes/functions.php
-msgid "Swaps:"
-msgstr "Àwọn Swap:"
-
-#: includes/functions.php
-msgid "Pages:"
-msgstr "Àwọn Ojú-ewé:"
-
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Hour"
 msgstr ""
 
-#: includes/functions.php thold_templates.php
+#: includes/display.php thold_templates.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Ìṣẹ́jú-àáyá %d"
 
-#: includes/functions.php
+#: includes/display.php
 msgid "1 Minute"
 msgstr ""
 
-#: includes/functions.php
+#: includes/display.php
+msgid "Graph Timespan"
+msgstr "Àkókò Gírífù"
+
+#: includes/display.php
+msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
+msgstr "A ó ṣètò Àkókò Ìparí Gíráfù ní àsìkò ìṣẹ̀lẹ̀.  Àkókò Ìbẹ̀rẹ̀ Gíráfù yóò jẹ́ Àkókò Ìparí tí a yọ Àkókò Gígùn Gíráfù kúrò nínú rẹ̀."
+
+#: includes/display.php
+msgid "Acknowledgment Options"
+msgstr "Àwọn Àṣàyàn Ìjẹ́wọ́"
+
+#: includes/display.php
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgstr "Ìpele Ìjẹ́wọ́ mẹ́ta ló wà tí ó ń darí bí o ṣe gbọ́dọ̀ dáhùn sí ipò ìrékọjá Àlà. Àwọn ni:<br><br><ul><li><i>Kò Pọndandan</i> - Nígbà tí o bá yan àṣàyàn yìí, kò sí Ìjẹ́wọ́ tí a nílò fún ìrékọjá Àlà.</li><li><i>Ìfitónilétí Tó Ṣeé Dádúró</i> - Pẹ̀lú àṣàyàn yìí, nígbà tí o bá ti Jẹ́wọ́ tàbí Dádúró Àwọn Ìfitónilétí lórí Àlà náà, o kò ní gba àwọn ìfitónilétí mọ́ nígbà tí ó bá wà ní ìrékọjá. Lẹ́yìn náà, o lè Tún Àwọn Ìfitónilétí Bẹ̀rẹ̀ nígbà tí ó ṣì wà ní ìrékọjá.</li><li><i>Ìjẹ́wọ́ Títẹ̀síwájú</i> - Pẹ̀lú àṣàyàn yìí, kódà lẹ́yìn tí Àlà náà bá ti padà sí déédéé, o gbọ́dọ̀ Jẹ́wọ́ Àlà náà kí o sì pèsè Ìfiranṣẹ́ Olùṣiṣẹ́ àṣàyàn.</li></ul>"
+
+#: includes/display.php
+msgid "None Required"
+msgstr "Kò Nílò Kankan"
+
+#: includes/display.php
+msgid "Suspendible Notification"
+msgstr "Ìfitónilétí tí a Lè Dá Dúró Díẹ̀"
+
+#: includes/display.php
+msgid "Persistent Acknowledgment"
+msgstr "Ìjẹ́wọ́gbà Tó Wà Pẹ́"
+
+#: includes/display.php thold_templates.php
+msgid "Threshold CDEF"
+msgstr "CDEF Àlà"
+
+#: includes/display.php thold_templates.php
+msgid "Apply this CDEF before returning the data."
+msgstr "Lo CDEF yìí kí o tó dá dátà náà padà."
+
+#: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr "Ìkọsílẹ̀ nìkan, ẹ̀rọ ìtọ́jú"
 
-#: includes/functions.php notify_lists.php notify_queue.php thold.php
+#: includes/logging.php
+msgid "Time:"
+msgstr "Àkókò:"
+
+#: includes/logging.php
+msgid "User:"
+msgstr "Olùṣàmúlò:"
+
+#: includes/logging.php
+msgid "System:"
+msgstr "Ètò:"
+
+#: includes/logging.php
+msgid "Swaps:"
+msgstr "Àwọn Swap:"
+
+#: includes/logging.php
+msgid "Pages:"
+msgstr "Àwọn Ojú-ewé:"
+
+#: includes/notify.php notify_lists.php notify_queue.php thold.php
 #: thold_graph.php thold_templates.php
 msgid "Default"
 msgstr "Àìyípadà"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "Link to Graph in Cacti"
 msgstr "Ìjápọ̀ sí Gíráfù nínú Cacti"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ìtànijì kan ti jáde tí ó nílò àfiyèsí rẹ.<br><br><b>Ẹ̀rọ</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ìfiranṣẹ́</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Ìkìlọ̀ kan ti jáde tí ó nílò àfiyèsí rẹ.<br><br><b>Ẹ̀rọ</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Ìfiranṣẹ́</b>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
+#: includes/notify.php
 msgid "<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 msgstr "<html><body>Àlà kan ti padà sí ipò déédéé. <br><br><strong>Ẹ̀rọ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ìfiranṣẹ́</strong>: <SUBJECT><br><br><GRAPH></body></html>"
 
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [TIP:%s]"
-msgstr "%% Ìyàtọ̀ [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [TIP:%s]"
-msgstr "Iye Gangan [TIP:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "%% Dev [AOT:%s]"
-msgstr "%% Ìyàtọ̀ [AOT:%s]"
-
-#: includes/functions.php
-#, php-format
-msgid "Abs Val [AOT:%s]"
-msgstr "Iye Gangan [AOT:%s]"
-
-#: includes/functions.php
-msgid "The Device ID was not set while trying to create Graph and Threshold"
-msgstr "A kò ṣètò ID Ẹ̀rọ nígbà tí a ń gbìyànjú láti ṣẹ̀dá Gíráfù àti Àlà"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
-msgstr "A kò rí ID Àdàkọ Àlà nígbà tí a ń gbìyànjú láti ṣẹ̀dá Gíráfù àti Àlà"
-
-#: includes/functions.php
-msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
-msgstr "A kò ṣètò ID Àdàkọ Àlà nígbà tí a ń gbìyànjú láti ṣẹ̀dá Gíráfù àti Àlà"
-
-#: includes/functions.php
-msgid "The Graph Creation failed for Threshold Template"
-msgstr "Ìṣẹ̀dá Gíráfù kùnà fún Àdàkọ Àlà"
-
-#: includes/functions.php
-msgid "Threshold was Autocreated due to Device Template mapping"
-msgstr "A ṣẹ̀dá Àlà fúnra rẹ̀ nítorí ìsopọ̀ Àdàkọ Ẹ̀rọ"
-
-#: includes/functions.php
-msgid "Permission Denied"
-msgstr "A kọ Àṣẹ"
-
-#: includes/functions.php
-msgid "Record Updated"
-msgstr "Àkọsílẹ̀ Ti Di Tuntun"
-
-#: includes/functions.php
-#, php-format
-msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr "Kíkùnà láti rí Ohun Àdàkọ Gíráfù '%d' tí ó sopọ̀ lórí Àlà '%d'"
-
-#: includes/functions.php
-#, php-format
-msgid "Created Threshold: %s"
-msgstr "Àlà tí a ṣẹ̀dá: %s"
-
-#: includes/functions.php
-msgid "Unknown Threshold Type!"
-msgstr "Irú Àlà Àìmọ̀!"
-
-#: includes/functions.php
-msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
-msgstr "O gbọ́dọ̀ tọ́ka sí yálà 'Àlà Ìtànijí Gíga' tàbí 'Àlà Ìtànijí Kéré' tàbí méjèèjì!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìtanijí Gíga' kéré ju 'Àlà Ìtanijí Kékeré' lọ!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
-msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìkìlọ̀ Gíga' kéré ju 'Àlà Ìkìlọ̀ Kékeré' lọ!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
-msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìkìlọ̀ Gíga' tóbi ju 'Àlà Ìtanijí Gíga' lọ!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
-msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìtanijí Kékeré' tóbi ju 'Àlà Ìkìlọ̀ Kékeré' lọ!"
-
-#: includes/functions.php
-msgid "Time reference in the past must be set to positive integer value!"
-msgstr "Ìtọ́kasí àkókò ní ìṣẹ́lẹ̀ sẹ́yìn gbọ́dọ̀ jẹ́ nọ́ńbà odidi tó pọ̀ ju òdo lọ!"
-
-#: includes/functions.php
-msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
-msgstr "O gbọ́dọ̀ tọ́ka sí yálà 'Ìyàtọ̀ Ìpìlẹ̀ SÓKÈ' tàbí 'Ìyàtọ̀ Ìpìlẹ̀ SÍLẸ̀' tàbí méjèèjì!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
-msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìtanijí Gíga' kéré ju 'Àlà Ìtanijí Kékeré' lọ"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
-msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìtanijí gbọ́dọ̀ ju tàbí dọ́gba pẹ̀lú 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìtanijí gbọ́dọ̀ kéré sí tàbí dọ́gba pẹ̀lú Iye Ìṣẹ̀lẹ̀ tàbí dọ́gba pẹ̀lú 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
-msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìkìlọ̀ gbọ́dọ̀ ju tàbí dọ́gba pẹ̀lú 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
-msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìkìlọ̀ gbọ́dọ̀ kéré sí tàbí dọ́gba pẹ̀lú Iye Ìṣẹ̀lẹ̀ tàbí dọ́gba pẹ̀lú 1!"
-
-#: includes/functions.php
-msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
-msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìkìlọ̀ Kékeré' kéré ju 'Àlà Ìtanijí Kékeré' lọ!"
-
-#: includes/functions.php
-msgid "No Thresholds Templates associated with the Device's Template."
-msgstr "Kò sí Àwọn Àdàkọ Àlà tí ó ní ìbáṣepọ̀ pẹ̀lú Àdàkọ Ẹ̀rọ náà."
-
-#: includes/functions.php setup.php
-msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
-msgstr "Kò sí Àlà kankan tí a Dá.  Yálà wọ́n ti wà tẹ́lẹ̀, tàbí kò sí àwọn ìbáramu tó yẹ tí a rí."
-
-#: includes/functions.php
+#: includes/notify.php
 msgid "Mailer Error: No <b>TO</b> address set!!<br>If using the <i>Test Mail</i> link, please set the <b>Alert Email</b> setting."
 msgstr "Àṣìṣe Olùfiránṣẹ́: Kò sí àdírẹ́sì <b>TO</b> tí a ṣètò!!<br>Tí o bá ń lo ìjápọ̀ <i>Ímeèlì Ìdánwò</i>, jọ̀wọ́ ṣètò ètò <b>Ímeèlì Ìkìlọ̀</b>."
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Done"
 msgstr "Ti parí"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Pending"
 msgstr "Ní Ìdúró"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Tí Ó Ní Àṣìṣe"
 
-#: includes/functions.php includes/polling.php thold.php thold_graph.php
+#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
 msgid "N/A"
 msgstr "Kò Sí"
 
-#: includes/functions.php
+#: includes/notify_queue.php
 msgid "Success"
 msgstr "Àṣeyọrí"
-
-#: includes/functions.php thold_graph.php
-msgid "Acknowledge Threshold"
-msgstr "Jẹ́wọ́ Àlà"
-
-#: includes/functions.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti Jẹ́wọ́ Àlà wọ̀nyí."
-
-#: includes/functions.php thold.php
-msgid "Acknowledge Threshold(s)"
-msgstr "Jẹ́wọ́ Àwọn Àlà"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Cancel"
-msgstr "Fagilé"
-
-#: includes/functions.php notify_lists.php notify_queue.php setup.php thold.php
-#: thold_templates.php
-msgid "Continue"
-msgstr "Tẹ̀síwájú"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Template Not Found!"
-msgstr "A Kò Rí Àdàkọ Dátà Abẹ́ Àdàkọ Àlà!"
-
-#: includes/functions.php
-msgid "Threshold Template Subordinate Data Source Not Found!"
-msgstr "A Kò Rí Orísun Dátà Abẹ́ Àdàkọ Àlà!"
-
-#: includes/functions.php
-msgid "Threshold Template import columns do not match the database schema"
-msgstr "Àwọn òpó àgbéwọlé Àdàkọ Àlà kò bá ètò ibi ìpamọ́ dátà mu"
-
-#: includes/functions.php
-msgid "Imported"
-msgstr "Ti gbé wọlé"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s!"
-msgstr "Àdàkọ Àlà '%s' %s!"
-
-#: includes/functions.php
-msgid "Updated"
-msgstr "Ti ṣe ìmúdójúìwọ̀n"
-
-#: includes/functions.php thold_templates.php
-msgid "Import"
-msgstr "Kó Wọlé"
-
-#: includes/functions.php
-#, php-format
-msgid "Threshold Template '%s' %s Failed!"
-msgstr "Àdàkọ Àlà '%s' %s Kùnà!"
-
-#: includes/functions.php
-msgid "Update"
-msgstr "Ìmúdójúìwọ̀n"
-
-#: includes/functions.php
-msgid "Errors encountered while attempting to import Threshold Template data."
-msgstr "Àwọn àṣìṣe ṣẹlẹ̀ nígbà tí a ń gbìyànjú láti kó dátà Àdàkọ Àlà wọlé."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not found to be XML data."
-msgstr "A kò rí dátà àgbéwọlé Àdàkọ Àlà gẹ́gẹ́ bí dátà XML."
-
-#: includes/functions.php
-msgid "Threshold Template Import data was not correct while importing Threshold Template."
-msgstr "Dátà àgbéwọlé Àdàkọ Àlà kò tọ́ nígbà tí a ń gbé Àdàkọ Àlà wọlé."
-
-#: includes/functions.php
-msgid "Graph Timespan"
-msgstr "Àkókò Gírífù"
-
-#: includes/functions.php
-msgid "The Graph End time will be set at the time of triggering.  The Graph Start time will be the End Time minus the Graph Timespan."
-msgstr "A ó ṣètò Àkókò Ìparí Gíráfù ní àsìkò ìṣẹ̀lẹ̀.  Àkókò Ìbẹ̀rẹ̀ Gíráfù yóò jẹ́ Àkókò Ìparí tí a yọ Àkókò Gígùn Gíráfù kúrò nínú rẹ̀."
-
-#: includes/functions.php
-msgid "Acknowledgment Options"
-msgstr "Àwọn Àṣàyàn Ìjẹ́wọ́"
-
-#: includes/functions.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
-msgstr "Ìpele Ìjẹ́wọ́ mẹ́ta ló wà tí ó ń darí bí o ṣe gbọ́dọ̀ dáhùn sí ipò ìrékọjá Àlà. Àwọn ni:<br><br><ul><li><i>Kò Pọndandan</i> - Nígbà tí o bá yan àṣàyàn yìí, kò sí Ìjẹ́wọ́ tí a nílò fún ìrékọjá Àlà.</li><li><i>Ìfitónilétí Tó Ṣeé Dádúró</i> - Pẹ̀lú àṣàyàn yìí, nígbà tí o bá ti Jẹ́wọ́ tàbí Dádúró Àwọn Ìfitónilétí lórí Àlà náà, o kò ní gba àwọn ìfitónilétí mọ́ nígbà tí ó bá wà ní ìrékọjá. Lẹ́yìn náà, o lè Tún Àwọn Ìfitónilétí Bẹ̀rẹ̀ nígbà tí ó ṣì wà ní ìrékọjá.</li><li><i>Ìjẹ́wọ́ Títẹ̀síwájú</i> - Pẹ̀lú àṣàyàn yìí, kódà lẹ́yìn tí Àlà náà bá ti padà sí déédéé, o gbọ́dọ̀ Jẹ́wọ́ Àlà náà kí o sì pèsè Ìfiranṣẹ́ Olùṣiṣẹ́ àṣàyàn.</li></ul>"
-
-#: includes/functions.php
-msgid "None Required"
-msgstr "Kò Nílò Kankan"
-
-#: includes/functions.php
-msgid "Suspendible Notification"
-msgstr "Ìfitónilétí tí a Lè Dá Dúró Díẹ̀"
-
-#: includes/functions.php
-msgid "Persistent Acknowledgment"
-msgstr "Ìjẹ́wọ́gbà Tó Wà Pẹ́"
-
-#: includes/functions.php thold_templates.php
-msgid "Threshold CDEF"
-msgstr "CDEF Àlà"
-
-#: includes/functions.php thold_templates.php
-msgid "Apply this CDEF before returning the data."
-msgstr "Lo CDEF yìí kí o tó dá dátà náà padà."
 
 #: includes/polling.php
 msgid "SNMP not in use"
@@ -1574,6 +1400,180 @@ msgstr "Àlà kan ti padà sí ipò déédéé. <br><br><strong>Ẹ̀rọ</stron
 #: includes/tab.php
 msgid "Thold"
 msgstr "Thold"
+
+#: includes/templates.php
+msgid "No Thresholds Templates associated with the Device's Template."
+msgstr "Kò sí Àwọn Àdàkọ Àlà tí ó ní ìbáṣepọ̀ pẹ̀lú Àdàkọ Ẹ̀rọ náà."
+
+#: includes/templates.php setup.php
+msgid "No Threshold(s) Created.  Either they already exist, or no suitable matches found."
+msgstr "Kò sí Àlà kankan tí a Dá.  Yálà wọ́n ti wà tẹ́lẹ̀, tàbí kò sí àwọn ìbáramu tó yẹ tí a rí."
+
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "Created Threshold: %s"
+msgstr "Àlà tí a ṣẹ̀dá: %s"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Template Not Found!"
+msgstr "A Kò Rí Àdàkọ Dátà Abẹ́ Àdàkọ Àlà!"
+
+#: includes/templates.php
+msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr "A Kò Rí Orísun Dátà Abẹ́ Àdàkọ Àlà!"
+
+#: includes/templates.php
+msgid "Threshold Template import columns do not match the database schema"
+msgstr "Àwọn òpó àgbéwọlé Àdàkọ Àlà kò bá ètò ibi ìpamọ́ dátà mu"
+
+#: includes/templates.php
+msgid "Imported"
+msgstr "Ti gbé wọlé"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s!"
+msgstr "Àdàkọ Àlà '%s' %s!"
+
+#: includes/templates.php
+msgid "Updated"
+msgstr "Ti ṣe ìmúdójúìwọ̀n"
+
+#: includes/templates.php thold_templates.php
+msgid "Import"
+msgstr "Kó Wọlé"
+
+#: includes/templates.php
+#, php-format
+msgid "Threshold Template '%s' %s Failed!"
+msgstr "Àdàkọ Àlà '%s' %s Kùnà!"
+
+#: includes/templates.php
+msgid "Update"
+msgstr "Ìmúdójúìwọ̀n"
+
+#: includes/templates.php
+msgid "Errors encountered while attempting to import Threshold Template data."
+msgstr "Àwọn àṣìṣe ṣẹlẹ̀ nígbà tí a ń gbìyànjú láti kó dátà Àdàkọ Àlà wọlé."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not found to be XML data."
+msgstr "A kò rí dátà àgbéwọlé Àdàkọ Àlà gẹ́gẹ́ bí dátà XML."
+
+#: includes/templates.php
+msgid "Threshold Template Import data was not correct while importing Threshold Template."
+msgstr "Dátà àgbéwọlé Àdàkọ Àlà kò tọ́ nígbà tí a ń gbé Àdàkọ Àlà wọlé."
+
+#: includes/threshold_api.php
+msgid "The Device ID was not set while trying to create Graph and Threshold"
+msgstr "A kò ṣètò ID Ẹ̀rọ nígbà tí a ń gbìyànjú láti ṣẹ̀dá Gíráfù àti Àlà"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not found while trying to create Graph and Threshold"
+msgstr "A kò rí ID Àdàkọ Àlà nígbà tí a ń gbìyànjú láti ṣẹ̀dá Gíráfù àti Àlà"
+
+#: includes/threshold_api.php
+msgid "The Threshold Template ID was not set while trying to create Graph and Threshold"
+msgstr "A kò ṣètò ID Àdàkọ Àlà nígbà tí a ń gbìyànjú láti ṣẹ̀dá Gíráfù àti Àlà"
+
+#: includes/threshold_api.php
+msgid "The Graph Creation failed for Threshold Template"
+msgstr "Ìṣẹ̀dá Gíráfù kùnà fún Àdàkọ Àlà"
+
+#: includes/threshold_api.php
+msgid "Threshold was Autocreated due to Device Template mapping"
+msgstr "A ṣẹ̀dá Àlà fúnra rẹ̀ nítorí ìsopọ̀ Àdàkọ Ẹ̀rọ"
+
+#: includes/threshold_api.php
+msgid "Permission Denied"
+msgstr "A kọ Àṣẹ"
+
+#: includes/threshold_api.php
+msgid "Record Updated"
+msgstr "Àkọsílẹ̀ Ti Di Tuntun"
+
+#: includes/threshold_api.php
+#, php-format
+msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
+msgstr "Kíkùnà láti rí Ohun Àdàkọ Gíráfù '%d' tí ó sopọ̀ lórí Àlà '%d'"
+
+#: includes/threshold_api.php
+msgid "Unknown Threshold Type!"
+msgstr "Irú Àlà Àìmọ̀!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'High Alert Threshold' or 'Low Alert Threshold' or both!"
+msgstr "O gbọ́dọ̀ tọ́ka sí yálà 'Àlà Ìtànijí Gíga' tàbí 'Àlà Ìtànijí Kéré' tàbí méjèèjì!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìtanijí Gíga' kéré ju 'Àlà Ìtanijí Kékeré' lọ!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' smaller than the 'Low Warning Threshold'!"
+msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìkìlọ̀ Gíga' kéré ju 'Àlà Ìkìlọ̀ Kékeré' lọ!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Warning Threshold' larger than the 'High Alert Threshold'!"
+msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìkìlọ̀ Gíga' tóbi ju 'Àlà Ìtanijí Gíga' lọ!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Alert Threshold' larger than the 'Low Warning Threshold'!"
+msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìtanijí Kékeré' tóbi ju 'Àlà Ìkìlọ̀ Kékeré' lọ!"
+
+#: includes/threshold_api.php
+msgid "Time reference in the past must be set to positive integer value!"
+msgstr "Ìtọ́kasí àkókò ní ìṣẹ́lẹ̀ sẹ́yìn gbọ́dọ̀ jẹ́ nọ́ńbà odidi tó pọ̀ ju òdo lọ!"
+
+#: includes/threshold_api.php
+msgid "You must specify either 'Baseline Deviation UP' or 'Baseline Deviation DOWN' or both!"
+msgstr "O gbọ́dọ̀ tọ́ka sí yálà 'Ìyàtọ̀ Ìpìlẹ̀ SÓKÈ' tàbí 'Ìyàtọ̀ Ìpìlẹ̀ SÍLẸ̀' tàbí méjèèjì!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'High Alert Threshold' smaller than the 'Low Alert Threshold'"
+msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìtanijí Gíga' kéré ju 'Àlà Ìtanijí Kékeré' lọ"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be greater or eval to 1!"
+msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìtanijí gbọ́dọ̀ ju tàbí dọ́gba pẹ̀lú 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Alert Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìtanijí gbọ́dọ̀ kéré sí tàbí dọ́gba pẹ̀lú Iye Ìṣẹ̀lẹ̀ tàbí dọ́gba pẹ̀lú 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be greater or eval to 1!"
+msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìkìlọ̀ gbọ́dọ̀ ju tàbí dọ́gba pẹ̀lú 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: The Warning Trigger Count must be less than or equal to the Trigger Count or eval to 1!"
+msgstr "Àlà tí kò ṣeé ṣe: Iye Ìṣẹ̀lẹ̀ Ìkìlọ̀ gbọ́dọ̀ kéré sí tàbí dọ́gba pẹ̀lú Iye Ìṣẹ̀lẹ̀ tàbí dọ́gba pẹ̀lú 1!"
+
+#: includes/threshold_api.php
+msgid "Impossible threshold: 'Low Warning Threshold' smaller than the 'Low Alert Threshold'!"
+msgstr "Àlà tí kò ṣeé ṣe: 'Àlà Ìkìlọ̀ Kékeré' kéré ju 'Àlà Ìtanijí Kékeré' lọ!"
+
+#: includes/threshold_api.php thold_graph.php
+msgid "Acknowledge Threshold"
+msgstr "Jẹ́wọ́ Àlà"
+
+#: includes/threshold_api.php
+msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
+msgstr "Tẹ 'Tẹ̀síwájú' láti Jẹ́wọ́ Àlà wọ̀nyí."
+
+#: includes/threshold_api.php thold.php
+msgid "Acknowledge Threshold(s)"
+msgstr "Jẹ́wọ́ Àwọn Àlà"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Cancel"
+msgstr "Fagilé"
+
+#: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
+#: thold.php thold_templates.php
+msgid "Continue"
+msgstr "Tẹ̀síwájú"
 
 #: includes/webapi.php
 msgid "Threshold(s) Already Exists - No Thresholds Created"
