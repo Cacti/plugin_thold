@@ -64,6 +64,15 @@ if (!function_exists('get_allowed_graphs')) {
 	}
 }
 
+// Matches the stand-in in tests/Unit/ThresholdWizardAuthorizationTest.php, so whichever file loads first serves both.
+if (!function_exists('is_device_allowed')) {
+	function is_device_allowed($device_id, $user_id = 0) {
+		CactiStubs::record('is_device_allowed', (string) $device_id);
+
+		return CactiStubs::nextReturn('is_device_allowed', true);
+	}
+}
+
 if (!function_exists('form_hidden_box')) {
 	function form_hidden_box($form_name, $form_previous_value, $form_default_value, $in_form = false) {
 		CactiStubs::record('form_hidden_box', $form_name, [$form_previous_value]);
@@ -328,7 +337,6 @@ describe('Feature: the wizard walks the administrator to a new threshold', funct
 
 	test('a user who may not view a graph is not offered its details by the wizard', function () {
 		// Given a user who may view graph 2 only, and a link into the wizard for graph 9 on device 3
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/959 includes/webapi.php:258 the wizard reads the data sources of a graph without the per-graph permission check that the create step applies');
 		bdd_wizard_isolate_cacti_root();
 		CactiStubs::$allowedGraphs = [2];
 		CactiStubs::$requestVars   = ['usetemplate' => '1', 'local_graph_id' => '9'];

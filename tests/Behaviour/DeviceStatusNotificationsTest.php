@@ -443,7 +443,6 @@ describe('Feature: a device that is down is announced', function () {
 
 	test('each down device queues a command environment holding only its own details', function () {
 		// Given a Device Command and two devices that are down in the same pass
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/954 includes/polling.php:904 the down branch exports THOLD_SUBJECT without resetting the queued environment (the up branch passes true at :707), so the second device\'s queued command also carries the first device\'s THOLD_* values');
 
 		$options = ['thold_notification_queue' => 'on', 'thold_device_command' => bdd_devstat_command()];
 		$devices = [bdd_devstat_down(['thold_send_email' => '0']), bdd_devstat_down(['id' => 43, 'hostname' => 'edge-rtr.example.org', 'thold_send_email' => '0'])];

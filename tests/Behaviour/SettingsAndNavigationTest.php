@@ -75,7 +75,6 @@ function bdd_settings_alerts() {
 describe('Feature: the plugin\'s breadcrumbs lead to pages the plugin ships', function () {
 	test('every page named in the breadcrumbs exists in the plugin', function () {
 		// Given the breadcrumbs the plugin adds to Cacti's
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/958 includes/settings.php:54 breadcrumbs are registered for thold_view_failures.php, thold_view_normal.php, thold_view_recover.php, thold_view_recent.php and thold_view_host.php, which the plugin no longer ships (see #935 for the same files in the realm registration)');
 		$nav = thold_draw_navigation_text([]);
 
 		// When the page of each entry is looked for in the plugin
