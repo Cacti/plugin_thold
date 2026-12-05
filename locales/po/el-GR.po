@@ -768,26 +768,6 @@ msgstr "(προσθέτω)"
 msgid "Threshold Logs"
 msgstr "Κατώτατα όρια"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Κατώτατα όρια - Αποτυχίες"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Κατώτατα όρια - Κανονικά"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Κατώτατα όρια - Ανάκτηση"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Πρόσφατα όρια"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Πρόσφατες αποτυχίες συσκευής"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Πρότυπα κατωφλίου"
@@ -3769,6 +3749,21 @@ msgstr "ΣΗΜΕΙΩΣΗ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ΣΦΑΛΜΑ:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Κατώτατα όρια - Αποτυχίες"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Κατώτατα όρια - Κανονικά"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Κατώτατα όρια - Ανάκτηση"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Πρόσφατα όρια"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Πρόσφατες αποτυχίες συσκευής"
 
 #~ msgid "Off"
 #~ msgstr "Απενεργοποίηση"
