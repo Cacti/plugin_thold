@@ -768,26 +768,6 @@ msgstr "（加）"
 msgid "Threshold Logs"
 msgstr "閾值"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "門檻 - 失敗"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "閾值 - 正常"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "門檻 - 恢復"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "最近的門檻"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "最近的設備故障"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "閾值模板"
@@ -3767,6 +3747,21 @@ msgstr "備註:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "錯誤:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "門檻 - 失敗"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "閾值 - 正常"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "門檻 - 恢復"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "最近的門檻"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "最近的設備故障"
 
 #~ msgid "Off"
 #~ msgstr "關"
