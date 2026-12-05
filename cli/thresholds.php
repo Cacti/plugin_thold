@@ -33,6 +33,8 @@ if (strpos($dir, 'plugins') !== false) {
 	chdir('../../../');
 }
 
+global $config;
+
 include('./include/cli_check.php');
 
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -182,7 +184,7 @@ thold_cli_autocreate($hids, $gids, $gtemplate, $ttemplate);
  *
  * @return void
  */
-function thold_cli_autocreate($hids = '', $gids = '', $gtemplate = 0, $ttemplate = 0) {
+function thold_cli_autocreate(array|string $hids = '', array|string $gids = '', int|string $gtemplate = 0, int|string $ttemplate = 0): void {
 	print 'Auto Creating Thresholds' . PHP_EOL;
 
 	autocreate($hids, $gids, $gtemplate, $ttemplate);
@@ -205,7 +207,7 @@ function thold_cli_autocreate($hids = '', $gids = '', $gtemplate = 0, $ttemplate
  *                       locate setup.php when plugin_thold_version()
  *                       isn't already loaded.
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -222,7 +224,7 @@ function display_version() {
  *
  * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print PHP_EOL;

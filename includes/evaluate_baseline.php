@@ -41,7 +41,7 @@
  *
  * @return void
  */
-function thold_check_threshold_baseline(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite) {
+function thold_check_threshold_baseline(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite): void {
 	$state = [
 		'bl_alert_prev'   => $thold_data['bl_alert'],
 		'bl_fail_trigger' => ($thold_data['bl_fail_trigger'] == '' ? $context['alert_bl_trigger'] : $thold_data['bl_fail_trigger']),
@@ -90,14 +90,14 @@ function thold_check_threshold_baseline(array &$thold_data, array $context, arra
  * breach count is a multiple of the threshold's repeat interval, or of the global re-alert setting
  * when the threshold has none. Pure.
  *
- * @param mixed $count        The breach count after this reading.
+ * @param int|string|null $count The breach count after this reading.
  * @param mixed $trigger      The effective fail trigger.
- * @param mixed $repeat_alert The threshold's repeat interval, or '' to use $realert.
+ * @param int|string|null $repeat_alert The threshold's repeat interval, or '' to use $realert.
  * @param mixed $realert      The global re-alert setting.
  *
  * @return bool
  */
-function thold_baseline_realert_due($count, $trigger, $repeat_alert, $realert) {
+function thold_baseline_realert_due(int|string|null $count, mixed $trigger, int|string|null $repeat_alert, mixed $realert): bool {
 	$ra_modulo = ($repeat_alert == '' ? $realert : $repeat_alert);
 
 	return ($count > $trigger && !empty($ra_modulo) && ($count % $ra_modulo) == 0);
@@ -117,7 +117,7 @@ function thold_baseline_realert_due($count, $trigger, $repeat_alert, $realert) {
  *
  * @return void
  */
-function thold_baseline_restored(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite, array $state) {
+function thold_baseline_restored(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $state): void {
 	$syslog                  = $context['syslog'];
 	$syslog_priority         = $context['syslog_priority'];
 	$syslog_facility         = $context['syslog_facility'];
@@ -154,7 +154,7 @@ function thold_baseline_restored(array &$thold_data, array $context, array $h, $
 				$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
 				if (trim($warning_emails) != '') {
-					thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
+					thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file);
 				}
 			}
 
@@ -202,7 +202,7 @@ function thold_baseline_restored(array &$thold_data, array $context, array $h, $
  *
  * @return void
  */
-function thold_baseline_breached(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite, array $state) {
+function thold_baseline_breached(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $state): void {
 	$syslog                 = $context['syslog'];
 	$syslog_priority        = $context['syslog_priority'];
 	$syslog_facility        = $context['syslog_facility'];
@@ -269,7 +269,7 @@ function thold_baseline_breached(array &$thold_data, array $context, array $h, $
 				$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
 				if (trim($warning_emails) != '') {
-					thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
+					thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file);
 				}
 			}
 

@@ -33,11 +33,11 @@
  * given, any) threshold template - i.e. hosts using a graph template the template applies to that
  * either allow multiple graphs or don't already have one.
  *
- * @param int $thold_template_id The threshold template id to check, or 0 for any template.
+ * @param int|string|null $thold_template_id The threshold template id to check, or 0 for any template.
  *
  * @return string A `h.id IN (...)` SQL fragment, or an empty string when no devices qualify.
  */
-function thold_template_avail_devices($thold_template_id = 0) {
+function thold_template_avail_devices(int|string|null $thold_template_id = 0): string {
 	// display the host dropdown
 	if ($thold_template_id > 0) {
 		$graph_templates = array_rekey(db_fetch_assoc_prepared('SELECT DISTINCT gt.id
@@ -98,8 +98,8 @@ function thold_template_avail_devices($thold_template_id = 0) {
  *
  * @param string $sql_where Additional SQL WHERE conditions (without the WHERE keyword).
  * @param string $order_by SQL ORDER BY expression (without the ORDER BY keyword).
- * @param string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
- * @param int $user_id The user id to check permissions for; 0 uses the session user, -1 skips
+ * @param int|string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
+ * @param int|string $user_id The user id to check permissions for; 0 uses the session user, -1 skips
  *   authentication entirely.
  * @param int $graph_id Graph id to restrict results to a single graph, or 0.
  * @param array $sql_params Bound parameters for any placeholders already present in $sql_where.
@@ -107,7 +107,7 @@ function thold_template_avail_devices($thold_template_id = 0) {
  * @return array|false The WHERE clause, ORDER BY clause, LIMIT clause, bound parameters and
  *   resolved user id, or false when authentication is on and no user could be resolved.
  */
-function thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, $graph_id, $sql_params) {
+function thold_allowed_sql_clauses(string $sql_where, string $order_by, int|string $sql_limit, int|string $user_id, int $graph_id, array $sql_params): array|false {
 	if ($sql_limit != '') {
 		$sql_limit = "LIMIT $sql_limit";
 	}
@@ -163,16 +163,16 @@ function thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, 
  *
  * @param string $sql_where Additional SQL WHERE conditions (without the WHERE keyword).
  * @param string $order_by SQL ORDER BY expression (without the ORDER BY keyword).
- * @param string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
- * @param int &$total_rows Set to the total matching row count (ignoring $sql_limit).
- * @param int $user_id The user id to check permissions for; 0 uses the session user, -1 skips
+ * @param int|string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
+ * @param mixed &$total_rows Set to the total matching row count (ignoring $sql_limit).
+ * @param int|string $user_id The user id to check permissions for; 0 uses the session user, -1 skips
  *   authentication entirely.
- * @param int $graph_id Optional graph id to restrict results to a single graph.
+ * @param int|string $graph_id Optional graph id to restrict results to a single graph.
  * @param array $sql_params Bound parameters for any placeholders already present in $sql_where.
  *
  * @return array The matching thold_data rows, joined with template/graph/host/data-source info.
  */
-function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_limit = '', &$total_rows = 0, $user_id = 0, $graph_id = 0, $sql_params = []) {
+function get_allowed_thresholds(string $sql_where = '', string $order_by = 'td.name', int|string $sql_limit = '', mixed &$total_rows = 0, int|string $user_id = 0, int|string $graph_id = 0, array $sql_params = []): array {
 	$graph_id = (int) $graph_id;
 	$clauses  = thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, $graph_id, $sql_params);
 
@@ -237,16 +237,16 @@ function get_allowed_thresholds($sql_where = '', $order_by = 'td.name', $sql_lim
  *
  * @param string $sql_where Additional SQL WHERE conditions (without the WHERE keyword).
  * @param string $order_by SQL ORDER BY expression (without the ORDER BY keyword).
- * @param string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
- * @param int &$total_rows Set to the total matching row count (ignoring $sql_limit).
- * @param int $user_id The user id to check permissions for; 0 uses the session user, -1 skips
+ * @param int|string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
+ * @param mixed &$total_rows Set to the total matching row count (ignoring $sql_limit).
+ * @param int|string $user_id The user id to check permissions for; 0 uses the session user, -1 skips
  *   authentication entirely.
- * @param int $graph_id Optional graph id to restrict results to a single graph.
+ * @param int|string $graph_id Optional graph id to restrict results to a single graph.
  * @param array $sql_params Bound parameters for any placeholders already present in $sql_where.
  *
  * @return array The matching plugin_thold_log rows, joined with threshold/graph/host info.
  */
-function get_allowed_threshold_logs($sql_where = '', $order_by = 'td.name', $sql_limit = '', &$total_rows = 0, $user_id = 0, $graph_id = 0, $sql_params = []) {
+function get_allowed_threshold_logs(string $sql_where = '', string $order_by = 'td.name', int|string $sql_limit = '', mixed &$total_rows = 0, int|string $user_id = 0, int|string $graph_id = 0, array $sql_params = []): array {
 	$graph_id = (int) $graph_id;
 	$clauses  = thold_allowed_sql_clauses($sql_where, $order_by, $sql_limit, $user_id, $graph_id, $sql_params);
 
@@ -306,11 +306,11 @@ function get_allowed_threshold_logs($sql_where = '', $order_by = 'td.name', $sql
  * thold_get_state_filter - builds a SQL WHERE-clause fragment for the threshold list's 'state'
  * request-variable filter (All/Breached/Triggered/Enabled/Disabled/Ack Required, etc.).
  *
- * @param string $state Non-empty to apply the currently-selected 'state' request variable.
+ * @param int|string|null $state Non-empty to apply the currently-selected 'state' request variable.
  *
  * @return string The SQL fragment for the selected state, or an empty string for 'All'/unset.
  */
-function thold_get_state_filter($state) {
+function thold_get_state_filter(int|string|null $state): string {
 	$statefilter = '';
 
 	$breached_or_triggered = '((td.thold_enabled = "on" AND td.thold_per_enabled = "on") AND
@@ -355,7 +355,7 @@ function thold_get_state_filter($state) {
  *
  * @return string
  */
-function thold_recent_restoral_sql() {
+function thold_recent_restoral_sql(): string {
 	return 'EXISTS (SELECT 1 FROM plugin_thold_log AS tl
 		WHERE tl.threshold_id = td.id
 		AND tl.status IN (' . THOLD_LOG_RESTORAL_STATUSES . ')
@@ -369,7 +369,7 @@ function thold_recent_restoral_sql() {
  *
  * @return string
  */
-function thold_recently_recovered_sql() {
+function thold_recently_recovered_sql(): string {
 	return '(' . thold_severity_sql() . ' = 5 AND ' . thold_recent_restoral_sql() . ')';
 }
 
@@ -379,7 +379,7 @@ function thold_recently_recovered_sql() {
  *
  * @return string
  */
-function thold_status_rank_sql() {
+function thold_status_rank_sql(): string {
 	return '(CASE WHEN ' . thold_recently_recovered_sql() . ' THEN 4.5 ELSE ' . thold_severity_sql() . ' END)';
 }
 
@@ -391,7 +391,7 @@ function thold_status_rank_sql() {
  *
  * @return array threshold id => ['breach' => int|null, 'restoral' => int|null].
  */
-function thold_get_event_times(array $ids) {
+function thold_get_event_times(array $ids): array {
 	$ids = array_values(array_filter(array_map('intval', $ids)));
 
 	if (!cacti_sizeof($ids)) {
@@ -422,11 +422,11 @@ function thold_get_event_times(array $ids) {
  * is_thold_allowed_graph - checks whether the current user is permitted to view the graph a
  * threshold belongs to. An empty graph id is never permitted.
  *
- * @param int $local_graph_id The local graph id to check.
+ * @param int|string|null $local_graph_id The local graph id to check.
  *
  * @return bool True if the current user is permitted to view the graph.
  */
-function is_thold_allowed_graph($local_graph_id) {
+function is_thold_allowed_graph(int|string|null $local_graph_id): bool {
 	if (empty($local_graph_id)) {
 		return false;
 	}
@@ -438,12 +438,12 @@ function is_thold_allowed_graph($local_graph_id) {
  * thold_resolve_graph_id - returns the graph a threshold is checked against: the graph stored on
  * its row, or, when the row has none, the first graph that displays its data source.
  *
- * @param int $local_graph_id The graph id stored on the threshold, if any.
- * @param int $local_data_id  The data source the threshold watches, if any.
+ * @param int|string|null $local_graph_id The graph id stored on the threshold, if any.
+ * @param int|string|null $local_data_id  The data source the threshold watches, if any.
  *
  * @return int The local graph id, or 0 when none resolves.
  */
-function thold_resolve_graph_id($local_graph_id, $local_data_id) {
+function thold_resolve_graph_id(int|string|null $local_graph_id, int|string|null $local_data_id): int {
 	if (!empty($local_graph_id)) {
 		return (int) $local_graph_id;
 	}
@@ -465,11 +465,11 @@ function thold_resolve_graph_id($local_graph_id, $local_data_id) {
 /**
  * thold_threshold_graph_id - returns the graph an existing threshold is checked against.
  *
- * @param int $id The threshold id.
+ * @param int|string|null $id The threshold id.
  *
  * @return int The local graph id, or 0 when the threshold is not found or no graph resolves.
  */
-function thold_threshold_graph_id($id) {
+function thold_threshold_graph_id(int|string|null $id): int {
 	$row = db_fetch_row_prepared('SELECT local_graph_id, local_data_id
 		FROM thold_data
 		WHERE id = ?',
@@ -486,23 +486,23 @@ function thold_threshold_graph_id($id) {
  * is_thold_allowed - checks whether the current user is permitted to view the graph a threshold
  * belongs to, resolved from the threshold id.
  *
- * @param int $id The threshold id to check.
+ * @param int|string|null $id The threshold id to check.
  *
  * @return bool True if the current user is permitted to view the threshold's graph.
  */
-function is_thold_allowed($id) {
+function is_thold_allowed(int|string|null $id): bool {
 	return is_thold_allowed_graph(thold_threshold_graph_id($id));
 }
 
 /**
  * thold_data_source_on_graph - checks whether a graph displays any item of a data source.
  *
- * @param int $local_data_id  The data source id.
- * @param int $local_graph_id The local graph id.
+ * @param int|string|null $local_data_id  The data source id.
+ * @param int|string|null $local_graph_id The local graph id.
  *
  * @return bool True if the graph displays the data source.
  */
-function thold_data_source_on_graph($local_data_id, $local_graph_id) {
+function thold_data_source_on_graph(int|string|null $local_data_id, int|string|null $local_graph_id): bool {
 	if (empty($local_data_id) || empty($local_graph_id)) {
 		return false;
 	}
@@ -519,11 +519,11 @@ function thold_data_source_on_graph($local_data_id, $local_graph_id) {
 /**
  * thold_data_source_graph_ids - returns the graphs that draw any item of a data source.
  *
- * @param int $local_data_id The data source id.
+ * @param int|string|null $local_data_id The data source id.
  *
  * @return array<int, int> The local graph ids.
  */
-function thold_data_source_graph_ids($local_data_id) {
+function thold_data_source_graph_ids(int|string|null $local_data_id): array {
 	if (empty($local_data_id)) {
 		return [];
 	}
@@ -549,7 +549,7 @@ function thold_data_source_graph_ids($local_data_id) {
  *
  * @return bool True if the current user may open the form.
  */
-function thold_edit_allowed(array $thold_data) {
+function thold_edit_allowed(array $thold_data): bool {
 	$graph_id = thold_resolve_graph_id($thold_data['local_graph_id'] ?? 0, $thold_data['local_data_id'] ?? 0);
 
 	if (!is_thold_allowed_graph($graph_id)) {
@@ -590,7 +590,7 @@ function thold_edit_allowed(array $thold_data) {
  *
  * @return string The CASE expression (parenthesised, no alias) for use in ORDER BY / WHERE.
  */
-function thold_severity_sql() {
+function thold_severity_sql(): string {
 	return <<<'SQL'
 (CASE
 	WHEN ((td.template_enabled = 'on' AND td.thold_enabled = 'off') OR td.thold_per_enabled = '') THEN 7
@@ -649,15 +649,15 @@ SQL;
  *
  * @param string $sql_where Additional SQL WHERE conditions (without the WHERE keyword).
  * @param string $order_by SQL ORDER BY expression (without the ORDER BY keyword).
- * @param string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
- * @param int &$total_rows Set to the total matching row count (ignoring $sql_limit).
- * @param int $user_id The user id to check permissions for; 0 uses the session user, -1 skips
+ * @param int|string $sql_limit SQL LIMIT clause contents (without the LIMIT keyword).
+ * @param mixed &$total_rows Set to the total matching row count (ignoring $sql_limit).
+ * @param int|string $user_id The user id to check permissions for; 0 uses the session user, -1 skips
  *   authentication entirely.
- * @param int $device_id Optional device id to restrict results to a single device.
+ * @param int|string $device_id Optional device id to restrict results to a single device.
  *
  * @return array The matching host rows, including computed graph/data-source counts and instate.
  */
-function thold_get_allowed_devices($sql_where = '', $order_by = 'description', $sql_limit = '', &$total_rows = 0, $user_id = 0, $device_id = 0) {
+function thold_get_allowed_devices(string $sql_where = '', string $order_by = 'description', int|string $sql_limit = '', mixed &$total_rows = 0, int|string $user_id = 0, int|string $device_id = 0): array {
 	if ($user_id == -1) {
 		$auth_method = 0;
 	} else {
@@ -819,7 +819,7 @@ function thold_get_allowed_devices($sql_where = '', $order_by = 'description', $
  *
  * @return string RLIKE operator and quoted operand, ready to concatenate.
  */
-function thold_rlike_clause($value) {
+function thold_rlike_clause(string $value): string {
 	if (function_exists('db_qstr_rlike')) {
 		return db_qstr_rlike($value);
 	}

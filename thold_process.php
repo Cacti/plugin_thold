@@ -31,6 +31,8 @@ if (function_exists('pcntl_async_signals')) {
 chdir(__DIR__);
 chdir('../../');
 
+global $config;
+
 require_once('./include/cli_check.php');
 require_once($config['base_path'] . '/lib/rrd.php');
 // thold_mail() calls get_timespan() for alerts with a <GRAPH> tag.
@@ -117,6 +119,8 @@ if (!register_process_start('thold', 'child', $thread, $timeout)) {
 		AND taskname = "child"
 		AND taskid = ?',
 		[$thread]);
+
+	$running = false;
 
 	if ($config['cacti_server_os'] == 'unix') {
 		if (function_exists('posix_getpgid')) {
@@ -277,11 +281,11 @@ while (true) {
 /**
  * sig_handler - provides a generic means to catch exceptions to the Cacti log.
  *
- * @param $signo - (int) the signal that was thrown by the interface.
+ * @param int $signo The signal that was thrown by the interface.
  *
- * @returns - null
+ * @return void
  */
-function sig_handler($signo) {
+function sig_handler(int $signo): void {
 	global $thread;
 
 	switch ($signo) {
@@ -291,8 +295,6 @@ function sig_handler($signo) {
 			unregister_process('thold', 'child', $thread);
 
 			exit;
-
-			break;
 		default:
 			// ignore all other signals
 	}
@@ -302,15 +304,15 @@ function sig_handler($signo) {
  * Logs a debug message from a worker thread to the Cacti log, only
  * when global debug mode or the thold_daemon_debug setting is enabled.
  *
- * @param string $message The message to log.
- * @param mixed  $thread  The worker thread identifier, passed through
- *                       to thold_cacti_log() for log-line context.
+ * @param string     $message The message to log.
+ * @param int|string $thread  The worker thread identifier, passed through
+ *                            to thold_cacti_log() for log-line context.
  *
  * @return void
  *
  * @global bool $debug Whether debug output is enabled.
  */
-function thold_daemon_debug($message, $thread) {
+function thold_daemon_debug(string $message, int|string $thread): void {
 	global $debug;
 
 	$daemon_debug = read_config_option('thold_daemon_debug');
@@ -330,7 +332,7 @@ function thold_daemon_debug($message, $thread) {
  *
  * @global object $cnn_id The current database connection handle.
  */
-function thold_db_connection() {
+function thold_db_connection(): bool {
 	global $cnn_id;
 
 	if (is_object($cnn_id)) {
@@ -356,16 +358,19 @@ function thold_db_connection() {
  * it's a valid object, then reloading Cacti's config.php to obtain
  * current connection credentials and reconnecting.
  *
- * @param object|null $cnn_id The existing (possibly stale) database
- *                           connection handle to close before
- *                           reconnecting (default null).
+ * @param object|false|null $cnn_id The existing (possibly stale) database
+ *                                 connection handle to close before
+ *                                 reconnecting (default null).
  *
- * @return object|resource The new database connection handle.
+ * @return object|false The new database connection handle, or false
+ *                      when the connection failed.
  */
-function thold_db_reconnect($cnn_id = null) {
+function thold_db_reconnect(object|false|null $cnn_id = null): object|false {
+	global $config, $database_default, $database_hostname, $database_username, $database_password, $database_port, $database_ssl, $database_type;
+
 	chdir(__DIR__);
 
-	include('../../include/config.php');
+	include($config['base_path'] . '/include/config.php');
 
 	if (is_object($cnn_id)) {
 		db_close($cnn_id);
@@ -395,7 +400,7 @@ function thold_db_reconnect($cnn_id = null) {
  *
  * @global bool $debug Whether debug output is enabled.
  */
-function thold_cli_debug($string) {
+function thold_cli_debug(string $string): void {
 	global $debug;
 
 	if ($debug) {
@@ -414,7 +419,7 @@ function thold_cli_debug($string) {
  *                       locate setup.php when plugin_thold_version()
  *                       isn't already loaded.
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -431,7 +436,7 @@ function display_version() {
  *
  * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print PHP_EOL . 'usage: thold_process.php --thread=N [--debug]' . PHP_EOL . PHP_EOL;

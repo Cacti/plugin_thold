@@ -224,6 +224,8 @@ $thold_states = [
 	]
 ];
 
+global $config;
+
 if ($config['cacti_server_os'] == 'unix') {
 	$syslog_facil_array = [
 		LOG_AUTH     => 'Auth',

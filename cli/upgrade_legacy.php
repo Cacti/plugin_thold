@@ -43,6 +43,8 @@ if (strpos($dir, 'plugins') !== false) {
 	chdir('../../../');
 }
 
+global $config;
+
 include('./include/cli_check.php');
 
 include_once($config['base_path'] . '/plugins/thold/setup.php');
@@ -157,10 +159,10 @@ exit(0);
  *
  * @return array
  */
-function thold_legacy_steps($oldv) {
+function thold_legacy_steps(string $oldv): array {
 	$steps = ['1.0.1', '1.0.2', '1.0.3', '1.0.4', '1.0.5', '1.2', '1.2.1', '1.2.3', '1.2.4'];
 
-	return array_values(array_filter($steps, function ($step) use ($oldv) {
+	return array_values(array_filter($steps, function (string $step) use ($oldv): bool {
 		return cacti_version_compare($oldv, $step, '<');
 	}));
 }
@@ -172,7 +174,7 @@ function thold_legacy_steps($oldv) {
  *
  * @return void
  */
-function thold_legacy_debug($message) {
+function thold_legacy_debug(string $message): void {
 	global $debug;
 
 	if ($debug) {
@@ -187,7 +189,7 @@ function thold_legacy_debug($message) {
  *
  * @return void
  */
-function thold_upgrade_legacy_database($oldv) {
+function thold_upgrade_legacy_database(string $oldv): void {
 	thold_legacy_debug('Applying the Thold migrations for ' . implode(', ', thold_legacy_steps($oldv)));
 
 	if (cacti_version_compare($oldv, '1.0.1', '<')) {
@@ -736,7 +738,7 @@ function thold_upgrade_legacy_database($oldv) {
  *
  * @return void
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -753,7 +755,7 @@ function display_version() {
  *
  * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print PHP_EOL . 'usage: upgrade_legacy.php [--dry-run] [--debug]' . PHP_EOL . PHP_EOL;

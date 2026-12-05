@@ -31,13 +31,13 @@
  * thold_expression_rpn_pop - pops and returns the top value off an RPN evaluation stack,
  * flagging the shared RPN error state when the stack is empty.
  *
- * @param array &$stack The RPN operand stack, modified in place.
+ * @param array<int, mixed> &$stack The RPN operand stack, modified in place.
  *
  * @global bool $rpn_error Set to true when the stack is unexpectedly empty.
  *
  * @return mixed The popped value, or false if the stack was empty.
  */
-function thold_expression_rpn_pop(&$stack) {
+function thold_expression_rpn_pop(array &$stack): mixed {
 	global $rpn_error;
 
 	if (cacti_sizeof($stack)) {
@@ -55,12 +55,12 @@ function thold_expression_rpn_pop(&$stack) {
  * math tokens (+, -, *, /, %, ^).
  *
  * @param string $operator The arithmetic operator
- * @param mixed  $v2        The left operand (validated numeric)
- * @param mixed  $v1        The right operand (validated numeric)
+ * @param int|float|string $v2       The left operand (validated numeric)
+ * @param int|float|string $v1       The right operand (validated numeric)
  *
- * @return mixed The result of the operation
+ * @return int|float The result of the operation
  */
-function thold_rpn_math_binary($operator, $v2, $v1) {
+function thold_rpn_math_binary(string $operator, int|float|string $v2, int|float|string $v1): int|float {
 	global $rpn_error;
 
 	switch ($operator) {
@@ -94,11 +94,11 @@ function thold_rpn_math_binary($operator, $v2, $v1) {
  * CEIL, DEG2RAD, RAD2DEG, ABS, EXP, LOG).
  *
  * @param string $operator The function name
- * @param mixed  $v1        The operand (validated numeric)
+ * @param int|float|string $v1       The operand (validated numeric)
  *
- * @return mixed The result of the function call
+ * @return int|float The result of the function call
  */
-function thold_rpn_math_unary($operator, $v1) {
+function thold_rpn_math_unary(string $operator, int|float|string $v1): int|float {
 	global $rpn_error;
 
 	switch ($operator) {
@@ -143,7 +143,7 @@ function thold_rpn_math_unary($operator, $v1) {
  *
  * @return float
  */
-function thold_rpn_float($value) {
+function thold_rpn_float(mixed $value): float {
 	if ($value === 'INF') {
 		return INF;
 	} elseif ($value === 'NEGINF') {
@@ -161,9 +161,9 @@ function thold_rpn_float($value) {
  *
  * @param float $value
  *
- * @return mixed
+ * @return float|string
  */
-function thold_rpn_token($value) {
+function thold_rpn_token(float $value): float|string {
 	if (is_nan($value)) {
 		return 'U';
 	} elseif (is_infinite($value)) {
@@ -185,7 +185,7 @@ function thold_rpn_token($value) {
  *
  * @return void
  */
-function thold_expression_math_rpn($operator, &$stack) {
+function thold_expression_math_rpn(string $operator, array &$stack): void {
 	global $rpn_error;
 
 	$orig_stack = $stack;
@@ -229,10 +229,6 @@ function thold_expression_math_rpn($operator, &$stack) {
 				array_push($stack, $v3);
 			} elseif (!$rpn_error) {
 				$v3 = thold_rpn_math_binary($operator, $v2, $v1);
-
-				if ($v3 == '') {
-					$v3 = 0;
-				}
 
 				array_push($stack, $v3);
 			}
@@ -315,7 +311,7 @@ function thold_expression_math_rpn($operator, &$stack) {
  *
  * @return void
  */
-function thold_expression_boolean_rpn($operator, &$stack) {
+function thold_expression_boolean_rpn(string $operator, array &$stack): void {
 	global $rpn_error;
 
 	if ($operator == 'UN') {
@@ -440,7 +436,7 @@ function thold_expression_boolean_rpn($operator, &$stack) {
  *
  * @return void
  */
-function thold_expression_compare_rpn($operator, &$stack) {
+function thold_expression_compare_rpn(string $operator, array &$stack): void {
 	global $rpn_error;
 
 	if ($operator == 'MAX' || $operator == 'MIN') {
@@ -499,7 +495,7 @@ function thold_expression_compare_rpn($operator, &$stack) {
  *
  * @return void
  */
-function thold_expression_specvals_rpn($operator, &$stack, $count) {
+function thold_expression_specvals_rpn(string $operator, array &$stack, int $count): void {
 	global $rpn_error;
 
 	if ($operator == 'UNKN') {
@@ -567,7 +563,7 @@ function thold_expression_stackops_rpn(string $operator, array &$stack): void {
  *
  * @return void
  */
-function thold_expression_time_rpn($operator, &$stack, $sample_time = null) {
+function thold_expression_time_rpn(string $operator, array &$stack, mixed $sample_time = null): void {
 	global $rpn_error;
 
 	if ($operator == 'NOW') {
@@ -683,7 +679,7 @@ function thold_expression_setops_rpn(string $operator, array &$stack): void {
  *
  * @return void
  */
-function thold_expression_ds_value($operator, &$stack, $data_sources) {
+function thold_expression_ds_value(string $operator, array &$stack, array $data_sources): void {
 	global $rpn_error;
 
 	if (cacti_sizeof($data_sources)) {
@@ -706,12 +702,12 @@ function thold_expression_ds_value($operator, &$stack, $data_sources) {
  *
  * @param string $operator The special-property token being applied.
  * @param array &$stack The RPN evaluation stack, modified in place.
- * @param int $local_data_id The local data source id the special value is computed against.
+ * @param int|string $local_data_id The local data source id the special value is computed against.
  * @param mixed $currentval The current data source's already-resolved value.
  *
  * @return void
  */
-function thold_expression_specialtype_rpn($operator, &$stack, $local_data_id, $currentval) {
+function thold_expression_specialtype_rpn(string $operator, array &$stack, int|string $local_data_id, mixed $currentval): void {
 	switch ($operator) {
 		case 'CURRENT_DATA_SOURCE':
 			array_push($stack, $currentval);
@@ -778,7 +774,7 @@ function thold_expression_specialtype_rpn($operator, &$stack, $local_data_id, $c
  * @return mixed The reduced expression result, or an empty string when the expression could not
  *   be evaluated (unavailable source, unsupported token, or an unbalanced RPN stack).
  */
-function thold_calculate_expression($thold, $currentval, &$rrd_reindexed, &$rrd_time_reindexed) {
+function thold_calculate_expression(array $thold, mixed $currentval, array &$rrd_reindexed, array &$rrd_time_reindexed): mixed {
 	global $rpn_error;
 
 	// set an rpn error flag
@@ -917,10 +913,6 @@ function thold_calculate_expression($thold, $currentval, &$rrd_reindexed, &$rrd_
 	// now let's process the RPN stack
 	$x = count($expression);
 
-	if ($x == 0) {
-		return $currentval;
-	}
-
 	// operation stack for RPN
 	$stack = [];
 
@@ -1005,15 +997,15 @@ function thold_calculate_expression($thold, $currentval, &$rrd_reindexed, &$rrd_
  * cached SNMP data-query field value for a device/index, if present.
  *
  * @param string $string The raw `|query_<field>|` token to resolve.
- * @param int $device_id The device (host) id to look up the cached value for.
- * @param int $snmp_query_id The SNMP data query id the field belongs to.
- * @param string $snmp_index The data query's index value for the target row.
- * @param int $max_chars Unused; retained for call-site compatibility with sibling substitute
+ * @param int|string $device_id The device (host) id to look up the cached value for.
+ * @param int|string $snmp_query_id The SNMP data query id the field belongs to.
+ * @param int|string $snmp_index The data query's index value for the target row.
+ * @param mixed $max_chars Unused (callers pass read_config_option()); retained for call-site compatibility with sibling substitute
  *   helpers.
  *
  * @return string The resolved field value, or the original token when no cached value exists.
  */
-function thold_substitute_snmp_query_data($string, $device_id, $snmp_query_id, $snmp_index, $max_chars = 0) {
+function thold_substitute_snmp_query_data(string $string, int|string $device_id, int|string $snmp_query_id, int|string $snmp_index, mixed $max_chars = 0): string {
 	$field_name = trim(str_replace('|query_', '', $string),"| \n\r");
 
 	$snmp_cache_data = db_fetch_cell_prepared('SELECT field_value
@@ -1035,14 +1027,14 @@ function thold_substitute_snmp_query_data($string, $device_id, $snmp_query_id, $
  * thold_substitute_data_source_description - resolves a `|data_source_description|` token to the
  * data source's cached display name, if present.
  *
- * @param string $string The raw `|data_source_description|` token to resolve.
- * @param int $local_data_id The local data source id to look up the cached name for.
+ * @param string|null $string The raw `|data_source_description|` token to resolve (a nullable name column).
+ * @param int|string $local_data_id The local data source id to look up the cached name for.
  * @param int $max_chars Unused; retained for call-site compatibility with sibling substitute
  *   helpers.
  *
- * @return string The resolved description, or the original token when no cached value exists.
+ * @return string|null The resolved description, or the original token when no cached value exists.
  */
-function thold_substitute_data_source_description($string, $local_data_id, $max_chars = 0) {
+function thold_substitute_data_source_description(?string $string, int|string $local_data_id, int $max_chars = 0): ?string {
 	$field_name = trim(str_replace('|data_source_description', '', $string),"| \n\r");
 
 	$cache_data = db_fetch_cell_prepared('SELECT name_cache
@@ -1070,7 +1062,7 @@ function thold_substitute_data_source_description($string, $local_data_id, $max_
  *
  * @return string
  */
-function thold_defer_placeholder() {
+function thold_defer_placeholder(): string {
 	static $n = 0;
 	$n++;
 
@@ -1084,15 +1076,17 @@ function thold_defer_placeholder() {
  * @param string $string The raw string containing `|host_*|` tokens to resolve.
  * @param string $l_escape_string The left delimiter used around each token.
  * @param string $r_escape_string The right delimiter used around each token.
- * @param int $device_id The device (host) id to resolve field values against.
+ * @param int|string $device_id The device (host) id to resolve field values against.
  * @param bool $shell When true, substituted values are shell-escaped and deferred via
  *   thold_defer_placeholder() until every substitution phase has run.
- * @param array|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
+ * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
  *   this call resolve its own placeholders before returning.
+ *
+ * @param-out array<string, mixed> $deferred
  *
  * @return string The string with all resolvable `|host_*|` tokens substituted.
  */
-function thold_substitute_host_data($string, $l_escape_string, $r_escape_string, $device_id, $shell = false, ?array &$deferred = null) {
+function thold_substitute_host_data(string $string, string $l_escape_string, string $r_escape_string, int|string $device_id, bool $shell = false, ?array &$deferred = null): string {
 	$defer_internally = $deferred === null;
 
 	if ($defer_internally) {
@@ -1148,14 +1142,16 @@ function thold_substitute_host_data($string, $l_escape_string, $r_escape_string,
  * @param string           $string        The string to make custom data variable substitutions on.
  * @param string           $l_escape      The character used to escape each variable on the left side.
  * @param string           $r_escape      The character used to escape each variable on the right side.
- * @param int|string|array $local_data_id The local_data_id, or list of them, to match.
+ * @param int|string|array<int|string>|null $local_data_id The local_data_id, or list of them, to match.
  * @param bool             $shell         Whether to shell-escape each substituted value.
- * @param array|null       $deferred      When given, collects placeholder => value pairs for the
+ * @param array<string, mixed>|null $deferred When given, collects placeholder => value pairs for the
  *                                        caller to resolve instead of substituting them here.
+ *
+ * @param-out array<string, mixed> $deferred
  *
  * @return string The string with all of the variable substitutions made.
  */
-function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data_id, $shell = false, ?array &$deferred = null) {
+function thold_substitute_custom_data(string $string, string $l_escape, string $r_escape, int|string|array|null $local_data_id, bool $shell = false, ?array &$deferred = null): string {
 	$defer_internally = $deferred === null;
 
 	if ($defer_internally) {
@@ -1260,9 +1256,9 @@ function thold_substitute_custom_data($string, $l_escape, $r_escape, $local_data
  * @param mixed $currentval The threshold's already-resolved current value.
  * @param array $rrd_reindexed local_data_id => (rrd field name => value) map for this poll cycle.
  *
- * @return mixed The percentage value, or an empty string when either value is unavailable.
+ * @return int|float|string The percentage value, or an empty string when either value is unavailable.
  */
-function thold_calculate_percent($thold, $currentval, $rrd_reindexed) {
+function thold_calculate_percent(array $thold, mixed $currentval, array $rrd_reindexed): int|float|string {
 	$ds = $thold['percent_ds'];
 
 	if (!is_numeric($currentval)) {
@@ -1297,9 +1293,9 @@ function thold_calculate_percent($thold, $currentval, $rrd_reindexed) {
  * @param mixed $currentval The threshold's already-resolved current (lower) value.
  * @param array $rrd_reindexed local_data_id => (rrd field name => value) map for this poll cycle.
  *
- * @return mixed The combined value, or an empty string when either value is unavailable/invalid.
+ * @return float|string The combined value, or an empty string when either value is unavailable/invalid.
  */
-function thold_calculate_lower_upper($thold, $currentval, $rrd_reindexed) {
+function thold_calculate_lower_upper(array $thold, mixed $currentval, array $rrd_reindexed): float|string {
 	$ds = $thold['upper_ds'];
 
 	if (!is_numeric($currentval)) {
@@ -1328,7 +1324,7 @@ function thold_calculate_lower_upper($thold, $currentval, $rrd_reindexed) {
  *
  * @return void
  */
-function thold_modify_values_by_cdef(&$thold_data) {
+function thold_modify_values_by_cdef(array &$thold_data): void {
 	$cdef = false;
 
 	if ($thold_data['data_type'] == 1) {
@@ -1380,7 +1376,7 @@ function thold_modify_values_by_cdef(&$thold_data) {
  * @return mixed The CDEF-transformed value, the raw lastread value when no CDEF applies, or '-'
  *   when neither is available.
  */
-function thold_get_column_by_cdef(&$thold_data, $column = 'lastread') {
+function thold_get_column_by_cdef(array &$thold_data, string $column = 'lastread'): mixed {
 	// Check is the graph item has a cdef
 	if (isset($thold_data['local_data_id'])) {
 		$cdef = db_fetch_cell_prepared('SELECT MAX(cdef_id)
@@ -1421,7 +1417,7 @@ function thold_get_column_by_cdef(&$thold_data, $column = 'lastread') {
  *
  * @return string The RPN template, or '' when no translatable CDEF applies.
  */
-function thold_graph_item_cdef_rpn($thold_data) {
+function thold_graph_item_cdef_rpn(array $thold_data): string {
 	// A data source can be drawn more than once with different CDEFs. Follow the first drawn item
 	// that has one, so the choice does not depend on which CDEF happens to have the higher id.
 	$cdef_id = db_fetch_cell_prepared('SELECT gti.cdef_id
@@ -1477,7 +1473,7 @@ function thold_graph_item_cdef_rpn($thold_data) {
  *
  * @return array The list of usable cdef ids.
  */
-function thold_cdef_get_usable() {
+function thold_cdef_get_usable(): array {
 	$cdef_items = db_fetch_assoc('SELECT *
 		FROM cdef_items
 		WHERE value = "CURRENT_DATA_SOURCE"
@@ -1500,7 +1496,7 @@ function thold_cdef_get_usable() {
  *
  * @return array cdef id => name map, with id 0 mapped to an empty (no CDEF) option.
  */
-function thold_cdef_select_usable_names() {
+function thold_cdef_select_usable_names(): array {
 	$ids   = thold_cdef_get_usable();
 	$cdefs = db_fetch_assoc('SELECT id, name FROM cdef');
 
@@ -1522,16 +1518,16 @@ function thold_cdef_select_usable_names() {
  * resolving Cacti's special CDEF properties (CURRENT_DATA_SOURCE, graph/data-source min/max, HDD
  * total, all-data-sources sum) and `|query_*|` cache lookups as needed.
  *
- * @param int $cdef The cdef id to evaluate.
+ * @param int|string $cdef The cdef id to evaluate.
  * @param mixed $value The raw value to transform (used as CURRENT_DATA_SOURCE).
- * @param int $local_data_id The local data source id providing special-property/query context.
- * @param int $data_template_rrd_id Unused directly; retained for call-site symmetry with sibling
+ * @param int|string $local_data_id The local data source id providing special-property/query context.
+ * @param int|string|null $data_template_rrd_id Unused directly; retained for call-site symmetry with sibling
  *   CDEF-aware helpers.
  *
  * @return mixed The CDEF-transformed value; the original value on an unrecognized CDEF property
  *   or RPN type; or an empty string when a required `|query_*|` operand could not be resolved.
  */
-function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) {
+function thold_build_cdef(int|string $cdef, mixed $value, int|string $local_data_id, int|string|null $data_template_rrd_id): mixed {
 	if (!is_numeric($value)) {
 		return '';
 	}
@@ -1603,8 +1599,8 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
 							}
 						}
 
-						$cdef['value'] = str_replace('ALL_DATA_SOURCES_NODUPS', $total, $cdef['value']);
-						$cdef['value'] = str_replace('ALL_DATA_SOURCES_DUPS', $total, $cdef['value']);
+						$cdef['value'] = str_replace('ALL_DATA_SOURCES_NODUPS', (string) $total, $cdef['value']);
+						$cdef['value'] = str_replace('ALL_DATA_SOURCES_DUPS', (string) $total, $cdef['value']);
 					}
 				}
 
@@ -1695,13 +1691,13 @@ function thold_build_cdef($cdef, $value, $local_data_id, $data_template_rrd_id) 
  *
  * @param mixed $x The left operand ('U'/empty is treated as 0).
  * @param mixed $y The right operand ('U'/empty is treated as 0).
- * @param int $z The operator code: 1=add, 2=subtract, 3=multiply, 4=divide, 5=modulo.
- * @param int $local_data_id Used only for the local data source id in error log lines.
+ * @param int|string $z The operator code: 1=add, 2=subtract, 3=multiply, 4=divide, 5=modulo.
+ * @param int|string $local_data_id Used only for the local data source id in error log lines.
  *
- * @return mixed The operation result, or an empty string on a non-numeric operand or a
+ * @return int|float|string The operation result, or an empty string on a non-numeric operand or a
  *   division/modulo by zero.
  */
-function thold_rpn($x, $y, $z, $local_data_id = 0) {
+function thold_rpn(mixed $x, mixed $y, int|string $z, int|string $local_data_id = 0): int|float|string {
 	if (empty($x) || $x == 'U') {
 		$x = 0;
 	}

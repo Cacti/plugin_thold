@@ -23,6 +23,8 @@
 */
 
 chdir('../../');
+global $config;
+
 include_once('./include/auth.php');
 include_once($config['base_path'] . '/lib/api_graph.php');
 include_once($config['base_path'] . '/lib/api_tree.php');
@@ -167,7 +169,7 @@ switch(get_request_var('action')) {
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_add() {
+function thold_add(): void {
 	global $config;
 
 	$host_id              = get_filter_request_var('host_id');
@@ -229,7 +231,7 @@ function thold_add() {
  * elsewhere in the plugin. Called from this script's main
  * request-dispatch switch when action=actions.
  *
- * @return void
+ * @return never
  *
  * @global array $config         Cacti global configuration array
  *                               (declared but not used directly here).
@@ -240,7 +242,7 @@ function thold_add() {
  *                               label, used for the bulk-actions
  *                               confirmation display.
  */
-function do_actions() {
+function do_actions(): never {
 	global $config, $host_id, $thold_actions;
 
 	$tholds = [];
@@ -409,8 +411,9 @@ function do_actions() {
 		}
 	}
 
-	$tholds     = [];
-	$thold_list = '';
+	$tholds      = [];
+	$tholds_list = [];
+	$thold_list  = '';
 
 	foreach ($_POST as $var => $val) {
 		if (preg_match('/^chk_(.*)$/', $var, $matches)) {
@@ -538,8 +541,10 @@ function do_actions() {
  *  This is a generic function for this page that makes sure that
  *  we have a good request.  We want to protect against people who
  *  like to create issues with Cacti.
+ *
+ * @return void
  */
-function thold_request_validation() {
+function thold_request_validation(): void {
 	global $title, $rows_selector, $config, $reset_multi;
 
 	$default_status = read_config_option('thold_filter_default');
@@ -634,7 +639,7 @@ function thold_request_validation() {
  * @global array $item_rows     Default number of rows per page from
  *                              Cacti settings.
  */
-function list_tholds() {
+function list_tholds(): void {
 	global $thold_actions, $thold_states, $config, $host_id, $timearray, $thold_types, $item_rows;
 
 	thold_request_validation();
@@ -655,34 +660,34 @@ function list_tholds() {
 	$statefilter = thold_get_state_filter(get_request_var('state'));
 
 	if (!isempty_request_var('host_id') && get_request_var('host_id') != '-1') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . 'td.host_id = ' . get_request_var('host_id');
+		$sql_where .= ' AND td.host_id = ' . get_request_var('host_id');
 	}
 
 	if (!isempty_request_var('data_template_id') && get_request_var('data_template_id') != '-1') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . 'td.data_template_id = ' . get_request_var('data_template_id');
+		$sql_where .= ' AND td.data_template_id = ' . get_request_var('data_template_id');
 	}
 
 	if (!isempty_request_var('thold_template_id')) {
 		if (get_request_var('thold_template_id') > 0) {
-			$sql_where .= ($sql_where == '' ? '(' : ' AND ') . '(td.thold_template_id = ' . get_request_var('thold_template_id') . ' AND td.template_enabled = "on")';
+			$sql_where .= ' AND (td.thold_template_id = ' . get_request_var('thold_template_id') . ' AND td.template_enabled = "on")';
 		} elseif (get_request_var('thold_template_id') == '-2') {
-			$sql_where .= ($sql_where == '' ? '(' : ' AND ') . '(td.template_enabled != "on")';
+			$sql_where .= ' AND (td.template_enabled != "on")';
 		}
 	}
 
 	if (get_request_var('rfilter') != '') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . ' td.name_cache ' . thold_rlike_clause(get_request_var('rfilter'));
+		$sql_where .= ' AND  td.name_cache ' . thold_rlike_clause(get_request_var('rfilter'));
 	}
 
 	if ($statefilter != '') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . $statefilter;
+		$sql_where .= ' AND ' . $statefilter;
 	}
 
 	if (get_request_var('site_id') != '-1') {
 		if (get_request_var('site_id') == '0') {
-			$sql_where .= ($sql_where == '' ? '(' : ' AND') . ' h.site_id IS NULL';
+			$sql_where .= ' AND h.site_id IS NULL';
 		} elseif (!isempty_request_var('site_id')) {
-			$sql_where .= ($sql_where == '' ? '(' : ' AND') . ' h.site_id = ' . get_request_var('site_id');
+			$sql_where .= ' AND h.site_id = ' . get_request_var('site_id');
 		}
 	}
 
@@ -1169,8 +1174,9 @@ function list_tholds() {
  * @global array $syslog_priority_array  Syslog priority option list
  *                                       used by syslog-related fields.
  */
-function thold_edit() {
+function thold_edit(): void {
 	global $config, $graph_timespans, $syslog_facil_array, $syslog_priority_array;
+	global $thold_types, $repeatarray, $alertarray, $timearray, $bl_types, $thold_timespans, $data_types, $thold_decimal_digits, $thold_units_convert_array;
 
 	if (isset_request_var('id') && get_filter_request_var('id') > 0) {
 		$thold_data = db_fetch_row_prepared('SELECT *
@@ -1414,6 +1420,8 @@ function thold_edit() {
 					thold_modify_values_by_cdef($td);
 
 					$severity = get_thold_severity($td);
+
+					$color = '';
 
 					switch($severity) {
 						case THOLD_SEVERITY_DISABLED:

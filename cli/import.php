@@ -27,6 +27,8 @@ ini_set('max_execution_time', '0');
 
 error_reporting(E_ALL);
 
+global $config;
+
 include(__DIR__ . '/../../../include/cli_check.php');
 include_once($config['base_path'] . '/lib/xml.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -160,7 +162,7 @@ if ($errors == 0) {
  *                       locate setup.php when plugin_thold_version()
  *                       isn't already loaded.
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -177,7 +179,7 @@ function display_version() {
  *
  * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print PHP_EOL;

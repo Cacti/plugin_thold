@@ -36,7 +36,7 @@
  *
  * @return void
  */
-function pre_process_device_notifications() {
+function pre_process_device_notifications(): void {
 	$delay_criteria = read_config_option('alert_notification_pause');
 	$now            = time();
 	$triggers       = [];
@@ -53,11 +53,7 @@ function pre_process_device_notifications() {
 		foreach ($options as $option) {
 			$value_array = explode('|', $option);
 
-			if (isset($value_array[0])) {
-				$value = $value_array[0];
-			} else {
-				$value = '';
-			}
+			$value = $value_array[0];
 
 			if (isset($value_array[1])) {
 				$type = $value_array[1];
@@ -212,11 +208,12 @@ function pre_process_device_notifications() {
  *   the status of the hosts in question, and if they are still in a down
  *   state, a final notification will be sent via Email and or Command with
  *
- * @param array $last_trigger Any active triggers that may or may not remain active.
- * @param array $triggers     Any new triggers that may be part of an existing delay
- *                            or a new delay based upon the ruleset.
- * @param int   $now          The Unix Timestamp of the start time for the sample period.
- * @param int   $last_check   The Unix Timestamp of the last time that a check was performed.
+ * @param mixed      $last_trigger Any active triggers that may or may not remain active
+ *                                (the decoded JSON setting, or '' when unset).
+ * @param array      $triggers     Any new triggers that may be part of an existing delay
+ *                                 or a new delay based upon the ruleset.
+ * @param int        $now          The Unix Timestamp of the start time for the sample period.
+ * @param int|string|null $last_check The Unix Timestamp of the last time that a check was performed.
  *
  * @return void Though the trigger variable that was passed by reference
  *              will be modified based upon the findings.  For example, if a
@@ -224,7 +221,7 @@ function pre_process_device_notifications() {
  *              be unset, also if we find additional events for and existing
  *              delay, it will be removed from the new events.
  */
-function check_for_expired_delays(&$last_trigger, $triggers, $now, $last_check) {
+function check_for_expired_delays(mixed &$last_trigger, array $triggers, int $now, int|string|null $last_check): void {
 	$delay_period   = read_config_option('alert_notification_delay');
 
 	if (cacti_sizeof($last_trigger)) {
@@ -317,73 +314,74 @@ function check_for_expired_delays(&$last_trigger, $triggers, $now, $last_check) 
  *   end will set the config option for the next sampling interval to
  *   evaluate.
  *
- * @param array $last_trigger Any active triggers that may or may not remain active.
- * @param array $triggers     Any new triggers that may be part of an existing delay
- *                            or a new delay based upon the ruleset.
- * @param int   $now          The Unix Timestamp of the start time for the sample period.
- * @param int   $last_check   The Unix Timestamp of the last time that a check was performed.
+ * @param mixed      $last_trigger Any active triggers that may or may not remain active
+ *                                (the decoded JSON setting, or '' when unset).
+ * @param array      $triggers     Any new triggers that may be part of an existing delay
+ *                                 or a new delay based upon the ruleset.
+ * @param int        $now          The Unix Timestamp of the start time for the sample period.
+ * @param int|string|null $last_check The Unix Timestamp of the last time that a check was performed.
  *
  * @return void
  */
-function check_for_new_delays($last_trigger, $triggers, $now, $last_check) {
+function check_for_new_delays(mixed $last_trigger, array $triggers, int $now, int|string|null $last_check): void {
 	$delay_period   = read_config_option('alert_notification_delay');
 }
 
 /**
  * Database advisory-lock name for one notification worker slot.
  *
- * @param int $thread
+ * @param int|string $thread
  *
  * @return string
  */
-function thold_notification_lock_name($thread) {
+function thold_notification_lock_name(int|string $thread): string {
 	return 'thold_notify_child_' . (int) $thread;
 }
 
 /**
  * Acquire the cross-platform worker lease without waiting.
  *
- * @param int $thread
+ * @param int|string $thread
  *
  * @return bool
  */
-function thold_notification_acquire_lock($thread) {
+function thold_notification_acquire_lock(int|string $thread): bool {
 	return (int) db_fetch_cell_prepared("SELECT GET_LOCK(CONCAT(DATABASE(), ':', ?), 0)", [thold_notification_lock_name($thread)]) === 1;
 }
 
 /**
  * Verify that this database connection still owns the worker lease.
  *
- * @param int $thread
+ * @param int|string $thread
  *
  * @return bool
  */
-function thold_notification_owns_lock($thread) {
+function thold_notification_owns_lock(int|string $thread): bool {
 	return (int) db_fetch_cell_prepared("SELECT IS_USED_LOCK(CONCAT(DATABASE(), ':', ?)) = CONNECTION_ID()", [thold_notification_lock_name($thread)]) === 1;
 }
 
 /**
  * Release the worker lease held by this database connection.
  *
- * @param int $thread
+ * @param int|string $thread
  *
  * @return bool
  */
-function thold_notification_release_lock($thread) {
+function thold_notification_release_lock(int|string $thread): bool {
 	return (int) db_fetch_cell_prepared("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':', ?))", [thold_notification_lock_name($thread)]) === 1;
 }
 
 /**
  * Probe Unix process liveness without treating a permission error as death.
  *
- * @param int           $pid
- * @param callable|null $getpgid
- * @param callable|null $kill
- * @param callable|null $last_error
+ * @param int|string          $pid
+ * @param callable|false|null $getpgid
+ * @param callable|false|null $kill
+ * @param callable|false|null $last_error
  *
  * @return bool|null True when alive, false when confirmed gone, null when unknown.
  */
-function thold_notification_probe_process($pid, $getpgid = null, $kill = null, $last_error = null) {
+function thold_notification_probe_process(int|string $pid, callable|false|null $getpgid = null, callable|false|null $kill = null, callable|false|null $last_error = null): ?bool {
 	$pid = (int) $pid;
 
 	if ($pid <= 0) {
@@ -434,15 +432,15 @@ function thold_notification_probe_process($pid, $getpgid = null, $kill = null, $
 /**
  * Verify that a live PID was already running when its process row was created.
  *
- * @param int           $pid
- * @param int           $registered_at
- * @param int           $current_timestamp
+ * @param int|string    $pid
+ * @param int|string    $registered_at
+ * @param int|string    $current_timestamp
  * @param callable|null $elapsed Optional process-age probe used by tests.
  *
  * @return bool|null True for the registered process, false for a reused PID,
  *                   or null when process identity cannot be verified.
  */
-function thold_notification_process_matches($pid, $registered_at, $current_timestamp, $elapsed = null) {
+function thold_notification_process_matches(int|string $pid, int|string $registered_at, int|string $current_timestamp, ?callable $elapsed = null): ?bool {
 	$pid               = (int) $pid;
 	$registered_at     = (int) $registered_at;
 	$current_timestamp = (int) $current_timestamp;
@@ -477,16 +475,16 @@ function thold_notification_process_matches($pid, $registered_at, $current_times
 /**
  * Read process age using procps seconds with a portable ps fallback.
  *
- * @param int   $pid
- * @param mixed $runner Optional command runner used by tests.
+ * @param int|string          $pid
+ * @param callable|false|null $runner Optional command runner used by tests.
  *
  * @return int|false
  */
-function thold_notification_probe_elapsed($pid, $runner = null) {
+function thold_notification_probe_elapsed(int|string $pid, callable|false|null $runner = null): int|false {
 	$pid = (int) $pid;
 
 	if ($runner === null && function_exists('exec')) {
-		$runner = static function ($field, $process_id) {
+		$runner = static function (string $field, int $process_id): array {
 			$output = [];
 			$status = 1;
 			exec('LC_ALL=C ps -o ' . $field . '= -p ' . (int) $process_id, $output, $status);
@@ -525,7 +523,7 @@ function thold_notification_probe_elapsed($pid, $runner = null) {
  *
  * @return int|false
  */
-function thold_notification_elapsed_seconds($elapsed) {
+function thold_notification_elapsed_seconds(mixed $elapsed): int|false {
 	$elapsed = trim((string) $elapsed);
 
 	if (ctype_digit($elapsed)) {
@@ -536,8 +534,8 @@ function thold_notification_elapsed_seconds($elapsed) {
 		return false;
 	}
 
-	$days    = isset($parts[1]) && $parts[1] !== '' ? (int) $parts[1] : 0;
-	$hours   = isset($parts[2]) && $parts[2] !== '' ? (int) $parts[2] : 0;
+	$days    = $parts[1] !== '' ? (int) $parts[1] : 0;
+	$hours   = $parts[2] !== '' ? (int) $parts[2] : 0;
 	$minutes = (int) $parts[3];
 	$seconds = (int) $parts[4];
 
@@ -548,11 +546,11 @@ function thold_notification_elapsed_seconds($elapsed) {
  * A process row is stale only after its latest heartbeat exceeds the timeout.
  *
  * @param array<string,mixed> $process
- * @param int                 $timeout
+ * @param int|string          $timeout
  *
  * @return bool
  */
-function thold_notification_process_is_stale(array $process, $timeout) {
+function thold_notification_process_is_stale(array $process, int|string $timeout): bool {
 	$heartbeat = (int) ($process['heartbeat_at'] ?? ($process['started_at'] ?? 0));
 	$now       = (int) ($process['current_timestamp'] ?? time());
 	$timeout   = max(1, (int) $timeout);
@@ -563,15 +561,15 @@ function thold_notification_process_is_stale(array $process, $timeout) {
 /**
  * Register a worker only after acquiring its database-backed lease.
  *
- * @param int           $thread
- * @param int           $timeout
+ * @param int|string    $thread
+ * @param int|string    $timeout
  * @param callable|null $lock    Optional lease acquisition used by tests.
  * @param callable|null $probe   Optional process liveness probe used by tests.
  * @param callable|null $identity Optional process-start probe used by tests.
  *
  * @return bool
  */
-function thold_notification_register_process($thread, $timeout = 3600, $lock = null, $probe = null, $identity = null) {
+function thold_notification_register_process(int|string $thread, int|string $timeout = 3600, ?callable $lock = null, ?callable $probe = null, ?callable $identity = null): bool {
 	global $config;
 
 	$acquired = is_callable($lock) ? (bool) $lock($thread) : thold_notification_acquire_lock($thread);
@@ -654,11 +652,11 @@ function thold_notification_register_process($thread, $timeout = 3600, $lock = n
 /**
  * Claim all currently unowned queue rows for one registered worker.
  *
- * @param int $pid
+ * @param int|string $pid
  *
- * @return int
+ * @return int|false The number of claimed rows, or false when the row count is unavailable.
  */
-function thold_notification_claim($pid) {
+function thold_notification_claim(int|string $pid): int|false {
 	$pid = (int) $pid;
 
 	if ($pid <= 0) {
@@ -706,11 +704,11 @@ function thold_notification_claim($pid) {
 /**
  * Release unfinished rows when a worker stops or suspends.
  *
- * @param int $pid
+ * @param int|string $pid
  *
  * @return bool
  */
-function thold_notification_release_claim($pid) {
+function thold_notification_release_claim(int|string $pid): bool {
 	$pid = (int) $pid;
 
 	if ($pid <= 0) {
@@ -727,13 +725,13 @@ function thold_notification_release_claim($pid) {
 /**
  * Release queue and process ownership exactly once during shutdown.
  *
- * @param int  $pid
- * @param int  $thread
- * @param bool $registered
+ * @param int|string|null $pid
+ * @param int|string|null $thread
+ * @param bool|null       $registered
  *
  * @return bool
  */
-function thold_notification_cleanup($pid, $thread, &$registered) {
+function thold_notification_cleanup(int|string|null $pid, int|string|null $thread, ?bool &$registered): bool {
 	if (!$registered) {
 		return true;
 	}
@@ -756,7 +754,7 @@ function thold_notification_cleanup($pid, $thread, &$registered) {
  *
  * @return void
  */
-function thold_notification_shutdown() {
+function thold_notification_shutdown(): void {
 	global $notification_registered, $pid, $thread;
 
 	thold_notification_cleanup($pid, $thread, $notification_registered);
@@ -768,13 +766,13 @@ function thold_notification_shutdown() {
  * @param string     $sql
  * @param array      $params
  * @param array<int> $ids
- * @param int        $pid
+ * @param int|string $pid
  *
  * @return bool
  *
  * @throws RuntimeException When the claim was revoked before completion.
  */
-function thold_notification_complete($sql, array $params, array $ids, $pid) {
+function thold_notification_complete(string $sql, array $params, array $ids, int|string $pid): bool {
 	$ids      = array_values(array_filter(array_map('intval', $ids)));
 	$expected = cacti_sizeof($ids);
 	$updated  = db_execute_prepared($sql, $params);
@@ -823,7 +821,7 @@ function thold_notification_complete($sql, array $params, array $ids, $pid) {
  *
  * @return string
  */
-function thold_notification_error_message($message) {
+function thold_notification_error_message(mixed $message): string {
 	$message = str_replace(["\r", "\n"], ' ', (string) $message);
 
 	if (function_exists('mb_check_encoding') && !mb_check_encoding($message, 'UTF-8')) {
@@ -838,13 +836,13 @@ function thold_notification_error_message($message) {
 /**
  * Refresh a worker heartbeat only while this connection owns its lease.
  *
- * @param int $thread
+ * @param int|string $thread
  *
  * @return void
  *
  * @throws RuntimeException When the lease was lost.
  */
-function thold_notification_heartbeat($thread) {
+function thold_notification_heartbeat(int|string $thread): void {
 	if (!thold_notification_owns_lock($thread)) {
 		throw new RuntimeException('Notification worker lease was lost.');
 	}
@@ -858,16 +856,16 @@ function thold_notification_heartbeat($thread) {
  * Optional callables keep the startup ordering executable in unit tests. The
  * CLI passes none of them and therefore uses the production implementations.
  *
- * @param int           $thread
- * @param int           $timeout
- * @param int|null      $worker_pid
+ * @param int|string      $thread
+ * @param int|string      $timeout
+ * @param int|string|null $worker_pid
  * @param callable|null $shutdown_registrar
  * @param callable|null $register_worker
  * @param callable|null $run_worker
  *
  * @return bool False when registration fails; true after a completed drain.
  */
-function thold_notification_main($thread, $timeout = 3600, $worker_pid = null, $shutdown_registrar = null, $register_worker = null, $run_worker = null) {
+function thold_notification_main(int|string $thread, int|string $timeout = 3600, int|string|null $worker_pid = null, ?callable $shutdown_registrar = null, ?callable $register_worker = null, ?callable $run_worker = null): bool {
 	global $notification_registered, $pid;
 
 	$pid                     = $worker_pid === null ? getmypid() : (int) $worker_pid;
@@ -890,7 +888,7 @@ function thold_notification_main($thread, $timeout = 3600, $worker_pid = null, $
 			return false;
 		}
 
-		$total_rows = $run_worker($pid, 'all', static function () use ($thread) {
+		$total_rows = $run_worker($pid, 'all', static function () use ($thread): void {
 			thold_notification_heartbeat($thread);
 		});
 	} catch (Throwable $error) {
@@ -910,13 +908,13 @@ function thold_notification_main($thread, $timeout = 3600, $worker_pid = null, $
 /**
  * Mark an unsupported queue topic terminal so it cannot poison every run.
  *
- * @param int    $id
- * @param int    $pid
- * @param string $topic
+ * @param int|string  $id
+ * @param int|string  $pid
+ * @param string|null $topic
  *
  * @return bool
  */
-function thold_notification_reject_unknown_topic($id, $pid, $topic) {
+function thold_notification_reject_unknown_topic(int|string $id, int|string $pid, ?string $topic): bool {
 	$message = thold_notification_error_message('Unsupported notification topic: ' . (string) $topic);
 
 	return thold_notification_complete('UPDATE notification_queue
@@ -932,13 +930,13 @@ function thold_notification_reject_unknown_topic($id, $pid, $topic) {
 /**
  * Claim, drain, and always release one worker's queue slice.
  *
- * @param int           $pid
+ * @param int|string    $pid
  * @param int|string    $max_records
  * @param callable|null $heartbeat
  *
- * @return int
+ * @return int|false The number of claimed rows, or false when the row count is unavailable.
  */
-function thold_notification_run($pid, $max_records = 'all', $heartbeat = null) {
+function thold_notification_run(int|string $pid, int|string $max_records = 'all', ?callable $heartbeat = null): int|false {
 	if (is_callable($heartbeat)) {
 		$heartbeat();
 	}
@@ -966,14 +964,14 @@ function thold_notification_run($pid, $max_records = 'all', $heartbeat = null) {
  * applies device-down notification-storm delay processing, then processes non-device
  * notifications, then device notifications, with a heartbeat callback invoked between each phase.
  *
- * @param int $pid The worker process id that has already claimed queue rows to process.
+ * @param int|string $pid The worker process id that has already claimed queue rows to process.
  * @param int|string $max_records The maximum number of records to process, or 'all'.
  * @param callable|null $heartbeat Optional callback invoked between phases to refresh the
  *   worker's lease.
  *
  * @return void
  */
-function thold_notification_execute($pid = 0, $max_records = 'all', $heartbeat = null) {
+function thold_notification_execute(int|string $pid = 0, int|string $max_records = 'all', ?callable $heartbeat = null): void {
 	$pid = (int) $pid;
 
 	if ($pid <= 0) {
@@ -1023,11 +1021,11 @@ function thold_notification_execute($pid = 0, $max_records = 'all', $heartbeat =
  * thold_notification_retry_delay - computes a bounded exponential backoff delay (in seconds) for
  * a retried notification delivery attempt.
  *
- * @param int $attempt The attempt number (1-based; values below 1 are clamped to 1).
+ * @param int|string $attempt The attempt number (1-based; values below 1 are clamped to 1).
  *
  * @return int The delay in seconds, doubling per attempt and capped at 3600.
  */
-function thold_notification_retry_delay($attempt) {
+function thold_notification_retry_delay(int|string $attempt): int {
 	$attempt = max(1, (int) $attempt);
 
 	return min(3600, 60 * (2 ** ($attempt - 1)));
@@ -1040,7 +1038,7 @@ function thold_notification_retry_delay($attempt) {
  *
  * @return array<string,mixed>
  */
-function thold_notification_queue_status_cells(array $notification) {
+function thold_notification_queue_status_cells(array $notification): array {
 	$processed = (int) ($notification['event_processed'] ?? 0);
 
 	return [
@@ -1056,12 +1054,12 @@ function thold_notification_queue_status_cells(array $notification) {
  * thold_notification_fields - the named fields of a queued notification's event data, with ''
  * for any that are missing or null.
  *
- * @param array|null $data  The decoded event data.
- * @param array      $names The field names to read.
+ * @param mixed $data  The decoded event data (normally an array, or null when undecodable).
+ * @param array $names The field names to read.
  *
  * @return array<string, mixed> The fields, keyed by name.
  */
-function thold_notification_fields($data, array $names) {
+function thold_notification_fields(mixed $data, array $names): array {
 	$fields = [];
 
 	foreach ($names as $name) {
@@ -1078,13 +1076,15 @@ function thold_notification_fields($data, array $names) {
  * schedule a bounded exponential retry, so a permanent SMTP error cannot spin
  * every poller cycle forever.
  *
- * @param mixed $id
- * @param int   $pid
- * @param mixed $error
- * @param mixed $runtime
- * @param mixed $previous_attempts
+ * @param int|string      $id
+ * @param int|string      $pid
+ * @param mixed           $error             The mailer result ('' on success).
+ * @param int|float       $runtime
+ * @param int|string|null $previous_attempts
+ *
+ * @return bool
  */
-function thold_notification_record_delivery($id, $pid, $error, $runtime, $previous_attempts = 0) {
+function thold_notification_record_delivery(int|string $id, int|string $pid, mixed $error, int|float $runtime, int|string|null $previous_attempts = 0): bool {
 	return thold_notification_record_deliveries([(int) $id => $previous_attempts], $pid, $error, $runtime);
 }
 
@@ -1092,13 +1092,13 @@ function thold_notification_record_delivery($id, $pid, $error, $runtime, $previo
  * Record one grouped mail result with a single prepared update.
  *
  * @param array<int,int> $records Record ID => previous attempt count.
- * @param int            $pid     Owning notification worker.
- * @param string         $error
- * @param float          $runtime
+ * @param int|string     $pid     Owning notification worker.
+ * @param mixed          $error   The mailer result ('' on success).
+ * @param int|float      $runtime
  *
  * @return bool
  */
-function thold_notification_record_deliveries(array $records, $pid, $error, $runtime) {
+function thold_notification_record_deliveries(array $records, int|string $pid, mixed $error, int|float $runtime): bool {
 	$pid = (int) $pid;
 
 	if ($pid <= 0 || !cacti_sizeof($records)) {
@@ -1191,16 +1191,16 @@ function thold_notification_record_deliveries(array $records, $pid, $error, $run
  * notifications for this run into a single digest email) or running the configured command, and
  * recording each delivery result.
  *
- * @param int $pid The worker process id that has already claimed the queue rows to process.
+ * @param int|string $pid The worker process id that has already claimed the queue rows to process.
  * @param int|string $max_records The maximum number of records to process, or 'all'.
- * @param bool $prev_suspended Whether notifications were already suspended before this run
+ * @param mixed $prev_suspended Whether notifications were already suspended before this run
  *   started (suppresses a duplicate suspend log line).
  * @param callable|null $heartbeat Optional callback invoked between records to refresh the
  *   worker's lease.
  *
  * @return void
  */
-function process_device_notifications($pid, $max_records, $prev_suspended, $heartbeat = null) {
+function process_device_notifications(int|string $pid, int|string $max_records, mixed $prev_suspended, ?callable $heartbeat = null): void {
 	$one_email = read_config_option('alert_deadnotify_one_mail') == 'on' ? true : false;
 	$emails    = [];
 
@@ -1415,16 +1415,16 @@ function process_device_notifications($pid, $max_records, $prev_suspended, $hear
  * entries (mail and command topics, excluding device up/down topics), sending mail or running the
  * configured command, and recording each delivery result.
  *
- * @param int $pid The worker process id that has already claimed the queue rows to process.
+ * @param int|string $pid The worker process id that has already claimed the queue rows to process.
  * @param int|string $max_records The maximum number of records to process, or 'all'.
- * @param bool $prev_suspended Whether notifications were already suspended before this run
+ * @param mixed $prev_suspended Whether notifications were already suspended before this run
  *   started (suppresses a duplicate suspend log line).
  * @param callable|null $heartbeat Optional callback invoked between records to refresh the
  *   worker's lease.
  *
  * @return void
  */
-function process_non_device_notifications($pid, $max_records, $prev_suspended, $heartbeat = null) {
+function process_non_device_notifications(int|string $pid, int|string $max_records, mixed $prev_suspended, ?callable $heartbeat = null): void {
 	if ($max_records == 'all') {
 		$sql_limit = '';
 	} else {

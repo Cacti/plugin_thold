@@ -33,7 +33,7 @@
  *
  * @return void
  */
-function delete_old_thresholds() {
+function delete_old_thresholds(): void {
 	$tholds = db_fetch_assoc('SELECT td.id, td.data_template_rrd_id, td.local_data_id
 		FROM thold_data AS td
 		LEFT JOIN data_template_rrd AS dtr
@@ -52,11 +52,11 @@ function delete_old_thresholds() {
 /**
  * thold_api_thold_remove - deletes a threshold and its associated contact/daemon-data rows.
  *
- * @param int $id The threshold id to remove.
+ * @param int|string $id The threshold id to remove.
  *
  * @return void
  */
-function thold_api_thold_remove($id) {
+function thold_api_thold_remove(int|string $id): void {
 	db_execute_prepared('DELETE FROM thold_data
 		WHERE id = ?',
 		[$id]);
@@ -74,11 +74,11 @@ function thold_api_thold_remove($id) {
  * thold_api_thold_template_remove - deletes a threshold template and its contact rows, and
  * detaches any thresholds still referencing it.
  *
- * @param int $id The threshold template id to remove.
+ * @param int|string $id The threshold template id to remove.
  *
  * @return void
  */
-function thold_api_thold_template_remove($id) {
+function thold_api_thold_template_remove(int|string $id): void {
 	db_execute_prepared('DELETE FROM thold_template
 		WHERE id = ?',
 		[$id]);
@@ -100,7 +100,7 @@ function thold_api_thold_template_remove($id) {
  *
  * @return void
  */
-function thold_create_new_graph_from_template() {
+function thold_create_new_graph_from_template(): void {
 	if (!isset_request_var('host_id')) {
 		$device_id = 0;
 	} else {
@@ -146,9 +146,9 @@ function thold_create_new_graph_from_template() {
  * @param string|null $return_url Set, when the submitted values fail validation, to the edit
  *   form the caller should send the browser back to.
  *
- * @return int|false The saved threshold's id, or false when nothing was saved.
+ * @return int|string|false|null The saved threshold's id, or false when nothing was saved.
  */
-function save_thold(&$return_url = null) {
+function save_thold(?string &$return_url = null): int|string|false|null {
 	global $banner;
 
 	$data_query_id     = get_filter_request_var('data_query_id');
@@ -156,6 +156,7 @@ function save_thold(&$return_url = null) {
 	$graph_template_id = get_filter_request_var('graph_template_id');
 	$host_template_id  = get_filter_request_var('host_template_id');
 	$thold_template_id = get_filter_request_var('thold_template_id');
+	$template          = null;
 
 	if (isset_request_var('save_component_new_graphs')) {
 		// Correct issue where host_id variables comes back as an array
@@ -501,6 +502,8 @@ function save_thold(&$return_url = null) {
 		get_filter_request_var('snmp_event_warning_severity');
 	}
 
+	$data_source_info = ['data_template_id' => null, 'data_source_name' => null];
+
 	if (!empty($data_template_rrd_id)) {
 		$data_source_name = db_fetch_cell_prepared('SELECT data_source_name
 			FROM data_template_rrd
@@ -800,9 +803,9 @@ function save_thold(&$return_url = null) {
  * @param string $field_name The form field name, passed through to thold_display_to_raw() for
  *   error tracking.
  *
- * @return mixed The rounded raw value, '0' for a literal zero, or an empty string when unset.
+ * @return string|float The rounded raw value, '0' for a literal zero, or an empty string when unset.
  */
-function trim_round_request_var($variable, $digits = 0, $field_name = '') {
+function trim_round_request_var(string $variable, int $digits = 0, string $field_name = ''): string|float {
 	$variable = trim(get_nfilter_request_var($variable));
 
 	if (!empty($variable)) {
@@ -828,12 +831,12 @@ function trim_round_request_var($variable, $digits = 0, $field_name = '') {
  * thold_save_threshold_contacts - replaces a threshold's notification contact assignments with
  * the given list.
  *
- * @param int $id The threshold id to update contacts for.
+ * @param int|string $id The threshold id to update contacts for.
  * @param array $contacts The contact ids to assign to the threshold.
  *
  * @return void
  */
-function thold_save_threshold_contacts($id, $contacts) {
+function thold_save_threshold_contacts(int|string $id, array $contacts): void {
 	db_execute_prepared('DELETE
 		FROM plugin_thold_threshold_contact
 		WHERE thold_id = ?',
@@ -857,7 +860,7 @@ function thold_save_threshold_contacts($id, $contacts) {
  *
  * @return void
  */
-function thold_validation_error(&$banner, $message, $fields) {
+function thold_validation_error(string &$banner, string $message, array $fields): void {
 	$banner .= ($banner != '' ? '<br>' : '') . $message;
 
 	foreach ($fields as $field) {
@@ -878,7 +881,7 @@ function thold_validation_error(&$banner, $message, $fields) {
  * @return bool True when valid (or when validation is skipped for a new threshold);
  *   false when one or more rules failed.
  */
-function thold_validate_save($save, $type = 'thold_template', $skip_new = false) {
+function thold_validate_save(array $save, string $type = 'thold_template', bool $skip_new = false): bool {
 	/**
 	 * Type Types:
 	 * 0 - Hi / Low
@@ -1016,7 +1019,7 @@ function thold_validate_save($save, $type = 'thold_template', $skip_new = false)
  *
  * @return bool True when none of the threshold value fields were submitted with a value.
  */
-function thold_request_is_value_free() {
+function thold_request_is_value_free(): bool {
 	$fields = [
 		'thold_type',
 		'thold_hi', 'thold_low', 'thold_fail_trigger',
@@ -1046,7 +1049,7 @@ function thold_request_is_value_free() {
  *
  * @return string A thold.php URL relative to the plugin directory.
  */
-function thold_edit_url($save) {
+function thold_edit_url(array $save): string {
 	if (!empty($save['id'])) {
 		return 'thold.php?action=edit&header=false&id=' . (int) $save['id'];
 	}
@@ -1070,7 +1073,7 @@ function thold_edit_url($save) {
  *
  * @return string The URL to redirect to.
  */
-function thold_safe_redirect_target($url, $fallback) {
+function thold_safe_redirect_target(mixed $url, string $fallback): string {
 	$url = trim(sanitize_uri((string) $url));
 
 	if ($url === '') {
@@ -1109,11 +1112,11 @@ function thold_safe_redirect_target($url, $fallback) {
  * thold_threshold_enable - enables a threshold (per-threshold enable flag) and resets its fail
  * counters/alert state, subject to the caller's realm authorization.
  *
- * @param int $id The threshold id to enable.
+ * @param int|string|null $id The threshold id to enable.
  *
  * @return void
  */
-function thold_threshold_enable($id) {
+function thold_threshold_enable(int|string|null $id): void {
 	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
 		db_execute_prepared("UPDATE thold_data
 			SET thold_per_enabled = 'on',
@@ -1131,11 +1134,11 @@ function thold_threshold_enable($id) {
  * thold_threshold_disable - disables a threshold (per-threshold enable flag) and resets its fail
  * counters/alert state, subject to the caller's realm authorization.
  *
- * @param int $id The threshold id to disable.
+ * @param int|string|null $id The threshold id to disable.
  *
  * @return void
  */
-function thold_threshold_disable($id) {
+function thold_threshold_disable(int|string|null $id): void {
 	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
 		db_execute_prepared("UPDATE thold_data
 			SET thold_per_enabled = '',
@@ -1153,13 +1156,13 @@ function thold_threshold_disable($id) {
  * thold_threshold_ack_prompt - renders the confirmation form (with an optional operator comment
  * field) shown before acknowledging a threshold.
  *
- * @param int $id The threshold id being acknowledged.
+ * @param int|string|null $id The threshold id being acknowledged.
  *
  * @global array $config Cacti's global configuration array.
  *
  * @return void
  */
-function thold_threshold_ack_prompt($id) {
+function thold_threshold_ack_prompt(int|string|null $id): void {
 	global $config;
 
 	top_header();
@@ -1204,11 +1207,11 @@ function thold_threshold_ack_prompt($id) {
  * thold_threshold_ack - acknowledges a threshold (clearing its acknowledgment flag) and records
  * the acknowledgment, subject to the caller's realm authorization and graph permissions.
  *
- * @param int $id The threshold id to acknowledge.
+ * @param int|string|null $id The threshold id to acknowledge.
  *
  * @return void
  */
-function thold_threshold_ack($id) {
+function thold_threshold_ack(int|string|null $id): void {
 	if (api_user_realm_auth('thold.php')) {
 		if (is_thold_allowed($id)) {
 			plugin_thold_log_changes($id, 'acknowledge_threshold', ['id' => $id]);
@@ -1228,11 +1231,11 @@ function thold_threshold_ack($id) {
  * is configured to auto-reset acknowledgment), subject to the caller's realm authorization and
  * graph permissions.
  *
- * @param int $id The threshold id to update.
+ * @param int|string|null $id The threshold id to update.
  *
  * @return void
  */
-function thold_threshold_suspend_ack($id) {
+function thold_threshold_suspend_ack(int|string|null $id): void {
 	if (api_user_realm_auth('thold.php')) {
 		if (is_thold_allowed($id)) {
 			plugin_thold_log_changes($id, 'suspend_acknowledge_threshold', ['id' => $id]);
@@ -1250,11 +1253,11 @@ function thold_threshold_suspend_ack($id) {
  * thold_threshold_resume_ack - re-applies acknowledgment to a still-alerting threshold configured
  * to auto-reset acknowledgment, subject to the caller's realm authorization and graph permissions.
  *
- * @param int $id The threshold id to update.
+ * @param int|string|null $id The threshold id to update.
  *
  * @return void
  */
-function thold_threshold_resume_ack($id) {
+function thold_threshold_resume_ack(int|string|null $id): void {
 	if (api_user_realm_auth('thold.php')) {
 		if (is_thold_allowed($id)) {
 			plugin_thold_log_changes($id, 'resume_acknowledge_threshold', ['id' => $id]);
@@ -1275,7 +1278,7 @@ function thold_threshold_resume_ack($id) {
  *
  * @return void
  */
-function thold_prune_old_data() {
+function thold_prune_old_data(): void {
 	// Remove failed entries from removed devices
 	db_execute('DELETE pthf
 		FROM plugin_thold_host_failed AS pthf

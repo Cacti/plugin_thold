@@ -49,7 +49,7 @@ function plugin_thold_csp_nonce(): string {
  *
  * @return string The sanitized search string.
  */
-function sanitize_thold_sort_string($string) {
+function sanitize_thold_sort_string(string $string): string {
 	static $drop_char_match   = ['^', '$', '<', '>', '`', '\'', '"', '|', '?', '+', '[', ']', '{', '}', '#', ';', '!', '=', '*'];
 	static $drop_char_replace = [' ', ' ', ' ', ' ', '', '', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' '];
 
@@ -79,7 +79,7 @@ function sanitize_thold_sort_string($string) {
  *
  * @return string The elapsed time (or 'Never'/'Since Created'/'< 1 Minute') as applicable.
  */
-function get_time_since_last_event($thold) {
+function get_time_since_last_event(array $thold): string {
 	$local_data_id = $thold['local_data_id'];
 
 	if (empty($thold['instate']) || $thold['instate'] < 60) {
@@ -109,7 +109,7 @@ function get_time_since_last_event($thold) {
  *
  * @return void
  */
-function thold_tabs() {
+function thold_tabs(): void {
 	global $config;
 
 	// present a tabbed interface
@@ -150,7 +150,7 @@ function thold_tabs() {
  *
  * @return void
  */
-function thold_legend() {
+function thold_legend(): void {
 	global $thold_states;
 
 	html_start_box('', '100%', false, '3', 'center', '');
@@ -182,7 +182,7 @@ function thold_legend() {
  *
  * @return void
  */
-function host_legend() {
+function host_legend(): void {
 	global $thold_host_states;
 
 	html_start_box('', '100%', false, '3', 'center', '');
@@ -214,7 +214,7 @@ function host_legend() {
  *
  * @return void
  */
-function log_legend() {
+function log_legend(): void {
 	global $thold_log_states;
 
 	html_start_box('', '100%', false, '3', 'center', '');
@@ -244,7 +244,7 @@ function log_legend() {
  *
  * @return array seconds => display label.
  */
-function thold_recent_times() {
+function thold_recent_times(): array {
 	return [
 		600   => __('%d Minutes', 10, 'thold'),
 		1200  => __('%d Minutes', 20, 'thold'),
@@ -262,7 +262,7 @@ function thold_recent_times() {
  *
  * @return int
  */
-function thold_recent_seconds() {
+function thold_recent_seconds(): int {
 	$seconds = (int) read_config_option('thold_recent_time');
 
 	return array_key_exists($seconds, thold_recent_times()) ? $seconds : 1800;
@@ -273,7 +273,7 @@ function thold_recent_seconds() {
  *
  * @return array seconds => display label; 0 means never.
  */
-function thold_refresh_intervals() {
+function thold_refresh_intervals(): array {
 	return [
 		0   => __('Never', 'thold'),
 		30  => __('%d Seconds', 30, 'thold'),
@@ -295,7 +295,7 @@ function thold_refresh_intervals() {
  *
  * @return void
  */
-function thold_filter_search_cells($label, $id, $size, $class = '') {
+function thold_filter_search_cells(string $label, string $id, int $size, string $class = ''): void {
 	print "<td>\n\t\t\t\t\t\t<label for='" . $id . "'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
 	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<input type='text'" . ($class !== '' ? " class='" . $class . "'" : '') . " id='" . $id . "' size='" . $size . "' value='" . html_escape_request_var($id) . "'>\n\t\t\t\t\t</td>\n";
 }
@@ -310,7 +310,7 @@ function thold_filter_search_cells($label, $id, $size, $class = '') {
  *
  * @return void
  */
-function thold_filter_rows_cells($label, $escape, $item_rows) {
+function thold_filter_rows_cells(string $label, bool $escape, array $item_rows): void {
 	print "<td>\n\t\t\t\t\t\t<label for='rows'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
 	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<select id='rows'>\n";
 	print "\t\t\t\t\t\t\t<option value='-1'" . (get_request_var('rows') == '-1' ? ' selected' : '') . '>' . __('Default', 'thold') . "</option>\n\t\t\t\t\t\t\t";
@@ -331,7 +331,7 @@ function thold_filter_rows_cells($label, $escape, $item_rows) {
  *
  * @return void
  */
-function thold_filter_site_cells($label) {
+function thold_filter_site_cells(string $label): void {
 	$site_id = get_request_var('site_id');
 
 	print "<td>\n\t\t\t\t\t\t<label for='site_id'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
@@ -360,7 +360,7 @@ function thold_filter_site_cells($label) {
  *
  * @return void
  */
-function thold_filter_state_cells($label) {
+function thold_filter_state_cells(string $label): void {
 	$state  = get_request_var('state');
 	$states = [
 		'-1' => __('All', 'thold'),
@@ -400,7 +400,7 @@ function thold_filter_state_cells($label) {
  *
  * @return void
  */
-function thold_filter_refresh_cells($label) {
+function thold_filter_refresh_cells(string $label): void {
 	print "<td>\n\t\t\t\t\t\t<label for='auto_refresh'>" . $label . "</label>\n\t\t\t\t\t</td>\n";
 	print "\t\t\t\t\t<td>\n\t\t\t\t\t\t<select id='auto_refresh'>\n\t\t\t\t\t\t\t";
 
@@ -422,7 +422,7 @@ function thold_filter_refresh_cells($label) {
  *
  * @return string
  */
-function thold_auto_refresh_script($form) {
+function thold_auto_refresh_script(string $form): string {
 	$selector = json_encode('#' . $form . ' #auto_refresh');
 	$search   = json_encode('#' . $form . ' #rfilter');
 
@@ -453,7 +453,7 @@ function thold_auto_refresh_script($form) {
  * plugin_thold_duration_convert - converts a stored repeat/alert/time duration code into its
  * poller-interval-relative display label, using the data source's own rrd_step where applicable.
  *
- * @param int $rra The local_data_id (or, per $field, the referenced id) whose rrd_step to use.
+ * @param int|string|null $rra The local_data_id (or, per $field, the referenced id) whose rrd_step to use.
  * @param mixed $data The raw stored duration code to convert.
  * @param string $type Which lookup array to use: 'repeat', 'alert', or 'time'.
  * @param string $field The column name to match $rra against (default 'local_data_id').
@@ -466,7 +466,7 @@ function thold_auto_refresh_script($form) {
  * @return mixed The display label for the code, or the raw $data when unmapped or $type is
  *   unrecognized, or an empty string when $data is empty.
  */
-function plugin_thold_duration_convert($rra, $data, $type, $field = 'local_data_id') {
+function plugin_thold_duration_convert(int|string|null $rra, mixed $data, string $type, string $field = 'local_data_id'): mixed {
 	global $config, $repeatarray, $alertarray, $timearray;
 
 	// handle a null data value
@@ -503,7 +503,7 @@ function plugin_thold_duration_convert($rra, $data, $type, $field = 'local_data_
  *
  * @return int One of the THOLD_SEVERITY_* constants.
  */
-function get_thold_severity(&$td) {
+function get_thold_severity(array &$td): int {
 	$severity = THOLD_SEVERITY_NORMAL;
 
 	if (($td['template_enabled'] == 'on' && $td['thold_enabled'] == 'off') || $td['thold_per_enabled'] == '') {
@@ -622,15 +622,15 @@ function get_thold_severity(&$td) {
  * or a fixed units suffix.
  *
  * @param mixed $value The numeric value to format.
- * @param int $digits The number of decimal digits to display.
- * @param int $baseu The magnitude base to scale by (1024 for binary, otherwise decimal/1000).
- * @param bool $show_suffix Whether to append the binary 'i' suffix (e.g. 'Ki') when $baseu is 1024.
+ * @param int|string|null $digits The number of decimal digits to display.
+ * @param int|float|string|false|null $baseu The magnitude base to scale by (1024 for binary, otherwise decimal/1000).
+ * @param bool|string $show_suffix Whether to append the binary 'i' suffix (e.g. 'Ki') when $baseu is 1024.
  * @param bool $show_units Whether to auto-scale and append a magnitude suffix at all.
- * @param string $units_suffix A fixed unit suffix to append instead of auto-scaling.
+ * @param string|false|null $units_suffix A fixed unit suffix to append instead of auto-scaling.
  *
  * @return string The formatted value, or '-' when $value isn't numeric.
  */
-function thold_format_number($value, $digits = 2, $baseu = 1024, $show_suffix = true, $show_units = false, $units_suffix = '') {
+function thold_format_number(mixed $value, int|string|null $digits = 2, int|float|string|false|null $baseu = 1024, bool|string $show_suffix = true, bool $show_units = false, string|false|null $units_suffix = ''): string {
 	$units  = '';
 	$suffix = '';
 
@@ -733,7 +733,7 @@ function thold_format_number($value, $digits = 2, $baseu = 1024, $show_suffix = 
  *
  * @return array<string, float> Suffix to the factor it multiplies by.
  */
-function thold_unit_suffixes() {
+function thold_unit_suffixes(): array {
 	static $suffixes = [
 		'y' => 1e-24,
 		'z' => 1e-21,
@@ -760,13 +760,13 @@ function thold_unit_suffixes() {
  * thold_display_to_raw - converts a displayed number with an optional SI-style unit suffix (e.g.
  * '100M') into its raw numeric value (e.g. 100000000), per thold_unit_suffixes()'s scale table.
  *
- * @param mixed $number The displayed value, optionally suffixed with a unit letter.
- * @param mixed $field_name The form field name, used to remember the raw entry and flag errors.
+ * @param string $number The displayed value, optionally suffixed with a unit letter.
+ * @param string $field_name The form field name, used to remember the raw entry and flag errors.
  *
- * @return mixed The raw numeric value, or false (raising a validation message) when the suffix
- *   is unrecognized.
+ * @return string|float|false The raw numeric value, or false (raising a validation message) when
+ *   the suffix is unrecognized.
  */
-function thold_display_to_raw($number, $field_name) {
+function thold_display_to_raw(string $number, string $field_name): string|float|false {
 	$number = trim($number);
 
 	$_SESSION['sess_field_values'][$field_name] = $number;
@@ -796,11 +796,11 @@ function thold_display_to_raw($number, $field_name) {
  * suffix (per thold_unit_suffixes()'s scale table) that keeps its scaled magnitude at least one;
  * the inverse of thold_display_to_raw().
  *
- * @param mixed $number The raw numeric value to convert.
+ * @param int|float|string|null $number The raw numeric value to convert.
  *
- * @return mixed The scaled, suffixed display string, or false when $number isn't numeric.
+ * @return string|false The scaled, suffixed display string, or false when $number isn't numeric.
  */
-function thold_raw_to_display($number) {
+function thold_raw_to_display(int|float|string|null $number): string|false {
 	if ($number != '') {
 		$number = trim($number);
 	}
@@ -814,7 +814,7 @@ function thold_raw_to_display($number) {
 	}
 
 	$multiplier = $number > 0 ? 1 : -1;
-	$number     = abs($number);
+	$number     = abs((float) $number);
 
 	// The largest scale that still leaves a value of one or more, where the
 	// empty suffix stands for a scale of one. Factors ascend, so the ratio
@@ -845,7 +845,7 @@ function thold_raw_to_display($number) {
  *
  * @return void
  */
-function thold_raise_message($message, $level = MESSAGE_LEVEL_NONE) {
+function thold_raise_message(string $message, int $level = MESSAGE_LEVEL_NONE): void {
 	static $thold_message_count = 0;
 	$message_id                 = 'thold_message_' . $thold_message_count;
 
@@ -866,11 +866,11 @@ function thold_raise_message($message, $level = MESSAGE_LEVEL_NONE) {
  * @param mixed       $replace Value to substitute.
  * @param string|null $subject Text containing the tag.
  */
-function thold_str_replace(string $search, $replace, ?string $subject): string {
+function thold_str_replace(string $search, mixed $replace, ?string $subject): string {
 	return str_replace($search, $replace ?? '', $subject ?? '');
 }
 
-function thold_graph_timespan_form_field(array $graph_timespans, $value): array {
+function thold_graph_timespan_form_field(array $graph_timespans, int|string|null $value): array {
 	return [
 		'friendly_name' => __('Graph Timespan'),
 		'method'        => 'drop_array',
@@ -881,7 +881,7 @@ function thold_graph_timespan_form_field(array $graph_timespans, $value): array 
 	];
 }
 
-function thold_acknowledgment_form_field($acknowledgment): array {
+function thold_acknowledgment_form_field(string $acknowledgment): array {
 	return [
 		'friendly_name' => __('Acknowledgment Options', 'thold'),
 		'description'   => __('There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>', 'thold'),

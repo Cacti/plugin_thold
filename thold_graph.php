@@ -25,6 +25,8 @@
 $guest_account = true;
 
 chdir('../../');
+global $config;
+
 include_once('./include/auth.php');
 
 require_once($config['base_path'] . '/lib/rrd.php');
@@ -130,7 +132,7 @@ $_SESSION['sess_nav_level_cache'] = [];
  * @global array $config    Cacti global configuration array (declared
  *                         but not used directly here).
  */
-function form_thold_filter() {
+function form_thold_filter(): void {
 	global $item_rows, $config;
 
 	?>
@@ -318,8 +320,8 @@ function form_thold_filter() {
  * @global array $thold_states    Threshold state option list used by
  *                                the filter form.
  */
-function tholds() {
-	global $config, $device_actions, $item_rows, $thold_classes, $thold_states;
+function tholds(): void {
+	global $config, $device_actions, $item_rows, $thold_classes, $thold_states, $thold_types, $timearray;
 
 	$default_status = read_config_option('thold_filter_default');
 
@@ -411,35 +413,35 @@ function tholds() {
 	$statefilter = thold_get_state_filter(get_request_var('state'));
 
 	if (get_request_var('rfilter') != '') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . 'td.name_cache ' . thold_rlike_clause(get_request_var('rfilter'));
+		$sql_where .= ' AND td.name_cache ' . thold_rlike_clause(get_request_var('rfilter'));
 	}
 
 	if (get_request_var('data_template_id') != '-1') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND') . ' td.data_template_id = ' . get_request_var('data_template_id');
+		$sql_where .= ' AND td.data_template_id = ' . get_request_var('data_template_id');
 	}
 
 	if (!isempty_request_var('thold_template_id')) {
 		if (get_request_var('thold_template_id') > 0) {
-			$sql_where .= ($sql_where == '' ? '(' : ' AND ') . '(td.thold_template_id = ' . get_request_var('thold_template_id') . ' AND td.template_enabled = "on")';
+			$sql_where .= ' AND (td.thold_template_id = ' . get_request_var('thold_template_id') . ' AND td.template_enabled = "on")';
 		} elseif (get_request_var('thold_template_id') == '-2') {
-			$sql_where .= ($sql_where == '' ? '(' : ' AND ') . '(td.template_enabled != "on")';
+			$sql_where .= ' AND (td.template_enabled != "on")';
 		}
 	}
 
 	if (get_request_var('host_id') != '-1') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND') . ' td.host_id = ' . get_request_var('host_id');
+		$sql_where .= ' AND td.host_id = ' . get_request_var('host_id');
 	}
 
 	if ($statefilter != '') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . $statefilter;
+		$sql_where .= ' AND ' . $statefilter;
 	}
 
 	if (get_request_var('site_id') == '-1') {
 		// Show all items
 	} elseif (get_request_var('site_id') == '0') {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . 'h.site_id IS NULL';
+		$sql_where .= ' AND h.site_id IS NULL';
 	} elseif (!isempty_request_var('site_id')) {
-		$sql_where .= ($sql_where == '' ? '(' : ' AND ') . 'h.site_id = ' . get_request_var('site_id');
+		$sql_where .= ' AND h.site_id = ' . get_request_var('site_id');
 	}
 
 	if ($sql_where != '') {
@@ -851,7 +853,7 @@ function tholds() {
  *                                 info (including 'class') used to pick
  *                                 the pill's colour class.
  */
-function thold_device_status_pill(&$host) {
+function thold_device_status_pill(array &$host): string {
 	global $thold_host_states;
 
 	$status = $host['status'];
@@ -892,7 +894,7 @@ function thold_device_status_pill(&$host) {
  *
  * @return string The human-readable, translated status label.
  */
-function get_uncolored_device_status(&$host) {
+function get_uncolored_device_status(array &$host): string {
 	$disabled = $host['disabled'];
 	$status   = $host['status'];
 
@@ -936,7 +938,7 @@ function get_uncolored_device_status(&$host) {
  * @global array $item_rows       Default number of rows per page from
  *                                Cacti settings.
  */
-function hosts() {
+function hosts(): void {
 	global $config, $device_actions, $item_rows;
 
 	// ================= input validation and session storage =================
@@ -1246,7 +1248,7 @@ function hosts() {
  * @global array $config    Cacti global configuration array (declared
  *                         but not used directly here).
  */
-function form_host_filter() {
+function form_host_filter(): void {
 	global $item_rows, $config;
 
 	?>
@@ -1377,7 +1379,7 @@ function form_host_filter() {
  *
  * @return void
  */
-function thold_validate_log_vars() {
+function thold_validate_log_vars(): void {
 	// ================= input validation and session storage =================
 	$filters = [
 		'rows' => [
@@ -1442,7 +1444,7 @@ function thold_validate_log_vars() {
  *
  * @return void
  */
-function thold_export_log() {
+function thold_export_log(): void {
 	$sql_where = '';
 
 	thold_validate_log_vars();
@@ -1491,7 +1493,7 @@ function thold_export_log() {
 	$sql_order  = '';
 	$total_rows = 0;
 
-	$logs = get_allowed_threshold_logs($sql_where, $sql_order, 100000, $total_rows);
+	$logs = get_allowed_threshold_logs($sql_where, $sql_order, '100000', $total_rows);
 
 	if (sizeof($logs)) {
 		$columns = array_keys($logs[0]);
@@ -1536,7 +1538,7 @@ function thold_export_log() {
  *                                     other functions in this file; not
  *                                     used directly here.
  */
-function thold_show_log() {
+function thold_show_log(): void {
 	global $config, $item_rows, $thold_log_states, $thold_status, $thold_types, $thold_log_retention;
 
 	thold_validate_log_vars();
@@ -1733,7 +1735,7 @@ function thold_show_log() {
  *                                   (declared but not used directly
  *                                   here).
  */
-function form_thold_log_filter() {
+function form_thold_log_filter(): void {
 	global $item_rows, $thold_log_states, $config;
 
 	?>

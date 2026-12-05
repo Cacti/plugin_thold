@@ -34,11 +34,11 @@ if (!defined('THOLD_UPGRADE_BASELINE')) {
  * thold_upgrade_needs_legacy - whether an installed Thold version predates the upgrade baseline and
  * so must go through cli/upgrade_legacy.php. An empty version is a fresh install, which does not.
  *
- * @param string|null $oldv The version recorded in plugin_config.
+ * @param string|false|null $oldv The version recorded in plugin_config.
  *
  * @return bool
  */
-function thold_upgrade_needs_legacy($oldv) {
+function thold_upgrade_needs_legacy(string|false|null $oldv): bool {
 	return $oldv != '' && cacti_version_compare($oldv, THOLD_UPGRADE_BASELINE, '<');
 }
 
@@ -48,7 +48,7 @@ function thold_upgrade_needs_legacy($oldv) {
  *
  * @return string
  */
-function thold_upgrade_legacy_message() {
+function thold_upgrade_legacy_message(): string {
 	return __('This Thold install is older than %s and cannot be upgraded automatically.  Run \'php plugins/thold/cli/upgrade_legacy.php\' from the Cacti directory, then reload this page.', THOLD_UPGRADE_BASELINE, 'thold');
 }
 
@@ -56,11 +56,11 @@ function thold_upgrade_legacy_message() {
  * thold_upgrade_blocked_by_legacy - logs and reports an install that predates the upgrade baseline,
  * so callers can stop before registering hooks, changing the schema or pruning files.
  *
- * @param string|null $oldv The version recorded in plugin_config.
+ * @param string|false|null $oldv The version recorded in plugin_config.
  *
  * @return bool True when the upgrade must not run.
  */
-function thold_upgrade_blocked_by_legacy($oldv) {
+function thold_upgrade_blocked_by_legacy(string|false|null $oldv): bool {
 	if (!thold_upgrade_needs_legacy($oldv)) {
 		return false;
 	}
@@ -85,7 +85,8 @@ function thold_upgrade_blocked_by_legacy($oldv) {
  *                    from THOLD_UPGRADE_BASELINE regardless of the
  *                    recorded installed version (default false).
  *
- * @return void|false False when the install is older than the baseline.
+ * @return bool|null False when the install is older than the baseline;
+ *                   otherwise null.
  *
  * @global array  $config           Cacti global configuration array;
  *                                 used to locate library/plugin files
@@ -94,7 +95,7 @@ function thold_upgrade_blocked_by_legacy($oldv) {
  *                                 other functions in this file; not
  *                                 used directly here.
  */
-function thold_upgrade_database($force = false) {
+function thold_upgrade_database(bool $force = false): ?bool {
 	global $config, $database_default;
 	include_once($config['library_path'] . '/database.php');
 	include_once($config['base_path'] . '/plugins/thold/setup.php');
@@ -634,6 +635,8 @@ function thold_upgrade_database($force = false) {
 			WHERE directory = "thold"',
 			[$v['version']]);
 	}
+
+	return null;
 }
 
 /**
@@ -644,7 +647,7 @@ function thold_upgrade_database($force = false) {
  *
  * @return void
  */
-function thold_setup_database() {
+function thold_setup_database(): void {
 	$data              = [];
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(11)', 'NULL' => false, 'auto_increment' => true];
 	$data['columns'][] = ['name' => 'thread_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];

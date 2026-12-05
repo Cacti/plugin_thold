@@ -37,7 +37,7 @@
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_draw_navigation_text($nav) {
+function thold_draw_navigation_text(array $nav): array {
 	global $config;
 
 	// Pages that share a breadcrumb mapping and level are registered together, in their original order
@@ -85,7 +85,7 @@ function thold_draw_navigation_text($nav) {
  *
  * @return void
  */
-function thold_navigation_add(&$nav, $url, $mapping, $level, $titles) {
+function thold_navigation_add(array &$nav, string $url, string $mapping, string $level, array $titles): void {
 	foreach ($titles as $action => $title) {
 		$nav[$url . ':' . $action] = [
 			'title'   => $title,
@@ -108,7 +108,7 @@ function thold_navigation_add(&$nav, $url, $mapping, $level, $titles) {
  * @global array $menu Cacti Console menu registry; this plugin's
  *                     entries are added.
  */
-function thold_config_insert() {
+function thold_config_insert(): void {
 	global $menu;
 
 	$menu[__('Management')]['plugins/thold/notify_lists.php']   = __('Notification Lists', 'thold');
@@ -147,7 +147,7 @@ function thold_config_insert() {
  *                                      fields are appended to
  *                                      'match_field'.
  */
-function thold_config_arrays() {
+function thold_config_arrays(): void {
 	global $config, $messages, $device_change_fields;
 
 	$messages['thold_save'] = [
@@ -196,7 +196,7 @@ function thold_config_arrays() {
  *                                definitions; updated in place with
  *                                this plugin's fields inserted.
  */
-function thold_config_form() {
+function thold_config_form(): void {
 	global $fields_host_edit;
 
 	$fields_host_edit2 = $fields_host_edit;
@@ -290,8 +290,9 @@ function thold_config_form() {
  *                                       used by syslog-related settings
  *                                       fields.
  */
-function thold_config_settings() {
+function thold_config_settings(): void {
 	global $tabs, $settings, $item_rows, $config, $syslog_facil_array, $syslog_priority_array;
+	global $thold_log_retention, $default_priority, $default_facility, $notification_pause_values, $notification_delay_values;
 
 	if (get_current_page() != 'settings.php') {
 		return;
@@ -540,7 +541,7 @@ function thold_config_settings() {
  *
  * @return array The settings field definition.
  */
-function thold_settings_spacer($title) {
+function thold_settings_spacer(string $title): array {
 	return [
 		'friendly_name' => $title,
 		'method'        => 'spacer',
@@ -556,7 +557,7 @@ function thold_settings_spacer($title) {
  *
  * @return array The settings field definition.
  */
-function thold_settings_checkbox($title, $description, $default = '') {
+function thold_settings_checkbox(string $title, string $description, string $default = ''): array {
 	return [
 		'friendly_name' => $title,
 		'description'   => $description,
@@ -576,7 +577,7 @@ function thold_settings_checkbox($title, $description, $default = '') {
  *
  * @return array The settings field definition.
  */
-function thold_settings_textbox($title, $description, $size, $max_length, $default) {
+function thold_settings_textbox(string $title, string $description, int $size, int $max_length, int|string $default): array {
 	return [
 		'friendly_name' => $title,
 		'description'   => $description,
@@ -598,7 +599,7 @@ function thold_settings_textbox($title, $description, $size, $max_length, $defau
  *
  * @return array The settings field definition.
  */
-function thold_settings_textarea($title, $description, $rows, $default) {
+function thold_settings_textarea(string $title, string $description, string $rows, string $default): array {
 	return [
 		'friendly_name' => $title,
 		'description'   => $description,

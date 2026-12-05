@@ -32,13 +32,13 @@
  * the global debug flag is enabled.
  *
  * @param string $txt The message to log.
- * @param string $thread An optional thread/context identifier passed through to the logger.
+ * @param int|string|null $thread An optional thread/context identifier passed through to the logger.
  *
  * @global bool $debug Whether debug logging is enabled for this request.
  *
  * @return void
  */
-function thold_debug($txt, $thread = '') {
+function thold_debug(string $txt, int|string|null $thread = ''): void {
 	global $debug;
 
 	if (read_config_option('thold_log_debug') == 'on' || $debug) {
@@ -54,7 +54,7 @@ function thold_debug($txt, $thread = '') {
  *
  * @return void
  */
-function thold_initialize_rusage() {
+function thold_initialize_rusage(): void {
 	global $thold_start_rusage;
 
 	if (function_exists('getrusage')) {
@@ -72,7 +72,7 @@ function thold_initialize_rusage() {
  *
  * @return void
  */
-function thold_display_rusage() {
+function thold_display_rusage(): void {
 	global $thold_start_rusage;
 
 	if (function_exists('getrusage')) {
@@ -123,7 +123,7 @@ function thold_display_rusage() {
  *
  * @return void
  */
-function thold_log($save) {
+function thold_log(array $save): void {
 	global $config;
 
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
@@ -222,16 +222,17 @@ function thold_log($save) {
  * an administrative change (acknowledge/enable/disable a threshold or device, reapply a
  * suggested name, template auto-creation, etc.), when the 'thold_log_changes' setting is enabled.
  *
- * @param int $id The affected threshold or device id (meaning depends on $changed).
+ * @param int|string $id The affected threshold or device id (meaning depends on $changed).
  * @param string $changed The change type being logged (e.g. 'acknowledge_threshold',
  *   'enabled_host', 'auto_created').
- * @param array $message Additional context used by some change types to enrich the log line.
+ * @param array|string $message Additional context used by some change types to enrich the log line;
+ *   some callers pass a plain description string.
  *
  * @global array $config Cacti's global configuration array.
  *
  * @return void
  */
-function plugin_thold_log_changes($id, $changed, $message = []) {
+function plugin_thold_log_changes(int|string $id, string $changed, array|string $message = []): void {
 	global $config;
 
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
@@ -472,12 +473,12 @@ function plugin_thold_log_changes($id, $changed, $message = []) {
  * plugin_thold_log_threshold_desc - builds the change log text for a threshold, naming its data
  * template and data source.
  *
- * @param int $id The threshold id.
+ * @param int|string $id The threshold id.
  * @param string $prefix The text describing the change, e.g. "Threshold Created by User[1] TH[5]".
  *
  * @return string The prefix followed by the DataTemplate[] and DataSource[] fields.
  */
-function plugin_thold_log_threshold_desc($id, $prefix) {
+function plugin_thold_log_threshold_desc(int|string $id, string $prefix): string {
 	$thold = db_fetch_row_prepared('SELECT *
 		FROM thold_data
 		WHERE id = ?',
@@ -500,12 +501,12 @@ function plugin_thold_log_threshold_desc($id, $prefix) {
  * template for the change log: legacy contacts and extra addresses (unless legacy notifications
  * are disabled) followed by the notification list addresses.
  *
- * @param array $thold The threshold or template row.
+ * @param array|false $thold The threshold or template row (false when the lookup failed).
  * @param array $rows The legacy contact rows, each with a 'data' email address.
  *
  * @return array The comma separated alert and warning recipients.
  */
-function plugin_thold_log_notify_emails($thold, $rows) {
+function plugin_thold_log_notify_emails(array|false $thold, array $rows): array {
 	$alert_emails = '';
 
 	if (read_config_option('thold_disable_legacy') != 'on') {
@@ -561,14 +562,14 @@ function plugin_thold_log_notify_emails($thold, $rows) {
  *
  * @param string $subject The message subject/summary text.
  * @param string $urlbreach Additional detail text appended to the syslog message.
- * @param int|string $syslog_priority The syslog priority to use; falls back to the
+ * @param int|string|null $syslog_priority The syslog priority to use; falls back to the
  *   'thold_syslog_priority' setting (or LOG_WARNING if that's invalid).
- * @param int|string $syslog_facility The syslog facility to use; falls back to the
+ * @param int|string|null $syslog_facility The syslog facility to use; falls back to the
  *   'thold_syslog_facility' setting (or LOG_DAEMON if unset).
  *
  * @return void
  */
-function logger($subject, $urlbreach, $syslog_priority = '', $syslog_facility = '') {
+function logger(string $subject, string $urlbreach, int|string|null $syslog_priority = '', int|string|null $syslog_facility = ''): void {
 	if ($syslog_priority == '') {
 		$syslog_priority = read_config_option('thold_syslog_priority');
 	}
@@ -600,12 +601,12 @@ function logger($subject, $urlbreach, $syslog_priority = '', $syslog_facility = 
  * ack_logging - records a threshold acknowledgment: optionally sends a syslog notice, writes a
  * plugin_thold_log entry, and writes a Cacti log line, all noting any operator comments.
  *
- * @param int $thold_id The threshold id being acknowledged.
- * @param string $desc Optional operator comment to include in the log entries.
+ * @param int|string $thold_id The threshold id being acknowledged.
+ * @param string|null $desc Optional operator comment to include in the log entries.
  *
  * @return void
  */
-function ack_logging($thold_id, $desc = '') {
+function ack_logging(int|string $thold_id, ?string $desc = ''): void {
 	$thold_data = db_fetch_row_prepared('SELECT name_cache, host_id, thold_hi, thold_low,
 		syslog_enabled, syslog_facility, syslog_priority, lastread, local_graph_id
 		FROM thold_data
@@ -645,7 +646,7 @@ function ack_logging($thold_id, $desc = '') {
  * stdout.
  *
  * @param string $string The message to log.
- * @param string $thread Optional thread/context identifier included in the log prefix.
+ * @param int|string|null $thread Optional thread/context identifier included in the log prefix.
  * @param bool $stdout Whether to also print the message (with elapsed time) to stdout.
  *
  * @global array $config Cacti's global configuration array.
@@ -653,7 +654,7 @@ function ack_logging($thold_id, $desc = '') {
  *
  * @return void
  */
-function thold_cacti_log($string, $thread = '', $stdout = false) {
+function thold_cacti_log(string $string, int|string|null $thread = '', bool $stdout = false): void {
 	global $config, $debug;
 	static $start = null;
 
@@ -751,11 +752,10 @@ function thold_cacti_log($string, $thread = '', $stdout = false) {
  * @param string $errmsg The error message text.
  * @param string $filename The file the error occurred in.
  * @param int $linenum The line number the error occurred on.
- * @param array $vars Unused; retained for compatibility with PHP's error handler signature.
  *
- * @return void
+ * @return bool Always true: the error is handled here and PHP's standard handler is skipped.
  */
-function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
+function thold_error_handler(int $errno, string $errmsg, string $filename, int $linenum): bool {
 	if (read_config_option('log_verbosity') >= POLLER_VERBOSITY_DEBUG) {
 		// define all error types
 		$errortype = [
@@ -787,16 +787,16 @@ function thold_error_handler($errno, $errmsg, $filename, $linenum, $vars = []) {
 
 		// let's ignore some lesser issues
 		if (substr_count($errmsg, 'date_default_timezone')) {
-			return;
+			return true;
 		}
 
 		if (substr_count($errmsg, 'Only variables')) {
-			return;
+			return true;
 		}
 
 		// log the error to the Cacti log
 		cacti_log('PROGERR: ' . $err, false, 'THOLD');
 	}
 
-	return;
+	return true;
 }
