@@ -768,26 +768,6 @@ msgstr ""
 msgid "Threshold Logs"
 msgstr ""
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr ""
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr ""
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr ""
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr ""
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr ""
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr ""

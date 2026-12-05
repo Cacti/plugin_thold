@@ -255,6 +255,12 @@ function thold_wizard() {
 	if (isset_request_var('usetemplate') && isset_request_var('local_graph_id')) {
 		$local_graph_id = get_filter_request_var('local_graph_id');
 
+		if (!is_thold_allowed_graph($local_graph_id)) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			return;
+		}
+
 		$graph_local = db_fetch_row_prepared('SELECT *
 			FROM graph_local
 			WHERE id = ?',
@@ -337,6 +343,21 @@ function thold_wizard() {
 		$data_template_id     = get_filter_request_var('data_template_id');
 		$data_query_id        = get_filter_request_var('data_query_id');
 		$snmp_index           = urldecode(get_nfilter_request_var('snmp_index'));
+
+		// A chosen graph the user may not view is dropped before its data sources are read or it is shown
+		if (!empty($local_graph_id) && !is_thold_allowed_graph($local_graph_id)) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			$local_graph_id       = '';
+			$data_template_rrd_id = '';
+		}
+
+		// A chosen device the user may not view is treated as no device chosen, so nothing is read for it
+		if (!empty($host_id) && !is_device_allowed($host_id)) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			$host_id = '';
+		}
 
 		$templates = db_fetch_assoc('SELECT id, name
 			FROM thold_template
@@ -551,20 +572,21 @@ function thold_wizard() {
 
 		if ($graph_template_id > 0) {
 			if (isset($hql) && $hql != '') {
-				$sql = "SELECT id, description AS name FROM host AS h WHERE $hql ORDER BY description";
+				$sql_where = $hql;
 			} elseif (cacti_sizeof($host_ids)) {
-				$sql = 'SELECT id, description AS name FROM host AS h WHERE h.id IN (' . implode(', ', $host_ids) . ') ORDER BY description';
+				$sql_where = 'h.id IN (' . implode(', ', $host_ids) . ')';
 			} else {
-				$sql = 'SELECT id, description AS name FROM host AS h ORDER BY description';
+				$sql_where = '';
 			}
 
+			// Only devices the user may view are offered
 			$form_array['my_host_id'] = [
-				'method'        => 'drop_sql',
+				'method'        => 'drop_array',
 				'friendly_name' => __('Device', 'thold'),
 				'description'   => __('Select a Device to use for the Threshold and Graph to be created.', 'thold'),
 				'on_change'     => 'applyTholdFilter()',
 				'value'         => $host_id,
-				'sql'           => $sql,
+				'array'         => array_rekey(get_allowed_devices($sql_where), 'id', 'description'),
 				'none_value'    => __('Select a Device', 'thold')
 			];
 		}
@@ -717,11 +739,10 @@ function thold_wizard() {
 				'none_value'    => __('Select a Device', 'thold')
 			];
 		} else {
-			if ($hiql == ' AND 0 = 1') {
-				$hiql = '';
-			}
+			// Cacti adds its own AND and names the host table h; no device template leaves the list unfiltered
+			$sql_where = cacti_sizeof($host_template_ids) ? 'h.host_template_id IN (' . implode(', ', $host_template_ids) . ')' : '';
 
-			$hosts = array_rekey(get_allowed_devices($hiql),
+			$hosts = array_rekey(get_allowed_devices($sql_where),
 				'id', 'description'
 			);
 

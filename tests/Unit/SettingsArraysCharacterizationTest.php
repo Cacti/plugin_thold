@@ -45,6 +45,18 @@ it('registers the same breadcrumb entries, in the same order', function () {
 	expect($nav)->toBe(['index.php:' => ['title' => 'Console']] + thold_settings_fixture('navigation'));
 });
 
+it('registers breadcrumbs only for pages the plugin ships', function () {
+	$missing = [];
+
+	foreach (thold_draw_navigation_text([]) as $entry) {
+		if (!is_file(dirname(__DIR__, 2) . '/' . $entry['url'])) {
+			$missing[$entry['url']] = true;
+		}
+	}
+
+	expect(array_keys($missing))->toBe([]);
+});
+
 it('builds the same Alerting/Thold settings tab', function () {
 	global $settings, $tabs;
 

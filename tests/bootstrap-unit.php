@@ -581,7 +581,8 @@ if (!function_exists('read_user_setting')) {
 
 if (!function_exists('get_selected_theme')) {
 	function get_selected_theme() {
-		return 'modern';
+		// A test may pick another theme for one case; tests that do restore it
+		return $GLOBALS['thold_test_selected_theme'] ?? 'modern';
 	}
 }
 
