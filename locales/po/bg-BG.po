@@ -768,26 +768,6 @@ msgstr "(добавяне)"
 msgid "Threshold Logs"
 msgstr "Прагове"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Прагове - повреди"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Прагове - Нормално"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Прагове - Възстановяване"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Скорошни прагове"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Скорошни неизправности на устройствата"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Шаблони за прагове"
@@ -3769,6 +3749,21 @@ msgstr "Бележка:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "Грешка: Файлът не може да бъде изтрит:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Прагове - повреди"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Прагове - Нормално"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Прагове - Възстановяване"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Скорошни прагове"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Скорошни неизправности на устройствата"
 
 #~ msgid "Off"
 #~ msgstr "Изкл."
