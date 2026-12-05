@@ -255,6 +255,12 @@ function thold_wizard() {
 	if (isset_request_var('usetemplate') && isset_request_var('local_graph_id')) {
 		$local_graph_id = get_filter_request_var('local_graph_id');
 
+		if (!is_thold_allowed_graph($local_graph_id)) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			return;
+		}
+
 		$graph_local = db_fetch_row_prepared('SELECT *
 			FROM graph_local
 			WHERE id = ?',
@@ -337,6 +343,14 @@ function thold_wizard() {
 		$data_template_id     = get_filter_request_var('data_template_id');
 		$data_query_id        = get_filter_request_var('data_query_id');
 		$snmp_index           = urldecode(get_nfilter_request_var('snmp_index'));
+
+		// A chosen graph the user may not view is dropped before its data sources are read or it is shown
+		if (!empty($local_graph_id) && !is_thold_allowed_graph($local_graph_id)) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			$local_graph_id       = '';
+			$data_template_rrd_id = '';
+		}
 
 		$templates = db_fetch_assoc('SELECT id, name
 			FROM thold_template
