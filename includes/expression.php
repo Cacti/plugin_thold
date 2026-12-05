@@ -335,8 +335,9 @@ function thold_expression_boolean_rpn($operator, &$stack) {
 			array_push($stack, '0');
 		}
 	} elseif ($operator == 'AND') {
-		$v1 = thold_expression_rpn_pop($stack);
-		$v2 = thold_expression_rpn_pop($stack);
+		// An unknown is not true, as in the comparisons below (NaN > 0 is false).
+		$v1 = thold_rpn_float(thold_expression_rpn_pop($stack));
+		$v2 = thold_rpn_float(thold_expression_rpn_pop($stack));
 
 		if ($v1 > 0 && $v2 > 0) {
 			array_push($stack, '1');
@@ -344,8 +345,8 @@ function thold_expression_boolean_rpn($operator, &$stack) {
 			array_push($stack, '0');
 		}
 	} elseif ($operator == 'OR') {
-		$v1 = thold_expression_rpn_pop($stack);
-		$v2 = thold_expression_rpn_pop($stack);
+		$v1 = thold_rpn_float(thold_expression_rpn_pop($stack));
+		$v2 = thold_rpn_float(thold_expression_rpn_pop($stack));
 
 		if ($v1 > 0 || $v2 > 0) {
 			array_push($stack, '1');

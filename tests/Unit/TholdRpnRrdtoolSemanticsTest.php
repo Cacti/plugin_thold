@@ -162,4 +162,15 @@ final class TholdRpnRrdtoolSemanticsTest extends TestCase {
 	public function testIfWithAnUnknownConditionTakesTheElseBranch(): void {
 		$this->assertEqualsWithDelta(20, $this->evaluate('UNKN,10,20,IF'), 1.0e-9);
 	}
+
+	/**
+	 * An unknown is not true, as in the comparisons (UNKN,1,GT is 0).
+	 *
+	 * @return void
+	 */
+	public function testAndAndOrDoNotCountAnUnknownAsTrue(): void {
+		$this->assertSame('0', $this->evaluate('UNKN,1,AND'));
+		$this->assertSame('0', $this->evaluate('UNKN,0,OR'));
+		$this->assertSame('1', $this->evaluate('UNKN,1,OR'));
+	}
 }
