@@ -768,26 +768,6 @@ msgstr "(añadir)"
 msgid "Threshold Logs"
 msgstr "Registros de umbrales"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Umbrales - Fallos"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Umbrales - Normal"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Umbrales - Recuperación"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Umbrales recientes"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Fallos recientes del dispositivo"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Plantillas de umbral"
@@ -3769,6 +3749,21 @@ msgstr "NOTA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ERROR:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Umbrales - Fallos"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Umbrales - Normal"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Umbrales - Recuperación"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Umbrales recientes"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Fallos recientes del dispositivo"
 
 #~ msgid "Off"
 #~ msgstr "Apagado"
