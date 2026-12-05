@@ -73,6 +73,7 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 	 * @return void
 	 */
 	protected function setUp(): void {
+		parent::setUp();
 		CactiStubs::reset();
 
 		$root = $this->wizardRoot();
