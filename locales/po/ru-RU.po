@@ -768,26 +768,6 @@ msgstr "(добавить)"
 msgid "Threshold Logs"
 msgstr "Пороговые журналы"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Пороговые значения - неисправности"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Пороговые значения - нормальный"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Пороговые значения - Восстановление работоспособности"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Последние пороговые значения"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Последние сбои устройства"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Пороговые шаблоны"
@@ -3771,6 +3751,21 @@ msgstr "ПРИМЕЧАНИЕ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ОШИБКА:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Пороговые значения - неисправности"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Пороговые значения - нормальный"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Пороговые значения - Восстановление работоспособности"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Последние пороговые значения"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Последние сбои устройства"
 
 #~ msgid "Off"
 #~ msgstr "Выкл"
