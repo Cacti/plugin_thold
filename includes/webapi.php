@@ -739,11 +739,10 @@ function thold_wizard() {
 				'none_value'    => __('Select a Device', 'thold')
 			];
 		} else {
-			if ($hiql == ' AND 0 = 1') {
-				$hiql = '';
-			}
+			// Cacti adds its own AND and names the host table h; no device template leaves the list unfiltered
+			$sql_where = cacti_sizeof($host_template_ids) ? 'h.host_template_id IN (' . implode(', ', $host_template_ids) . ')' : '';
 
-			$hosts = array_rekey(get_allowed_devices($hiql),
+			$hosts = array_rekey(get_allowed_devices($sql_where),
 				'id', 'description'
 			);
 

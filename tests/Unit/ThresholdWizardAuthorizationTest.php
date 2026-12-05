@@ -134,6 +134,7 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 	 */
 	protected function tearDown(): void {
 		$GLOBALS['config']['base_path'] = $GLOBALS['__test_original_base_path'];
+		unset($GLOBALS['thold_test_selected_theme']);
 
 		$root = $this->wizardRoot();
 
@@ -551,5 +552,44 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 		$this->assertSame([2 => 'edge-router'], $picker['array']);
 		$this->assertArrayNotHasKey('sql', $picker);
 		$this->assertSame(['', ''], array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	}
+
+	/**
+	 * The classic theme's non-templated device list asks Cacti for the
+	 * devices of the graph template's device templates in a filter Cacti can
+	 * use: Cacti adds its own AND and names the host table h.
+	 *
+	 * @return void
+	 */
+	public function testClassicThemeDeviceListFiltersByDeviceTemplate(): void {
+		$GLOBALS['thold_test_selected_theme'] = 'classic';
+		CactiStubs::$requestVars = ['type_id' => 'thold', 'graph_template_id' => '7'];
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM host_template_graph', [['host_template_id' => 6], ['host_template_id' => 9]]);
+		CactiStubs::willAlwaysReturn('get_allowed_devices', [['id' => 2, 'description' => 'edge-router']]);
+
+		$this->drawWizard();
+
+		$this->assertSame([2 => 'edge-router'], $this->lastFormFields()['my_host_id']['array']);
+		$this->assertContains('h.host_template_id IN (6, 9)', array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	}
+
+	/**
+	 * With no device template for the graph template, the classic theme's
+	 * device list is not narrowed by template, as before.
+	 *
+	 * @return void
+	 */
+	public function testClassicThemeDeviceListWithoutDeviceTemplatesIsUnfiltered(): void {
+		$GLOBALS['thold_test_selected_theme'] = 'classic';
+		CactiStubs::$requestVars = ['type_id' => 'thold', 'graph_template_id' => '7'];
+		CactiStubs::willAlwaysReturn('get_allowed_devices', [['id' => 2, 'description' => 'edge-router']]);
+
+		$this->drawWizard();
+
+		$filters = array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql');
+
+		$this->assertSame([2 => 'edge-router'], $this->lastFormFields()['my_host_id']['array']);
+		$this->assertNotEmpty($filters);
+		$this->assertSame([''], array_values(array_unique($filters)));
 	}
 }
