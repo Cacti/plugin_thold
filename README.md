@@ -206,7 +206,8 @@ Proposals that are under discussion live in [docs/](docs/):
 
 - [Notification Delivery Design](docs/notification-delivery-design.md): Notification
   Lists with chat, SMS and incident-tool delivery, graph images and escalation
-  through the Alarm Manager plugin.
+  through the Alarm Manager and Credentials plugins, and their path into Cacti
+  core (1.3).
 
 ## Authors
 

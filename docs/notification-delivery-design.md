@@ -50,6 +50,12 @@ What Alarm Manager does not yet have, and what this proposal is about:
 
 Email-only installs that never enable Alarm Manager see no change.
 
+**Long-term direction (section 12):** Credentials, Alarm Manager (as core *Alerts*) and Notification Lists
+should all move into Cacti core on `develop` (1.3). They should stay two separate subsystems: Credentials
+becomes the single secret store for all of Cacti, including SNMP. Alerts consumes it, and is built on
+the core notification API that is already in `develop`. Sections 3-7 describe the plugin-based design for
+Cacti 1.2.x, and they become the compatibility path into the core design.
+
 ---
 
 ## 2. User-facing model
@@ -641,3 +647,183 @@ Alarm Manager:
    credentials directly (7.3).
 7. Should Alarm Manager's local store eventually be retired in favour of the Credentials plugin, once that
    plugin is a first-class (or core) component?
+
+---
+
+## 12. Overarching direction: Credentials, Alarm Manager and Notification Lists in Cacti core
+
+### 12.1 Merge the plugins with each other, or move both into core?
+
+Neither plugin should absorb the other. Both should move into core as **two separate subsystems**, with
+Alerts depending on Credentials and not the reverse.
+
+| Option | Assessment |
+|---|---|
+| Credentials folded into Alarm Manager | **No.** Credentials are needed across Cacti: SNMP polling, SSH and device transports (cacti#8703), REST data queries (cacti#8590), ODBC data input (cacti#8826), SMTP, LDAP binds and webhooks. Tying them to the alerting subsystem would make polling depend on alerting. |
+| Alarm Manager folded into Credentials | **No.** Unrelated concerns; it would only make the Credentials plugin larger. |
+| Both in core, separate, Alerts consumes Credentials | **Yes.** Alarm Manager's own encrypted store (`plugin_alarmmanager_credentials`, `alarmmanager_key`) is retired; destinations reference core credentials, as section 7 proposes for the plugins. |
+
+`develop` already has the foundations:
+
+| Already in `develop` | Relevance |
+|---|---|
+| `cacti_encrypt_secret()` / `cacti_decrypt_secret()` (`lib/auth.php`), AES-256-GCM with `secret_encryption_key` | Same format the Credentials plugin writes, so its ciphertext needs **no re-encryption** on adoption |
+| Symfony Notifier API: `api_notification_send()`, `api_notification_channels()`, `CactiEmailChannel`, `CactiRecipient` and the `notification_channels` hook (cacti#7775, #7782) | The core delivery abstraction. Alarm Manager's transports become Notifier channels instead of a parallel transport layer |
+| Core Reports already reads `plugin_notification_lists` (`lib/reports.php`, `lib/html_reports.php`) | Notification Lists are already treated as shared; moving them into core formalizes it |
+| `lib/snmp.php` caches SNMP auth in an encrypted `SharedCache('snmp_auth')` | A ready place to keep resolved SNMP credentials during a poller run |
+| Monitor merge plan (cacti#7781): event stream, transports as plugins, escalation | Alerts is the alerting and transport half of that plan; Monitor's device events are another producer |
+| `$plugins_integrated` (`include/plugins.php`) and `Installer::disableInvalidPlugins()` | The mechanism already used for `snmpagent`, `nectar` (now Reports), `aggregate`, `autom8` (now Automation), `domains`, `ugroup`, `boost`, `dsstats` and others |
+
+No `credentials`, `notification_lists` or `alert*` tables exist in `develop` today, so there are no name
+collisions.
+
+### 12.2 Target architecture in core
+
+```
+              ┌────────────────────────────── Cacti core (develop / 1.3) ──────────────────────────────┐
+              │                                                                                       │
+ Thold ──┐    │  Notification Lists  ──►  Alerts (from Alarm Manager)  ──►  api_notification_send()   │
+ Syslog ─┼──► │  (who)                    events, rules, state, ack,        Symfony Notifier          │
+ Monitor ┘    │                           escalation, queue, retries        email + chat + SMS        │
+ Device       │                                    │                         channels                 │
+ status ─────►│                                    ▼                                                  │
+              │  Credentials  ◄── SNMP (devices, templates, automation, SNMP agent managers)           │
+              │  (secrets, external vaults)  ◄── SMTP, LDAP, SSH, REST and ODBC data input            │
+              └───────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Subsystem | Comes from | Core names (proposed) | Console location |
+|---|---|---|---|
+| Credentials and Secret Providers | plugin_credentials | tables `credentials`, `credential_providers` (unchanged), `lib/credentials.php`, `credentials.php`, `credential_providers.php` | Configuration > Credentials; Secret Providers. New realm "Manage Credentials" instead of reusing Users/Groups |
+| Notification Lists | thold | `notification_lists` (renamed from `plugin_notification_lists`), `notification_list_destinations` | Configuration > Notification Lists |
+| Alerts | plugin_alarmmanager | `alerts_*` tables (renamed from `plugin_alarmmanager_*`), `lib/api_alerts.php`, `alerts.php`, `alert_destinations.php`, `alert_rules.php` | Console > Alerts; Configuration > Alert Destinations, Alert Rules |
+
+Alarm Manager's provider presets become Symfony Notifier channels registered in `api_notification_channels()`,
+reusing Symfony's maintained bridges where they fit (Slack, Telegram, Microsoft Teams, Discord, Twilio)
+through Composer. Cacti-specific behaviour (graph upload, format files, idempotency keys, rate limits) wraps
+those channels. Alerts' durable queue, leases and retry stay in front of Notifier, because Notifier itself is
+synchronous.
+
+### 12.3 SNMP credentials in core Credentials
+
+Folding SNMP into Credentials gives Cacti one way to store any secret. Today SNMP secrets are plaintext in
+`host`, `poller_item`, `automation_devices`, `automation_snmp_items` and `snmpagent_managers`, and repeated
+per device. `host.snmp_password` is `varchar(50)`, too small for ciphertext, so the design references a
+credential instead of encrypting columns in place.
+
+Credentials types already match the device fields:
+
+| Credentials type and field | `host` column |
+|---|---|
+| `snmp_community.snmp_version`, `community` | `snmp_version`, `snmp_community` |
+| `snmpv3.sec_name` | `snmp_username` |
+| `snmpv3.auth_protocol`, `auth_passphrase` | `snmp_auth_protocol`, `snmp_password` |
+| `snmpv3.priv_protocol`, `priv_passphrase` | `snmp_priv_protocol`, `snmp_priv_passphrase` |
+| `snmpv3.context`, `engine_id` | `snmp_context`, `snmp_engine_id` |
+
+Port, timeout, retries, bulk settings and options stay on the device: they are transport settings, not
+secrets.
+
+**Phase S1: single source of truth, no poller change.**
+- Add `snmp_credential_id` to `host`, `host_template`, `automation_snmp_items` and `snmpagent_managers`.
+  The device form offers **SNMP Credential: [Inline | named credential ▼]**.
+- When a credential is saved, core resolves it and writes the values into the existing `host` columns
+  (and `poller_item` through the normal poller cache rebuild) for every device that references it. Spine,
+  `cmd.php` and remote collectors keep reading the columns they read today, so **spine needs no change**.
+- Changing one community string or SNMPv3 passphrase updates every device that uses it. This is the main
+  operational gain.
+- External vault credentials are resolved when the cache is rebuilt and on a schedule ("refresh SNMP
+  credentials" in `poller_maintenance.php`).
+
+**Phase S2: encrypted at rest.**
+- `poller_item` and `host` store `snmp_credential_id` and clear the plaintext columns. `cmd.php` and the
+  SNMP library resolve through `credentials_get()` into the existing encrypted `SharedCache('snmp_auth')`
+  once per poller run.
+- Spine gains AES-256-GCM decryption (OpenSSL is already linked) and reads `credentials` directly, or
+  receives resolved values from `cmd.php` on a pipe; the choice is open for the spine maintainers.
+- Remote collectors: `credentials` (ciphertext) is replicated with the other configuration tables. Because
+  `secret_encryption_key` is already replicated in `settings` (section 7.2), collectors can decrypt. A
+  follow-up should move the key out of the replicated `settings` table into a per-installation file or
+  `config.php` entry, and distribute it to collectors as part of collector registration.
+
+### 12.4 Upgrade path, following the earlier plugin integrations
+
+Cacti has done this repeatedly (1.0.0 adopted `snmpagent`, `domains`, `nectar`, `aggregate` and `autom8`;
+see `install/upgrades/1_0_0.php`). The same pattern applies:
+
+1. **Mark the plugins integrated.** Add `credentials` and `alarmmanager` to `$plugins_integrated` in
+   `include/plugins.php`. On upgrade, `Installer::disableInvalidPlugins()` removes their hooks and realms,
+   logs "Removing ... as it is now integrated with Cacti", and deletes the `plugin_config` row. Plugin files
+   left in `plugins/` are ignored.
+2. **Adopt the tables** in the `install/upgrades/1_3_x.php` step:
+   - Credentials: `credentials` and `credential_providers` keep their names and ciphertext format.
+     Nothing is renamed or re-encrypted. Add the "Manage Credentials" realm and grant it to users and
+     groups that had Users/Groups permission, so access is unchanged.
+   - Notification Lists: `db_install_rename_table('plugin_notification_lists', 'notification_lists')`. Core
+     Reports is updated to the new name in the same release.
+   - Alerts: `db_install_rename_table('plugin_alarmmanager_<x>', 'alerts_<x>')` for each table, drop and
+     recreate its replication triggers under the new names, and rename settings with
+     `UPDATE settings SET name = REPLACE(name, 'alarmmanager_', 'alerts_')`, as was done for `nectar`.
+   - Fresh installs create all of these from `cacti.sql`.
+3. **Move Alarm Manager secrets into Credentials during the upgrade.** For each
+   `plugin_alarmmanager_credentials` row, decrypt with `alarmmanager_key` (from `settings_user`, user 1),
+   create a core credential of the mapped type (section 7.3), and set the destination's `credential_id`.
+   - If the key is missing or a record cannot be mapped, leave that destination **disabled**, log it, and
+     keep the old row. Never fail the whole upgrade over one destination.
+   - Remove `alarmmanager_key` only when every row has been moved.
+4. **Migrate SNMP into Credentials (phase S1)** in the same upgrade, or a later one:
+   - Find distinct SNMP tuples across `host` and `automation_snmp_items`. Create one credential per tuple,
+     named for example "SNMP v2c (42 devices)" or "SNMPv3 netops (210 devices)", and set
+     `snmp_credential_id`.
+   - Nothing is cleared, so the step is reversible.
+   - Large installs are handled in batches with the installer's progress reporting.
+5. **Keep plugin APIs working for other plugins.**
+   - Core registers the `alarmmanager_submit` hook name and keeps `credentials_get()` as core functions.
+   - The producer bridge's `api_plugin_is_enabled('alarmmanager')` check is false once the plugin is
+     integrated. It must also accept `function_exists('alerts_submit')`. Ship that bridge change in the
+     plugin releases **before** the core release, so thold and syslog installs already carry it.
+   - Thold detects core Notification Lists (`db_table_exists('notification_lists')`) and uses them;
+     otherwise it keeps its own table on Cacti 1.2.x.
+6. **Remote collectors** upgrade through the normal Cacti collector upgrade. Core configuration
+   replication replaces Alarm Manager's own `replicate_out` and sync tables, which the upgrade drops after
+   moving pending work.
+7. **Queue continuity:** the upgrade pauses delivery (`alarmmanager_notifications_paused`, renamed),
+   renames the tables with pending deliveries intact, and resumes after the first successful core poller
+   run. Nothing is lost or replayed.
+
+### 12.5 Cacti 1.2.x and the plugins
+
+- On 1.2.x, `plugin_credentials`, `plugin_alarmmanager` and thold's Notification Lists remain plugins, as
+  described in sections 3-7.
+- Their schemas are kept forward-compatible with the core tables, so the 1.2.x-to-1.3 upgrade is an
+  adoption (renames and a credential move), not a data conversion.
+- After 1.3 ships, the plugins get only security fixes on 1.2.x; their repositories note that 1.3 includes
+  them.
+
+### 12.6 Requirements to settle before the merge
+
+| Item | Why |
+|---|---|
+| Alarm Manager supports only MariaDB 10.11+ and needs Linux `setsid` | Core 1.3 must run on the databases and platforms it supports, so MariaDB-only SQL and the `setsid` child process need portable replacements (Symfony Process is already a core dependency) |
+| Alarm Manager has its own daemon and systemd unit | Reconcile with core's poller and service model (`service/`), as the Monitor merge does (cacti#7781) |
+| Two crypto formats (`am1:` with per-endpoint binding, and core) | Core keeps one format; decide whether to add optional additional authenticated data to `cacti_encrypt_secret()` for row binding |
+| Credentials access currently reuses Users/Groups | A dedicated realm, plus "use" versus "manage" separation, so an SNMP operator can pick a credential without seeing its value |
+| Credential "where used" | Required before SNMP depends on it; deleting a credential must be blocked while devices reference it |
+
+### 12.7 Proposed order on `develop`
+
+| Step | Content | Depends on |
+|---|---|---|
+| C1 | Credentials into core: tables, pages, realm, `credentials_get()`, providers, `$plugins_integrated` | none |
+| C2 | SNMP phase S1: `snmp_credential_id`, upgrade deduplication, materialized columns | C1 |
+| N1 | Notification Lists into core (rename, Reports updated, thold detects core lists) | none |
+| A1 | Alerts into core on the Notifier API, destinations referencing Credentials, upgrade from Alarm Manager | C1, N1 |
+| A2 | Escalation, graph upload and list routing (sections 5 A3-A6) as core features; Monitor events as a producer (cacti#7781) | A1 |
+| C3 | SNMP phase S2: encrypted at rest, spine support, key handling for collectors | C2 |
+
+Open questions for this section:
+1. Should the core subsystem be called **Alerts** (as suggested in thold#31) or keep **Alarm Manager**?
+2. Phase S1 keeps plaintext SNMP columns for compatibility. Is that acceptable for 1.3.0, with S2 in a later
+   1.3.x?
+3. Should Alerts adopt Symfony's provider bridges, or keep Alarm Manager's own HTTP presets, which already
+   handle idempotency and `Retry-After`?
