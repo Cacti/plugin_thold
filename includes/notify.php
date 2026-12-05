@@ -121,7 +121,7 @@ function thold_get_device_notification_format_file($host_id, $notify_list) {
 
 	if ($notify_list > 0) {
 		$notify_format_file = db_fetch_cell_prepared('SELECT format_file
-			FROM plugin_notify_list
+			FROM plugin_notification_lists
 			WHERE id = ?',
 			[$notify_list]);
 	}

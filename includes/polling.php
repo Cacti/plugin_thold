@@ -682,7 +682,9 @@ function thold_update_host_status() {
 					} elseif ($host['thold_send_email'] == '0') {
 						cacti_log('NOTE: Device[' . $host['id'] . '] Hostname[' . $host['hostname'] . '] did not send a Device recovering email for \'' . $host['description'] . '\', disabled per Device setting!', true, 'THOLD');
 					} elseif ($alert_email != '') {
-						thold_mail($alert_email, '', '', $subject, $msg, '', '', $notify_list_id, $host, '', 7, 'thold_uhost_mail');
+						$format_file = thold_get_device_notification_format_file($host['id'], $notify_list_id);
+
+						thold_mail($alert_email, '', '', $subject, $msg, '', '', $notify_list_id, $host, $format_file, 7, 'thold_uhost_mail');
 					}
 
 					/**
@@ -895,13 +897,15 @@ function thold_update_host_status() {
 				} elseif ($host['thold_send_email'] == '0') {
 					cacti_log('NOTE: Device[' . $host['id'] . '] Hostname[' . $host['hostname'] . '] did not send a Device down email for \'' . $host['description'] . '\', disabled per Device setting!', true, 'THOLD');
 				} elseif ($alert_email != '') {
-					thold_mail($alert_email, '', '', $subject, $msg, '', '', $notify_list_id, $host, '', 7, 'thold_dhost_mail');
+					$format_file = thold_get_device_notification_format_file($host['id'], $notify_list_id);
+
+					thold_mail($alert_email, '', '', $subject, $msg, '', '', $notify_list_id, $host, $format_file, 7, 'thold_dhost_mail');
 				}
 
 				$command = read_config_option('thold_device_command');
 
 				if ($command != '') {
-					thold_putenv('THOLD_SUBJECT=' . $subject);
+					thold_putenv('THOLD_SUBJECT=' . $subject, true);
 					thold_putenv('THOLD_HOSTNAME=' . $host['hostname']);
 					thold_putenv('THOLD_HOST_ID=' . $host['id']);
 					thold_putenv('THOLD_DESCRIPTION=' . $host['description']);
