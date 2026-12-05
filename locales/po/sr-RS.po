@@ -766,26 +766,6 @@ msgstr "(додај)"
 msgid "Threshold Logs"
 msgstr "Дневници прагова"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Прагови - Откази"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Прагови - Нормално"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Прагови - Опоравак"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Недавни прагови"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Недавни откази уређаја"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Шаблони прагова"
@@ -3769,3 +3749,18 @@ msgstr "НАПОМЕНА:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ГРЕШКА:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Прагови - Откази"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Прагови - Нормално"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Прагови - Опоравак"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Недавни прагови"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Недавни откази уређаја"
