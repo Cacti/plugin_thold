@@ -767,26 +767,6 @@ msgstr "(ku dar)"
 msgid "Threshold Logs"
 msgstr "Diiwaannada Xadka"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Xadadka - Guuldarrooyinka"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Xadadka - Caadi"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Xadadka - Soo kabanaya"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Xadka Ugu Dambeeyay"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Fashilka Qalabka ee Ugu Dambeeyay"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Qaab-dhismeedyada Xadka"
@@ -3768,3 +3748,18 @@ msgstr "FIIRO GAAR AH:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "KHALAD:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Xadadka - Guuldarrooyinka"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Xadadka - Caadi"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Xadadka - Soo kabanaya"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Xadka Ugu Dambeeyay"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Fashilka Qalabka ee Ugu Dambeeyay"
