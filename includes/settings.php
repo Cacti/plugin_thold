@@ -28,7 +28,7 @@
  * actions/edit views into Cacti's breadcrumb navigation array.
  * Registered as the 'draw_navigation_text' Cacti hook.
  *
- * @param array $nav The existing navigation entries array, keyed by
+ * @param mixed $nav The existing navigation entries array, keyed by
  *                   "file.php:action".
  *
  * @return array The navigation entries array with this plugin's pages
@@ -37,8 +37,13 @@
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_draw_navigation_text(array $nav): array {
+function thold_draw_navigation_text(mixed $nav): array {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: start the breadcrumb map from empty
+	if (!is_array($nav)) {
+		$nav = [];
+	}
 
 	// Pages that share a breadcrumb mapping and level are registered together, in their original order
 	thold_navigation_add($nav, 'thold.php', 'index.php:', '1', ['' => __('Thresholds', 'thold')]);
