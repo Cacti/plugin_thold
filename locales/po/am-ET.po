@@ -767,26 +767,6 @@ msgstr "(አክል)"
 msgid "Threshold Logs"
 msgstr "የገደብ ምዝግብ ማስታወሻዎች"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "ገደቦች - ውድቀቶች"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "ገደቦች - መደበኛ"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "ገደቦች - በማገገም ላይ"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "የቅርብ ጊዜ ገደቦች"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "የቅርብ ጊዜ የመሣሪያ ብልሽቶች"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "የገደብ አብነቶች"
@@ -3768,3 +3748,18 @@ msgstr "ማስታወሻ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ስህተት:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "ገደቦች - ውድቀቶች"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "ገደቦች - መደበኛ"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "ገደቦች - በማገገም ላይ"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "የቅርብ ጊዜ ገደቦች"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "የቅርብ ጊዜ የመሣሪያ ብልሽቶች"
