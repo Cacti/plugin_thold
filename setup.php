@@ -23,6 +23,38 @@
 */
 
 /**
+ * Reports whether the running PHP meets this plugin's minimum, which INFO
+ * declares as `php`. The code uses native union and mixed types and the never
+ * return type, so older interpreters cannot run it. Cacti reads no PHP
+ * requirement from INFO, so plugin_thold_install() and
+ * plugin_thold_check_config() enforce it: Cacti leaves a plugin whose install
+ * returns false with its hooks disabled and refuses to enable one whose
+ * check_config returns false.
+ *
+ * @param int|null $version_id A PHP_VERSION_ID to test; null tests the
+ *                             running interpreter.
+ *
+ * @return bool True when the PHP version is supported.
+ */
+function thold_php_supported(?int $version_id = null): bool {
+	return ($version_id ?? PHP_VERSION_ID) >= 80100;
+}
+
+/**
+ * Builds the message logged when the PHP version is not supported.
+ *
+ * @param int|null $version_id A PHP_VERSION_ID to describe; null describes
+ *                             the running interpreter.
+ *
+ * @return string The message naming the required and the running version.
+ */
+function thold_php_unsupported_message(?int $version_id = null): string {
+	$version_id ??= PHP_VERSION_ID;
+
+	return sprintf('ERROR: Thold requires PHP 8.1 or later; this server runs PHP %d.%d.%d. Upgrade PHP before installing or enabling the plugin.', intdiv($version_id, 10000), intdiv($version_id % 10000, 100), $version_id % 100);
+}
+
+/**
  * Registers all of this plugin's hooks (settings, breadcrumbs, poller
  * output/bottom, device/data-source/graph management actions, graph
  * buttons, SNMP agent cache, clog regex, and more) and permission
@@ -37,7 +69,10 @@
  *                      whether the database is upgraded vs. freshly
  *                      created.
  *
- * @return bool|null False when the Cacti version is too old or the
+ * @param int|null $php_version_id A PHP_VERSION_ID to test instead of
+ *                                 the running interpreter's; for tests.
+ *
+ * @return bool|null False when the Cacti or PHP version is too old or the
  *                   install predates the upgrade baseline; otherwise
  *                   null.
  *
@@ -45,10 +80,16 @@
  *                       check the Cacti version and locate the database
  *                       include file.
  */
-function plugin_thold_install(bool $upgrade = false): ?bool {
+function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null): ?bool {
 	global $config;
 
 	if (version_compare($config['cacti_version'], '1.2') < 0) {
+		return false;
+	}
+
+	if (!thold_php_supported($php_version_id)) {
+		cacti_log(thold_php_unsupported_message($php_version_id), false, 'THOLD');
+
 		return false;
 	}
 
@@ -183,11 +224,21 @@ function plugin_thold_uninstall(): void {
 /**
  * Ensures the plugin's configuration/schema is up to date by delegating
  * to plugin_thold_upgrade(). Cacti plugin API entry point invoked on
- * relevant page loads to catch pending upgrades.
+ * relevant page loads to catch pending upgrades. Refuses (false) when the
+ * PHP version is not supported, which keeps Cacti from enabling the plugin.
  *
- * @return bool Always true.
+ * @param int|null $php_version_id A PHP_VERSION_ID to test instead of
+ *                                 the running interpreter's; for tests.
+ *
+ * @return bool False when the PHP version is not supported; otherwise true.
  */
-function plugin_thold_check_config(): bool {
+function plugin_thold_check_config(?int $php_version_id = null): bool {
+	if (!thold_php_supported($php_version_id)) {
+		cacti_log(thold_php_unsupported_message($php_version_id), false, 'THOLD');
+
+		return false;
+	}
+
 	// Here we will check to ensure everything is configured
 	plugin_thold_upgrade();
 
@@ -264,14 +315,16 @@ function plugin_thold_version(): array {
 }
 
 /**
- * Checks whether this plugin's dependencies are satisfied. Cacti
- * plugin API hook point; currently always reports dependencies as
- * satisfied.
+ * Checks whether this plugin's dependencies are satisfied: currently the
+ * minimum PHP version.
  *
- * @return bool Always true.
+ * @param int|null $php_version_id A PHP_VERSION_ID to test instead of
+ *                                 the running interpreter's; for tests.
+ *
+ * @return bool True when the dependencies are satisfied.
  */
-function thold_check_dependencies(): bool {
-	return true;
+function thold_check_dependencies(?int $php_version_id = null): bool {
+	return thold_php_supported($php_version_id);
 }
 
 /**
@@ -432,18 +485,23 @@ function thold_multiexplode(array $delimiters, string $string): array {
  * looking up the matching threshold. Registered as the
  * 'rrd_graph_graph_options' Cacti hook.
  *
- * @param array $g The graph rendering options array, including
+ * @param mixed $g The graph rendering options array, including
  *                 'graph_defs' and 'txt_graph_items'.
  *
- * @return array The graph rendering options array with thold
+ * @return mixed The graph rendering options array with thold
  *               placeholder variables substituted in
  *               'txt_graph_items'.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_rrd_graph_graph_options(array $g): array {
+function thold_rrd_graph_graph_options(mixed $g): mixed {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: there is no graph to adjust
+	if (!is_array($g)) {
+		return $g;
+	}
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
@@ -933,12 +991,16 @@ function thold_device_action_prepare(?array $save): ?array {
  * actions dropdown. Registered as the 'device_action_array' Cacti
  * hook.
  *
- * @param array $device_action_array The existing bulk-action label
+ * @param mixed $device_action_array The existing bulk-action label
  *                                  map, keyed by action id.
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_device_action_array(array $device_action_array): array {
+function thold_device_action_array(mixed $device_action_array): array {
+	if (!is_array($device_action_array)) {
+		$device_action_array = [];
+	}
+
 	$device_action_array['thold'] = 'Apply Thresholds';
 
 	return $device_action_array;
@@ -952,16 +1014,21 @@ function thold_device_action_array(array $device_action_array): array {
  * the saved device fields. Registered as the 'api_device_save' Cacti
  * hook.
  *
- * @param array $save The device's saved field data, including 'id' and
+ * @param mixed $save The device's saved field data, including 'id' and
  *                    'disabled'.
  *
- * @return array The unmodified $save array, for hook chaining.
+ * @return mixed The unmodified $save array, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_api_device_save(array $save): array {
+function thold_api_device_save(mixed $save): mixed {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: there is no device save to act on
+	if (!is_array($save)) {
+		return $save;
+	}
 
 	$result = db_fetch_row_prepared('SELECT disabled
 		FROM host
@@ -1017,16 +1084,21 @@ function thold_api_device_save(array $save): array {
  * exists yet for it) create a new one, when applicable. Registered as
  * the 'data_sources_table' Cacti hook.
  *
- * @param array $ds The data source row being rendered.
+ * @param mixed $ds The data source row being rendered.
  *
- * @return array The $ds row, with 'data_template_name' replaced by a
+ * @return mixed The $ds row, with 'data_template_name' replaced by a
  *               linked HTML fragment when applicable.
  *
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_data_sources_table(array $ds): array {
+function thold_data_sources_table(mixed $ds): mixed {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: there is no row to link
+	if (!is_array($ds)) {
+		return $ds;
+	}
 
 	if (isset($ds['local_data_id'])) {
 		$exists = db_fetch_cell_prepared('SELECT id
@@ -1085,14 +1157,15 @@ function thold_graphs_new(): void {
  * 'user_admin_setup_sql_save' Cacti hook; a no-op passthrough when the
  * user save already failed validation.
  *
- * @param array $save The user account's saved field data, including
+ * @param mixed $save The user account's saved field data, including
  *                    'id'.
  *
- * @return array The unmodified (or id-populated) $save array, for hook
+ * @return mixed The unmodified (or id-populated) $save array, for hook
  *               chaining.
  */
-function thold_user_admin_setup_sql_save(array $save): array {
-	if (is_error_message()) {
+function thold_user_admin_setup_sql_save(mixed $save): mixed {
+	// An earlier plugin in the hook chain returned nothing: there is no user save to act on
+	if (!is_array($save) || is_error_message()) {
 		return $save;
 	}
 
@@ -1336,12 +1409,16 @@ function thold_data_source_action_prepare(?array $save): ?array {
  * management bulk-actions dropdown. Registered as the
  * 'data_source_action_array' Cacti hook.
  *
- * @param array $action The existing bulk-action label map, keyed by
+ * @param mixed $action The existing bulk-action label map, keyed by
  *                      action id.
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_data_source_action_array(array $action): array {
+function thold_data_source_action_array(mixed $action): array {
+	if (!is_array($action)) {
+		$action = [];
+	}
+
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
@@ -1547,12 +1624,16 @@ function thold_graphs_action_prepare(?array $save): ?array {
  * management bulk-actions dropdown. Registered as the
  * 'graphs_action_array' Cacti hook.
  *
- * @param array $action The existing bulk-action label map, keyed by
+ * @param mixed $action The existing bulk-action label map, keyed by
  *                      action id.
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_graphs_action_array(array $action): array {
+function thold_graphs_action_array(mixed $action): array {
+	if (!is_array($action)) {
+		$action = [];
+	}
+
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
@@ -2159,16 +2240,21 @@ function thold_create_graph_thold(?array $save): ?array {
  * removed, logging each removal for audit purposes. Registered as the
  * 'data_source_remove' Cacti hook.
  *
- * @param array $data_ids The local_data_id values of the data sources
+ * @param mixed $data_ids The local_data_id values of the data sources
  *                       being removed.
  *
- * @return array The unmodified $data_ids array, for hook chaining.
+ * @return mixed The unmodified $data_ids array, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_data_source_remove(array $data_ids): array {
+function thold_data_source_remove(mixed $data_ids): mixed {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: there are no data sources to clean up
+	if (!is_array($data_ids)) {
+		return $data_ids;
+	}
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
@@ -2196,13 +2282,17 @@ function thold_data_source_remove(array $data_ids): array {
  * thold_clog_regex_threshold(). Registered as the 'clog_regex_array'
  * Cacti hook.
  *
- * @param array $regex_array The existing list of clog hyperlink regex
+ * @param mixed $regex_array The existing list of clog hyperlink regex
  *                          definitions.
  *
  * @return array The regex definitions list with this plugin's pattern
  *               added.
  */
-function thold_clog_regex_array(array $regex_array): array {
+function thold_clog_regex_array(mixed $regex_array): array {
+	if (!is_array($regex_array)) {
+		$regex_array = [];
+	}
+
 	$regex_array[] = ['name' => 'TH', 'regex' => '( TH\[)([, \d]+)(\])', 'func' => 'thold_clog_regex_threshold'];
 
 	return $regex_array;

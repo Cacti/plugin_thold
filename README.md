@@ -7,8 +7,8 @@ operations personnel.  It provides Email, Syslog, and SNMP Trap or Inform
 escalations.  In addition, it also can notify personnel of Cacti Device status
 changes through Email, Syslog, and either SNMP Trap or Inform.
 
-This source branch requires Cacti 1.2.29 or later. Published packages have
-their own compatibility requirements, shown below.
+This source branch requires Cacti 1.2.29 or later and PHP 8.1 or later. Published
+packages have their own compatibility requirements, shown below.
 
 ## Versions and compatibility
 
@@ -22,6 +22,17 @@ This README describes the `develop` source branch.
 Use the published release’s assets and tagged documentation when installing that
 package. Branch code can include later changes, even when its version number
 matches the release. Cacti’s own PHP and database requirements also apply.
+
+### PHP requirement
+
+The source branch declares `php = 8.1` in `INFO`. Its code uses native union
+and `mixed` types and the `never` return type, so it does not run on PHP 8.0 or
+earlier, and a file that fails to parse is a fatal error on every Cacti page
+because Cacti loads `setup.php` for each enabled plugin. Cacti 1.2.29 through 1.2.31
+accept PHP 7.4, so upgrade PHP before upgrading Thold on such a server. On PHP
+8.0 the plugin refuses to install or enable and logs why; on PHP 7.4 nothing in
+the plugin can run, so the refusal is not possible and the page fails to load.
+The continuous integration matrix tests PHP 8.2 and later.
 
 Install this plugin in **`<cacti-root>/plugins/thold`**, using the directory
 name `thold` rather than `plugin_thold`.
