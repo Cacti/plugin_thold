@@ -767,26 +767,6 @@ msgstr "(fi kún un)"
 msgid "Threshold Logs"
 msgstr "Àwọn Àkọọ́lẹ̀ Àlà"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Àwọn Àlà - Àwọn Ìkùnà"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Àwọn Àlà - Dédé"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Àwọn Àlà - Ń padà bọ̀ sípò"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Àwọn Àlà Láìpẹ́"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Àwọn Ìkùnà Ẹ̀rọ Láìpẹ́"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Àwọn Àdàkọ Àlà"
@@ -3766,3 +3746,18 @@ msgstr "ÀKÍYÈSÍ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ÀṢÌṢE:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Àwọn Àlà - Àwọn Ìkùnà"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Àwọn Àlà - Dédé"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Àwọn Àlà - Ń padà bọ̀ sípò"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Àwọn Àlà Láìpẹ́"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Àwọn Ìkùnà Ẹ̀rọ Láìpẹ́"
