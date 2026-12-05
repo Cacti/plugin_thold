@@ -37,7 +37,7 @@ it('starts from an empty array when an earlier plugin returned a non-array', fun
 	expect($result)->toBeArray()->not->toBeEmpty();
 	expect($result)->toHaveKey($key);
 })->with(function () {
-	foreach (['draw_navigation' => ['thold_draw_navigation_text', 'thold.php:'], 'device_actions' => ['thold_device_action_array', 'thold']] as $name => [$callback, $key]) {
+	foreach (['draw_navigation' => ['thold_draw_navigation_text', 'thold.php:'], 'device_actions' => ['thold_device_action_array', 'thold'], 'data_source_actions' => ['thold_data_source_action_array', 'plugin_thold_create'], 'graph_actions' => ['thold_graphs_action_array', 'plugin_thold_create']] as $name => [$callback, $key]) {
 		foreach (['null' => null, 'false' => false, 'string' => 'x', 'int' => 7] as $kind => $input) {
 			yield "$name given $kind" => [$callback, $input, $key];
 		}
@@ -54,6 +54,8 @@ it('adds the log viewer pattern to an empty list when an earlier plugin returned
 it('still extends an existing array unchanged in shape', function () {
 	expect(thold_device_action_array(['1' => 'Delete']))->toHaveKeys(['1', 'thold']);
 	expect(thold_clog_regex_array([['name' => 'X']]))->toHaveCount(2);
+	expect(thold_data_source_action_array(['1' => 'Delete']))->toHaveKeys(['1', 'plugin_thold_create']);
+	expect(thold_graphs_action_array(['1' => 'Delete']))->toHaveKeys(['1', 'plugin_thold_create']);
 	expect(thold_draw_navigation_text(['index.php:' => ['title' => 'Console']]))->toHaveKey('index.php:');
 });
 

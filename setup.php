@@ -1409,12 +1409,16 @@ function thold_data_source_action_prepare(?array $save): ?array {
  * management bulk-actions dropdown. Registered as the
  * 'data_source_action_array' Cacti hook.
  *
- * @param array $action The existing bulk-action label map, keyed by
+ * @param mixed $action The existing bulk-action label map, keyed by
  *                      action id.
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_data_source_action_array(array $action): array {
+function thold_data_source_action_array(mixed $action): array {
+	if (!is_array($action)) {
+		$action = [];
+	}
+
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
@@ -1620,12 +1624,16 @@ function thold_graphs_action_prepare(?array $save): ?array {
  * management bulk-actions dropdown. Registered as the
  * 'graphs_action_array' Cacti hook.
  *
- * @param array $action The existing bulk-action label map, keyed by
+ * @param mixed $action The existing bulk-action label map, keyed by
  *                      action id.
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_graphs_action_array(array $action): array {
+function thold_graphs_action_array(mixed $action): array {
+	if (!is_array($action)) {
+		$action = [];
+	}
+
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
