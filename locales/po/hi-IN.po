@@ -768,26 +768,6 @@ msgstr "(जोड़ें)"
 msgid "Threshold Logs"
 msgstr "सीमारेखा"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "थ्रेशोल्ड - विफलता"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "थ्रेशोल्ड - सामान्य"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "थ्रेसहोल्ड - पुनर्प्राप्त"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "हाल की थ्रेसहोल्ड"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "हाल ही में डिवाइस विफलता"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "थ्रेशोल्ड टेम्पलेट्स"
@@ -3769,6 +3749,21 @@ msgstr "ध्यान दें:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "त्रुटि:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "थ्रेशोल्ड - विफलता"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "थ्रेशोल्ड - सामान्य"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "थ्रेसहोल्ड - पुनर्प्राप्त"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "हाल की थ्रेसहोल्ड"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "हाल ही में डिवाइस विफलता"
 
 #~ msgid "Off"
 #~ msgstr "बंद करना"
