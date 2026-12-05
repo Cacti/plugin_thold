@@ -768,26 +768,6 @@ msgstr "追加"
 msgid "Threshold Logs"
 msgstr "しきい値"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "しきい値 - 失敗"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "しきい値 - 通常"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "しきい値 - 回復中"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "最近のしきい値"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "最近のデバイス障害"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "しきい値テンプレート"
@@ -3767,6 +3747,21 @@ msgstr "メモ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "エラー:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "しきい値 - 失敗"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "しきい値 - 通常"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "しきい値 - 回復中"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "最近のしきい値"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "最近のデバイス障害"
 
 #~ msgid "Off"
 #~ msgstr "オフ"
