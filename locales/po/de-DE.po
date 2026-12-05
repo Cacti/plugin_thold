@@ -768,26 +768,6 @@ msgstr "(hinzufügen)"
 msgid "Threshold Logs"
 msgstr "Schwellenwerte"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Schwellenwerte - Ausfälle"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Schwellenwerte - Normal"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Schwellenwerte - Wiederherstellung"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Aktuelle Schwellenwerte"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Aktuelle Geräteausfälle"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Schwellenwert-Templates"
@@ -3769,6 +3749,21 @@ msgstr "NOTIZ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "FEHLER:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Schwellenwerte - Ausfälle"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Schwellenwerte - Normal"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Schwellenwerte - Wiederherstellung"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Aktuelle Schwellenwerte"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Aktuelle Geräteausfälle"
 
 #~ msgid "Off"
 #~ msgstr "Aus"
