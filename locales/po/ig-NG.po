@@ -767,26 +767,6 @@ msgstr "(tinye)"
 msgid "Threshold Logs"
 msgstr "Ndekọ Ọnụ ụzọ"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Ọnụ ụzọ Gasị - Ọdịda"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Ọnụ ụzọ Gasị - Nke Nkịtị"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Ọnụ ụzọ Gasị - Na-agbake"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Ọnụ ụzọ Na-adịbeghị Anya"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Ọdịda Ngwaọrụ Na-adịbeghị Anya"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Nlereanya Ọnụ ụzọ Gasị"
@@ -3766,3 +3746,18 @@ msgstr "RỊBA AMA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "NJEHIE:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Ọnụ ụzọ Gasị - Ọdịda"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Ọnụ ụzọ Gasị - Nke Nkịtị"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Ọnụ ụzọ Gasị - Na-agbake"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Ọnụ ụzọ Na-adịbeghị Anya"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Ọdịda Ngwaọrụ Na-adịbeghị Anya"
