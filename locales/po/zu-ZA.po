@@ -767,26 +767,6 @@ msgstr "(engeza)"
 msgid "Threshold Logs"
 msgstr "Amalogi Omkhawulo"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Imikhawulo - Ukuhluleka"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Imikhawulo - Okujwayelekile"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Imikhawulo - Iyalulama"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Imikhawulo Yakamuva"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Ukuhluleka Kwedivayisi Kwakamuva"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Izifanekiso Zomkhawulo"
@@ -3768,3 +3748,18 @@ msgstr "QAPHELA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "IPHUTHA:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Imikhawulo - Ukuhluleka"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Imikhawulo - Okujwayelekile"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Imikhawulo - Iyalulama"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Imikhawulo Yakamuva"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Ukuhluleka Kwedivayisi Kwakamuva"
