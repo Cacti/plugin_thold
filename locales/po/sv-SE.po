@@ -768,26 +768,6 @@ msgstr "(lägg till)"
 msgid "Threshold Logs"
 msgstr "Tröskelloggar"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Tröskelvärden – fel"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Tröskelvärden – normalt"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Tröskelvärden – återställs"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Senaste tröskelvärdena"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Senaste enhetsfel"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Tröskelmallar"
@@ -3769,6 +3749,21 @@ msgstr "OBS:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "FEL:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Tröskelvärden – fel"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Tröskelvärden – normalt"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Tröskelvärden – återställs"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Senaste tröskelvärdena"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Senaste enhetsfel"
 
 #~ msgid "Off"
 #~ msgstr "Av"
