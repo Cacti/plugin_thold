@@ -768,26 +768,6 @@ msgstr "(დამატება)"
 msgid "Threshold Logs"
 msgstr "ზღვრის ჟურნალი"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "ზღვრები - ჩავარდნები"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "ზღვრები - ნორმალური"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "ზღვრები - აღდგენის პროცესში"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "უახლესი ზღვრები"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "უახლესი მოწყობილობის ჩავარდნები"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "ზღვრის შაბლონები"
@@ -3769,6 +3749,21 @@ msgstr "შენიშვნა:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "შეცდომა:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "ზღვრები - ჩავარდნები"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "ზღვრები - ნორმალური"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "ზღვრები - აღდგენის პროცესში"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "უახლესი ზღვრები"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "უახლესი მოწყობილობის ჩავარდნები"
 
 #~ msgid "Off"
 #~ msgstr "გამრთ"
