@@ -767,26 +767,6 @@ msgstr "(ongeraho)"
 msgid "Threshold Logs"
 msgstr "Inyandikamateka z'Urwego ntarengwa"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Inzego ntarengwa - Gutsindwa"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Inzego ntarengwa - Bisanzwe"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Inzego ntarengwa - Birimo gusubira ku murongo"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Inzego ntarengwa ziheruka"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Amakosa aheruka y'igikoresho"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Inyandikorugero z'Urwego ntarengwa"
@@ -3768,3 +3748,18 @@ msgstr "ICYITONDERWA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "IKOSA:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Inzego ntarengwa - Gutsindwa"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Inzego ntarengwa - Bisanzwe"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Inzego ntarengwa - Birimo gusubira ku murongo"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Inzego ntarengwa ziheruka"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Amakosa aheruka y'igikoresho"
