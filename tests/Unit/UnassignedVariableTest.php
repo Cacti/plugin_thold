@@ -72,7 +72,7 @@ final class UnassignedVariableTest extends TestCase {
 	 * @return void
 	 */
 	public function testDeviceFormatFileComesFromTheList(): void {
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_notify_list', 'list.format');
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_notification_lists', 'list.format');
 
 		$this->assertSame('list.format', thold_get_device_notification_format_file(7, 3));
 	}
