@@ -200,6 +200,15 @@ different sources.  These forks of thold are not necessarily compatible with the
 current version of Cacti's thold plugin.  Please be aware of this when
 installing thold for the first time.
 
+## Design documents
+
+Proposals that are under discussion live in [docs/](docs/):
+
+- [Notification Delivery Design](docs/notification-delivery-design.md): Notification
+  Lists with chat, SMS and incident-tool delivery, graph images and escalation
+  through the Alarm Manager and Credentials plugins, and their path into Cacti
+  core (1.3).
+
 ## Authors
 
 The thold plugin has been in development for well over a decade with increasing
