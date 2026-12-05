@@ -767,26 +767,6 @@ msgstr "(yongeza)"
 msgid "Threshold Logs"
 msgstr "Iilogi zeMida"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Imida - Ukusilela"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Imida - Okuqhelekileyo"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Imida - Ukubuyela esimeni"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Imida yaMva nje"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Ukusilela kweZixhobo kwaMva nje"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Iitempleyiti zoMda"
@@ -3768,3 +3748,18 @@ msgstr "QAPHELA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "IMPAZAMO:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Imida - Ukusilela"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Imida - Okuqhelekileyo"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Imida - Ukubuyela esimeni"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Imida yaMva nje"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Ukusilela kweZixhobo kwaMva nje"
