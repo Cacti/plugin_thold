@@ -464,4 +464,92 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 		$this->assertSame(['gl.host_id=3'], array_column(CactiStubs::callsTo('get_allowed_graphs'), 'sql'));
 		$this->assertNotContains('Permission Denied', $this->messages());
 	}
+
+	/**
+	 * Program threshold template 5 for graph template 7, which belongs to data
+	 * query 4 on device template 6.
+	 *
+	 * @return void
+	 */
+	private function dataQueryTemplate() {
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT DISTINCT gt.id, gt.name', [['id' => 7, 'name' => 'Interface Traffic']]);
+		CactiStubs::willReturnFor('db_fetch_cell', 'SELECT snmp_query_id', 4);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM host_template_snmp_query', [['id' => 6]]);
+	}
+
+	/**
+	 * Program threshold template 5 for graph template 7, not a data query
+	 * graph, which devices 2 and 3 do not have yet.
+	 *
+	 * @return void
+	 */
+	private function graphTemplateOnDevicesTwoAndThree() {
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT DISTINCT gt.id, gt.name', [['id' => 7, 'name' => 'CPU Usage']]);
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT DISTINCT rs.id', [['id' => 2], ['id' => 3]]);
+	}
+
+	/**
+	 * The templated path offers, for a data query graph template, only the
+	 * devices of a matching device template that the user may view.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedDataQueryPickerOffersOnlyPermittedDevices(): void {
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7'];
+		$this->dataQueryTemplate();
+		// Device 2 may be viewed; device 3, of the same device template, may not.
+		CactiStubs::willAlwaysReturn('get_allowed_devices', [['id' => 2, 'description' => 'edge-router']]);
+
+		$this->drawWizard();
+
+		$picker = $this->lastFormFields()['my_host_id'];
+
+		$this->assertSame([2 => 'edge-router'], $picker['array']);
+		$this->assertArrayNotHasKey('sql', $picker);
+		// The wizard's unfiltered device lookup at its start draws nothing, so only the picker's filter is checked.
+		$this->assertContains('h.host_template_id IN(6)', array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	}
+
+	/**
+	 * The templated path offers, for a graph template, only the devices still
+	 * without the graph that the user may view.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedGraphTemplatePickerOffersOnlyPermittedDevices(): void {
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7'];
+		$this->graphTemplateOnDevicesTwoAndThree();
+		CactiStubs::willAlwaysReturn('get_allowed_devices', [['id' => 2, 'description' => 'edge-router']]);
+
+		$this->drawWizard();
+
+		$picker = $this->lastFormFields()['my_host_id'];
+
+		$this->assertSame([2 => 'edge-router'], $picker['array']);
+		$this->assertArrayNotHasKey('sql', $picker);
+		// The wizard's unfiltered device lookup at its start draws nothing, so only the picker's filter is checked.
+		$this->assertContains('h.id IN (2, 3)', array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	}
+
+	/**
+	 * A data query no device template carries leaves the templated list
+	 * unfiltered by template, and it still offers only devices the user may
+	 * view.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedPickerWithoutATemplateFilterOffersOnlyPermittedDevices(): void {
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7'];
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT DISTINCT gt.id, gt.name', [['id' => 7, 'name' => 'Interface Traffic']]);
+		CactiStubs::willReturnFor('db_fetch_cell', 'SELECT snmp_query_id', 4);
+		CactiStubs::willAlwaysReturn('get_allowed_devices', [['id' => 2, 'description' => 'edge-router']]);
+
+		$this->drawWizard();
+
+		$picker = $this->lastFormFields()['my_host_id'];
+
+		$this->assertSame([2 => 'edge-router'], $picker['array']);
+		$this->assertArrayNotHasKey('sql', $picker);
+		$this->assertSame(['', ''], array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	}
 }

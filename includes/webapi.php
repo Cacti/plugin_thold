@@ -572,20 +572,21 @@ function thold_wizard() {
 
 		if ($graph_template_id > 0) {
 			if (isset($hql) && $hql != '') {
-				$sql = "SELECT id, description AS name FROM host AS h WHERE $hql ORDER BY description";
+				$sql_where = $hql;
 			} elseif (cacti_sizeof($host_ids)) {
-				$sql = 'SELECT id, description AS name FROM host AS h WHERE h.id IN (' . implode(', ', $host_ids) . ') ORDER BY description';
+				$sql_where = 'h.id IN (' . implode(', ', $host_ids) . ')';
 			} else {
-				$sql = 'SELECT id, description AS name FROM host AS h ORDER BY description';
+				$sql_where = '';
 			}
 
+			// Only devices the user may view are offered
 			$form_array['my_host_id'] = [
-				'method'        => 'drop_sql',
+				'method'        => 'drop_array',
 				'friendly_name' => __('Device', 'thold'),
 				'description'   => __('Select a Device to use for the Threshold and Graph to be created.', 'thold'),
 				'on_change'     => 'applyTholdFilter()',
 				'value'         => $host_id,
-				'sql'           => $sql,
+				'array'         => array_rekey(get_allowed_devices($sql_where), 'id', 'description'),
 				'none_value'    => __('Select a Device', 'thold')
 			];
 		}
