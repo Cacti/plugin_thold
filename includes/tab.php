@@ -33,7 +33,7 @@
  * @global array $config Cacti global configuration array; used to
  *                       build asset and page URLs.
  */
-function thold_show_tab() {
+function thold_show_tab(): void {
 	global $config;
 
 	if (api_user_realm_auth('thold_graph.php')) {

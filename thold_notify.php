@@ -35,6 +35,8 @@ if (function_exists('pcntl_async_signals')) {
 chdir(__DIR__);
 chdir('../../');
 
+global $config;
+
 require_once('./include/cli_check.php');
 require_once($config['base_path'] . '/lib/rrd.php');
 require($config['base_path'] . '/plugins/thold/includes/arrays.php');
@@ -115,11 +117,11 @@ exit(0);
 /**
  * sig_handler - provides a generic means to catch exceptions to the Cacti log.
  *
- * @param $signo - (int) the signal that was thrown by the interface.
+ * @param int $signo The signal that was thrown by the interface.
  *
- * @returns - null
+ * @return void
  */
-function sig_handler($signo) {
+function sig_handler(int $signo): void {
 	global $thread;
 
 	switch ($signo) {
@@ -140,14 +142,14 @@ function sig_handler($signo) {
  * enabled.
  *
  * @param string $message The message to log.
- * @param mixed  $thread  The worker thread identifier, passed through
+ * @param int|string|null $thread The worker thread identifier, passed through
  *                       to thold_cacti_log() for log-line context.
  *
  * @return void
  *
  * @global bool $debug Whether debug output is enabled.
  */
-function thold_daemon_debug($message, $thread) {
+function thold_daemon_debug(string $message, int|string|null $thread): void {
 	global $debug;
 
 	$daemon_debug = read_config_option('thold_daemon_debug');
@@ -167,7 +169,7 @@ function thold_daemon_debug($message, $thread) {
  *
  * @global bool $debug Whether debug output is enabled.
  */
-function thold_cli_debug($string) {
+function thold_cli_debug(string $string): void {
 	global $debug;
 
 	if ($debug) {
@@ -186,7 +188,7 @@ function thold_cli_debug($string) {
  *                       locate setup.php when plugin_thold_version()
  *                       isn't already loaded.
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -203,7 +205,7 @@ function display_version() {
  *
  * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print PHP_EOL . 'usage: thold_notify.php [--thread=N] [--debug]' . PHP_EOL . PHP_EOL;

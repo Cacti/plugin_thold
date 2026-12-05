@@ -41,7 +41,7 @@
  *
  * @return float|int
  */
-function thold_counter_wrap_delta($oldvalue, $newvalue) {
+function thold_counter_wrap_delta(float|int|string $oldvalue, float|int|string $newvalue): float|int {
 	if ($oldvalue > 4294967295) {
 		$old_integer = trim((string) $oldvalue);
 		$new_integer = trim((string) $newvalue);
@@ -61,13 +61,13 @@ function thold_counter_wrap_delta($oldvalue, $newvalue) {
 /**
  * Whether a valid current sample predates the stored sample clock.
  *
- * @param array<string,mixed> $thold_data
- * @param array<string,mixed> $item
- * @param int                 $currenttime
+ * @param array<string,mixed>   $thold_data
+ * @param array<string,mixed>   $item
+ * @param float|int|string|null $currenttime
  *
  * @return bool
  */
-function thold_sample_clock_moved_backward(array $thold_data, array $item, $currenttime) {
+function thold_sample_clock_moved_backward(array $thold_data, array $item, float|int|string|null $currenttime): bool {
 	$name        = (string) ($thold_data['name'] ?? '');
 	$currenttime = (int) $currenttime;
 	$lasttime    = (int) ($thold_data['lasttime'] ?? 0);
@@ -90,12 +90,12 @@ function thold_sample_clock_moved_backward(array $thold_data, array $item, $curr
  * sample (lasttime > 0, currenttime > lasttime); this only computes the
  * heartbeat comparison thold_get_currentval() applies in that situation.
  *
- * @param array<string,mixed> $thold_data
- * @param int                 $currenttime
+ * @param array<string,mixed>   $thold_data
+ * @param float|int|string|null $currenttime
  *
  * @return bool
  */
-function thold_sample_interval_eligible(array $thold_data, $currenttime) {
+function thold_sample_interval_eligible(array $thold_data, float|int|string|null $currenttime): bool {
 	$elapsed = ((int) $currenttime) - (int) ($thold_data['lasttime'] ?? 0);
 
 	$poller_interval = read_config_option('poller_interval');
@@ -128,13 +128,13 @@ function thold_sample_interval_eligible(array $thold_data, $currenttime) {
  * elapsed time is measured against that same frozen lasttime and only grows.
  * Re-anchoring instead lets the very next poll compute a fresh, valid rate.
  *
- * @param array<string,mixed> $thold_data
- * @param array<string,mixed> $item
- * @param int                 $currenttime
+ * @param array<string,mixed>   $thold_data
+ * @param array<string,mixed>   $item
+ * @param float|int|string|null $currenttime
  *
  * @return array{lasttime:mixed,oldvalue:mixed}
  */
-function thold_sample_persistence(array $thold_data, array $item, $currenttime) {
+function thold_sample_persistence(array $thold_data, array $item, float|int|string|null $currenttime): array {
 	$name        = (string) ($thold_data['name'] ?? '');
 	$currenttime = (int) $currenttime;
 
@@ -178,7 +178,7 @@ function thold_sample_persistence(array $thold_data, array $item, $currenttime) 
  *
  * @return void
  */
-function thold_log_unavailable_transition(array $thold_data, $currentval) {
+function thold_log_unavailable_transition(array $thold_data, mixed $currentval): void {
 	if (is_numeric($currentval) || !is_numeric($thold_data['lastread'] ?? null)) {
 		return;
 	}
@@ -193,14 +193,14 @@ function thold_log_unavailable_transition(array $thold_data, $currentval) {
 /**
  * Persist one daemon sample without manufacturing a zero SQL timestamp.
  *
- * @param array<string,mixed> $thold_data
- * @param array<string,mixed> $item
- * @param mixed               $currentval
- * @param int                 $currenttime
+ * @param array<string,mixed>   $thold_data
+ * @param array<string,mixed>   $item
+ * @param mixed                 $currentval
+ * @param float|int|string|null $currenttime
  *
  * @return bool
  */
-function thold_daemon_persist_sample(array $thold_data, array $item, $currentval, $currenttime) {
+function thold_daemon_persist_sample(array $thold_data, array $item, mixed $currentval, float|int|string|null $currenttime): bool {
 	$id     = (int) ($thold_data['thold_id'] ?? 0);
 	$tcheck = 1;
 
@@ -233,7 +233,7 @@ function thold_daemon_persist_sample(array $thold_data, array $item, $currentval
  *
  * @return array{0:string,1:array<int,int>} The SQL fragment and its parameters.
  */
-function thold_daemon_queue_poller_filter() {
+function thold_daemon_queue_poller_filter(): array {
 	global $config;
 
 	if (read_config_option('remote_storage_method') == 1) {
@@ -250,7 +250,7 @@ function thold_daemon_queue_poller_filter() {
  *
  * @return string
  */
-function thold_daemon_queue_placeholders(array $ids) {
+function thold_daemon_queue_placeholders(array $ids): string {
 	return implode(', ', array_fill(0, count($ids), '?'));
 }
 
@@ -260,15 +260,15 @@ function thold_daemon_queue_placeholders(array $ids) {
  * Ids come back in ascending order after $after_id, so the worker walks its
  * queue in bounded batches and still moves forward if a delete fails.
  *
- * @param int $thread   The worker thread.
- * @param int $cutoff   Only rows queued at or before this Unix time.
- * @param int $after_id Only ids greater than this.
- * @param int $limit    The most ids to return: the thresholds a worker
- *                       handles at a time.
+ * @param int|string $thread   The worker thread.
+ * @param int        $cutoff   Only rows queued at or before this Unix time.
+ * @param int        $after_id Only ids greater than this.
+ * @param int        $limit    The most ids to return: the thresholds a worker
+ *                              handles at a time.
  *
  * @return array<int,int>
  */
-function thold_daemon_queue_batch_ids($thread, $cutoff, $after_id, $limit = 1000) {
+function thold_daemon_queue_batch_ids(int|string $thread, int $cutoff, int $after_id, int $limit = 1000): array {
 	[$poller_sql, $poller_params] = thold_daemon_queue_poller_filter();
 
 	$rows = db_fetch_assoc_prepared('SELECT DISTINCT tdd.id
@@ -293,7 +293,7 @@ function thold_daemon_queue_batch_ids($thread, $cutoff, $after_id, $limit = 1000
  *
  * @return array<int,array<string,mixed>>
  */
-function thold_daemon_queue_samples(array $ids, $cutoff) {
+function thold_daemon_queue_samples(array $ids, int $cutoff): array {
 	if (!cacti_sizeof($ids)) {
 		return [];
 	}
@@ -329,12 +329,12 @@ function thold_daemon_queue_samples(array $ids, $cutoff) {
  * A threshold with several queued samples is checked once: the samples have
  * already been folded into its stored value.
  *
- * @param int            $thread The worker thread.
+ * @param int|string     $thread The worker thread.
  * @param array<int,int> $ids    Threshold ids from thold_daemon_queue_batch_ids().
  *
  * @return array<int,array<string,mixed>>
  */
-function thold_daemon_queue_checks($thread, array $ids) {
+function thold_daemon_queue_checks(int|string $thread, array $ids): array {
 	if (!cacti_sizeof($ids)) {
 		return [];
 	}
@@ -368,7 +368,7 @@ function thold_daemon_queue_checks($thread, array $ids) {
  *
  * @return bool
  */
-function thold_daemon_queue_delete(array $ids, $cutoff) {
+function thold_daemon_queue_delete(array $ids, int $cutoff): bool {
 	if (!cacti_sizeof($ids)) {
 		return true;
 	}
@@ -396,7 +396,7 @@ function thold_daemon_queue_delete(array $ids, $cutoff) {
  *
  * @return int The number of rows removed.
  */
-function thold_daemon_queue_purge_orphans($limit = 1000) {
+function thold_daemon_queue_purge_orphans(int $limit = 1000): int {
 	$rows = db_fetch_assoc('SELECT DISTINCT tdd.id
 		FROM plugin_thold_daemon_data AS tdd
 		LEFT JOIN thold_data AS td
@@ -429,12 +429,12 @@ function thold_daemon_queue_purge_orphans($limit = 1000) {
  * thread it costs one read of thold_data and writes nothing, so it does not
  * hold row locks against the workers' updates.
  *
- * @param int  $processes The number of worker threads.
- * @param bool $truncate  Reassign every threshold.
+ * @param int|string|false|null $processes The number of worker threads.
+ * @param bool                  $truncate  Reassign every threshold.
  *
  * @return int The number of thresholds assigned.
  */
-function thold_prime_distribution($processes, $truncate = false) {
+function thold_prime_distribution(int|string|false|null $processes, bool $truncate = false): int {
 	$processes = max(1, (int) $processes);
 	$load      = array_fill(1, $processes, 0);
 
@@ -515,14 +515,14 @@ function thold_prime_distribution($processes, $truncate = false) {
 /**
  * Build one pure poller batching result for sample or status-only updates.
  *
- * @param array<string,mixed> $thold_data
- * @param array<string,mixed> $item
- * @param mixed               $currentval
- * @param int                 $currenttime
+ * @param array<string,mixed>   $thold_data
+ * @param array<string,mixed>   $item
+ * @param mixed                 $currentval
+ * @param float|int|string|null $currenttime
  *
  * @return array{sample_row:array{id:int,tcheck:int,lastread:mixed,lasttime:mixed,oldvalue:mixed}|null,status_row:array{id:int,tcheck:int,lastread:mixed}|null}
  */
-function thold_polling_sample_row(array $thold_data, array $item, $currentval, $currenttime) {
+function thold_polling_sample_row(array $thold_data, array $item, mixed $currentval, float|int|string|null $currenttime): array {
 	$id     = (int) ($thold_data['id'] ?? 0);
 	$tcheck = 1;
 
@@ -562,7 +562,7 @@ function thold_polling_sample_row(array $thold_data, array $item, $currentval, $
  *
  * @return void
  */
-function thold_polling_cleanup($has_updates) {
+function thold_polling_cleanup(bool $has_updates): void {
 	if (!$has_updates) {
 		return;
 	}
@@ -583,12 +583,12 @@ function thold_polling_cleanup($has_updates) {
  * @param array &$thold_data The threshold's data-source row (lasttime/oldvalue/rrd_* fields).
  * @param array &$rrd_reindexed local_data_id => (rrd field name => value) map for this poll cycle.
  * @param array &$rrd_time_reindexed local_data_id => sample Unix timestamp map for this poll cycle.
- * @param array &$item Set to the current cycle's field-name => value data for this data source.
- * @param int &$currenttime Set to the current cycle's sample timestamp for this data source.
+ * @param array|null &$item Set to the current cycle's field-name => value data for this data source.
+ * @param float|int|string|null &$currenttime Set to the current cycle's sample timestamp for this data source.
  *
- * @return mixed The resolved current value, or an empty string when no usable sample exists.
+ * @return float|int|string The resolved current value, or an empty string when no usable sample exists.
  */
-function thold_get_currentval(&$thold_data, &$rrd_reindexed, &$rrd_time_reindexed, &$item, &$currenttime) {
+function thold_get_currentval(array &$thold_data, array &$rrd_reindexed, array &$rrd_time_reindexed, ?array &$item, float|int|string|null &$currenttime): float|int|string {
 	// adjust the polling interval by the last read, if applicable
 	$currenttime = $rrd_time_reindexed[$thold_data['local_data_id']];
 	$poller_interval = read_config_option('poller_interval');
@@ -730,7 +730,7 @@ function thold_get_currentval(&$thold_data, &$rrd_reindexed, &$rrd_time_reindexe
  *
  * @return bool True when the file part of the path has no whitespace or quote characters.
  */
-function thold_rrd_path_is_safe($path) {
+function thold_rrd_path_is_safe(string $path): bool {
 	$file = basename(str_replace('\\', '/', (string) $path));
 
 	return $file !== '' && preg_match('/[\s\'"`]/', $file) !== 1;
@@ -739,11 +739,11 @@ function thold_rrd_path_is_safe($path) {
 /**
  * thold_rrd_last - fetches the last-updated timestamp recorded in a data source's RRD file.
  *
- * @param int $local_data_id The local data source id whose RRD file to check.
+ * @param int|string $local_data_id The local data source id whose RRD file to check.
  *
  * @return string The RRD's last-update Unix timestamp, as returned by rrdtool.
  */
-function thold_rrd_last($local_data_id) {
+function thold_rrd_last(int|string $local_data_id): string {
 	$rrdfile = trim(get_data_source_path($local_data_id, true));
 
 	// An unusable path yields no timestamp, which callers already treat as 'not polled yet'.
@@ -760,15 +760,15 @@ function thold_rrd_last($local_data_id) {
  * get_current_value - fetches a data source's most recent RRD sample directly from its RRD file
  * (flushing Boost's pending output first, if enabled), optionally CDEF-transformed.
  *
- * @param int $local_data_id The local data source id to fetch a sample for.
+ * @param int|string $local_data_id The local data source id to fetch a sample for.
  * @param string $data_template_rrd_id The RRD field name to read from the fetch result.
- * @param int $cdef Optional cdef id to transform the raw value through.
+ * @param int|string $cdef Optional cdef id to transform the raw value through.
  * @param mixed $missing_value The value to return when no usable sample is found.
  *
  * @return mixed The most recent sample value (rounded to 4 decimals), or $missing_value when the
  *   data source, field, or a usable sample doesn't exist.
  */
-function get_current_value($local_data_id, $data_template_rrd_id, $cdef = 0, $missing_value = 0) {
+function get_current_value(int|string $local_data_id, string $data_template_rrd_id, int|string $cdef = 0, mixed $missing_value = 0): mixed {
 	// get the information to populate into the rrd files
 	if (function_exists('boost_check_correct_enabled') && boost_check_correct_enabled()) {
 		boost_process_poller_output($local_data_id);
@@ -793,7 +793,7 @@ function get_current_value($local_data_id, $data_template_rrd_id, $cdef = 0, $mi
 	$last_time_entry = (intval($last_time_entry / 100) * 100) - $step;
 	$last_needed     = $last_time_entry + $step;
 
-	$result = rrdtool_function_fetch($local_data_id, trim($last_time_entry), trim($last_needed));
+	$result = rrdtool_function_fetch($local_data_id, trim((string) $last_time_entry), trim((string) $last_needed));
 
 	// Return Blank if the data source is not found (Newly created?)
 	if (!isset($result['data_source_names'])) {

@@ -36,7 +36,7 @@
  *                       locate library files and build the redirect
  *                       URL.
  */
-function thold_add_graphs_action_execute() {
+function thold_add_graphs_action_execute(): void {
 	global $config;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -157,7 +157,7 @@ function thold_add_graphs_action_execute() {
 									[$rrdrow['data_input_field_id']]);
 							}
 
-							plugin_thold_log_changes($id, 'created', " $tname [$name]");
+							plugin_thold_log_changes($id, 'created', [" $tname [$name]"]);
 
 							$message .= "Created Threshold for the Graph '$tname' using the Data Source '$name'<br>";
 						}
@@ -183,7 +183,7 @@ function thold_add_graphs_action_execute() {
  *
  * @global array $config Cacti global configuration array; used to build the redirect URL.
  */
-function thold_add_graphs_action_return() {
+function thold_add_graphs_action_return(): void {
 	global $config;
 
 	if (isset($_SESSION['graph_return'])) {
@@ -209,7 +209,7 @@ function thold_add_graphs_action_return() {
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_add_graphs_action_prepare() {
+function thold_add_graphs_action_prepare(): void {
 	global $config;
 
 	top_header();
@@ -229,7 +229,7 @@ function thold_add_graphs_action_prepare() {
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_add_graphs_action_array($action) {
+function thold_add_graphs_action_array(array $action): array {
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
@@ -247,7 +247,7 @@ function thold_add_graphs_action_array($action) {
  * @global array $config Cacti global configuration array; used to
  *                       locate the graph helper library to include.
  */
-function thold_wizard() {
+function thold_wizard(): void {
 	global $config;
 
 	include_once($config['base_path'] . '/lib/html_graph.php');
@@ -955,13 +955,13 @@ function thold_wizard() {
  * nested-structure-aware sanitizer/unserializer rather than the
  * standard flat selected-items sanitizer.
  *
- * @param int $host_id The host id the new graphs are being created
- *                     for.
+ * @param int|string|null $host_id The host id the new graphs are being
+ *                                 created for.
  *
  * @return array|false The created graphs' details, or false if nothing
  *                     was created/selected.
  */
-function thold_new_graphs_save($host_id) {
+function thold_new_graphs_save(int|string|null $host_id): array|false {
 	$return_array = false;
 
 	// Nested wizard structure (cg/sg), not a flat ID list. Flat
@@ -1068,6 +1068,9 @@ function thold_new_graphs_save($host_id) {
 
 	debug_log_clear('new_graphs');
 
+	$snmp_query_array = [];
+	$snmp_index_array = [];
+
 	foreach ($selected_graphs_array as $form_type => $form_array) {
 		$current_form_type = $form_type;
 
@@ -1131,9 +1134,9 @@ function thold_new_graphs_save($host_id) {
  *
  * @param string $page                   The current page name (used
  *                                       for wizard step navigation).
- * @param int    $host_id                The host id to create graphs
+ * @param int|string $host_id            The host id to create graphs
  *                                       for.
- * @param int    $host_template_id       The host template id providing
+ * @param int|string|false|null $host_template_id The host template id providing
  *                                       candidate graph templates/data
  *                                       queries.
  * @param array  $selected_graphs_array  Previously selected graph
@@ -1142,7 +1145,7 @@ function thold_new_graphs_save($host_id) {
  *
  * @return void
  */
-function thold_graph_new_graphs($page, $host_id, $host_template_id, $selected_graphs_array) {
+function thold_graph_new_graphs(string $page, int|string $host_id, int|string|false|null $host_template_id, array $selected_graphs_array): void {
 	/* we use object buffering on this page to allow redirection to another page if no
 	fields are actually drawn */
 	ob_start();

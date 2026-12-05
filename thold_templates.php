@@ -24,6 +24,8 @@
 
 chdir('../../');
 
+global $config;
+
 include_once('./include/auth.php');
 include_once($config['base_path'] . '/lib/reports.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -95,7 +97,7 @@ exit;
  * and delete). Called from this script's main request-dispatch switch
  * when action=actions.
  *
- * @return void
+ * @return never
  *
  * @global array $thold_template_actions Map of drp_action value =>
  *                                      action label (declared but the
@@ -103,7 +105,7 @@ exit;
  *                                      directly rather than read from
  *                                      this map).
  */
-function do_actions() {
+function do_actions(): never {
 	global $thold_template_actions;
 
 	// ================= input validation =================
@@ -250,8 +252,9 @@ function do_actions() {
 		}
 	}
 
-	$tholds     = [];
-	$thold_list = '';
+	$tholds      = [];
+	$tholds_list = [];
+	$thold_list  = '';
 
 	foreach ($_POST as $var => $val) {
 		if (preg_match('/^chk_(.*)$/', $var, $matches)) {
@@ -364,7 +367,7 @@ function do_actions() {
  *
  * @return void
  */
-function template_remove_host_from_template() {
+function template_remove_host_from_template(): void {
 	$host_id           = get_filter_request_var('host_id');
 	$thold_template_id = get_filter_request_var('thold_template_id');
 
@@ -381,7 +384,7 @@ function template_remove_host_from_template() {
  *
  * @return void
  */
-function template_add_host_to_template() {
+function template_add_host_to_template(): void {
 	$host_id           = get_filter_request_var('host_id');
 	$thold_template_id = get_filter_request_var('thold_template_id');
 
@@ -399,7 +402,7 @@ function template_add_host_to_template() {
  *
  * @return void
  */
-function template_export() {
+function template_export(): void {
 	// if we are to save this form, instead of display it
 	if (isset_request_var('selected_items')) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
@@ -457,7 +460,7 @@ function template_export() {
  *
  * @return void
  */
-function template_add() {
+function template_add(): void {
 	if ((!isset_request_var('save')) || (get_nfilter_request_var('save') == '')) {
 		$data_templates = array_rekey(
 			db_fetch_assoc('SELECT DISTINCT dt.id, dt.name
@@ -717,11 +720,11 @@ function template_add() {
  * Disables all thresholds created from a given threshold template
  * (that still have template-based fields enabled).
  *
- * @param int $id The threshold template id to disable thresholds for.
+ * @param int|string $id The threshold template id to disable thresholds for.
  *
  * @return void
  */
-function thold_template_disable($id) {
+function thold_template_disable(int|string $id): void {
 	db_execute_prepared('UPDATE thold_data
 		SET thold_enabled = "off"
 		WHERE thold_template_id = ?
@@ -733,11 +736,11 @@ function thold_template_disable($id) {
  * Re-enables all thresholds created from a given threshold template
  * (that still have template-based fields enabled).
  *
- * @param int $id The threshold template id to enable thresholds for.
+ * @param int|string $id The threshold template id to enable thresholds for.
  *
  * @return void
  */
-function thold_template_enable($id) {
+function thold_template_enable(int|string $id): void {
 	db_execute_prepared('UPDATE thold_data
 		SET thold_enabled = "on"
 		WHERE thold_template_id = ?
@@ -755,7 +758,7 @@ function thold_template_enable($id) {
  *
  * @return void
  */
-function template_save_edit() {
+function template_save_edit(): void {
 	// ================= input validation =================
 	get_filter_request_var('id');
 	get_filter_request_var('thold_type');
@@ -1042,8 +1045,9 @@ function template_save_edit() {
  * @global array $graph_timespans Time span option list used by the
  *                                graph preview.
  */
-function template_edit() {
-	global $config, $graph_timespans;
+function template_edit(): void {
+	global $config, $graph_timespans, $syslog_facil_array, $syslog_priority_array;
+	global $thold_types, $repeatarray, $alertarray, $timearray, $bl_types, $thold_timespans, $data_types, $thold_decimal_digits, $thold_units_convert_array;
 
 	// ================= input validation =================
 	get_filter_request_var('id');
@@ -2125,14 +2129,14 @@ function template_edit() {
  * "X Months, Y Days, Z Hours, ..." style string, showing only the
  * largest applicable units and omitting zero-valued larger units.
  *
- * @param int    $seconds The duration in seconds.
- * @param string $suffix  Either 'avg' (default, appends " (Average)"
- *                        to the result) or any other value (no
- *                        suffix).
+ * @param int|float $seconds The duration in seconds.
+ * @param string    $suffix  Either 'avg' (default, appends " (Average)"
+ *                           to the result) or any other value (no
+ *                           suffix).
  *
  * @return string The formatted, translated duration string.
  */
-function template_calculate_reference_avg($seconds, $suffix = 'avg') {
+function template_calculate_reference_avg(int|float $seconds, string $suffix = 'avg'): string {
 	$s = ($seconds % 60);
 	$m = floor(($seconds % 3600) / 60);
 	$h = floor(($seconds % 86400) / 3600);
@@ -2179,7 +2183,7 @@ function template_calculate_reference_avg($seconds, $suffix = 'avg') {
  *
  * @return void
  */
-function template_request_validation() {
+function template_request_validation(): void {
 	// ================= input validation and session storage =================
 	$filters = [
 		'rows' => [
@@ -2240,7 +2244,7 @@ function template_request_validation() {
  *                                       to display each template's
  *                                       baseline type.
  */
-function templates() {
+function templates(): void {
 	global $config, $thold_template_actions, $item_rows, $thold_types, $bl_types;
 
 	template_request_validation();
@@ -2341,7 +2345,7 @@ function templates() {
 	$sql_where = '';
 
 	if (strlen(get_request_var('filter'))) {
-		$sql_where .= (strlen($sql_where) ? ' AND' : 'WHERE') . ' thold_template.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%');
+		$sql_where .= 'WHERE thold_template.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%');
 	}
 
 	$sql_order = get_order_string();
@@ -2442,6 +2446,13 @@ function templates() {
 	$i = 0;
 
 	if (cacti_sizeof($template_list)) {
+		$value_hi         = '';
+		$value_lo         = '';
+		$value_warning_hi = '';
+		$value_warning_lo = '';
+		$value_trig       = '';
+		$value_duration   = '';
+
 		foreach ($template_list as $template) {
 			switch ($template['thold_type']) {
 				case 0:					// hi/lo
@@ -2539,7 +2550,7 @@ function templates() {
  *
  * @return void
  */
-function import() {
+function import(): void {
 	$form_data = [
 		'import_file' => [
 			'friendly_name' => __('Import Template from Local File', 'thold'),
@@ -2601,7 +2612,7 @@ function import() {
  *                      no file was uploaded or an upload error
  *                      occurred.
  */
-function validate_upload() {
+function validate_upload(): string|false {
 	// check file transfer if used
 	if (isset($_FILES['import_file'])) {
 		// check for errors first
@@ -2665,9 +2676,9 @@ function validate_upload() {
  * logging each to the Cacti log) before redirecting back to the import
  * page.
  *
- * @return void This function calls exit() and never returns normally.
+ * @return never This function calls exit() and never returns normally.
  */
-function template_import() {
+function template_import(): never {
 	$xml_data = trim(get_nfilter_request_var('import_text'));
 
 	// If we have text, then we were trying to import text, otherwise we are uploading a file for import
@@ -2675,7 +2686,8 @@ function template_import() {
 		$xml_data = validate_upload();
 	}
 
-	$errors = 0;
+	$errors     = 0;
+	$debug_data = [];
 
 	$return_data = thold_template_import($xml_data);
 
@@ -2725,7 +2737,7 @@ function template_import() {
  * @global string $form_action The form's action URL, set by the paired
  *                             form_start() call.
  */
-function thold_form_end($ajax = true) {
+function thold_form_end(bool $ajax = true): void {
 	global $form_id, $form_action;
 
 	print "</form>\n";

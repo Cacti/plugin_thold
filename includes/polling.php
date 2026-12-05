@@ -55,7 +55,7 @@
  *                                   other functions in this file; not
  *                                   used directly here.
  */
-function thold_poller_bottom() {
+function thold_poller_bottom(): void {
 	global $config, $database_type, $database_default, $database_hostname;
 	global $database_username, $database_password, $database_port, $database_ssl;
 
@@ -77,7 +77,7 @@ function thold_poller_bottom() {
  *
  * @return void
  */
-function thold_cleanup_log() {
+function thold_cleanup_log(): void {
 	$daysToStoreLogs = read_config_option('thold_log_storage');
 
 	if (empty($daysToStoreLogs)) {
@@ -109,17 +109,19 @@ function thold_cleanup_log() {
  * before/alongside the normal RRD update flow. Registered as a Cacti
  * poller output hook.
  *
- * @param array &$rrd_update_array The newly collected poller output
- *                                data, keyed by local_data_id.
+ * @param array|null &$rrd_update_array The newly collected poller output
+ *                                     data, keyed by local_data_id (null
+ *                                     when an earlier hook returned
+ *                                     nothing).
  *
- * @return array The (possibly filtered/annotated) $rrd_update_array,
+ * @return array|null The (possibly filtered/annotated) $rrd_update_array,
  *               for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate library files to include.
  * @global bool  $debug  Whether debug output is enabled.
  */
-function thold_poller_output(&$rrd_update_array) {
+function thold_poller_output(?array &$rrd_update_array): ?array {
 	global $config, $debug;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -340,7 +342,7 @@ function thold_poller_output(&$rrd_update_array) {
  * @global array $config Cacti global configuration array; used to
  *                       locate library files to include.
  */
-function thold_check_all_thresholds() {
+function thold_check_all_thresholds(): int {
 	global $config;
 
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
@@ -450,14 +452,13 @@ function thold_check_all_thresholds() {
  * host notification tracking rows, when the alert_deadnotify setting
  * is enabled; a no-op otherwise.
  *
- * @return int|null 0 immediately if dead-host notifications are
- *                  disabled; otherwise no explicit return value
- *                  (null).
+ * @return int 0 immediately if dead-host notifications are disabled;
+ *             otherwise the number of devices checked.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate library files to include.
  */
-function thold_update_host_status() {
+function thold_update_host_status(): int {
 	global $config;
 
 	// Return if we aren't set to notify
@@ -684,7 +685,7 @@ function thold_update_host_status() {
 					} elseif ($alert_email != '') {
 						$format_file = thold_get_device_notification_format_file($host['id'], $notify_list_id);
 
-						thold_mail($alert_email, '', '', $subject, $msg, '', '', $notify_list_id, $host, $format_file, 7, 'thold_uhost_mail');
+						thold_mail($alert_email, '', '', $subject, $msg, [], [], $notify_list_id, $host, $format_file, 7, 'thold_uhost_mail');
 					}
 
 					/**
@@ -899,7 +900,7 @@ function thold_update_host_status() {
 				} elseif ($alert_email != '') {
 					$format_file = thold_get_device_notification_format_file($host['id'], $notify_list_id);
 
-					thold_mail($alert_email, '', '', $subject, $msg, '', '', $notify_list_id, $host, $format_file, 7, 'thold_dhost_mail');
+					thold_mail($alert_email, '', '', $subject, $msg, [], [], $notify_list_id, $host, $format_file, 7, 'thold_dhost_mail');
 				}
 
 				$command = read_config_option('thold_device_command');

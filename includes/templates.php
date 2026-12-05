@@ -31,12 +31,12 @@
  * thold_save_template_contacts - replaces a threshold template's notification contact
  * assignments with the given list.
  *
- * @param int $id The threshold template id to update contacts for.
+ * @param int|string $id The threshold template id to update contacts for.
  * @param array $contacts The contact ids to assign to the template.
  *
  * @return void
  */
-function thold_save_template_contacts($id, $contacts) {
+function thold_save_template_contacts(int|string $id, array $contacts): void {
 	db_execute_prepared('DELETE
 		FROM plugin_thold_template_contact
 		WHERE template_id = ?',
@@ -63,7 +63,7 @@ function thold_save_template_contacts($id, $contacts) {
  *
  * @return array The populated threshold save array.
  */
-function thold_create_thold_save_from_template($save, $template) {
+function thold_create_thold_save_from_template(array $save, array $template): array {
 	// General Settings
 	$save['name']              = $template['suggested_name'];
 	$save['data_template_id']  = $template['data_template_id'];
@@ -178,23 +178,23 @@ function thold_create_thold_save_from_template($save, $template) {
  * on the given device(s)/graph(s)/graph template/threshold template, skipping data sources that
  * already have a threshold from that template.
  *
- * @param int|array $device_ids A single device id, or an array of device ids to scope to.
+ * @param array|int|string|null $device_ids A single device id, or an array of device ids to scope to.
  * @param array|string $graph_ids Optional array of local graph ids to further scope to.
  * @param int|string $graph_template_id Optional graph template id to further scope to.
  * @param int|string $thold_template_id Optional threshold template id to restrict creation to.
  * @param bool $log Whether to raise a UI message when no matching templates are found for a
  *   single device.
  *
- * @return int The number of thresholds created.
+ * @return int|null The number of thresholds created.
  */
-function autocreate($device_ids, $graph_ids = '', $graph_template_id = '', $thold_template_id = '', $log = false) {
+function autocreate(array|int|string|null $device_ids, array|string $graph_ids = '', int|string $graph_template_id = '', int|string $thold_template_id = '', bool $log = false): ?int {
 	$created   = 0;
 	$message   = '';
 	$device_id = 0;
 
 	// Don't autocreate if not asked to
 	if (isset_request_var('save_autocreate') && get_filter_request_var('save_autocreate') == 0) {
-		return;
+		return null;
 	}
 
 	$sql_where = '';
@@ -366,17 +366,17 @@ function autocreate($device_ids, $graph_ids = '', $graph_template_id = '', $thol
  * template, provided the data source name matches the template and no matching threshold already
  * exists.
  *
- * @param int $local_data_id The local data source id to create the threshold for.
- * @param int $local_graph_id The local graph id the data source belongs to.
- * @param int $data_template_rrd_id The data_template_rrd id backing the data source.
- * @param array|int $template_or_id The threshold template row, or its id to look one up.
- * @param string &$message Appended with a created-threshold summary line on success.
+ * @param int|string $local_data_id The local data source id to create the threshold for.
+ * @param int|string $local_graph_id The local graph id the data source belongs to.
+ * @param int|string $data_template_rrd_id The data_template_rrd id backing the data source.
+ * @param array|int|string $template_or_id The threshold template row, or its id to look one up.
+ * @param string|null &$message Appended with a created-threshold summary line on success.
  *
  * @return bool True when a new threshold was created; false when it already existed, the data
  *   source didn't match the template, the logged in user may not view the graph, or the save
  *   failed.
  */
-function thold_create_from_template($local_data_id, $local_graph_id, $data_template_rrd_id, $template_or_id, &$message) {
+function thold_create_from_template(int|string $local_data_id, int|string $local_graph_id, int|string $data_template_rrd_id, array|int|string $template_or_id, ?string &$message): bool {
 	// A logged in user may only create a threshold on a graph they are
 	// permitted to view, as when saving one from the edit form. Device
 	// automation, the poller and the command line run with no logged in user,
@@ -475,12 +475,12 @@ function thold_create_from_template($local_data_id, $local_graph_id, $data_templ
  * thold_template_update_threshold - re-applies a threshold template's settings, contact
  * assignments, notification list, and suggested name to a single templated threshold.
  *
- * @param int $id The threshold id to update.
- * @param int $template The threshold template id to copy settings from.
+ * @param int|string|null $id The threshold id to update.
+ * @param int|string|null $template The threshold template id to copy settings from.
  *
  * @return void
  */
-function thold_template_update_threshold($id, $template) {
+function thold_template_update_threshold(int|string|null $id, int|string|null $template): void {
 	db_execute_prepared("UPDATE thold_data AS td, thold_template AS tt
 		SET
 		td.name = tt.suggested_name, td.thold_hi = tt.thold_hi,
@@ -536,11 +536,11 @@ function thold_template_update_threshold($id, $template) {
  * assignments to every enabled templated threshold, then refreshes their notification lists and
  * suggested names.
  *
- * @param int $id The threshold template id whose thresholds should be resynced.
+ * @param int|string $id The threshold template id whose thresholds should be resynced.
  *
  * @return void
  */
-function thold_template_update_thresholds($id) {
+function thold_template_update_thresholds(int|string $id): void {
 	db_execute_prepared("UPDATE thold_data AS td, thold_template AS tt
 		SET
 		td.name = tt.suggested_name, td.thold_hi = tt.thold_hi, td.data_source_name = tt.data_source_name,
@@ -606,13 +606,13 @@ function thold_template_update_thresholds($id) {
  * update_notification_list_from_template - copies a threshold template's notification list
  * settings onto its templated threshold(s), when the template is configured to enforce them.
  *
- * @param int $id The threshold template id to copy notification settings from.
- * @param int $thold_id Optional single threshold id to restrict the update to; -1 updates all
+ * @param int|string|null $id The threshold template id to copy notification settings from.
+ * @param int|string|null $thold_id Optional single threshold id to restrict the update to; -1 updates all
  *   thresholds using the template.
  *
  * @return void
  */
-function update_notification_list_from_template($id, $thold_id = -1) {
+function update_notification_list_from_template(int|string|null $id, int|string|null $thold_id = -1): void {
 	$templated = db_fetch_cell_prepared('SELECT notify_templated
 		FROM thold_template
 		WHERE id = ?',
@@ -640,13 +640,13 @@ function update_notification_list_from_template($id, $thold_id = -1) {
  * update_suggested_names_from_template - recomputes and persists the cached display name
  * (name_cache) for a threshold template's threshold(s) from its suggested_name pattern.
  *
- * @param int $id The threshold template id providing the suggested_name pattern.
- * @param int $thold_id Optional single threshold id to restrict the update to; -1 updates all
+ * @param int|string|null $id The threshold template id providing the suggested_name pattern.
+ * @param int|string|null $thold_id Optional single threshold id to restrict the update to; -1 updates all
  *   thresholds using the template.
  *
  * @return void
  */
-function update_suggested_names_from_template($id, $thold_id = -1) {
+function update_suggested_names_from_template(int|string|null $id, int|string|null $thold_id = -1): void {
 	$suggested_name = db_fetch_cell_prepared('SELECT suggested_name
 		FROM thold_template
 		WHERE id = ?',
@@ -676,11 +676,14 @@ function update_suggested_names_from_template($id, $thold_id = -1) {
 	}
 }
 
-/** get_hash_thold_template - returns the current unique hash for a thold_template
- * @param       $id - (int) the ID of the thold template to return a hash for
- * @param mixed $id
- * @returns - a 128-bit, hexadecimal hash */
-function get_hash_thold_template($id) {
+/**
+ * get_hash_thold_template - returns the current unique hash for a thold_template
+ *
+ * @param int|string|null $id The ID of the thold template to return a hash for.
+ *
+ * @return string A 128-bit, hexadecimal hash.
+ */
+function get_hash_thold_template(int|string|null $id): string {
 	$hash = db_fetch_cell_prepared('SELECT hash
 		FROM thold_template
 		WHERE id = ?',
@@ -700,7 +703,7 @@ function get_hash_thold_template($id) {
  *
  * @return string The rendered XML fragment (without a root wrapper element).
  */
-function ia2xml($array) {
+function ia2xml(array $array): string {
 	$xml = '';
 
 	if (cacti_sizeof($array)) {
@@ -725,7 +728,7 @@ function ia2xml($array) {
  *
  * @return string The rendered XML document fragment.
  */
-function array2xml($array, $tag = 'template') {
+function array2xml(array $array, string $tag = 'template'): string {
 	static $index = 1;
 
 	$xml = "<$tag$index>\n" . ia2xml($array) . "</$tag$index>\n";
@@ -743,7 +746,7 @@ function array2xml($array, $tag = 'template') {
  *
  * @return string The composed default name.
  */
-function thold_get_default_template_name($thold_data) {
+function thold_get_default_template_name(array $thold_data): string {
 	return $thold_data['data_template_name'] . ' [' . $thold_data['data_source_name'] . ']';
 }
 
@@ -753,12 +756,12 @@ function thold_get_default_template_name($thold_data) {
  * `|data_source_description| [|data_source_name|]` default.
  *
  * @param array $thold_data The threshold/template row providing a 'suggested_name', if set.
- * @param int $id Optional threshold template id to look up 'suggested_name' from when
+ * @param int|string $id Optional threshold template id to look up 'suggested_name' from when
  *   $thold_data is empty.
  *
  * @return string The suggested-name token pattern (not yet expanded).
  */
-function thold_get_default_suggested_name($thold_data, $id = 0) {
+function thold_get_default_suggested_name(array $thold_data, int|string $id = 0): string {
 	if (empty($thold_data) && $id) {
 		$thold_data = db_fetch_row_prepared('SELECT suggested_name
 			FROM thold_template
@@ -781,9 +784,9 @@ function thold_get_default_suggested_name($thold_data, $id = 0) {
  *
  * @param array &$thold_data The threshold row, updated in place with 'name_cache' if it was empty.
  *
- * @return string The threshold's cached display name.
+ * @return string|null The threshold's cached display name.
  */
-function thold_get_cached_name(&$thold_data) {
+function thold_get_cached_name(array &$thold_data): ?string {
 	if (empty($thold_data['name_cache'])) {
 		$thold_data['name_cache'] = thold_substitute_data_source_description($thold_data['name'], $thold_data['local_data_id']);
 	}
@@ -796,14 +799,14 @@ function thold_get_cached_name(&$thold_data) {
  * the referenced data template/data source by hash, creating or updating the matching
  * thold_template row(s) accordingly.
  *
- * @param string $xml_data The raw XML export data to import.
+ * @param string|false $xml_data The raw XML export data to import.
  *
  * @global array $config Cacti's global configuration array.
  *
  * @return array A debug_data array with 'success'/'failure'/'errors' message lists describing the
  *   outcome of each template processed.
  */
-function thold_template_import($xml_data) {
+function thold_template_import(string|false $xml_data): array {
 	global $config;
 
 	$debug_data = [];
@@ -930,7 +933,7 @@ function thold_template_import($xml_data) {
  *
  * @return bool True when every column exists (and the array is non-empty); false otherwise.
  */
-function validate_template_import_columns($template) {
+function validate_template_import_columns(array $template): bool {
 	if (cacti_sizeof($template)) {
 		foreach ($template as $column => $data) {
 			if (!db_column_exists('thold_template', $column)) {

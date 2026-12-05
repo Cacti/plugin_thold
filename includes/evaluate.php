@@ -31,12 +31,12 @@
  * thold_datasource_required - checks whether a data source name already embeds its own
  * `[data_source]` suffix, when the 'show_datasource' setting is enabled.
  *
- * @param string $name The label/name string to check for an existing `[data_source]` suffix.
- * @param string $data_source The data source name to check for.
+ * @param string|null $name The label/name string to check for an existing `[data_source]` suffix.
+ * @param string|null $data_source The data source name to check for.
  *
  * @return bool True when the data source suffix still needs to be appended by the caller.
  */
-function thold_datasource_required($name, $data_source) {
+function thold_datasource_required(?string $name, ?string $data_source): bool {
 	$show_datasource = read_config_option('show_datasource');
 
 	if ($show_datasource == 'on') {
@@ -69,15 +69,15 @@ function thold_datasource_required($name, $data_source) {
  * @param string               $bcc        Comma separated blind addresses.
  * @param string               $subject    Subject line, already composed.
  * @param string               $text_type  alert, warning or restoral.
- * @param int                  $list_id    Notification list supplying the format.
+ * @param int|string|null      $list_id    Notification list supplying the format.
  * @param array<string, mixed> $file_array Graph attachment, or empty for none.
  * @param array<string, mixed> $thold_data Threshold row.
- * @param array<string, mixed> $h          Device row.
- * @param int                  $timespan   Graph timespan for the attachment.
+ * @param array                $h          Device row.
+ * @param int|string           $timespan   Graph timespan for the attachment.
  *
  * @return string The message that was sent, or '' when nothing was.
  */
-function thold_mail_notification($recipients, $bcc, $subject, $text_type, $list_id, $file_array, &$thold_data, &$h, $timespan = 7) {
+function thold_mail_notification(string $recipients, string $bcc, string $subject, string $text_type, int|string|null $list_id, array $file_array, array &$thold_data, array &$h, int|string $timespan = 7): string {
 	$format_file = thold_get_thold_notification_format_file($thold_data['id'], $list_id);
 
 	if (trim($recipients) == '') {
@@ -99,7 +99,7 @@ function thold_mail_notification($recipients, $bcc, $subject, $text_type, $list_
 			break;
 	}
 
-	thold_mail($recipients, $bcc, '', $subject, $message, $file_array, '', $list_id, $h, $format_file, $timespan);
+	thold_mail($recipients, $bcc, '', $subject, $message, $file_array, [], $list_id, $h, $format_file, $timespan);
 
 	return $message;
 }
@@ -114,7 +114,7 @@ function thold_mail_notification($recipients, $bcc, $subject, $text_type, $list_
  *
  * @return array The assembled evaluation context, keyed by setting/recipient-list name.
  */
-function thold_evaluation_context(array $thold_data) {
+function thold_evaluation_context(array $thold_data): array {
 	$alert_trigger        = read_config_option('alert_trigger');
 	$httpurl              = read_config_option('base_url');
 	$thold_send_text_only = read_config_option('thold_send_text_only');
@@ -178,7 +178,7 @@ function thold_evaluation_context(array $thold_data) {
  *
  * @return string|null The reason to log and skip, or null to go ahead.
  */
-function thold_evaluation_skip_reason(array $thold_data, $weekday = null) {
+function thold_evaluation_skip_reason(array $thold_data, ?string $weekday = null): ?string {
 	// Do not proceed if we have chosen to globally disable all alerts
 	if (read_config_option('thold_disable_all') == 'on') {
 		return 'Threshold checking is disabled globally';
@@ -218,7 +218,7 @@ function thold_evaluation_skip_reason(array $thold_data, $weekday = null) {
  *
  * @return bool
  */
-function thold_evaluation_in_maintenance(array $thold_data) {
+function thold_evaluation_in_maintenance(array $thold_data): bool {
 	global $config, $plugins;
 
 	// don't alert for this host if it's selected for maintenance
@@ -248,7 +248,7 @@ function thold_evaluation_in_maintenance(array $thold_data) {
  *
  * @return array|null The device row with 'thold_id' set, or null to skip.
  */
-function thold_evaluation_device(array $thold_data) {
+function thold_evaluation_device(array $thold_data): ?array {
 	$h = [];
 
 	if (isset($thold_data['host_id']) && $thold_data['host_id'] > 0) {
@@ -290,7 +290,7 @@ function thold_evaluation_device(array $thold_data) {
  *
  * @return void
  */
-function thold_check_threshold(&$thold_data) {
+function thold_check_threshold(array &$thold_data): void {
 	// Modify critical thold values based upon a cdef if present
 	thold_modify_values_by_cdef($thold_data);
 
@@ -344,14 +344,14 @@ function thold_check_threshold(&$thold_data) {
  * whether to notify. Pure. A device in maintenance does not count. A re-alert is due when the
  * count is past the trigger and on a multiple of the repeat interval.
  *
- * @param int|string $count        The current fail count.
- * @param int|string $trigger      The fail count that triggers the first notification.
- * @param int|string $repeat_alert Re-alert every this many breaches past the trigger; 0 never.
- * @param bool       $maint_dev    Whether the device is in a maintenance window.
+ * @param int|string|null $count        The current fail count.
+ * @param mixed           $trigger      The fail count that triggers the first notification (threshold row or setting).
+ * @param int|string|null $repeat_alert Re-alert every this many breaches past the trigger; 0 never.
+ * @param bool            $maint_dev    Whether the device is in a maintenance window.
  *
- * @return array{count: int|string, ra: bool, notify: bool}
+ * @return array{count: int|string|null, ra: bool, notify: bool}
  */
-function thold_breach_count_step($count, $trigger, $repeat_alert, $maint_dev) {
+function thold_breach_count_step(int|string|null $count, mixed $trigger, int|string|null $repeat_alert, bool $maint_dev): array {
 	if (!$maint_dev) {
 		$count++;
 	}
@@ -375,7 +375,7 @@ function thold_breach_count_step($count, $trigger, $repeat_alert, $maint_dev) {
  *
  * @return bool
  */
-function thold_realert_suspended($ra, array $thold_data) {
+function thold_realert_suspended(bool $ra, array $thold_data): bool {
 	return $ra && $thold_data['reset_ack'] == 'on' && $thold_data['acknowledgment'] == '';
 }
 
@@ -387,7 +387,7 @@ function thold_realert_suspended($ra, array $thold_data) {
  *
  * @return void
  */
-function thold_mark_new_breach(array $thold_data) {
+function thold_mark_new_breach(array $thold_data): void {
 	db_execute_prepared('UPDATE thold_data
 		SET lastchanged = NOW()
 		WHERE id = ?',
@@ -406,7 +406,7 @@ function thold_mark_new_breach(array $thold_data) {
  *
  * @param array  $thold_data      The threshold row (host_id, local_graph_id, id, lastread).
  * @param int    $type            0 Hi / Low, 1 Baseline, 2 Time Based.
- * @param mixed  $threshold_value The limit that was crossed, or '' for a restoral.
+ * @param int|float|string|null $threshold_value The limit that was crossed, or '' for a restoral.
  * @param int    $status          One of the ST_* constants.
  * @param string $subject         The notification subject.
  * @param bool   $maint_dev       Whether the device is in maintenance; notes that only logging happened.
@@ -415,7 +415,7 @@ function thold_mark_new_breach(array $thold_data) {
  *
  * @return void
  */
-function thold_record_transition(array $thold_data, $type, $threshold_value, $status, $subject, $maint_dev, $emails, $bcc_emails) {
+function thold_record_transition(array $thold_data, int $type, int|float|string|null $threshold_value, int $status, string $subject, bool $maint_dev, string $emails, string $bcc_emails): void {
 	thold_log([
 		'type'            => $type,
 		'time'            => time(),
@@ -444,7 +444,7 @@ function thold_record_transition(array $thold_data, $type, $threshold_value, $st
  *
  * @return void
  */
-function thold_fire_action($class, array $thold_data, $subject, array $h, array $breach = [], $ra = null) {
+function thold_fire_action(string $class, array $thold_data, string $subject, array $h, array $breach = [], ?bool $ra = null): void {
 	$save = [
 		'class'      => $class,
 		'thold_data' => $thold_data,
@@ -471,7 +471,7 @@ function thold_fire_action($class, array $thold_data, $subject, array $h, array 
  *
  * @return array
  */
-function thold_threshold_trap_varbinds(array $thold_snmp_data, array $event, $device_ip) {
+function thold_threshold_trap_varbinds(array $thold_snmp_data, array $event, string $device_ip): array {
 	foreach ($event as $name => $value) {
 		$thold_snmp_data[$name] = $value;
 	}
@@ -501,7 +501,7 @@ function thold_threshold_trap_varbinds(array $thold_snmp_data, array $event, $de
  *
  * @return void
  */
-function thold_send_threshold_trap(array $thold_data, array $h, array $overwrite, array $event) {
+function thold_send_threshold_trap(array $thold_data, array $h, array $overwrite, array $event): void {
 	$thold_snmp_data = get_thold_snmp_data($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread']);
 
 	thold_snmptrap(thold_threshold_trap_varbinds($thold_snmp_data, $event, gethostbyname($h['hostname'])), SNMPAGENT_EVENT_SEVERITY_MEDIUM, $overwrite);

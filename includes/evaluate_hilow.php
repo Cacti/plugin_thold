@@ -39,7 +39,7 @@
  *
  * @return void
  */
-function thold_check_threshold_hilow(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite) {
+function thold_check_threshold_hilow(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite): void {
 	$breach = thold_hilow_classify($thold_data);
 
 	// is in alert status
@@ -60,7 +60,7 @@ function thold_check_threshold_hilow(array &$thold_data, array $context, array $
  *
  * @return array{breach_up: bool, breach_down: bool, warning_breach_up: bool, warning_breach_down: bool}
  */
-function thold_hilow_classify(array $thold_data) {
+function thold_hilow_classify(array $thold_data): array {
 	if (!is_numeric($thold_data['lastread'])) {
 		return ['breach_up' => false, 'breach_down' => false, 'warning_breach_up' => false, 'warning_breach_down' => false];
 	}
@@ -87,7 +87,7 @@ function thold_hilow_classify(array $thold_data) {
  *
  * @return void
  */
-function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite, array $breach) {
+function thold_hilow_alert(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $breach): void {
 	$syslog                 = $context['syslog'];
 	$syslog_priority        = $context['syslog_priority'];
 	$syslog_facility        = $context['syslog_facility'];
@@ -139,7 +139,7 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
 			$message = get_thold_alert_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
 
 			if (trim($alert_emails) != '') {
-				thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
+				thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file);
 			}
 
 			if ($notify_different) {
@@ -147,7 +147,7 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
 				$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
 				if (trim($warning_emails) != '') {
-					thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
+					thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file);
 				}
 			}
 
@@ -195,7 +195,7 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, $maint_
  *
  * @return void
  */
-function thold_hilow_warning(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite, array $breach) {
+function thold_hilow_warning(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $breach): void {
 	$syslog                   = $context['syslog'];
 	$syslog_priority          = $context['syslog_priority'];
 	$syslog_facility          = $context['syslog_facility'];
@@ -294,7 +294,7 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, $main
  *
  * @return void
  */
-function thold_hilow_alert_to_warning(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite, array $breach, $ra) {
+function thold_hilow_alert_to_warning(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $breach, bool $ra): void {
 	$thold_snmp_traps         = $context['thold_snmp_traps'];
 	$thold_snmp_warning_traps = $context['thold_snmp_warning_traps'];
 	$cacti_polling_interval   = $context['cacti_polling_interval'];
@@ -325,7 +325,7 @@ function thold_hilow_alert_to_warning(array &$thold_data, array $context, array 
 			$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
 			if (trim($warning_emails) != '') {
-				thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
+				thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file);
 			}
 		}
 
@@ -361,7 +361,7 @@ function thold_hilow_alert_to_warning(array &$thold_data, array $context, array 
  *
  * @return void
  */
-function thold_hilow_normal(array &$thold_data, array $context, array $h, $maint_dev, array $overwrite, array $breach) {
+function thold_hilow_normal(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $breach): void {
 	$trigger          = $context['trigger'];
 	$warning_trigger  = $context['warning_trigger'];
 	$alertstat        = $context['alertstat'];
@@ -415,7 +415,7 @@ function thold_hilow_normal(array &$thold_data, array $context, array $h, $maint
  *
  * @return void
  */
-function thold_hilow_restoral_from_warning(array &$thold_data, array $context, array $h, array $overwrite, array $breach, $subject) {
+function thold_hilow_restoral_from_warning(array &$thold_data, array $context, array $h, array $overwrite, array $breach, string $subject): void {
 	$syslog                  = $context['syslog'];
 	$syslog_priority         = $context['syslog_priority'];
 	$syslog_facility         = $context['syslog_facility'];
@@ -436,7 +436,7 @@ function thold_hilow_restoral_from_warning(array &$thold_data, array $context, a
 	if (trim($warning_emails) != '' && $thold_data['restored_alert'] != 'on') {
 		$message = get_thold_restoral_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
 
-		thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
+		thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
 	}
 
 	thold_fire_action('warn2normal', $thold_data, $subject, $h, $breach);
@@ -467,7 +467,7 @@ function thold_hilow_restoral_from_warning(array &$thold_data, array $context, a
  *
  * @return void
  */
-function thold_hilow_restoral_from_alert(array &$thold_data, array $context, array $h, array $overwrite, array $breach, $subject) {
+function thold_hilow_restoral_from_alert(array &$thold_data, array $context, array $h, array $overwrite, array $breach, string $subject): void {
 	$syslog                  = $context['syslog'];
 	$syslog_priority         = $context['syslog_priority'];
 	$syslog_facility         = $context['syslog_facility'];
@@ -492,7 +492,7 @@ function thold_hilow_restoral_from_alert(array &$thold_data, array $context, arr
 	$message = get_thold_restoral_text($thold_data['data_source_name'], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id']);
 
 	if (trim($alert_emails) != '' && $thold_data['restored_alert'] != 'on') {
-		thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
+		thold_mail($alert_emails, $alert_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file, $thold_data['graph_timespan']);
 	}
 
 	if ($notify_different) {
@@ -500,7 +500,7 @@ function thold_hilow_restoral_from_alert(array &$thold_data, array $context, arr
 		$format_file    = thold_get_thold_notification_format_file($thold_data['id'], $notify_list_id);
 
 		if (trim($warning_emails) != '') {
-			thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, '', $notify_list_id, $h, $format_file);
+			thold_mail($warning_emails, $warning_bcc_emails, '', $subject, $message, $file_array, [], $notify_list_id, $h, $format_file);
 		}
 	}
 

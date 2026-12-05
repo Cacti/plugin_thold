@@ -39,6 +39,8 @@ ini_set('output_buffering', 'Off');
 chdir(__DIR__);
 chdir('../../');
 
+global $config;
+
 include_once('./include/cli_check.php');
 include_once($config['base_path'] . '/lib/poller.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -50,6 +52,7 @@ if (function_exists('pcntl_signal')) {
 }
 
 global $config;
+global $database_default, $database_hostname, $database_password, $database_port, $database_retries, $database_ssl, $database_ssl_ca, $database_ssl_cert, $database_ssl_key, $database_type, $database_username;
 
 $debug      = false;
 $foreground = false;
@@ -107,7 +110,7 @@ if ($config['cacti_server_os'] == 'unix') {
 $timeout = 99999999;
 
 // enable thold daemon in the GUI
-thold_daemon_debug('Enabling Thold Daemon in Database.');
+thold_daemon_parent_debug('Enabling Thold Daemon in Database.');
 
 set_config_option('thold_daemon_enable', 'on');
 
@@ -185,15 +188,17 @@ $processes = read_config_option('thold_max_concurrent_processes');
 
 thold_truncate_daemon_data();
 
-thold_daemon_debug(sprintf('Assigned %u Thresholds to Threads', thold_prime_distribution($processes)));
+thold_daemon_parent_debug(sprintf('Assigned %u Thresholds to Threads', thold_prime_distribution($processes)));
 
-thold_daemon_debug('Forking Thold Daemon Child Processes');
+thold_daemon_parent_debug('Forking Thold Daemon Child Processes');
 
 for ($i = 1; $i <= $processes; $i++) {
 	thold_launch_worker($i);
 }
 
 $prev_running       = false;
+$start              = 0.0;
+$start_items        = 0;
 $start_daemon_items = 0;
 $counter            = 0;
 
@@ -205,7 +210,7 @@ while (true) {
 		$daemon_debug = read_config_option('thold_daemon_debug', true);
 
 		if ($counter == 1) {
-			thold_daemon_debug('Thold Thread Watchdog Start.');
+			thold_daemon_parent_debug('Thold Thread Watchdog Start.');
 
 			set_config_option('thold_daemon_heartbeat', microtime(true));
 		}
@@ -215,7 +220,7 @@ while (true) {
 		if ($running && !$prev_running) {
 			$start = microtime(true);
 
-			thold_daemon_debug('Detected Cacti Poller Start at ' . date('Y-m-d H:i:s'));
+			thold_daemon_parent_debug('Detected Cacti Poller Start at ' . date('Y-m-d H:i:s'));
 
 			$start_items  = db_fetch_cell('SELECT COUNT(*) FROM plugin_thold_daemon_data');
 			$prev_running = true;
@@ -225,8 +230,8 @@ while (true) {
 
 			$tholds = db_fetch_cell('SELECT COUNT(*) FROM thold_data WHERE thold_enabled = "on"');
 
-			thold_daemon_debug(sprintf('Detected Cacti Poller End at %s.', date('Y-m-d H:i:s')));
-			thold_daemon_debug(sprintf('TotalTholds:%u StartingTholds:%u, EndingTholds:%u', $tholds, $start_items, $end_items));
+			thold_daemon_parent_debug(sprintf('Detected Cacti Poller End at %s.', date('Y-m-d H:i:s')));
+			thold_daemon_parent_debug(sprintf('TotalTholds:%u StartingTholds:%u, EndingTholds:%u', $tholds, $start_items, $end_items));
 
 			$end = microtime(true);
 
@@ -246,25 +251,25 @@ while (true) {
 			$assigned = thold_prime_distribution($new_processes, $new_processes != $processes);
 
 			if ($assigned > 0) {
-				thold_daemon_debug(sprintf('Assigned %u Thresholds to Threads', $assigned));
+				thold_daemon_parent_debug(sprintf('Assigned %u Thresholds to Threads', $assigned));
 			}
 
 			$orphans = thold_daemon_queue_purge_orphans();
 
 			if ($orphans > 0) {
-				thold_daemon_debug(sprintf('Removed %u queued rows for deleted Thresholds', $orphans));
+				thold_daemon_parent_debug(sprintf('Removed %u queued rows for deleted Thresholds', $orphans));
 			}
 
 			thold_heartbeat_processes($processes, $new_processes);
 
 			$processes = $new_processes;
 
-			thold_daemon_debug('Thold Thread Watchdog End.  Processed heartbeat.');
+			thold_daemon_parent_debug('Thold Thread Watchdog End.  Processed heartbeat.');
 
 			heartbeat_process('thold', 'parent', 0);
 		}
 	} else {
-		thold_daemon_debug('WARNING: No database connection.  Sleeping for 60 seconds.');
+		thold_daemon_parent_debug('WARNING: No database connection.  Sleeping for 60 seconds.');
 
 		sleep(60);
 	}
@@ -276,8 +281,8 @@ while (true) {
  *
  * @return void
  */
-function thold_truncate_daemon_data() {
-	thold_daemon_debug('Truncating historical Threshold Daemon Data');
+function thold_truncate_daemon_data(): void {
+	thold_daemon_parent_debug('Truncating historical Threshold Daemon Data');
 
 	db_execute('TRUNCATE TABLE plugin_thold_daemon_data');
 }
@@ -286,21 +291,23 @@ function thold_truncate_daemon_data() {
  * Checks whether a Cacti poller run is currently in progress (has an
  * unfinished poller_time entry).
  *
- * @return int The number of poller_time rows with no end_time set (0
- *             if none, meaning no poller run is currently active).
+ * @return int|string|false|null The number of poller_time rows with no
+ *                               end_time set (0 if none, meaning no
+ *                               poller run is currently active), or
+ *                               false/null on a database error.
  */
-function thold_poller_running() {
+function thold_poller_running(): int|string|false|null {
 	return db_fetch_cell('SELECT COUNT(*) FROM poller_time WHERE end_time = "0000-00-00"');
 }
 
 /**
  * sig_handler - provides a generic means to catch exceptions to the Cacti log.
  *
- * @param $signo - (int) the signal that was thrown by the interface.
+ * @param int $signo The signal that was thrown by the interface.
  *
- * @returns - null
+ * @return void
  */
-function sig_handler($signo) {
+function sig_handler(int $signo): void {
 	global $config;
 
 	switch ($signo) {
@@ -311,12 +318,12 @@ function sig_handler($signo) {
 
 			if (cacti_sizeof($processes)) {
 				foreach ($processes as $p) {
-					thold_daemon_debug(sprintf('Killing Child Process with the pid of %u', $p['pid']));
+					thold_daemon_parent_debug(sprintf('Killing Child Process with the pid of %u', $p['pid']));
 					posix_kill($p['pid'], SIGTERM);
 				}
 			}
 
-			thold_cacti_log('WARNING: Thold Daemon Parent Process with PID[' . getmypid() . '] terminated by user', 0);
+			thold_cacti_log('WARNING: Thold Daemon Parent Process with PID[' . getmypid() . '] terminated by user', '0');
 
 			unregister_process('thold', 'parent', 0);
 
@@ -330,7 +337,7 @@ function sig_handler($signo) {
  * Launches a single Thold worker process (thold_process.php) for the
  * given thread number as a detached background process.
  *
- * @param int $thread The worker thread number to launch.
+ * @param int|string $thread The worker thread number to launch.
  *
  * @return void
  *
@@ -339,7 +346,7 @@ function sig_handler($signo) {
  * @global bool  $debug  Whether debug output is enabled; passed
  *                       through to the worker via --debug.
  */
-function thold_launch_worker($thread) {
+function thold_launch_worker(int|string $thread): void {
 	global $config, $debug;
 
 	$path_php  = read_config_option('path_php_binary');
@@ -350,7 +357,7 @@ function thold_launch_worker($thread) {
 		($debug ? ' --debug' : '') .
 		' > /dev/null';
 
-	thold_daemon_debug('Starting Process: ' . $path_php . ' ' . $process);
+	thold_daemon_parent_debug('Starting Process: ' . $path_php . ' ' . $process);
 
 	exec_background($path_php, $process);
 }
@@ -362,18 +369,21 @@ function thold_launch_worker($thread) {
  * the desired total, so that exactly $new_processes workers stay
  * running.
  *
- * @param array $processes     The currently known worker process
- *                            registrations (unused directly; current
- *                            state is re-fetched from the database).
- * @param int   $new_processes The desired total number of concurrent
- *                            worker processes/threads.
+ * @param int|string|false|null $processes     The previously configured
+ *                                             number of worker processes
+ *                                             (unused directly; current
+ *                                             state is re-fetched from
+ *                                             the database).
+ * @param int|string|false|null $new_processes The desired total number of
+ *                                             concurrent worker
+ *                                             processes/threads.
  *
  * @return void
  *
  * @global array $config Cacti global configuration array; used when
  *                       launching new worker processes.
  */
-function thold_heartbeat_processes($processes, $new_processes) {
+function thold_heartbeat_processes(int|string|false|null $processes, int|string|false|null $new_processes): void {
 	global $config;
 
 	$procs = db_fetch_assoc('SELECT *
@@ -391,7 +401,7 @@ function thold_heartbeat_processes($processes, $new_processes) {
 		// Check for crashed processes first
 		if ($process_num != -1) {
 			if ($process_num - 1 != $p['taskid']) {
-				thold_daemon_debug(sprintf('WARNING: Detected Crashed Thold Thread.  Relaunching Crashed Thread %s', $process_num - 1));
+				thold_daemon_parent_debug(sprintf('WARNING: Detected Crashed Thold Thread.  Relaunching Crashed Thread %s', $process_num - 1));
 
 				thold_launch_worker($process_num - 1);
 
@@ -403,7 +413,7 @@ function thold_heartbeat_processes($processes, $new_processes) {
 			$now        = time();
 
 			if ($lastupdate + 120 < $now) {
-				thold_daemon_debug(sprintf('WARNING: Detected Hung Thold Thread.  Killing/Relaunching Hung Thread %s', $p['taskid']));
+				thold_daemon_parent_debug(sprintf('WARNING: Detected Hung Thold Thread.  Killing/Relaunching Hung Thread %s', $p['taskid']));
 
 				posix_kill($p['pid'], SIGTERM);
 
@@ -414,6 +424,8 @@ function thold_heartbeat_processes($processes, $new_processes) {
 		$process_num = $p['taskid'];
 	}
 
+	$running = false;
+
 	foreach ($procs as $id => $p) {
 		if (function_exists('posix_getpgid')) {
 			$running = posix_getpgid($p['pid']);
@@ -422,7 +434,7 @@ function thold_heartbeat_processes($processes, $new_processes) {
 		}
 
 		if (!$running) {
-			thold_daemon_debug(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']));
+			thold_daemon_parent_debug(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']));
 
 			cacti_log(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']), false, 'THOLD');
 
@@ -433,7 +445,7 @@ function thold_heartbeat_processes($processes, $new_processes) {
 
 	if ($running_processes != $new_processes) {
 		if ($running_processes > $new_processes) {
-			thold_daemon_debug(sprintf('Thold Thread Detected Process Count Change.  Reducing Process Count by %s', $running_processes - $new_processes));
+			thold_daemon_parent_debug(sprintf('Thold Thread Detected Process Count Change.  Reducing Process Count by %s', $running_processes - $new_processes));
 
 			foreach ($procs as $id => $p) {
 				posix_kill($p['pid'], SIGTERM);
@@ -444,7 +456,7 @@ function thold_heartbeat_processes($processes, $new_processes) {
 				}
 			}
 		} else {
-			thold_daemon_debug(sprintf('Thold Thread Detected Process Count Change.  Increasing Process Count by %s', $new_processes - $running_processes));
+			thold_daemon_parent_debug(sprintf('Thold Thread Detected Process Count Change.  Increasing Process Count by %s', $new_processes - $running_processes));
 
 			while ($running_processes < $new_processes) {
 				$running_processes++;
@@ -465,7 +477,7 @@ function thold_heartbeat_processes($processes, $new_processes) {
  *
  * @global bool $debug Whether debug output is enabled.
  */
-function thold_daemon_debug($string) {
+function thold_daemon_parent_debug(string $string): void {
 	global $debug;
 
 	// Get the cached value
@@ -487,7 +499,7 @@ function thold_daemon_debug($string) {
  *                       locate setup.php when plugin_thold_version()
  *                       isn't already loaded.
  */
-function display_version() {
+function display_version(): void {
 	global $config;
 
 	if (!function_exists('plugin_thold_version')) {
@@ -504,7 +516,7 @@ function display_version() {
  *
  * @return void
  */
-function display_help() {
+function display_help(): void {
 	display_version();
 
 	print PHP_EOL . 'usage: thold_daemon.php [ --foreground | -f ] [ --debug ]' . PHP_EOL . PHP_EOL;

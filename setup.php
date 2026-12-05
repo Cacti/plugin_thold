@@ -37,14 +37,15 @@
  *                      whether the database is upgraded vs. freshly
  *                      created.
  *
- * @return bool|void False when the Cacti version is too old; otherwise
- *                    no explicit return value.
+ * @return bool|null False when the Cacti version is too old or the
+ *                   install predates the upgrade baseline; otherwise
+ *                   null.
  *
  * @global array $config Cacti global configuration array; used to
  *                       check the Cacti version and locate the database
  *                       include file.
  */
-function plugin_thold_install($upgrade = false) {
+function plugin_thold_install(bool $upgrade = false): ?bool {
 	global $config;
 
 	if (version_compare($config['cacti_version'], '1.2') < 0) {
@@ -159,6 +160,8 @@ function plugin_thold_install($upgrade = false) {
 		thold_snmpagent_cache_install();
 	}
 	// @codeCoverageIgnoreEnd
+
+	return null;
 }
 
 /**
@@ -168,7 +171,7 @@ function plugin_thold_install($upgrade = false) {
  *
  * @return void
  */
-function plugin_thold_uninstall() {
+function plugin_thold_uninstall(): void {
 	// Do any extra Uninstall stuff here
 	thold_snmpagent_cache_uninstall();
 
@@ -184,7 +187,7 @@ function plugin_thold_uninstall() {
  *
  * @return bool Always true.
  */
-function plugin_thold_check_config() {
+function plugin_thold_check_config(): bool {
 	// Here we will check to ensure everything is configured
 	plugin_thold_upgrade();
 
@@ -205,7 +208,7 @@ function plugin_thold_check_config() {
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function plugin_thold_upgrade() {
+function plugin_thold_upgrade(): bool {
 	// Here we will upgrade to the newest version
 	global $config;
 
@@ -253,7 +256,7 @@ function plugin_thold_upgrade() {
  * @global array $config Cacti global configuration array; used to
  *                       locate the plugin's INFO file.
  */
-function plugin_thold_version() {
+function plugin_thold_version(): array {
 	global $config;
 	$info = parse_ini_file($config['base_path'] . '/plugins/thold/INFO', true);
 
@@ -267,7 +270,7 @@ function plugin_thold_version() {
  *
  * @return bool Always true.
  */
-function thold_check_dependencies() {
+function thold_check_dependencies(): bool {
 	return true;
 }
 
@@ -278,7 +281,7 @@ function thold_check_dependencies() {
  *
  * @return bool False if STRICT mode is active, true otherwise.
  */
-function plugin_thold_check_strict() {
+function plugin_thold_check_strict(): bool {
 	$mode = db_fetch_cell('select @@global.sql_mode', false);
 
 	if (stristr($mode, 'strict') !== false) {
@@ -302,7 +305,7 @@ function plugin_thold_check_strict() {
  * @global array $config Cacti global configuration array; used to
  *                       build the Create Threshold link's URL.
  */
-function thold_graph_button($data) {
+function thold_graph_button(array $data): void {
 	global $config;
 
 	$local_graph_id = (int) $data[1]['local_graph_id'];
@@ -413,10 +416,9 @@ function thold_graph_button($data) {
  *                           the unified delimiter).
  * @param string $string     The string to split.
  *
- * @return array|false The resulting array of substrings, or false on
- *                      failure.
+ * @return array The resulting array of substrings.
  */
-function thold_multiexplode($delimiters, $string) {
+function thold_multiexplode(array $delimiters, string $string): array {
 	$ready = str_replace($delimiters, $delimiters[0], $string);
 
 	return @explode($delimiters[0], $ready);
@@ -440,14 +442,15 @@ function thold_multiexplode($delimiters, $string) {
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_rrd_graph_graph_options($g) {
+function thold_rrd_graph_graph_options(array $g): array {
 	global $config;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
 	// handle thold replacement variables
-	$needles      = [];
-	$replacements = [];
+	$needles           = [];
+	$replacements      = [];
+	$data_template_rrd = [];
 
 	// map the data_template_rrd_id's to the datasource names
 	$defs = explode("\\\n", $g['graph_defs'], -1);
@@ -501,6 +504,8 @@ function thold_rrd_graph_graph_options($g) {
 					[$data_template_rrd_id]);
 
 				// fetch the value from thold
+				$value = '';
+
 				if ($thold_type == '') {
 					$value = '';
 				} elseif ($thold_type == 0 || $thold_type == 1) { // Hi/Low & Baseline
@@ -542,6 +547,8 @@ function thold_rrd_graph_graph_options($g) {
 					[$data_template_rrd_id]);
 
 				// fetch the value from thold
+				$value = '';
+
 				if ($thold_type == '') {
 					$value = '';
 				} elseif ($thold_type == 0 || $thold_type == 1) { // Hi/Low & Baseline
@@ -761,16 +768,16 @@ function thold_rrd_graph_graph_options($g) {
 								'prefix'   => 'a',
 								'hi'       => $t['thold_type'] == '0' ? $t['thold_hi'] : ($is_time ? $t['time_hi'] : ''),
 								'low'      => $t['thold_type'] == '0' ? $t['thold_low'] : ($is_time ? $t['time_low'] : ''),
-								'hi_fmt'   => static fn($name, $val) => __esc('Alert Hi for %s (%s %%)', $name, $val, 'thold'),
-								'low_fmt'  => static fn($name, $val) => __esc('Alert Low for %s (%s %%)', $name, $val, 'thold'),
+								'hi_fmt'   => static fn(?string $name, string $val): string => __esc('Alert Hi for %s (%s %%)', $name, $val, 'thold'),
+								'low_fmt'  => static fn(?string $name, string $val): string => __esc('Alert Low for %s (%s %%)', $name, $val, 'thold'),
 							],
 							[
 								'color_id' => $t['thold_hrule_warning'],
 								'prefix'   => 'w',
 								'hi'       => $t['thold_type'] == '0' ? $t['thold_warning_hi'] : ($is_time ? $t['time_warning_hi'] : ''),
 								'low'      => $t['thold_type'] == '0' ? $t['thold_warning_low'] : ($is_time ? $t['time_warning_low'] : ''),
-								'hi_fmt'   => static fn($name, $val) => __esc('Warning Hi for %s (%s %%)', $name, $val, 'thold'),
-								'low_fmt'  => static fn($name, $val) => __esc('Warning Low for %s (%s %%)', $name, $val, 'thold'),
+								'hi_fmt'   => static fn(?string $name, string $val): string => __esc('Warning Hi for %s (%s %%)', $name, $val, 'thold'),
+								'low_fmt'  => static fn(?string $name, string $val): string => __esc('Warning Low for %s (%s %%)', $name, $val, 'thold'),
 							],
 						];
 
@@ -821,7 +828,7 @@ function thold_rrd_graph_graph_options($g) {
  * @return string The quoted, escaped string ready for RRDtool command
  *                construction.
  */
-function thold_prep_rrd_string($string) {
+function thold_prep_rrd_string(string $string): string {
 	return '\'' . trim(cacti_escapeshellarg(rrdtool_escape_string($string)), "'") . '\'';
 }
 
@@ -832,14 +839,16 @@ function thold_prep_rrd_string($string) {
  * 'device_action_execute' Cacti hook; a no-op passthrough for any
  * other action.
  *
- * @param string $action The bulk action identifier being executed.
+ * @param string|null $action The bulk action identifier being executed
+ *                            (null when an earlier hook returned
+ *                            nothing).
  *
- * @return string The unmodified $action, for hook chaining.
+ * @return string|null The unmodified $action, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_device_action_execute($action) {
+function thold_device_action_execute(?string $action): ?string {
 	global $config;
 
 	if ($action != 'thold') {
@@ -864,15 +873,15 @@ function thold_device_action_execute($action) {
  * thold_autocreate setting is enabled. Registered as the
  * 'api_device_new' Cacti hook.
  *
- * @param array $save The newly created device's saved field data,
- *                    including its 'id'.
+ * @param array|null $save The newly created device's saved field data,
+ *                         including its 'id'.
  *
- * @return array The unmodified $save array, for hook chaining.
+ * @return array|null The unmodified $save array, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_api_device_new($save) {
+function thold_api_device_new(?array $save): ?array {
 	global $config;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -892,20 +901,20 @@ function thold_api_device_new($save) {
  * 'device_action_prepare' Cacti hook; a no-op passthrough for any
  * other action.
  *
- * @param array $save The bulk-action form submission data, including
- *                    'drp_action' and a pre-built 'host_list' HTML
- *                    fragment.
+ * @param array|null $save The bulk-action form submission data,
+ *                         including 'drp_action' and a pre-built
+ *                         'host_list' HTML fragment.
  *
- * @return array The unmodified $save array, for hook chaining.
+ * @return array|null The unmodified $save array, for hook chaining.
  *
  * @global array $host_list Reserved/declared for parity with other
  *                          functions in this file; not used directly
  *                          here.
  */
-function thold_device_action_prepare($save) {
+function thold_device_action_prepare(?array $save): ?array {
 	global $host_list;
 
-	if ($save['drp_action'] != 'thold') {
+	if ($save === null || $save['drp_action'] != 'thold') {
 		return $save;
 	}
 
@@ -929,7 +938,7 @@ function thold_device_action_prepare($save) {
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_device_action_array($device_action_array) {
+function thold_device_action_array(array $device_action_array): array {
 	$device_action_array['thold'] = 'Apply Thresholds';
 
 	return $device_action_array;
@@ -951,7 +960,7 @@ function thold_device_action_array($device_action_array) {
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_api_device_save($save) {
+function thold_api_device_save(array $save): array {
 	global $config;
 
 	$result = db_fetch_row_prepared('SELECT disabled
@@ -1016,7 +1025,7 @@ function thold_api_device_save($save) {
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_data_sources_table($ds) {
+function thold_data_sources_table(array $ds): array {
 	global $config;
 
 	if (isset($ds['local_data_id'])) {
@@ -1063,7 +1072,7 @@ function thold_data_sources_table($ds) {
  * @global array $config Cacti global configuration array; used to
  *                       build the link URL.
  */
-function thold_graphs_new() {
+function thold_graphs_new(): void {
 	global $config;
 
 	print '<span class="linkMarker">*</span><a class="autocreate linkEditMain" href="' . html_escape($config['url_path'] . 'plugins/thold/thold.php?action=autocreate&host_id=' . get_filter_request_var('host_id')) . '">' . __('Auto-create Thresholds', 'thold') . '</a><br>';
@@ -1082,7 +1091,7 @@ function thold_graphs_new() {
  * @return array The unmodified (or id-populated) $save array, for hook
  *               chaining.
  */
-function thold_user_admin_setup_sql_save($save) {
+function thold_user_admin_setup_sql_save(array $save): array {
 	if (is_error_message()) {
 		return $save;
 	}
@@ -1117,21 +1126,12 @@ function thold_user_admin_setup_sql_save($save) {
 }
 
 /**
- * Executes the "Create Threshold from Data Source" bulk data source
- * action: creates thresholds for each selected data source using the
- * threshold template chosen on the confirmation page. Registered as
- * the 'data_source_action_execute' Cacti hook; a no-op passthrough for
- * any other action.
+ * Reports the outcome of a bulk threshold creation.
  *
- * @param string $action The bulk action identifier being executed.
+ * @param int    $created The number of thresholds created.
+ * @param string $message The per-threshold detail message.
  *
- * @return string The unmodified $action, for hook chaining.
- *
- * @global array $config     Cacti global configuration array; used to
- *                          locate the library file to include.
- * @global array $form_array Reserved/declared for parity with other
- *                          functions in this file; not used directly
- *                          here.
+ * @return void
  */
 function thold_report_template_creation_result(int $created, string $message): void {
 	if (strlen($message)) {
@@ -1141,7 +1141,26 @@ function thold_report_template_creation_result(int $created, string $message): v
 	}
 }
 
-function thold_data_source_action_execute($action) {
+/**
+ * Executes the "Create Threshold from Data Source" bulk data source
+ * action: creates thresholds for each selected data source using the
+ * threshold template chosen on the confirmation page. Registered as
+ * the 'data_source_action_execute' Cacti hook; a no-op passthrough for
+ * any other action.
+ *
+ * @param string|null $action The bulk action identifier being executed
+ *                            (null when an earlier hook returned
+ *                            nothing).
+ *
+ * @return string|null The unmodified $action, for hook chaining.
+ *
+ * @global array $config     Cacti global configuration array; used to
+ *                          locate the library file to include.
+ * @global array $form_array Reserved/declared for parity with other
+ *                          functions in this file; not used directly
+ *                          here.
+ */
+function thold_data_source_action_execute(?string $action): ?string {
 	global $config, $form_array;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -1204,19 +1223,19 @@ function thold_data_source_action_execute($action) {
  * Registered as the 'data_source_action_prepare' Cacti hook; a no-op
  * passthrough for any other action.
  *
- * @param array $save The bulk-action form submission data, including
- *                    'drp_action' and 'ds_array' (selected data source
- *                    ids).
+ * @param array|null $save The bulk-action form submission data,
+ *                         including 'drp_action' and 'ds_array'
+ *                         (selected data source ids).
  *
- * @return array|void The unmodified $save array (for hook chaining)
+ * @return array|null The unmodified $save array (for hook chaining)
  *                    when the action isn't 'plugin_thold_create';
  *                    otherwise this renders the confirmation UI
- *                    directly and returns nothing.
+ *                    directly and returns null.
  *
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_data_source_action_prepare($save) {
+function thold_data_source_action_prepare(?array $save): ?array {
 	global $config;
 
 	if ($save['drp_action'] == 'plugin_thold_create') {
@@ -1308,6 +1327,8 @@ function thold_data_source_action_prepare($save) {
 	} else {
 		return $save;
 	}
+
+	return null;
 }
 
 /**
@@ -1320,7 +1341,7 @@ function thold_data_source_action_prepare($save) {
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_data_source_action_array($action) {
+function thold_data_source_action_array(array $action): array {
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
@@ -1334,9 +1355,11 @@ function thold_data_source_action_array($action) {
  * 'graphs_action_execute' Cacti hook; a no-op passthrough for any
  * other action.
  *
- * @param string $action The bulk action identifier being executed.
+ * @param string|null $action The bulk action identifier being executed
+ *                            (null when an earlier hook returned
+ *                            nothing).
  *
- * @return string The unmodified $action, for hook chaining.
+ * @return string|null The unmodified $action, for hook chaining.
  *
  * @global array $config     Cacti global configuration array; used to
  *                          locate the library file to include.
@@ -1344,7 +1367,7 @@ function thold_data_source_action_array($action) {
  *                          functions in this file; not used directly
  *                          here.
  */
-function thold_graphs_action_execute($action) {
+function thold_graphs_action_execute(?string $action): ?string {
 	global $config, $form_array;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -1407,18 +1430,18 @@ function thold_graphs_action_execute($action) {
  * 'graphs_action_prepare' Cacti hook; a no-op passthrough for any
  * other action.
  *
- * @param array $save The bulk-action form submission data, including
- *                    'drp_action'.
+ * @param array|null $save The bulk-action form submission data,
+ *                         including 'drp_action'.
  *
- * @return array|void The unmodified $save array (for hook chaining)
+ * @return array|null The unmodified $save array (for hook chaining)
  *                    when the action isn't 'plugin_thold_create';
  *                    otherwise this renders the confirmation UI
- *                    directly and returns nothing.
+ *                    directly and returns null.
  *
  * @global array $config Cacti global configuration array (declared but
  *                       not used directly here).
  */
-function thold_graphs_action_prepare($save) {
+function thold_graphs_action_prepare(?array $save): ?array {
 	global $config;
 
 	if ($save['drp_action'] == 'plugin_thold_create') {
@@ -1515,6 +1538,8 @@ function thold_graphs_action_prepare($save) {
 	} else {
 		return $save;
 	}
+
+	return null;
 }
 
 /**
@@ -1527,7 +1552,7 @@ function thold_graphs_action_prepare($save) {
  *
  * @return array The action map with this plugin's entry added.
  */
-function thold_graphs_action_array($action) {
+function thold_graphs_action_array(array $action): array {
 	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
 
 	return $action;
@@ -1541,7 +1566,7 @@ function thold_graphs_action_array($action) {
  *
  * @return void
  */
-function thold_host_edit_bottom() {
+function thold_host_edit_bottom(): void {
 	// This hook can fire on core pages that have not loaded includes/functions.php, where plugin_thold_csp_nonce() lives.
 	require_once(__DIR__ . '/includes/functions.php');
 
@@ -1573,7 +1598,7 @@ function thold_host_edit_bottom() {
  * @global array $config Cacti global configuration array; used to
  *                       locate the MIB definition file.
  */
-function thold_snmpagent_cache_install() {
+function thold_snmpagent_cache_install(): void {
 	global $config;
 
 	if (class_exists('MibCache')) {
@@ -1592,7 +1617,7 @@ function thold_snmpagent_cache_install() {
  * @global array $config Cacti global configuration array; used to
  *                       locate the MIB definition file.
  */
-function thold_snmpagent_cache_uninstall() {
+function thold_snmpagent_cache_uninstall(): void {
 	global $config;
 
 	if (class_exists('MibCache')) {
@@ -1613,7 +1638,7 @@ function thold_snmpagent_cache_uninstall() {
  *                       check for a theme-specific stylesheet and build
  *                       asset URLs.
  */
-function thold_page_head() {
+function thold_page_head(): void {
 	global $config;
 
 	// This hook can fire on core pages that have not loaded includes/functions.php, where plugin_thold_csp_nonce() lives.
@@ -1657,7 +1682,7 @@ function thold_page_head() {
  *
  * @return void
  */
-function thold_device_edit_pre_bottom() {
+function thold_device_edit_pre_bottom(): void {
 	// This hook can fire on core pages that have not loaded includes/functions.php, where plugin_thold_csp_nonce() lives.
 	require_once(__DIR__ . '/includes/functions.php');
 
@@ -1771,7 +1796,7 @@ function thold_device_edit_pre_bottom() {
  *
  * @return void
  */
-function thold_device_top() {
+function thold_device_top(): void {
 	if (get_request_var('action') == 'item_remove_tt_confirm') {
 		// ================= input validation =================
 		get_filter_request_var('id');
@@ -1870,7 +1895,7 @@ function thold_device_top() {
  *
  * @return void
  */
-function thold_device_template_edit() {
+function thold_device_template_edit(): void {
 	// This hook can fire on core pages that have not loaded includes/functions.php, where plugin_thold_csp_nonce() lives.
 	require_once(__DIR__ . '/includes/functions.php');
 
@@ -1960,7 +1985,7 @@ function thold_device_template_edit() {
  *
  * @return void
  */
-function thold_device_template_top() {
+function thold_device_template_top(): void {
 	if (get_request_var('action') == 'item_remove_tt_confirm') {
 		// ================= input validation =================
 		get_filter_request_var('id');
@@ -2056,12 +2081,13 @@ function thold_device_template_top() {
  * with every threshold template linked to the newly selected device
  * template. Registered as the 'device_template_change' Cacti hook.
  *
- * @param array $data The device template change payload, including
- *                    'device_id' and 'device_template_id'.
+ * @param array|null $data The device template change payload,
+ *                         including 'device_id' and
+ *                         'device_template_id'.
  *
- * @return array The unmodified $data array, for hook chaining.
+ * @return array|null The unmodified $data array, for hook chaining.
  */
-function thold_device_template_change($data) {
+function thold_device_template_change(?array $data): ?array {
 	$device_id          = $data['device_id'];
 	$device_template_id = $data['device_template_id'];
 
@@ -2085,11 +2111,11 @@ function thold_device_template_change($data) {
  * associated threshold templates. Registered as the
  * 'device_threshold_autocreate' Cacti hook.
  *
- * @param int $host_id The device id to auto-create thresholds for.
+ * @param int|string $host_id The device id to auto-create thresholds for.
  *
- * @return int The unmodified $host_id, for hook chaining.
+ * @return int|string The unmodified $host_id, for hook chaining.
  */
-function thold_device_autocreate($host_id) {
+function thold_device_autocreate(int|string $host_id): int|string {
 	autocreate($host_id);
 
 	return $host_id;
@@ -2101,15 +2127,15 @@ function thold_device_autocreate($host_id) {
  * setting is enabled. Registered as the
  * 'create_complete_graph_from_template' Cacti hook.
  *
- * @param array $save The newly created graph's saved field data,
- *                    including its 'id'.
+ * @param array|null $save The newly created graph's saved field data,
+ *                         including its 'id'.
  *
- * @return array The unmodified $save array, for hook chaining.
+ * @return array|null The unmodified $save array, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_create_graph_thold($save) {
+function thold_create_graph_thold(?array $save): ?array {
 	global $config;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -2141,7 +2167,7 @@ function thold_create_graph_thold($save) {
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_data_source_remove($data_ids) {
+function thold_data_source_remove(array $data_ids): array {
 	global $config;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -2176,7 +2202,7 @@ function thold_data_source_remove($data_ids) {
  * @return array The regex definitions list with this plugin's pattern
  *               added.
  */
-function thold_clog_regex_array($regex_array) {
+function thold_clog_regex_array(array $regex_array): array {
 	$regex_array[] = ['name' => 'TH', 'regex' => '( TH\[)([, \d]+)(\])', 'func' => 'thold_clog_regex_threshold'];
 
 	return $regex_array;
@@ -2200,7 +2226,7 @@ function thold_clog_regex_array($regex_array) {
  *                       locate the library file to include and build
  *                       edit link URLs.
  */
-function thold_clog_regex_threshold($matches) {
+function thold_clog_regex_threshold(array $matches): string {
 	global $config;
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
@@ -2245,7 +2271,7 @@ function thold_clog_regex_threshold($matches) {
  *
  * @return void
  */
-function thold_settings_bottom() {
+function thold_settings_bottom(): void {
 	// This hook can fire on core pages that have not loaded includes/functions.php, where plugin_thold_csp_nonce() lives.
 	require_once(__DIR__ . '/includes/functions.php');
 

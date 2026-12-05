@@ -32,7 +32,7 @@
  * 'reference' time-based lookup to their display label, based on the RRA archives configured
  * (optionally scoped to a single data source).
  *
- * @param int $local_data_id Optional local data source id to scope the eligible RRAs to.
+ * @param int|string $local_data_id Optional local data source id to scope the eligible RRAs to.
  *
  * @global array $config Cacti's global configuration array.
  * @global array $timearray Poller-interval-multiple code => display label map (loaded from
@@ -40,7 +40,7 @@
  *
  * @return array Step-interval-in-seconds => display label map.
  */
-function get_reference_types($local_data_id = 0) {
+function get_reference_types(int|string $local_data_id = 0): array {
 	global $config, $timearray;
 
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
@@ -76,7 +76,7 @@ function get_reference_types($local_data_id = 0) {
  * thold_get_ref_values - looks up a data source's historical reference value (min/max/average over
  * a past window) for baseline threshold comparisons.
  *
- * @param int $local_data_id The local data source id to look up.
+ * @param int|string $local_data_id The local data source id to look up.
  * @param string $data_source_name The RRD field name to look up within the statistics result.
  * @param int $current_time The current Unix timestamp the reference window is measured from.
  * @param int $prev_time How many seconds back the reference window starts.
@@ -84,7 +84,7 @@ function get_reference_types($local_data_id = 0) {
  *
  * @return mixed The reference statistics for the data source, or false when unavailable.
  */
-function thold_get_ref_values($local_data_id, $data_source_name, $current_time, $prev_time, $avg_of_cf) {
+function thold_get_ref_values(int|string $local_data_id, string $data_source_name, int $current_time, int $prev_time, string $avg_of_cf): mixed {
 	$data = thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $avg_of_cf);
 
 	if (!isset($data[$data_source_name])) {
@@ -101,11 +101,13 @@ function thold_get_ref_values($local_data_id, $data_source_name, $current_time, 
  * holidays etc., as well as exceptions bound to the specific $local_data_id. $local_data_id
  * should inherit exceptions that are assigned on the higher level (i.e. device).
  *
- * @param mixed $local_data_id
- * @param mixed $ref_time
- * @param mixed $ref_range
+ * @param int|string $local_data_id
+ * @param int        $ref_time
+ * @param int        $ref_range
+ *
+ * @return bool
  */
-function thold_check_exception_periods($local_data_id, $ref_time, $ref_range) {
+function thold_check_exception_periods(int|string $local_data_id, int $ref_time, int $ref_range): bool {
 	// TO-DO
 	// Check if the reference time falls into global exceptions
 	// Check if the current time falls into global exceptions
@@ -131,10 +133,10 @@ function thold_check_exception_periods($local_data_id, $ref_time, $ref_range) {
  * for $ref_range seconds. Then it finds minimum and maximum values and calculates
  * allowed deviations from those values.
  *
- * @param $local_data_id    - the data source to check the data
- * @param $data_source_name - the data source name to gather data from
- * @param $current_value    - the current data source value
- * @param $thold_data       - The thold data structure
+ * @param int|string            $local_data_id    - the data source to check the data
+ * @param string                $data_source_name - the data source name to gather data from
+ * @param float|int|string|null $current_value    - the current data source value
+ * @param array                 $thold_data       - The thold data structure
  *
  * @return integer - integer value that indicates status
  *                 -2 if the exception is active
@@ -143,7 +145,7 @@ function thold_check_exception_periods($local_data_id, $ref_time, $ref_range) {
  *                 1 if the current value is below the calculated threshold
  *                 2 if the current value is above the calculated threshold
  */
-function thold_check_baseline($local_data_id, $data_source_name, $current_value, &$thold_data) {
+function thold_check_baseline(int|string $local_data_id, string $data_source_name, float|int|string|null $current_value, array &$thold_data): int {
 	global $debug;
 
 	$now = time();
@@ -351,8 +353,8 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 		print 'Ref. value (min): ' . (isset($ref_value_min) ? $ref_value_min : 'N/A') . "\n";
 		print 'Ref. value (max): ' . (isset($ref_value_max) ? $ref_value_max : 'N/A') . "\n";
 		print 'Cur. value: ' . $current_value . "\n";
-		print 'Low bl thresh: ' . (isset($blt_low) ? $blt_low : 'N/A') . "\n";
-		print 'High bl thresh: ' . (isset($blt_high) ? $blt_high : 'N/A') . "\n";
+		print 'Low bl thresh: ' . $blt_low . "\n";
+		print 'High bl thresh: ' . $blt_high . "\n";
 		print 'Check against baseline: ';
 
 		switch($failed) {
@@ -380,14 +382,14 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
  * get_bl_type - renders a baseline threshold type's abbreviated display label, substituting the
  * configured consolidation function into types that reference one.
  *
- * @param string $type The baseline type code (0-7).
+ * @param int|string $type The baseline type code (0-7).
  * @param string $cf The consolidation function name to substitute into TIP/AOT-style labels.
  *
  * @global array $bl_types Baseline type code => full display label map.
  *
  * @return string The abbreviated display label for the type.
  */
-function get_bl_type($type, $cf) {
+function get_bl_type(int|string $type, string $cf): string {
 	global $bl_types;
 
 	switch($type) {
@@ -413,14 +415,14 @@ function get_bl_type($type, $cf) {
  * thold_get_rrd_statistics - given the local_data_id, the data source name, the interval and
  *   consolidation function.  Return some statistics to the caller.
  *
- * @param int    $local_data_id The local_data_id of the data source.
- * @param int    $current_time  The end time for the RRDtool call.
- * @param int    $prev_time     The start time for the RRDtool call.
- * @param string $avg_of_cf     Get the Average of the chosen CF.
+ * @param int|string $local_data_id The local_data_id of the data source.
+ * @param int        $current_time  The end time for the RRDtool call.
+ * @param int        $prev_time     The start time for the RRDtool call.
+ * @param string     $avg_of_cf     Get the Average of the chosen CF.
  *
  * @return array|false The value requested by the caller, or false on failure.
  */
-function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $avg_of_cf) {
+function thold_get_rrd_statistics(int|string $local_data_id, int $current_time, int $prev_time, string $avg_of_cf): array|false {
 	global $config;
 
 	$use_proxy = (read_config_option('storage_location') ? true : false);
