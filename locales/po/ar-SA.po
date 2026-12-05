@@ -768,26 +768,6 @@ msgstr "إضافة"
 msgid "Threshold Logs"
 msgstr "سجلات العتبة"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "العتبات - الفشل"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "العتبات - عادي"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "العتبات - التعافي"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "العتبات الأخيرة"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "أعطال الجهاز الأخيرة"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "قوالب العتبة"
@@ -3777,6 +3757,21 @@ msgstr "ملاحظة:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "خطأ:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "العتبات - الفشل"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "العتبات - عادي"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "العتبات - التعافي"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "العتبات الأخيرة"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "أعطال الجهاز الأخيرة"
 
 #~ msgid "Off"
 #~ msgstr "إيقاف"
