@@ -204,4 +204,32 @@ final class ThresholdBaselineCharacterizationTest extends TestCase {
 
 		$this->assertSame(STAT_HI, $outcome->thold['bl_alert']);
 	}
+
+	/**
+	 * Type 5 applies the percentage band to the average of the chosen
+	 * consolidation function, not the plain average type 4 uses (#960). With a
+	 * plain average of 100 and a MAX average of 130, ten percent is 117 to 143.
+	 *
+	 * @return void
+	 */
+	public function testPercentageDeviationOfCfAverageBandsTheCfAverage(): void {
+		// Not baseline(): its default statistics would answer the graph command first
+		$outcome = ThresholdScenario::threshold([
+			'thold_type'        => 1,
+			'bl_type'           => 5,
+			'bl_cf'             => 'MAX',
+			'bl_pct_up'         => 10,
+			'bl_pct_down'       => 10,
+			'bl_ref_time_range' => 3600,
+			'bl_fail_trigger'   => 1,
+			'lastread'          => 150,
+		])
+			->alertRecipient('ops@example.org')
+			->referenceStatistics(100, 130, 100, 100, 'traffic_in', 130)
+			->poll();
+
+		$this->assertEqualsWithDelta(117, (float) $outcome->thold['thold_low'], 0.0001);
+		$this->assertEqualsWithDelta(143, (float) $outcome->thold['thold_hi'], 0.0001);
+		$this->assertSame(STAT_HI, $outcome->thold['bl_alert']);
+	}
 }

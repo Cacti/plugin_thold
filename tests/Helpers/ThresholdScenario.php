@@ -208,10 +208,11 @@ final class ThresholdScenario {
 	 * @param float|int $min
 	 * @param float|int $last
 	 * @param string    $dsname
+	 * @param float|int|null $cfAverage Average of the chosen consolidation function, printed fifth when given.
 	 *
 	 * @return self
 	 */
-	public function referenceStatistics($average, $max, $min, $last, $dsname = 'traffic_in') {
+	public function referenceStatistics($average, $max, $min, $last, $dsname = 'traffic_in', $cfAverage = null) {
 		/*
 		 * With a storage location set, thold asks rrdtool whether the file
 		 * exists rather than touching the filesystem, which keeps the fixture
@@ -240,14 +241,15 @@ final class ThresholdScenario {
 		 * First line is the graph size and is skipped; then one value per
 		 * PRINT in AVG, MAX, MIN, LAST order; then the timing line.
 		 */
-		CactiStubs::willReturnFor('rrdtool_execute', 'graph x --start', implode("\n", [
+		CactiStubs::willReturnFor('rrdtool_execute', 'graph x --start', implode("\n", array_merge([
 			'0x0',
 			(string) $average,
 			(string) $max,
 			(string) $min,
 			(string) $last,
+		], $cfAverage === null ? [] : [(string) $cfAverage], [
 			'OK u:0.01 s:0.00 r:0.01',
-		]));
+		])));
 
 		return $this;
 	}

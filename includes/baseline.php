@@ -300,12 +300,12 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 			$blt_high = $ref_value_avg + (abs($ref_value_avg) * $thold_data['bl_pct_up'] / 100);
 		}
 	} elseif ($thold_data['bl_type'] == 5) {
-		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_avg)) {
-			$blt_low  = $ref_value_avg - (abs($ref_value_avg) * $thold_data['bl_pct_down'] / 100);
+		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_cfa)) {
+			$blt_low  = $ref_value_cfa - (abs($ref_value_cfa) * $thold_data['bl_pct_down'] / 100);
 		}
 
-		if ($thold_data['bl_pct_up'] != '' && is_numeric($ref_value_avg)) {
-			$blt_high = $ref_value_avg + (abs($ref_value_avg) * $thold_data['bl_pct_up'] / 100);
+		if ($thold_data['bl_pct_up'] != '' && is_numeric($ref_value_cfa)) {
+			$blt_high = $ref_value_cfa + (abs($ref_value_cfa) * $thold_data['bl_pct_up'] / 100);
 		}
 	} elseif ($thold_data['bl_type'] == 6) {
 		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_avg)) {
