@@ -225,6 +225,9 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 	$blt_low  = '';
 	$blt_high = '';
 
+	// Types 5 and 7 band the CF average, or the plain average when no CF is chosen or the RRD holds none for it
+	$ref_value_of_cf = isset($ref_values['CFA']) ? $ref_value_cfa : $ref_value_avg;
+
 	// setup for CF based deviations; an unset CF leaves no reference value
 	$ref_value = '';
 
@@ -300,12 +303,12 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 			$blt_high = $ref_value_avg + (abs($ref_value_avg) * $thold_data['bl_pct_up'] / 100);
 		}
 	} elseif ($thold_data['bl_type'] == 5) {
-		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_avg)) {
-			$blt_low  = $ref_value_avg - (abs($ref_value_avg) * $thold_data['bl_pct_down'] / 100);
+		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_of_cf)) {
+			$blt_low  = $ref_value_of_cf - (abs($ref_value_of_cf) * $thold_data['bl_pct_down'] / 100);
 		}
 
-		if ($thold_data['bl_pct_up'] != '' && is_numeric($ref_value_avg)) {
-			$blt_high = $ref_value_avg + (abs($ref_value_avg) * $thold_data['bl_pct_up'] / 100);
+		if ($thold_data['bl_pct_up'] != '' && is_numeric($ref_value_of_cf)) {
+			$blt_high = $ref_value_of_cf + (abs($ref_value_of_cf) * $thold_data['bl_pct_up'] / 100);
 		}
 	} elseif ($thold_data['bl_type'] == 6) {
 		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_avg)) {
@@ -316,12 +319,12 @@ function thold_check_baseline($local_data_id, $data_source_name, $current_value,
 			$blt_high = $ref_value_avg + $thold_data['bl_pct_up'];
 		}
 	} else {
-		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_cfa)) {
-			$blt_low  = $ref_value_cfa - $thold_data['bl_pct_down'];
+		if ($thold_data['bl_pct_down'] != '' && is_numeric($ref_value_of_cf)) {
+			$blt_low  = $ref_value_of_cf - $thold_data['bl_pct_down'];
 		}
 
-		if ($thold_data['bl_pct_up'] != '' && is_numeric($ref_value_cfa)) {
-			$blt_high = $ref_value_cfa + $thold_data['bl_pct_up'];
+		if ($thold_data['bl_pct_up'] != '' && is_numeric($ref_value_of_cf)) {
+			$blt_high = $ref_value_of_cf + $thold_data['bl_pct_up'];
 		}
 	}
 
@@ -560,7 +563,8 @@ function thold_get_rrd_statistics($local_data_id, $current_time, $prev_time, $av
 				$dsvalues[$dsname]['MIN']  = 0;
 				$dsvalues[$dsname]['LAST'] = 0;
 
-				if ($avg_of_cf != '') {
+				// Only a CF the RRD holds is printed; without one no CF average is returned
+				if ($cfa != '') {
 					$dsvalues[$dsname]['CFA'] = 0;
 				}
 

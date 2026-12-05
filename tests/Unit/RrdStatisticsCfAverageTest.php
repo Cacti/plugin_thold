@@ -83,7 +83,8 @@ final class RrdStatisticsCfAverageTest extends TestCase {
 
 	/**
 	 * Without an RRA for the requested CF nothing is printed for it, so no
-	 * position may be reserved for it either.
+	 * position may be reserved for it either, and no CF average is returned
+	 * (a 0 there would read as a real reference value, #960).
 	 *
 	 * @return void
 	 */
@@ -92,8 +93,8 @@ final class RrdStatisticsCfAverageTest extends TestCase {
 
 		$stats = thold_get_rrd_statistics(4, 1700000300, 1700000000, 'LAST');
 
-		$this->assertSame(['AVG' => '1', 'MAX' => '2', 'MIN' => 0, 'LAST' => 0, 'CFA' => 0], $stats['traffic_in']);
-		$this->assertSame(['AVG' => '4', 'MAX' => '5', 'MIN' => 0, 'LAST' => 0, 'CFA' => 0], $stats['traffic_out']);
+		$this->assertSame(['AVG' => '1', 'MAX' => '2', 'MIN' => 0, 'LAST' => 0], $stats['traffic_in']);
+		$this->assertSame(['AVG' => '4', 'MAX' => '5', 'MIN' => 0, 'LAST' => 0], $stats['traffic_out']);
 		$this->assertStringNotContainsString('_cfa=', $this->graphCommand());
 	}
 }
