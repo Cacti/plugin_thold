@@ -197,8 +197,9 @@ $unmeasured_allowlist = [
 	'cli/upgrade.php',
 	'cli/apply_realms.php',
 	'cli/upgrade_legacy.php',
-	// Directory-listing guard: a bare Location redirect with no logic.
+	// Directory-listing guards: a bare Location redirect with no logic.
 	'cli/index.php',
+	'docs/index.php',
 	// Poller entry point: bootstraps the poller environment and executes
 	// at the top level, so it cannot be require()'d into the isolated unit
 	// process.
