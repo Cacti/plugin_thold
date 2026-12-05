@@ -122,7 +122,8 @@ if (!function_exists('decode_data_query_index')) {
 
 if (!function_exists('encode_data_query_index')) {
 	function encode_data_query_index($index) {
-		return md5((string) $index);
+		// Any reversible, distinct encoding will do; decode_data_query_index() above is the inverse shape
+		return 'enc-' . $index;
 	}
 }
 
