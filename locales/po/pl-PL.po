@@ -768,26 +768,6 @@ msgstr "(dodaj)"
 msgid "Threshold Logs"
 msgstr "Progi"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Progi - niepowodzenia"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Progi - normalne"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Progi - odzyskiwanie"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Ostatnie progi"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Niedawne awarie urządzenia"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Szablony progów"
@@ -3771,6 +3751,21 @@ msgstr "Uwaga:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "BŁĄD:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Progi - niepowodzenia"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Progi - normalne"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Progi - odzyskiwanie"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Ostatnie progi"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Niedawne awarie urządzenia"
 
 #~ msgid "Off"
 #~ msgstr "Wyłącz"
