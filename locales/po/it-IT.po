@@ -768,26 +768,6 @@ msgstr "(aggiungere)"
 msgid "Threshold Logs"
 msgstr "Soglie"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Soglie - Guasti"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Soglie - Normale"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Soglie - Recupero"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Soglie recenti"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Guasti recenti del dispositivo"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Modelli di soglia"
@@ -3769,6 +3749,21 @@ msgstr "NOTA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "Errore:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Soglie - Guasti"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Soglie - Normale"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Soglie - Recupero"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Soglie recenti"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Guasti recenti del dispositivo"
 
 #~ msgid "Off"
 #~ msgstr "Off"
