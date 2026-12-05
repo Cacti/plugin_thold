@@ -28,7 +28,7 @@ matches the release. Cacti’s own PHP and database requirements also apply.
 The source branch declares `php = 8.1` in `INFO`. Its code uses native union
 and `mixed` types and the `never` return type, so it does not run on PHP 8.0 or
 earlier, and a file that fails to parse is a fatal error on every Cacti page
-because Cacti loads `setup.php` for each enabled plugin. Cacti 1.2.29 and later
+because Cacti loads `setup.php` for each enabled plugin. Cacti 1.2.29 through 1.2.31
 accept PHP 7.4, so upgrade PHP before upgrading Thold on such a server. On PHP
 8.0 the plugin refuses to install or enable and logs why; on PHP 7.4 nothing in
 the plugin can run, so the refusal is not possible and the page fails to load.
