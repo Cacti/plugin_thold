@@ -246,8 +246,6 @@ describe('Feature: a Time Based threshold warns when warning breaches reach the 
 	});
 
 	test('an alert easing into the warning band below both triggers logs the change to warning', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/944 includes/evaluate_time.php:398 an alert easing to warning is logged as ST_NOTIFYRAW (warning re-alert) instead of ST_NOTIFYAW, unlike the Hi / Low arm');
-
 		// Given an alerting threshold with no breaches left in either window
 		$outcome = bdd_time(['lastread' => 85, 'thold_alert' => STAT_HI, 'time_fail_trigger' => 3, 'time_warning_fail_trigger' => 3], 0, 0)->poll();
 
@@ -281,8 +279,6 @@ describe('Feature: a Time Based threshold restores when the reading returns insi
 	]);
 
 	test('an alert that reached its trigger restores to the alert recipients', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/944 includes/evaluate_time.php:439 the warning restoral branch is tested first and the warning count includes alert breaches, so an alert restoral goes to the warning list and the alert recipients never get the all-clear');
-
 		// Given an alerting threshold whose alert window met its trigger of two, with the default warning trigger
 		$outcome = bdd_time(['lastread' => 50, 'thold_alert' => STAT_HI, 'time_fail_trigger' => 2, 'time_warning_fail_trigger' => 1], 2, 0)->poll();
 

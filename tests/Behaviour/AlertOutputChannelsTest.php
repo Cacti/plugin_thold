@@ -553,8 +553,6 @@ describe('Feature: the trap description is filled in from the threshold and the 
 	});
 
 	test('a time based trap reports the limits of its alert', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/946 includes/notify.php:407 a time based trap reports time_warning_hi and time_warning_low as eventHigh and eventLow, where a hi / low trap reports its alert limits and the <HI> mail tag is time_hi');
-
 		// Given a time based threshold with an alert limit of 70 and a warning limit of 60
 		$thold = bdd_channels_snmp_thold(['thold_type' => 2]);
 
