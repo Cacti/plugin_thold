@@ -767,26 +767,6 @@ msgstr "(ƙara)"
 msgid "Threshold Logs"
 msgstr "Rajistocin Iyaka"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Iyakoki - Gazawa"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Iyakoki - Na al'ada"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Iyakoki - Suna farfaɗowa"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Iyakoki na baya-bayan nan"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Gazawar Na'ura na baya-bayan nan"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Samfuran Iyaka"
@@ -3768,3 +3748,18 @@ msgstr "LURA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "KUSKURE:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Iyakoki - Gazawa"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Iyakoki - Na al'ada"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Iyakoki - Suna farfaɗowa"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Iyakoki na baya-bayan nan"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Gazawar Na'ura na baya-bayan nan"
