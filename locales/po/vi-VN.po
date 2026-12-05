@@ -768,26 +768,6 @@ msgstr "(thêm vào)"
 msgid "Threshold Logs"
 msgstr "Ngưỡng"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Ngưỡng - Thất bại"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Ngưỡng - Bình thường"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Ngưỡng - Phục hồi"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Ngưỡng gần đây"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Lỗi thiết bị gần đây"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Mẫu ngưỡng"
@@ -3767,6 +3747,21 @@ msgstr "CHÚ Ý:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "Lỗi:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Ngưỡng - Thất bại"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Ngưỡng - Bình thường"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Ngưỡng - Phục hồi"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Ngưỡng gần đây"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Lỗi thiết bị gần đây"
 
 #~ msgid "Off"
 #~ msgstr "Tắt"
