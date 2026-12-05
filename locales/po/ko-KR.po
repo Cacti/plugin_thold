@@ -768,26 +768,6 @@ msgstr "(더하다)"
 msgid "Threshold Logs"
 msgstr "임계 값"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "임계 값 - 실패"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "임계 값 - 보통"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "임계 값 - 복구 중"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "최근 임계 값"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "최근 장치 오류"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "임계 값 템플릿"
@@ -3767,6 +3747,21 @@ msgstr "노트:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "오류:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "임계 값 - 실패"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "임계 값 - 보통"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "임계 값 - 복구 중"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "최근 임계 값"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "최근 장치 오류"
 
 #~ msgid "Off"
 #~ msgstr "끄기"
