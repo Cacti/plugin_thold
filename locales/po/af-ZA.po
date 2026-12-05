@@ -767,26 +767,6 @@ msgstr "(voeg by)"
 msgid "Threshold Logs"
 msgstr "Drempellogboeke"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Drempels - Mislukkings"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Drempels - Normaal"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Drempels - Herstel tans"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Onlangse drempels"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Onlangse toestelfoute"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Drempelsjablone"
@@ -3768,3 +3748,18 @@ msgstr "LET WEL:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "FOUT:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Drempels - Mislukkings"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Drempels - Normaal"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Drempels - Herstel tans"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Onlangse drempels"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Onlangse toestelfoute"
