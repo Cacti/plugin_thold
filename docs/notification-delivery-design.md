@@ -54,7 +54,8 @@ Email-only installs that never enable Alarm Manager see no change.
 should all move into Cacti core on `develop` (1.3). They should stay two separate subsystems: Credentials
 becomes the single secret store for all of Cacti, including SNMP. Alerts consumes it, and is built on
 the core notification API that is already in `develop`. Sections 3-7 describe the plugin-based design for
-Cacti 1.2.x, and they become the compatibility path into the core design.
+Cacti 1.2.x, and they become the compatibility path into the core design. Section 12.8 lists the Cacti core
+pull requests, merged and open, that this work builds on.
 
 ---
 
@@ -159,13 +160,24 @@ All proposed hooks are no-ops when the other plugin is absent, so neither plugin
 Add `thold_notify_dispatch(array $event): void` to `includes/notify.php`. It builds the normalized event once
 and decides between Alarm Manager and the legacy path.
 
-Call it from:
-- `thold_mail_notification()` in `includes/evaluate.php` (threshold alert, warning, restoral, re-alert);
-- the device down and recovering branches in `includes/polling.php` (currently the
-  `thold_mail(..., 'thold_dhost_mail')` and `thold_mail(..., 'thold_uhost_mail')` calls).
+Call it **once per notification transition**, at the point where an evaluator has decided to notify and
+**before** any email-recipient guard, so lists with only chat or SMS targets (no To address) still notify.
+Not every path goes through `thold_mail_notification()`, so every send site is covered:
 
-This is also the fix for the #718 report that device-down alerts never reached Telegram: the workaround only
-patched the threshold path.
+| File | Today | With the seam |
+|---|---|---|
+| `includes/evaluate_hilow.php` | direct `thold_mail()` for alert, warning, alert-to-warning and restoral; `thold_mail_notification()` for some warnings; `thold_command_execution()` | one `thold_notify_dispatch()` per transition |
+| `includes/evaluate_baseline.php` | `thold_mail_notification()` and direct `thold_mail()` for warning lists; `thold_command_execution()` | same |
+| `includes/evaluate_time.php` | `thold_mail_notification()` and direct `thold_mail()` for alert and warning lists; `thold_command_execution()` | same |
+| `includes/polling.php` | `thold_mail(..., 'thold_dhost_mail')` and `thold_mail(..., 'thold_uhost_mail')` | dispatch with the device decision (T3) |
+
+`thold_notify_dispatch()` then calls the existing `thold_mail_notification()`, `thold_mail()` and
+`thold_command_execution()` as its **legacy** branches, each guarded by the per-channel decision (T2). The
+empty-To check in `thold_mail_notification()` (`includes/evaluate.php`) applies only to that legacy email
+branch, not to dispatch.
+
+This also explains the #718 report that device-down alerts never reached Telegram: the workaround patched
+only the threshold path.
 
 Normalized event, built from existing helpers (`get_email_subject()`, `get_thold_alert_text()`,
 `thold_replace_threshold_tags()`), so every existing replacement tag keeps working:
@@ -177,14 +189,33 @@ $event = [
     'thold'          => $thold_data,      // or [] for device events
     'host'           => $h,
     'subject'        => $subject,
-    'html'           => $message,
-    'text'           => strip_tags(...),
+    'html'           => $message,             // rendered HTML body, <GRAPH> placement kept
+    'text'           => strip_tags(...),      // plain-text alternative
     'lists'          => [$thold_data['notify_alert']],   // plus notify_warning when configured
     'recipients'     => ['to' => $to, 'bcc' => $bcc],    // get_thold_emails() result, legacy extras included
     'format_file'    => $format_file,
-    'graphs'         => [['local_graph_id' => ..., 'timespan_days' => $thold_data['graph_timespan']]],
+    'graphs'         => [thold_event_graph($thold_data)],   // see below
     'suppressed'     => $maint_dev,
 ];
+```
+
+`thold_data.graph_timespan` is a Cacti graph-timespan **preset id** (`GT_*` in `include/global_constants.php`;
+the default 7 is `GT_LAST_DAY`), not a number of days. `thold_mail()` already resolves it with
+`get_timespan()`. The event therefore carries both the preset and the bounds resolved when the event is
+built:
+
+```php
+function thold_event_graph(array $thold_data): array {
+    $timespan = [];
+    get_timespan($timespan, time(), (int) $thold_data['graph_timespan'], read_user_setting('first_weekdayid'));
+
+    return [
+        'local_graph_id' => (int) $thold_data['local_graph_id'],
+        'timespan'       => (int) $thold_data['graph_timespan'],   // GT_* preset, for display
+        'start'          => (int) $timespan['begin_now'],
+        'end'            => (int) $timespan['end_now'],
+    ];
+}
 ```
 
 ### T2. Vendor and call the producer bridge
@@ -209,6 +240,7 @@ $decision = AlarmManagerProducerBridge::publish(
         'device'         => ['id' => (int) $h['id'], 'hostname' => $h['hostname'], 'description' => $h['description'], 'tags' => []],
         'summary'        => $event['subject'],
         'details'        => $event['text'],
+        'details_html'   => $event['html'],     // contract v2, see A1
         'rule_name'      => $thold['name_cache'],
         'rule_type'      => 'thold',
         'metric_value'   => $thold['lastread'],
@@ -216,8 +248,9 @@ $decision = AlarmManagerProducerBridge::publish(
     ]
 );
 
+// Decide each channel separately; never treat an exception or a failed publish as "send everything".
 if (!AlarmManagerProducerBridge::owns($decision, 'email')) {
-    thold_mail(...);                // unchanged legacy path
+    thold_mail_notification(...);   // or the direct thold_mail() call at that site; unchanged legacy path
 }
 
 if (!AlarmManagerProducerBridge::owns($decision, 'script')) {
@@ -229,7 +262,14 @@ if (!AlarmManagerProducerBridge::owns($decision, 'script')) {
   the same receipt and cannot double-notify.
 - Which channels Alarm Manager owns is decided by Alarm Manager's producer configuration
   (`plugin_alarmmanager_producer_config`, default, per template or per threshold). Thold has no setting
-  for it, and the bridge falls back to `legacy` when Alarm Manager is disabled, missing, or fails.
+  for it.
+- **Fallback is per channel, as returned by the bridge.** The bridge returns `legacy` (nothing owned) only
+  when Alarm Manager is absent or disabled, or when it could not record a receipt. If the
+  `alarmmanager_submit` hook throws **after** the receipt was committed, the bridge recovers the committed
+  ownership from `plugin_alarmmanager_producer_receipts`. If even that read fails, it returns
+  `status = 'ownership_unknown'` with the channels marked owned, and the pending receipt is delivered
+  later by `cli/producers.php --retry-pending`. Thold must honour `owns()` in every case and must not send
+  its own copy on `ownership_unknown`, otherwise the same alarm would be delivered twice.
 
 ### T3. Device events: defer to Alarm Manager when it owns them
 
@@ -264,7 +304,8 @@ api_plugin_register_hook('thold', 'thold_alarm_acknowledged',   'thold_alarm_ack
     (`thold_notification_list_enabled()`);
   - `context.recipients`: `{to, bcc}` from `get_thold_emails()` or `get_thold_notification_emails()`;
   - `context.format_file`;
-  - `graphs`: `[{local_graph_id, timespan_days, url}]`, where `url` is the existing `<URL>` link.
+  - `graphs`: `[{local_graph_id, timespan, start, end, url}]` from `thold_event_graph()` (T1), where `url` is
+    the existing `<URL>` link.
 - `thold_notify_list_lookup(array $request): array` returns list id, name, enabled, To, BCC and format file,
   so Alarm Manager's tabs and routing do not read thold tables directly.
 
@@ -279,9 +320,13 @@ Thold stores "needs acknowledgment" as `thold_data.acknowledgment = 'on'` and cl
   (`includes/threshold_api.php`), fire:
   ```php
   api_plugin_hook_function('alarmmanager_acknowledge', [
-      'source' => 'thold', 'resource_id' => (int) $id, 'stream_suffix' => '', 'acknowledged' => true|false,
+      'source' => 'thold', 'alarm_key' => 'thold:' . (int) $id . ':', 'acknowledged' => true|false,
   ]);
   ```
+  The payload names the alarm, not a stream hash. A stream key includes the poller that **produced**
+  the event (`source|poller|resource|suffix|mode`), and thresholds are evaluated on the device's collector,
+  not on the web node where the operator clicks Acknowledge. Alarm Manager therefore resolves the persisted
+  stream identity (A7) instead of thold computing it.
 - `thold_alarm_acknowledged(array $data)` handles the reverse: when an operator acknowledges a `thold`
   alarm in Alarm Manager, clear `thold_data.acknowledgment` for that threshold.
 
@@ -324,10 +369,13 @@ and accept these optional keys (validated and size-capped like the rest of the e
 | `context.notification_lists` | `[{id:int, name:string, class:string}]`, at most 16 | list routing (A3) |
 | `context.recipients` | `{to:string, bcc:string}`, RFC 5322 addresses, at most 4 KB | email targets (A2) |
 | `context.format_file` | file name in Cacti's `formats` directory | email wrapper (A2) |
-| `graphs` | `[{local_graph_id:int, timespan_days:int, url:string}]`, at most 4 | images (A6) |
+| `details_html` | rendered HTML body, at most 64 KB, sanitized like other HTML mail; `<GRAPH>` placement kept | email body and inline graph placement (A2); `details` stays the plain-text alternative and the text for chat providers |
+| `graphs` | `[{local_graph_id:int, timespan:int, start:int, end:int, url:string}]`, at most 4; `timespan` is the Cacti `GT_*` preset, `start`/`end` are epoch bounds resolved by the producer | images (A6) |
 
 Bump the envelope to `contract_version: 2`; version 1 events stay valid. Store the extra keys with the event
-so retries use exactly what was submitted.
+so retries use exactly what was submitted. The producer bridge accepts `details_html` and `graphs` in
+`publish()` input and carries them into the envelope, so producers do not have to rely only on the context
+hook.
 
 ### A2. Email parity
 
@@ -335,7 +383,9 @@ Extend the `email` transport:
 - **Recipients from event**: when the destination has "Use list recipients" set, take `to`/`bcc` from
   `context.recipients` or the list target, otherwise the destination `to`.
 - BCC, format file wrapping (`reports_load_format_file()`, the same code thold uses), text-only option.
-- Inline graph images when the body contains `<GRAPH>` (rendered as in A6).
+- The HTML body comes from `details_html` when present, so existing custom HTML bodies keep their layout;
+  `details` is used for the text part and for text-only mail.
+- Inline graph images where the HTML body contains `<GRAPH>` (rendered as in A6).
 - Seed the built-in "Cacti Mailer" destination on install and upgrade.
 
 ### A3. List routing
@@ -353,13 +403,22 @@ plugin_alarmmanager_list_destinations
 ```
 
 Routing: for each list in `context.notification_lists`, each enabled row whose `events` matches the
-event's class produces a delivery, exactly as if a rule had matched. These appear in the Events page as
-decision reason `list:<id>`. Explicit rules still run; the delivery `UNIQUE (event_row_id, endpoint_id)` key
-already prevents the same destination being sent twice. A rule can also match on notification list id
-(`match.notification_lists`).
+event's class produces a delivery **per target**, exactly as if a rule had matched. These appear in the
+Events page as decision reason `list:<id>`. Explicit rules still run.
 
-Each (delivery, target) keeps its own record and retry, generalizing the existing Twilio per-recipient model
-to every provider.
+Deduplication is per **(event, destination, target)**, not per destination:
+- Alarm Manager's schema already replaced the `event_endpoint` key with
+  `UNIQUE (event_row_id, endpoint_id, recipient)` for Twilio recipient lists. List routing reuses that key,
+  with `recipient` holding a stable hash of the normalized target (email address, chat ID, channel ID, phone
+  number). The column grows if the current width cannot hold the hash.
+- Two lists that share the Cacti Mailer or one Slack destination therefore both deliver, each to its own
+  targets. The same target reached through two lists, or through a list and a rule, is delivered once.
+- A rule match with no target override resolves to the destination's default target and deduplicates
+  against list targets in the same way. The decision log records every list and rule that matched, so the
+  history still explains why a delivery happened.
+
+A rule can also match on notification list id (`match.notification_lists`). Each (delivery, target) keeps
+its own record and retry, generalizing the existing Twilio per-recipient model to every provider.
 
 ### A4. Notification List tabs (registered on thold's existing hooks)
 
@@ -407,14 +466,19 @@ Behaviour:
 
 ### A6. Graph images
 
-Render at delivery time on the collector that delivers, so events stay small and a retry renders again:
+Render at delivery time on the collector that delivers, so events stay small and a retry renders again.
+The time range is the one the producer resolved (`start`/`end`), so a `GT_LAST_DAY` preset renders one day,
+exactly as thold's email does today:
 
 ```php
 $png = rrdtool_function_graph($graph['local_graph_id'], 0, [
-    'graph_start' => time() - $graph['timespan_days'] * 86400, 'graph_end' => time(),
+    'graph_start' => $graph['start'], 'graph_end' => $graph['end'],
     'image_format' => 'png', 'graph_theme' => 'modern', 'output_flag' => RRDTOOL_OUTPUT_STDOUT, 'disable_cache' => true,
 ], '');
 ```
+
+When an event has only `timespan` (no bounds), Alarm Manager resolves it with Cacti's `get_timespan()`
+relative to `occurred_at`; it never treats the preset as a number of days.
 
 A per-destination setting **Send graphs: Upload / Link only / None** (default *Link only* for new
 destinations, because uploading sends graph data to a third party).
@@ -434,10 +498,25 @@ destinations, because uploading sends graph data to a third party).
 api_plugin_register_hook('alarmmanager', 'alarmmanager_acknowledge', 'alarmmanager_acknowledge_source', 'includes/lifecycle.php');
 ```
 
-`alarmmanager_acknowledge_source(array $data)` derives the stream key the same way the producer bridge does
-(`sha256(source|poller|resource|stream_suffix|'centralized')`) and calls the existing
-`alarmmanager_acknowledge()`. When an acknowledgment is made in Alarm Manager's own UI for a `thold` stream,
-fire `api_plugin_hook_function('thold_alarm_acknowledged', ['resource_id' => …, 'acknowledged' => …])`.
+`alarmmanager_acknowledge_source(array $data)` does **not** recompute a stream key, because the key includes
+the producing poller and the acknowledging web node is usually a different poller. It resolves the
+persisted identity instead:
+
+```sql
+SELECT DISTINCT e.stream_key
+FROM plugin_alarmmanager_events AS e
+INNER JOIN plugin_alarmmanager_states AS s
+ON s.stream_key = e.stream_key
+WHERE e.source = ?
+AND e.alarm_key = ?
+AND s.active = 1
+```
+
+`alarm_key` (`thold:<id>:`) is the same on every poller, and events keep `source_instance` and `stream_key`
+as recorded when they were produced. Each matching active stream is passed to the existing
+`alarmmanager_acknowledge()`, so escalation stops wherever the threshold was evaluated. When an
+acknowledgment is made in Alarm Manager's own UI for a `thold` stream, fire
+`api_plugin_hook_function('thold_alarm_acknowledged', ['alarm_key' => …, 'resource_id' => …, 'acknowledged' => …])`.
 
 ---
 
@@ -589,7 +668,9 @@ phone numbers), and those are not secrets.
 | Alarm Manager not installed or disabled | Thold behaves exactly as today. |
 | Alarm Manager installed but producer config leaves thold `legacy` | Alarm Manager records history if configured; thold still sends. |
 | Alarm Manager owns `email` for thold | Thold skips `thold_mail()` for that event; Alarm Manager sends to the list's To/BCC with format file and graph. |
-| Alarm Manager fails during `publish()` | Bridge returns `legacy`; thold sends. |
+| Alarm Manager fails during `publish()` before a receipt is recorded | Bridge returns `legacy`; thold sends. |
+| Alarm Manager hook throws after the receipt was committed | Bridge returns the committed per-channel decision; thold sends only the channels not owned. |
+| Ownership cannot be read back (`ownership_unknown`) | Channels are treated as owned; thold does not send; `cli/producers.php --retry-pending` delivers the pending receipt. |
 | MySQL, PHP older than 8.2, or non-Linux | Alarm Manager cannot be installed; thold behaves as today. |
 | Alarm Manager removed later | Bridge finds no plugin and returns `legacy`. Lists, To/BCC and assignments are untouched because they never moved. |
 | Credentials plugin not installed | Destinations use Alarm Manager's own store, as today. |
@@ -615,8 +696,12 @@ Alarm Manager releases.
 ## 10. Testing
 
 Thold:
-- Unit: `thold_notify_dispatch()` with the bridge stubbed for `legacy`, owned `email`, owned `script` and
-  thrown errors; identity stability across a repeated poller run.
+- Unit: `thold_notify_dispatch()` with the bridge stubbed for `legacy`, owned `email`, owned `script`,
+  committed-then-thrown and `ownership_unknown`, checking that no channel is sent twice; identity stability
+  across a repeated poller run.
+- Every send site in `evaluate_hilow.php`, `evaluate_baseline.php`, `evaluate_time.php` and `polling.php`
+  dispatches exactly once per transition, including a list with chat targets and no To address.
+- `thold_event_graph()` resolves `GT_LAST_DAY` (7) to one day, not seven.
 - Behaviour tier: device down and up do not send twice when Alarm Manager owns devices; email-only output is
   byte-for-byte identical with Alarm Manager absent.
 - Hook handlers: context for each list combination (alert only, warning, device global, device list, both,
@@ -624,7 +709,11 @@ Thold:
 
 Alarm Manager:
 - Contract v2 validation, size limits and v1 compatibility.
-- List routing deduplicated against rules; per-target delivery records and retries.
+- List routing deduplicated per (event, destination, target) against rules and other lists; two lists
+  sharing one destination both deliver; per-target delivery records and retries.
+- Contract v2 `details_html` is used for the HTML part and keeps `<GRAPH>` placement; graphs render the
+  producer's `start`/`end`.
+- Acknowledgment from a web node resolves streams produced on a remote collector by `alarm_key`.
 - Escalation: step timing, stop on ack, stop on recovery, maintenance pause, restoral audience, producer
   `reminder` suppression.
 - Graph rendering per provider with the HTTP layer stubbed; Slack two-step upload; Telegram caption limit.
@@ -659,7 +748,7 @@ Alerts depending on Credentials and not the reverse.
 
 | Option | Assessment |
 |---|---|
-| Credentials folded into Alarm Manager | **No.** Credentials are needed across Cacti: SNMP polling, SSH and device transports (cacti#8703), REST data queries (cacti#8590), ODBC data input (cacti#8826), SMTP, LDAP binds and webhooks. Tying them to the alerting subsystem would make polling depend on alerting. |
+| Credentials folded into Alarm Manager | **No.** Credentials are needed across Cacti: SNMP polling, SSH and device transports (cacti#8703), REST data queries (cacti#7351), ODBC data input (cacti#7297), SMTP, LDAP binds and webhooks. Tying them to the alerting subsystem would make polling depend on alerting. |
 | Alarm Manager folded into Credentials | **No.** Unrelated concerns; it would only make the Credentials plugin larger. |
 | Both in core, separate, Alerts consumes Credentials | **Yes.** Alarm Manager's own encrypted store (`plugin_alarmmanager_credentials`, `alarmmanager_key`) is retired; destinations reference core credentials, as section 7 proposes for the plugins. |
 
@@ -667,10 +756,10 @@ Alerts depending on Credentials and not the reverse.
 
 | Already in `develop` | Relevance |
 |---|---|
-| `cacti_encrypt_secret()` / `cacti_decrypt_secret()` (`lib/auth.php`), AES-256-GCM with `secret_encryption_key` | Same format the Credentials plugin writes, so its ciphertext needs **no re-encryption** on adoption |
+| `cacti_encrypt_secret()` / `cacti_decrypt_secret()` (`lib/auth.php`), AES-256-GCM with `secret_encryption_key` (cacti#8074) | Same format the Credentials plugin writes, so its ciphertext needs **no re-encryption** on adoption |
 | Symfony Notifier API: `api_notification_send()`, `api_notification_channels()`, `CactiEmailChannel`, `CactiRecipient` and the `notification_channels` hook (cacti#7775, #7782) | The core delivery abstraction. Alarm Manager's transports become Notifier channels instead of a parallel transport layer |
 | Core Reports already reads `plugin_notification_lists` (`lib/reports.php`, `lib/html_reports.php`) | Notification Lists are already treated as shared; moving them into core formalizes it |
-| `lib/snmp.php` caches SNMP auth in an encrypted `SharedCache('snmp_auth')` | A ready place to keep resolved SNMP credentials during a poller run |
+| `lib/snmp.php` caches SNMP auth in an encrypted `SharedCache('snmp_auth')` (cacti#8174) | A ready place to keep resolved SNMP credentials during a poller run |
 | Monitor merge plan (cacti#7781): event stream, transports as plugins, escalation | Alerts is the alerting and transport half of that plan; Monitor's device events are another producer |
 | `$plugins_integrated` (`include/plugins.php`) and `Installer::disableInvalidPlugins()` | The mechanism already used for `snmpagent`, `nectar` (now Reports), `aggregate`, `autom8` (now Automation), `domains`, `ugroup`, `boost`, `dsstats` and others |
 
@@ -701,8 +790,9 @@ collisions.
 Alarm Manager's provider presets become Symfony Notifier channels registered in `api_notification_channels()`,
 reusing Symfony's maintained bridges where they fit (Slack, Telegram, Microsoft Teams, Discord, Twilio)
 through Composer. Cacti-specific behaviour (graph upload, format files, idempotency keys, rate limits) wraps
-those channels. Alerts' durable queue, leases and retry stay in front of Notifier, because Notifier itself is
-synchronous.
+those channels. Alerts' durable processing and delivery queue should be built on the core queue API proposed
+in cacti#7790 (leases, retries, dead letters) rather than carrying Alarm Manager's own queue tables into
+core. It stays in front of Notifier, because Notifier itself is synchronous.
 
 ### 12.3 SNMP credentials in core Credentials
 
@@ -827,3 +917,51 @@ Open questions for this section:
    1.3.x?
 3. Should Alerts adopt Symfony's provider bridges, or keep Alarm Manager's own HTTP presets, which already
    handle idempotency and `Retry-After`?
+
+### 12.8 Pull requests in Cacti core that this project builds on
+
+These are the Cacti core pull requests the core migration depends on. State is as of 2026-12-05; "Needed by"
+refers to the steps in 12.7.
+
+**Merged into `develop`:**
+
+| PR | Title | What it provides | Needed by |
+|---|---|---|---|
+| [#7190](https://github.com/Cacti/cacti/pull/7190) | refactor(mail): replace PHPMailer with Symfony Mailer | `lib/CactiMailerTransport.php`; the mail transport behind `CactiEmailChannel` and the Cacti Mailer destination | N1, A1 |
+| [#7775](https://github.com/Cacti/cacti/pull/7775) | Add plugin-extensible notification API | `api_notification_send()`, `api_notification_channels()`, the `notification_channels` hook, `CactiNotification`, `CactiEmailChannel`, `CactiRecipient`, `symfony/notifier` | A1 (Alerts transports become Notifier channels) |
+| [#7782](https://github.com/Cacti/cacti/pull/7782) | Let one notification address several recipients | Several To/BCC recipients per notification, needed for list recipients | N1, A1 |
+| [#7791](https://github.com/Cacti/cacti/pull/7791) | Restore notification coverage and workflow policy gates | Test coverage for the notification API | A1 |
+| [#8074](https://github.com/Cacti/cacti/pull/8074) | feat(login_providers): ... encrypted storage | `cacti_encrypt_secret()` / `cacti_decrypt_secret()` and `secret_encryption_key` (`lib/auth.php`), the format the Credentials plugin already writes | C1 |
+| [#8174](https://github.com/Cacti/cacti/pull/8174) | Port #8166 SNMP credential cache + procedural SNMPv3 to develop | Encrypted `SharedCache('snmp_auth')` in `lib/cache.php` and `lib/snmp.php`, used to hold resolved SNMP credentials during a poller run | C2, C3 |
+| a791a0845, 5718609d5, 22180140a (direct commits, January 2025) | Allow Reports to be sent to a Notification List, plus QA fixes | Core Reports reads `plugin_notification_lists`; the reason N1 also updates Reports | N1 |
+
+**Merged into `1.2.x` (the 1.2.x side of the same work):**
+
+| PR | Title | Relevance |
+|---|---|---|
+| [#8166](https://github.com/Cacti/cacti/pull/8166) | Script-server SNMP scaling: shared auth cache, ... SNMPv3 procedural path | Brings the core secret functions and the encrypted SNMP auth cache to 1.2.x (1.2.32), which the Credentials plugin uses instead of its polyfill |
+| [#8171](https://github.com/Cacti/cacti/pull/8171), [#8172](https://github.com/Cacti/cacti/pull/8172) | SNMPv3 Net-SNMP fallback; retire the vendored phpsnmp | Follow-ups ported to `develop` in #8174 |
+
+**Open against `develop`, to merge before or alongside the steps named:**
+
+| PR | Title | Why it matters | Needed by |
+|---|---|---|---|
+| [#7790](https://github.com/Cacti/cacti/pull/7790) | feat(queue): add pluggable queue API | A durable database queue with leases, retries, dead letters and administrative commands. Alerts should use it for processing and delivery jobs instead of carrying Alarm Manager's own `jobs`/`deliveries` queue into core | A1 |
+| [#8726](https://github.com/Cacti/cacti/pull/8726) | fix(forms): do not render stored secrets into settings forms | The `secret` form flag and `form_secret_value()` (blank keeps, typed replaces, checkbox clears). Core Credentials and the Alerts destination editor should use it rather than their own masking code | C1, A1 |
+| [#9283](https://github.com/Cacti/cacti/pull/9283) | feat(lock): replace Symfony Lock with Cacti's own lock component | Locks for running the Alerts workers and escalation timer inside core's process model without Alarm Manager's separate daemon locking | A1, A2 |
+
+**Not yet raised as pull requests:** core Credentials (C1), SNMP phase S1 (C2), Notification Lists in core (N1),
+Alerts (A1/A2) and SNMP phase S2 (C3). Related open issues: Cacti/cacti#2840 (more transports),
+Cacti/cacti#7781 (Monitor merge into core), Cacti/cacti#8703 (shared device transport library),
+Cacti/cacti#7351 (REST data queries) and Cacti/cacti#7297 (ODBC data input). The last three are further
+consumers of core Credentials.
+
+**Plugin pull requests already merged that the plugin-side design (sections 4-7) relies on:**
+
+| PR | Relevance |
+|---|---|
+| Cacti/plugin_alarmmanager [#1](https://github.com/Cacti/plugin_alarmmanager/pull/1) | Teams Workflows preset (section 5 A6) |
+| Cacti/plugin_alarmmanager [#4](https://github.com/Cacti/plugin_alarmmanager/pull/4) | `admin_alert` hook, used for `credential_unavailable` alerts (section 7.3) |
+| Cacti/plugin_alarmmanager [#8](https://github.com/Cacti/plugin_alarmmanager/pull/8) | Per-recipient deliveries and the `(event_row_id, endpoint_id, recipient)` key that list routing reuses (section 5 A3) |
+| Cacti/plugin_alarmmanager [#35](https://github.com/Cacti/plugin_alarmmanager/pull/35) | Ordered suppressors and a single alarm-state writer, the extension points for escalation and `escalation_policy` suppression (section 5 A5) |
+| Cacti/plugin_credentials [#4](https://github.com/Cacti/plugin_credentials/pull/4), [#7](https://github.com/Cacti/plugin_credentials/pull/7) | External secret providers (Vault, AWS, Azure, GCP, CyberArk, OpenBao) behind `credentials_get()` (section 7) |
