@@ -52,7 +52,8 @@ if (!function_exists('get_data_source_title')) {
 
 if (!function_exists('draw_edit_form')) {
 	function draw_edit_form($array) {
-		CactiStubs::record('draw_edit_form');
+		// Records the fields as GraphWizardTest's stand-in does, so whichever file loads first serves both.
+		CactiStubs::record('draw_edit_form', '', $array['fields'] ?? []);
 	}
 }
 
