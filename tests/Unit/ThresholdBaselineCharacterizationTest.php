@@ -234,40 +234,30 @@ final class ThresholdBaselineCharacterizationTest extends TestCase {
 	}
 
 	/**
-	 * Without a CF average (no CF chosen, or none the RRD holds) type 5 keeps
-	 * banding the plain average, as it did before #960, instead of a band of 0.
-	 *
-	 * @return void
+	 * @return array<string, array{0: int}>
 	 */
-	public function testPercentageDeviationOfCfAverageWithoutACfAverageBandsThePlainAverage(): void {
-		$outcome = ThresholdScenario::threshold([
-			'thold_type'        => 1,
-			'bl_type'           => 5,
-			'bl_cf'             => '',
-			'bl_pct_up'         => 10,
-			'bl_pct_down'       => 10,
-			'bl_ref_time_range' => 3600,
-			'bl_fail_trigger'   => 1,
-			'lastread'          => 105,
-		])
-			->alertRecipient('ops@example.org')
-			->referenceStatistics(100, 130, 100, 100)
-			->poll();
-
-		$this->assertEqualsWithDelta(90, (float) $outcome->thold['thold_low'], 0.0001);
-		$this->assertEqualsWithDelta(110, (float) $outcome->thold['thold_hi'], 0.0001);
-		$this->assertSame(STAT_NORMAL, $outcome->thold['bl_alert']);
+	public static function cfAverageBaselineTypeProvider(): array {
+		return [
+			'type 5, percentage deviation (#960)' => [5],
+			'type 7, absolute deviation (#966)'   => [7],
+		];
 	}
 
 	/**
-	 * Without a CF average type 7 bands the plain average too, not 0 (#966).
+	 * Without a CF average (no CF chosen, or none the RRD holds) types 5 and 7
+	 * band the plain average instead of a band of 0. With a plain average of
+	 * 100, ten percent and an absolute deviation of 10 both give 90 to 110.
+	 *
+	 * @dataProvider cfAverageBaselineTypeProvider
+	 *
+	 * @param int $bl_type
 	 *
 	 * @return void
 	 */
-	public function testAbsoluteDeviationOfCfAverageWithoutACfAverageBandsThePlainAverage(): void {
+	public function testCfAverageTypesWithoutACfAverageBandThePlainAverage(int $bl_type): void {
 		$outcome = ThresholdScenario::threshold([
 			'thold_type'        => 1,
-			'bl_type'           => 7,
+			'bl_type'           => $bl_type,
 			'bl_cf'             => '',
 			'bl_pct_up'         => 10,
 			'bl_pct_down'       => 10,
