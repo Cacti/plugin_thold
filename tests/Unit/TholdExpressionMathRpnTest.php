@@ -250,10 +250,10 @@ final class TholdExpressionMathRpnTest extends TestCase {
 	}
 
 	/**
-	 * ADDNAN exists so a missing sample contributes zero instead of poisoning
-	 * the sum.
+	 * ADDNAN exists so a missing sample is skipped instead of poisoning the
+	 * sum. Two unknowns stay unknown, as in rrdtool.
 	 *
-	 * @return array<string, array{0: array<int, mixed>, 1: float|int}>
+	 * @return array<string, array{0: array<int, mixed>, 1: float|int|string}>
 	 */
 	public static function addNanProvider() {
 		return [
@@ -261,7 +261,7 @@ final class TholdExpressionMathRpnTest extends TestCase {
 			'right unknown'   => [[3, 'U'], 3],
 			'left unknown'    => [['U', 4], 4],
 			'right NaN'       => [[3, 'NAN'], 3],
-			'both unknown'    => [['U', 'NAN'], 0],
+			'both unknown'    => [['U', 'NAN'], 'U'],
 		];
 	}
 
@@ -269,11 +269,11 @@ final class TholdExpressionMathRpnTest extends TestCase {
 	 * @dataProvider addNanProvider
 	 *
 	 * @param array<int, mixed> $stack
-	 * @param float|int         $expected
+	 * @param float|int|string  $expected
 	 *
 	 * @return void
 	 */
-	public function testAddNanTreatsUnknownOperandsAsZero(array $stack, $expected): void {
+	public function testAddNanSkipsUnknownOperands(array $stack, $expected): void {
 		$this->assertSame([$expected], $this->evaluate($stack, 'ADDNAN'));
 	}
 

@@ -221,4 +221,19 @@ final class TholdExpressionStackOpsTest extends TestCase {
 		$this->assertSame([], $this->setOp([1, 5], $operator));
 		$this->assertTrue($GLOBALS['rpn_error']);
 	}
+
+	/**
+	 * With no count on the stack there is no span, not even an empty one, so
+	 * AVG must not push the unknown it gives for a count of zero.
+	 *
+	 * @dataProvider setOperatorProvider
+	 *
+	 * @param string $operator
+	 *
+	 * @return void
+	 */
+	public function testMissingCountFlagsAnErrorAndPushesNothing($operator): void {
+		$this->assertSame([], $this->setOp([], $operator));
+		$this->assertTrue($GLOBALS['rpn_error']);
+	}
 }

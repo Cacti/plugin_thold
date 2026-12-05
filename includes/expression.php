@@ -135,6 +135,45 @@ function thold_rpn_math_unary($operator, $v1) {
 }
 
 /**
+ * thold_rpn_float - the number an RPN stack value stands for, as rrdtool's
+ * rrd_rpncalc.c sees it: INF and NEGINF are the infinities, and U, NAN or any
+ * other non-number is NaN (unknown).
+ *
+ * @param mixed $value A value from the RPN evaluation stack.
+ *
+ * @return float
+ */
+function thold_rpn_float($value) {
+	if ($value === 'INF') {
+		return INF;
+	} elseif ($value === 'NEGINF') {
+		return -INF;
+	} elseif (is_numeric($value)) {
+		return (float) $value;
+	}
+
+	return NAN;
+}
+
+/**
+ * thold_rpn_token - the RPN stack value for a computed float: the U, INF and
+ * NEGINF tokens for NaN and the infinities, the number itself otherwise.
+ *
+ * @param float $value
+ *
+ * @return mixed
+ */
+function thold_rpn_token($value) {
+	if (is_nan($value)) {
+		return 'U';
+	} elseif (is_infinite($value)) {
+		return $value > 0 ? 'INF' : 'NEGINF';
+	}
+
+	return $value;
+}
+
+/**
  * thold_expression_math_rpn - applies one binary/unary RPN math operator (+, -, *, /, %, ^, the
  * trig/rounding unary functions, ATAN2, ADDNAN) to the top of the evaluation stack, validating
  * operands and flagging the shared RPN error state on invalid input.
@@ -231,28 +270,33 @@ function thold_expression_math_rpn($operator, &$stack) {
 
 			break;
 		case 'ATAN2':
+			// y,x,ATAN2 is atan2(y, x): x is on top of the stack.
 			$v1 = thold_expression_rpn_pop($stack);
 			$v2 = thold_expression_rpn_pop($stack);
 
 			if (!$rpn_error) {
-				$v3 = atan2($v1, $v2);
-				array_push($stack, $v3);
+				array_push($stack, thold_rpn_token(atan2(thold_rpn_float($v2), thold_rpn_float($v1))));
 			}
 
 			break;
 		case 'ADDNAN':
+			// An unknown operand is skipped; two unknowns stay unknown.
 			$v1 = thold_expression_rpn_pop($stack);
 			$v2 = thold_expression_rpn_pop($stack);
 
 			if (!$rpn_error) {
-				if ($v1 == 'NAN' || $v1 == 'U') {
-					$v1 = 0;
-				}
+				$f1 = thold_rpn_float($v1);
+				$f2 = thold_rpn_float($v2);
 
-				if ($v2 == 'NAN' || $v2 == 'U') {
-					$v2 = 0;
+				if (is_nan($f2)) {
+					array_push($stack, is_nan($f1) ? 'U' : $v1);
+				} elseif (is_nan($f1)) {
+					array_push($stack, $v2);
+				} elseif (is_numeric($v1) && is_numeric($v2)) {
+					array_push($stack, $v2 + $v1);
+				} else {
+					array_push($stack, thold_rpn_token($f2 + $f1));
 				}
-				array_push($stack, $v1 + $v2);
 			}
 
 			break;
@@ -291,8 +335,9 @@ function thold_expression_boolean_rpn($operator, &$stack) {
 			array_push($stack, '0');
 		}
 	} elseif ($operator == 'AND') {
-		$v1 = thold_expression_rpn_pop($stack);
-		$v2 = thold_expression_rpn_pop($stack);
+		// An unknown is not true, as in the comparisons below (NaN > 0 is false).
+		$v1 = thold_rpn_float(thold_expression_rpn_pop($stack));
+		$v2 = thold_rpn_float(thold_expression_rpn_pop($stack));
 
 		if ($v1 > 0 && $v2 > 0) {
 			array_push($stack, '1');
@@ -300,8 +345,8 @@ function thold_expression_boolean_rpn($operator, &$stack) {
 			array_push($stack, '0');
 		}
 	} elseif ($operator == 'OR') {
-		$v1 = thold_expression_rpn_pop($stack);
-		$v2 = thold_expression_rpn_pop($stack);
+		$v1 = thold_rpn_float(thold_expression_rpn_pop($stack));
+		$v2 = thold_rpn_float(thold_expression_rpn_pop($stack));
 
 		if ($v1 > 0 || $v2 > 0) {
 			array_push($stack, '1');
@@ -311,9 +356,10 @@ function thold_expression_boolean_rpn($operator, &$stack) {
 	} elseif ($operator == 'IF') {
 		$v1 = thold_expression_rpn_pop($stack);
 		$v2 = thold_expression_rpn_pop($stack);
-		$v3 = thold_expression_rpn_pop($stack);
+		$v3 = thold_rpn_float(thold_expression_rpn_pop($stack));
 
-		if ($v3 == 0) {
+		// rrdtool takes the else branch for a zero or unknown condition.
+		if (is_nan($v3) || $v3 == 0) {
 			array_push($stack, $v1);
 		} else {
 			array_push($stack, $v2);
@@ -398,21 +444,19 @@ function thold_expression_compare_rpn($operator, &$stack) {
 	global $rpn_error;
 
 	if ($operator == 'MAX' || $operator == 'MIN') {
-		$v[0] = thold_expression_rpn_pop($stack);
-		$v[1] = thold_expression_rpn_pop($stack);
+		// As in rrdtool: an unknown operand makes the result unknown, and an
+		// infinity is compared numerically like any other number.
+		$v1 = thold_expression_rpn_pop($stack);
+		$v2 = thold_expression_rpn_pop($stack);
+		$f1 = thold_rpn_float($v1);
+		$f2 = thold_rpn_float($v2);
 
-		if (in_array('INF', $v, true)) {
-			array_push($stack, 'INF');
-		} elseif (in_array('NEGINF', $v, true)) {
-			array_push($stack, 'NEGINF');
-		} elseif (in_array('U', $v, true)) {
+		if (is_nan($f1) || is_nan($f2)) {
 			array_push($stack, 'U');
-		} elseif (in_array('NAN', $v, true)) {
-			array_push($stack, 'NAN');
 		} elseif ($operator == 'MAX') {
-			array_push($stack, max($v));
+			array_push($stack, $f1 > $f2 ? $v1 : $v2);
 		} else {
-			array_push($stack, min($v));
+			array_push($stack, $f1 < $f2 ? $v1 : $v2);
 		}
 	} else {
 		$v1 = thold_expression_rpn_pop($stack);
@@ -511,25 +555,34 @@ function thold_expression_stackops_rpn(string $operator, array &$stack): void {
 }
 
 /**
- * thold_expression_time_rpn - applies an RPN time operator; only NOW (push the current Unix
- * timestamp) is currently implemented, TIME/LTIME are reserved for future support.
+ * thold_expression_time_rpn - applies an RPN time operator: NOW pushes the current Unix
+ * timestamp, TIME the time of the sample being judged and LTIME that time shifted by the local
+ * offset from UTC, as in rrdtool.
  *
  * @param string $operator The RPN time token being applied.
  * @param array &$stack The RPN evaluation stack, modified in place.
+ * @param mixed $sample_time The Unix time of the sample being judged, or null when unknown.
  *
- * @global bool $rpn_error The shared RPN error state (not modified here).
+ * @global bool $rpn_error Set to true when TIME or LTIME has no sample time to push.
  *
  * @return void
  */
-function thold_expression_time_rpn($operator, &$stack) {
+function thold_expression_time_rpn($operator, &$stack, $sample_time = null) {
 	global $rpn_error;
 
 	if ($operator == 'NOW') {
 		array_push($stack, time());
-	} elseif ($operator == 'TIME') {
-		// still need to figure this one out
-	} elseif ($operator == 'LTIME') {
-		// still need to figure this one out
+	} elseif ($operator == 'TIME' || $operator == 'LTIME') {
+		if (!is_numeric($sample_time)) {
+			cacti_log('ERROR: RPN operator "' . $operator . '" needs the sample time, which is not known.', false, 'THOLD');
+			$rpn_error = true;
+
+			return;
+		}
+
+		$sample_time = (int) $sample_time;
+
+		array_push($stack, $operator == 'TIME' ? $sample_time : $sample_time + (int) date('Z', $sample_time));
 	}
 }
 
@@ -537,8 +590,8 @@ function thold_expression_time_rpn($operator, &$stack) {
  * Apply one set RPN operator to the top $count elements of the stack.
  *
  * SORT, REV and AVG each pop a count first. AVG follows rrdtool: unknown
- * samples are skipped rather than poisoning the sum, and an all-unknown span
- * yields UNKN.
+ * samples are skipped rather than poisoning the sum, and an empty or
+ * all-unknown span yields UNKN.
  *
  * @param string           $operator SORT, REV or AVG.
  * @param array<int,mixed> $stack    Evaluation stack, modified in place.
@@ -552,7 +605,15 @@ function thold_expression_setops_rpn(string $operator, array &$stack): void {
 
 	$count = thold_expression_rpn_pop($stack);
 
-	if ($rpn_error || !is_numeric($count) || $count <= 0) {
+	if ($rpn_error || !is_numeric($count)) {
+		return;
+	}
+
+	if ($count <= 0) {
+		if ($operator === 'AVG') {
+			$stack[] = 'U';
+		}
+
 		return;
 	}
 
@@ -905,7 +966,7 @@ function thold_calculate_expression($thold, $currentval, &$rrd_reindexed, &$rrd_
 			thold_expression_stackops_rpn($operator, $stack);
 		} elseif (in_array($operator, $time, true)) {
 			// cacti_log("NOTE: Time '$operator'", false, "THOLD");
-			thold_expression_time_rpn($operator, $stack);
+			thold_expression_time_rpn($operator, $stack, $rrd_time_reindexed[$thold['local_data_id']] ?? null);
 		} elseif (in_array($operator, $spectypes, true)) {
 			// cacti_log("NOTE: SpecialTypes '$operator'", false, "THOLD");
 			thold_expression_specialtype_rpn($operator, $stack, $thold['local_data_id'], $currentval);
