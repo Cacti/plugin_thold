@@ -767,26 +767,6 @@ msgstr "(manampy)"
 msgid "Threshold Logs"
 msgstr "Rakitry ny Fetra"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Fetra - Tsy fahombiazana"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Fetra - Ara-dalàna"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Fetra - Miverina amin'ny laoniny"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Fetra vao haingana"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Tsy fahombiazan'ny Fitaovana vao haingana"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Modely Fetra"
@@ -3768,3 +3748,18 @@ msgstr "FANAMARIHANA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "HADISOANA:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Fetra - Tsy fahombiazana"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Fetra - Ara-dalàna"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Fetra - Miverina amin'ny laoniny"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Fetra vao haingana"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Tsy fahombiazan'ny Fitaovana vao haingana"
