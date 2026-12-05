@@ -232,4 +232,30 @@ final class ThresholdBaselineCharacterizationTest extends TestCase {
 		$this->assertEqualsWithDelta(143, (float) $outcome->thold['thold_hi'], 0.0001);
 		$this->assertSame(STAT_HI, $outcome->thold['bl_alert']);
 	}
+
+	/**
+	 * Without a CF average (no CF chosen, or none the RRD holds) type 5 keeps
+	 * banding the plain average, as it did before #960, instead of a band of 0.
+	 *
+	 * @return void
+	 */
+	public function testPercentageDeviationOfCfAverageWithoutACfAverageBandsThePlainAverage(): void {
+		$outcome = ThresholdScenario::threshold([
+			'thold_type'        => 1,
+			'bl_type'           => 5,
+			'bl_cf'             => '',
+			'bl_pct_up'         => 10,
+			'bl_pct_down'       => 10,
+			'bl_ref_time_range' => 3600,
+			'bl_fail_trigger'   => 1,
+			'lastread'          => 105,
+		])
+			->alertRecipient('ops@example.org')
+			->referenceStatistics(100, 130, 100, 100)
+			->poll();
+
+		$this->assertEqualsWithDelta(90, (float) $outcome->thold['thold_low'], 0.0001);
+		$this->assertEqualsWithDelta(110, (float) $outcome->thold['thold_hi'], 0.0001);
+		$this->assertSame(STAT_NORMAL, $outcome->thold['bl_alert']);
+	}
 }
