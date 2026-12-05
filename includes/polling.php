@@ -901,7 +901,7 @@ function thold_update_host_status() {
 				$command = read_config_option('thold_device_command');
 
 				if ($command != '') {
-					thold_putenv('THOLD_SUBJECT=' . $subject);
+					thold_putenv('THOLD_SUBJECT=' . $subject, true);
 					thold_putenv('THOLD_HOSTNAME=' . $host['hostname']);
 					thold_putenv('THOLD_HOST_ID=' . $host['id']);
 					thold_putenv('THOLD_DESCRIPTION=' . $host['description']);
