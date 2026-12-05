@@ -352,6 +352,13 @@ function thold_wizard() {
 			$data_template_rrd_id = '';
 		}
 
+		// A chosen device the user may not view is treated as no device chosen, so nothing is read for it
+		if (!empty($host_id) && !is_device_allowed($host_id)) {
+			thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			$host_id = '';
+		}
+
 		$templates = db_fetch_assoc('SELECT id, name
 			FROM thold_template
 			WHERE thold_enabled="on"

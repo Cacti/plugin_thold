@@ -18,7 +18,8 @@
  * The threshold creation wizard applies the per-graph permission check that
  * the create step applies before it reads a graph or its data sources, both
  * when it is opened for one graph and when a graph is chosen in its
- * non-templated path.
+ * non-templated path. It applies Cacti's device permission check before it
+ * reads anything for a chosen device.
  */
 
 // Cacti core page and form helpers the wizard draws with; the unit bootstrap has no stand-in for them.
@@ -45,6 +46,47 @@ if (!function_exists('get_allowed_devices')) {
 		CactiStubs::record('get_allowed_devices', (string) $sql_where);
 
 		return CactiStubs::nextReturn('get_allowed_devices', []);
+	}
+}
+
+if (!function_exists('is_device_allowed')) {
+	function is_device_allowed($device_id, $user_id = 0) {
+		CactiStubs::record('is_device_allowed', (string) $device_id);
+
+		return CactiStubs::nextReturn('is_device_allowed', true);
+	}
+}
+
+// Cacti core helpers the wizard's graph creation step draws with.
+if (!function_exists('html_graph_custom_data')) {
+	function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $form_type, $form_id1, $form_array2) {
+		CactiStubs::record('html_graph_custom_data', '', [$host_id, $host_template_id]);
+
+		return [];
+	}
+}
+
+if (!function_exists('encode_data_query_index')) {
+	function encode_data_query_index($index) {
+		return md5($index);
+	}
+}
+
+if (!function_exists('form_hidden_box')) {
+	function form_hidden_box($form_name, $form_previous_value, $form_default_value, $in_form = false) {
+		CactiStubs::record('form_hidden_box', $form_name, [$form_previous_value]);
+	}
+}
+
+if (!function_exists('form_save_button')) {
+	function form_save_button($cancel_url, $force_type = '', $key_field = 'id', $ajax = true) {
+		CactiStubs::record('form_save_button');
+	}
+}
+
+if (!function_exists('load_current_session_value')) {
+	function load_current_session_value($request_var_name, $session_var_name, $default_value) {
+		CactiStubs::record('load_current_session_value', $request_var_name);
 	}
 }
 
@@ -144,6 +186,54 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 	 */
 	private function messages() {
 		return array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0);
+	}
+
+	/**
+	 * Every read the wizard made that was keyed on the given device id, by
+	 * query parameter or by an id written into the SQL.
+	 *
+	 * @param int $device_id
+	 *
+	 * @return array<int, string>
+	 */
+	private function readsForDevice($device_id) {
+		$reads = [];
+
+		foreach (CactiStubs::$calls as $call) {
+			if (strpos($call['fn'], 'db_fetch_') === 0 && in_array((string) $device_id, array_map('strval', $call['params']), true)) {
+				$reads[] = $call['fn'] . ': ' . preg_replace('/\s+/', ' ', $call['sql']);
+			}
+
+			if (preg_match('/host_id\s*=\s*' . $device_id . '\b/', $call['sql'])) {
+				$reads[] = $call['fn'] . ': ' . preg_replace('/\s+/', ' ', $call['sql']);
+			}
+		}
+
+		return $reads;
+	}
+
+	/**
+	 * Program device 3, the data query rows the wizard lists for it, its
+	 * device template and its description.
+	 *
+	 * @return void
+	 */
+	private function deviceThree() {
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT sort_field', 'ifName');
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM host_snmp_cache', [['id' => '1', 'name' => 'eth0']]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT host_template_id FROM host WHERE', 6);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT description FROM host WHERE', 'core-router');
+	}
+
+	/**
+	 * The fields of the last form the wizard drew.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function lastFormFields() {
+		$calls = CactiStubs::callsTo('draw_edit_form');
+
+		return $calls[count($calls) - 1]['params'];
 	}
 
 	/**
@@ -258,6 +348,120 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 
 		$this->assertSame([41 => 'traffic_in'], $fields['data_template_rrd_id']['array']);
 		$this->assertStringContainsString('local_graph_id=9', $output);
+		$this->assertNotContains('Permission Denied', $this->messages());
+	}
+
+	/**
+	 * Choosing a device the user may not view in the templated path for a
+	 * data query lists none of its data query rows and does not read its
+	 * device template.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedDataQueryPathReadsNothingForAForbiddenDevice(): void {
+		CactiStubs::willAlwaysReturn('is_device_allowed', false);
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7', 'my_host_id' => '3', 'data_query_id' => '4', 'snmp_index' => '1'];
+		$this->deviceThree();
+
+		$this->drawWizard();
+
+		$this->assertSame([], $this->readsForDevice(3));
+		$this->assertArrayNotHasKey('snmp_index', $this->lastFormFields());
+		$this->assertSame([], CactiStubs::callsTo('html_graph_custom_data'));
+		$this->assertSame(['Permission Denied'], $this->messages());
+	}
+
+	/**
+	 * Choosing a device the user may view in the templated path for a data
+	 * query lists its data query rows and reads its device template.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedDataQueryPathProceedsForAPermittedDevice(): void {
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7', 'my_host_id' => '3', 'data_query_id' => '4', 'snmp_index' => '1'];
+		$this->deviceThree();
+
+		$this->drawWizard();
+
+		$this->assertSame(['3'], array_column(CactiStubs::callsTo('is_device_allowed'), 'sql'));
+		$this->assertSame(['noneselected' => 'Select an Available Item', '1' => 'eth0'], $this->lastFormFields()['snmp_index']['array']);
+		$this->assertSame([['3', 6]], array_column(CactiStubs::callsTo('html_graph_custom_data'), 'params'));
+		$this->assertNotContains('Permission Denied', $this->messages());
+	}
+
+	/**
+	 * Choosing a device the user may not view in the templated path for a
+	 * graph template does not read its device template.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedGraphTemplatePathReadsNothingForAForbiddenDevice(): void {
+		CactiStubs::willAlwaysReturn('is_device_allowed', false);
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7', 'my_host_id' => '3', 'data_query_id' => '0'];
+		$this->deviceThree();
+
+		$this->drawWizard();
+
+		$this->assertSame([], $this->readsForDevice(3));
+		$this->assertSame([], CactiStubs::callsTo('html_graph_custom_data'));
+		$this->assertSame(['Permission Denied'], $this->messages());
+	}
+
+	/**
+	 * Choosing a device the user may view in the templated path for a graph
+	 * template reads its device template for the graph to be created.
+	 *
+	 * @return void
+	 */
+	public function testTemplatedGraphTemplatePathProceedsForAPermittedDevice(): void {
+		CactiStubs::$requestVars = ['type_id' => 'template', 'thold_template_id' => '5', 'graph_template_id' => '7', 'my_host_id' => '3', 'data_query_id' => '0'];
+		$this->deviceThree();
+
+		$this->drawWizard();
+
+		$this->assertSame([['3', 6]], array_column(CactiStubs::callsTo('html_graph_custom_data'), 'params'));
+		$this->assertNotContains('Permission Denied', $this->messages());
+	}
+
+	/**
+	 * Choosing a device the user may not view in the non-templated path does
+	 * not read its description or list its graphs.
+	 *
+	 * @return void
+	 */
+	public function testNonTemplatedPathReadsNothingForAForbiddenDevice(): void {
+		CactiStubs::willAlwaysReturn('is_device_allowed', false);
+		CactiStubs::$requestVars = ['type_id' => 'thold', 'graph_template_id' => '7', 'my_host_id' => '3'];
+		$this->deviceThree();
+
+		$this->drawWizard();
+
+		$fields = $this->lastFormFields();
+
+		$this->assertSame([], $this->readsForDevice(3));
+		$this->assertSame('', $fields['my_host_id']['id']);
+		$this->assertArrayNotHasKey('local_graph_id', $fields);
+		$this->assertSame(['Permission Denied'], $this->messages());
+	}
+
+	/**
+	 * Choosing a device the user may view in the non-templated path shows its
+	 * description and lists its graphs.
+	 *
+	 * @return void
+	 */
+	public function testNonTemplatedPathProceedsForAPermittedDevice(): void {
+		CactiStubs::$requestVars = ['type_id' => 'thold', 'graph_template_id' => '7', 'my_host_id' => '3'];
+		$this->deviceThree();
+
+		$this->drawWizard();
+
+		$fields = $this->lastFormFields();
+
+		$this->assertSame('3', $fields['my_host_id']['id']);
+		$this->assertSame('core-router', $fields['my_host_id']['value']);
+		$this->assertArrayHasKey('local_graph_id', $fields);
+		$this->assertSame(['gl.host_id=3'], array_column(CactiStubs::callsTo('get_allowed_graphs'), 'sql'));
 		$this->assertNotContains('Permission Denied', $this->messages());
 	}
 }
