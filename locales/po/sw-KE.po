@@ -767,26 +767,6 @@ msgstr "(ongeza)"
 msgid "Threshold Logs"
 msgstr "Kumbukumbu za Kizingiti"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Vizingiti - Hitilafu"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Vizingiti - Kawaida"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Vizingiti - Vinarejea"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Vizingiti vya Hivi Karibuni"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Hitilafu za Hivi Karibuni za Kifaa"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Violezo vya Vizingiti"
@@ -3768,3 +3748,18 @@ msgstr "KUMBUKA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "HITILAFU:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Vizingiti - Hitilafu"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Vizingiti - Kawaida"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Vizingiti - Vinarejea"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Vizingiti vya Hivi Karibuni"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Hitilafu za Hivi Karibuni za Kifaa"
