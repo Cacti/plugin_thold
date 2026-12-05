@@ -51,11 +51,6 @@ function thold_draw_navigation_text($nav) {
 	thold_navigation_add($nav, 'thold.php', 'index.php:', '2', ['autocreate' => __('Thresholds', 'thold')]);
 	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['' => __('Thresholds', 'thold'), 'thold' => __('Thresholds', 'thold')]);
 	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['log' => __('Threshold Logs', 'thold'), 'hoststat' => __('Device Status', 'thold')]);
-	thold_navigation_add($nav, 'thold_view_failures.php', 'index.php:', '1', ['' => __('Thresholds - Failures', 'thold')]);
-	thold_navigation_add($nav, 'thold_view_normal.php', 'index.php:', '1', ['' => __('Thresholds - Normal', 'thold')]);
-	thold_navigation_add($nav, 'thold_view_recover.php', 'index.php:', '1', ['' => __('Thresholds - Recovering', 'thold')]);
-	thold_navigation_add($nav, 'thold_view_recent.php', 'index.php:', '1', ['' => __('Recent Thresholds', 'thold')]);
-	thold_navigation_add($nav, 'thold_view_host.php', 'index.php:', '1', ['' => __('Recent Device Failures', 'thold')]);
 	thold_navigation_add($nav, 'thold_templates.php', 'index.php:', '1', [
 		''        => __('Threshold Templates', 'thold'),
 		'edit'    => __('Threshold Templates', 'thold'),

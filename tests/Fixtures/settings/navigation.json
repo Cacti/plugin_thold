@@ -59,36 +59,6 @@
         "url": "thold_graph.php",
         "level": "0"
     },
-    "thold_view_failures.php:": {
-        "title": "Thresholds - Failures",
-        "mapping": "index.php:",
-        "url": "thold_view_failures.php",
-        "level": "1"
-    },
-    "thold_view_normal.php:": {
-        "title": "Thresholds - Normal",
-        "mapping": "index.php:",
-        "url": "thold_view_normal.php",
-        "level": "1"
-    },
-    "thold_view_recover.php:": {
-        "title": "Thresholds - Recovering",
-        "mapping": "index.php:",
-        "url": "thold_view_recover.php",
-        "level": "1"
-    },
-    "thold_view_recent.php:": {
-        "title": "Recent Thresholds",
-        "mapping": "index.php:",
-        "url": "thold_view_recent.php",
-        "level": "1"
-    },
-    "thold_view_host.php:": {
-        "title": "Recent Device Failures",
-        "mapping": "index.php:",
-        "url": "thold_view_host.php",
-        "level": "1"
-    },
     "thold_templates.php:": {
         "title": "Threshold Templates",
         "mapping": "index.php:",
