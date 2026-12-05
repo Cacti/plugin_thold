@@ -331,8 +331,6 @@ describe('Feature: numbers are written with units for people to read', function 
 	]);
 
 	test('a binary-base value below the first prefix carries no stray i', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/947 includes/display.php:690 a binary-base value below the first prefix is labelled with a bare "i" (900.00i)');
-
 		// Given a binary base and a value with no prefix letter to attach an i to
 		// When it is formatted with units
 		$text = thold_format_number(900, 2, 1024, true, true);

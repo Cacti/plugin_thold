@@ -4,6 +4,20 @@ Documentation update (unreleased): Refresh README release/source compatibility,
 installation guidance and source-checked behavior.
 
 --- develop ---
+* issue#967: The threshold creation wizard checks that the user may view the chosen device before it reads the device's data query rows, template, description or graphs, and its templated device list offers only devices the user may view
+* issue#966: Baseline types 5 and 7 band the plain average when there is no average for the chosen consolidation function, instead of 0
+* issue#960: Baseline type 5 (% Deviation Avg of CF) now applies the percentage deviation to the average of the chosen consolidation function instead of the plain average
+* issue#959: The threshold creation wizard checks that the user may view a graph before it reads the graph or its data sources
+* issue#958: Remove breadcrumbs for five threshold view pages that no longer ship
+* issue#957: RPN AND and OR no longer count an unknown operand as true
+* issue#956: Make RPN MIN, MAX, ATAN2, ADDNAN, AVG, TIME, LTIME and IF match rrdtool for unknowns, infinities and argument order
+* issue#955: Use the notification list's format file for device down and up notifications; the lookup read a table that does not exist and was never called
+* issue#954: Reset the queued Device Down Command environment for each device, so a queued command carries only its own device's THOLD_* values
+* issue#947: Correct the 40 minute, 2 polling and 48 polling labels, and drop the bare "i" after an unscaled base 1024 value
+* issue#946: Fill <THRESHOLDVALUE> in restoral subjects, keep the object id of queued mail, spell the queue placeholder name correctly, send bcc on separately sent mail, and report the alert limits in Time Based SNMP traps
+* issue#945: Log suspend and resume of acknowledgment, summarise a notified restoral as a restoral, report an error when a threshold save fails, and apply a template-linked save to the threshold being edited
+* issue#944: Send the warning recipients the alert or restoral text when the alert list is empty, log a Time Based alert easing to warning like Hi / Low, and send a Time Based alert restoral to the alert recipients
+* issue#934: Give five required text columns the empty default an upgrade already sets, so a fresh install and an upgraded install have the same schema
 * issue#972: Declare PHP 8.1 as the minimum (`php = 8.1` in `INFO`, README requirements). The native types added in the PHP 8.1 type clean-up do not parse on PHP 7.4, which Cacti 1.2.29 - 1.2.31 still accept, and `setup.php` loads on every page, so such a site showed a blank page. `plugin_thold_install()`, `plugin_thold_check_config()` and `thold_check_dependencies()` now refuse on an older PHP that can still read the file (PHP 8.0) and log why; on PHP 7.4 nothing in the plugin can run, so upgrade PHP first
 * issue#972: Accept a non-array payload in the chained hook callbacks `thold_draw_navigation_text()`, `thold_device_action_array()`, `thold_data_source_action_array()`, `thold_graphs_action_array()`, `thold_clog_regex_array()`, `thold_data_sources_table()`, `thold_rrd_graph_graph_options()`, `thold_api_device_save()`, `thold_user_admin_setup_sql_save()` and `thold_data_source_remove()`. Cacti hands each plugin the previous plugin's return value, so a plugin earlier in the chain that returned nothing made these throw a TypeError (a blank page for the navigation hook). The list-building hooks now start from an empty array and the others return the value unchanged
 * dev: Clear the PHPStan level 6 findings in the plugin's production code and declare native parameter and return types on every function, closure and arrow function (PHP 8.1 types). `notify_lists.php`'s `hosts()`, `tholds()` and `templates()` are now `thold_notify_list_hosts()`, `thold_notify_list_tholds()` and `thold_notify_list_templates()`, and `thold_daemon.php`'s `thold_daemon_debug()` is `thold_daemon_parent_debug()`, so they no longer collide with Cacti core or the other thold scripts. The CI PHPStan step now excludes only the plugin's tests

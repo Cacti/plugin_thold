@@ -294,8 +294,6 @@ describe('Feature: the subject follows the threshold display settings', function
 	]);
 
 	test('a reading below the first unit step is shown without a unit prefix or binary suffix', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/947 includes/display.php:690 thold_format_number() appends the binary "i" suffix to a value that was never scaled, so a base 1024 subject reads "with 95.00i"');
-
 		// Given a binary-scaled threshold that shows units and a reading of 95
 		// When the alert subject is composed
 		$text = bdd_subject_compose('ALERT', false, 95, false, true, ['thold_hi' => 2048, 'show_units' => 'on'], ['base' => 1024]);
@@ -393,8 +391,6 @@ describe('Feature: a threshold can carry its own subject text', function () {
 	]);
 
 	test('the restoral subject fills the limit tag the settings page documents', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/946 includes/notify.php:259 the restoral branch substitutes <THOLDVALUE> while the settings page (thold.php:2091) documents <THRESHOLDVALUE>, so the documented tag is left in the subject');
-
 		// Given the settings page lists <THRESHOLDVALUE> as a restoral subject tag
 		// When a restoral subject uses it
 		$text = bdd_subject_custom('NORMAL', ['email_subject_restoral' => 'back to normal, limit <THRESHOLDVALUE>'], ['lastread' => 50, 'up' => false]);
