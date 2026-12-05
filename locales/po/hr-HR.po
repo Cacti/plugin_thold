@@ -766,26 +766,6 @@ msgstr "(dodaj)"
 msgid "Threshold Logs"
 msgstr "Zapisnici pragova"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Pragovi - Kvarovi"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Pragovi - Normalno"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Pragovi - Oporavak"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Nedavni pragovi"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Nedavni kvarovi uređaja"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Predlošci pragova"
@@ -3769,3 +3749,18 @@ msgstr "NAPOMENA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "POGREŠKA:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Pragovi - Kvarovi"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Pragovi - Normalno"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Pragovi - Oporavak"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Nedavni pragovi"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Nedavni kvarovi uređaja"
