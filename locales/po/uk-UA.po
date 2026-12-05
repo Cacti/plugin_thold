@@ -768,26 +768,6 @@ msgstr "(додати)"
 msgid "Threshold Logs"
 msgstr "Журнали порогових значень"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Порогові значення - несправності"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Порогові значення - в нормі"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Порогові значення - відновлення"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Нещодавні порогові значення"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Нещодавні збої пристрою"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Шаблони порогових значень"
@@ -3771,6 +3751,21 @@ msgstr "ПРИМІТКА:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "Помилка:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Порогові значення - несправності"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Порогові значення - в нормі"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Порогові значення - відновлення"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Нещодавні порогові значення"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Нещодавні збої пристрою"
 
 #~ msgid "Off"
 #~ msgstr "Вимкнуто"
