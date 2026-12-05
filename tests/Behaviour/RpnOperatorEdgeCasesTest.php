@@ -139,7 +139,6 @@ describe('Feature: an operator that has nothing sound to work on makes the readi
 describe('Feature: limits and infinity follow rrdtool', function () {
 	test('MIN and MAX compare a finite number with an infinity numerically', function () {
 		// Given the smaller of infinity and 3, and the larger of negative infinity and 3
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/956 includes/expression.php:404 MIN/MAX return the infinity instead of the finite operand (INF,3,MIN is INF, rrdtool gives 3)');
 
 		// When they are evaluated
 		$min = bdd_rpnedge_eval('INF,3,MIN');
@@ -152,7 +151,6 @@ describe('Feature: limits and infinity follow rrdtool', function () {
 
 	test('ATAN2 takes y then x, so 1 over 0 is a quarter turn', function () {
 		// Given y = 1 pushed first and x = 0 second
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/956 includes/expression.php:238 ATAN2 pops x then y but calls atan2(x, y), so the arguments are swapped (1,0,ATAN2 is 0, rrdtool gives pi/2)');
 
 		// When ATAN2 is evaluated
 		$result = bdd_rpnedge_eval('1,0,ATAN2');
@@ -163,7 +161,6 @@ describe('Feature: limits and infinity follow rrdtool', function () {
 
 	test('ADDNAN of two unknowns is unknown, not zero', function () {
 		// Given two unknown values added with ADDNAN
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/956 includes/expression.php:248 ADDNAN turns two unknowns into 0, a real zero reading, where rrdtool leaves UNKN');
 
 		// When it is evaluated
 		$result = bdd_rpnedge_eval('UNKN,UNKN,ADDNAN');
@@ -174,7 +171,6 @@ describe('Feature: limits and infinity follow rrdtool', function () {
 
 	test('AVG over no values is unknown', function () {
 		// Given a mean over a span of zero values
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/956 includes/expression.php:555 AVG with a count of 0 pushes nothing (rrdtool pushes UNKN), so 0,AVG is the unbalanced-stack error and 5,0,AVG leaves 5 as the result');
 
 		// When it is evaluated
 		$result = bdd_rpnedge_eval('0,AVG');
@@ -185,7 +181,6 @@ describe('Feature: limits and infinity follow rrdtool', function () {
 
 	test('IF with an unknown condition takes its else branch', function () {
 		// Given an unknown condition choosing between 10 and 20
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/956 includes/expression.php:316 IF tests the condition with == 0, and the unknown symbol U is not equal to 0 on PHP 8, so an unknown condition takes the then branch (rrdtool treats an unknown condition as false)');
 
 		// When it is evaluated
 		$result = bdd_rpnedge_eval('UNKN,10,20,IF');
@@ -215,7 +210,6 @@ describe('Feature: an unknown stays unknown, and thold reads the operators rrdto
 
 	test('AND and OR treat an unknown operand as false, as the comparisons do', function () {
 		// Given an unknown combined with a true value by AND, and with a false value by OR
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/957 includes/expression.php:297 AND/OR compare the string U with 0 and read an unknown as true (UNKN,1,AND is 1), unlike thold comparisons and UN which treat U as unknown');
 
 		// When they are evaluated
 		$and = bdd_rpnedge_eval('UNKN,1,AND');
@@ -230,7 +224,6 @@ describe('Feature: an unknown stays unknown, and thold reads the operators rrdto
 describe('Feature: the time operators', function () {
 	test('TIME pushes the time of the sample being judged', function () {
 		// Given a sample taken at 1700000300 compared with TIME
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/956 includes/expression.php:529 TIME is accepted but pushes nothing, so the stack is unbalanced or the previous operand becomes the result');
 
 		// When it is evaluated
 		$result = bdd_rpnedge_eval('1700000300,TIME,EQ');
