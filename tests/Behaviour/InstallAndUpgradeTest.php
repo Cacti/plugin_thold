@@ -469,6 +469,29 @@ describe('Feature: the tables the plugin creates', function () {
 		expect($registered['host_edit_bottom'])->toBe([['thold_host_edit_bottom', 'setup.php']])
 			->and($registered['device_top'])->toBe([['thold_device_top', 'setup.php']]);
 	});
+
+	test('a fresh install gives every required text column of a thold table the default an upgrade gives it', function () {
+		// Given the plugin builds its schema as a fresh install does
+		thold_setup_database();
+
+		// When the required text columns of the tables an upgrade rewrites are read
+		$missing = [];
+
+		foreach ($GLOBALS['bdd_install_schema'] as $call) {
+			if ($call[0] !== 'api_plugin_db_table_create' || strpos($call[2], 'thold') === false) {
+				continue;
+			}
+
+			foreach (bdd_install_columns($call[2]) as $name => $column) {
+				if (stripos($column['type'], 'char') !== false && ($column['NULL'] ?? true) === false && !array_key_exists('default', $column)) {
+					$missing[] = $call[2] . '.' . $name;
+				}
+			}
+		}
+
+		// Then none is left without the empty default thold_upgrade_database() sets (#934)
+		expect($missing)->toBe([]);
+	});
 });
 
 describe('Feature: an install is checked against the upgrade baseline', function () {

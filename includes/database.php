@@ -758,7 +758,7 @@ function thold_setup_database() {
 
 	$data              = [];
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(11)', 'NULL' => false, 'auto_increment' => true];
-	$data['columns'][] = ['name' => 'hash', 'type' => 'varchar(32)', 'NULL' => false];
+	$data['columns'][] = ['name' => 'hash', 'type' => 'varchar(32)', 'NULL' => false, 'default' => ''];
 	$data['columns'][] = ['name' => 'name', 'type' => 'varchar(100)', 'NULL' => false, 'default' => ''];
 	$data['columns'][] = ['name' => 'suggested_name', 'type' => 'varchar(255)', 'NULL' => false, 'default' => ''];
 	$data['columns'][] = ['name' => 'data_template_id', 'type' => 'int(11)', 'NULL' => false, 'default' => '0'];
@@ -845,7 +845,7 @@ function thold_setup_database() {
 	$data                  = [];
 	$data['columns'][]     = ['name' => 'id', 'type' => 'int(12)', 'NULL' => false, 'auto_increment' => true];
 	$data['columns'][]     = ['name' => 'user_id', 'type' => 'int(12)', 'NULL' => false];
-	$data['columns'][]     = ['name' => 'type', 'type' => 'varchar(32)', 'NULL' => false];
+	$data['columns'][]     = ['name' => 'type', 'type' => 'varchar(32)', 'NULL' => false, 'default' => ''];
 	$data['columns'][]     = ['name' => 'data', 'type' => 'text', 'NULL' => false];
 	$data['primary']       = 'id';
 	$data['keys'][]        = ['name' => 'type', 'columns' => 'type'];
@@ -880,11 +880,11 @@ function thold_setup_database() {
 	$data['columns'][] = ['name' => 'host_id', 'type' => 'int(10)', 'NULL' => false];
 	$data['columns'][] = ['name' => 'local_graph_id', 'type' => 'int(10)', 'NULL' => false];
 	$data['columns'][] = ['name' => 'threshold_id', 'type' => 'int(10)', 'NULL' => false];
-	$data['columns'][] = ['name' => 'threshold_value', 'type' => 'varchar(64)', 'NULL' => false];
+	$data['columns'][] = ['name' => 'threshold_value', 'type' => 'varchar(64)', 'NULL' => false, 'default' => ''];
 	$data['columns'][] = ['name' => 'current', 'type' => 'varchar(64)', 'NULL' => false, 'default' => ''];
 	$data['columns'][] = ['name' => 'status', 'type' => 'int(5)', 'NULL' => false];
 	$data['columns'][] = ['name' => 'type', 'type' => 'int(5)', 'NULL' => false];
-	$data['columns'][] = ['name' => 'description', 'type' => 'varchar(255)', 'NULL' => false];
+	$data['columns'][] = ['name' => 'description', 'type' => 'varchar(255)', 'NULL' => false, 'default' => ''];
 
 	$data['primary']   = 'id';
 	$data['keys'][]    = ['name' => 'time', 'columns' => 'time'];
@@ -933,7 +933,7 @@ function thold_setup_database() {
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(11)', 'NULL' => false];
 	$data['columns'][] = ['name' => 'poller_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '1'];
 	$data['columns'][] = ['name' => 'thread_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];
-	$data['columns'][] = ['name' => 'rrd_reindexed', 'type' => 'varchar(600)', 'NULL' => false];
+	$data['columns'][] = ['name' => 'rrd_reindexed', 'type' => 'varchar(600)', 'NULL' => false, 'default' => ''];
 	$data['columns'][] = ['name' => 'rrd_time_reindexed', 'type' => 'int(10)', 'unsigned' => true, 'NULL' => false];
 	$data['columns'][] = ['name' => 'time', 'type' => 'timestamp', 'default' => 'CURRENT_TIMESTAMP', 'NULL' => false];
 
