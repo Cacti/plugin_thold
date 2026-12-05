@@ -767,26 +767,6 @@ msgstr "(pievienot)"
 msgid "Threshold Logs"
 msgstr "Sliekšņu žurnāli"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Sliekšņi - Kļūmes"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Sliekšņi - Normāli"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Sliekšņi - Atgūstas"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Nesenie sliekšņi"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Nesenās ierīču kļūmes"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Sliekšņu veidnes"
@@ -3770,3 +3750,18 @@ msgstr "PIEZĪME:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "KĻŪDA:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Sliekšņi - Kļūmes"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Sliekšņi - Normāli"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Sliekšņi - Atgūstas"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Nesenie sliekšņi"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Nesenās ierīču kļūmes"
