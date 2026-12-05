@@ -768,26 +768,6 @@ msgstr "(adicionar)"
 msgid "Threshold Logs"
 msgstr "Limiares"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Limiares - Falhas"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Limiares - Normal"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Limiares - Recuperação"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Limiares Recentes"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Falhas recentes no dispositivo"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Modelos de limiar"
@@ -3769,6 +3749,21 @@ msgstr "NOTA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ERRO:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Limiares - Falhas"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Limiares - Normal"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Limiares - Recuperação"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Limiares Recentes"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Falhas recentes no dispositivo"
 
 #~ msgid "Off"
 #~ msgstr "Desligado"
