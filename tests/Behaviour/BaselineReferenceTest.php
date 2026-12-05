@@ -199,7 +199,6 @@ describe('Feature: a baseline over a floating average of a consolidation functio
 
 	test('percentage deviation from the average of the chosen consolidation function is applied to that average', function () {
 		// Given the plain average of 100 and an average of the MAX archive of 130 over the period
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/960 includes/baseline.php:302 baseline type 5 (% Deviation Avg of CF) takes its limits from the plain average, so the chosen consolidation function is ignored');
 		bdd_blref_rrd([100, 120, 80, 110, 130]);
 		$thold = bdd_blref_threshold(['bl_type' => 5, 'bl_cf' => 'MAX']);
 

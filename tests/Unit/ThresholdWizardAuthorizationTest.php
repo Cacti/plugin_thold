@@ -57,10 +57,11 @@ if (!function_exists('is_device_allowed')) {
 	}
 }
 
-// Cacti core helpers the wizard's graph creation step draws with.
+// Cacti core helpers the wizard's graph creation step draws with. These match the stand-ins in
+// tests/Behaviour/GraphWizardTest.php, so whichever file loads first serves both.
 if (!function_exists('html_graph_custom_data')) {
 	function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $form_type, $form_id1, $form_array2) {
-		CactiStubs::record('html_graph_custom_data', '', [$host_id, $host_template_id]);
+		CactiStubs::record('html_graph_custom_data', (string) $form_type, [$host_id, $host_template_id, $form_id1, $form_array2]);
 
 		return [];
 	}
@@ -68,7 +69,7 @@ if (!function_exists('html_graph_custom_data')) {
 
 if (!function_exists('encode_data_query_index')) {
 	function encode_data_query_index($index) {
-		return md5($index);
+		return 'enc-' . $index;
 	}
 }
 
@@ -80,7 +81,7 @@ if (!function_exists('form_hidden_box')) {
 
 if (!function_exists('form_save_button')) {
 	function form_save_button($cancel_url, $force_type = '', $key_field = 'id', $ajax = true) {
-		CactiStubs::record('form_save_button');
+		CactiStubs::record('form_save_button', (string) $cancel_url);
 	}
 }
 
@@ -238,6 +239,17 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 	}
 
 	/**
+	 * The device and device template each graph creation form was drawn for.
+	 *
+	 * @return array<int, array<int, mixed>>
+	 */
+	private function customDataDevices() {
+		return array_map(static function ($call) {
+			return array_slice($call['params'], 0, 2);
+		}, CactiStubs::callsTo('html_graph_custom_data'));
+	}
+
+	/**
 	 * Program graph 9 on device 3, with one data source, as the wizard reads it.
 	 *
 	 * @return void
@@ -386,7 +398,7 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 
 		$this->assertSame(['3'], array_column(CactiStubs::callsTo('is_device_allowed'), 'sql'));
 		$this->assertSame(['noneselected' => 'Select an Available Item', '1' => 'eth0'], $this->lastFormFields()['snmp_index']['array']);
-		$this->assertSame([['3', 6]], array_column(CactiStubs::callsTo('html_graph_custom_data'), 'params'));
+		$this->assertSame([['3', 6]], $this->customDataDevices());
 		$this->assertNotContains('Permission Denied', $this->messages());
 	}
 
@@ -420,7 +432,7 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 
 		$this->drawWizard();
 
-		$this->assertSame([['3', 6]], array_column(CactiStubs::callsTo('html_graph_custom_data'), 'params'));
+		$this->assertSame([['3', 6]], $this->customDataDevices());
 		$this->assertNotContains('Permission Denied', $this->messages());
 	}
 
