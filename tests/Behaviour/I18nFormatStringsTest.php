@@ -278,8 +278,6 @@ describe('Feature: a duration label states the time its code stands for', functi
 	]);
 
 	test('no label on a five minute step names a span other than its code', function ($type) {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/947 includes/arrays.php:386,407,428 the 45 minute label sits on code 8, which is 40 minutes at a five minute step');
-
 		// Given the labels for a five minute step, every code being five minutes
 		$labels = bdd_i18n_arrays(300)[$type . 'array'];
 
@@ -329,8 +327,6 @@ describe('Feature: a duration label states the time its code stands for', functi
 	]);
 
 	test('a repeat every second polling is labelled with a two', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/947 includes/arrays.php:448 the repeat label for 2 pollings is rendered with an argument of 1 ("Every 1 Pollings")');
-
 		// Given a step that counts pollings
 		// When the label for a code of 2 is read
 		$label = bdd_i18n_arrays(120)['repeatarray'][2];
@@ -340,8 +336,6 @@ describe('Feature: a duration label states the time its code stands for', functi
 	});
 
 	test('an alert after forty eight pollings is labelled with a forty eight', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/947 includes/arrays.php:475 the alert label for 48 pollings is rendered with an argument of 45 ("45 Pollings")');
-
 		// Given a step that counts pollings
 		// When the label for a code of 48 is read
 		$label = bdd_i18n_arrays(120)['alertarray'][48];
