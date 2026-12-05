@@ -768,26 +768,6 @@ msgstr "（新加）"
 msgid "Threshold Logs"
 msgstr "阈值"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "阈值 - 失败"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "阈值 - 正常"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "阈值 - 恢复"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "最近阈值"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "最近的设备故障"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "阈值模板"
@@ -3767,6 +3747,21 @@ msgstr "注意:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ERROR:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "阈值 - 失败"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "阈值 - 正常"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "阈值 - 恢复"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "最近阈值"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "最近的设备故障"
 
 #~ msgid "Off"
 #~ msgstr "关闭"
