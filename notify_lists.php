@@ -311,49 +311,41 @@ function form_actions(): void {
 						}
 
 						// set the global/list election
-						if (!db_execute_prepared('UPDATE host
+						$ok = db_execute_prepared('UPDATE host
 							SET thold_send_email = ?
 							WHERE id = ?
 							AND deleted = ""',
-							[get_request_var('notification_action'), $selected_items[$i]])) {
-							$ok = false;
-						}
+							[get_request_var('notification_action'), $selected_items[$i]]) && $ok;
 
 						if (get_request_var('notification_warning_action') > 0) {
 							// clear other settings
 							if (get_request_var('notification_warning_action') == 1) {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_data AS td
+								$ok = db_execute_prepared('UPDATE thold_data AS td
 									LEFT JOIN thold_template AS tt
 									ON td.thold_template_id = tt.id
 									SET td.notify_warning = ?
 									WHERE td.host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 
 								// clear other items
-								if (!db_execute_prepared('UPDATE thold_data AS td
+								$ok = db_execute_prepared('UPDATE thold_data AS td
 									LEFT JOIN thold_template AS tt
 									ON td.thold_template_id = tt.id
 									SET td.notify_warning_extra = \'\'
 									WHERE td.host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 							} else {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_data AS td
+								$ok = db_execute_prepared('UPDATE thold_data AS td
 									LEFT JOIN thold_template AS tt
 									ON td.thold_template_id = tt.id
 									SET td.notify_warning = ?
 									WHERE td.host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 							}
 						}
 
@@ -361,29 +353,25 @@ function form_actions(): void {
 							// clear other settings
 							if (get_request_var('notification_alert_action') == 1) {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_data AS td
+								$ok = db_execute_prepared('UPDATE thold_data AS td
 									LEFT JOIN thold_template AS tt
 									ON td.thold_template_id = tt.id
 									SET td.notify_alert = ?
 									WHERE td.host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 
 								// clear other items
-								if (!db_execute_prepared('UPDATE thold_data AS td
+								$ok = db_execute_prepared('UPDATE thold_data AS td
 									LEFT JOIN thold_template AS tt
 									ON td.thold_template_id = tt.id
 									SET td.notify_extra = \'\'
 									WHERE host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 
 								// remove legacy contacts
-								if (!db_execute_prepared('DELETE pttc
+								$ok = db_execute_prepared('DELETE pttc
 									FROM plugin_thold_threshold_contact AS pttc
 									INNER JOIN thold_data AS td
 									ON pttc.thold_id = td.id
@@ -391,20 +379,16 @@ function form_actions(): void {
 									ON td.thold_template_id = tt.id
 									WHERE td.host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 							} else {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_data AS td
+								$ok = db_execute_prepared('UPDATE thold_data AS td
 									LEFT JOIN thold_template AS tt
 									ON td.thold_template_id = tt.id
 									SET td.notify_alert = ?
 									WHERE td.host_id = ?
 									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 							}
 						}
 
@@ -424,40 +408,34 @@ function form_actions(): void {
 						}
 
 						// set the global/list election
-						if (!db_execute_prepared('UPDATE host
+						$ok = db_execute_prepared('UPDATE host
 							SET thold_send_email = ?
 							WHERE id = ?
 							AND deleted = ""',
-							[get_request_var('notification_action'), $selected_items[$i]])) {
-							$ok = false;
-						}
+							[get_request_var('notification_action'), $selected_items[$i]]) && $ok;
 
 						if (get_request_var('notification_warning_action') > 0) {
 							// set the notification list
-							if (!db_execute_prepared('UPDATE thold_data AS td
+							$ok = db_execute_prepared('UPDATE thold_data AS td
 								LEFT JOIN thold_template AS tt
 								ON td.thold_template_id = tt.id
 								SET td.notify_warning = 0
 								WHERE td.host_id = ?
 								AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)
 								AND td.notify_warning = ?',
-								[$selected_items[$i], get_request_var('id')])) {
-								$ok = false;
-							}
+								[$selected_items[$i], get_request_var('id')]) && $ok;
 						}
 
 						if (get_request_var('notification_alert_action') > 0) {
 							// set the notification list
-							if (!db_execute_prepared('UPDATE thold_data AS td
+							$ok = db_execute_prepared('UPDATE thold_data AS td
 								LEFT JOIN thold_template AS tt
 								ON td.thold_template_id = tt.id
 								SET td.notify_alert = 0
 								WHERE td.host_id = ?
 								AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)
 								AND td.notify_alert = ?',
-								[$selected_items[$i], get_request_var('id')])) {
-								$ok = false;
-							}
+								[$selected_items[$i], get_request_var('id')]) && $ok;
 						}
 
 						if (!$ok) {
@@ -503,12 +481,10 @@ function form_actions(): void {
 								}
 
 								// clear other items
-								if (!db_execute_prepared("UPDATE thold_template
+								$ok = db_execute_prepared("UPDATE thold_template
 									SET notify_warning_extra = ''
 									WHERE id = ?",
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 							} else {
 								// set the notification list
 								if (!db_execute_prepared('UPDATE thold_template
@@ -524,34 +500,26 @@ function form_actions(): void {
 							// clear other settings
 							if (get_request_var('notification_alert_action') == 1) {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_template
+								$ok = db_execute_prepared('UPDATE thold_template
 									SET notify_alert = ?
 									WHERE id = ?',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 
 								// clear other items
-								if (!db_execute_prepared("UPDATE thold_template
+								$ok = db_execute_prepared("UPDATE thold_template
 									SET notify_extra = ''
 									WHERE id = ?",
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 
-								if (!db_execute_prepared('DELETE FROM plugin_thold_template_contact
+								$ok = db_execute_prepared('DELETE FROM plugin_thold_template_contact
 									WHERE template_id = ?',
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 							} else {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_template
+								$ok = db_execute_prepared('UPDATE thold_template
 									SET notify_alert = ?
 									WHERE id = ?',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 							}
 						}
 
@@ -576,13 +544,11 @@ function form_actions(): void {
 
 						if (get_request_var('notification_alert_action') > 0) {
 							// set the notification list
-							if (!db_execute_prepared('UPDATE thold_template
+							$ok = db_execute_prepared('UPDATE thold_template
 								SET notify_alert = 0
 								WHERE id = ?
 								AND notify_alert = ?',
-								[$selected_items[$i], get_request_var('id')])) {
-								$ok = false;
-							}
+								[$selected_items[$i], get_request_var('id')]) && $ok;
 						}
 
 						$update_template[] = $selected_items[$i];
@@ -636,12 +602,10 @@ function form_actions(): void {
 								}
 
 								// clear other items
-								if (!db_execute_prepared("UPDATE thold_data
+								$ok = db_execute_prepared("UPDATE thold_data
 									SET notify_warning_extra = ''
 									WHERE id = ?",
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 							} else {
 								// set the notification list
 								if (!db_execute_prepared('UPDATE thold_data
@@ -657,34 +621,26 @@ function form_actions(): void {
 							// clear other settings
 							if (get_request_var('notification_alert_action') == 1) {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_data
+								$ok = db_execute_prepared('UPDATE thold_data
 									SET notify_alert = ?
 									WHERE id = ?',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 
 								// clear other items
-								if (!db_execute_prepared("UPDATE thold_data
+								$ok = db_execute_prepared("UPDATE thold_data
 									SET notify_extra = ''
 									WHERE id = ?",
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 
-								if (!db_execute_prepared('DELETE FROM plugin_thold_threshold_contact
+								$ok = db_execute_prepared('DELETE FROM plugin_thold_threshold_contact
 									WHERE thold_id = ?',
-									[$selected_items[$i]])) {
-									$ok = false;
-								}
+									[$selected_items[$i]]) && $ok;
 							} else {
 								// set the notification list
-								if (!db_execute_prepared('UPDATE thold_data
+								$ok = db_execute_prepared('UPDATE thold_data
 									SET notify_alert = ?
 									WHERE id = ?',
-									[get_request_var('id'), $selected_items[$i]])) {
-									$ok = false;
-								}
+									[get_request_var('id'), $selected_items[$i]]) && $ok;
 							}
 						}
 
@@ -707,13 +663,11 @@ function form_actions(): void {
 
 						if (get_request_var('notification_alert_action') > 0) {
 							// set the notification list
-							if (!db_execute_prepared('UPDATE thold_data
+							$ok = db_execute_prepared('UPDATE thold_data
 								SET notify_alert = 0
 								WHERE id = ?
 								AND notify_alert = ?',
-								[$selected_items[$i], get_request_var('id')])) {
-								$ok = false;
-							}
+								[$selected_items[$i], get_request_var('id')]) && $ok;
 						}
 
 						if (!$ok) {
