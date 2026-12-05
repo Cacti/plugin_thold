@@ -768,26 +768,6 @@ msgstr "(eklemek)"
 msgid "Threshold Logs"
 msgstr "Eşik"
 
-#: includes/settings.php
-msgid "Thresholds - Failures"
-msgstr "Eşikler - Arızalar"
-
-#: includes/settings.php
-msgid "Thresholds - Normal"
-msgstr "Eşikler - Normal"
-
-#: includes/settings.php
-msgid "Thresholds - Recovering"
-msgstr "Eşikler - Kurtarma"
-
-#: includes/settings.php
-msgid "Recent Thresholds"
-msgstr "Son Eşikler"
-
-#: includes/settings.php
-msgid "Recent Device Failures"
-msgstr "Son Aygıt Hataları"
-
 #: includes/settings.php thold_templates.php
 msgid "Threshold Templates"
 msgstr "Eşik Şablonları"
@@ -3769,6 +3749,21 @@ msgstr "NOT:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "HATA:"
+
+#~ msgid "Thresholds - Failures"
+#~ msgstr "Eşikler - Arızalar"
+
+#~ msgid "Thresholds - Normal"
+#~ msgstr "Eşikler - Normal"
+
+#~ msgid "Thresholds - Recovering"
+#~ msgstr "Eşikler - Kurtarma"
+
+#~ msgid "Recent Thresholds"
+#~ msgstr "Son Eşikler"
+
+#~ msgid "Recent Device Failures"
+#~ msgstr "Son Aygıt Hataları"
 
 #~ msgid "Off"
 #~ msgstr "Kapalı"
