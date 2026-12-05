@@ -9,7 +9,8 @@ Related: [#718](https://github.com/Cacti/plugin_thold/issues/718) (Telegram with
 [#873](https://github.com/Cacti/plugin_thold/issues/873) (maintenance windows),
 [Cacti/cacti#2840](https://github.com/Cacti/cacti/issues/2840) (more transports, Notification Lists into core),
 [Cacti/cacti#7781](https://github.com/Cacti/cacti/issues/7781) (transports as plugins over an event stream, escalation),
-[Cacti/plugin_alarmmanager](https://github.com/Cacti/plugin_alarmmanager).
+[Cacti/plugin_alarmmanager](https://github.com/Cacti/plugin_alarmmanager),
+[Cacti/plugin_credentials](https://github.com/Cacti/plugin_credentials).
 
 ---
 
@@ -44,6 +45,7 @@ What Alarm Manager does not yet have, and what this proposal is about:
 | **Who**: Notification Lists, their To/BCC, and their assignment to thresholds, templates and devices | **Thold** |
 | **What happened**: alert, warning, restoral, re-alert, rendered subject and body, graph reference | **Thold** (producer) |
 | **How**: destinations, credentials, queues, retries, rules, maintenance, acknowledgment state, **escalation** | **Alarm Manager** |
+| **Secrets**, when the Credentials plugin is installed: tokens, passwords and webhook URLs, optionally held in an external vault | **Credentials plugin** (section 7); otherwise Alarm Manager's own store |
 | **Fallback** when Alarm Manager is not installed or cannot run | Thold's existing `thold_mail()`, commands and `notification_queue`, unchanged |
 
 Email-only installs that never enable Alarm Manager see no change.
@@ -137,6 +139,8 @@ tab code lives in Alarm Manager.
 | `thold_alarm_acknowledged` | Cacti plugin hook | thold registers | Alarm Manager fires when ack/unack happens in its UI | **proposed** |
 | `thold_notify_list_lookup` | Cacti plugin hook | thold registers | Alarm Manager list editor and routing (list names, To/BCC) | **proposed** |
 | `thold_notify_dispatch()` | thold function | thold | thold evaluation and device paths | **proposed** |
+| `credentials_get()` | function in the Credentials plugin | Credentials plugin | Alarm Manager delivery worker and replication | **exists** |
+| `credentials_save()`, `credentials_types`, `credentials_in_use`, `credentials_changed` | function and hooks in the Credentials plugin | Credentials plugin | Alarm Manager | **proposed** (section 7.4) |
 
 All proposed hooks are no-ops when the other plugin is absent, so neither plugin depends on the other.
 
@@ -433,8 +437,9 @@ fire `api_plugin_hook_function('thold_alarm_acknowledged', ['resource_id' => …
 
 ## 6. Security
 
-- Credentials stay in Alarm Manager's encrypted store, are attached only immediately before sending, and
-  never appear in events, list tabs, exports or thold's `notification_queue`.
+- Credentials stay in Alarm Manager's encrypted store, or in the Credentials plugin when a destination
+  references one (section 7). Either way they are resolved only immediately before sending and never appear
+  in events, list tabs, exports or thold's `notification_queue`. Thold never handles a destination secret.
 - List targets (chat IDs, phone numbers, addresses) are not secrets but are validated per provider.
 - Webhook URLs: `https` by default, no redirects, timeouts, TLS verification (Alarm Manager already does this).
 - Text from devices and thresholds is escaped per provider: Telegram HTML subset, Slack mrkdwn, Adaptive Card
@@ -444,7 +449,134 @@ fire `api_plugin_hook_function('thold_alarm_acknowledged', ['resource_id' => …
 
 ---
 
-## 7. Compatibility and fallback
+## 7. Credentials plugin as the secret store
+
+[plugin_credentials](https://github.com/Cacti/plugin_credentials) (v1.1, no published release yet) is a
+general credential store for Cacti. When it is installed and enabled, Alarm Manager destinations should be able to
+**reference** a credential instead of holding their own copy. This changes where the encrypted secret lives,
+not how delivery works.
+
+### 7.1 What the Credentials plugin provides today
+
+| Feature | Detail |
+|---|---|
+| Storage | `credentials` table: `name`, `type`, `provider_id`, `user_id`, `enabled`, `properties` (JSON) |
+| Encryption | Secret fields are encrypted with Cacti core `cacti_encrypt_secret()`: AES-256-GCM with the per-install `secret_encryption_key` in the `settings` table (core 1.2.32+, polyfilled for 1.2.29-1.2.31) |
+| External vaults | Per credential, secrets can be **references** resolved at use time from HashiCorp Vault, OpenBao, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager or CyberArk Conjur. A provider failure fails closed (`false`) and is logged |
+| Consumer API | `credentials_get(int $id)` returns metadata and a `fields` map with secrets already decrypted or resolved, cached per request |
+| Types relevant here | `bearer_token` (token, header name), `api_key` (key, header or query, parameter name), `http_basic` and `userpass` (username, password), `oauth2_client`, `snmp_community`, `snmpv3`, `tls_client_cert` |
+| Access | Gated by Cacti's Users/Groups permission |
+| Not provided | Replication to remote collectors (no `replicate_out` hook; `remote_collect:0`), a write API for other plugins, a "where used" check, plugin-registered types, a secret-URL type, a multi-header type |
+
+### 7.2 How the stored secret changes
+
+| | Alarm Manager store (today) | Credentials plugin, local | Credentials plugin, external provider |
+|---|---|---|---|
+| Table | `plugin_alarmmanager_credentials` (one row per endpoint) | `credentials.properties` | `credentials.properties` holds a **reference** such as `alerts/slack#token` |
+| Cipher | AES-256-GCM, `am1:` prefix | AES-256-GCM (core format) | none in Cacti; the vault holds it |
+| Key | `alarmmanager_key` in `settings_user` (user 1), plugin-specific | core `secret_encryption_key` in `settings`, shared by every core and plugin secret | the provider's own credentials, encrypted with the core key |
+| Binding | Additional authenticated data `alarmmanager:credential:v1:<endpoint_id>`, so a ciphertext cannot be moved to another endpoint | none; one credential can serve many destinations | n/a |
+| Rotation | `cli/credentials.php --rotate`, backup and restore | no core tool for rotating `secret_encryption_key` | rotate in the vault; Cacti sees the new value on the next resolve |
+| Reuse | one secret per endpoint | one credential, many destinations (and other plugins) | same |
+| Remote collectors | Alarm Manager's own encrypted provisioning and replication | **not replicated** by the Credentials plugin | collector would need the plugin, provider configuration and network access to the vault |
+
+Two consequences to call out:
+
+1. **The core key reaches every collector.** Cacti's `replicate_out()` copies the `settings` table, including
+   `secret_encryption_key`, to remote pollers. Anything encrypted with the core key can be decrypted on any
+   collector that has the ciphertext. Alarm Manager's plugin key is separate, and collectors receive only
+   the credentials of the destinations they deliver.
+2. **The collector gap.** Alarm Manager delivers on the collector that owns the device, but the `credentials`
+   table never reaches collectors, so `credentials_get()` would return `false` there.
+
+### 7.3 Proposed integration (Alarm Manager changes A8)
+
+Add a credential **source** to each destination:
+
+```
+plugin_alarmmanager_endpoints
+  + credential_source ENUM('local','credentials') NOT NULL DEFAULT 'local'
+  + credential_id     INT UNSIGNED NOT NULL DEFAULT 0      -- credentials.id when source = credentials
+```
+
+- The destination editor shows **Credential: [Stored here | Use Credential: ▼]** only when the Credentials
+  plugin is enabled. The list offers only types compatible with the provider (table below).
+- Resolution happens in the delivery worker, at the same point Alarm Manager attaches secrets today
+  (`alarmmanager_provider_request()`, after preview generation). `credentials_get()` is mapped to Alarm
+  Manager's existing credential record shape, so the transports do not change:
+
+| Credentials type | Alarm Manager record | Providers |
+|---|---|---|
+| `bearer_token` | `headers[header_name] = 'Bearer ' . token`, or `provider_token` for token-in-URL providers | Slack, Telegram, PagerDuty, generic REST |
+| `http_basic`, `userpass` | `basic {username, password}` | Twilio (SID and secret), ServiceNow, REST |
+| `api_key` (header) | `headers[param_name] = key` | REST, webhook |
+| `snmp_community`, `snmpv3` | `snmp {community | auth_passphrase, priv_passphrase}` | SNMP trap |
+| `oauth2_client` | Later: Alarm Manager fetches and caches an access token | REST |
+| *(new)* `secret_url` | `teams_webhook_url`, or the full URL for Slack or Discord incoming webhooks | Teams Workflows, chat webhooks |
+| *(new)* `http_headers` | `headers{...}` (up to 32) | custom REST |
+
+- `api_key` with query placement is refused, because Alarm Manager never puts secrets in URLs except where a
+  provider requires it (Telegram bot path).
+- A credential that is disabled, deleted, or cannot be resolved makes the attempt fail as **retry** with code
+  `credential_unavailable` and raises Alarm Manager's existing admin alert. Alarm Manager never falls back
+  to an older local copy.
+
+**Collectors:** for Cacti 1.2.x, the main poller resolves `credentials_get()` while building the replication
+or provisioning bundle (`alarmmanager_replication_configuration()`). It then ships the resolved record through
+Alarm Manager's existing channel, where the collector re-encrypts it with its own `alarmmanager_key` as a
+cache. The plugin key and the per-endpoint binding therefore stay in place on collectors. Rotating a
+credential or a vault secret triggers re-replication (see `credentials_changed` below). Collectors that
+resolve directly from the vault are a later step, once the Credentials plugin supports remote collectors.
+
+### 7.4 Changes requested in the Credentials plugin
+
+| Addition | Purpose |
+|---|---|
+| Types `secret_url` and `http_headers` | Cover Teams Workflow URLs, Slack and Discord incoming webhooks, and multi-header APIs |
+| Hook `credentials_types` (filter on `credentials_types()`) | Let plugins register types without patching the Credentials plugin |
+| Function `credentials_save(array $credential): int\|false` | Programmatic create and update, so Alarm Manager can migrate secrets (7.5) without going through the UI |
+| Hook `credentials_in_use` | Consumers report references, so a credential in use cannot be deleted, disabled or retyped without a warning, and uninstall warns about dependants |
+| Hook `credentials_changed` (id, action) | Alarm Manager re-replicates affected destinations to collectors |
+| Optional: an owner or realm filter for selectable credentials | Alarm Manager administrators see only credentials they are allowed to use |
+
+### 7.5 Upgrade path for plugin_alarmmanager
+
+The Credentials plugin stays a **soft** dependency: Alarm Manager must install, upgrade and deliver without it.
+
+1. **Schema upgrade** (next schema version): add `credential_source` and `credential_id` with defaults
+   `local` and `0`. Existing destinations are unchanged and keep working.
+2. **Opt-in migration, per destination or in bulk:**
+   `cli/credentials.php --migrate-to-credentials [--endpoint=N] [--dry-run]`, plus a "Move to Credentials"
+   action on the destination page.
+   - Decrypt the `am1:` record with `alarmmanager_key`, map it to a type (7.3), and create the credential
+     with `credentials_save()`. It is named `Alarm Manager: <endpoint name>` and encrypted by the core key, or
+     stored as a reference when the operator picks a vault provider.
+   - Verify with `credentials_get()` that the round trip yields the same record, then switch the endpoint to
+     `credential_source = 'credentials'` in one transaction.
+   - Keep the old `plugin_alarmmanager_credentials` row until `--purge-local` or a successful test send, so
+     the step can be reversed.
+   - Records that cannot be mapped stay local and are reported, for example custom header sets before
+     `http_headers` exists, or Teams URLs before `secret_url` exists.
+3. **Configuration export and import:** export the reference as credential **name and type**, never the id
+   or value. Import resolves by name and leaves the destination disabled when no match exists.
+4. **Backups:** document that installations using references must back up **both** `alarmmanager_key`
+   (`settings_user`) and `secret_encryption_key` (`settings`). Alarm Manager's key rotation applies only to
+   destinations still stored locally.
+5. **Rollback:** `--migrate-to-local --endpoint=N` copies the resolved credential back into
+   `plugin_alarmmanager_credentials` and resets the source. Disabling or removing the Credentials plugin
+   surfaces `credential_unavailable` on affected destinations rather than silently dropping them.
+6. **Collectors:** no collector-side upgrade beyond the normal Alarm Manager schema step, because collectors
+   continue to receive resolved records through Alarm Manager's replication (7.3).
+
+### 7.6 Effect on thold
+
+None. Thold never stores or reads destination secrets in this design; its only credential is Cacti's SMTP
+configuration, which stays in core. Notification Lists hold only targets (addresses, chat IDs, channel IDs,
+phone numbers), and those are not secrets.
+
+---
+
+## 8. Compatibility and fallback
 
 | Situation | Result |
 |---|---|
@@ -454,10 +586,12 @@ fire `api_plugin_hook_function('thold_alarm_acknowledged', ['resource_id' => …
 | Alarm Manager fails during `publish()` | Bridge returns `legacy`; thold sends. |
 | MySQL, PHP older than 8.2, or non-Linux | Alarm Manager cannot be installed; thold behaves as today. |
 | Alarm Manager removed later | Bridge finds no plugin and returns `legacy`. Lists, To/BCC and assignments are untouched because they never moved. |
+| Credentials plugin not installed | Destinations use Alarm Manager's own store, as today. |
+| Credentials plugin removed while referenced | Affected destinations fail with `credential_unavailable` and an admin alert; `--migrate-to-local` restores them. |
 
 ---
 
-## 8. Delivery plan
+## 9. Delivery plan
 
 | Phase | Thold | Alarm Manager | Outcome |
 |---|---|---|---|
@@ -465,13 +599,14 @@ fire `api_plugin_hook_function('thold_alarm_acknowledged', ['resource_id' => …
 | 2 | T4 context and lookup hooks | A2 email parity, A3 list routing, A4 list tabs, A6 graphs | Lists drive chat, SMS and incident tools; #718 solved including images |
 | 3 | T5 ack hooks | A5 escalation, A7 ack hooks | Escalation and two-way acknowledgment |
 | 4 | T6 additional lists (#118) | Site and criticality matching (#31), Cacti core move (cacti#2840, #7781) | Long-term architecture |
+| Any time after 1 | none | A8 credential references and migration; needs the 7.4 additions in the Credentials plugin | One credential store with optional vault backing |
 
 Each phase ships independently. Thold changes are guarded so that thold releases do not have to wait for
 Alarm Manager releases.
 
 ---
 
-## 9. Testing
+## 10. Testing
 
 Thold:
 - Unit: `thold_notify_dispatch()` with the bridge stubbed for `legacy`, owned `email`, owned `script` and
@@ -488,13 +623,21 @@ Alarm Manager:
   `reminder` suppression.
 - Graph rendering per provider with the HTTP layer stubbed; Slack two-step upload; Telegram caption limit.
 - Email parity against thold's current output for BCC, format files and inline graphs.
+- Credential references: mapping for each type, `credential_unavailable` retry and alert, migration
+  round trip and rollback, export by name, collector replication of resolved records, and no secret in
+  previews or logs.
 
 ---
 
-## 10. Open questions
+## 11. Open questions
 
 1. Should list routing (A3) be implicit, or should a list only take effect through a rule that names it?
 2. Escalation timing in minutes (proposed) or poller cycles, as `repeat_alert` uses today?
 3. Default for new destinations: graph **upload** or **link only**?
 4. Should thold ship T6 (more than one list per threshold) or rely on escalation and list composition?
 5. Does the narrower "Attach Destinations" realm justify its own permission?
+6. Should Cacti core stop replicating `secret_encryption_key` to collectors that do not need it, or should
+   the Credentials plugin gain its own key and replication? This decides whether collectors can ever resolve
+   credentials directly (7.3).
+7. Should Alarm Manager's local store eventually be retired in favour of the Credentials plugin, once that
+   plugin is a first-class (or core) component?
