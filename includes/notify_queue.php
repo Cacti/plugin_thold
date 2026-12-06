@@ -341,33 +341,61 @@ function thold_notification_lock_name(int|string $thread): string {
 /**
  * Acquire the cross-platform worker lease without waiting.
  *
+ * The lease is a 'notify_child' task in Cacti's process registry when the
+ * registry can admit one holder across a database cluster, and the named lock
+ * otherwise. Each heartbeat renews a registry lease, so $timeout only retires
+ * the lease of a worker that stopped heartbeating.
+ *
  * @param int|string $thread
+ * @param int|string $timeout Seconds without a heartbeat before the lease counts as abandoned.
  *
  * @return bool
  */
-function thold_notification_acquire_lock(int|string $thread): bool {
+function thold_notification_acquire_lock(int|string $thread, int|string $timeout = 3600): bool {
+	$registered = thold_task_lock('notify_child', (int) $thread, 0, max(1, (int) $timeout));
+
+	if ($registered !== null) {
+		if ($registered) {
+			$GLOBALS['thold_notification_leases'][(int) $thread] = true;
+		}
+
+		return $registered;
+	}
+
 	return (int) db_fetch_cell_prepared("SELECT GET_LOCK(CONCAT(DATABASE(), ':', ?), 0)", [thold_notification_lock_name($thread)]) === 1;
 }
 
 /**
- * Verify that this database connection still owns the worker lease.
+ * Verify that this worker still owns its lease: the registry entry is this
+ * process's (and is renewed), or this database connection holds the named lock.
  *
  * @param int|string $thread
  *
  * @return bool
  */
 function thold_notification_owns_lock(int|string $thread): bool {
+	if (!empty($GLOBALS['thold_notification_leases'][(int) $thread])) {
+		return thold_task_renew('notify_child', (int) $thread);
+	}
+
 	return (int) db_fetch_cell_prepared("SELECT IS_USED_LOCK(CONCAT(DATABASE(), ':', ?)) = CONNECTION_ID()", [thold_notification_lock_name($thread)]) === 1;
 }
 
 /**
- * Release the worker lease held by this database connection.
+ * Release the worker lease held by this process or database connection.
  *
  * @param int|string $thread
  *
  * @return bool
  */
 function thold_notification_release_lock(int|string $thread): bool {
+	if (!empty($GLOBALS['thold_notification_leases'][(int) $thread])) {
+		unset($GLOBALS['thold_notification_leases'][(int) $thread]);
+		thold_task_unlock('notify_child', (int) $thread);
+
+		return db_affected_rows() > 0;
+	}
+
 	return (int) db_fetch_cell_prepared("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':', ?))", [thold_notification_lock_name($thread)]) === 1;
 }
 
@@ -572,7 +600,7 @@ function thold_notification_process_is_stale(array $process, int|string $timeout
 function thold_notification_register_process(int|string $thread, int|string $timeout = 3600, ?callable $lock = null, ?callable $probe = null, ?callable $identity = null): bool {
 	global $config;
 
-	$acquired = is_callable($lock) ? (bool) $lock($thread) : thold_notification_acquire_lock($thread);
+	$acquired = is_callable($lock) ? (bool) $lock($thread) : thold_notification_acquire_lock($thread, $timeout);
 
 	if (!$acquired) {
 		cacti_log(sprintf('WARNING: Notification thread %s already has an active worker lease.', $thread), false, 'THOLD');
@@ -615,8 +643,9 @@ function thold_notification_register_process(int|string $thread, int|string $tim
 		$running = thold_notification_probe_process($running_pid);
 	}
 
-	// The advisory lock prevents a new overlap, but it is not evidence that
-	// the recorded process died: a reconnect drops GET_LOCK while PHP lives.
+	// The lease prevents a new overlap, but it is not evidence that the
+	// recorded process died: a reconnect drops GET_LOCK while PHP lives, and a
+	// registry lease is retired once its worker stops heartbeating.
 	// Confirmed death can recover immediately. Unknown liveness waits for an
 	// expired heartbeat. A live PID is trusted while fresh; after timeout its
 	// elapsed age must prove that it predates the recorded worker row.

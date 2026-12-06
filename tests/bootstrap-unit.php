@@ -147,6 +147,22 @@ if (!function_exists('register_process_start')) {
 	}
 }
 
+if (!function_exists('register_process')) {
+	function register_process($tasktype, $taskname, $taskid, $pid, $timeout) {
+		CactiStubs::record('register_process', '', [$tasktype, $taskname, $taskid, $pid, $timeout]);
+
+		return CactiStubs::nextReturn('register_process', true);
+	}
+}
+
+/*
+ * No database answers the processes table check, so the process registry
+ * counts as not converted and the worker lease stays a named lock. A test of
+ * the registry path unsets this or names a stand-in for Cacti's
+ * cacti_process_registry_ensure_table() in $GLOBALS['thold_task_registry_core'].
+ */
+$GLOBALS['thold_task_registry_converted'] = false;
+
 if (!function_exists('unregister_process')) {
 	function unregister_process($tasktype, $taskname, $taskid = 0, $pid = -1) {
 		CactiStubs::record('unregister_process', '', [$tasktype, $taskname, $taskid, $pid]);

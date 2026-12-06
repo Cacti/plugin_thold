@@ -53,6 +53,7 @@
 			<file>includes/polling.php</file>
 			<file>includes/queries.php</file>
 			<file>includes/sampling.php</file>
+			<file>includes/task_lock.php</file>
 			<file>includes/templates.php</file>
 			<file>includes/threshold_api.php</file>
 			<file>includes/webapi.php</file>
