@@ -155,6 +155,12 @@ if (!function_exists('register_process')) {
 	}
 }
 
+if (!function_exists('db_fetch_insert_id')) {
+	function db_fetch_insert_id($db_conn = false) {
+		return CactiStubs::nextReturn('db_fetch_insert_id', false);
+	}
+}
+
 /*
  * No database answers the processes table check, so the process registry
  * counts as not converted and the worker lease stays a named lock. A test of

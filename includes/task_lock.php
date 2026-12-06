@@ -275,10 +275,9 @@ function thold_task_registry_converted(): bool {
  * @phpstan-impure
  */
 function thold_task_register(string $task, int $taskid, int $timeout): bool {
-	$core = $GLOBALS['thold_task_registry_core'] ?? 'cacti_process_registry_ensure_table';
-	$pid  = (int) getmypid();
+	$pid = (int) getmypid();
 
-	if (function_exists($core)) {
+	if (thold_task_core_registers()) {
 		$won = (bool) register_process('thold', $task, $taskid, $pid, $timeout);
 	} else {
 		db_execute_prepared('INSERT IGNORE INTO processes
@@ -293,24 +292,35 @@ function thold_task_register(string $task, int $taskid, int $timeout): bool {
 		return false;
 	}
 
-	// The unique task key admits one row per task, so the row with this pid is the one just inserted.
-	$id = db_fetch_cell_prepared('SELECT id
-		FROM processes
-		WHERE tasktype = ?
-		AND taskname = ?
-		AND taskid = ?
-		AND pid = ?',
-		['thold', $task, $taskid, $pid]);
+	// The id of this connection's own insert: a read back could see a successor's row, or a lagging replica.
+	$id = (int) db_fetch_insert_id();
 
-	if (!is_numeric($id)) {
-		unregister_process('thold', $task, $taskid, $pid);
+	if ($id <= 0) {
+		// Nothing identifies the row safely, so it is left for the timeout, or for poller maintenance once this process exits.
+		cacti_log(sprintf('WARNING: Thold task %s:%d was registered, but its process registry row id is unavailable.', $task, $taskid), false, 'THOLD');
 
 		return false;
 	}
 
-	$GLOBALS['thold_task_ids'][$task . ':' . $taskid] = (int) $id;
+	$GLOBALS['thold_task_ids'][$task . ':' . $taskid] = $id;
 
 	return true;
+}
+
+/**
+ * Whether Cacti's register_process() reports its own INSERT IGNORE: Cacti
+ * 1.2.32 and later 1.2.x (with cacti_process_registry_ensure_table()) and
+ * 1.3.0 (whose host-aware registry records the host with each row). Unit
+ * tests name stand-ins in $GLOBALS['thold_task_registry_core'] and
+ * $GLOBALS['thold_task_registry_hostname'].
+ *
+ * @return bool
+ */
+function thold_task_core_registers(): bool {
+	$core = $GLOBALS['thold_task_registry_core'] ?? 'cacti_process_registry_ensure_table';
+	$host = $GLOBALS['thold_task_registry_hostname'] ?? 'cacti_process_registry_hostname';
+
+	return function_exists($core) || function_exists($host);
 }
 
 /**

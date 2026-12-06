@@ -69,11 +69,11 @@ function thold_test_dead_pid(): int {
 
 beforeEach(function () {
 	thold_test_lock_clock();
-	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT id', '41');
+	CactiStubs::willAlwaysReturn('db_fetch_insert_id', '41');
 });
 
 afterEach(function () {
-	unset($GLOBALS['thold_task_registry_core'], $GLOBALS['thold_task_lock_clock'], $GLOBALS['thold_test_clock'], $GLOBALS['thold_notification_leases'], $GLOBALS['thold_task_ids']);
+	unset($GLOBALS['thold_task_registry_core'], $GLOBALS['thold_task_registry_hostname'], $GLOBALS['thold_task_lock_clock'], $GLOBALS['thold_test_clock'], $GLOBALS['thold_notification_leases'], $GLOBALS['thold_task_ids']);
 	$GLOBALS['thold_task_registry_converted'] = false;
 });
 
@@ -83,16 +83,26 @@ describe('thold_task_lock()', function () {
 
 		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeTrue()
 			->and(CactiStubs::callsTo('register_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid(), 300])
-			->and(CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()])
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([])
 			->and($GLOBALS['thold_task_ids'])->toBe(['notify_child:2' => 41]);
 	});
 
-	test('gives up a won entry whose row id cannot be read back', function () {
+	test('on Cacti 1.3.0 registers through its host-aware register_process() once the upgrade converted the table', function () {
+		thold_test_registry_legacy(['ENGINE' => 'InnoDB', 'task_key' => '3']);
+		$GLOBALS['thold_task_registry_hostname'] = 'thold_test_registry_core';
+
+		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeTrue()
+			->and(CactiStubs::callsTo('register_process'))->toHaveCount(1)
+			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+	});
+
+	test('gives up a won entry whose row id is unavailable, without a pid-only cleanup', function () {
 		CactiStubs::reset();
 		thold_test_registry_ready();
 
 		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeFalse()
-			->and(CactiStubs::callsTo('unregister_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()])
+			->and(CactiStubs::callsTo('unregister_process'))->toBe([])
+			->and(CactiStubs::$log[0])->toContain('row id is unavailable')
 			->and($GLOBALS['thold_task_ids'] ?? [])->toBe([]);
 	});
 
