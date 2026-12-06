@@ -174,7 +174,10 @@ SELECT t.ENGINE,
 ```
 
 which should report `InnoDB` and a `task_key` of 3.  Thold detects the converted
-table and uses the registry from then on.  Do not run it on other Cacti versions:
+table and uses the registry from then on.  Each process checks the table once, so
+after converting it stop a notification worker that is still running
+(`thold_notify.php`) and let the poller start a new one, so that every worker
+switches to the registry together.  Do not run it on other Cacti versions:
 later ones convert the table themselves.  A single database server without
 failover does not need the change.
 
