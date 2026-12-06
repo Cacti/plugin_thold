@@ -129,7 +129,11 @@ shared by every node once it is InnoDB with a unique key on the task.  Until
 then Thold keeps its named locks, which are only safe when every Cacti
 connection goes to one database server.  The worker renews its registry lease at
 each heartbeat, and a lease left by a worker that stopped heartbeating for the
-worker timeout (an hour) is retired so the next worker can start.
+worker timeout (an hour) is retired so the next worker can start.  The worker
+renews and releases its lease by the registry row it was given, not by its pid,
+so a worker on another host with the same pid can not take it over.  With more
+than one Cacti host sharing the database, use a Cacti release whose poller
+maintenance only prunes its own host's registry entries (Cacti/cacti#9353).
 
 #### The process registry must be InnoDB in an HA setup
 
@@ -140,11 +144,16 @@ worker timeout (an hour) is retired so the next worker can start.
 | 1.2.29 to 1.2.31 | Created as `MEMORY`, keyed on the pid | Convert it by hand, as below, before relying on Thold's locks in an HA setup |
 
 On Cacti 1.2.29, 1.2.30 or 1.2.31 only, run the same change that 1.2.32 makes,
-once, against the Cacti database (on one node; the result replicates once the
-table is InnoDB).  The `DELETE` keeps the newest row of any task registered
-twice, as the unique key can not be added while duplicates exist:
+once, against the Cacti database, on one node and while the poller is stopped
+(between poller cycles).  The table is converted to InnoDB first because Galera
+does not replicate changes to the rows of a `MEMORY` table, so the `DELETE`
+only reaches every node once the table is InnoDB.  The `DELETE` keeps the
+newest row of any task registered twice, as the unique key can not be added
+while duplicates exist:
 
 ```sql
+ALTER TABLE processes ENGINE=InnoDB;
+
 DELETE older
 	FROM processes AS older
 	INNER JOIN processes AS newer
@@ -153,9 +162,7 @@ DELETE older
 	AND older.taskid = newer.taskid
 	AND older.id < newer.id;
 
-ALTER TABLE processes
-	ENGINE=InnoDB,
-	ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
+ALTER TABLE processes ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
 ```
 
 Check the result with:

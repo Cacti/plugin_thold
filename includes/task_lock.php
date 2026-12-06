@@ -75,7 +75,7 @@ function thold_task_lock(string $task, int $taskid, int $wait, int $timeout, boo
 		}
 
 		if ($pid_is_local) {
-			$pid = db_fetch_cell_prepared('SELECT pid
+			$holder = db_fetch_row_prepared('SELECT id, pid
 				FROM processes
 				WHERE tasktype = ?
 				AND taskname = ?
@@ -84,14 +84,15 @@ function thold_task_lock(string $task, int $taskid, int $wait, int $timeout, boo
 				['thold', $task, $taskid]);
 
 			// Without posix_kill() nothing can be shown to have exited, so the holder counts as running.
-			$swept = is_numeric($pid) && function_exists('posix_kill') && !thold_task_pid_running((int) $pid)
+			$swept = is_array($holder) && isset($holder['id'], $holder['pid'])
+				&& function_exists('posix_kill') && !thold_task_pid_running((int) $holder['pid'])
 				&& db_execute_prepared('DELETE FROM processes
-					WHERE tasktype = ?
+					WHERE id = ?
+					AND tasktype = ?
 					AND taskname = ?
 					AND taskid = ?
-					AND pid = ?
 					AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-					['thold', $task, $taskid, (int) $pid]);
+					[(int) $holder['id'], 'thold', $task, $taskid]);
 		} else {
 			$swept = db_execute_prepared('DELETE FROM processes
 				WHERE tasktype = ?
@@ -128,22 +129,35 @@ function thold_task_lock_clock(int $usec): float {
 }
 
 /**
- * Release a task taken by thold_task_lock(). Only this process's entry is
- * removed, so a holder whose entry was retired cannot release its successor.
+ * Release a task taken by thold_task_lock(). Only the entry this process
+ * registered is removed, by its row id, so a holder whose entry was retired
+ * cannot release its successor, even one with the same pid on another host.
  *
  * @param string $task   Task name passed to thold_task_lock().
  * @param int    $taskid Task id passed to thold_task_lock().
  *
- * @return void
+ * @return bool Whether this process's entry was removed.
  */
-function thold_task_unlock(string $task, int $taskid): void {
-	unregister_process('thold', $task, $taskid, (int) getmypid());
+function thold_task_unlock(string $task, int $taskid): bool {
+	$id = thold_task_forget($task, $taskid);
+
+	if ($id === null) {
+		return false;
+	}
+
+	return db_execute_prepared('DELETE FROM processes
+		WHERE id = ?
+		AND tasktype = ?
+		AND taskname = ?
+		AND taskid = ?',
+		[$id, 'thold', $task, $taskid]) && db_affected_rows() > 0;
 }
 
 /**
  * Whether this process still holds a task taken by thold_task_lock(), and if
- * so restart the entry's timeout. An entry retired as abandoned, or taken
- * over since, is no longer this process's, so the task counts as lost.
+ * so restart the entry's timeout. Ownership is the row id this process
+ * registered: an entry retired as abandoned, or taken over since, has another
+ * id, so the task counts as lost.
  *
  * @param string $task   Task name passed to thold_task_lock().
  * @param int    $taskid Task id passed to thold_task_lock().
@@ -151,29 +165,53 @@ function thold_task_unlock(string $task, int $taskid): void {
  * @return bool Whether this process holds the task.
  */
 function thold_task_renew(string $task, int $taskid): bool {
-	$params = ['thold', $task, $taskid, (int) getmypid()];
+	$id = $GLOBALS['thold_task_ids'][$task . ':' . $taskid] ?? null;
 
-	$held = db_fetch_cell_prepared('SELECT COUNT(*)
-		FROM processes
-		WHERE tasktype = ?
-		AND taskname = ?
-		AND taskid = ?
-		AND pid = ?',
-		$params);
-
-	if ((int) $held === 0) {
+	if ($id === null) {
 		return false;
 	}
 
-	db_execute_prepared('UPDATE processes
-		SET started = NOW(), last_update = NOW()
-		WHERE tasktype = ?
-		AND taskname = ?
-		AND taskid = ?
-		AND pid = ?',
-		$params);
+	$params = [$id, 'thold', $task, $taskid];
 
-	return true;
+	if (!db_execute_prepared('UPDATE processes
+		SET started = NOW(), last_update = NOW()
+		WHERE id = ?
+		AND tasktype = ?
+		AND taskname = ?
+		AND taskid = ?',
+		$params)) {
+		return false;
+	}
+
+	if (db_affected_rows() > 0) {
+		return true;
+	}
+
+	// Without CLIENT_FOUND_ROWS a renewal in the same second changes nothing; the row must still be there.
+	return (int) db_fetch_cell_prepared('SELECT COUNT(*)
+		FROM processes
+		WHERE id = ?
+		AND tasktype = ?
+		AND taskname = ?
+		AND taskid = ?',
+		$params) > 0;
+}
+
+/**
+ * Drop the row id kept for a task.
+ *
+ * @param string $task
+ * @param int    $taskid
+ *
+ * @return int|null The row id this process held, if any.
+ */
+function thold_task_forget(string $task, int $taskid): ?int {
+	$key = $task . ':' . $taskid;
+	$id  = $GLOBALS['thold_task_ids'][$key] ?? null;
+
+	unset($GLOBALS['thold_task_ids'][$key]);
+
+	return $id;
 }
 
 /**
@@ -225,7 +263,8 @@ function thold_task_registry_converted(): bool {
 }
 
 /**
- * Register this process on a task.
+ * Register this process on a task and keep the row id it was given, which
+ * identifies this holder for renewal and release.
  *
  * @param string $task    Task name.
  * @param int    $taskid  Task id.
@@ -237,17 +276,41 @@ function thold_task_registry_converted(): bool {
  */
 function thold_task_register(string $task, int $taskid, int $timeout): bool {
 	$core = $GLOBALS['thold_task_registry_core'] ?? 'cacti_process_registry_ensure_table';
+	$pid  = (int) getmypid();
 
 	if (function_exists($core)) {
-		return (bool) register_process('thold', $task, $taskid, (int) getmypid(), $timeout);
+		$won = (bool) register_process('thold', $task, $taskid, $pid, $timeout);
+	} else {
+		db_execute_prepared('INSERT IGNORE INTO processes
+			(tasktype, taskname, taskid, pid, timeout, started, last_update)
+			VALUES (?, ?, ?, ?, ?, NOW(), NOW())',
+			['thold', $task, $taskid, $pid, $timeout]);
+
+		$won = db_affected_rows() > 0;
 	}
 
-	db_execute_prepared('INSERT IGNORE INTO processes
-		(tasktype, taskname, taskid, pid, timeout, started, last_update)
-		VALUES (?, ?, ?, ?, ?, NOW(), NOW())',
-		['thold', $task, $taskid, (int) getmypid(), $timeout]);
+	if (!$won) {
+		return false;
+	}
 
-	return db_affected_rows() > 0;
+	// The unique task key admits one row per task, so the row with this pid is the one just inserted.
+	$id = db_fetch_cell_prepared('SELECT id
+		FROM processes
+		WHERE tasktype = ?
+		AND taskname = ?
+		AND taskid = ?
+		AND pid = ?',
+		['thold', $task, $taskid, $pid]);
+
+	if (!is_numeric($id)) {
+		unregister_process('thold', $task, $taskid, $pid);
+
+		return false;
+	}
+
+	$GLOBALS['thold_task_ids'][$task . ':' . $taskid] = (int) $id;
+
+	return true;
 }
 
 /**
@@ -259,5 +322,5 @@ function thold_task_register(string $task, int $taskid, int $timeout): bool {
  * @return bool
  */
 function thold_task_pid_running(int $pid): bool {
-	return function_exists('cacti_process_signalable') ? (bool) cacti_process_signalable($pid) : (posix_kill($pid, 0) || posix_get_last_error() === 1);
+	return posix_kill($pid, 0) || posix_get_last_error() === 1;
 }

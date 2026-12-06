@@ -366,8 +366,9 @@ function thold_notification_acquire_lock(int|string $thread, int|string $timeout
 }
 
 /**
- * Verify that this worker still owns its lease: the registry entry is this
- * process's (and is renewed), or this database connection holds the named lock.
+ * Verify that this worker still owns its lease: the registry entry it
+ * registered (by row id) is still there and is renewed, or this database
+ * connection holds the named lock.
  *
  * @param int|string $thread
  *
@@ -391,9 +392,8 @@ function thold_notification_owns_lock(int|string $thread): bool {
 function thold_notification_release_lock(int|string $thread): bool {
 	if (!empty($GLOBALS['thold_notification_leases'][(int) $thread])) {
 		unset($GLOBALS['thold_notification_leases'][(int) $thread]);
-		thold_task_unlock('notify_child', (int) $thread);
 
-		return db_affected_rows() > 0;
+		return thold_task_unlock('notify_child', (int) $thread);
 	}
 
 	return (int) db_fetch_cell_prepared("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':', ?))", [thold_notification_lock_name($thread)]) === 1;

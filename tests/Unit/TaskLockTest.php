@@ -69,19 +69,31 @@ function thold_test_dead_pid(): int {
 
 beforeEach(function () {
 	thold_test_lock_clock();
+	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT id', '41');
 });
 
 afterEach(function () {
-	unset($GLOBALS['thold_task_registry_core'], $GLOBALS['thold_task_lock_clock'], $GLOBALS['thold_test_clock'], $GLOBALS['thold_notification_leases']);
+	unset($GLOBALS['thold_task_registry_core'], $GLOBALS['thold_task_lock_clock'], $GLOBALS['thold_test_clock'], $GLOBALS['thold_notification_leases'], $GLOBALS['thold_task_ids']);
 	$GLOBALS['thold_task_registry_converted'] = false;
 });
 
 describe('thold_task_lock()', function () {
-	test('registers through Cacti when the registry is ready', function () {
+	test('registers through Cacti when the registry is ready and keeps its row id', function () {
 		thold_test_registry_ready();
 
 		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeTrue()
-			->and(CactiStubs::callsTo('register_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid(), 300]);
+			->and(CactiStubs::callsTo('register_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid(), 300])
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()])
+			->and($GLOBALS['thold_task_ids'])->toBe(['notify_child:2' => 41]);
+	});
+
+	test('gives up a won entry whose row id cannot be read back', function () {
+		CactiStubs::reset();
+		thold_test_registry_ready();
+
+		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeFalse()
+			->and(CactiStubs::callsTo('unregister_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()])
+			->and($GLOBALS['thold_task_ids'] ?? [])->toBe([]);
 	});
 
 	test('hands back to the named lock when Cacti cannot ready the registry', function () {
@@ -147,26 +159,29 @@ describe('thold_task_lock()', function () {
 			->and(CactiStubs::callsTo('register_process'))->toHaveCount(5);
 	});
 
-	test('with a local pid keeps an expired holder that still runs', function ($pid) {
+	test('with a local pid keeps an expired holder that still runs', function ($holder) {
 		thold_test_registry_ready();
 		CactiStubs::willReturn('register_process', false);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT pid', $pid);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT id, pid', $holder);
 
 		expect(thold_task_lock('notify_child', 2, 0, 300, true))->toBeFalse()
 			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 	})->with([
-		'this process'      => [fn () => getmypid()],
-		'no expired holder' => [false],
+		'this process'      => [fn () => ['id' => '7', 'pid' => (string) getmypid()]],
+		'no expired holder' => [[]],
 	]);
 
-	test('with a local pid retires an expired holder that has exited', function () {
+	test('with a local pid retires an expired holder that has exited by its row id', function () {
 		thold_test_registry_ready();
 		CactiStubs::willReturn('register_process', false);
-		$dead = thold_test_dead_pid();
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT pid', (string) $dead);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT id, pid', ['id' => '7', 'pid' => (string) thold_test_dead_pid()]);
 
-		expect(thold_task_lock('notify_child', 2, 0, 300, true))->toBeTrue()
-			->and(CactiStubs::callsTo('db_execute_prepared')[0]['params'])->toBe(['thold', 'notify_child', 2, $dead]);
+		expect(thold_task_lock('notify_child', 2, 0, 300, true))->toBeTrue();
+
+		$sweep = CactiStubs::callsTo('db_execute_prepared')[0];
+
+		expect($sweep['sql'])->toContain('WHERE id = ?')
+			->and($sweep['params'])->toBe([7, 'thold', 'notify_child', 2]);
 	});
 
 	test('reads the real clock without pausing', function () {
@@ -177,42 +192,67 @@ describe('thold_task_lock()', function () {
 });
 
 describe('thold_task_renew() and thold_task_unlock()', function () {
-	test('a task still held by this process is renewed', function () {
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', '1');
+	test('renewal and release need the row id this process registered', function () {
+		expect(thold_task_renew('notify_child', 2))->toBeFalse()
+			->and(thold_task_unlock('notify_child', 2))->toBeFalse()
+			->and(CactiStubs::$calls)->toBe([]);
+	});
+
+	test('a held task is renewed by its row id', function () {
+		$GLOBALS['thold_task_ids']['notify_child:2'] = 41;
 
 		expect(thold_task_renew('notify_child', 2))->toBeTrue();
 
 		$update = CactiStubs::callsTo('db_execute_prepared')[0];
 
-		expect(CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()])
-			->and($update['sql'])->toContain('SET started = NOW(), last_update = NOW()')
-			->and($update['params'])->toBe(['thold', 'notify_child', 2, getmypid()]);
+		expect($update['sql'])->toContain('SET started = NOW(), last_update = NOW()')
+			->and($update['sql'])->toContain('WHERE id = ?')
+			->and($update['params'])->toBe([41, 'thold', 'notify_child', 2])
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([]);
 	});
 
-	test('a task retired or taken over since is lost and not renewed', function () {
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', '0');
+	test('a renewal that changed nothing counts only while the row is still there', function ($count, $held) {
+		$GLOBALS['thold_task_ids']['notify_child:2'] = 41;
+		CactiStubs::willReturn('db_affected_rows', 0);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', $count);
 
-		expect(thold_task_renew('notify_child', 2))->toBeFalse()
-			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+		expect(thold_task_renew('notify_child', 2))->toBe($held)
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params'])->toBe([41, 'thold', 'notify_child', 2]);
+	})->with([
+		'renewed twice in one second' => ['1', true],
+		'retired or taken over'       => ['0', false],
+	]);
+
+	test('a renewal whose write fails is a lost task', function () {
+		$GLOBALS['thold_task_ids']['notify_child:2'] = 41;
+		CactiStubs::willReturn('db_execute_prepared', false);
+
+		expect(thold_task_renew('notify_child', 2))->toBeFalse();
 	});
 
-	test('unlocking removes only this process\'s entry', function () {
-		thold_task_unlock('notify_child', 2);
+	test('unlocking removes only the row this process registered', function ($affected, $released) {
+		$GLOBALS['thold_task_ids']['notify_child:2'] = 41;
+		CactiStubs::willReturn('db_affected_rows', $affected);
 
-		expect(CactiStubs::callsTo('unregister_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()]);
-	});
+		expect(thold_task_unlock('notify_child', 2))->toBe($released)
+			->and(CactiStubs::callsTo('db_execute_prepared')[0]['params'])->toBe([41, 'thold', 'notify_child', 2])
+			->and(CactiStubs::callsTo('unregister_process'))->toBe([])
+			->and($GLOBALS['thold_task_ids'])->toBe([]);
+	})->with([
+		'its row'          => [1, true],
+		'its row was gone' => [0, false],
+	]);
 });
 
 describe('the notification worker lease in the process registry', function () {
 	test('is acquired, owned while renewed, and released', function () {
 		thold_test_registry_ready();
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', '1');
 
 		expect(thold_notification_acquire_lock(2, 600))->toBeTrue()
 			->and(CactiStubs::callsTo('register_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid(), 600])
 			->and(thold_notification_owns_lock(2))->toBeTrue()
 			->and(thold_notification_release_lock(2))->toBeTrue()
-			->and(CactiStubs::callsTo('unregister_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid()])
+			->and(end(CactiStubs::$calls)['params'])->toBe([41, 'thold', 'notify_child', 2])
 			->and($GLOBALS['thold_notification_leases'])->toBe([]);
 
 		$sql = implode("\n", array_column(CactiStubs::$calls, 'sql'));
@@ -235,6 +275,7 @@ describe('the notification worker lease in the process registry', function () {
 
 	test('is lost once its entry was retired, which stops the worker at its next heartbeat', function () {
 		thold_test_registry_ready();
+		CactiStubs::willReturn('db_affected_rows', 0);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', '0');
 
 		expect(thold_notification_acquire_lock(2))->toBeTrue()
@@ -244,7 +285,6 @@ describe('the notification worker lease in the process registry', function () {
 
 	test('is released when the worker succeeds, returns early, or throws', function ($outcome) {
 		thold_test_registry_ready();
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(*)', '1');
 
 		if ($outcome === 'early return') {
 			// A fresh worker row that is still running: registration gives the lease back.
@@ -269,7 +309,7 @@ describe('the notification worker lease in the process registry', function () {
 		expect($result)->toBe($outcome === 'success')
 			->and($ran)->toBe($outcome === 'early return' ? 0 : 1)
 			->and(CactiStubs::callsTo('heartbeat_process'))->toHaveCount($outcome === 'early return' ? 0 : 1)
-			->and(array_column(CactiStubs::callsTo('unregister_process'), 'params'))->toContain(['thold', 'notify_child', 2, getmypid()])
+			->and(array_column(CactiStubs::callsTo('db_execute_prepared'), 'params'))->toContain([41, 'thold', 'notify_child', 2])
 			->and($GLOBALS['thold_notification_leases'])->toBe([]);
 	})->with(['success', 'early return', 'exception']);
 });
