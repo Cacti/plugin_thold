@@ -81,9 +81,11 @@ SMTP or address failure cannot retry forever.
 Notification workers claim queue rows with their process ID and drain only
 that claim. Unfinished rows are released when a worker stops or notifications
 are suspended, while claims left by a hard-killed worker are recovered after
-its process registration disappears. A cross-platform database advisory lease
-prevents a second worker from taking the same slot. Because a database
-reconnect can drop that lease while PHP is still running, a stale process row
+its process registration disappears. A worker lease, held in Cacti's process
+registry or as a database advisory lock (see
+[Locks and high availability](#locks-and-high-availability)), prevents a second
+worker from taking the same slot. Because a database reconnect can drop an
+advisory lock while PHP is still running, a stale process row
 is reclaimed immediately when an operating-system probe confirms that the old
 PID is gone. Unknown liveness waits for one expired worker timeout before
 recovery. A live PID is compared with the process registration time before a
@@ -115,6 +117,83 @@ such a gap.
 As with much of Cacti, settings should be documented in line with the actual
 setting.  If you find that any of these settings are ambiguous, please create a
 pull request with your proposed changes.
+
+### Locks and high availability
+
+Thold keeps the work that must not run twice at once (the notification worker's
+lease on its queue slot) in Cacti's process registry rather than in `GET_LOCK()`.
+A named lock lives on one database server, so it is neither shared by the nodes
+of a Galera cluster or a proxy that spreads connections over them, nor kept
+across a failover.  The registry is a table in the Cacti database, so it is
+shared by every node once it is InnoDB with a unique key on the task.  Until
+then Thold keeps its named locks, which are only safe when every Cacti
+connection goes to one database server.  The worker renews its registry lease at
+each heartbeat, and a lease left by a worker that stopped heartbeating for the
+worker timeout (an hour) is retired so the next worker can start.  The worker
+renews and releases its lease by the registry row it was given, not by its pid,
+so a worker on another host with the same pid can not take it over.  With more
+than one Cacti host sharing the database, use a Cacti release whose poller
+maintenance only prunes its own host's registry entries (Cacti/cacti#9353).
+
+#### The process registry must be InnoDB in an HA setup
+
+| Cacti version | `processes` table | Action |
+| --- | --- | --- |
+| 1.2.32 and later 1.2.x | Converted to InnoDB with the unique `task` key by Cacti itself | None |
+| 1.3.0 and later | Converted to InnoDB with the unique `task` key by the 1.3.0 upgrade | None |
+| 1.2.29 to 1.2.31 | Created as `MEMORY`, keyed on the pid | Convert it by hand, as below, before relying on Thold's locks in an HA setup |
+
+On Cacti 1.2.29, 1.2.30 or 1.2.31 only, run the same change that 1.2.32 makes,
+once, against the Cacti database, on one node and while the poller is stopped
+(between poller cycles).  The table is converted to InnoDB first because Galera
+does not replicate changes to the rows of a `MEMORY` table, so the `DELETE`
+only reaches every node once the table is InnoDB.  The `DELETE` keeps the
+newest row of any task registered twice, as the unique key can not be added
+while duplicates exist:
+
+```sql
+ALTER TABLE processes ENGINE=InnoDB;
+
+DELETE older
+	FROM processes AS older
+	INNER JOIN processes AS newer
+	ON older.tasktype = newer.tasktype
+	AND older.taskname = newer.taskname
+	AND older.taskid = newer.taskid
+	AND older.id < newer.id;
+
+ALTER TABLE processes ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
+```
+
+Each node converts its own `MEMORY` rows, and the `DELETE` replicates the rows
+it removed rather than its condition, so nodes that held different
+registrations still differ afterwards.  On a Galera cluster, stop the poller on
+every Cacti host and run `TRUNCATE TABLE processes;` in place of the `DELETE`,
+which empties the registry on every node before the key is added.  The
+registry only holds short-lived entries, so nothing is lost.
+
+Check the result with:
+
+```sql
+SELECT t.ENGINE,
+	(SELECT COUNT(*)
+		FROM information_schema.STATISTICS AS s
+		WHERE s.TABLE_SCHEMA = t.TABLE_SCHEMA
+		AND s.TABLE_NAME = t.TABLE_NAME
+		AND s.INDEX_NAME = 'task'
+		AND s.NON_UNIQUE = 0) AS task_key
+	FROM information_schema.TABLES AS t
+	WHERE t.TABLE_SCHEMA = SCHEMA()
+	AND t.TABLE_NAME = 'processes';
+```
+
+which should report `InnoDB` and a `task_key` of 3.  Thold detects the converted
+table and uses the registry from then on.  Each process checks the table once, so
+after converting it stop a notification worker that is still running
+(`thold_notify.php`) and let the poller start a new one, so that every worker
+switches to the registry together.  Do not run it on other Cacti versions:
+later ones convert the table themselves.  A single database server without
+failover does not need the change.
 
 ## Usage
 
