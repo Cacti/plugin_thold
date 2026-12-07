@@ -702,28 +702,7 @@ function tholds(): void {
 					[$thold_data['id']]);
 
 				if (cacti_sizeof($acks)) {
-					$table = '<table class="cactiTable">
-						<tr class="tableHeader">
-							<th>' . __('Acknowledgement Message', 'thold') . '</th>
-							<th>' . __('Date', 'thold') . '</th>
-						</tr>';
-
-					foreach ($acks as $a) {
-						$parts = explode('Additional Comments:', $a['description']);
-
-						if (isset($parts[1])) {
-							$comment = trim($parts[1], '" ');
-						} else {
-							$comment = __('Comment Not Found', 'thold');
-						}
-
-						$table .= '<tr>
-							<td>' . $comment . '</td>
-							<td>' . date('Y-m-d H:i:s', $a['time']) . '</td>
-						</tr>';
-					}
-
-					$details = '<a class="ackMessage" href="#" data-ack="' . base64_encode($table) . '">' . __('Ack History', 'thold') . '</a>';
+					$details = '<a class="ackMessage" href="#" data-ack="' . base64_encode(thold_ack_history_table($acks)) . '">' . __('Ack History', 'thold') . '</a>';
 				} else {
 					$details = '';
 				}

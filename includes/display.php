@@ -870,6 +870,41 @@ function thold_str_replace(string $search, mixed $replace, ?string $subject): st
 	return str_replace($search, $replace ?? '', $subject ?? '');
 }
 
+/**
+ * Build the Ack History tooltip table from a threshold's acknowledgement log rows.
+ *
+ * The operator comment is free text stored as typed, and the tooltip renders
+ * the table as HTML, so the comment is escaped here.
+ *
+ * @param array<int, array<string, mixed>> $acks plugin_thold_log rows with description and time.
+ *
+ * @return string The table markup.
+ */
+function thold_ack_history_table(array $acks): string {
+	$table = '<table class="cactiTable">
+		<tr class="tableHeader">
+			<th>' . __('Acknowledgement Message', 'thold') . '</th>
+			<th>' . __('Date', 'thold') . '</th>
+		</tr>';
+
+	foreach ($acks as $a) {
+		$parts = explode('Additional Comments:', $a['description']);
+
+		if (isset($parts[1])) {
+			$comment = trim($parts[1], '" ');
+		} else {
+			$comment = __('Comment Not Found', 'thold');
+		}
+
+		$table .= '<tr>
+			<td>' . html_escape($comment) . '</td>
+			<td>' . date('Y-m-d H:i:s', $a['time']) . '</td>
+		</tr>';
+	}
+
+	return $table;
+}
+
 function thold_graph_timespan_form_field(array $graph_timespans, int|string|null $value): array {
 	return [
 		'friendly_name' => __('Graph Timespan'),
