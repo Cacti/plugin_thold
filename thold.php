@@ -2597,7 +2597,7 @@ function thold_edit(): void {
 
 	function graphImage() {
 		var id = $('#local_graph_id').val();
-		$('#graphimage').attr('src', urlPath + 'graph_image.php?local_graph_id=' + id + '&rra_id=0&graph_start=-32400&graph_height=150&graph_width=600&graph_nolegend=true&counter='+counter).change();
+		$('#graphimage').attr('src', urlPath + 'graph_image.php?local_graph_id=' + encodeURIComponent(id) + '&rra_id=0&graph_start=-32400&graph_height=150&graph_width=600&graph_nolegend=true&counter='+counter).change();
 		counter++;
 	}
 
