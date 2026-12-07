@@ -9,6 +9,7 @@
         "thold_webapi.php"
     ],
     "expected": [
+        "AGENTS.md",
         "CACTI-THOLD-MIB",
         "CHANGELOG.md",
         "INFO",
