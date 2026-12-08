@@ -696,8 +696,6 @@ describe('Feature: a poll mails the audiences the threshold names', function () 
 
 describe('Feature: the warning audience hears an alert even when the alert list is empty', function () {
 	test('an alert with no alert recipients still gives the warning recipients a message', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/944 includes/evaluate_hilow.php:149 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
-
 		// Given only a warning list, and alerts copied to warning recipients
 		CactiStubs::$configOptions['thold_notification_queue']                  = 'on';
 		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
@@ -715,8 +713,6 @@ describe('Feature: the warning audience hears an alert even when the alert list 
 	});
 
 	test('a restoral from an alert with no alert recipients still gives the warning recipients a message', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/944 includes/evaluate_hilow.php:501 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
-
 		// Given only a warning list, alerts copied to warning recipients, and an alerting threshold
 		CactiStubs::$configOptions['thold_notification_queue']                  = 'on';
 		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
@@ -734,8 +730,6 @@ describe('Feature: the warning audience hears an alert even when the alert list 
 	});
 
 	test('a time based restoral from an alert with no alert recipients still gives the warning recipients a message', function () {
-		$this->markTestSkipped('https://github.com/Cacti/plugin_thold/issues/944 includes/evaluate_time.php:603 $message is only assigned inside the alert-recipient guard but is passed to the warning list; an empty alert list leaves it undefined');
-
 		// Given only a warning list, alerts copied to warning recipients, and an alerting time based threshold
 		CactiStubs::$configOptions['thold_notification_queue']                  = 'on';
 		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
