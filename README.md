@@ -311,3 +311,7 @@ that.
 
 -----------------------------------------------
 Copyright (c) 2004-2026 - The Cacti Group, Inc.
+
+## Optional MCP tool
+
+With Cacti MCP enabled, expose `thold-get-graph-threshold-status` in **Management > MCP > Abilities**. Count thresholds by status for a visible graph on an up device. The tool uses the token owner's existing Cacti permissions.
