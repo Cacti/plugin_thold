@@ -71,3 +71,17 @@ it('is due a re-alert only past the trigger, when it repeats, has notified and t
 	expect(thold_time_realert_due(4, 3, 0, 9000, 600, $now))->toBeFalse();
 	expect(thold_time_realert_due(4, 3, 2, '', 600, $now))->toBeFalse();
 });
+
+it('counts the windows when the step and fail lengths are missing (#979)', function () {
+	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT rrd_step', false);
+	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT COUNT(id)', false);
+
+	$before = time();
+	$window = thold_time_window_counts(['id' => 7, 'local_data_id' => 3, 'time_fail_trigger' => 3, 'time_fail_length' => '',
+		'time_warning_fail_trigger' => 5, 'time_warning_fail_length' => '']);
+
+	expect($window['step'])->toBe(0)
+		->and($window['failures'])->toBe(0)
+		->and($window['warning_failures'])->toBe(0)
+		->and($window['time'])->toBeGreaterThanOrEqual($before);
+});

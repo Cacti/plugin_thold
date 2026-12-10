@@ -69,6 +69,11 @@ it('neither counts nor notifies while the device is in maintenance', function ()
 	expect(thold_breach_count_step(6, 2, 3, true))->toBe(['count' => 6, 'ra' => true, 'notify' => false]);
 });
 
+it('counts an empty fail count and repeat interval as zero (#979)', function () {
+	expect(thold_breach_count_step('', 2, '', false))->toBe(['count' => 1, 'ra' => false, 'notify' => false]);
+	expect(thold_breach_count_step(null, 1, '', false))->toBe(['count' => 1, 'ra' => false, 'notify' => true]);
+});
+
 it('holds back a re-alert only when the acknowledgment is reset and cleared', function () {
 	$row = ['reset_ack' => 'on', 'acknowledgment' => ''];
 

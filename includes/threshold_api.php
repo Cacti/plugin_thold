@@ -177,6 +177,13 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 
 		$device_id = get_filter_request_var('host_id');
 
+		if (!thold_device_allowed($device_id)) {
+			$banner = __('Permission Denied', 'thold');
+			thold_raise_message($banner, MESSAGE_LEVEL_ERROR);
+
+			return false;
+		}
+
 		if (isset_request_var('thold_template_id')) {
 			$template = db_fetch_row_prepared('SELECT *
 				FROM thold_template
@@ -514,7 +521,9 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 			FROM data_template_rrd
 			WHERE id = ?',
 			[$data_template_rrd_id]);
-	} elseif (!empty($local_graph_id) && empty($graph_template_id)) {
+	}
+
+	if (!empty($local_graph_id) && empty($graph_template_id)) {
 		$graph_template_id = db_fetch_cell_prepared('SELECT graph_template_id
 			FROM graph_local
 			WHERE id = ?',
@@ -670,9 +679,7 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 	$save['email_body_restoral'] = get_nfilter_request_var('email_body_restoral');
 
 	// Command execution
-	$save['trigger_cmd_high'] = get_nfilter_request_var('trigger_cmd_high');
-	$save['trigger_cmd_low']  = get_nfilter_request_var('trigger_cmd_low');
-	$save['trigger_cmd_norm'] = get_nfilter_request_var('trigger_cmd_norm');
+	$save = thold_apply_command_columns($save, 'thold_data');
 
 	// SNMP Information
 	$save['snmp_event_category']         = get_filter_request_var('snmp_event_category');
@@ -1066,7 +1073,8 @@ function thold_edit_url(array $save): string {
 /**
  * thold_safe_redirect_target - vets a session- or referrer-supplied return URL
  * before it is used in a Location header. Only relative URLs and http(s) URLs
- * for the current host are accepted; anything else yields the fallback.
+ * for the current host are accepted; anything else, including any URL that
+ * contains a backslash, yields the fallback.
  *
  * @param mixed  $url      The candidate return URL.
  * @param string $fallback The URL to use when the candidate is empty or unsafe.
@@ -1074,9 +1082,16 @@ function thold_edit_url(array $save): string {
  * @return string The URL to redirect to.
  */
 function thold_safe_redirect_target(mixed $url, string $fallback): string {
-	$url = trim(sanitize_uri((string) $url));
+	$url = (string) $url;
 
-	if ($url === '') {
+	// Browsers treat a backslash as a slash, so "/\host" would become "//host".
+	if (str_contains($url, '\\') || stripos($url, '%5c') !== false) {
+		return $fallback;
+	}
+
+	$url = trim(sanitize_uri($url));
+
+	if ($url === '' || str_contains($url, '\\') || stripos($url, '%5c') !== false) {
 		return $fallback;
 	}
 
@@ -1101,11 +1116,168 @@ function thold_safe_redirect_target(mixed $url, string $fallback): string {
 		if (!isset($_SERVER['HTTP_HOST']) || strcasecmp($host, $_SERVER['HTTP_HOST']) !== 0) {
 			return $fallback;
 		}
-	} elseif (isset($parts['scheme'])) {
+	} elseif (isset($parts['scheme']) || str_starts_with($url, '//')) {
 		return $fallback;
 	}
 
 	return $url;
+}
+
+/**
+ * thold_request_is_post - reports whether the current request was submitted with the POST method.
+ * Cacti's CSRF guard only validates the token on POST requests, so every state-changing action
+ * must refuse to run on any other method.
+ *
+ * @return bool True when the request method is POST.
+ */
+function thold_request_is_post(): bool {
+	return strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) === 'POST';
+}
+
+/**
+ * thold_state_change_blocked - reports whether a requested action changes state but did not arrive
+ * by POST, so that the caller must refuse it rather than run it without a CSRF token check.
+ *
+ * @param mixed $action        The requested action.
+ * @param array $state_actions The actions of the page that change state.
+ *
+ * @return bool True when the action changes state and the request is not a POST.
+ */
+function thold_state_change_blocked(mixed $action, array $state_actions): bool {
+	if (!is_string($action) || !in_array($action, $state_actions, true)) {
+		return false;
+	}
+
+	return !thold_request_is_post();
+}
+
+/**
+ * thold_bulk_action_blocked - reports whether a list page's bulk action (a drp_action submit) did
+ * not arrive by POST, so that the page must refuse it rather than run it without a CSRF token
+ * check.
+ *
+ * @return bool True when a bulk action was requested and the request is not a POST.
+ */
+function thold_bulk_action_blocked(): bool {
+	return isset_request_var('drp_action') && !thold_request_is_post();
+}
+
+/**
+ * thold_device_allowed - reports whether the current user may manage the given device, using
+ * Cacti's per-device permission check. Fails closed when the core check is unavailable.
+ *
+ * @param mixed $host_id The device id.
+ *
+ * @return bool True when the device exists in the user's permitted device set.
+ */
+function thold_device_allowed(mixed $host_id): bool {
+	if (!is_numeric($host_id) || (int) $host_id <= 0 || !function_exists('is_device_allowed')) {
+		return false;
+	}
+
+	return (bool) is_device_allowed((int) $host_id);
+}
+
+/**
+ * thold_command_columns - returns the threshold and threshold template columns holding the
+ * commands that are run on a high breach, a low breach and a restoral.
+ *
+ * @return array<int, string> The command column names.
+ */
+function thold_command_columns(): array {
+	return ['trigger_cmd_high', 'trigger_cmd_low', 'trigger_cmd_norm'];
+}
+
+/**
+ * thold_user_can_manage_commands - reports whether the current user may set the commands that a
+ * threshold runs. The commands run on the Cacti server, so on the web they are reserved to users
+ * who hold Cacti's Settings realm, and only while command execution is enabled. The command line
+ * runs as the Cacti administrator and is always allowed.
+ *
+ * @global array $config Cacti's global configuration array.
+ *
+ * @return bool True when the user may add or change threshold commands.
+ */
+function thold_user_can_manage_commands(): bool {
+	global $config;
+
+	if (is_array($config) && array_key_exists('is_web', $config) && !$config['is_web']) {
+		return true;
+	}
+
+	if (read_config_option('thold_enable_scripts') != 'on') {
+		return false;
+	}
+
+	return function_exists('api_user_realm_auth') && (bool) api_user_realm_auth('settings.php');
+}
+
+/**
+ * thold_apply_command_columns - sets the command columns of a threshold or threshold template
+ * being saved. A user who may manage commands saves the submitted commands; for anyone else the
+ * submitted commands are ignored, an existing row keeps its stored commands, and a new row keeps
+ * the commands it was seeded with (from its template), or none.
+ *
+ * @param array  $save  The row being saved, with its 'id' (0 or empty for a new row).
+ * @param string $table The table being saved: 'thold_data' or 'thold_template'.
+ *
+ * @return array The row with its command columns set.
+ */
+function thold_apply_command_columns(array $save, string $table): array {
+	$columns = thold_command_columns();
+
+	if (thold_user_can_manage_commands()) {
+		foreach ($columns as $column) {
+			$save[$column] = get_nfilter_request_var($column);
+		}
+
+		return $save;
+	}
+
+	$stored = [];
+
+	if (in_array($table, ['thold_data', 'thold_template'], true) && !empty($save['id'])) {
+		$stored = db_fetch_row_prepared('SELECT trigger_cmd_high, trigger_cmd_low, trigger_cmd_norm
+			FROM ' . $table . '
+			WHERE id = ?',
+			[$save['id']]);
+	}
+
+	foreach ($columns as $column) {
+		if (is_array($stored) && array_key_exists($column, $stored)) {
+			$save[$column] = $stored[$column];
+		} elseif (!isset($save[$column])) {
+			$save[$column] = '';
+		}
+	}
+
+	return $save;
+}
+
+/**
+ * thold_post_action_script - returns the JavaScript that defines tholdPostAction(url), which
+ * submits a state-changing action as a POST form carrying Cacti's CSRF token instead of
+ * following a GET link. The query string of the URL becomes the form fields.
+ *
+ * @return string JavaScript source to embed in a nonce-bearing script element.
+ */
+function thold_post_action_script(): string {
+	return "function tholdPostAction(url) {
+		var parts = String(url).split('?');
+		var form  = $('<form>', {method: 'post', action: parts[0]});
+		var name  = (typeof csrfMagicName !== 'undefined' ? csrfMagicName : '__csrf_magic');
+
+		form.append($('<input>', {type: 'hidden', name: name, value: csrfMagicToken}));
+
+		if (parts.length > 1) {
+			new URLSearchParams(parts.slice(1).join('?')).forEach(function(value, key) {
+				form.append($('<input>', {type: 'hidden', name: key, value: value}));
+			});
+		}
+
+		form.appendTo('body');
+		form[0].submit();
+	}";
 }
 
 /**
@@ -1182,7 +1354,7 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 
 	print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all' style='width:70%;height:50px;' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
 
-	$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget' value='" . __esc('Cancel', 'thold') . "' onClick='cactiReturnTo()'>";
+	$save_html = "<input type='button' id='thold_ack_cancel' class='ui-button ui-corner-all ui-widget' value='" . __esc('Cancel', 'thold') . "'>";
 
 	if (!empty($button)) {
 		$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
@@ -1199,6 +1371,12 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 	html_end_box();
 
 	form_end();
+
+	print "<script type='text/javascript' " . plugin_thold_csp_nonce() . ">
+		$('#thold_ack_cancel').on('click', function() {
+			cactiReturnTo();
+		});
+	</script>";
 
 	bottom_footer();
 }

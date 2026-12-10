@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Zulu\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Ngesimo"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Umlayezo Wokuqinisekisa"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Usuku"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Ukuphawula Akutholakalanga"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Ububanzi Besikhathi Segrafu"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Okujwayelekile"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Khubaza Yonke Imikhawulo"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Ukumaka leli bhokisi kuzokhubaza Izexwayiso Ezisheshayo kuyo yonke Imikhawulo. Lokhu kungasetshenziswa lapho kunesidingo sokwenza ukunakekelwa kunethiwekhi yakho."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Khubaza Yonke Imikhawulo"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Okuthandwayo kwezaziso"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Khubaza Izaziso Ezindala"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Ukumaka leli bhokisi kuzokhubaza Izexwayiso Ezindala kuyo yonke Imikhawulo. Izexwayiso Ezindala zichazwa njenganoma yiziphi Izexwayiso Ze-imeyili Eziqondile ezingahlobene noHlu Lwezaziso."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Khubaza Izaziso Ezindala"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Uma kukhethiwe, uma kwakhiwa Isifanekiso SoMkhawulo, Izilungiselelo Zaso Zezaziso, ngokuzenzakalela, zizoba ngezeSifanekiso SoMkhawulo."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Nika amandla Ukusebenza Kwemiyalo"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Ukumaka leli bhokisi kuzonika amandla ikhono lokusebenzisa imiyalo ezenzakalweni zokwephulwa koMkhawulo nezokubuyisela."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Nika amandla Isaziso Nge-Thold Ngayinye"
+msgid "Enable Command Execution"
+msgstr "Nika amandla Ukusebenza Kwemiyalo"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Ukumaka leli bhokisi kuzonika amandla ikhono lokugcina imizimba ye-imeyili yangokwezifiso yeMikhawulo."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Nika amandla Umugqa Wezaziso"
+msgid "Enable Per Thold Notification"
+msgstr "Nika amandla Isaziso Nge-Thold Ngayinye"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Ukumaka leli bhokisi kuzoshintsha i-Thold kusuka ekwenzeni Isaziso sangaphakathi kuya ekusebenziseni i-Notification Daemon, noma izaziso ezenziwa ngaphandle kwebhendi yi-Poller Yezaziso."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Nika amandla Ukuthumela Ama-imeyili Ezixwayiso Ezinhlwini Zezaziso Zesexwayiso"
+msgid "Enable Notification Queue"
+msgstr "Nika amandla Umugqa Wezaziso"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Maka leli bhokisi uma ufisa ukuthi abamukeli boHlu Lwezaziso Zesexwayiso bathole Ama-imeyili Esexwayiso Esiphuthumayo ngaphezu kwabamukeli bohlu Lwezaziso Zesexwayiso Esiphuthumayo. Lesi simo siyasebenza uma Izaziso Zesexwayiso ziya Kubalawuli futhi Izaziso Zesexwayiso Esiphuthumayo ziya Kubaphathi."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "I-Daemon Yomkhawulo"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Nika amandla Ukuthumela Ama-imeyili Ezixwayiso Ezinhlwini Zezaziso Zesexwayiso"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Nika amandla I-Daemon Yomkhawulo"
+msgid "Threshold Daemon"
+msgstr "I-Daemon Yomkhawulo"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Ukumaka leli bhokisi kuzonika amandla ukusetshenziswa kwe-daemon yoMkhawulo ezinikele. Lokhu kungasetshenziselwa ukukhulisa ukusebenza kwesistimu kanye/noma ukusabalalisa ukuqapha koMkhawulo kuseva ehlukile."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Phoqa Ukulungiswa Kwephutha Kwe-Daemon Yomkhawulo"
+msgid "Enable Threshold Daemon"
+msgstr "Nika amandla I-Daemon Yomkhawulo"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Ukumaka leli bhokisi kuzonika amandla ukulungisa amaphutha kwe-Threshold Daemon lapho isebenza kusuka ku-SystemD noma ngomugqa womyalo. Lolu shintsho luyaguquguquka futhi luzosebenza ngokushesha nje lapho iluphu elandelayo yoMkhawulo iqala."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Phoqa Ukulungiswa Kwephutha Kwe-Daemon Yomkhawulo"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Ukubhalwa Kwamalogi"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Bhala Elogini Ukuphulwa Komkhawulo"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Nika amandla ukuloga kwakho konke ukwehluleka koMkhawulo kuLog ye-Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Bhala Elogini Ukuphulwa Komkhawulo"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Bonisa igama Lomthombo Wedatha kuLogi uma lingekho."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Bhala Elogini Izinguquko Zomkhawulo"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Nika amandla ukuloga kwazo zonke izinguquko zoMkhawulo kuLog ye-Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Bhala Elogini Izinguquko Zomkhawulo"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Izinketho zokuthumela i-imeyili"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Thumela Ama-imeyili Ngokubaluleka Okuphuthumayo"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Kukuvumela ukuthi usethe Ama-imeyili ngokubaluleka okuphuthumayo"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Thumela Izexwayiso Njengombhalo"
+msgid "Send Emails with Urgent Priority"
+msgstr "Thumela Ama-imeyili Ngokubaluleka Okuphuthumayo"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Uma kukhethiwe, lokhu kuzokwenza ukuthi zonke Izexwayiso zithunyelwe njengama-imeyili ombhalo ongenalutho angenayo igrafu. Okuzenzakalelayo ngama-imeyili e-HTML anegrafu efakwe ngaphakathi ku-imeyili."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Thumela I-imeyili ngokwehlukana kulelo nalelo kheli"
+msgid "Send Alerts as Text"
+msgstr "Thumela Izexwayiso Njengombhalo"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Uma kukhethiwe, lokhu kuzokwenza ukuthi wonke ama-imeyili athunyelwe ngokuhlukana ekhelini ngalinye."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Thumela I-imeyili ngokwehlukana kulelo nalelo kheli"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Izinketho Zesaziso Sedivayisi"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Nika amandla Izaziso"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Nika amandla isaziso somsingathi Ofile/Olulamayo"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Nika amandla Izaziso"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Leli yikheli Le-imeyili lapho Izaziso Zedivayisi Efile zizothunyelwa khona uma kukhethwe Uhlu Lwezaziso Lomhlaba Wonke."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Iphutha Ledivayisi: <DESCRIPTION> (<HOSTNAME>) IPHANSI"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Isihloko Sokuba Phansi"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Lesi yisihloko Se-imeyili esizosetshenziselwa Imilayezo Yedivayisi Ephansi. Kunamathegi amaningi avamile okushintsha angasetshenziswa ahlanganisa:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (isikhathi sokugcina isimo siphezulu esimweni somlayezo wokuwa) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Iphutha Ledivayisi: <DESCRIPTION> (<HOSTNAME>) IPHANSI"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Umlayezo Wokuba Phansi"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Iphutha Lesistimu : <DESCRIPTION> (<HOSTNAME>) isesimweni esithi <DOWN/UP><br><br>Isayithi: <SITE><br>Indawo: <LOCATION><br>Isizathu: <MESSAGE><br>Isilinganiso sempendulo yesistimu: <AVG_TIME> ms<br>Ukutholakala kwesistimu: <AVAILABILITY><br>Isamba Sokuhlolwa Kusukela Ekusulweni: <TOT_POLL><br>Isamba Sokuhlolwa Okuhlulekile: <FAIL_POLL><br>Usuku Lokugcina Okuhlolwe LUPHANSI : <LAST_FAIL><br>Idivayisi Eseyike Yaba PHEZULU isikhathi esingange: <DOWNTIME><br>AMANOTHI: <NOTES><br>AMANOTHI Edivayisi: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Lona ngumlayezo ozoboniswa njengomzimba womlayezo wayo yonke Imilayezo Yedivayisi Ephezulu / Ephansi (Ubuningi Izinhlamvu Eziyi-1024). I-HTML ivunyelwe, kodwa izosuswa kuma-imeyili ombhalo kuphela. Kunamathegi amaningi avamile okushintsha angasetshenziswa ahlanganisa:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (isikhathi sokugcina isimo siphezulu esimweni somlayezo wokuwa) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Iphutha Lesistimu : <DESCRIPTION> (<HOSTNAME>) isesimweni esithi <DOWN/UP><br><br>Isayithi: <SITE><br>Indawo: <LOCATION><br>Isizathu: <MESSAGE><br>Isilinganiso sempendulo yesistimu: <AVG_TIME> ms<br>Ukutholakala kwesistimu: <AVAILABILITY><br>Isamba Sokuhlolwa Kusukela Ekusulweni: <TOT_POLL><br>Isamba Sokuhlolwa Okuhlulekile: <FAIL_POLL><br>Usuku Lokugcina Okuhlolwe LUPHANSI : <LAST_FAIL><br>Idivayisi Eseyike Yaba PHEZULU isikhathi esingange: <DOWNTIME><br>AMANOTHI: <NOTES><br>AMANOTHI Edivayisi: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Isaziso Sedivayisi: <DESCRIPTION> (<HOSTNAME>) ibuyile esimweni sokuba PHANSI"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Lesi yisihloko Se-imeyili esizosetshenziselwa Imilayezo Yedivayisi Ebuyayo. Kunamathegi amaningi avamile okushintsha angasetshenziswa ahlanganisa:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Isaziso Sedivayisi: <DESCRIPTION> (<HOSTNAME>) ibuyile esimweni sokuba PHANSI"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Isimo sesistimu <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Isayithi: <SITE><br>Indawo: <LOCATION><br>Impendulo ye-ping yamanje: <CUR_TIME> ms<br>Impendulo yesistimu emaphakathi : <AVG_TIME> ms<br>Ukutholakala kwesistimu: <AVAILABILITY><br>Ukuhlolwa Okuphelele Kusukela Ekusuleni: <TOT_POLL><br>Ukuhlolwa Okuhlulekile Okuphelele: <FAIL_POLL><br>Usuku Lokugcina Ihlolwe ISEBENZA: <LAST_FAIL><br>Idivayisi Ebiphansi Ngaphambilini isikhathi esingu: <DOWNTIME><br><br>Ulwazi lwe-Snmp:<br>Igama - <SNMP_HOSTNAME><br>Indawo - <SNMP_LOCATION><br>Isikhathi sokusebenza - <UPTIMETEXT> (<UPTIME> ms)<br>Isistimu - <SNMP_SYSTEM><br><br>QAPHELA: <NOTES><br>Amanothi Edivayisi: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Umlayezo Wokubuyisela"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Lona ngumlayezo ozoboniswa njengomzimba womlayezo wayo yonke Imilayezo Yedivayisi Ephezulu / Ephansi (Ubuningi Izinhlamvu Eziyi-1024). I-HTML ivunyelwe, kodwa izosuswa kuma-imeyili ombhalo kuphela. Kunamathegi amaningi avamile okushintsha angasetshenziswa ahlanganisa:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Isimo sesistimu <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Isayithi: <SITE><br>Indawo: <LOCATION><br>Impendulo ye-ping yamanje: <CUR_TIME> ms<br>Impendulo yesistimu emaphakathi : <AVG_TIME> ms<br>Ukutholakala kwesistimu: <AVAILABILITY><br>Ukuhlolwa Okuphelele Kusukela Ekusuleni: <TOT_POLL><br>Ukuhlolwa Okuhlulekile Okuphelele: <FAIL_POLL><br>Usuku Lokugcina Ihlolwe ISEBENZA: <LAST_FAIL><br>Idivayisi Ebiphansi Ngaphambilini isikhathi esingu: <DOWNTIME><br><br>Ulwazi lwe-Snmp:<br>Igama - <SNMP_HOSTNAME><br>Indawo - <SNMP_LOCATION><br>Isikhathi sokusebenza - <UPTIMETEXT> (<UPTIME> ms)<br>Isistimu - <SNMP_SYSTEM><br><br>QAPHELA: <NOTES><br>Amanothi Edivayisi: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Okuzenzakalelayo Komlayezo Wesaziso/Wesexwayiso"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Umlayezo We-alamu Yomkhawulo"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Kukhishwe Isexwayiso esidinga ukunakwa nguwe. <br><br><strong>Idivayisi</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Umlayezo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Lona umlayezo ozoboniswa phezulu kwawo wonke Ama-alamu Omkhawulo (Izinhlamvu ezingu-1024 MAX).  I-HTML ivumelekile, kodwa izosuswa Kuma-imeyili ombhalo kuphela.  Kukhona amathegi okushintsha ajwayelekile angasetshenziswa okuhlanganisa:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Kukhishwe Isexwayiso esidinga ukunakwa nguwe. <br><br><strong>Idivayisi</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Umlayezo</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Umlayezo Wesexwayiso Somkhawulo"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Lona umlayezo ozoboniswa phezulu kwazo zonke izexwayiso zoMkhawulo (Izinhlamvu ezingu-1024 MAX).  I-HTML ivumelekile, kodwa izosuswa Kuma-imeyili ombhalo kuphela.  Kukhona amathegi okushintsha ajwayelekile angasetshenziswa okuhlanganisa:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Umlayezo We-alamu Yomkhawulo"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Isexwayiso sikhishiwe esidinga ukunakwa kwakho. <br><br><strong>Idivayisi</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Umlayezo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Umlayezo Wokubuyisela Umkhawulo"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Lona umlayezo ozoboniswa phezulu kwazo zonke izexwayiso zoMkhawulo (Izinhlamvu ezingu-1024 MAX).  I-HTML ivumelekile, kodwa izosuswa Kuma-imeyili ombhalo kuphela.  Kukhona amathegi okushintsha ajwayelekile angasetshenziswa okuhlanganisa:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Umlayezo Wesexwayiso Somkhawulo"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Umkhawulo ubuyele esimweni esivamile. <br><br><strong>Idivayisi</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Umlayezo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Lona umlayezo ozoboniswa phezulu kwazo zonke izaziso zokubuyiselwa koMkhawulo (Izinhlamvu ezingu-1024 MAX).  I-HTML ivumelekile, kodwa izosuswa Kuma-imeyili ombhalo kuphela.  Kukhona amathegi okushintsha ajwayelekile angasetshenziswa okuhlanganisa:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Umkhawulo ubuyele esimweni esivamile. <br><br><strong>Idivayisi</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Umlayezo</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Umlayezo Wokubuyisela Umkhawulo"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Isifanekiso Sedatha Esingaphansi Kwesifanekiso Somkhawulo Asitholakalang
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Umthombo Wedatha Ongaphansi Kwesifanekiso Somkhawulo Awutholakalanga!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "Misa Okwesikhashana Izaziso kuze kube yilapho Umkhawulo usulungisiwe"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Qalisa Kabusha Izaziso zalo Mkhawulo oweqiwe"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Umlayezo Wokuqinisekisa"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Usuku"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Ukuphawula Akutholakalanga"
 
 #: thold_graph.php
 msgid "Ack History"

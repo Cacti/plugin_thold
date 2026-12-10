@@ -1159,11 +1159,11 @@ function thold_substitute_custom_data(string $string, string $l_escape, string $
 	}
 
 	if (is_array($local_data_id)) {
-		$local_data_ids = $local_data_id;
+		$local_data_ids = array_map('intval', $local_data_id);
 	} elseif ($local_data_id == '') {
 		return $string;
 	} else {
-		$local_data_ids = [$local_data_id];
+		$local_data_ids = [(int) $local_data_id];
 	}
 
 	$match       = $l_escape . 'custom_';
@@ -1201,7 +1201,7 @@ function thold_substitute_custom_data(string $string, string $l_escape, string $
 		);
 
 		if (cacti_sizeof($ids)) {
-			$data_template_data_ids = implode(', ', $ids);
+			$data_template_data_ids = implode(', ', array_map('intval', $ids));
 
 			foreach ($matches as $match) {
 				$query_array[] = $match;
@@ -1663,6 +1663,12 @@ function thold_build_cdef(int|string $cdef, mixed $value, int|string $local_data
 				$v1 = thold_expression_rpn_pop($stack);
 				$v2 = thold_expression_rpn_pop($stack);
 
+				if (!is_array($v1) || !is_array($v2)) {
+					cacti_log('WARNING: CDEF for Data ID ' . $local_data_id . ' has too few operands, Returning Original Data: ' . $oldvalue, false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
+
+					return $oldvalue;
+				}
+
 				$result = thold_rpn($v2['value'], $v1['value'], $cdef_array[$cursor]['value'], $local_data_id);
 
 				// put the result back on the stack.
@@ -1682,7 +1688,7 @@ function thold_build_cdef(int|string $cdef, mixed $value, int|string $local_data
 		return '';
 	}
 
-	return $stack[0]['value'];
+	return $stack[0]['value'] ?? $oldvalue;
 }
 
 /**

@@ -645,6 +645,17 @@ function bdd_restricted_add_from_template_lookups() {
 function bdd_restricted_add_from_template($local_graph_id) {
 	CactiStubs::$requestVars = ['host_id' => '1', 'local_graph_id' => (string) $local_graph_id, 'thold_template_id' => '3'];
 
-	// The action ends in a redirect; keep its header call out of the test output.
-	bdd_restricted_output('thold_add_graphs_action_execute');
+	$saved_method               = $_SERVER['REQUEST_METHOD'] ?? null;
+	$_SERVER['REQUEST_METHOD'] = 'POST';
+
+	try {
+		// The action ends in a redirect; keep its header call out of the test output.
+		bdd_restricted_output('thold_add_graphs_action_execute');
+	} finally {
+		if ($saved_method === null) {
+			unset($_SERVER['REQUEST_METHOD']);
+		} else {
+			$_SERVER['REQUEST_METHOD'] = $saved_method;
+		}
+	}
 }

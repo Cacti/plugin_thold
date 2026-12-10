@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "სტატუსის მიხედვით"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "დადასტურების შეტყობინება"
+
+#: includes/display.php
+msgid "Date"
+msgstr "თარიღი"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "კომენტარი აღმოჩენილი არაა"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "გრაფიკის ინტერვალი"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "ზოგადი"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "ყველა ზღვრის გამორთვა"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "ამ ველის მონიშვნა გამორთავს განგაშის შეტყობინებებს ყველა ზღვარზე. ეს გამოიყენება მაშინ, როდესაც საჭიროა ქსელში ტექნიკური მომსახურების ჩატარება."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "ყველა ზღვრის გამორთვა"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "გაფრთხილებების მორგება"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "მოძველებული გაფრთხილებების გამორთვა"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "ამ ველის მონიშვნა გამორთავს მოძველებულ განგაშს ყველა ზღვარზე. მოძველებული განგაში გულისხმობს ნებისმიერ კონკრეტულ ელფოსტის განგაშს, რომელიც არ არის დაკავშირებული შეტყობინებების სიასთან."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "მოძველებული გაფრთხილებების გამორთვა"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "თუ მონიშნულია, ზღვრის შაბლონის შექმნისას მისი შეტყობინებების პარამეტრები ნაგულისხმევად ეკუთვნის ზღვრის შაბლონს."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "ბრძანებების შესრულების ჩართვა"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "ამ ველის მონიშვნა ჩართავს ბრძანებების გაშვების შესაძლებლობას ზღვრის დარღვევისა და აღდგენის მოვლენებზე."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "თითოეული Thold-ის შეტყობინების ჩართვა"
+msgid "Enable Command Execution"
+msgstr "ბრძანებების შესრულების ჩართვა"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "ამ ველის მონიშვნა ჩართავს ზღვრებისთვის მორგებული ელფოსტის ტექსტების მართვის შესაძლებლობას."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "შეტყობინებების რიგის ჩართვა"
+msgid "Enable Per Thold Notification"
+msgstr "თითოეული Thold-ის შეტყობინების ჩართვა"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "ამ ველის მონიშვნა გადართავს Thold-ს ჩაშენებული შეტყობინებების გაგზავნიდან შეტყობინებების დემონის გამოყენებაზე ან შეტყობინებების გამომკითხავის მიერ დამოუკიდებლად შესრულებულ შეტყობინებებზე."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "განგაშის ელფოსტების გაფრთხილების შეტყობინებების სიებში გაგზავნის ჩართვა"
+msgid "Enable Notification Queue"
+msgstr "შეტყობინებების რიგის ჩართვა"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "მონიშნეთ ეს ველი, თუ გსურთ, რომ გაფრთხილების შეტყობინებების სიის მიმღებებმა მიიღონ განგაშის ელფოსტები განგაშის შეტყობინებების სიის მიმღებებთან ერთად. ეს გამოსადეგია, როდესაც გაფრთხილების შეტყობინებები იგზავნება ადმინისტრატორებთან, ხოლო განგაშის შეტყობინებები — ხელმძღვანელობასთან."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "შეზღუდვის დემონი"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "განგაშის ელფოსტების გაფრთხილების შეტყობინებების სიებში გაგზავნის ჩართვა"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "ზღვრის დემონის ჩართვა"
+msgid "Threshold Daemon"
+msgstr "შეზღუდვის დემონი"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "ამ ველის მონიშვნა ჩართავს გამოყოფილი ზღვრების დემონის გამოყენებას. ეს შეიძლება გამოყენებულ იქნას სისტემის წარმადობის გასაზრდელად და/ან ზღვრების მონიტორინგის ცალკე სერვერზე გასანაწილებლად."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "ზღვრების დემონის გამართვის იძულებითი ჩართვა"
+msgid "Enable Threshold Daemon"
+msgstr "ზღვრის დემონის ჩართვა"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "ამ ველის მონიშვნა ჩართავს ზღვრების დემონის გამართვის რეჟიმს SystemD-დან ან ბრძანების სტრიქონიდან მუშაობისას. ეს ცვლილება დინამიკურია და ძალაში შევა ზღვრების შემდეგი ციკლის დაწყებისთანავე."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "ზღვრების დემონის გამართვის იძულებითი ჩართვა"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "ჟურნალი"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "ზღვრის დარღვევების ჟურნალში ჩაწერა"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "ყველა ზღვრული ხარვეზის Cacti-ს ჟურნალში ჩაწერის ჩართვა."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "ზღვრის დარღვევების ჟურნალში ჩაწერა"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "მონაცემთა წყაროს სახელის ჩვენება ჟურნალში, თუ ის არ არის მითითებული."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "ჟურნალის ზღვრის ცვლილებები"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "ზღვრების ყველა ცვლილების Cacti-ს ჟურნალში ჩაწერის ჩართვა."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "ჟურნალის ზღვრის ცვლილებები"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "ელფოსტის მორგება"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "ელფოსტების სასწრაფო პრიორიტეტით გაგზავნა"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "საშუალებას გაძლევთ ელფოსტებს დაუყენოთ სასწრაფო პრიორიტეტი"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "განგაშების ტექსტურ ფორმატში გაგზავნა"
+msgid "Send Emails with Urgent Priority"
+msgstr "ელფოსტების სასწრაფო პრიორიტეტით გაგზავნა"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "თუ მონიშნულია, ყველა განგაში გაიგზავნება ჩვეულებრივი ტექსტური ელფოსტის სახით გრაფიკის გარეშე. ნაგულისხმევია HTML ელფოსტები, რომლებშიც გრაფიკი ჩაშენებულია წერილში."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "ელფოსტის ცალ-ცალკე გაგზავნა თითოეული მისამართისთვის"
+msgid "Send Alerts as Text"
+msgstr "განგაშების ტექსტურ ფორმატში გაგზავნა"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "თუ მონიშნულია, ყველა ელფოსტა გაიგზავნება ცალ-ცალკე თითოეული მისამართისთვის."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "ელფოსტის ცალ-ცალკე გაგზავნა თითოეული მისამართისთვის"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "მოწყობილობის გაფრთხილების მორგება"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "გაფრთხილებების ჩართვა"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "გათიშული/აღდგენადი ჰოსტის შეტყობინების ჩართვა"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "გაფრთხილებების ჩართვა"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "ეს არის ელფოსტის მისამართი, რომელზეც გაიგზავნება გათიშული მოწყობილობის შეტყობინებები, თუ არჩეულია შეტყობინებების გლობალური სია."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "მოწყობილობის შეცდომა: <DESCRIPTION> (<HOSTNAME>) გათიშულია"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "გათიშულის თემა"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "ეს არის ელფოსტის თემა, რომელიც გამოყენებული იქნება გათიშული მოწყობილობის შეტყობინებებისთვის. არსებობს რამდენიმე გავრცელებული ჩასანაცვლებელი ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (წინა აქტიური მდგომარეობის ხანგრძლივობა გათიშვის შეტყობინების შემთხვევაში) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "მოწყობილობის შეცდომა: <DESCRIPTION> (<HOSTNAME>) გათიშულია"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "გათიშვის შეტყობინება"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "სისტემის შეცდომა: <DESCRIPTION> (<HOSTNAME>) არის <DOWN/UP><br><br>ობიექტი: <SITE><br>მდებარეობა: <LOCATION><br>მიზეზი: <MESSAGE><br>სისტემის საშუალო პასუხი: <AVG_TIME> ms<br>სისტემის ხელმისაწვდომობა: <AVAILABILITY><br>სულ შემოწმება გასუფთავების შემდეგ: <TOT_POLL><br>სულ წარუმატებელი შემოწმება: <FAIL_POLL><br>გათიშულად შემოწმების ბოლო თარიღი: <LAST_FAIL><br>მოწყობილობა მანამდე მუშაობდა: <DOWNTIME><br>შენიშვნები: <NOTES><br>მოწყობილობის შენიშვნები: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "ეს არის შეტყობინება, რომელიც გამოჩნდება მოწყობილობის ჩართვის / გათიშვის ყველა შეტყობინების ძირითად ტექსტში (მაქს. 1024 სიმბოლო). HTML დაშვებულია, მაგრამ წაიშლება მხოლოდ ტექსტური ელფოსტებისთვის. არსებობს რამდენიმე გავრცელებული ჩასანაცვლებელი ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (წინა აქტიური მდგომარეობის ხანგრძლივობა გათიშვის შეტყობინების შემთხვევაში) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "სისტემის შეცდომა: <DESCRIPTION> (<HOSTNAME>) არის <DOWN/UP><br><br>ობიექტი: <SITE><br>მდებარეობა: <LOCATION><br>მიზეზი: <MESSAGE><br>სისტემის საშუალო პასუხი: <AVG_TIME> ms<br>სისტემის ხელმისაწვდომობა: <AVAILABILITY><br>სულ შემოწმება გასუფთავების შემდეგ: <TOT_POLL><br>სულ წარუმატებელი შემოწმება: <FAIL_POLL><br>გათიშულად შემოწმების ბოლო თარიღი: <LAST_FAIL><br>მოწყობილობა მანამდე მუშაობდა: <DOWNTIME><br>შენიშვნები: <NOTES><br>მოწყობილობის შენიშვნები: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "მოწყობილობის შეტყობინება: <DESCRIPTION> (<HOSTNAME>) დაბრუნდა გათიშული მდგომარეობიდან"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "ეს არის ელფოსტის თემა, რომელიც გამოყენებული იქნება აღდგენილი მოწყობილობის შეტყობინებებისთვის. არსებობს რამდენიმე გავრცელებული ჩასანაცვლებელი ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "მოწყობილობის შეტყობინება: <DESCRIPTION> (<HOSTNAME>) დაბრუნდა გათიშული მდგომარეობიდან"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>სისტემა <DESCRIPTION> (<HOSTNAME>) სტატუსი: <DOWN/UP><br><br>ობიექტი: <SITE><br>მდებარეობა: <LOCATION><br>მიმდინარე ping პასუხი: <CUR_TIME> ms<br>სისტემის საშუალო პასუხი: <AVG_TIME> ms<br>სისტემის ხელმისაწვდომობა: <AVAILABILITY><br>სულ შემოწმება გასუფთავების შემდეგ: <TOT_POLL><br>სულ წარუმატებელი შემოწმება: <FAIL_POLL><br>ჩართულად შემოწმების ბოლო თარიღი: <LAST_FAIL><br>მოწყობილობა მანამდე გათიშული იყო: <DOWNTIME><br><br>SNMP ინფორმაცია:<br>სახელი - <SNMP_HOSTNAME><br>მდებარეობა - <SNMP_LOCATION><br>მუშაობის დრო - <UPTIMETEXT> (<UPTIME> ms)<br>სისტემა - <SNMP_SYSTEM><br><br>შენიშვნა: <NOTES><br>მოწყობილობის შენიშვნები: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "აღდგენის შეტყობინება"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "ეს არის შეტყობინება, რომელიც გამოჩნდება მოწყობილობის ყველა ჩართული/გათიშული შეტყობინების ძირითად ტექსტში (მაქს. 1024 სიმბოლო). HTML დაშვებულია, მაგრამ წაიშლება მხოლოდ ტექსტური ელფოსტებისთვის. არსებობს რამდენიმე გავრცელებული ჩანაცვლების ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>სისტემა <DESCRIPTION> (<HOSTNAME>) სტატუსი: <DOWN/UP><br><br>ობიექტი: <SITE><br>მდებარეობა: <LOCATION><br>მიმდინარე ping პასუხი: <CUR_TIME> ms<br>სისტემის საშუალო პასუხი: <AVG_TIME> ms<br>სისტემის ხელმისაწვდომობა: <AVAILABILITY><br>სულ შემოწმება გასუფთავების შემდეგ: <TOT_POLL><br>სულ წარუმატებელი შემოწმება: <FAIL_POLL><br>ჩართულად შემოწმების ბოლო თარიღი: <LAST_FAIL><br>მოწყობილობა მანამდე გათიშული იყო: <DOWNTIME><br><br>SNMP ინფორმაცია:<br>სახელი - <SNMP_HOSTNAME><br>მდებარეობა - <SNMP_LOCATION><br>მუშაობის დრო - <UPTIMETEXT> (<UPTIME> ms)<br>სისტემა - <SNMP_SYSTEM><br><br>შენიშვნა: <NOTES><br>მოწყობილობის შენიშვნები: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "განგაშის/გაფრთხილების შეტყობინების ნაგულისხმევი პარამეტრები"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "ზღვრის განგაშის შეტყობინება"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "გამოიცა განგაში, რომელიც მოითხოვს თქვენს ყურადღებას.<br><br><strong>მოწყობილობა</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>შეტყობინება</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "ეს არის შეტყობინება, რომელიც გამოჩნდება ზღვრების ყველა განგაშის ზედა ნაწილში (მაქს. 1024 სიმბოლო). HTML დაშვებულია, მაგრამ წაიშლება მხოლოდ ტექსტური ელფოსტებისთვის. არსებობს რამდენიმე გავრცელებული ჩანაცვლების ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 #060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "გამოიცა განგაში, რომელიც მოითხოვს თქვენს ყურადღებას.<br><br><strong>მოწყობილობა</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>შეტყობინება</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "ზღვრის გაფრთხილების შეტყობინება"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "ეს არის შეტყობინება, რომელიც გამოჩნდება ზღვრების ყველა გაფრთხილების ზედა ნაწილში (მაქს. 1024 სიმბოლო). HTML დაშვებულია, მაგრამ წაიშლება მხოლოდ ტექსტური ელფოსტებისთვის. არსებობს რამდენიმე გავრცელებული ჩანაცვლების ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 #060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "ზღვრის განგაშის შეტყობინება"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "გამოიცა გაფრთხილება, რომელიც მოითხოვს თქვენს ყურადღებას.<br><br><strong>მოწყობილობა</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>შეტყობინება</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "ზღვრის აღდგენის შეტყობინება"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "ეს არის შეტყობინება, რომელიც გამოჩნდება ზღვრების ყველა გაფრთხილების ზედა ნაწილში (მაქს. 1024 სიმბოლო). HTML დაშვებულია, მაგრამ წაიშლება მხოლოდ ტექსტური ელფოსტებისთვის. არსებობს რამდენიმე გავრცელებული ჩანაცვლების ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 #060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "ზღვრის გაფრთხილების შეტყობინება"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "ზღვარი დაუბრუნდა ნორმალურ სტატუსს.<br><br><strong>მოწყობილობა</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>შეტყობინება</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "ეს არის შეტყობინება, რომელიც გამოჩნდება ზღვრების აღდგენის ყველა შეტყობინების ზედა ნაწილში (მაქს. 1024 სიმბოლო). HTML დაშვებულია, მაგრამ წაიშლება მხოლოდ ტექსტური ელფოსტებისთვის. არსებობს რამდენიმე გავრცელებული ჩანაცვლების ტეგი, რომელთა გამოყენებაც შესაძლებელია:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 #060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "ზღვარი დაუბრუნდა ნორმალურ სტატუსს.<br><br><strong>მოწყობილობა</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>შეტყობინება</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "ზღვრის აღდგენის შეტყობინება"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "ზღვრის შაბლონის დაქვემდებ�
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "ზღვრის შაბლონის დაქვემდებარებული მონაცემთა წყარო ვერ მოიძებნა!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3265,18 +3282,6 @@ msgstr "შეტყობინებების შეჩერება ზ�
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "შეტყობინებების განახლება ამ დარღვეული ზღვრისთვის"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "დადასტურების შეტყობინება"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "თარიღი"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "კომენტარი აღმოჩენილი არაა"
 
 #: thold_graph.php
 msgid "Ack History"

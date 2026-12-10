@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Japanese <https://translate.cacti.net/projects/cacti/thold/ja/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "ステータス別"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "確認"
+
+#: includes/display.php
+msgid "Date"
+msgstr "日付"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "コメントが見つかりません"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "グラフのテンプレート"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "一般"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "すべてのしきい値を無効にする"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "このチェックボックスをオンにすると、すべてのしきい値で警告が無効になります。ネットワークのメンテナンスを実行する必要があるときに使用できます。"
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "すべてのしきい値を無効にする"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "通知設定"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "レガシ通知を無効にする"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "このチェックボックスをオンにすると、すべてのしきい値でレガシーアラートが無効になります。レガシーアラートは、通知リストに関連付けられていない特定の電子メールアラートとして定義されています。"
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "レガシ通知を無効にする"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "オンにすると、しきい値テンプレートで作成するときに、その通知設定がデフォルトでしきい値テンプレートによって所有されます。"
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "コマンド実行を有効にする"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "このチェックボックスをオンにすると、しきい値違反イベントおよび復元イベントに対してコマンドを実行できます。"
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Thold Per Notificationを有効にする"
+msgid "Enable Command Execution"
+msgstr "コマンド実行を有効にする"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "このチェックボックスをオンにすると、しきい値のカスタム電子メール本文を管理することができます。"
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "通知キューを有効にする"
+msgid "Enable Per Thold Notification"
+msgstr "Thold Per Notificationを有効にする"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "このチェックボックスをオンにすると、Thold はインライン通知の実行から、通知デーモンまたは通知ポーラーによる帯域外での通知に切り替わります。"
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "警告通知リストへのアラートメール送信を有効にする"
+msgid "Enable Notification Queue"
+msgstr "通知キューを有効にする"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "アラート通知リストの受信者に加えて、警告通知リストの受信者にもアラートメールを送信する場合は、このチェックボックスをオンにしてください。これは、警告通知を管理者に、アラート通知をマネジメント層に送信する場合などに適用されます。"
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "しきい値デーモン"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "警告通知リストへのアラートメール送信を有効にする"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "しきい値デーモンを有効にする"
+msgid "Threshold Daemon"
+msgstr "しきい値デーモン"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "このチェックボックスをオンにすると、専用のThresholdデーモンを使用できるようになります。これを使用して、システムパフォーマンスを向上させたり、しきい値監視を別のサーバーに分散したりできます。"
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "しきい値デーモン"
+msgid "Enable Threshold Daemon"
+msgstr "しきい値デーモンを有効にする"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "このチェックボックスをオンにすると、SystemD またはコマンドラインから操作する際のしきい値デーモンのデバッグが有効になります。この変更は動的であり、次のしきい値ループが開始されるとすぐに有効になります。"
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "しきい値デーモン"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "ログイン"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "ログしきい値違反"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Cactiログへのすべてのしきい値障害のログ記録を有効にします。"
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "ログしきい値違反"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "存在しない場合は、ログにデータソース名を表示します。"
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "ログしきい値の変更"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Cactiログへのすべてのしきい値変更のロギングを有効にします。"
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "ログしきい値の変更"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "メールオプション"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "緊急優先でメールを送る"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "緊急を優先してメールを設定することができます"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "アラートをテキストとして送信"
+msgid "Send Emails with Urgent Priority"
+msgstr "緊急優先でメールを送る"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "チェックすると、すべてのアラートがグラフなしのプレーンテキストEメールとして送信されます。デフォルトはグラフが電子メールに埋め込まれたHTML電子メールです。"
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "各アドレスごとに個別にメールを送信する"
+msgid "Send Alerts as Text"
+msgstr "アラートをテキストとして送信"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "チェックすると、すべてのメールが各アドレスごとに個別に送信されます。"
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "各アドレスごとに個別にメールを送信する"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "デバイス通知オプション"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "通知を有効にする"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "デッド/リカバリーホスト通知を有効にする"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "通知を有効にする"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "これは、グローバル通知リストが選択されている場合にデッドデバイス通知が送信されるEメールアドレスです。"
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "デバイスエラー： <DESCRIPTION> （ <HOSTNAME> ） ダウンしています"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "ダウンデバイスの件名"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "これは停止中デバイスメッセージに使用されるメール件名です。使用できる共通の置換タグがいくつかあります:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062（停止メッセージの場合は直前の稼働継続時間） &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "デバイスエラー： <DESCRIPTION> （ <HOSTNAME> ） ダウンしています"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "ダウンデバイスメッセージ"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "システムエラー : <DESCRIPTION> (<HOSTNAME>) は <DOWN/UP> です<br><br>サイト: <SITE><br>場所: <LOCATION><br>理由: <MESSAGE><br>平均システム応答: <AVG_TIME> ms<br>システム可用性: <AVAILABILITY><br>クリア以降の合計チェック数: <TOT_POLL><br>失敗したチェックの合計数: <FAIL_POLL><br>最後に DOWN と確認された日時 : <LAST_FAIL><br>デバイスの前回の UP 期間: <DOWNTIME><br>メモ: <NOTES><br>デバイスメモ: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "これはすべての稼働中/停止中デバイスメッセージの本文として表示されるメッセージです（最大 1024 文字）。HTML は許可されますが、テキストのみのメールでは削除されます。使用できる共通の置換タグがいくつかあります:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062（停止メッセージの場合は直前の稼働継続時間） &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "システムエラー : <DESCRIPTION> (<HOSTNAME>) は <DOWN/UP> です<br><br>サイト: <SITE><br>場所: <LOCATION><br>理由: <MESSAGE><br>平均システム応答: <AVG_TIME> ms<br>システム可用性: <AVAILABILITY><br>クリア以降の合計チェック数: <TOT_POLL><br>失敗したチェックの合計数: <FAIL_POLL><br>最後に DOWN と確認された日時 : <LAST_FAIL><br>デバイスの前回の UP 期間: <DOWNTIME><br>メモ: <NOTES><br>デバイスメモ: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "デバイス通知： <DESCRIPTION> （ <HOSTNAME> ）DOWN状態から戻った"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "これは復旧中デバイスメッセージに使用されるメール件名です。使用できる共通の置換タグがいくつかあります:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "デバイス通知： <DESCRIPTION> （ <HOSTNAME> ）DOWN状態から戻った"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>システム <DESCRIPTION> (<HOSTNAME>) ステータス: <DOWN/UP><br><br>サイト: <SITE><br>場所: <LOCATION><br>現在の ping 応答: <CUR_TIME> ms<br>平均システム応答: <AVG_TIME> ms<br>システム可用性: <AVAILABILITY><br>クリア以降の合計チェック数: <TOT_POLL><br>失敗したチェックの合計: <FAIL_POLL><br>最終 UP 確認日時: <LAST_FAIL><br>デバイスの以前のダウン期間: <DOWNTIME><br><br>SNMP 情報:<br>名前 - <SNMP_HOSTNAME><br>場所 - <SNMP_LOCATION><br>稼働時間 - <UPTIMETEXT> (<UPTIME> ms)<br>システム - <SNMP_SYSTEM><br><br>注記: <NOTES><br>デバイス注記: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "デバイスメッセージの回復"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "これは、すべての UP / Down デバイスメッセージのメッセージ本文として表示されるメッセージです（最大 1024 文字）。HTML は使用できますが、テキストのみのメールでは削除されます。使用できる一般的な置換タグがいくつかあります:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>システム <DESCRIPTION> (<HOSTNAME>) ステータス: <DOWN/UP><br><br>サイト: <SITE><br>場所: <LOCATION><br>現在の ping 応答: <CUR_TIME> ms<br>平均システム応答: <AVG_TIME> ms<br>システム可用性: <AVAILABILITY><br>クリア以降の合計チェック数: <TOT_POLL><br>失敗したチェックの合計: <FAIL_POLL><br>最終 UP 確認日時: <LAST_FAIL><br>デバイスの以前のダウン期間: <DOWNTIME><br><br>SNMP 情報:<br>名前 - <SNMP_HOSTNAME><br>場所 - <SNMP_LOCATION><br>稼働時間 - <UPTIMETEXT> (<UPTIME> ms)<br>システム - <SNMP_SYSTEM><br><br>注記: <NOTES><br>デバイス注記: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "警告/警告メッセージのデフォルト"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "しきい値アラートメッセージ"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "注意が必要なアラートが発行されました。 <br><br> <strong>デバイス</strong> ： <DESCRIPTION> （ <HOSTNAME> ） <br> <strong>URL</strong> ： <URL><br> <strong>メッセージ</strong> ： <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "これは、すべてのしきい値アラート（255文字のMAX）の一番上に表示されるメッセージです。 HTMLは許可されていますが、テキストのみのEメールでは削除されます。使用できる記述子がいくつかあります。 <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "注意が必要なアラートが発行されました。 <br><br> <strong>デバイス</strong> ： <DESCRIPTION> （ <HOSTNAME> ） <br> <strong>URL</strong> ： <URL><br> <strong>メッセージ</strong> ： <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "しきい値警告メッセージ"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "これは、すべてのしきい値警告（255 Char MAX）の一番上に表示されるメッセージです。 HTMLは許可されていますが、テキストのみのEメールでは削除されます。使用できる記述子がいくつかあります。 <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "しきい値アラートメッセージ"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "注意が必要な警告が出されました。 <br><br> <strong>デバイス</strong> ： <DESCRIPTION> （ <HOSTNAME> ） <br> <strong>URL</strong> ： <URL><br> <strong>メッセージ</strong> ： <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "しきい値復旧メッセージ"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "これは、すべてのしきい値警告（255 Char MAX）の一番上に表示されるメッセージです。 HTMLは許可されていますが、テキストのみのEメールでは削除されます。使用できる記述子がいくつかあります。 <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "しきい値警告メッセージ"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "しきい値が正常なステータスに戻りました。<br><br><strong>デバイス</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>メッセージ</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "これは、すべてのしきい値復旧通知の先頭に表示されるメッセージです（最大 1024 文字）。HTML は使用できますが、テキストのみのメールでは削除されます。使用できる一般的な置換タグがいくつかあります:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "しきい値が正常なステータスに戻りました。<br><br><strong>デバイス</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>メッセージ</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "しきい値復旧メッセージ"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "しきい値テンプレートの下位データテンプレートが見
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "しきい値テンプレートの下位データソースが見つかりません！"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3263,18 +3280,6 @@ msgstr "しきい値がクリアされるまで通知を一時停止"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "超過したこのしきい値の通知を再開"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "確認"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "日付"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "コメントが見つかりません"
 
 #: thold_graph.php
 msgid "Ack History"

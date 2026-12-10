@@ -41,6 +41,27 @@ function plugin_thold_csp_nonce(): string {
 
 	return '';
 }
+
+/**
+ * thold_return_to_script - returns the nonce-bearing script that binds the plugin's
+ * `tholdReturnTo` Cancel buttons to cactiReturnTo(). Cacti 1.2.x binds its own
+ * `cactiReturnTo` class, but Cacti 1.3 does not, so the plugin binds its own class
+ * to work on both.
+ *
+ * @return string The script element to print after the Cancel button.
+ */
+function thold_return_to_script(): string {
+	return '<script type="text/javascript" ' . plugin_thold_csp_nonce() . ">
+	$(function() {
+		$('.tholdReturnTo').off('click').on('click', function() {
+			var url = $(this).data('url');
+
+			cactiReturnTo(url ? String(url) : undefined);
+		});
+	});
+	</script>";
+}
+
 /**
  * sanitize_thold_sort_string - cleans up a search string submitted by the user to be passed
  * to the database. NOTE: some of the code for this function came from the phpBB project.
@@ -68,6 +89,40 @@ function sanitize_thold_sort_string(string $string): string {
 	}
 
 	return $string;
+}
+
+/**
+ * thold_csv_safe_cell - neutralizes a CSV cell that a spreadsheet would run as a formula. Text
+ * starting with =, +, -, @, a tab or a carriage return gets a leading single quote; numbers such
+ * as -5 or -1.2 are left as they are.
+ *
+ * @param mixed $value The cell value.
+ *
+ * @return mixed The value, prefixed with a quote when it would be read as a formula.
+ */
+function thold_csv_safe_cell(mixed $value): mixed {
+	if (!is_string($value) || $value === '' || is_numeric($value)) {
+		return $value;
+	}
+
+	if (strpbrk($value[0], "=+-@\t\r") !== false) {
+		return "'" . $value;
+	}
+
+	return $value;
+}
+
+/**
+ * thold_csv_write_row - writes one row of an export as RFC 4180 CSV, with every cell passed
+ * through thold_csv_safe_cell().
+ *
+ * @param resource $handle The stream to write to, e.g. php://output.
+ * @param array    $row    The cell values.
+ *
+ * @return void
+ */
+function thold_csv_write_row($handle, array $row): void {
+	fputcsv($handle, array_map('thold_csv_safe_cell', $row), ',', '"', '');
 }
 
 /**
@@ -494,6 +549,28 @@ function plugin_thold_duration_convert(int|string|null $rra, mixed $data, string
 }
 
 /**
+ * thold_baseline_range_label - returns the display label for a baseline threshold's reference
+ * time range, expressed in steps of its data source, guarding against a missing or zero step.
+ *
+ * @param array $timearray Step-count => display label map (loaded from arrays.php).
+ * @param int|string|null $range The baseline reference time range in seconds (bl_ref_time_range).
+ * @param int|string|null $step The data source's rrd_step in seconds.
+ *
+ * @return string The matching label, or '-' when the step is not positive or no label matches.
+ */
+function thold_baseline_range_label(array $timearray, int|string|null $range, int|string|null $step): string {
+	$step = intval($step);
+
+	if ($step <= 0) {
+		return '-';
+	}
+
+	$key = intdiv(intval($range), $step);
+
+	return isset($timearray[$key]) ? (string) $timearray[$key] : '-';
+}
+
+/**
  * get_thold_severity - derives a threshold's display severity (normal, alert, warning, notice,
  * ack-required, disabled, or baseline) from its current hi/lo, time-based, or baseline fail
  * counters and trigger settings.
@@ -853,6 +930,26 @@ function thold_raise_message(string $message, int $level = MESSAGE_LEVEL_NONE): 
 
 	raise_message($message_id, $message, $level);
 	$thold_message_count++;
+}
+
+/**
+ * Raise a Cacti UI message whose text is trusted HTML.
+ *
+ * Cacti 1.3 escapes everything given to raise_message() and takes markup
+ * through raise_message_html(); Cacti 1.2 has only raise_message(), which
+ * prints the text as is. Either way the caller must escape every dynamic
+ * value in $html.
+ *
+ * @param string $message_id The message id.
+ * @param string $html       The message markup, with every dynamic value escaped.
+ * @param int    $level      The message severity (one of the MESSAGE_LEVEL_* constants).
+ *
+ * @return void
+ */
+function thold_raise_message_html(string $message_id, string $html, int $level = MESSAGE_LEVEL_NONE): void {
+	$raise = function_exists('raise_message_html') ? 'raise_message_html' : 'raise_message';
+
+	$raise($message_id, $html, $level);
 }
 
 /**

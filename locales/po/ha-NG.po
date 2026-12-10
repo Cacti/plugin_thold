@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hausa\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Ta Matsayi"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Saƙon Tabbatarwa"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Kwanan Wata"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Ba a Sami Sharhi Ba"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Tsawon Lokacin Zane"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Gabaɗaya"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Kashe Duk Iyakoki"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Yin alama a wannan akwatin zai kashe Faɗakarwa a kan dukkan Iyakoki. Ana iya amfani da wannan lokacin da ya zama dole a yi gyara a kan hanyar sadarwarka."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Kashe Duk Iyakoki"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Zaɓuɓɓukan Sanarwa"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Kashe Tsofaffin Sanarwa"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Yin alama a wannan akwatin zai kashe Tsohuwar Faɗakarwa a kan dukkan Iyakoki. Ana bayyana Tsohuwar Faɗakarwa a matsayin duk wata Keɓantacciyar Faɗakarwar Imel da ba ta da alaƙa da Jerin Sanarwa."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Kashe Tsofaffin Sanarwa"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Idan aka zaɓa, yayin ƙirƙirar Samfurin Iyaka, Samfurin Iyaka ne zai mallaki Saitunan Sanarwa nasa ta tsoho."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Kunna Aiwatar da Umarni"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Yin alama a wannan akwatin zai kunna ikon gudanar da umarnai lokacin ketare Iyaka da lokutan dawowa daidai."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Kunna Sanarwa ga Kowane Thold"
+msgid "Enable Command Execution"
+msgstr "Kunna Aiwatar da Umarni"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Yin alama a wannan akwatin zai kunna ikon kiyaye rubutun Imel na musamman don Iyakoki."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Kunna Layin Jiran Sanarwa"
+msgid "Enable Per Thold Notification"
+msgstr "Kunna Sanarwa ga Kowane Thold"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Yin alama a wannan akwatin zai mayar da Thold daga yin Sanarwa kai tsaye zuwa amfani da ko dai Notification Daemon, ko sanarwoyin da Mai Tattara Bayanai na Sanarwa ke yi a waje."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Kunna Aika Imel ɗin Faɗakarwa zuwa Jerin Sanarwoyin Gargaɗi"
+msgid "Enable Notification Queue"
+msgstr "Kunna Layin Jiran Sanarwa"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Yi alama a wannan akwatin idan kana son masu karɓa a Jerin Sanarwar Gargaɗi su karɓi Imel na Faɗakarwa ƙari ga masu karɓa a jerin Sanarwar Faɗakarwa. Wannan ya shafi lokacin da Sanarwar Gargaɗi ke zuwa ga Masu Gudanarwa kuma Sanarwar Faɗakarwa ke zuwa ga Hukumar Gudanarwa."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon na Iyaka"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Kunna Aika Imel ɗin Faɗakarwa zuwa Jerin Sanarwoyin Gargaɗi"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Kunna Daemon na Iyaka"
+msgid "Threshold Daemon"
+msgstr "Daemon na Iyaka"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Yin alama a wannan akwatin zai kunna amfani da keɓantaccen Threshold daemon. Ana iya amfani da wannan don ƙara ƙarfin aikin tsarin da/ko raba kulawar Iyaka zuwa wata sabar daban."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Tilasta Binciken Kuskure na Daemon ɗin Iyaka"
+msgid "Enable Threshold Daemon"
+msgstr "Kunna Daemon na Iyaka"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Yin alama a wannan akwatin zai kunna binciken kuskure na Threshold Daemon lokacin da yake aiki daga SystemD ko ta layin umarni. Wannan sauyi yana aiki nan take kuma zai fara aiki da zarar zagayen Iyaka na gaba ya fara."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Tilasta Binciken Kuskure na Daemon ɗin Iyaka"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Rajista"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Yi Rajistar Ketare Iyaka"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Kunna adana rajistar duk gazawar Iyaka zuwa Rajistar Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Yi Rajistar Ketare Iyaka"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Nuna sunan Tushen Bayanai a cikin Rajista idan ba ya nan."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Yi Rajistar Sauye-sauyen Iyaka"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Kunna adana rajistar duk sauye-sauyen Iyaka zuwa Rajistar Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Yi Rajistar Sauye-sauyen Iyaka"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Zaɓuɓɓukan Aika Imel"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Aika Imel da Fifiko na Gaggawa"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Yana ba ka damar saita Imel da fifikon gaggawa"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Aika Faɗakarwa a Matsayin Rubutu"
+msgid "Send Emails with Urgent Priority"
+msgstr "Aika Imel da Fifiko na Gaggawa"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Idan aka zaɓa, wannan zai sa a aika dukkan Faɗakarwa a matsayin Imel na rubutu tsantsa ba tare da jadawali ba. Tsoffin saituna sune Imel na HTML tare da jadawali a ciki."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Aika Imel daban-daban ga kowane adireshi"
+msgid "Send Alerts as Text"
+msgstr "Aika Faɗakarwa a Matsayin Rubutu"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Idan aka zaɓa, wannan zai sa a aika dukkan Imel daban-daban ga kowane adireshi."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Aika Imel daban-daban ga kowane adireshi"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Zaɓuɓɓukan Sanarwar Na'ura"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Kunna Sanarwoyi"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Kunna sanarwar mai masauki da ya mutu/ke farfaɗowa"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Kunna Sanarwoyi"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Wannan shine Adireshin Imel da za a aika Sanarwar Na'ura da Ta Mutu idan an zaɓi Jerin Sanarwa na Duniya."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Kuskuren Na'ura: <DESCRIPTION> (<HOSTNAME>) ta daina aiki"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Taken Daina Aiki"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Wannan shine batun Imel da za a yi amfani da shi don Saƙonnin Na'ura Da Ta Tsaya. Akwai alamomin maye gurbi da yawa da aka saba amfani da su da suka haɗa da:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (tsawon lokacin aiki na ƙarshe idan saƙon tsayawa ne) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Kuskuren Na'ura: <DESCRIPTION> (<HOSTNAME>) ta daina aiki"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Saƙon Daina Aiki"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Kuskuren Tsari : <DESCRIPTION> (<HOSTNAME>) yana <DOWN/UP><br><br>Wuri: <SITE><br>Mazauni: <LOCATION><br>Dalili: <MESSAGE><br>Matsakaicin amsar tsari: <AVG_TIME> ms<br>Samuwar tsari: <AVAILABILITY><br>Jimillar Bincike Tun Sharewa: <TOT_POLL><br>Jimillar Binciken da Ya Gaza: <FAIL_POLL><br>Ranar Ƙarshe da Aka Bincika a ƘASA : <LAST_FAIL><br>Tsawon Lokacin da Na'ura Ta Yi a SAMA: <DOWNTIME><br>BAYANAN KULA: <NOTES><br>BAYANAN KULA na Na'ura: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Wannan shine saƙon da za a nuna a matsayin jikin saƙo na dukkan Saƙonnin Na'ura Mai Aiki / Da Ta Tsaya (Haruffa 1024 IYA). An yarda da HTML, amma za a cire shi don Imel na rubutu kaɗai. Akwai alamomin maye gurbi da yawa da aka saba amfani da su da suka haɗa da:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (tsawon lokacin aiki na ƙarshe idan saƙon tsayawa ne) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Kuskuren Tsari : <DESCRIPTION> (<HOSTNAME>) yana <DOWN/UP><br><br>Wuri: <SITE><br>Mazauni: <LOCATION><br>Dalili: <MESSAGE><br>Matsakaicin amsar tsari: <AVG_TIME> ms<br>Samuwar tsari: <AVAILABILITY><br>Jimillar Bincike Tun Sharewa: <TOT_POLL><br>Jimillar Binciken da Ya Gaza: <FAIL_POLL><br>Ranar Ƙarshe da Aka Bincika a ƘASA : <LAST_FAIL><br>Tsawon Lokacin da Na'ura Ta Yi a SAMA: <DOWNTIME><br>BAYANAN KULA: <NOTES><br>BAYANAN KULA na Na'ura: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Sanarwar Na'ura: <DESCRIPTION> (<HOSTNAME>) ta dawo daga yanayin daina aiki"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Wannan shine batun Imel da za a yi amfani da shi don Saƙonnin Na'ura Da Ke Farfaɗowa. Akwai alamomin maye gurbi da yawa da aka saba amfani da su da suka haɗa da:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Sanarwar Na'ura: <DESCRIPTION> (<HOSTNAME>) ta dawo daga yanayin daina aiki"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Matsayin tsarin <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Wuri: <SITE><br>Muhalli: <LOCATION><br>Martanin ping na yanzu: <CUR_TIME> ms<br>Matsakaicin martanin tsarin: <AVG_TIME> ms<br>Samuwar tsarin: <AVAILABILITY><br>Jimillar bincike tun lokacin sharewa: <TOT_POLL><br>Jimillar binciken da suka kasa: <FAIL_POLL><br>Ranar bincike ta ƙarshe da yake AIKI: <LAST_FAIL><br>Na'ura da ta taɓa KASANCEWA A KASHE na tsawon: <DOWNTIME><br><br>Bayanin SNMP:<br>Suna - <SNMP_HOSTNAME><br>Muhalli - <SNMP_LOCATION><br>Lokacin aiki - <UPTIMETEXT> (<UPTIME> ms)<br>Tsari - <SNMP_SYSTEM><br><br>LURA: <NOTES><br>Bayanin Na'ura: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Saƙon farfaɗowa"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Wannan shine saƙon da za a nuna a matsayin jikin saƙo na dukkan Saƙonnin Na'ura Mai Aiki / Da Ta Tsaya (Haruffa 1024 IYA). An yarda da HTML, amma za a cire shi don Imel na rubutu kaɗai. Akwai alamomin maye gurbi da yawa da aka saba amfani da su da suka haɗa da:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Matsayin tsarin <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Wuri: <SITE><br>Muhalli: <LOCATION><br>Martanin ping na yanzu: <CUR_TIME> ms<br>Matsakaicin martanin tsarin: <AVG_TIME> ms<br>Samuwar tsarin: <AVAILABILITY><br>Jimillar bincike tun lokacin sharewa: <TOT_POLL><br>Jimillar binciken da suka kasa: <FAIL_POLL><br>Ranar bincike ta ƙarshe da yake AIKI: <LAST_FAIL><br>Na'ura da ta taɓa KASANCEWA A KASHE na tsawon: <DOWNTIME><br><br>Bayanin SNMP:<br>Suna - <SNMP_HOSTNAME><br>Muhalli - <SNMP_LOCATION><br>Lokacin aiki - <UPTIMETEXT> (<UPTIME> ms)<br>Tsari - <SNMP_SYSTEM><br><br>LURA: <NOTES><br>Bayanin Na'ura: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Tsoffin Saƙonnin Faɗakarwa/Gargaɗi"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Saƙon Faɗakarwar Iyaka"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "An fitar da Faɗakarwa da ke buƙatar kulawarka. <br><br><strong>Na'ura</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Saƙo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Wannan shi ne saƙon da za a nuna a saman duk Faɗakarwar Iyaka (Iyakar Haruffa 1024). Ana iya amfani da HTML, amma za a cire shi ga Imel na rubutu kaɗai. Akwai alamomin maye gurbi da dama na yau da kullum da za a iya amfani da su waɗanda suka haɗa da:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "An fitar da Faɗakarwa da ke buƙatar kulawarka. <br><br><strong>Na'ura</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Saƙo</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Saƙon Gargaɗin Iyaka"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Wannan shi ne saƙon da za a nuna a saman duk gargaɗin Iyaka (Iyakar Haruffa 1024). Ana iya amfani da HTML, amma za a cire shi ga Imel na rubutu kaɗai. Akwai alamomin maye gurbi da dama na yau da kullum da za a iya amfani da su waɗanda suka haɗa da:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#062 &#60DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Saƙon Faɗakarwar Iyaka"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "An fitar da Gargaɗi da ke buƙatar kulawarku. <br><br><strong>Na'ura</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Saƙo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Saƙon Dawowar Iyaka zuwa Daidai"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Wannan shi ne saƙon da za a nuna a saman duk gargaɗin Iyaka (Iyakar Haruffa 1024). Ana iya amfani da HTML, amma za a cire shi ga Imel na rubutu kaɗai. Akwai alamomin maye gurbi da dama na yau da kullum da za a iya amfani da su waɗanda suka haɗa da:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#062 &#60DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Saƙon Gargaɗin Iyaka"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Wata Iyaka ta koma matsayi na yau da kullun. <br><br><strong>Na'ura</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Saƙo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Wannan shi ne saƙon da za a nuna a saman duk sanarwar dawowar Iyaka zuwa daidai (Iyakar Haruffa 1024). Ana iya amfani da HTML, amma za a cire shi ga Imel na rubutu kaɗai. Akwai alamomin maye gurbi da dama na yau da kullum da za a iya amfani da su waɗanda suka haɗa da:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#062 &#60DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Wata Iyaka ta koma matsayi na yau da kullun. <br><br><strong>Na'ura</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Saƙo</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Saƙon Dawowar Iyaka zuwa Daidai"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Ba a Samo Samfurin Bayanai na Ƙarƙashin Samfurin Iyaka ba!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Ba a Samo Tushen Bayanai na Ƙarƙashin Samfurin Iyaka ba!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "Dakatar da Sanarwa na Ɗan Lokaci har sai Iyaka ta wuce"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Ci gaba da Sanarwa don wannan Iyaka da aka karya"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Saƙon Tabbatarwa"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Kwanan Wata"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Ba a Sami Sharhi Ba"
 
 #: thold_graph.php
 msgid "Ack History"

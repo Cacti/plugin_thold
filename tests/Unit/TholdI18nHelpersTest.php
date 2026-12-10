@@ -44,13 +44,19 @@ final class TholdI18nHelpersTest extends TestCase {
 	}
 
 	public function test_invokes_template_creation_reporting_from_data_source_and_graph_actions(): void {
+		$_SERVER['REQUEST_METHOD']                    = 'POST';
 		CactiStubs::$requestVars['selected_items']    = serialize([10]);
 		CactiStubs::$requestVars['thold_template_id'] = 5;
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', ['id' => 5, 'data_source_name' => 'traffic_in']);
 		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM data_template_rrd', []);
 
-		$this->assertSame('plugin_thold_create', thold_data_source_action_execute('plugin_thold_create'));
-		$this->assertSame('plugin_thold_create', thold_graphs_action_execute('plugin_thold_create'));
+		try {
+			$this->assertSame('plugin_thold_create', thold_data_source_action_execute('plugin_thold_create'));
+			$this->assertSame('plugin_thold_create', thold_graphs_action_execute('plugin_thold_create'));
+		} finally {
+			unset($_SERVER['REQUEST_METHOD']);
+		}
+
 		$this->assertCount(2, CactiStubs::callsTo('raise_message'));
 	}
 }

@@ -226,6 +226,44 @@ final class PollerSchedulingTest extends TestCase {
 	}
 
 	/**
+	 * Identifiers from the poller output are cast to integers before they are
+	 * put in the IN () list, and the daemon cache rows are written with bound
+	 * parameters rather than interpolated values.
+	 *
+	 * @return void
+	 */
+	public function testTheDaemonPathDoesNotInterpolateRawIdentifiers(): void {
+		CactiStubs::$configOptions['thold_daemon_enable'] = 'on';
+
+		$GLOBALS['config']['poller_id'] = '1); DROP TABLE thold_data; -- ';
+
+		$readings = [
+			['local_data_id' => '7) OR (1=1', 'times' => [1700000000 => ['traffic_in' => 5]]],
+		];
+
+		CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT id, local_data_id, thread_id', [
+			['id' => 3, 'local_data_id' => 7, 'thread_id' => '1, 1, 1, 1); DROP TABLE x; -- '],
+		]);
+
+		thold_poller_output($readings);
+
+		$select = array_values(array_filter(CactiStubs::$calls, static function ($call) {
+			return strpos($call['sql'], 'SELECT id, local_data_id, thread_id') !== false;
+		}));
+
+		$this->assertCount(1, $select);
+		$this->assertMatchesRegularExpression('/IN \(7\)/', $select[0]['sql']);
+
+		$inserts = array_values(array_filter(CactiStubs::$calls, static function ($call) {
+			return strpos($call['sql'], 'plugin_thold_daemon_data') !== false;
+		}));
+
+		$this->assertCount(1, $inserts);
+		$this->assertStringNotContainsString('DROP TABLE', $inserts[0]['sql']);
+		$this->assertStringContainsString('(?, ?, ?, ?, ?)', $inserts[0]['sql']);
+	}
+
+	/**
 	 * A threshold row shaped like thold_poller_output()'s non-daemon query
 	 * (td/dtr/dtd columns), evaluating quietly as a gauge.
 	 *

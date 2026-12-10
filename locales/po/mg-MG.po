@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Malagasy\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Araka ny Sata"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Hafatra fankatoavana"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Daty"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Tsy hita ny fanamarihana"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Elanelam-potoanan'ny kisary"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Ankapobeny"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Ataovy tsy mavitrika ny Fetra rehetra"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Ny fanamarihana ity boaty ity dia hanafoana ny fanairana amin'ny Fetra rehetra. Azo ampiasaina izany rehefa ilaina ny manao fikojakojana eo amin'ny tambajotranao."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Ataovy tsy mavitrika ny Fetra rehetra"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Safidin'ny fampandrenesana"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Ataovy tsy mavitrika ny fampandrenesana taloha"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Ny fanamarihana ity boaty ity dia hanafoana ny fanairana taloha amin'ny Fetra rehetra. Ny fanairana taloha dia ireo fanairana Mailaka manokana tsy mifandray amin'ny lisitry ny fampandrenesana."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Ataovy tsy mavitrika ny fampandrenesana taloha"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Raha voamarika, rehefa mamorona Modely Fetra, dia ho an'ny Modely Fetra ny Fandrindrana Fampahafantarana azy amin'ny fomba mahazatra."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Alefaso ny fanatanterahana baiko"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Ny fanamarihana ity boaty ity dia hampavitrika ny fahafahana mandefa baiko amin'ny hetsika fihoarana sy fiverenana amin'ny laoniny ny Fetra."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Alefaso ny fampandrenesana isaky ny Thold"
+msgid "Enable Command Execution"
+msgstr "Alefaso ny fanatanterahana baiko"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Ny fanamarihana ity boaty ity dia hampavitrika ny fahafahana mitazona votoatin'ny Mailaka manokana ho an'ny Fetra."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Alefaso ny filaharana fampandrenesana"
+msgid "Enable Per Thold Notification"
+msgstr "Alefaso ny fampandrenesana isaky ny Thold"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Ny fanamarihana ity boaty ity dia hanova ny Thold tsy hanao fampandrenesana mivantana fa hampiasa ny Notification Daemon, na fampandrenesana tanterahin'ny Poller fampandrenesana ivelan'ny zotra."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Alefaso ny fandefasana mailaka fanairana any amin'ny lisitra fampandrenesana Fampitandremana"
+msgid "Enable Notification Queue"
+msgstr "Alefaso ny filaharana fampandrenesana"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Mariho ity boaty ity raha tianao handray mailaka fampitandremana mahery vaika ireo ao amin'ny lisitry ny fampandrenesana Fampitandremana ho fanampin'ireo mpandray ao amin'ny lisitry ny fampandrenesana fanairana. Miasa izany rehefa mandeha any amin'ny Mpitantana ny fampandrenesana Fampitandremana ary mandeha any amin'ny Fitantanana kosa ny fampandrenesana fanairana."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon Fetra"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Alefaso ny fandefasana mailaka fanairana any amin'ny lisitra fampandrenesana Fampitandremana"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Alefaso ny daemon'ny Fetra"
+msgid "Threshold Daemon"
+msgstr "Daemon Fetra"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Ny fanamarihana ity boaty ity dia hampavitrika ny fampiasana daemon Fetra natokana. Azo ampiasaina izany mba hampitomboana ny fahombiazan'ny rafitra sy/na hizarana ny fanaraha-maso Fetra amin'ny lohamilina hafa."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Terena ny Debug amin'ny Daemon Fetra"
+msgid "Enable Threshold Daemon"
+msgstr "Alefaso ny daemon'ny Fetra"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Ny fanamarihana ity boaty ity dia hampavitrika ny fizahana hadisoana amin'ny Threshold Daemon rehefa miasa avy amin'ny SystemD na amin'ny alalan'ny andalana baiko. Miova eo no ho eo izany ary hanomboka manan-kery raha vao manomboka ny tsingerina Fetra manaraka."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Terena ny Debug amin'ny Daemon Fetra"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Firaketana"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Raketo ny fandikana ny Fetra"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Ataovy mavitrika ny fitahirizana ny tsy fahombiazana rehetra amin'ny Fetra ao amin'ny Diarin'i Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Raketo ny fandikana ny Fetra"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Asehoy ao amin'ny diarin'asa ny anaran'ny loharanon'angona raha tsy misy izany."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Raketo ny fiovan'ny Fetra"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Ataovy mavitrika ny fitahirizana ny fanovana rehetra amin'ny Fetra ao amin'ny Diarin'i Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Raketo ny fiovan'ny Fetra"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Safidy fandefasana mailaka"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Alefaso miaraka amin'ny laharam-pahamehana maika ny Mailaka"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Mamela anao hametraka Mailaka manana laharam-pahamehana maika"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Alefaso ho lahatsoratra ny fanairana"
+msgid "Send Emails with Urgent Priority"
+msgstr "Alefaso miaraka amin'ny laharam-pahamehana maika ny Mailaka"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Raha voamarika, dia halefa amin'ny endrika Mailaka lahatsoratra tsotra tsy misy kisary ny Fampandrenesana rehetra. Ny mahazatra dia Mailaka HTML misy ny Kisary tafiditra ao anatiny."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Alefaso mitokana ny Mailaka ho an'ny adiresy tsirairay"
+msgid "Send Alerts as Text"
+msgstr "Alefaso ho lahatsoratra ny fanairana"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Raha voamarika, dia halefa mitokana isaky ny adiresy ny Mailaka rehetra."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Alefaso mitokana ny Mailaka ho an'ny adiresy tsirairay"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Safidy fampandrenesana fitaovana"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Alefaso ny fampandrenesana"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Alefaso ny fampandrenesana mpampiantrano maty/miverina velona"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Alefaso ny fampandrenesana"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Ity ny Adiresy Mailaka handefasana ny Fampahafantarana Fitaovana Maty raha toa ka voasafidy ny Lisitra Fampahafantarana Ankapobeny."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Hadisoan'ny fitaovana: <DESCRIPTION> (<HOSTNAME>) dia TSY MANDEHA"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Lohateny rehefa maty"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Ity ny lohahevitry ny Mailaka izay hampiasaina amin'ny Hafatra Fitaovana Maty. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatin'izany:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (faharetan'ny sata mandeha farany raha hafatra maty) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Hadisoan'ny fitaovana: <DESCRIPTION> (<HOSTNAME>) dia TSY MANDEHA"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Hafatra rehefa maty"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Hadisoan'ny rafitra : <DESCRIPTION> (<HOSTNAME>) dia <DOWN/UP><br><br>Toerana: <SITE><br>Toerana misy azy: <LOCATION><br>Antony: <MESSAGE><br>Valinteny antonony avy amin'ny rafitra: <AVG_TIME> ms<br>Fahazoana mampiasa ny rafitra: <AVAILABILITY><br>Totalin'ny fanamarinana hatramin'ny fanadiovana: <TOT_POLL><br>Totalin'ny fanamarinana tsy nahomby: <FAIL_POLL><br>Daty farany nanamarinana fa DOWN : <LAST_FAIL><br>Fitaovana UP teo aloha nandritra ny: <DOWNTIME><br>FANAMARIHANA: <NOTES><br>FANAMARIHANA momba ny Fitaovana: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Ity ny hafatra izay haseho ho votoatin'ny Hafatra Fitaovana Mandeha / Maty rehetra (Litera 1024 FARAFAHABETSANY). Azo atao ny HTML, saingy hesorina ho an'ny Mailaka lahatsoratra ihany. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatin'izany:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (faharetan'ny sata mandeha farany raha hafatra maty) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Hadisoan'ny rafitra : <DESCRIPTION> (<HOSTNAME>) dia <DOWN/UP><br><br>Toerana: <SITE><br>Toerana misy azy: <LOCATION><br>Antony: <MESSAGE><br>Valinteny antonony avy amin'ny rafitra: <AVG_TIME> ms<br>Fahazoana mampiasa ny rafitra: <AVAILABILITY><br>Totalin'ny fanamarinana hatramin'ny fanadiovana: <TOT_POLL><br>Totalin'ny fanamarinana tsy nahomby: <FAIL_POLL><br>Daty farany nanamarinana fa DOWN : <LAST_FAIL><br>Fitaovana UP teo aloha nandritra ny: <DOWNTIME><br>FANAMARIHANA: <NOTES><br>FANAMARIHANA momba ny Fitaovana: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Fampandrenesana fitaovana: <DESCRIPTION> (<HOSTNAME>) dia niverina avy tamin'ny toetra TSY MANDEHA"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Ity ny lohahevitry ny Mailaka izay hampiasaina amin'ny Hafatra Fitaovana Miverina Miasa. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatin'izany:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Fampandrenesana fitaovana: <DESCRIPTION> (<HOSTNAME>) dia niverina avy tamin'ny toetra TSY MANDEHA"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Sata rafitra <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Toerana: <SITE><br>Toerana misy azy: <LOCATION><br>Valintenin'ny ping ankehitriny: <CUR_TIME> ms<br>Salantsalany valintenin'ny rafitra: <AVG_TIME> ms<br>Fahazoana ampiasaina ny rafitra: <AVAILABILITY><br>Totalin'ny fanamarinana hatramin'ny famafana: <TOT_POLL><br>Totalin'ny fanamarinana tsy nahomby: <FAIL_POLL><br>Daty farany voamarin-tsara: <LAST_FAIL><br>Fitaovana tsy nandeha taloha nandritra ny: <DOWNTIME><br><br>Fampahalalana SNMP:<br>Anarana - <SNMP_HOSTNAME><br>Toerana misy azy - <SNMP_LOCATION><br>Fotoana fiasana - <UPTIMETEXT> (<UPTIME> ms)<br>Rafitra - <SNMP_SYSTEM><br><br>FANAMARIHANA: <NOTES><br>Fanamarihana momba ny Fitaovana: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Hafatra fanarenana"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Ity ny hafatra izay haseho ho votoatin'ny Hafatra Fitaovana Mandeha / Maty rehetra (Litera 1024 FARAFAHABETSANY). Azo atao ny HTML, saingy hesorina ho an'ny Mailaka lahatsoratra ihany. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatin'izany:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Sata rafitra <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Toerana: <SITE><br>Toerana misy azy: <LOCATION><br>Valintenin'ny ping ankehitriny: <CUR_TIME> ms<br>Salantsalany valintenin'ny rafitra: <AVG_TIME> ms<br>Fahazoana ampiasaina ny rafitra: <AVAILABILITY><br>Totalin'ny fanamarinana hatramin'ny famafana: <TOT_POLL><br>Totalin'ny fanamarinana tsy nahomby: <FAIL_POLL><br>Daty farany voamarin-tsara: <LAST_FAIL><br>Fitaovana tsy nandeha taloha nandritra ny: <DOWNTIME><br><br>Fampahalalana SNMP:<br>Anarana - <SNMP_HOSTNAME><br>Toerana misy azy - <SNMP_LOCATION><br>Fotoana fiasana - <UPTIMETEXT> (<UPTIME> ms)<br>Rafitra - <SNMP_SYSTEM><br><br>FANAMARIHANA: <NOTES><br>Fanamarihana momba ny Fitaovana: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Hafatra fampandrenesana/fampitandremana mahazatra"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Hafatra Fampandrenesana Fetra"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Nisy fanairana navoaka izay mila ny sainao. <br><br><strong>Fitaovana</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Hafatra</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Ity no hafatra haseho eo an-tampon'ny Fampandrenesana Fetra rehetra (1024 litera farafahabetsany). Ekena ny HTML, fa hesorina ho an'ny Mailaka lahatsoratra fotsiny. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatiny:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Nisy fanairana navoaka izay mila ny sainao. <br><br><strong>Fitaovana</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Hafatra</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Hafatra Fampitandremana momba ny Fetra"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Ity no hafatra haseho eo an-tampon'ny fampitandremana Fetra rehetra (1024 litera farafahabetsany). Ekena ny HTML, fa hesorina ho an'ny Mailaka lahatsoratra fotsiny. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatiny:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Hafatra Fampandrenesana Fetra"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Nisy Fampitandremana navoaka izay mitaky ny fifantohanao. <br><br><strong>Fitaovana</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Hafatra</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Hafatra Famerenana amin'ny Laoniny ny Fetra"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Ity no hafatra haseho eo an-tampon'ny fampitandremana Fetra rehetra (1024 litera farafahabetsany). Ekena ny HTML, fa hesorina ho an'ny Mailaka lahatsoratra fotsiny. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatiny:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Hafatra Fampitandremana momba ny Fetra"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Niverina amin'ny sata ara-dalàna ny Fetra iray. <br><br><strong>Fitaovana</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Hafatra</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Ity no hafatra haseho eo an-tampon'ny fampandrenesana famerenana amin'ny laoniny ny Fetra rehetra (1024 litera farafahabetsany). Ekena ny HTML, fa hesorina ho an'ny Mailaka lahatsoratra fotsiny. Misy marika fanoloana mahazatra maromaro azo ampiasaina ao anatiny:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Niverina amin'ny sata ara-dalàna ny Fetra iray. <br><br><strong>Fitaovana</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Hafatra</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Hafatra Famerenana amin'ny Laoniny ny Fetra"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Tsy hita ny Modely angona ambany ao amin'ny Modely Fetra!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Tsy hita ny Loharanon'angona ambany ao amin'ny Modely Fetra!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "Aato ny fampandrenesana mandra-pialan'ny Fetra"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Tohizo indray ny fampandrenesana ho an'ity Fetra nihoatra ity"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Hafatra fankatoavana"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Daty"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Tsy hita ny fanamarihana"
 
 #: thold_graph.php
 msgid "Ack History"

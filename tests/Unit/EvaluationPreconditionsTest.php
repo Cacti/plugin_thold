@@ -54,6 +54,12 @@ it('builds a stand-in device during polling and refuses a device that is not up'
 	expect(thold_evaluation_device(['id' => 5, 'host_id' => 2]))->toBeNull();
 });
 
+it('does not evaluate a threshold whose device no longer exists (#979)', function () {
+	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM host', false);
+
+	expect(thold_evaluation_device(['id' => 5, 'host_id' => 2]))->toBeNull();
+});
+
 it('does not evaluate a breaching threshold on a device that is down', function () {
 	$scenario = ThresholdScenario::threshold(['thold_hi' => '10', 'lastread' => 50]);
 

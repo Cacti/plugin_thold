@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Arabic (Morocco)\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "حسب الحالة"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "رسالة شكر وتقدير"
+
+#: includes/display.php
+msgid "Date"
+msgstr "التاريخ"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "لم يتم العثور على التعليق"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "الرسم البياني Timespan"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "عام"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "تعطيل جميع الحدود"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "سيؤدي تحديد هذا المربع إلى تعطيل التنبيه على جميع العتبات.  يمكن استخدام هذا عندما يكون من الضروري إجراء الصيانة على شبكتك."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "تعطيل جميع الحدود"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "تفضيلات الإشعارات"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "تعطيل الإشعارات القديمة"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "سيؤدي تحديد هذا المربع إلى تعطيل التنبيه القديم على جميع الحدود.  يتم تعريف التنبيه القديم على أنه أي تنبيهات بريد إلكتروني محددة غير مرتبطة بقائمة إشعارات."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "تعطيل الإشعارات القديمة"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "إذا تم تحديده ، عند الإنشاء في قالب العتبة ، فإن إعدادات الإشعارات الخاصة به ، بشكل افتراضي ، ستكون مملوكة لقالب العتبة."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "تمكين تنفيذ الأوامر"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "سيؤدي تحديد هذا المربع إلى تمكين القدرة على تشغيل الأوامر على خرق العتبة وأحداث إعادة التعيين."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "تمكين الإخطار لكل Thold"
+msgid "Enable Command Execution"
+msgstr "تمكين تنفيذ الأوامر"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "سيؤدي تحديد هذا المربع إلى تمكين القدرة على الاحتفاظ بأجسام البريد الإلكتروني المخصصة للعتبات."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "تمكين قائمة انتظار الإشعارات"
+msgid "Enable Per Thold Notification"
+msgstr "تمكين الإخطار لكل Thold"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "سيؤدي تحديد هذا المربع إلى تبديل Thold من أداء إعلام مضمن إلى استخدام إما برنامج إعلام خفي أو إعلامات يتم إجراؤها خارج النطاق بواسطة مستقص الإشعارات."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "تمكين إرسال رسائل البريد الإلكتروني للتنبيه إلى قوائم إشعارات التحذير"
+msgid "Enable Notification Queue"
+msgstr "تمكين قائمة انتظار الإشعارات"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "حدد هذا المربع إذا كنت ترغب في أن يتلقى مستلمو قائمة إشعارات التحذير رسائل بريد إلكتروني للتنبيه بالإضافة إلى أجهزة استقبال قائمة إشعارات التنبيه.  تنطبق هذه الحالة عندما تنتقل إعلامات التحذير إلى المسؤولين وتنتقل إعلامات التنبيه إلى الإدارة."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "عتبة الشيطان"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "تمكين إرسال رسائل البريد الإلكتروني للتنبيه إلى قوائم إشعارات التحذير"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "تمكين عتبة الخفي"
+msgid "Threshold Daemon"
+msgstr "عتبة الشيطان"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "سيؤدي تحديد هذا المربع إلى تمكين استخدام برنامج خفي عتبة مخصص. يمكن استخدام هذا لزيادة أداء النظام و / أو لتوزيع مراقبة العتبة على خادم منفصل."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "فرض عتبة الخفي التصحيح"
+msgid "Enable Threshold Daemon"
+msgstr "تمكين عتبة الخفي"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "سيؤدي تحديد هذا المربع إلى تمكين تصحيح أخطاء Threshold Daemon عند التشغيل من SystemD أو من خلال سطر الأوامر.  هذا التغيير ديناميكي وسيدخل حيز التنفيذ بمجرد بدء حلقة العتبة التالية."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "فرض عتبة الخفي التصحيح"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "تسجيل الدخول"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "خروقات عتبة السجل"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "تمكين تسجيل جميع حالات فشل العتبة إلى سجل الصبار."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "خروقات عتبة السجل"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "إظهار اسم مصدر البيانات في السجل إذا لم يكن موجودا."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "تغييرات عتبة السجل"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "تمكين تسجيل جميع تغييرات العتبة إلى سجل الصبار."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "تغييرات عتبة السجل"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "خيارات البريد الإلكتروني"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "إرسال رسائل البريد الإلكتروني مع أولوية عاجلة"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "يسمح لك بتعيين رسائل البريد الإلكتروني ذات الأولوية العاجلة"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "إرسال التنبيهات كنص"
+msgid "Send Emails with Urgent Priority"
+msgstr "إرسال رسائل البريد الإلكتروني مع أولوية عاجلة"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "إذا تم تحديده ، فسيؤدي ذلك إلى إرسال جميع التنبيهات كرسائل بريد إلكتروني بنص عادي بدون رسم بياني.  الافتراضي هو رسائل البريد الإلكتروني بتنسيق HTML مع الرسم البياني المضمن في البريد الإلكتروني."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "إرسال بريد إلكتروني بشكل منفصل لكل عنوان"
+msgid "Send Alerts as Text"
+msgstr "إرسال التنبيهات كنص"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "إذا تم تحديده ، فسيؤدي ذلك إلى إرسال جميع رسائل البريد الإلكتروني بشكل منفصل لكل عنوان."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "إرسال بريد إلكتروني بشكل منفصل لكل عنوان"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "خيارات إعلام الجهاز"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "تمكين الإشعارات"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "تمكين إعلام المضيف الميت / المسترد"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "تمكين الإشعارات"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "هذا هو عنوان البريد الإلكتروني الذي سيتم إرسال إشعارات الجهاز الميت إليه إذا تم تحديد قائمة الإشعارات العامة."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "خطأ في الجهاز: <DESCRIPTION> (<HOSTNAME>) متوقف"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "أسفل الموضوع"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "هذا هو موضوع البريد الإلكتروني الذي سيُستخدم لرسائل توقف الجهاز. هناك عدة وسوم استبدال شائعة يمكن استخدامها وتشمل:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (مدة الحالة السابقة للعمل في حالة رسالة التوقف) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "خطأ في الجهاز: <DESCRIPTION> (<HOSTNAME>) متوقف"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "أسفل الرسالة"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "خطأ في النظام: <DESCRIPTION> (<HOSTNAME>) في حالة <DOWN/UP><br><br>الموقع: <SITE><br>المكان: <LOCATION><br>السبب: <MESSAGE><br>متوسط استجابة النظام: <AVG_TIME> مللي ثانية<br>توافر النظام: <AVAILABILITY><br>إجمالي الفحوصات منذ المسح: <TOT_POLL><br>إجمالي الفحوصات الفاشلة: <FAIL_POLL><br>تاريخ آخر فحص توقف: <LAST_FAIL><br>مدة عمل الجهاز السابقة: <DOWNTIME><br>ملاحظات: <NOTES><br>ملاحظات الجهاز: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "هذه هي الرسالة التي ستُعرض كنص رسالة لجميع رسائل عمل / توقف الجهاز (بحد أقصى 1024 حرفًا). يُسمح باستخدام HTML، ولكن ستتم إزالته في رسائل البريد الإلكتروني النصية فقط. هناك عدة وسوم استبدال شائعة يمكن استخدامها وتشمل:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (مدة الحالة السابقة للعمل في حالة رسالة التوقف) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "خطأ في النظام: <DESCRIPTION> (<HOSTNAME>) في حالة <DOWN/UP><br><br>الموقع: <SITE><br>المكان: <LOCATION><br>السبب: <MESSAGE><br>متوسط استجابة النظام: <AVG_TIME> مللي ثانية<br>توافر النظام: <AVAILABILITY><br>إجمالي الفحوصات منذ المسح: <TOT_POLL><br>إجمالي الفحوصات الفاشلة: <FAIL_POLL><br>تاريخ آخر فحص توقف: <LAST_FAIL><br>مدة عمل الجهاز السابقة: <DOWNTIME><br>ملاحظات: <NOTES><br>ملاحظات الجهاز: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "إشعار الجهاز: <DESCRIPTION> (<HOSTNAME>) عاد من حالة التوقف"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "هذا هو موضوع البريد الإلكتروني الذي سيُستخدم لرسائل تعافي الجهاز. هناك عدة وسوم استبدال شائعة يمكن استخدامها وتشمل:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "إشعار الجهاز: <DESCRIPTION> (<HOSTNAME>) عاد من حالة التوقف"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>حالة النظام <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>الموقع: <SITE><br>المكان: <LOCATION><br>استجابة ping الحالية: <CUR_TIME> مللي ثانية<br>متوسط استجابة النظام: <AVG_TIME> مللي ثانية<br>توافر النظام: <AVAILABILITY><br>إجمالي الفحوصات منذ المسح: <TOT_POLL><br>إجمالي الفحوصات الفاشلة: <FAIL_POLL><br>آخر تاريخ فحص ناجح: <LAST_FAIL><br>الجهاز متوقف مسبقًا لمدة: <DOWNTIME><br><br>معلومات SNMP:<br>الاسم - <SNMP_HOSTNAME><br>المكان - <SNMP_LOCATION><br>مدة التشغيل - <UPTIMETEXT> (<UPTIME> مللي ثانية)<br>النظام - <SNMP_SYSTEM><br><br>ملاحظة: <NOTES><br>ملاحظات الجهاز: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "استعادة الرسالة"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "هذه هي الرسالة التي سيتم عرضها كنص رسالة لجميع رسائل الجهاز لأعلى / لأسفل (1024 Char MAX).  HTML مسموح به ، ولكن ستتم إزالته لرسائل البريد الإلكتروني النصية فقط.  هناك العديد من علامات الاستبدال الشائعة التي يمكن استخدامها في تشمل:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &&#060MESSAGE#062 &#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME& #062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>حالة النظام <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>الموقع: <SITE><br>المكان: <LOCATION><br>استجابة ping الحالية: <CUR_TIME> مللي ثانية<br>متوسط استجابة النظام: <AVG_TIME> مللي ثانية<br>توافر النظام: <AVAILABILITY><br>إجمالي الفحوصات منذ المسح: <TOT_POLL><br>إجمالي الفحوصات الفاشلة: <FAIL_POLL><br>آخر تاريخ فحص ناجح: <LAST_FAIL><br>الجهاز متوقف مسبقًا لمدة: <DOWNTIME><br><br>معلومات SNMP:<br>الاسم - <SNMP_HOSTNAME><br>المكان - <SNMP_LOCATION><br>مدة التشغيل - <UPTIMETEXT> (<UPTIME> مللي ثانية)<br>النظام - <SNMP_SYSTEM><br><br>ملاحظة: <NOTES><br>ملاحظات الجهاز: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "الإعدادات الافتراضية لرسالة التنبيه/التحذير"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "رسالة تنبيه العتبة"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "تم إصدار تنبيه يتطلب انتباهك. <br><br><strong>جهاز</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>الرسالة</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "هذه هي الرسالة التي سيتم عرضها في الجزء العلوي من جميع تنبيهات العتبة (1024 حرف كحد أقصى).  HTML مسموح به ، ولكن ستتم إزالته لرسائل البريد الإلكتروني النصية فقط.  هناك العديد من علامات الاستبدال الشائعة التي يمكن استخدامها في تشمل:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES> &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "تم إصدار تنبيه يتطلب انتباهك. <br><br><strong>جهاز</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>الرسالة</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "رسالة تحذير العتبة"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "هذه هي الرسالة التي سيتم عرضها في الجزء العلوي من جميع تحذيرات العتبة (1024 Char MAX).  HTML مسموح به ، ولكن ستتم إزالته لرسائل البريد الإلكتروني النصية فقط.  هناك العديد من علامات الاستبدال الشائعة التي يمكن استخدامها في تشمل:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES> &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "رسالة تنبيه العتبة"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "تم إصدار تحذير يتطلب انتباهك. <br><br><strong>الجهاز</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>الرسالة</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "رسالة إعادة تأهيل العتبة"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "هذه هي الرسالة التي سيتم عرضها في الجزء العلوي من جميع تحذيرات العتبة (1024 Char MAX).  HTML مسموح به ، ولكن ستتم إزالته لرسائل البريد الإلكتروني النصية فقط.  هناك العديد من علامات الاستبدال الشائعة التي يمكن استخدامها في تشمل:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES> &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "رسالة تحذير العتبة"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "عادت العتبة إلى الحالة الطبيعية. <br><br><strong>الجهاز</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>الرسالة</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "هذه هي الرسالة التي سيتم عرضها في الجزء العلوي من جميع إشعارات إعادة تأهيل العتبة (1024 حرفا كحد أقصى).  HTML مسموح به ، ولكن ستتم إزالته لرسائل البريد الإلكتروني النصية فقط.  هناك العديد من علامات الاستبدال الشائعة التي يمكن استخدامها في تشمل:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES> &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "عادت العتبة إلى الحالة الطبيعية. <br><br><strong>الجهاز</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>الرسالة</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "رسالة إعادة تأهيل العتبة"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "لم يتم العثور على قالب البيانات الثانوي
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "لم يتم العثور على مصدر البيانات التابع لقالب العتبة!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3272,18 +3289,6 @@ msgstr "تعليق الإخطارات حتى يتم مسح الحد الأدنى
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "استئناف الإخطارات لهذا الحد المخترق"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "رسالة شكر وتقدير"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "التاريخ"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "لم يتم العثور على التعليق"
 
 #: thold_graph.php
 msgid "Ack History"

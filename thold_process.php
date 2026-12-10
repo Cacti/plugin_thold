@@ -260,6 +260,10 @@ while (true) {
 				thold_cacti_log('WARNING: Failed to remove processed rows from the Threshold Daemon queue.', $thread);
 			}
 
+			// The parent treats a worker without a recent heartbeat as hung, so a
+			// worker draining a long backlog reports in after every batch.
+			heartbeat_process('thold', 'child', $thread);
+
 			unset($tholds, $rrd_reindexed, $rrd_time_reindexed);
 		}
 
@@ -366,7 +370,8 @@ function thold_db_connection(): bool {
  *                      when the connection failed.
  */
 function thold_db_reconnect(object|false|null $cnn_id = null): object|false {
-	global $config, $database_default, $database_hostname, $database_username, $database_password, $database_port, $database_ssl, $database_type;
+	global $config, $database_default, $database_hostname, $database_username, $database_password, $database_port, $database_retries,
+		$database_ssl, $database_ssl_key, $database_ssl_cert, $database_ssl_ca, $database_type;
 
 	chdir(__DIR__);
 
@@ -380,8 +385,8 @@ function thold_db_reconnect(object|false|null $cnn_id = null): object|false {
 	restore_error_handler();
 	set_error_handler('thold_error_handler');
 
-	// Connect to the database server
-	$cnn_id = db_connect_real($database_hostname, $database_username, $database_password, $database_default, $database_type, $database_port, $database_ssl);
+	// Connect to the database server, with the same arguments the daemon reconnects with
+	$cnn_id = db_connect_real($database_hostname, $database_username, $database_password, $database_default, $database_type, $database_port, $database_retries, $database_ssl, $database_ssl_key, $database_ssl_cert, $database_ssl_ca);
 
 	// Restore Cacti's Error handler
 	restore_error_handler();

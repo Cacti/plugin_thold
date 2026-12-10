@@ -92,6 +92,100 @@ function thold_template_avail_devices(int|string|null $thold_template_id = 0): s
 }
 
 /**
+ * thold_quote_sort_column - backtick-quotes a (possibly table-qualified) column name for use in
+ * an ORDER BY clause.
+ *
+ * @param string $column The column name, e.g. 'name' or 'h.hostname'.
+ *
+ * @return string The quoted column, e.g. '`h`.`hostname`'.
+ */
+function thold_quote_sort_column(string $column): string {
+	$column = preg_replace('/[^A-Za-z0-9_.]/', '', $column) ?? '';
+
+	return '`' . implode('`.`', explode('.', $column)) . '`';
+}
+
+/**
+ * thold_sanitize_order_by - builds an ORDER BY expression from a requested sort column and
+ * direction. The column must be on the page's allowlist and the direction must be ASC or DESC;
+ * anything else is replaced by the defaults, so request input never reaches the SQL verbatim.
+ *
+ * @param mixed  $column            The requested sort column.
+ * @param mixed  $direction         The requested sort direction.
+ * @param array  $allowed           The sortable column names for the page.
+ * @param string $default_column    The column to sort on when $column is not allowed.
+ * @param string $default_direction The direction to use when $direction is not ASC or DESC.
+ *
+ * @return string The '`column` DIRECTION' expression, without the ORDER BY keyword.
+ */
+function thold_sanitize_order_by(mixed $column, mixed $direction, array $allowed, string $default_column, string $default_direction = 'ASC'): string {
+	$column = is_string($column) ? trim($column) : '';
+
+	if (!in_array($column, $allowed, true)) {
+		$column = $default_column;
+	}
+
+	$direction = is_string($direction) ? strtoupper(trim($direction)) : '';
+
+	if ($direction !== 'ASC' && $direction !== 'DESC') {
+		$direction = strtoupper($default_direction) === 'DESC' ? 'DESC' : 'ASC';
+	}
+
+	return thold_quote_sort_column($column) . ' ' . $direction;
+}
+
+/**
+ * thold_get_order_by - returns the page's ORDER BY expression, restricted to allowlisted columns.
+ * Cacti's get_order_string() keeps multi-column sorts in the session; each of its terms is
+ * re-validated here and rebuilt from the allowlist. If any term is not a plain allowlisted column
+ * with an ASC/DESC direction, the request's single sort_column/sort_direction is used instead,
+ * through thold_sanitize_order_by().
+ *
+ * @param array  $allowed           The sortable column names for the page.
+ * @param string $default_column    The column to sort on when the request's column is not allowed.
+ * @param string $default_direction The direction to use when the request's direction is invalid.
+ *
+ * @return string The ORDER BY expression, without the ORDER BY keyword.
+ */
+function thold_get_order_by(array $allowed, string $default_column, string $default_direction = 'ASC'): string {
+	$order = function_exists('get_order_string') ? (string) get_order_string() : '';
+	$order = trim(preg_replace('/^\s*ORDER\s+BY\s+/i', '', $order) ?? '');
+	$terms = [];
+
+	if ($order !== '') {
+		foreach (explode(',', $order) as $term) {
+			if (!preg_match('/^\s*(?:(INET_ATON|NATURAL_SORT_KEY)\(\s*)?(`?[A-Za-z0-9_]+`?(?:\.`?[A-Za-z0-9_]+`?)?)(?(1)\s*\))\s+(ASC|DESC)\s*$/i', $term, $matches)) {
+				$terms = [];
+
+				break;
+			}
+
+			$column = str_replace('`', '', $matches[2]);
+
+			if (!in_array($column, $allowed, true)) {
+				$terms = [];
+
+				break;
+			}
+
+			$quoted = thold_quote_sort_column($column);
+
+			if ($matches[1] !== '') {
+				$quoted = strtoupper($matches[1]) . '(' . $quoted . ')';
+			}
+
+			$terms[] = $quoted . ' ' . strtoupper($matches[3]);
+		}
+	}
+
+	if (cacti_sizeof($terms)) {
+		return implode(', ', $terms);
+	}
+
+	return thold_sanitize_order_by(get_request_var('sort_column'), get_request_var('sort_direction'), $allowed, $default_column, $default_direction);
+}
+
+/**
  * thold_allowed_sql_clauses - builds the WHERE, ORDER BY and LIMIT clauses shared by
  * get_allowed_thresholds() and get_allowed_threshold_logs(), binding the graph id and applying
  * the graph authentication policy of the resolved user.
@@ -697,7 +791,7 @@ function thold_get_allowed_devices(string $sql_where = '', string $order_by = 'd
 	}
 
 	if ($device_id > 0) {
-		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . " h.id = $device_id";
+		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . ' h.id = ' . (int) $device_id;
 	}
 
 	$graph_auth_method = read_config_option('graph_auth_method');

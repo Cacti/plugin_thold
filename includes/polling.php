@@ -133,9 +133,11 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 
 	foreach ($rrd_update_array as $item) {
 		if (isset($item['times'][key($item['times'])])) {
-			$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $item['local_data_id'];
-			$rrd_reindexed[$item['local_data_id']]      = $item['times'][key($item['times'])];
-			$rrd_time_reindexed[$item['local_data_id']] = key($item['times']);
+			$local_data_id = (int) $item['local_data_id'];
+
+			$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $local_data_id;
+			$rrd_reindexed[$local_data_id]      = $item['times'][key($item['times'])];
+			$rrd_time_reindexed[$local_data_id] = key($item['times']);
 		}
 	}
 
@@ -152,10 +154,12 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 
 				foreach ($rrd_update_array_chunk as $item) {
 					if (isset($item['times'][key($item['times'])])) {
-						$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $item['local_data_id'];
+						$local_data_id = (int) $item['local_data_id'];
 
-						$rrd_reindexed[$item['local_data_id']]	     = $item['times'][key($item['times'])];
-						$rrd_time_reindexed[$item['local_data_id']] = key($item['times']);
+						$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $local_data_id;
+
+						$rrd_reindexed[$local_data_id]      = $item['times'][key($item['times'])];
+						$rrd_time_reindexed[$local_data_id] = key($item['times']);
 					}
 				}
 
@@ -177,13 +181,18 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 						(poller_id, id, thread_id, rrd_reindexed, rrd_time_reindexed) VALUES ';
 
 					foreach ($thold_items as $packet) {
-						$sql_values = '';
+						$placeholders = implode(', ', array_fill(0, cacti_sizeof($packet), '(?, ?, ?, ?, ?)'));
+						$params       = [];
 
 						foreach ($packet as $thold_item) {
-							$sql_values .= ($sql_values != '' ? ', ' : '') . '(' . $config['poller_id'] . ', ' . $thold_item['id'] . ', ' . $thold_item['thread_id'] . ',  ' . db_qstr(json_encode($rrd_reindexed[$thold_item['local_data_id']])) . ', ' . $rrd_time_reindexed[$thold_item['local_data_id']] . ')';
+							$params[] = $config['poller_id'];
+							$params[] = $thold_item['id'];
+							$params[] = $thold_item['thread_id'];
+							$params[] = json_encode($rrd_reindexed[$thold_item['local_data_id']]);
+							$params[] = $rrd_time_reindexed[$thold_item['local_data_id']];
 						}
 
-						db_execute($sql_insert . $sql_values);
+						db_execute_prepared($sql_insert . $placeholders, $params);
 					}
 				}
 			}
@@ -379,7 +388,7 @@ function thold_check_all_thresholds(): int {
 				ON h.id = td.host_id
 				LEFT JOIN data_template_rrd AS dtr
 				ON dtr.id = td.data_template_rrd_id
-				WHERE h.poller_id = ' . $config['poller_id'] . "
+				WHERE h.poller_id = ' . (int) $config['poller_id'] . "
 				AND thold_per_enabled = 'on'
 				AND (
 					thold_template_id = 0
@@ -416,8 +425,9 @@ function thold_check_all_thresholds(): int {
 	}
 
 	$tholds = api_plugin_hook_function('thold_get_live_hosts', db_fetch_assoc($sql_query));
+	$tholds = is_array($tholds) ? $tholds : [];
 
-	$total_tholds = sizeof($tholds);
+	$total_tholds = cacti_sizeof($tholds);
 
 	$checked = [];
 
@@ -507,7 +517,9 @@ function thold_update_host_status(): int {
 
 			$notify_list_id = 0;
 
-			if (!sizeof($host)) {
+			if ($host === false) {
+				// The lookup itself failed: keep the record so a later poll can still send the restoral
+			} elseif (!cacti_sizeof($host)) {
 				db_execute_prepared('DELETE
 					FROM plugin_thold_host_failed
 					WHERE host_id = ?',
@@ -614,34 +626,34 @@ function thold_update_host_status(): int {
 					$msg = __('<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response : <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Devices Previously DOWN for: <DOWNTIME><br><br>SNMP Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES>', 'thold');
 				}
 
-				$msg = thold_str_replace('<SUBJECT>', $subject, $msg);
-				$msg = thold_str_replace('<HOSTNAME>', $host['hostname'], $msg);
+				$msg = thold_str_replace('<SUBJECT>', html_escape($subject), $msg);
+				$msg = thold_str_replace('<HOSTNAME>', html_escape($host['hostname']), $msg);
 				$msg = thold_str_replace('<HOST_ID>', $host['id'], $msg);
-				$msg = thold_str_replace('<DESCRIPTION>', $host['description'], $msg);
-				$msg = thold_str_replace('<SITE>', $site, $msg);
-				$msg = thold_str_replace('<LOCATION>', $host['location'], $msg);
-				$msg = thold_str_replace('<UPTIME>', $snmp_uptime, $msg);
-				$msg = thold_str_replace('<UPTIMETEXT>', $uptimelong, $msg);
+				$msg = thold_str_replace('<DESCRIPTION>', html_escape($host['description']), $msg);
+				$msg = thold_str_replace('<SITE>', html_escape($site), $msg);
+				$msg = thold_str_replace('<LOCATION>', html_escape($host['location']), $msg);
+				$msg = thold_str_replace('<UPTIME>', html_escape($snmp_uptime), $msg);
+				$msg = thold_str_replace('<UPTIMETEXT>', html_escape($uptimelong), $msg);
 
 				$msg = thold_str_replace('<TIME>', time(), $msg);
 				$msg = thold_str_replace('<DATE>', date(CACTI_DATE_TIME_FORMAT), $msg);
 				$msg = thold_str_replace('<DATE_RFC822>', date(DATE_RFC822), $msg);
 
-				$msg = thold_str_replace('<DOWNTIME>', $downtimemsg, $msg);
+				$msg = thold_str_replace('<DOWNTIME>', html_escape($downtimemsg), $msg);
 				$msg = thold_str_replace('<MESSAGE>', '', $msg);
 				$msg = thold_str_replace('<DOWN/UP>', 'UP', $msg);
 
-				$msg = thold_str_replace('<SNMP_HOSTNAME>', $snmp_hostname, $msg);
-				$msg = thold_str_replace('<SNMP_LOCATION>', $snmp_location, $msg);
-				$msg = thold_str_replace('<SNMP_CONTACT>', $snmp_contact, $msg);
-				$msg = thold_str_replace('<SNMP_SYSTEM>', html_split_string($snmp_system), $msg);
-				$msg = thold_str_replace('<LAST_FAIL>', $host['status_fail_date'], $msg);
+				$msg = thold_str_replace('<SNMP_HOSTNAME>', html_escape($snmp_hostname), $msg);
+				$msg = thold_str_replace('<SNMP_LOCATION>', html_escape($snmp_location), $msg);
+				$msg = thold_str_replace('<SNMP_CONTACT>', html_escape($snmp_contact), $msg);
+				$msg = thold_str_replace('<SNMP_SYSTEM>', html_split_string(html_escape($snmp_system)), $msg);
+				$msg = thold_str_replace('<LAST_FAIL>', html_escape($host['status_fail_date']), $msg);
 				$msg = thold_str_replace('<AVAILABILITY>', number_format_i18n(($host['availability']), 2) . ' %', $msg);
 				$msg = thold_str_replace('<TOT_POLL>', number_format_i18n($host['total_polls']), $msg);
 				$msg = thold_str_replace('<FAIL_POLL>', number_format_i18n($host['failed_polls']), $msg);
 				$msg = thold_str_replace('<CUR_TIME>', number_format_i18n(($host['cur_time']), 2), $msg);
 				$msg = thold_str_replace('<AVG_TIME>', number_format_i18n(($host['avg_time']), 2), $msg);
-				$msg = thold_str_replace('<NOTES>', $host['notes'], $msg);
+				$msg = thold_str_replace('<NOTES>', html_escape($host['notes']), $msg);
 				$msg = thold_str_replace("\n", '<br>', $msg);
 
 				if (api_plugin_is_enabled('maint') && function_exists('plugin_maint_check_cacti_host') && plugin_maint_check_cacti_host($host['id'])) {
@@ -834,32 +846,32 @@ function thold_update_host_status(): int {
 					$msg = __('System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br><br>Average system response : <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Devices Previously UP for: <DOWNTIME><br>NOTE: <NOTES>', 'thold');
 				}
 
-				$msg = thold_str_replace('<SUBJECT>', $subject, $msg);
-				$msg = thold_str_replace('<HOSTNAME>', $host['hostname'], $msg);
+				$msg = thold_str_replace('<SUBJECT>', html_escape($subject), $msg);
+				$msg = thold_str_replace('<HOSTNAME>', html_escape($host['hostname']), $msg);
 				$msg = thold_str_replace('<HOST_ID>', $host['id'], $msg);
-				$msg = thold_str_replace('<DESCRIPTION>', $host['description'], $msg);
-				$msg = thold_str_replace('<SITE>', $site, $msg);
-				$msg = thold_str_replace('<LOCATION>', $host['location'], $msg);
+				$msg = thold_str_replace('<DESCRIPTION>', html_escape($host['description']), $msg);
+				$msg = thold_str_replace('<SITE>', html_escape($site), $msg);
+				$msg = thold_str_replace('<LOCATION>', html_escape($host['location']), $msg);
 				$msg = thold_str_replace('<UPTIME>', '', $msg);
-				$msg = thold_str_replace('<DOWNTIME>', $last_state_duration, $msg);
+				$msg = thold_str_replace('<DOWNTIME>', html_escape($last_state_duration), $msg);
 
 				$msg = thold_str_replace('<TIME>', time(), $msg);
 				$msg = thold_str_replace('<DATE>', date(CACTI_DATE_TIME_FORMAT), $msg);
 				$msg = thold_str_replace('<DATE_RFC822>', date(DATE_RFC822), $msg);
 
-				$msg = thold_str_replace('<MESSAGE>', $host['status_last_error'], $msg);
+				$msg = thold_str_replace('<MESSAGE>', html_escape($host['status_last_error']), $msg);
 				$msg = thold_str_replace('<DOWN/UP>', __('DOWN', 'thold'), $msg);
 				$msg = thold_str_replace('<SNMP_HOSTNAME>', '', $msg);
 				$msg = thold_str_replace('<SNMP_LOCATION>', '', $msg);
 				$msg = thold_str_replace('<SNMP_CONTACT>', '', $msg);
 				$msg = thold_str_replace('<SNMP_SYSTEM>', '', $msg);
-				$msg = thold_str_replace('<LAST_FAIL>', $host['status_fail_date'], $msg);
+				$msg = thold_str_replace('<LAST_FAIL>', html_escape($host['status_fail_date']), $msg);
 				$msg = thold_str_replace('<AVAILABILITY>', round(($host['availability']), 2) . ' %', $msg);
 				$msg = thold_str_replace('<CUR_TIME>', round(($host['cur_time']), 2), $msg);
 				$msg = thold_str_replace('<TOT_POLL>', $host['total_polls'], $msg);
 				$msg = thold_str_replace('<FAIL_POLL>', $host['failed_polls'], $msg);
 				$msg = thold_str_replace('<AVG_TIME>', round(($host['avg_time']), 2), $msg);
-				$msg = thold_str_replace('<NOTES>', $host['notes'], $msg);
+				$msg = thold_str_replace('<NOTES>', html_escape($host['notes']), $msg);
 				$msg = thold_str_replace("\n", '<br>', $msg);
 
 				switch ($host['thold_send_email']) {

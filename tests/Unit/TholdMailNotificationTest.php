@@ -201,4 +201,104 @@ final class TholdMailNotificationTest extends TestCase {
 
 		$this->assertNotEmpty($format_lookups);
 	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function bodyOptionProvider() {
+		return [
+			'alert'    => ['alert', 'thold_alert_text'],
+			'warning'  => ['warning', 'thold_warning_text'],
+			'restoral' => ['restoral', 'thold_restoral_text'],
+		];
+	}
+
+	/**
+	 * The device description and the threshold notes are typed by users; in
+	 * the HTML body they must arrive as text, while the <URL> link stays a link.
+	 *
+	 * @dataProvider bodyOptionProvider
+	 *
+	 * @param string $type
+	 * @param string $option
+	 *
+	 * @return void
+	 */
+	public function testTheHtmlBodyEscapesDeviceAndThresholdValues($type, $option): void {
+		CactiStubs::$configOptions['base_url'] = 'http://cacti.example.org';
+		CactiStubs::$configOptions[$option]    = '<p><DESCRIPTION> <NOTES> <URL></p>';
+
+		$thold  = $this->threshold(['notes' => '<img src=x onerror=alert(1)> on <HOSTNAME>']);
+		$device = ['description' => '<script>alert(1)</script>'] + $this->device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', $type, 4, [], $thold, $device);
+
+		$this->assertStringStartsWith('<p>&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(1)&gt; on 10.0.0.1 <a href=', $body);
+		$this->assertStringNotContainsString('<script>', $body);
+		$this->assertStringNotContainsString('<img', $body);
+	}
+
+	/**
+	 * Tags written in the threshold notes still expand in the HTML body: <URL>
+	 * becomes a link rather than escaped markup, and <GRAPH> is left for
+	 * thold_mail() to embed.
+	 *
+	 * @return void
+	 */
+	public function testTagsInTheNotesStillExpandInTheHtmlBody(): void {
+		CactiStubs::$configOptions['base_url']          = 'http://cacti.example.org';
+		CactiStubs::$configOptions['thold_alert_text'] = '<p><NOTES></p>';
+
+		$thold  = $this->threshold(['notes' => 'a < b <URL> <GRAPH>']);
+		$device = $this->device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
+
+		$this->assertStringStartsWith('<p>a &lt; b <a href=', $body);
+		$this->assertStringNotContainsString('&lt;a href', $body);
+		$this->assertStringContainsString('<GRAPH>', $body);
+	}
+
+	/**
+	 * Only the notification tags survive in the notes; uppercase HTML that
+	 * merely looks like a tag is escaped.
+	 *
+	 * @return void
+	 */
+	public function testUppercaseHtmlInTheNotesIsEscaped(): void {
+		CactiStubs::$configOptions['thold_alert_text'] = '<p><NOTES></p>';
+
+		$thold  = $this->threshold(['notes' => '<SCRIPT>alert(1)</SCRIPT> <B>forged</B> <HOSTNAME>']);
+		$device = $this->device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
+
+		$this->assertSame('<p>&lt;SCRIPT&gt;alert(1)&lt;/SCRIPT&gt; &lt;B&gt;forged&lt;/B&gt; 10.0.0.1</p>', $body);
+	}
+
+	/**
+	 * The subject is a plain-text header, but <SUBJECT> puts it in the HTML
+	 * body; the text alternative reads as typed.
+	 *
+	 * @return void
+	 */
+	public function testTheSubjectIsEscapedOnlyWhereItIsPlacedInTheHtmlBody(): void {
+		CactiStubs::$configOptions['thold_notification_queue'] = 'on';
+
+		$host = ['id' => 2];
+
+		thold_mail('ops@example.org', '', 'cacti@example.org', 'Down: <b>sw1</b>', '<p><SUBJECT></p>', '', [], 0, $host);
+
+		$data = [];
+
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			if (strpos($call['sql'], 'INSERT INTO notification_queue') !== false) {
+				$data = json_decode($call['params'][7], true);
+			}
+		}
+
+		$this->assertSame('Down: <b>sw1</b>', $data['subject']);
+		$this->assertStringContainsString('<p>Down: &lt;b&gt;sw1&lt;/b&gt;</p>', $data['body']);
+		$this->assertStringContainsString('Down: <b>sw1</b>', $data['body_text']);
+	}
 }

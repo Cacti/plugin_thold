@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Kinyarwanda\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Ukurikije Imiterere"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Ubutumwa bwo kwemeza"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Itariki"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Igitekerezo nticyabonetse"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Igihe cya Grafu"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Rusange"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Hagarika Inzego ntarengwa Zose"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Guhitamo aka gasanduku bizahagarika Gutanga Intabaza ku nzego ntarengwa zose. Ibi bishobora gukoreshwa igihe ari ngombwa gukora imirimo yo gusana ku muyoboro wawe."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Hagarika Inzego ntarengwa Zose"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Ibyifuzo by'imenyesha"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Hagarika Imenyekanisha rya Kera"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Guhitamo aka gasanduku bizahagarika Gutanga Intabaza kwa kera ku nzego ntarengwa zose. Gutanga Intabaza kwa kera gusobanurwa nk'Intabaza zihariye z'Imeyili zidahujwe n'Urutonde rwo kumenyesha."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Hagarika Imenyekanisha rya Kera"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Niba bihiswemo, igihe uhanga Inyandikorugero y'Urwego ntarengwa, Amagenamiterere yayo y'Imenyesha mu buryo busanzwe azagengwa n'Inyandikorugero y'Urwego ntarengwa."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Fungura Ishyirwa mu Bikorwa ry'Amabwiriza"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Guhitamo aka gasanduku bizafungura ubushobozi bwo gukoresha amabwiriza igihe habaye kurenga ku Rwego ntarengwa n'igihe bisubiye ku murongo."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Fungura Imenyesha kuri Buri Thold"
+msgid "Enable Command Execution"
+msgstr "Fungura Ishyirwa mu Bikorwa ry'Amabwiriza"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Guhitamo aka gasanduku bizafungura ubushobozi bwo kubika inyandiko zihariye z'Imeyili ku nzego ntarengwa."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Fungura Umurongo w'Amamenyesha"
+msgid "Enable Per Thold Notification"
+msgstr "Fungura Imenyesha kuri Buri Thold"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Guhitamo aka gasanduku bizahindura Thold ive mu gutanga imenyekanisha ako kanya ijye mu gukoresha Notification Daemon, cyangwa imenyekanisha rikorwa mu buryo butandukanye n'ikusanyamakuru ryo kumenyesha."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Fungura Kohereza Ameyili y'Impuruza ku Ntonde z'Amamenyesha y'Iburira"
+msgid "Enable Notification Queue"
+msgstr "Fungura Umurongo w'Amamenyesha"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Hitamo aka gasanduku niba wifuza ko abari ku rutonde rwo kumenyeshwa Iburira bahabwa Imeyili z'intabaza ziyongera ku bo ku rutonde rwo kumenyeshwa Intabaza. Ibi bikora iyo imenyekanisha ry'Iburira rijya ku bayobozi ba sisitemu naho imenyekanisha ry'Intabaza rikajya ku buyobozi bukuru."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon y'Urwego ntarengwa"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Fungura Kohereza Ameyili y'Impuruza ku Ntonde z'Amamenyesha y'Iburira"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Fungura Serivisi y'Urwego ntarengwa"
+msgid "Threshold Daemon"
+msgstr "Daemon y'Urwego ntarengwa"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Guhitamo aka gasanduku bizafungura ikoreshwa rya Threshold daemon yihariye. Ibi bishobora gukoreshwa mu kongera imikorere ya sisitemu na/cyangwa kugabanya igenzura ry'Urwego ntarengwa kuri seriveri yihariye."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Hatira Igenzura ry'amakosa ya Daemon y'Urwego ntarengwa"
+msgid "Enable Threshold Daemon"
+msgstr "Fungura Serivisi y'Urwego ntarengwa"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Guhitamo aka gasanduku bizafungura ikurikirana ry'amakosa rya Threshold Daemon igihe ikora iturutse kuri SystemD cyangwa mu murongo w'amabwiriza. Iri hinduka rihita rikora kandi rizatangira gukurikizwa ako kanya umuzenguruko ukurikira w'Urwego ntarengwa utangiye."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Hatira Igenzura ry'amakosa ya Daemon y'Urwego ntarengwa"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Inyandiko z'ibikorwa"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Andika mu ikayi ibirenga urwego ntarengwa"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Fungura kwandika ugutsindwa kose kw'Urwego ntarengwa mu nyandiko y'ibikorwa ya Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Andika mu ikayi ibirenga urwego ntarengwa"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Erekana izina ry'Inkomoko y'Amakuru mu nyandiko y'ibikorwa niba ritarimo."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Andika mu ikayi impinduka z'urwego ntarengwa"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Fungura kwandika impinduka zose z'Urwego ntarengwa mu nyandiko y'ibikorwa ya Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Andika mu ikayi impinduka z'urwego ntarengwa"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Amahitamo yo kohereza imeri"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Ohereza Imeyili zifite Uburemere bwihutirwa"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Bigufasha gushyiraho Imeyili zifite ubwihutirwa bukomeye"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Ohereza Impuruza nk'Inyandiko"
+msgid "Send Emails with Urgent Priority"
+msgstr "Ohereza Imeyili zifite Uburemere bwihutirwa"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Niba bihiswemo, ibi bizatuma Impuruza zose zoherezwa nk'Imeyili z'inyandiko isanzwe zidafite Igishushanyo. Ibisanzwe ni Imeyili za HTML zifite Igishushanyo gishyizwe muri Imeyili."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Ohereza Imeyili ukwazo kuri buri aderesi"
+msgid "Send Alerts as Text"
+msgstr "Ohereza Impuruza nk'Inyandiko"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Niba bihiswemo, ibi bizatuma Imeyili zose zoherezwa ukwayo kuri buri aderesi."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Ohereza Imeyili ukwazo kuri buri aderesi"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Amahitamo y'imenyesha ry'Igikoresho"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Fungura Amamenyesha"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Fungura imenyesha rya mwakirizi wapfuye/uri gukira"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Fungura Amamenyesha"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Iyi ni Aderesi ya Imeyili Amamenyekanisha y'Ibikoresho Byapfuye azoherezwaho niba Urutonde Rusange rw'Amamenyekanisha rwahiswemo."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Ikosa ry'Igikoresho: <DESCRIPTION> (<HOSTNAME>) CYAHAGAZE (DOWN)"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Umutwe w'ubutumwa bw'ihagarara"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Uyu ni umutwe w'Imeyili uzakoreshwa ku Butumwa bw'Igikoresho Gihagaze. Hari utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (igihe cyahise gikora mu gihe ari ubutumwa bw'ihagarara) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Ikosa ry'Igikoresho: <DESCRIPTION> (<HOSTNAME>) CYAHAGAZE (DOWN)"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Ubutumwa bw'ihagarara"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Ikosa rya Sisitemu : <DESCRIPTION> (<HOSTNAME>) iri <DOWN/UP><br><br>Ahantu: <SITE><br>Aho iherereye: <LOCATION><br>Impamvu: <MESSAGE><br>Impuzandengo y'igisubizo cya sisitemu: <AVG_TIME> ms<br>Kuboneka kwa sisitemu: <AVAILABILITY><br>Igenzura ryose kuva hasibwe: <TOT_POLL><br>Igenzura ryose ryananiwe: <FAIL_POLL><br>Itariki ya nyuma yagenzuwe IHAGAZE : <LAST_FAIL><br>Igikoresho cyari GIKORA mu gihe cya: <DOWNTIME><br>IBYITONDERWA: <NOTES><br>IBYITONDERWA by'Igikoresho: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Ubu ni ubutumwa buzagaragara nk'igice nyamukuru cy'Ubutumwa bwose bw'Ibikoresho Bikora / Bihagaze (Ntarengwa y'Inyuguti 1024). HTML iremewe, ariko izakurwamo ku Imeyili z'umwandiko gusa. Hari utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (igihe cyahise gikora mu gihe ari ubutumwa bw'ihagarara) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Ikosa rya Sisitemu : <DESCRIPTION> (<HOSTNAME>) iri <DOWN/UP><br><br>Ahantu: <SITE><br>Aho iherereye: <LOCATION><br>Impamvu: <MESSAGE><br>Impuzandengo y'igisubizo cya sisitemu: <AVG_TIME> ms<br>Kuboneka kwa sisitemu: <AVAILABILITY><br>Igenzura ryose kuva hasibwe: <TOT_POLL><br>Igenzura ryose ryananiwe: <FAIL_POLL><br>Itariki ya nyuma yagenzuwe IHAGAZE : <LAST_FAIL><br>Igikoresho cyari GIKORA mu gihe cya: <DOWNTIME><br>IBYITONDERWA: <NOTES><br>IBYITONDERWA by'Igikoresho: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Itangazo ry'Igikoresho: <DESCRIPTION> (<HOSTNAME>) cyavuye mu miterere ya DOWN"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Uyu ni umutwe w'Imeyili uzakoreshwa ku Butumwa bw'Igikoresho Kirimo Gukira. Hari utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Itangazo ry'Igikoresho: <DESCRIPTION> (<HOSTNAME>) cyavuye mu miterere ya DOWN"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Imiterere ya sisitemu <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Ahantu: <SITE><br>Iherereye: <LOCATION><br>Igisubizo cya ping kiriho: <CUR_TIME> ms<br>Ikigereranyo cy'igisubizo cya sisitemu : <AVG_TIME> ms<br>Uko sisitemu iboneka: <AVAILABILITY><br>Igenzura ryose kuva hasibwe: <TOT_POLL><br>Igenzura ryose ryanze: <FAIL_POLL><br>Itariki ya nyuma yagenzuwe IKORA: <LAST_FAIL><br>Igikoresho cyari CYAHAGAZE mu gihe cya: <DOWNTIME><br><br>Amakuru ya Snmp:<br>Izina - <SNMP_HOSTNAME><br>Iherereye - <SNMP_LOCATION><br>Igihe imaze ikora - <UPTIMETEXT> (<UPTIME> ms)<br>Sisitemu - <SNMP_SYSTEM><br><br>ICYITONDERWA: <NOTES><br>Inyandiko ku Gikoresho: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Ubutumwa bwo kugarura"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Ubu ni ubutumwa buzagaragara nk'igice nyamukuru cy'Ubutumwa bwose bw'Ibikoresho Bikora / Bihagaze (Ntarengwa y'Inyuguti 1024). HTML iremewe, ariko izakurwamo ku Imeyili z'umwandiko gusa. Hari utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Imiterere ya sisitemu <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Ahantu: <SITE><br>Iherereye: <LOCATION><br>Igisubizo cya ping kiriho: <CUR_TIME> ms<br>Ikigereranyo cy'igisubizo cya sisitemu : <AVG_TIME> ms<br>Uko sisitemu iboneka: <AVAILABILITY><br>Igenzura ryose kuva hasibwe: <TOT_POLL><br>Igenzura ryose ryanze: <FAIL_POLL><br>Itariki ya nyuma yagenzuwe IKORA: <LAST_FAIL><br>Igikoresho cyari CYAHAGAZE mu gihe cya: <DOWNTIME><br><br>Amakuru ya Snmp:<br>Izina - <SNMP_HOSTNAME><br>Iherereye - <SNMP_LOCATION><br>Igihe imaze ikora - <UPTIMETEXT> (<UPTIME> ms)<br>Sisitemu - <SNMP_SYSTEM><br><br>ICYITONDERWA: <NOTES><br>Inyandiko ku Gikoresho: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Ubutumwa busanzwe bw'Integuza/Iburira"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Ubutumwa bw'Imenyesha ry'Urwego ntarengwa"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Hatangajwe iburira rigomba kwitabwaho. <br><br><strong>Igikoresho</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ubutumwa</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Ubu ni ubutumwa buzagaragara hejuru y'amamenyesha yose y'Urwego ntarengwa (Inyuguti 1024 NTARENGWA).  HTML iremewe, ariko izakurwaho kuri Imeyili z'inyandiko gusa.  Hariho utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Hatangajwe iburira rigomba kwitabwaho. <br><br><strong>Igikoresho</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ubutumwa</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Ubutumwa bw'Iburira bw'Urwego ntarengwa"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Ubu ni ubutumwa buzagaragara hejuru y'amaburira yose y'Urwego ntarengwa (Inyuguti 1024 NTARENGWA).  HTML iremewe, ariko izakurwaho kuri Imeyili z'inyandiko gusa.  Hariho utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Ubutumwa bw'Imenyesha ry'Urwego ntarengwa"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Hatanzwe Iburira risaba ko uritaho. <br><br><strong>Igikoresho</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ubutumwa</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Ubutumwa bwo Kugaruka ku Rwego ntarengwa"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Ubu ni ubutumwa buzagaragara hejuru y'amaburira yose y'Urwego ntarengwa (Inyuguti 1024 NTARENGWA).  HTML iremewe, ariko izakurwaho kuri Imeyili z'inyandiko gusa.  Hariho utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Ubutumwa bw'Iburira bw'Urwego ntarengwa"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Urwego ntarengwa rwasubiye ku miterere isanzwe. <br><br><strong>Igikoresho</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ubutumwa</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Ubu ni ubutumwa buzagaragara hejuru y'amamenyesha yose yo kugaruka ku rwego rw'Urwego ntarengwa (Inyuguti 1024 NTARENGWA).  HTML iremewe, ariko izakurwaho kuri Imeyili z'inyandiko gusa.  Hariho utumenyetso dusanzwe dusimbura dushobora gukoreshwa turimo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Urwego ntarengwa rwasubiye ku miterere isanzwe. <br><br><strong>Igikoresho</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ubutumwa</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Ubutumwa bwo Kugaruka ku Rwego ntarengwa"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Inyandikorugero y'Amakuru yunganira y'Inyandikorugero y'Urwego ntarengwa
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Inkomoko y'Amakuru yunganira y'Inyandikorugero y'Urwego ntarengwa ntiyabonetse!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "Hagarika by'agateganyo amamenyesha kugeza igihe Urwego ntarengwa rusubir
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Subukura imenyesha kuri uru Rwego ntarengwa rwarenze"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Ubutumwa bwo kwemeza"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Itariki"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Igitekerezo nticyabonetse"
 
 #: thold_graph.php
 msgid "Ack History"

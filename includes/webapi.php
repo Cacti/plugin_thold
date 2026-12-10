@@ -45,6 +45,13 @@ function thold_add_graphs_action_execute(): void {
 	$local_graph_id    = get_filter_request_var('local_graph_id');
 	$thold_template_id = get_filter_request_var('thold_template_id');
 
+	// Creating thresholds changes state, so it must arrive by POST with Cacti's CSRF token.
+	if (!thold_request_is_post()) {
+		thold_add_graphs_action_return();
+
+		return;
+	}
+
 	if (!is_thold_allowed_graph($local_graph_id)) {
 		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
 		thold_add_graphs_action_return();
@@ -946,6 +953,82 @@ function thold_wizard(): void {
 }
 
 /**
+ * Checks that the current user may create the selected new graphs on a
+ * device: the user must be permitted to manage the device and hold the
+ * New Graphs realm, every graph template ('cg') must be associated with
+ * the device or its device template, and every data query ('sg') must be
+ * associated with the device, with each of its graph rows belonging to
+ * that data query.
+ *
+ * @param int|string|null $host_id               The device the graphs are for.
+ * @param array           $selected_graphs_array The wizard's 'cg'/'sg' selection.
+ *
+ * @return bool True when every selected graph may be created on the device.
+ */
+function thold_new_graphs_selection_allowed(int|string|null $host_id, array $selected_graphs_array): bool {
+	if (!thold_device_allowed($host_id) || !api_user_realm_auth('graphs_new.php')) {
+		return false;
+	}
+
+	$host_template_id = (int) db_fetch_cell_prepared('SELECT host_template_id
+		FROM host
+		WHERE id = ?',
+		[$host_id]);
+
+	foreach ($selected_graphs_array as $form_type => $form_array) {
+		foreach ($form_array as $form_id1 => $form_array2) {
+			if (!is_numeric($form_id1) || (int) $form_id1 <= 0) {
+				return false;
+			}
+
+			if ($form_type === 'cg') {
+				$associated = db_fetch_cell_prepared('SELECT COUNT(*)
+					FROM (
+						SELECT graph_template_id
+						FROM host_graph
+						WHERE host_id = ?
+						AND graph_template_id = ?
+						UNION
+						SELECT graph_template_id
+						FROM host_template_graph
+						WHERE host_template_id = ?
+						AND graph_template_id = ?
+					) AS associated',
+					[$host_id, $form_id1, $host_template_id, $form_id1]);
+
+				if (!$associated) {
+					return false;
+				}
+			} else {
+				$associated = db_fetch_cell_prepared('SELECT COUNT(*)
+					FROM host_snmp_query
+					WHERE host_id = ?
+					AND snmp_query_id = ?',
+					[$host_id, $form_id1]);
+
+				if (!$associated || !is_array($form_array2)) {
+					return false;
+				}
+
+				foreach (array_keys($form_array2) as $form_id2) {
+					$query_graph = db_fetch_cell_prepared('SELECT COUNT(*)
+						FROM snmp_query_graph
+						WHERE id = ?
+						AND snmp_query_id = ?',
+						[$form_id2, $form_id1]);
+
+					if (!$query_graph) {
+						return false;
+					}
+				}
+			}
+		}
+	}
+
+	return true;
+}
+
+/**
  * Processes the "create graphs" wizard's submitted selection of new
  * graphs/data sources for a host, creating each selected graph (and
  * its underlying data source) via Cacti's graph creation API, then
@@ -994,6 +1077,12 @@ function thold_new_graphs_save(int|string|null $host_id): array|false {
 		if (($form_type !== 'cg' && $form_type !== 'sg') || !is_array($form_array)) {
 			return false;
 		}
+	}
+
+	if (!thold_new_graphs_selection_allowed($host_id, $selected_graphs_array)) {
+		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
+
+		return false;
 	}
 
 	$values = [];

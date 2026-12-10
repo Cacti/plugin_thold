@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Korean <https://translate.cacti.net/projects/cacti/thold/ko/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "상태별"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "인정"
+
+#: includes/display.php
+msgid "Date"
+msgstr "날짜"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "설명을 찾을 수 없음"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "그래프 템플릿"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "일반"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "모든 임계 값 사용 불가"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "이 상자를 선택하면 모든 임계 값에서 경고가 비활성화됩니다. 이 기능은 네트워크에서 유지 관리를 수행해야 할 때 사용할 수 있습니다."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "모든 임계 값 사용 불가"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "알림 기본 설정"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "기존 알림 사용 안 함"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "이 확인란을 선택하면 모든 임계 값에서 레거시 경고가 비활성화됩니다. 레거시 경고는 알림 목록과 관련되지 않은 특정 전자 메일 경고로 정의됩니다."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "기존 알림 사용 안 함"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,23 +979,19 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "선택하면 임계 값 템플릿에서 생성 할 때 해당 알림 설정은 기본적으로 임계 값 템플릿이 소유합니다."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "명령 실행 활성화"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "이 상자를 선택하면 임계 값 위반 및 복원 이벤트에 대한 명령을 실행할 수 있습니다."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "깔끔한 알림 사용"
+msgid "Enable Command Execution"
+msgstr "명령 실행 활성화"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "이 확인란을 선택하면 임계 값에 대한 맞춤 이메일 본문을 유지 관리 할 수 있습니다."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
+msgid "Enable Per Thold Notification"
 msgstr "깔끔한 알림 사용"
 
 #: includes/settings.php
@@ -991,32 +999,36 @@ msgid "Checking this box will switch Thold from performing inline Notification t
 msgstr "이 확인란을 선택하면 Thold가 인라인 알림을 수행하는 대신 알림 데몬 또는 알림 폴러가 대역 외로 수행하는 알림을 사용하도록 전환됩니다."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "경고 알림 목록"
+msgid "Enable Notification Queue"
+msgstr "깔끔한 알림 사용"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "주의 알림 목록 수신자가 경고 알림 목록 수신자와 함께 경고 이메일을 받도록 하려면 이 확인란을 선택하세요. 이 옵션은 주의 알림이 관리자에게 전송되고 경고 알림이 경영진에게 전송되는 경우에 적용됩니다."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "임계 값 데몬"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "경고 알림 목록"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "임계 값 데몬 활성화"
+msgid "Threshold Daemon"
+msgstr "임계 값 데몬"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "이 상자를 선택하면 전용 Threshold 데몬을 사용할 수 있습니다. 이는 시스템 성능을 높이거나 임계 값 모니터링을 별도의 서버에 배포하는 데 사용할 수 있습니다."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "임계 값 데몬"
+msgid "Enable Threshold Daemon"
+msgstr "임계 값 데몬 활성화"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "이 확인란을 선택하면 SystemD 또는 명령줄에서 작동할 때 임계값 데몬 디버그가 활성화됩니다. 이 변경 사항은 동적으로 적용되며 다음 임계값 루프가 시작되는 즉시 적용됩니다."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "임계 값 데몬"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "로그 기록"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "로그 임계 값 위반"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Cacti Log에 모든 임계 값 오류를 기록 할 수 있습니다."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "로그 임계 값 위반"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "로그에 데이터 소스 이름을 표시하십시오 (존재하지 않는 경우)."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "로그 임계 값 변경"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Cacti Log에 대한 모든 Threshold 변경 사항 로깅을 활성화합니다."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "로그 임계 값 변경"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "이메일 옵션"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "긴급한 우선 순위로 이메일 보내기"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "긴급한 우선 순위로 이메일을 설정할 수 있습니다"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "텍스트로 경고 보내기"
+msgid "Send Emails with Urgent Priority"
+msgstr "긴급한 우선 순위로 이메일 보내기"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "이 옵션을 선택하면 모든 경고가 그래프가없는 일반 텍스트 전자 메일로 전송됩니다. 기본값은 전자 메일에 그래프가 포함 된 HTML 전자 메일입니다."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "각 주소별로 이메일을 개별 발송"
+msgid "Send Alerts as Text"
+msgstr "텍스트로 경고 보내기"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "선택하면 모든 이메일이 각 주소별로 별도로 전송됩니다."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "각 주소별로 이메일을 개별 발송"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "장치 알림 옵션"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "깔끔한 알림 사용"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Dead / Recovering 호스트 알림 사용"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "깔끔한 알림 사용"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "이것은 전체 알림 목록이 선택되면 데드 장비 알림이 전송 될 전자 메일 주소입니다."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "기기 오류 : <DESCRIPTION> ( <HOSTNAME> )는 아래로"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "다운 장치 제목"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "다운된 장치 메시지에 사용될 이메일 제목입니다. 다음과 같은 여러 일반 치환 태그를 사용할 수 있습니다:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (다운 메시지인 경우 마지막 정상 상태 지속 시간) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "기기 오류 : <DESCRIPTION> ( <HOSTNAME> )는 아래로"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "다운 장치 메시지"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "시스템 오류 : <DESCRIPTION> (<HOSTNAME>)이(가) <DOWN/UP> 상태입니다<br><br>사이트: <SITE><br>위치: <LOCATION><br>사유: <MESSAGE><br>평균 시스템 응답 시간: <AVG_TIME> ms<br>시스템 가용성: <AVAILABILITY><br>해제 이후 총 확인 횟수: <TOT_POLL><br>총 실패 횟수: <FAIL_POLL><br>마지막 DOWN 확인 날짜 : <LAST_FAIL><br>이전 장치 UP 유지 시간: <DOWNTIME><br>참고: <NOTES><br>장치 참고 사항: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "모든 정상/다운 장치 메시지의 본문으로 표시될 메시지입니다(최대 1024자). HTML은 허용되지만 텍스트 전용 이메일에서는 제거됩니다. 다음과 같은 여러 일반 치환 태그를 사용할 수 있습니다:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (다운 메시지인 경우 마지막 정상 상태 지속 시간) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "시스템 오류 : <DESCRIPTION> (<HOSTNAME>)이(가) <DOWN/UP> 상태입니다<br><br>사이트: <SITE><br>위치: <LOCATION><br>사유: <MESSAGE><br>평균 시스템 응답 시간: <AVG_TIME> ms<br>시스템 가용성: <AVAILABILITY><br>해제 이후 총 확인 횟수: <TOT_POLL><br>총 실패 횟수: <FAIL_POLL><br>마지막 DOWN 확인 날짜 : <LAST_FAIL><br>이전 장치 UP 유지 시간: <DOWNTIME><br>참고: <NOTES><br>장치 참고 사항: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "기기 공지 사항 : <DESCRIPTION> ( <HOSTNAME> )가 DOWN 상태에서 반환 됨"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "복구 중인 장치 메시지에 사용될 이메일 제목입니다. 다음과 같은 여러 일반 치환 태그를 사용할 수 있습니다:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "기기 공지 사항 : <DESCRIPTION> ( <HOSTNAME> )가 DOWN 상태에서 반환 됨"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>시스템 <DESCRIPTION> (<HOSTNAME>) 상태: <DOWN/UP><br><br>사이트: <SITE><br>위치: <LOCATION><br>현재 핑 응답: <CUR_TIME> ms<br>평균 시스템 응답: <AVG_TIME> ms<br>시스템 가용성: <AVAILABILITY><br>초기화 이후 총 확인 횟수: <TOT_POLL><br>총 실패 확인 횟수: <FAIL_POLL><br>마지막 UP 확인 날짜: <LAST_FAIL><br>장치가 이전에 DOWN 상태였던 기간: <DOWNTIME><br><br>SNMP 정보:<br>이름 - <SNMP_HOSTNAME><br>위치 - <SNMP_LOCATION><br>가동 시간 - <UPTIMETEXT> (<UPTIME> ms)<br>시스템 - <SNMP_SYSTEM><br><br>참고: <NOTES><br>장치 참고 사항: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "장치 메시지 복구"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "이 메시지는 모든 UP / DOWN 장치 메시지 (255 Char MAX)의 메시지 본문으로 표시됩니다. HTML은 허용되지만 텍스트 만 전자 메일은 제거됩니다. 사용할 수있는 몇 가지 설명자가 있습니다. <br> &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060HOSTNAME&#062 &#060DATE&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>시스템 <DESCRIPTION> (<HOSTNAME>) 상태: <DOWN/UP><br><br>사이트: <SITE><br>위치: <LOCATION><br>현재 핑 응답: <CUR_TIME> ms<br>평균 시스템 응답: <AVG_TIME> ms<br>시스템 가용성: <AVAILABILITY><br>초기화 이후 총 확인 횟수: <TOT_POLL><br>총 실패 확인 횟수: <FAIL_POLL><br>마지막 UP 확인 날짜: <LAST_FAIL><br>장치가 이전에 DOWN 상태였던 기간: <DOWNTIME><br><br>SNMP 정보:<br>이름 - <SNMP_HOSTNAME><br>위치 - <SNMP_LOCATION><br>가동 시간 - <UPTIMETEXT> (<UPTIME> ms)<br>시스템 - <SNMP_SYSTEM><br><br>참고: <NOTES><br>장치 참고 사항: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "경보 / 경고 메시지 기본값"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "임계 값 경고 메시지"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "주의가 필요한 경고가 발행되었습니다. <br><br> <strong>기기</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>메시지</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "이 메시지는 모든 임계 값 경고 (255 Char MAX)의 맨 위에 표시됩니다. HTML은 허용되지만 텍스트 만 전자 메일은 제거됩니다. 사용할 수있는 몇 가지 설명자가 있습니다. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "주의가 필요한 경고가 발행되었습니다. <br><br> <strong>기기</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>메시지</strong> : <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
+msgid "Threshold Alert Message"
 msgstr "임계 값 경고 메시지"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "이 메시지는 모든 임계 값 경고 (255 Char MAX)의 맨 위에 표시됩니다. HTML은 허용되지만 텍스트 만 전자 메일은 제거됩니다. 사용할 수있는 몇 가지 설명자가 있습니다. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "주의가 필요한 경고가 발행되었습니다. <br><br> <strong>기기</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>메시지</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "임계값 복구 메시지"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "이 메시지는 모든 임계 값 경고 (255 Char MAX)의 맨 위에 표시됩니다. HTML은 허용되지만 텍스트 만 전자 메일은 제거됩니다. 사용할 수있는 몇 가지 설명자가 있습니다. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "임계 값 경고 메시지"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "임계값이 정상 상태로 돌아왔습니다. <br><br><strong>장치</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>메시지</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "이 메시지는 모든 임계 값 경고 (255 Char MAX)의 맨 위에 표시됩니다. HTML은 허용되지만 텍스트 만 전자 메일은 제거됩니다. 사용할 수있는 몇 가지 설명자가 있습니다. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "임계값이 정상 상태로 돌아왔습니다. <br><br><strong>장치</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>메시지</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "임계값 복구 메시지"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "임계 값 템플릿 종속 데이터 템플릿을 찾을 수 없습니�
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "임계 값 템플릿 종속 데이터 소스를 찾을 수 없습니다!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3263,18 +3280,6 @@ msgstr "임계값이 해제될 때까지 알림 일시 중지"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "위반된 이 임계값에 대한 알림 재개"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "인정"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "날짜"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "설명을 찾을 수 없음"
 
 #: thold_graph.php
 msgid "Ack History"

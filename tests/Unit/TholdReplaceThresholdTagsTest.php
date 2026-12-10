@@ -338,4 +338,67 @@ final class TholdReplaceThresholdTagsTest extends TestCase {
 
 		$this->assertSame('nothing to replace', $result);
 	}
+
+	/**
+	 * An HTML email body must not let a device or threshold value inject
+	 * markup.
+	 *
+	 * @dataProvider deviceDerivedTagProvider
+	 *
+	 * @param string $tag
+	 * @param string $column
+	 * @param string $source
+	 *
+	 * @return void
+	 */
+	public function testHtmlModeEscapesEveryDeviceDerivedTag($tag, $column, $source): void {
+		$payload = '<script>alert(1)</script>';
+		$thold   = $this->threshold($source === 'threshold' ? [$column => $payload] : []);
+		$device  = $this->device($source === 'device' ? [$column => $payload] : []);
+
+		$result = thold_replace_threshold_tags("<b>$tag</b>", $thold, $device, 42, 7, 'traffic_in', html: true);
+
+		$this->assertSame('<b>&lt;script&gt;alert(1)&lt;/script&gt;</b>', $result);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testHtmlModeEscapesTheSiteDataSourceAndCurrentValue(): void {
+		CactiStubs::willReturn('db_fetch_cell_prepared', '<i>site</i>');
+
+		$thold  = $this->threshold();
+		$device = $this->device();
+
+		$result = thold_replace_threshold_tags('<SITE>|<DSNAME>|<CURRENTVALUE>', $thold, $device, '<u>', 7, '<s>', html: true);
+
+		$this->assertSame('&lt;i&gt;site&lt;/i&gt;|&lt;s&gt;|&lt;u&gt;', $result);
+	}
+
+	/**
+	 * The <URL> tag is the plugin's own link markup, so it stays a link.
+	 *
+	 * @return void
+	 */
+	public function testHtmlModeKeepsTheUrlTagAsALink(): void {
+		CactiStubs::$configOptions['base_url'] = 'http://cacti.example.org';
+
+		$thold  = $this->threshold();
+		$device = $this->device();
+
+		$result = thold_replace_threshold_tags('<URL>', $thold, $device, 42, 7, 'traffic_in', html: true);
+
+		$this->assertStringStartsWith("<a href='http://cacti.example.org/graph.php?local_graph_id=7'>", $result);
+	}
+
+	/**
+	 * Plain text, syslog and SNMP callers keep the raw value.
+	 *
+	 * @return void
+	 */
+	public function testTextModeLeavesMarkupInValuesAlone(): void {
+		$result = $this->substitute('<DESCRIPTION>', $this->threshold(), $this->device(['description' => '<b>router</b>']), false);
+
+		$this->assertSame('<b>router</b>', $result);
+	}
 }

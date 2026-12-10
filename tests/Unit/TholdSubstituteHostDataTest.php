@@ -180,4 +180,28 @@ final class TholdSubstituteHostDataTest extends TestCase {
 		$this->assertCount(1, $lookups);
 		$this->assertSame(['snmp_community'], $lookups[0]['params']);
 	}
+
+	/**
+	 * Without a data source there is no custom data to substitute.
+	 *
+	 * @return void
+	 */
+	public function testCustomDataIsLeftAloneWithoutADataSource(): void {
+		$this->assertSame('x |custom_a|', thold_substitute_custom_data('x |custom_a|', '|', '|', ''));
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	}
+
+	/**
+	 * A list of data sources is read as integer ids.
+	 *
+	 * @return void
+	 */
+	public function testCustomDataReadsAListOfDataSourcesAsIntegers(): void {
+		thold_substitute_custom_data('x |custom_a|', '|', '|', ['3', '4 OR 1=1']);
+
+		$sql = implode("\n", array_column(array_merge(CactiStubs::callsTo('db_fetch_assoc'), CactiStubs::callsTo('db_fetch_assoc_prepared')), 'sql'));
+
+		$this->assertStringContainsString('3,4', str_replace(' ', '', $sql));
+		$this->assertStringNotContainsString('OR 1=1', $sql);
+	}
 }
