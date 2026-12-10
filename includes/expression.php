@@ -1663,6 +1663,12 @@ function thold_build_cdef(int|string $cdef, mixed $value, int|string $local_data
 				$v1 = thold_expression_rpn_pop($stack);
 				$v2 = thold_expression_rpn_pop($stack);
 
+				if (!is_array($v1) || !is_array($v2)) {
+					cacti_log('WARNING: CDEF for Data ID ' . $local_data_id . ' has too few operands, Returning Original Data: ' . $oldvalue, false, 'THOLD', POLLER_VERBOSITY_MEDIUM);
+
+					return $oldvalue;
+				}
+
 				$result = thold_rpn($v2['value'], $v1['value'], $cdef_array[$cursor]['value'], $local_data_id);
 
 				// put the result back on the stack.
@@ -1680,6 +1686,10 @@ function thold_build_cdef(int|string $cdef, mixed $value, int|string $local_data
 
 	if ($cdef_unavailable) {
 		return '';
+	}
+
+	if (!isset($stack[0]['value'])) {
+		return $oldvalue;
 	}
 
 	return $stack[0]['value'];

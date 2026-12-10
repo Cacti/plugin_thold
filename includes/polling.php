@@ -417,7 +417,11 @@ function thold_check_all_thresholds(): int {
 
 	$tholds = api_plugin_hook_function('thold_get_live_hosts', db_fetch_assoc($sql_query));
 
-	$total_tholds = sizeof($tholds);
+	if (!is_array($tholds)) {
+		$tholds = [];
+	}
+
+	$total_tholds = cacti_sizeof($tholds);
 
 	$checked = [];
 

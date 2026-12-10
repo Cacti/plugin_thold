@@ -80,19 +80,19 @@ function thold_time_classify(array $thold_data): array {
  *
  * @param array $thold_data The threshold row.
  *
- * @return array{step: mixed, trigger: mixed, time: int, failures: mixed, warning_trigger: mixed, warning_time: int, warning_failures: mixed}
+ * @return array{step: int, trigger: mixed, time: int, failures: int, warning_trigger: mixed, warning_time: int, warning_failures: int}
  */
 function thold_time_window_counts(array $thold_data): array {
-	$step = db_fetch_cell_prepared('SELECT rrd_step
+	$step = (int) db_fetch_cell_prepared('SELECT rrd_step
 		FROM data_template_data
 		WHERE local_data_id = ?',
 		[$thold_data['local_data_id']]);
 
 	// alerts
 	$trigger  = $thold_data['time_fail_trigger'];
-	$time     = time() - ($thold_data['time_fail_length'] * $step);
+	$time     = time() - ((int) $thold_data['time_fail_length'] * $step);
 
-	$failures = db_fetch_cell_prepared('SELECT COUNT(id)
+	$failures = (int) db_fetch_cell_prepared('SELECT COUNT(id)
 		FROM plugin_thold_log
 		WHERE threshold_id = ?
 		AND status IN (?, ?, ?)
@@ -108,9 +108,9 @@ function thold_time_window_counts(array $thold_data): array {
 
 	// warnings
 	$warning_trigger  = $thold_data['time_warning_fail_trigger'];
-	$warning_time     = time() - ($thold_data['time_warning_fail_length'] * $step);
+	$warning_time     = time() - ((int) $thold_data['time_warning_fail_length'] * $step);
 
-	$warning_failures = db_fetch_cell_prepared('SELECT COUNT(id)
+	$warning_failures = (int) db_fetch_cell_prepared('SELECT COUNT(id)
 		FROM plugin_thold_log
 		WHERE threshold_id = ?
 		AND status IN (?, ?, ?)
@@ -197,7 +197,7 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 	 * we should only re-alert X minutes after last email, not every 5 pollings, etc...
 	 * re-alert?
 	 */
-	$realerttime   = ($thold_data['repeat_alert'] - 1) * $step;
+	$realerttime   = ((int) $thold_data['repeat_alert'] - 1) * $step;
 	$lastemailtime = db_fetch_cell_prepared('SELECT time
 		FROM plugin_thold_log
 		WHERE threshold_id = ?
@@ -212,7 +212,7 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 		$failures++;
 	}
 
-	thold_debug("Alert Time:'$time', Alert Trigger:'$trigger', Alert Failures:'$failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + $lastemailtime) . "'<'" . time() . "'");
+	thold_debug("Alert Time:'$time', Alert Trigger:'$trigger', Alert Failures:'$failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
 	$notify = ($failures == $trigger || $ra) && !$maint_dev;
 
@@ -325,7 +325,7 @@ function thold_time_warning(array &$thold_data, array $context, array $h, bool $
 	 * we should only re-alert X minutes after last email, not every 5 pollings, etc...
 	 * re-alert?
 	 */
-	$realerttime   = ($thold_data['repeat_alert'] - 1) * $step;
+	$realerttime   = ((int) $thold_data['repeat_alert'] - 1) * $step;
 	$lastemailtime = db_fetch_cell_prepared('SELECT time
 		FROM plugin_thold_log
 		WHERE threshold_id = ?
@@ -340,7 +340,7 @@ function thold_time_warning(array &$thold_data, array $context, array $h, bool $
 		$warning_failures++;
 	}
 
-	thold_debug("Warn Time:'$warning_time', Warn Trigger:'$warning_trigger', Warn Failures:'$warning_failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + $lastemailtime) . "'<'" . time() . "'");
+	thold_debug("Warn Time:'$warning_time', Warn Trigger:'$warning_trigger', Warn Failures:'$warning_failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
 	$notify = ($warning_failures == $warning_trigger || $ra) && !$maint_dev;
 

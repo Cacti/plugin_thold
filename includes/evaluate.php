@@ -240,9 +240,9 @@ function thold_evaluation_in_maintenance(array $thold_data): bool {
 }
 
 /**
- * thold_evaluation_device - the device the threshold belongs to, or null when the device is not
- * up (down, unknown or recovering) and the threshold must not be evaluated. Without a device id
- * (called during polling) a stand-in is built from the threshold row.
+ * thold_evaluation_device - the device the threshold belongs to, or null when the device no longer
+ * exists or is not up (down, unknown or recovering) and the threshold must not be evaluated.
+ * Without a device id (called during polling) a stand-in is built from the threshold row.
  *
  * @param array $thold_data The threshold row being evaluated.
  *
@@ -258,7 +258,13 @@ function thold_evaluation_device(array $thold_data): ?array {
 			WHERE id = ?',
 			[$thold_data['host_id']]);
 
-		if (cacti_sizeof($h) && $h['status'] != 3) {
+		if (!cacti_sizeof($h)) {
+			thold_debug('Threshold checking halted, Device ' . $thold_data['host_id'] . ' not found');
+
+			return null;
+		}
+
+		if ($h['status'] != 3) {
 			thold_debug('Threshold checking halted by Device Status (' . $h['status'] . ')');
 
 			return null;
@@ -349,9 +355,13 @@ function thold_check_threshold(array &$thold_data): void {
  * @param int|string|null $repeat_alert Re-alert every this many breaches past the trigger; 0 never.
  * @param bool            $maint_dev    Whether the device is in a maintenance window.
  *
- * @return array{count: int|string|null, ra: bool, notify: bool}
+ * @return array{count: int, ra: bool, notify: bool}
  */
 function thold_breach_count_step(int|string|null $count, mixed $trigger, int|string|null $repeat_alert, bool $maint_dev): array {
+	// Empty columns count as 0: '' would make the modulo below a TypeError.
+	$count        = (int) $count;
+	$repeat_alert = (int) $repeat_alert;
+
 	if (!$maint_dev) {
 		$count++;
 	}

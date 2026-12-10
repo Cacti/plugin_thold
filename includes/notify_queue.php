@@ -40,7 +40,7 @@ function pre_process_device_notifications(): void {
 	$delay_criteria = read_config_option('alert_notification_pause');
 	$now            = time();
 	$triggers       = [];
-	$last_check     = read_config_option('alert_deadnotify_last_check');
+	$last_check     = (int) read_config_option('alert_deadnotify_last_check');
 	$last_trigger   = read_config_option('alert_deadnotify_state');
 
 	if ($last_trigger != '') {

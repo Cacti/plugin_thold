@@ -237,21 +237,21 @@ function perform_thold_processes(): void {
 		$now = microtime(true);
 
 		// get the last update from the daemon
-		$heartbeat       = read_config_option('thold_daemon_heartbeat');
-		$poller_interval = read_config_option('poller_interval');
+		$heartbeat       = (float) read_config_option('thold_daemon_heartbeat');
+		$poller_interval = (int) read_config_option('poller_interval');
 		$curtime         = time();
-		$frequency       = read_config_option('thold_daemon_dead_notification');
+		$frequency       = (int) read_config_option('thold_daemon_dead_notification');
 
 		if ($frequency > 0) {
 			if (empty($heartbeat)) {
-				$last_notification = read_config_option('thold_daemon_down_notify_time');
+				$last_notification = (int) read_config_option('thold_daemon_down_notify_time');
 
 				if ($curtime - $last_notification > $frequency) {
 					admin_email('Thold Daemon Not Started', 'WARNING: You have elected to use the Thold Daemon, but it appears not to be running.  Please correct this right away');
 					set_config_option('thold_daemon_down_notify_time', $curtime);
 				}
 			} elseif ($now - $heartbeat > 3 * $poller_interval) {
-				$last_notification = read_config_option('thold_daemon_down_notify_time');
+				$last_notification = (int) read_config_option('thold_daemon_down_notify_time');
 
 				if ($curtime - $last_notification > $frequency) {
 					admin_email('Thold Daemon Down', 'WARNING: You have elected to use the Thold Daemon, but it appears have stopped running.  Please correct this right away');
