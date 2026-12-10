@@ -1902,7 +1902,7 @@ function thold_device_top(): void {
 		</tr>
 		<tr>
 			<td align='right'>
-				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' onClick='$("#cdialog").dialog("close")' name='cancel'>
+				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
 				<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
 			</td>
 		</tr>
@@ -1913,9 +1913,13 @@ function thold_device_top(): void {
 		form_end();
 
 		?>
-		<script type='text/javascript'>
+		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 		$(function() {
 			$('#cdialog').dialog();
+		});
+
+		$('#cancel').on('click', function() {
+			$('#cdialog').dialog('close');
 		});
 
 		$('#continue').click(function(data) {
@@ -2091,7 +2095,7 @@ function thold_device_template_top(): void {
 		</tr>
 		<tr>
 			<td align='right'>
-				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' onClick='$("#cdialog").dialog("close")' name='cancel'>
+				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
 				<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
 			</td>
 		</tr>
@@ -2102,9 +2106,13 @@ function thold_device_template_top(): void {
 		form_end();
 
 		?>
-		<script type='text/javascript'>
+		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 		$(function() {
 			$('#cdialog').dialog();
+		});
+
+		$('#cancel').on('click', function() {
+			$('#cdialog').dialog('close');
 		});
 
 	    $('#continue').click(function(data) {
