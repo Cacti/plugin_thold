@@ -343,16 +343,17 @@ function thold_notification_lock_name(int|string $thread): string {
  *
  * The lease is a 'notify_child' task in Cacti's process registry when the
  * registry can admit one holder across a database cluster, and the named lock
- * otherwise. Each heartbeat renews a registry lease, so $timeout only retires
- * the lease of a worker that stopped heartbeating.
+ * otherwise. Each heartbeat renews a registry lease, so the lease is held for
+ * at most ten minutes, well under the worker timeout: a worker that stopped
+ * heartbeating, such as one on a failed host, gives up its slot that soon.
  *
  * @param int|string $thread
- * @param int|string $timeout Seconds without a heartbeat before the lease counts as abandoned.
+ * @param int|string $timeout The worker timeout; the lease expires after at most 600 seconds without a heartbeat.
  *
  * @return bool
  */
 function thold_notification_acquire_lock(int|string $thread, int|string $timeout = 3600): bool {
-	$registered = thold_task_lock('notify_child', (int) $thread, 0, max(1, (int) $timeout));
+	$registered = thold_task_lock('notify_child', (int) $thread, 0, min(max(1, (int) $timeout), 600));
 
 	if ($registered !== null) {
 		if ($registered) {

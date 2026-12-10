@@ -24,11 +24,9 @@ uses(TestCase::class);
 
 thold_test_load(dirname(__DIR__, 2) . '/includes/functions.php');
 
-// Stands in for cacti_process_registry_ensure_table() on Cacti 1.2.32 and later.
-function thold_test_registry_core(): bool {
-	CactiStubs::record('cacti_process_registry_ensure_table');
-
-	return (bool) CactiStubs::nextReturn('cacti_process_registry_ensure_table', true);
+// Stands in for cacti_process_registry_hostname() on a host-aware Cacti (1.3.0 and later).
+function thold_test_registry_hostname(): string {
+	return 'cacti-a';
 }
 
 /** A clock that only moves when paused, and records each pause, so waits cost nothing. */
@@ -44,36 +42,29 @@ function thold_test_lock_clock(): void {
 	};
 }
 
-/** The registry is ready through Cacti 1.2.32's own check. */
+/** The registry is ready: a host-aware Cacti whose table is converted. */
 function thold_test_registry_ready(): void {
-	$GLOBALS['thold_task_registry_core'] = 'thold_test_registry_core';
+	$GLOBALS['thold_task_registry_hostname']  = 'thold_test_registry_hostname';
+	$GLOBALS['thold_task_registry_converted'] = true;
 }
 
-/** Cacti 1.2.29 to 1.2.31: no core check, so the table itself decides. */
-function thold_test_registry_legacy(?array $table): void {
-	$GLOBALS['thold_task_registry_core'] = 'thold_test_no_such_core_function';
+/** A host-aware Cacti, where the processes table itself decides. */
+function thold_test_registry_table(?array $table): void {
+	$GLOBALS['thold_task_registry_hostname'] = 'thold_test_registry_hostname';
 	unset($GLOBALS['thold_task_registry_converted']);
 	CactiStubs::willReturnFor('db_fetch_row', 'information_schema.TABLES', $table ?? []);
-}
-
-/** A pid that no process on this host has. */
-function thold_test_dead_pid(): int {
-	$pid = 4194000;
-
-	while (posix_kill($pid, 0) || posix_get_last_error() === 1) {
-		$pid--;
-	}
-
-	return $pid;
 }
 
 beforeEach(function () {
 	thold_test_lock_clock();
 	CactiStubs::willAlwaysReturn('db_fetch_insert_id', '41');
+	$GLOBALS['thold_task_shutdown_registrar'] = static function (string $callback): void {
+		CactiStubs::record('register_shutdown_function', $callback);
+	};
 });
 
 afterEach(function () {
-	unset($GLOBALS['thold_task_registry_core'], $GLOBALS['thold_task_registry_hostname'], $GLOBALS['thold_task_lock_clock'], $GLOBALS['thold_test_clock'], $GLOBALS['thold_notification_leases'], $GLOBALS['thold_task_ids']);
+	unset($GLOBALS['thold_task_shutdown'], $GLOBALS['thold_task_shutdown_registrar'], $GLOBALS['thold_task_registry_hostname'], $GLOBALS['thold_task_lock_clock'], $GLOBALS['thold_test_clock'], $GLOBALS['thold_notification_leases'], $GLOBALS['thold_task_ids']);
 	$GLOBALS['thold_task_registry_converted'] = false;
 });
 
@@ -88,11 +79,11 @@ describe('thold_task_lock()', function () {
 	});
 
 	test('on Cacti 1.3.0 registers through its host-aware register_process() once the upgrade converted the table', function () {
-		thold_test_registry_legacy(['ENGINE' => 'InnoDB', 'task_key' => '3']);
-		$GLOBALS['thold_task_registry_hostname'] = 'thold_test_registry_core';
+		thold_test_registry_table(['ENGINE' => 'InnoDB', 'task_key' => '3']);
 
 		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeTrue()
 			->and(CactiStubs::callsTo('register_process'))->toHaveCount(1)
+			->and(CactiStubs::callsTo('db_column_exists')[0]['params'])->toBe(['hostname'])
 			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 	});
 
@@ -106,30 +97,25 @@ describe('thold_task_lock()', function () {
 			->and($GLOBALS['thold_task_ids'] ?? [])->toBe([]);
 	});
 
-	test('hands back to the named lock when Cacti cannot ready the registry', function () {
+	test('keeps the named lock on Cacti 1.2.x, whose maintenance prunes other hosts\' entries, even with a converted table', function () {
+		$GLOBALS['thold_task_registry_hostname']  = 'thold_test_no_such_core_function';
+		$GLOBALS['thold_task_registry_converted'] = true;
+
+		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeNull()
+			->and(CactiStubs::callsTo('register_process'))->toBe([])
+			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+	});
+
+	test('keeps the named lock while the processes table has no hostname column', function () {
 		thold_test_registry_ready();
-		CactiStubs::willReturn('cacti_process_registry_ensure_table', false);
+		CactiStubs::willReturn('db_column_exists', false);
 
 		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeNull()
 			->and(CactiStubs::callsTo('register_process'))->toBe([]);
 	});
 
-	test('on Cacti 1.2.29 to 1.2.31 uses a converted table with its own guarded insert', function () {
-		thold_test_registry_legacy(['ENGINE' => 'InnoDB', 'task_key' => '3']);
-
-		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeTrue()
-			->and(thold_task_lock('notify_child', 3, 0, 300))->toBeTrue();
-
-		$inserts = CactiStubs::callsTo('db_execute_prepared');
-
-		expect(CactiStubs::callsTo('db_fetch_row'))->toHaveCount(1)
-			->and(CactiStubs::callsTo('register_process'))->toBe([])
-			->and($inserts[0]['sql'])->toContain('INSERT IGNORE INTO processes')
-			->and($inserts[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid(), 300]);
-	});
-
-	test('on Cacti 1.2.29 to 1.2.31 keeps the named lock until the table is converted', function ($table) {
-		thold_test_registry_legacy($table);
+	test('on Cacti 1.3.0 keeps the named lock until the table is converted', function ($table) {
+		thold_test_registry_table($table);
 
 		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeNull()
 			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
@@ -138,6 +124,21 @@ describe('thold_task_lock()', function () {
 		'InnoDB without the key'  => [['ENGINE' => 'InnoDB', 'task_key' => '0']],
 		'no processes table'      => [null],
 	]);
+
+	test('releases every held task at shutdown, installing the release once', function () {
+		thold_test_registry_ready();
+
+		expect(thold_task_lock('notify_child', 2, 0, 300))->toBeTrue()
+			->and(thold_task_lock('notify_child', 3, 0, 300))->toBeTrue()
+			->and(array_column(CactiStubs::callsTo('register_shutdown_function'), 'sql'))->toBe(['thold_task_release_all']);
+
+		thold_task_release_all();
+
+		expect(array_column(CactiStubs::callsTo('db_execute_prepared'), 'params'))->toBe([
+			[41, 'thold', 'notify_child', 2],
+			[41, 'thold', 'notify_child', 3],
+		])->and($GLOBALS['thold_task_ids'])->toBe([]);
+	});
 
 	test('is busy when another process won the insert and nothing expired', function () {
 		thold_test_registry_ready();
@@ -167,31 +168,6 @@ describe('thold_task_lock()', function () {
 		expect(thold_task_lock('notify_child', 2, 1, 300))->toBeFalse()
 			->and($GLOBALS['thold_test_clock']['pauses'])->toBe([250000, 250000, 250000, 250000])
 			->and(CactiStubs::callsTo('register_process'))->toHaveCount(5);
-	});
-
-	test('with a local pid keeps an expired holder that still runs', function ($holder) {
-		thold_test_registry_ready();
-		CactiStubs::willReturn('register_process', false);
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT id, pid', $holder);
-
-		expect(thold_task_lock('notify_child', 2, 0, 300, true))->toBeFalse()
-			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
-	})->with([
-		'this process'      => [fn () => ['id' => '7', 'pid' => (string) getmypid()]],
-		'no expired holder' => [[]],
-	]);
-
-	test('with a local pid retires an expired holder that has exited by its row id', function () {
-		thold_test_registry_ready();
-		CactiStubs::willReturn('register_process', false);
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT id, pid', ['id' => '7', 'pid' => (string) thold_test_dead_pid()]);
-
-		expect(thold_task_lock('notify_child', 2, 0, 300, true))->toBeTrue();
-
-		$sweep = CactiStubs::callsTo('db_execute_prepared')[0];
-
-		expect($sweep['sql'])->toContain('WHERE id = ?')
-			->and($sweep['params'])->toBe([7, 'thold', 'notify_child', 2]);
 	});
 
 	test('reads the real clock without pausing', function () {
@@ -255,6 +231,13 @@ describe('thold_task_renew() and thold_task_unlock()', function () {
 });
 
 describe('the notification worker lease in the process registry', function () {
+	test('is renewed well within the worker timeout', function () {
+		thold_test_registry_ready();
+
+		expect(thold_notification_acquire_lock(2, 3600))->toBeTrue()
+			->and(CactiStubs::callsTo('register_process')[0]['params'])->toBe(['thold', 'notify_child', 2, getmypid(), 600]);
+	});
+
 	test('is acquired, owned while renewed, and released', function () {
 		thold_test_registry_ready();
 
@@ -326,7 +309,7 @@ describe('the notification worker lease in the process registry', function () {
 
 describe('the notification worker lease as a named lock', function () {
 	test('keeps the named lock when the registry is not ready', function () {
-		thold_test_registry_legacy(['ENGINE' => 'MEMORY', 'task_key' => '0']);
+		thold_test_registry_table(['ENGINE' => 'MEMORY', 'task_key' => '0']);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'GET_LOCK', '1');
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'IS_USED_LOCK', '1');
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'RELEASE_LOCK', '1');

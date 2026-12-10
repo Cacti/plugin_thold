@@ -31,37 +31,31 @@
  * Hold a Thold task in Cacti's process registry instead of a named lock.
  *
  * GET_LOCK() belongs to one database server, so two Galera nodes can grant
- * the same lock (Cacti/plugin_syslog#502). From Cacti 1.2.32 the registry is
- * an InnoDB table with a unique task key, and register_process() reports
- * whether its insert won, so one holder is admitted across the cluster. On
- * Cacti 1.3.0 the same holds once its upgrade has converted the table, and on
- * Cacti 1.2.29 to 1.2.31 once an administrator has converted it as the README
- * describes; either is detected through cacti_process_registry_ensure_table()
- * or the converted-table check. Otherwise the caller keeps its named lock.
+ * the same lock (Cacti/plugin_syslog#502). The registry admits one holder
+ * across the cluster only on a host-aware Cacti (1.3.0 and later): its
+ * processes table is InnoDB with a unique task key, register_process()
+ * reports whether its insert won, and poller maintenance only prunes the
+ * entries its own host registered. Cacti 1.2.x poller maintenance prunes
+ * every entry whose pid is not running locally, including a live holder on
+ * another host (Cacti/cacti#9360), so there the caller keeps its named lock.
  *
  * register_process_start() is not used: it treats a holder running another
  * script as dead and takes over, and signals a holder that outlives its
  * timeout. Here a holder is never signalled. Cacti's poller maintenance
  * removes the entry of a holder that died on this host. An entry older than
  * $timeout seconds is retired as well, so $timeout must exceed the longest
- * legitimate run (or the time between thold_task_renew() calls), except that
- * with $pid_is_local an expired entry is kept while its process still runs.
+ * legitimate run, or the time between thold_task_renew() calls. A held task
+ * is released at shutdown if its holder did not release it.
  *
- * $pid_is_local is only for tasks that run from the command line and whose
- * $taskid is this host's poller id: the entry's pid then names a process on
- * this host and can be probed here. Any other task expires on age alone.
- *
- * @param string $task         Task name, unique among Thold tasks.
- * @param int    $taskid       The instance of the task, such as a worker slot.
- * @param int    $wait         Seconds to wait for another holder; 0 tries once.
- * @param int    $timeout      Seconds after which the entry counts as abandoned.
- * @param bool   $pid_is_local Retire an expired entry only once its process
- *                             has exited.
+ * @param string $task    Task name, unique among Thold tasks.
+ * @param int    $taskid  The instance of the task, such as a worker slot.
+ * @param int    $wait    Seconds to wait for another holder; 0 tries once.
+ * @param int    $timeout Seconds after which the entry counts as abandoned.
  *
  * @return bool|null Whether the task was acquired, or null when the caller
  *                   must use its named lock.
  */
-function thold_task_lock(string $task, int $taskid, int $wait, int $timeout, bool $pid_is_local = false): ?bool {
+function thold_task_lock(string $task, int $taskid, int $wait, int $timeout): ?bool {
 	if (!thold_task_registry_ready()) {
 		return null;
 	}
@@ -74,33 +68,12 @@ function thold_task_lock(string $task, int $taskid, int $wait, int $timeout, boo
 			return true;
 		}
 
-		if ($pid_is_local) {
-			$holder = db_fetch_row_prepared('SELECT id, pid
-				FROM processes
-				WHERE tasktype = ?
-				AND taskname = ?
-				AND taskid = ?
-				AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-				['thold', $task, $taskid]);
-
-			// Without posix_kill() nothing can be shown to have exited, so the holder counts as running.
-			$swept = is_array($holder) && isset($holder['id'], $holder['pid'])
-				&& function_exists('posix_kill') && !thold_task_pid_running((int) $holder['pid'])
-				&& db_execute_prepared('DELETE FROM processes
-					WHERE id = ?
-					AND tasktype = ?
-					AND taskname = ?
-					AND taskid = ?
-					AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-					[(int) $holder['id'], 'thold', $task, $taskid]);
-		} else {
-			$swept = db_execute_prepared('DELETE FROM processes
-				WHERE tasktype = ?
-				AND taskname = ?
-				AND taskid = ?
-				AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-				['thold', $task, $taskid]);
-		}
+		$swept = db_execute_prepared('DELETE FROM processes
+			WHERE tasktype = ?
+			AND taskname = ?
+			AND taskid = ?
+			AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
+			['thold', $task, $taskid]);
 
 		if ($swept && db_affected_rows() > 0 && thold_task_register($task, $taskid, $timeout)) {
 			return true;
@@ -215,22 +188,26 @@ function thold_task_forget(string $task, int $taskid): ?int {
 }
 
 /**
- * Whether the registry can admit exactly one holder across a cluster.
+ * Whether the registry can admit exactly one holder across a cluster: only
+ * on a host-aware Cacti (cacti_process_registry_hostname(), Cacti 1.3.0 and
+ * later) whose processes table carries the hostname column and has been
+ * converted to InnoDB with the unique task key. A version number alone is not
+ * enough, as a 1.3.0 development build can predate the host-aware registry.
  *
- * Unit tests name another function in $GLOBALS['thold_task_registry_core']
- * to stand in for cacti_process_registry_ensure_table().
+ * Unit tests name another function in $GLOBALS['thold_task_registry_hostname']
+ * to stand in for cacti_process_registry_hostname().
  *
  * @return bool
  */
 function thold_task_registry_ready(): bool {
-	$core = $GLOBALS['thold_task_registry_core'] ?? 'cacti_process_registry_ensure_table';
+	$host = $GLOBALS['thold_task_registry_hostname'] ?? 'cacti_process_registry_hostname';
 
-	if (function_exists($core)) {
-		return (bool) $core();
+	// Cacti 1.2.x prunes other hosts' live entries (Cacti/cacti#9360), so it keeps the named lock
+	if (!function_exists($host)) {
+		return false;
 	}
 
-	// Cacti 1.2.29 to 1.2.31: only when an administrator converted the table as the README describes
-	return thold_task_registry_converted();
+	return thold_task_registry_converted() && db_column_exists('processes', 'hostname');
 }
 
 /**
@@ -264,7 +241,8 @@ function thold_task_registry_converted(): bool {
 
 /**
  * Register this process on a task and keep the row id it was given, which
- * identifies this holder for renewal and release.
+ * identifies this holder for renewal and release. The first task held
+ * installs thold_task_release_all() as a shutdown function.
  *
  * @param string $task    Task name.
  * @param int    $taskid  Task id.
@@ -275,20 +253,7 @@ function thold_task_registry_converted(): bool {
  * @phpstan-impure
  */
 function thold_task_register(string $task, int $taskid, int $timeout): bool {
-	$pid = (int) getmypid();
-
-	if (thold_task_core_registers()) {
-		$won = (bool) register_process('thold', $task, $taskid, $pid, $timeout);
-	} else {
-		db_execute_prepared('INSERT IGNORE INTO processes
-			(tasktype, taskname, taskid, pid, timeout, started, last_update)
-			VALUES (?, ?, ?, ?, ?, NOW(), NOW())',
-			['thold', $task, $taskid, $pid, $timeout]);
-
-		$won = db_affected_rows() > 0;
-	}
-
-	if (!$won) {
+	if (!register_process('thold', $task, $taskid, (int) getmypid(), $timeout)) {
 		return false;
 	}
 
@@ -304,33 +269,28 @@ function thold_task_register(string $task, int $taskid, int $timeout): bool {
 
 	$GLOBALS['thold_task_ids'][$task . ':' . $taskid] = $id;
 
+	if (empty($GLOBALS['thold_task_shutdown'])) {
+		$registrar = $GLOBALS['thold_task_shutdown_registrar'] ?? 'register_shutdown_function';
+
+		$registrar('thold_task_release_all');
+
+		$GLOBALS['thold_task_shutdown'] = true;
+	}
+
 	return true;
 }
 
 /**
- * Whether Cacti's register_process() reports its own INSERT IGNORE: Cacti
- * 1.2.32 and later 1.2.x (with cacti_process_registry_ensure_table()) and
- * 1.3.0 (whose host-aware registry records the host with each row). Unit
- * tests name stand-ins in $GLOBALS['thold_task_registry_core'] and
- * $GLOBALS['thold_task_registry_hostname'].
+ * Release every task this process still holds. Installed as a shutdown
+ * function, so a holder that exits on an error or without its own release
+ * does not leave its entry for the timeout.
  *
- * @return bool
+ * @return void
  */
-function thold_task_core_registers(): bool {
-	$core = $GLOBALS['thold_task_registry_core'] ?? 'cacti_process_registry_ensure_table';
-	$host = $GLOBALS['thold_task_registry_hostname'] ?? 'cacti_process_registry_hostname';
+function thold_task_release_all(): void {
+	foreach (array_keys($GLOBALS['thold_task_ids'] ?? []) as $key) {
+		[$task, $taskid] = explode(':', (string) $key, 2);
 
-	return function_exists($core) || function_exists($host);
-}
-
-/**
- * Whether a pid on this host is running. A pid this account may not signal
- * (EPERM) still exists.
- *
- * @param int $pid
- *
- * @return bool
- */
-function thold_task_pid_running(int $pid): bool {
-	return posix_kill($pid, 0) || posix_get_last_error() === 1;
+		thold_task_unlock($task, (int) $taskid);
+	}
 }
