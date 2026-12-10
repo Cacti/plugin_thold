@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Turkish <https://translate.cacti.net/projects/cacti/thold/tr/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "Duruma Göre"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Bilgilendirme"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Tarih"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Yorum Bulunamadı"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Grafik Zaman Aralığı"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "Genel"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Tüm Eşikleri Devre Dışı Bırak"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Bu kutunun işaretlenmesi tüm Eşiklerdeki Uyarıları devre dışı bırakacaktır. Ağınızda bakım yapılması gerektiğinde kullanılabilir."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Tüm Eşikleri Devre Dışı Bırak"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "Bildirim Tercihleri"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Eski Bildirimleri Devre Dışı Bırak"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Bu kutuyu işaretlemek, tüm Eşiklerdeki Eski Uyarıları devre dışı bırakacaktır. Eski Uyarı, bir Bildirim Listesi ile ilişkili olmayan herhangi bir Özel E-posta Uyarısı olarak tanımlanır."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Eski Bildirimleri Devre Dışı Bırak"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "İşaretlenirse, Eşik Şablonunda oluştururken, Bildirim Ayarları varsayılan olarak Eşik Şablonuna ait olacaktır."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Komut Yürütmeyi Etkinleştir"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Bu kutuyu işaretlemek Eşik ihlali ve restoral olayları için komut çalıştırma olanağını sağlayacaktır."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Herhangi Bir Bildirime Göre Etkinleştir"
+msgid "Enable Command Execution"
+msgstr "Komut Yürütmeyi Etkinleştir"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Bu kutunun işaretlenmesi Eşikler için özel E-posta gövdelerinin korunmasını sağlayacaktır."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Bildirim Kuyruğunu Etkinleştir"
+msgid "Enable Per Thold Notification"
+msgstr "Herhangi Bir Bildirime Göre Etkinleştir"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Bu kutuyu işaretlemek, Thold'un satır içi Bildirim yapmasını durdurup Bildirim Arka Plan Programını veya Bildirim Poller'ı tarafından bant dışı gerçekleştirilen bildirimleri kullanmasını sağlar."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Uyarı Bildirim Listelerine Uyarı E-postaları Göndermeyi Etkinleştir"
+msgid "Enable Notification Queue"
+msgstr "Bildirim Kuyruğunu Etkinleştir"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Uyarı Bildirim Listesi alıcılarının, Alarm Bildirim Listesi alıcılarına ek olarak Alarm E-postalarını da almasını istiyorsanız bu kutuyu işaretleyin. Bu durum, Uyarı Bildirimleri Yöneticilere ve Alarm Bildirimleri Üst Yönetime gittiğinde geçerlidir."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Eşik Daemon"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Uyarı Bildirim Listelerine Uyarı E-postaları Göndermeyi Etkinleştir"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Eşik Daemon'unu Etkinleştir"
+msgid "Threshold Daemon"
+msgstr "Eşik Daemon"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Bu kutuyu işaretlemek, özel bir Eşik artalanının kullanılmasını sağlayacaktır. Bu, sistem performansını arttırmak ve / veya Eşik izlemeyi ayrı bir sunucuya dağıtmak için kullanılabilir."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Eşik Daemon"
+msgid "Enable Threshold Daemon"
+msgstr "Eşik Daemon'unu Etkinleştir"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Bu kutuyu işaretlemek, SystemD üzerinden veya komut satırından çalışırken Eşik Arka Plan Programı (Daemon) hata ayıklamasını etkinleştirir. Bu değişiklik dinamiktir ve bir sonraki Eşik döngüsü başlar başlamaz yürürlüğe girer."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Eşik Daemon"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "Günlükleme"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Günlük Eşik İhlalleri"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Tüm Eşik hatalarının Cacti Günlüğüne kaydedilmesini etkinleştir."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Günlük Eşik İhlalleri"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Var değilse, Veri Kaynağı adını Günlük'te gösterin."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Günlük Eşik Değişiklikleri"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Tüm Eşik değişikliklerinin Cacti Günlüğüne kaydedilmesini etkinleştir."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Günlük Eşik Değişiklikleri"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "E-posta Seçenekleri"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Acil Öncelikli E-postalar Gönder"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "E-postaları acil bir öncelikle ayarlamanıza"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Uyarıları Metin Olarak Gönder"
+msgid "Send Emails with Urgent Priority"
+msgstr "Acil Öncelikli E-postalar Gönder"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "İşaretliyse, bu, tüm Uyarıların grafiksiz düz metin E-postalar olarak gönderilmesine neden olur. Varsayılan ayar, grafik içinde E-postaya gömülü HTML E-postalar'dır."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Her adres için e-postayı ayrı gönder"
+msgid "Send Alerts as Text"
+msgstr "Uyarıları Metin Olarak Gönder"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "İşaretlenirse, bu tüm E-postaların her adres için ayrı ayrı gönderilmesine neden olur."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Her adres için e-postayı ayrı gönder"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "Cihaz Bildirimi Seçenekleri"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Herhangi Bir Bildirime Göre Etkinleştir"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Ölü / Kurtarıcı ana bilgisayar bildirimini etkinleştirme"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Herhangi Bir Bildirime Göre Etkinleştir"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Global Bildirim Listesi seçiliyse Ölü Aygıt Bildirimlerinin gönderileceği E-posta Adresi."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Cihaz Hatası: <DESCRIPTION> ( <HOSTNAME> ) Bozuk"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Aşağı Cihaz Konusu"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Bu, Pasif/Kapalı Cihaz İletileri için kullanılacak e-posta konusudur. Kullanılabilecek çeşitli yaygın değiştirme etiketleri vardır:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (kapalı iletisi durumunda son aktif kalma süresi) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Cihaz Hatası: <DESCRIPTION> ( <HOSTNAME> ) Bozuk"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Aşağı Cihaz Mesajı"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Sistem Hatası : <DESCRIPTION> (<HOSTNAME>) durumu <DOWN/UP><br><br>Site: <SITE><br>Konum: <LOCATION><br>Neden: <MESSAGE><br>Ortalama sistem yanıt süresi: <AVG_TIME> ms<br>Sistem erişilebilirliği: <AVAILABILITY><br>Son Temizlemeden Bu Yana Toplam Kontrol: <TOT_POLL><br>Toplam Başarısız Kontrol: <FAIL_POLL><br>Son DOWN Kontrol Tarihi : <LAST_FAIL><br>Cihazın Önceki Çalışma (UP) Süresi: <DOWNTIME><br>NOTLAR: <NOTES><br>Cihaz NOTLARI: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Bu, tüm Aktif / Pasif Cihaz İletilerinin ileti gövdesi olarak görüntülenecek iletidir (en fazla 1024 karakter). HTML'ye izin verilir, ancak yalnızca metin e-postalar için kaldırılır. Kullanılabilecek çeşitli yaygın değiştirme etiketleri vardır:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (kapalı iletisi durumunda son aktif kalma süresi) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Sistem Hatası : <DESCRIPTION> (<HOSTNAME>) durumu <DOWN/UP><br><br>Site: <SITE><br>Konum: <LOCATION><br>Neden: <MESSAGE><br>Ortalama sistem yanıt süresi: <AVG_TIME> ms<br>Sistem erişilebilirliği: <AVAILABILITY><br>Son Temizlemeden Bu Yana Toplam Kontrol: <TOT_POLL><br>Toplam Başarısız Kontrol: <FAIL_POLL><br>Son DOWN Kontrol Tarihi : <LAST_FAIL><br>Cihazın Önceki Çalışma (UP) Süresi: <DOWNTIME><br>NOTLAR: <NOTES><br>Cihaz NOTLARI: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Cihaz haber: <DESCRIPTION> ( <HOSTNAME> ) AŞAĞI durumundan döndü"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Bu, Kurtarılan Cihaz İletileri için kullanılacak e-posta konusudur. Kullanılabilecek çeşitli yaygın değiştirme etiketleri vardır:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Cihaz haber: <DESCRIPTION> ( <HOSTNAME> ) AŞAĞI durumundan döndü"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Sistem <DESCRIPTION> (<HOSTNAME>) durumu: <DOWN/UP><br><br>Site: <SITE><br>Konum: <LOCATION><br>Mevcut ping yanıtı: <CUR_TIME> ms<br>Ortalama sistem yanıtı: <AVG_TIME> ms<br>Sistem erişilebilirliği: <AVAILABILITY><br>Temizlemeden Bu Yana Toplam Kontrol: <TOT_POLL><br>Toplam Başarısız Kontrol: <FAIL_POLL><br>UP Olarak Kontrol Edilen Son Tarih: <LAST_FAIL><br>Cihazın Önceki DOWN Süresi: <DOWNTIME><br><br>SNMP Bilgisi:<br>Ad - <SNMP_HOSTNAME><br>Konum - <SNMP_LOCATION><br>Çalışma Süresi - <UPTIMETEXT> (<UPTIME> ms)<br>Sistem - <SNMP_SYSTEM><br><br>NOT: <NOTES><br>Cihaz Notları: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "Aygıt İletisini Kurtarma"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Bu, tüm UP / Down Cihaz Mesajlarının mesaj gövdesi olarak görüntülenecek mesajdır (EN FAZLA 1024 Karakter). HTML'ye izin verilir, ancak yalnızca metin E-postalardan kaldırılır. Kullanılabilecek birkaç yaygın değiştirme etiketi şunlardır:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Sistem <DESCRIPTION> (<HOSTNAME>) durumu: <DOWN/UP><br><br>Site: <SITE><br>Konum: <LOCATION><br>Mevcut ping yanıtı: <CUR_TIME> ms<br>Ortalama sistem yanıtı: <AVG_TIME> ms<br>Sistem erişilebilirliği: <AVAILABILITY><br>Temizlemeden Bu Yana Toplam Kontrol: <TOT_POLL><br>Toplam Başarısız Kontrol: <FAIL_POLL><br>UP Olarak Kontrol Edilen Son Tarih: <LAST_FAIL><br>Cihazın Önceki DOWN Süresi: <DOWNTIME><br><br>SNMP Bilgisi:<br>Ad - <SNMP_HOSTNAME><br>Konum - <SNMP_LOCATION><br>Çalışma Süresi - <UPTIMETEXT> (<UPTIME> ms)<br>Sistem - <SNMP_SYSTEM><br><br>NOT: <NOTES><br>Cihaz Notları: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Alarm/Uyarı Mesajı Varsayılanları"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Eşik Uyarı Mesajı"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Dikkatinizi gerektiren bir Uyarı yayınlandı. <br><br> <strong>Cihaz</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Mesaj</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Bu, tüm Eşik Uyarılarının en üstünde görüntülenecek mesajdır (EN FAZLA 1024 Karakter). HTML'ye izin verilir, ancak yalnızca metin E-postalardan kaldırılır. Kullanılabilecek birkaç yaygın değiştirme etiketi şunlardır:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Dikkatinizi gerektiren bir Uyarı yayınlandı. <br><br> <strong>Cihaz</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Mesaj</strong> : <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
+msgid "Threshold Alert Message"
 msgstr "Eşik Uyarı Mesajı"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Bu, tüm Eşik uyarılarının en üstünde görüntülenecek mesajdır (EN FAZLA 1024 Karakter). HTML'ye izin verilir, ancak yalnızca metin E-postalardan kaldırılır. Kullanılabilecek birkaç yaygın değiştirme etiketi şunlardır:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Dikkatinizi gerektiren bir Uyarı verildi. <br><br> <strong>Cihaz</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Mesaj</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Bu, tüm Eşik uyarılarının en üstünde görüntülenecek mesajdır (EN FAZLA 1024 Karakter). HTML'ye izin verilir, ancak yalnızca metin E-postalardan kaldırılır. Kullanılabilecek birkaç yaygın değiştirme etiketi şunlardır:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
 msgstr "Eşik Uyarı Mesajı"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Bir Eşik normal duruma döndü. <br><br><strong>Cihaz</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mesaj</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Bu, tüm Eşik normale dönüş bildirimlerinin en üstünde görüntülenecek mesajdır (EN FAZLA 1024 Karakter). HTML'ye izin verilir, ancak yalnızca metin E-postalardan kaldırılır. Kullanılabilecek birkaç yaygın değiştirme etiketi şunlardır:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Bir Eşik normal duruma döndü. <br><br><strong>Cihaz</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mesaj</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Eşik Uyarı Mesajı"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "Eşik Şablonu Alt Veri Şablonu Bulunamadı!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Eşik Şablonu Alt Veri Kaynağı Bulunamadı!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3265,18 +3282,6 @@ msgstr "Eşik Temizlenene Kadar Bildirimleri Askıya Al"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "İhlal Edilen Bu Eşik için Bildirimleri Sürdür"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Bilgilendirme"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Tarih"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Yorum Bulunamadı"
 
 #: thold_graph.php
 msgid "Ack History"
