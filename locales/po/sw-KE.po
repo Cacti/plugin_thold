@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Swahili\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Kwa Hali"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Ujumbe wa Uthibitisho"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Tarehe"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Maoni Hayakupatikana"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Kipindi cha Muda wa Grafu"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Jumla"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Zima Vizingiti Vyote"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Kutiki kisanduku hiki kutazima Tahadhari kwenye Vizingiti vyote.  Hii inaweza kutumika inapokuwa lazima kufanya matengenezo kwenye mtandao wako."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Zima Vizingiti Vyote"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Mapendeleo ya Arifa"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Zima Arifa za Zamani"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Kutiki kisanduku hiki kutazima Tahadhari za Zamani kwenye Vizingiti vyote.  Tahadhari za Zamani zinafafanuliwa kama Tahadhari Maalum za Barua Pepe zozote ambazo hazijahusishwa na Orodha ya Arifa."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Zima Arifa za Zamani"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Ikiteuliwa, unapounda Kiolezo cha Kizingiti, Mipangilio yake ya Arifa itamilikiwa kwa chaguo-msingi na Kiolezo cha Kizingiti."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Washa Utekelezaji wa Amri"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Kutiki kisanduku hiki kutawasha uwezo wa kuendesha amri kwenye matukio ya ukiukaji wa Kizingiti na kurejesha hali."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Washa Arifa kwa Kila Kizingiti"
+msgid "Enable Command Execution"
+msgstr "Washa Utekelezaji wa Amri"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Kutiki kisanduku hiki kutawasha uwezo wa kutunza maudhui maalum ya Barua Pepe kwa ajili ya Vizingiti."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Washa Foleni ya Arifa"
+msgid "Enable Per Thold Notification"
+msgstr "Washa Arifa kwa Kila Kizingiti"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Kutiki kisanduku hiki kutabadilisha Thold kutoka kutekeleza Arifa za moja kwa moja hadi kutumia aidha Notification Daemon, au arifa zinazotekelezwa nje ya mkondo na kikusanyaji cha Arifa."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Washa Utumaji wa Barua Pepe za Tahadhari kwa Orodha za Arifa za Onyo"
+msgid "Enable Notification Queue"
+msgstr "Washa Foleni ya Arifa"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Tiki kisanduku hiki ikiwa ungependa wapokeaji wa Orodha ya Arifa za Onyo wapokee Barua Pepe za Tahadhari pamoja na wapokeaji wa orodha ya Arifa za Tahadhari.  Hali hii inatumika wakati Arifa za Onyo zinapoenda kwa Wasimamizi na Arifa za Tahadhari zinapoenda kwa Uongozi."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon ya Kizingiti"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Washa Utumaji wa Barua Pepe za Tahadhari kwa Orodha za Arifa za Onyo"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Washa Huduma ya Nyuma ya Kizingiti"
+msgid "Threshold Daemon"
+msgstr "Daemon ya Kizingiti"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Kutiki kisanduku hiki kutawasha matumizi ya Threshold daemon maalum. Hii inaweza kutumika kuongeza utendakazi wa mfumo na/au kusambaza ufuatiliaji wa Kizingiti kwenye seva tofauti."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Lazimisha Utatuzi wa Daemon ya Kizingiti"
+msgid "Enable Threshold Daemon"
+msgstr "Washa Huduma ya Nyuma ya Kizingiti"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Kutiki kisanduku hiki kutawasha utatuzi wa Threshold Daemon inapofanya kazi kutoka SystemD au kupitia mstari wa amri.  Badiliko hili ni badiliko la moja kwa moja na litaanza kutumika mara tu mzunguko unaofuata wa Kizingiti utakapoanza."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Lazimisha Utatuzi wa Daemon ya Kizingiti"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Kuweka Kumbukumbu"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Weka Kumbukumbu ya Ukiukaji wa Kizingiti"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Washa uwekaji kumbukumbu wa hitilafu zote za Kizingiti kwenye Kumbukumbu ya Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Weka Kumbukumbu ya Ukiukaji wa Kizingiti"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Onyesha jina la Chanzo cha Data kwenye Kumbukumbu ikiwa halipo."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Weka Kumbukumbu ya Mabadiliko ya Kizingiti"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Washa uwekaji kumbukumbu wa mabadiliko yote ya Kizingiti kwenye Kumbukumbu ya Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Weka Kumbukumbu ya Mabadiliko ya Kizingiti"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Chaguo za Kutuma Barua Pepe"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Tuma Barua Pepe zenye Kipaumbele cha Haraka"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Hukuruhusu kuweka Barua Pepe zenye kipaumbele cha dharura"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Tuma Arifa kama Maandishi"
+msgid "Send Emails with Urgent Priority"
+msgstr "Tuma Barua Pepe zenye Kipaumbele cha Haraka"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Ikiteuliwa, hii itasababisha Arifa zote kutumwa kama Barua Pepe za maandishi wazi bila grafu. Chaguo-msingi ni Barua Pepe za HTML zenye grafu iliyopachikwa ndani ya Barua Pepe."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Tuma Barua Pepe kando kwa kila anwani"
+msgid "Send Alerts as Text"
+msgstr "Tuma Arifa kama Maandishi"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Ikiteuliwa, hii itasababisha Barua Pepe zote kutumwa kando kwa kila anwani."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Tuma Barua Pepe kando kwa kila anwani"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Chaguo za Arifa ya Kifaa"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Washa Arifa"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Washa arifa ya kipangishi Kilichokufa/Kinachopona"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Washa Arifa"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Hii ni Anwani ya Barua Pepe ambayo Arifa za Vifaa Visivyofanya Kazi zitatumwa kwake ikiwa Orodha ya Arifa za Jumla imechaguliwa."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Hitilafu ya Kifaa: <DESCRIPTION> (<HOSTNAME>) kiko CHINI"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Mada ya Kutopatikana"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Hili ni somo la Barua Pepe litakalotumika kwa Ujumbe wa Vifaa Visivyofanya Kazi. Kuna lebo kadhaa za kawaida za kubadilisha zinazoweza kutumika ikiwa ni pamoja na:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (muda wa hali ya mwisho kufanya kazi ikiwa ni ujumbe wa kuzima) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Hitilafu ya Kifaa: <DESCRIPTION> (<HOSTNAME>) kiko CHINI"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Ujumbe wa Kutopatikana"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Hitilafu ya Mfumo : <DESCRIPTION> (<HOSTNAME>) ni <DOWN/UP><br><br>Eneo: <SITE><br>Mahali: <LOCATION><br>Sababu: <MESSAGE><br>Wastani wa mwitikio wa mfumo: <AVG_TIME> ms<br>Upatikanaji wa mfumo: <AVAILABILITY><br>Jumla ya Ukaguzi Tangu Kufutwa: <TOT_POLL><br>Jumla ya Ukaguzi Ulioshindwa: <FAIL_POLL><br>Tarehe ya Mwisho Kukaguliwa CHINI : <LAST_FAIL><br>Kifaa Kilikuwa JUU kwa: <DOWNTIME><br>MAELEZO: <NOTES><br>MAELEZO ya Kifaa: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Huu ni ujumbe utakaoonyeshwa kama kiini cha ujumbe wa Ujumbe wote wa Vifaa Vinavyofanya Kazi / Visivyofanya Kazi (Upeo wa Herufi 1024).  HTML inaruhusiwa, lakini itaondolewa kwa Barua Pepe za maandishi pekee.  Kuna lebo kadhaa za kawaida za kubadilisha zinazoweza kutumika ikiwa ni pamoja na:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (muda wa hali ya mwisho kufanya kazi ikiwa ni ujumbe wa kuzima) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Hitilafu ya Mfumo : <DESCRIPTION> (<HOSTNAME>) ni <DOWN/UP><br><br>Eneo: <SITE><br>Mahali: <LOCATION><br>Sababu: <MESSAGE><br>Wastani wa mwitikio wa mfumo: <AVG_TIME> ms<br>Upatikanaji wa mfumo: <AVAILABILITY><br>Jumla ya Ukaguzi Tangu Kufutwa: <TOT_POLL><br>Jumla ya Ukaguzi Ulioshindwa: <FAIL_POLL><br>Tarehe ya Mwisho Kukaguliwa CHINI : <LAST_FAIL><br>Kifaa Kilikuwa JUU kwa: <DOWNTIME><br>MAELEZO: <NOTES><br>MAELEZO ya Kifaa: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Taarifa ya Kifaa: <DESCRIPTION> (<HOSTNAME>) kimerudi kutoka hali ya CHINI"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Hili ni somo la Barua Pepe litakalotumika kwa Ujumbe wa Vifaa Vinavyorejea Kufanya Kazi. Kuna lebo kadhaa za kawaida za kubadilisha zinazoweza kutumika ikiwa ni pamoja na:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Taarifa ya Kifaa: <DESCRIPTION> (<HOSTNAME>) kimerudi kutoka hali ya CHINI"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Hali ya mfumo <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Eneo: <SITE><br>Mahali: <LOCATION><br>Jibu la sasa la ping: <CUR_TIME> ms<br>Wastani wa jibu la mfumo: <AVG_TIME> ms<br>Upatikanaji wa mfumo: <AVAILABILITY><br>Jumla ya Ukaguzi Tangu Kufutwa: <TOT_POLL><br>Jumla ya Ukaguzi Ulioshindwa: <FAIL_POLL><br>Tarehe ya Mwisho Kukaguliwa Ikiwa JUU: <LAST_FAIL><br>Kifaa Kilichokuwa CHINI kwa: <DOWNTIME><br><br>Maelezo ya Snmp:<br>Jina - <SNMP_HOSTNAME><br>Mahali - <SNMP_LOCATION><br>Muda wa kufanya kazi - <UPTIMETEXT> (<UPTIME> ms)<br>Mfumo - <SNMP_SYSTEM><br><br>KUMBUKA: <NOTES><br>Maelezo ya Kifaa: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Ujumbe wa Urejesho"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Huu ni ujumbe utakaoonyeshwa kama kiini cha ujumbe wa Ujumbe wote wa Vifaa Vinavyofanya Kazi / Visivyofanya Kazi (Upeo wa Herufi 1024).  HTML inaruhusiwa, lakini itaondolewa kwa Barua Pepe za maandishi pekee.  Kuna lebo kadhaa za kawaida za kubadilisha zinazoweza kutumika ikiwa ni pamoja na:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Hali ya mfumo <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Eneo: <SITE><br>Mahali: <LOCATION><br>Jibu la sasa la ping: <CUR_TIME> ms<br>Wastani wa jibu la mfumo: <AVG_TIME> ms<br>Upatikanaji wa mfumo: <AVAILABILITY><br>Jumla ya Ukaguzi Tangu Kufutwa: <TOT_POLL><br>Jumla ya Ukaguzi Ulioshindwa: <FAIL_POLL><br>Tarehe ya Mwisho Kukaguliwa Ikiwa JUU: <LAST_FAIL><br>Kifaa Kilichokuwa CHINI kwa: <DOWNTIME><br><br>Maelezo ya Snmp:<br>Jina - <SNMP_HOSTNAME><br>Mahali - <SNMP_LOCATION><br>Muda wa kufanya kazi - <UPTIMETEXT> (<UPTIME> ms)<br>Mfumo - <SNMP_SYSTEM><br><br>KUMBUKA: <NOTES><br>Maelezo ya Kifaa: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Chaguomsingi za Ujumbe wa Tahadhari/Onyo"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Ujumbe wa Arifa ya Kizingiti"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Tahadhari imetolewa inayohitaji umakini wako. <br><br><strong>Kifaa</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ujumbe</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Huu ndio ujumbe utakaoonyeshwa juu ya Arifa zote za Kizingiti (Upeo wa herufi 1024). HTML inaruhusiwa, lakini itaondolewa kwa Barua Pepe za maandishi pekee. Kuna lebo kadhaa za kawaida za ubadilishaji zinazoweza kutumika zikiwemo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Tahadhari imetolewa inayohitaji umakini wako. <br><br><strong>Kifaa</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ujumbe</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Ujumbe wa Onyo wa Kizingiti"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Huu ndio ujumbe utakaoonyeshwa juu ya maonyo yote ya Kizingiti (Upeo wa herufi 1024). HTML inaruhusiwa, lakini itaondolewa kwa Barua Pepe za maandishi pekee. Kuna lebo kadhaa za kawaida za ubadilishaji zinazoweza kutumika zikiwemo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
+msgid "Threshold Alert Message"
+msgstr "Ujumbe wa Arifa ya Kizingiti"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Onyo limetolewa ambalo linahitaji umakini wako. <br><br><strong>Kifaa</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ujumbe</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Ujumbe wa Urejeshaji wa Kizingiti"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Huu ndio ujumbe utakaoonyeshwa juu ya maonyo yote ya Kizingiti (Upeo wa herufi 1024). HTML inaruhusiwa, lakini itaondolewa kwa Barua Pepe za maandishi pekee. Kuna lebo kadhaa za kawaida za ubadilishaji zinazoweza kutumika zikiwemo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Ujumbe wa Onyo wa Kizingiti"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Kizingiti kimerudi katika hali ya kawaida. <br><br><strong>Kifaa</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ujumbe</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Huu ndio ujumbe utakaoonyeshwa juu ya taarifa zote za urejeshaji wa Kizingiti (Upeo wa herufi 1024). HTML inaruhusiwa, lakini itaondolewa kwa Barua Pepe za maandishi pekee. Kuna lebo kadhaa za kawaida za ubadilishaji zinazoweza kutumika zikiwemo:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Kizingiti kimerudi katika hali ya kawaida. <br><br><strong>Kifaa</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ujumbe</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Ujumbe wa Urejeshaji wa Kizingiti"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Kiolezo cha Data Tegemezi cha Kiolezo cha Kizingiti Hakijapatikana!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Chanzo cha Data Tegemezi cha Kiolezo cha Kizingiti Hakijapatikana!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "Sitisha Arifa hadi Kizingiti kitakapoondoka"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Endelea na Arifa za Kizingiti hiki kilichovukwa"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Ujumbe wa Uthibitisho"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Tarehe"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Maoni Hayakupatikana"
 
 #: thold_graph.php
 msgid "Ack History"
