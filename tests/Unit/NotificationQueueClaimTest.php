@@ -730,6 +730,50 @@ final class NotificationQueueClaimTest extends TestCase {
 	}
 
 	/**
+	 * Grouped device mail sends each attachment decoded once, with its file
+	 * name kept (#979). It was decoded again when the group was sent, which
+	 * turned the image into false and dropped every key but the data.
+	 *
+	 * @return void
+	 */
+	public function testGroupedDeviceMailDecodesEachAttachmentOnce(): void {
+		CactiStubs::$configOptions['alert_deadnotify_one_mail'] = 'on';
+
+		$rows = [];
+
+		foreach ([106 => 'first', 107 => 'second'] as $id => $image) {
+			$rows[] = [
+				'id'         => $id,
+				'topic'      => 'thold_dhost_mail',
+				'event_data' => json_encode([
+					'from'        => ['sender@example.com'],
+					'to'          => 'recipient@example.com',
+					'cc'          => '',
+					'bcc'         => '',
+					'replyto'     => '',
+					'subject'     => 'Device down',
+					'body'        => '<body>Down</body>',
+					'body_text'   => 'Down',
+					'attachments' => [['attachment' => base64_encode("\x89PNG $image"), 'filename' => "$image.png"]],
+					'headers'     => [],
+					'html'        => true,
+				]),
+			];
+		}
+
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $rows);
+		CactiStubs::willReturn('db_affected_rows', 2);
+
+		process_device_notifications(77, 'all', 0);
+
+		$this->assertCount(1, CactiStubs::$mail);
+		$this->assertSame([
+			['attachment' => "\x89PNG first", 'filename' => 'first.png'],
+			['attachment' => "\x89PNG second", 'filename' => 'second.png'],
+		], CactiStubs::$mail[0]['attachments']);
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testNonDeviceCommandCompletesWithItsEnvironment(): void {

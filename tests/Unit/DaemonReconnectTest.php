@@ -56,4 +56,17 @@ final class DaemonReconnectTest extends TestCase {
 		$this->assertNotFalse($persist, 'the child reconnects without turning off persistent connections');
 		$this->assertLessThan($reconnect, $persist);
 	}
+
+	/**
+	 * The worker's reconnect passes the arguments in db_connect_real()'s
+	 * order, as the daemon does: $database_ssl went in as the retry count and
+	 * the SSL key, certificate and CA were dropped (#979).
+	 *
+	 * @return void
+	 */
+	public function testTheWorkerReconnectsWithTheDaemonsArguments(): void {
+		$source = file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
+
+		$this->assertMatchesRegularExpression('/db_connect_real\(\$database_hostname, \$database_username, \$database_password, \$database_default, \$database_type, \$database_port, \$database_retries, \$database_ssl, \$database_ssl_key, \$database_ssl_cert, \$database_ssl_ca\)/', $source);
+	}
 }

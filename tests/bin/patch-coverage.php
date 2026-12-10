@@ -24,7 +24,8 @@
  *
  * Usage: php tests/bin/patch-coverage.php <clover.xml> <base-ref> [min-percent]
  *
- * Exits 1 if coverage is below the threshold, 2 on bad input.
+ * Exits 1 if coverage is below the threshold, 2 on bad input. A patch with no
+ * measured line passes, with a NOTICE saying that nothing was measured.
  */
 
 if ($argc < 3) {
@@ -239,7 +240,22 @@ if ($unexpected_unmeasured !== []) {
 }
 
 if ($total === 0) {
-	print "Patch coverage: no measured lines changed.\n";
+	$unmeasured_lines = 0;
+
+	foreach ($unmeasured as $file) {
+		$unmeasured_lines += count($changed[$file]);
+	}
+
+	// A pass with nothing measured must say so, rather than look like a covered patch.
+	$notice = $unmeasured_lines > 0
+		? sprintf('patch coverage was not measured: all %d changed line(s) are in allowlisted files absent from Clover (listed above).', $unmeasured_lines)
+		: 'patch coverage was not measured: the patch changes no executable PHP statement.';
+
+	print "Patch coverage: no measured lines changed.\nNOTICE: $notice\n";
+
+	if (getenv('GITHUB_ACTIONS') === 'true') {
+		print "::notice title=Patch coverage::$notice\n";
+	}
 
 	exit(0);
 }

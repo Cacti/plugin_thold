@@ -319,7 +319,7 @@ function sig_handler(int $signo): void {
 			if (cacti_sizeof($processes)) {
 				foreach ($processes as $p) {
 					thold_daemon_parent_debug(sprintf('Killing Child Process with the pid of %u', $p['pid']));
-					posix_kill($p['pid'], SIGTERM);
+					thold_daemon_kill_worker((int) $p['pid']);
 				}
 			}
 
@@ -389,80 +389,52 @@ function thold_heartbeat_processes(int|string|false|null $processes, int|string|
 		FROM processes
 		WHERE tasktype = "thold"
 		AND taskname = "child"
-		ORDER BY taskid DESC');
+		ORDER BY taskid ASC');
 
-	$running_processes = cacti_sizeof($procs);
+	$plan = thold_daemon_worker_plan(is_array($procs) ? $procs : [], $new_processes, time(), 'thold_daemon_worker_running');
 
-	// Check for a crashed process
-	$process_num = -1;
+	foreach ($plan['dead'] as $p) {
+		thold_daemon_parent_debug(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']));
 
-	foreach ($procs as $id => $p) {
-		// Check for crashed processes first
-		if ($process_num != -1) {
-			if ($process_num - 1 != $p['taskid']) {
-				thold_daemon_parent_debug(sprintf('WARNING: Detected Crashed Thold Thread.  Relaunching Crashed Thread %s', $process_num - 1));
+		cacti_log(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']), false, 'THOLD');
 
-				thold_launch_worker($process_num - 1);
-
-				$running_processes++;
-			}
-		} else {
-			// Check for hung processes next
-			$lastupdate = strtotime($p['last_update']);
-			$now        = time();
-
-			if ($lastupdate + 120 < $now) {
-				thold_daemon_parent_debug(sprintf('WARNING: Detected Hung Thold Thread.  Killing/Relaunching Hung Thread %s', $p['taskid']));
-
-				posix_kill($p['pid'], SIGTERM);
-
-				thold_launch_worker($p['taskid']);
-			}
-		}
-
-		$process_num = $p['taskid'];
+		unregister_process('thold', 'child', (int) $p['taskid'], (int) $p['pid']);
 	}
 
-	$running = false;
+	foreach ($plan['hung'] as $p) {
+		thold_daemon_parent_debug(sprintf('WARNING: Detected Hung Thold Thread.  Killing/Relaunching Hung Thread %s', $p['taskid']));
 
-	foreach ($procs as $id => $p) {
-		if (function_exists('posix_getpgid')) {
-			$running = posix_getpgid($p['pid']);
-		} elseif (function_exists('posix_kill')) {
-			$running = posix_kill($p['pid'], 0);
-		}
+		thold_daemon_kill_worker((int) $p['pid']);
+	}
 
-		if (!$running) {
-			thold_daemon_parent_debug(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']));
+	if (cacti_sizeof($plan['surplus'])) {
+		thold_daemon_parent_debug(sprintf('Thold Thread Detected Process Count Change.  Reducing Process Count by %s', cacti_sizeof($plan['surplus'])));
 
-			cacti_log(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']), false, 'THOLD');
-
-			$running_processes--;
-			unset($procs[$id]);
+		foreach ($plan['surplus'] as $p) {
+			thold_daemon_kill_worker((int) $p['pid']);
 		}
 	}
 
-	if ($running_processes != $new_processes) {
-		if ($running_processes > $new_processes) {
-			thold_daemon_parent_debug(sprintf('Thold Thread Detected Process Count Change.  Reducing Process Count by %s', $running_processes - $new_processes));
+	if (cacti_sizeof($plan['launch'])) {
+		thold_daemon_parent_debug(sprintf('Thold Thread Detected Missing Threads.  Launching Threads %s', implode(', ', $plan['launch'])));
 
-			foreach ($procs as $id => $p) {
-				posix_kill($p['pid'], SIGTERM);
-				$running_processes--;
-
-				if ($running_processes == $new_processes) {
-					break;
-				}
-			}
-		} else {
-			thold_daemon_parent_debug(sprintf('Thold Thread Detected Process Count Change.  Increasing Process Count by %s', $new_processes - $running_processes));
-
-			while ($running_processes < $new_processes) {
-				$running_processes++;
-
-				thold_launch_worker($running_processes);
-			}
+		foreach ($plan['launch'] as $thread) {
+			thold_launch_worker($thread);
 		}
+	}
+}
+
+/**
+ * Sends SIGTERM to a Thold worker child process, when this PHP build can
+ * signal processes.
+ *
+ * @param int $pid The worker's pid.
+ *
+ * @return void
+ */
+function thold_daemon_kill_worker(int $pid): void {
+	if ($pid > 0 && function_exists('posix_kill')) {
+		posix_kill($pid, defined('SIGTERM') ? SIGTERM : 15);
 	}
 }
 

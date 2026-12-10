@@ -167,4 +167,28 @@ final class RestoralNotificationAcknowledgmentTest extends TestCase {
 
 		$this->assertSame(2, $outcome->mailCount());
 	}
+
+	/**
+	 * A time-based threshold with "Disable Restoration Email" on still leaves
+	 * the alert state when it restores (#979); only the restoral is silent.
+	 *
+	 * @return void
+	 */
+	public function testTimeBasedRestoralResetsStateWhenRestorationEmailIsDisabled(): void {
+		$scenario = $this->restored([
+			'thold_type'                => 2,
+			'time_hi'                   => 90,
+			'time_fail_trigger'         => 1,
+			'time_warning_fail_trigger' => 3,
+			'restored_alert'            => 'on',
+		]);
+
+		array_unshift(CactiStubs::$matchedReturns['db_fetch_cell_prepared'], ['SELECT COUNT(id)', 1]);
+
+		$outcome = $scenario->poll();
+
+		$this->assertSame(0, $outcome->mailCount());
+		$this->assertSame([], $outcome->logStatuses());
+		$this->assertSame(STAT_NORMAL, $outcome->persistedAlertState());
+	}
 }

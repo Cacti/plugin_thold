@@ -94,6 +94,20 @@ final class TholdExpandStringTest extends TestCase {
 	}
 
 	/**
+	 * Without a graph, |host_management_ip| resolves against the threshold's
+	 * own device (#979). $device_id was never set in real Cacti, so the token
+	 * was left in place with an undefined variable warning.
+	 *
+	 * @return void
+	 */
+	public function testHostTokenFallsBackToTheThresholdsDevice(): void {
+		CactiStubs::willReturn('db_fetch_row_prepared', []);
+		CactiStubs::willReturn('db_fetch_row_prepared', ['hostname' => '192.0.2.9']);
+
+		$this->assertSame('alert 192.0.2.9', thold_expand_string($this->thresholdData(['host_id' => 9791]), 'alert |host_management_ip|'));
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testGraphTitleTokenIsResolved(): void {

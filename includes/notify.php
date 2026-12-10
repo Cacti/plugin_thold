@@ -595,6 +595,9 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 			}
 		}
 
+		// Core's lib/variables.php does not set $device_id: leftover tokens come from the threshold's own device
+		$device_id = $device_id ?? ($thold_data['host_id'] ?? ($lg['host_id'] ?? 0));
+
 		if (strpos($str, '|host_') !== false && !empty($device_id)) {
 			$str = thold_substitute_host_data($str, '|', '|', $device_id, $shell, $deferred);
 		}

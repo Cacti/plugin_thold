@@ -76,4 +76,19 @@ final class TholdBuildCdefTest extends TestCase {
 
 		$this->assertSame(15, thold_build_cdef(1, 100, 4, 5));
 	}
+
+	/**
+	 * An operator with too few operands below it keeps the original value
+	 * instead of reading an operand off an empty stack (#979).
+	 *
+	 * @return void
+	 */
+	public function testKeepsTheOriginalValueWhenAnOperatorLacksOperands(): void {
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [
+			['id' => 1, 'type' => 6, 'value' => 10],
+			['id' => 2, 'type' => 2, 'value' => 1],
+		]);
+
+		$this->assertSame(100, thold_build_cdef(1, 100, 4, 5));
+	}
 }
