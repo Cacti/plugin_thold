@@ -1354,7 +1354,7 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 
 	print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all' style='width:70%;height:50px;' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
 
-	$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget' value='" . __esc('Cancel', 'thold') . "' onClick='cactiReturnTo()'>";
+	$save_html = "<input type='button' id='thold_ack_cancel' class='ui-button ui-corner-all ui-widget' value='" . __esc('Cancel', 'thold') . "'>";
 
 	if (!empty($button)) {
 		$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
@@ -1371,6 +1371,12 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 	html_end_box();
 
 	form_end();
+
+	print "<script type='text/javascript' " . plugin_thold_csp_nonce() . ">
+		$('#thold_ack_cancel').on('click', function() {
+			cactiReturnTo();
+		});
+	</script>";
 
 	bottom_footer();
 }

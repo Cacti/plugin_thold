@@ -1866,7 +1866,7 @@ function thold_device_edit_pre_bottom(): void {
 							<?php form_dropdown('thold_template_id', $available_thold_templates, 'name', 'id', '', '', ''); ?>
 						</td>
 						<td class='noHide'>
-							<input id='add_tt' type='button' class='ui-button ui-corner-all ui-widget' value='<?php print __esc('Add'); ?>' title='<?php print __esc('Add Threshold Template to Device', 'thold'); ?>' onClick='addThresholdTemplate()'>
+							<input id='add_tt' type='button' class='ui-button ui-corner-all ui-widget' value='<?php print __esc('Add'); ?>' title='<?php print __esc('Add Threshold Template to Device', 'thold'); ?>'>
 						</td>
 					</tr>
 				</table>
@@ -1881,6 +1881,8 @@ function thold_device_edit_pre_bottom(): void {
 						loadPageNoHeader(urlPath+'host.php?header=false&action=edit&id='+$('#id').val());
 					});
 				}
+
+				$('#add_tt').off('click').on('click', addThresholdTemplate);
 				</script>
 			</td>
 		</tr>
@@ -2056,23 +2058,23 @@ function thold_device_template_edit(): void {
 							<?php form_dropdown('thold_template_id', $unmapped, 'name', 'id', '', '', ''); ?>
 						</td>
 						<td>
-							<input type='button' value='<?php print __esc('Add', 'thold'); ?>' id='add_tt' title='<?php print __esc('Add Threshold Template to Device Template', 'thold'); ?>' onClick='addThresholdTemplate()'>
+							<input type='button' value='<?php print __esc('Add', 'thold'); ?>' id='add_tt' title='<?php print __esc('Add Threshold Template to Device Template', 'thold'); ?>'>
 						</td>
 					</tr>
 				</table>
 				<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 				function addThresholdTemplate() {
-					$('#add_tt').click(function() {
-						scrollTop = $(window).scrollTop();
-						$.post('host_templates.php?header=false&action=item_add_tt', {
-							host_template_id: $('#id').val(),
-							thold_template_id: $('#thold_template_id').val(),
-							__csrf_magic: csrfMagicToken})
-						.done(function(data) {
-							loadPageNoHeader(urlPath+'host_templates.php?header=false&action=edit&id='+$('#id').val());
-						});
+					scrollTop = $(window).scrollTop();
+					$.post('host_templates.php?header=false&action=item_add_tt', {
+						host_template_id: $('#id').val(),
+						thold_template_id: $('#thold_template_id').val(),
+						__csrf_magic: csrfMagicToken})
+					.done(function(data) {
+						loadPageNoHeader(urlPath+'host_templates.php?header=false&action=edit&id='+$('#id').val());
 					});
 				}
+
+				$('#add_tt').off('click').on('click', addThresholdTemplate);
 				</script>
 			</td>
 		</tr>

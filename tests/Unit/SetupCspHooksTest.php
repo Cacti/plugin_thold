@@ -66,7 +66,8 @@ final class SetupCspHooksTest extends TestCase {
 		$output = ob_get_clean();
 
 		$this->assertStringContainsString("<script type='text/javascript'", $output);
-		$this->assertStringContainsString('addThresholdTemplate', $output);
+		$this->assertStringContainsString("$('#add_tt').off('click').on('click', addThresholdTemplate);", $output);
+		$this->assertStringNotContainsStringIgnoringCase('onclick', $output);
 	}
 
 	public function test_device_template_edit_emits_a_nonced_inline_script(): void {
@@ -78,7 +79,8 @@ final class SetupCspHooksTest extends TestCase {
 		$output = ob_get_clean();
 
 		$this->assertStringContainsString("<script type='text/javascript'", $output);
-		$this->assertStringContainsString('addThresholdTemplate', $output);
+		$this->assertStringContainsString("$('#add_tt').off('click').on('click', addThresholdTemplate);", $output);
+		$this->assertStringNotContainsStringIgnoringCase('onclick', $output);
 	}
 
 	public function test_csp_nonce_delegates_to_secure_headers_when_available(): void {
@@ -130,5 +132,29 @@ final class SetupCspHooksTest extends TestCase {
 
 		$this->assertStringNotContainsString('onClick=\'$("#cdialog").dialog("close")\'', $source);
 		$this->assertSame(2, substr_count($source, "\$('#cancel').on('click', function() {"));
+	}
+
+	/**
+	 * No HTML the plugin prints carries an inline event handler, which a
+	 * strict Content-Security-Policy blocks; handlers are bound from nonced
+	 * scripts instead.
+	 *
+	 * @return void
+	 */
+	public function test_no_inline_event_handlers_are_printed(): void {
+		$root  = dirname(__DIR__, 2);
+		$files = array_merge(glob($root . '/*.php'), glob($root . '/includes/*.php'), glob($root . '/cli/*.php'));
+
+		$found = [];
+
+		foreach ($files as $file) {
+			foreach (file($file) as $number => $line) {
+				if (preg_match('/\son[a-z]+\s*=\s*[\'"\\\\]/i', $line) && !preg_match('#^\s*(\*|//|/\*)#', $line)) {
+					$found[] = basename($file) . ':' . ($number + 1);
+				}
+			}
+		}
+
+		$this->assertSame([], $found);
 	}
 }
