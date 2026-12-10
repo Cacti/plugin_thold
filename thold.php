@@ -71,7 +71,7 @@ if (isset_request_var('id')) {
 	get_filter_request_var('id');
 }
 
-if (thold_state_change_blocked(get_request_var('action'), ['autocreate', 'disable', 'enable'])) {
+if (thold_state_change_blocked(get_request_var('action'), ['autocreate', 'disable', 'enable', 'save'])) {
 	if (get_request_var('action') == 'autocreate') {
 		header('Location: ' . $config['url_path'] . 'graphs_new.php?host_id=' . get_filter_request_var('host_id'));
 	} else {

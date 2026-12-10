@@ -50,7 +50,9 @@ if (isset_request_var('import')) {
 	$action = 'import';
 }
 
-if (thold_state_change_blocked($action, ['add_tt', 'tt_remove'])) {
+$thold_template_add_save = $action === 'add' && get_nfilter_request_var('save') != '';
+
+if (thold_state_change_blocked($action, ['add_tt', 'tt_remove', 'save']) || ($thold_template_add_save && !thold_request_is_post())) {
 	header('Location: thold_templates.php');
 
 	exit;

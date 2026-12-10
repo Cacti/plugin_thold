@@ -205,11 +205,11 @@ final class StateChangeRequiresPostTest extends TestCase {
 	 */
 	public static function pageStateActions(): array {
 		return [
-			'thold.php'           => ['thold.php', ['autocreate', 'disable', 'enable']],
+			'thold.php'           => ['thold.php', ['autocreate', 'disable', 'enable', 'save']],
 			'thold_graph.php'     => ['thold_graph.php', ['ack_confirm', 'reset_ack', 'resume_ack', 'disable', 'enable']],
-			'thold_templates.php' => ['thold_templates.php', ['add_tt', 'tt_remove']],
+			'thold_templates.php' => ['thold_templates.php', ['add_tt', 'tt_remove', 'save']],
 			'notify_queue.php'    => ['notify_queue.php', ['actions', 'suspend', 'resume', 'purge']],
-			'notify_lists.php'    => ['notify_lists.php', ['actions']],
+			'notify_lists.php'    => ['notify_lists.php', ['actions', 'save']],
 		];
 	}
 

@@ -239,6 +239,27 @@ final class TholdMailNotificationTest extends TestCase {
 	}
 
 	/**
+	 * Tags written in the threshold notes still expand in the HTML body: <URL>
+	 * becomes a link rather than escaped markup, and <GRAPH> is left for
+	 * thold_mail() to embed.
+	 *
+	 * @return void
+	 */
+	public function testTagsInTheNotesStillExpandInTheHtmlBody(): void {
+		CactiStubs::$configOptions['base_url']          = 'http://cacti.example.org';
+		CactiStubs::$configOptions['thold_alert_text'] = '<p><NOTES></p>';
+
+		$thold  = $this->threshold(['notes' => 'a < b <URL> <GRAPH>']);
+		$device = $this->device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
+
+		$this->assertStringStartsWith('<p>a &lt; b <a href=', $body);
+		$this->assertStringNotContainsString('&lt;a href', $body);
+		$this->assertStringContainsString('<GRAPH>', $body);
+	}
+
+	/**
 	 * The subject is a plain-text header, but <SUBJECT> puts it in the HTML
 	 * body; the text alternative reads as typed.
 	 *

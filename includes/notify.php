@@ -1009,8 +1009,8 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 
 /**
  * thold_html_notification_body - resolves the `<TAG>` placeholders in an HTML email body,
- * HTML-escaping every substituted device and threshold value. The threshold notes are
- * expanded first and inserted, escaped, for `<NOTES>`.
+ * HTML-escaping every substituted device and threshold value. The threshold notes have their
+ * literal text escaped, their own tags expanded, and are then inserted for `<NOTES>`.
  *
  * @param string $text The HTML email body template.
  * @param array $thold The threshold row.
@@ -1023,8 +1023,17 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
  */
 function thold_html_notification_body(string $text, array $thold, array $h, mixed $currentval, int|string $local_graph_id, string $data_source_name): string {
 	if ($thold['notes'] != '') {
-		$notes = thold_replace_threshold_tags($thold['notes'], $thold, $h, $currentval, $local_graph_id, $data_source_name);
-		$text  = thold_str_replace('<NOTES>', html_escape($notes), $text);
+		// Escape the literal note text but keep its <TAG> placeholders, so <URL> still
+		// becomes a link and <GRAPH> is still found by thold_mail().
+		$parts   = preg_split('/(<[A-Z0-9_\/]+>)/', (string) $thold['notes'], -1, PREG_SPLIT_DELIM_CAPTURE);
+		$escaped = '';
+
+		foreach ($parts as $index => $part) {
+			$escaped .= ($index % 2) ? $part : html_escape($part);
+		}
+
+		$notes = thold_replace_threshold_tags($escaped, $thold, $h, $currentval, $local_graph_id, $data_source_name, html: true);
+		$text  = thold_str_replace('<NOTES>', $notes, $text);
 	}
 
 	return thold_replace_threshold_tags($text, $thold, $h, $currentval, $local_graph_id, $data_source_name, html: true);
