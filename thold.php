@@ -57,6 +57,12 @@ if (isset($_SERVER['HTTP_REFERER'])) {
 	kill_session_var('data_return');
 }
 
+if (thold_bulk_action_blocked()) {
+	header('Location: thold.php?header=false');
+
+	exit;
+}
+
 if (isset_request_var('drp_action')) {
 	do_actions();
 }
@@ -65,29 +71,23 @@ if (isset_request_var('id')) {
 	get_filter_request_var('id');
 }
 
+if (thold_state_change_blocked(get_request_var('action'), ['autocreate', 'disable', 'enable', 'save'])) {
+	if (get_request_var('action') == 'autocreate') {
+		header('Location: ' . $config['url_path'] . 'graphs_new.php?host_id=' . get_filter_request_var('host_id'));
+	} else {
+		header('Location: thold.php');
+	}
+
+	exit;
+}
+
 switch(get_request_var('action')) {
 	case 'ajax_hosts':
-		if (isset($_SESSION['type_type_id']) && $_SESSION['thold_type_id'] == 'template') {
-			if (isset($_SESSION['sess_thold_hql'])) {
-				get_allowed_ajax_hosts(true, false, $_SESSION['sess_thold_hql']);
-			} else {
-				get_allowed_ajax_hosts(true, false, thold_template_avail_devices($_SESSION['thold_template_id']));
-			}
-		} else {
-			get_allowed_ajax_hosts(true, false, '');
-		}
+		get_allowed_ajax_hosts(true, false, '');
 
 		break;
 	case 'ajax_hosts_noany':
-		if (isset($_SESSION['type_type_id']) && $_SESSION['thold_type_id'] == 'template') {
-			if (isset($_SESSION['sess_thold_hql'])) {
-				get_allowed_ajax_hosts(false, false, $_SESSION['sess_thold_hql']);
-			} else {
-				get_allowed_ajax_hosts(false, false, thold_template_avail_devices($_SESSION['thold_template_id']));
-			}
-		} else {
-			get_allowed_ajax_hosts(false, false, '');
-		}
+		get_allowed_ajax_hosts(false, false, '');
 
 		break;
 	case 'add':
@@ -115,13 +115,13 @@ switch(get_request_var('action')) {
 		}
 
 		if (isset($_SESSION['data_return'])) {
-			$return_to = thold_safe_redirect_target($_SESSION['data_return'], $config['url_path'] . 'graphs_new.php?header=false&host_id=' . get_request_var('host_id'));
+			$return_to = thold_safe_redirect_target($_SESSION['data_return'], $config['url_path'] . 'graphs_new.php?host_id=' . get_request_var('host_id'));
 			unset($_SESSION['data_return']);
 			kill_session_var('data_return');
 
 			header('Location: ' . $return_to);
 		} else {
-			header('Location: ' . $config['url_path'] . 'graphs_new.php?header=false&host_id=' . get_request_var('host_id'));
+			header('Location: ' . $config['url_path'] . 'graphs_new.php?host_id=' . get_request_var('host_id'));
 		}
 
 		break;
@@ -143,7 +143,6 @@ switch(get_request_var('action')) {
 		exit;
 	case 'edit':
 		thold_update_contacts();
-		top_header();
 		thold_edit();
 		bottom_footer();
 
@@ -420,10 +419,19 @@ function do_actions(): never {
 			$thold_id = $matches[1];
 			input_validate_input_number($thold_id);
 
+			// The same check the action applies: leave out what the user may not see.
+			if (!is_thold_allowed($thold_id)) {
+				continue;
+			}
+
 			$thold = db_fetch_row_prepared('SELECT name, name_cache, local_data_id, local_graph_id, thold_template_id
 				FROM thold_data
 				WHERE id = ?',
 				[$thold_id]);
+
+			if (!cacti_sizeof($thold)) {
+				continue;
+			}
 
 			$tholds[$thold_id] = html_escape($thold['name_cache']);
 			$tholds_list[]     = $thold_id;
@@ -432,6 +440,11 @@ function do_actions(): never {
 
 	if (cacti_sizeof($tholds)) {
 		$thold_list = implode('</li><li>', $tholds);
+	} else {
+		// Nothing was selected: go back before any of the page has been sent
+		raise_message(40);
+		header('Location: thold.php?header=false');
+		exit;
 	}
 
 	top_header();
@@ -508,15 +521,12 @@ function do_actions(): never {
 			$returnTo = $config['url_path'] . 'plugins/thold/thold.php';
 		}
 
-		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel', 'thold') . "' data-url='$returnTo'>";
+		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget tholdReturnTo' value='" . __esc('Cancel', 'thold') . "' data-url='$returnTo'>";
+		$save_html .= thold_return_to_script();
 
 		if (!empty($button)) {
 			$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
 		}
-	} else {
-		raise_message(40);
-		header('Location: thold.php?header=false');
-		exit;
 	}
 
 	print "<tr>
@@ -647,7 +657,7 @@ function list_tholds(): void {
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -695,12 +705,13 @@ function list_tholds(): void {
 		$sql_where .= ')';
 	}
 
-	$sql_order = get_order_string();
-	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = str_replace('ORDER BY ', '', $sql_order);
+	$sql_limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	if (get_request_var('sort_column') == 'severity') {
 		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
+	} else {
+		// Keep in sync with the sortable columns of $display_text below.
+		$sql_order = thold_get_order_by(['name_cache', 'external_id', 'id', 'thold_type', 'data_source', 'flastread', 'repeat_alert', 'thold_alert', 'instate', 'template_enabled'], 'thold_alert', 'DESC');
 	}
 
 	$tholds = get_allowed_thresholds($sql_where, $sql_order, $sql_limit, $total_rows);
@@ -1025,7 +1036,7 @@ function list_tholds(): void {
 			}
 
 			$show_units   = ($thold_data['show_units'] ? true : false);
-			$units_suffix = $thold_data['units_suffix'];
+			$units_suffix = html_escape($thold_data['units_suffix']);
 			$decimals     = $thold_data['decimals'];
 
 			if ($baseu == '') {
@@ -1050,7 +1061,7 @@ function list_tholds(): void {
 				$enabled = __('No [Thold]', 'thold');
 			}
 
-			form_selectable_cell($thold_data['external_id'], $thold_data['id'], '', 'left');
+			form_selectable_ecell($thold_data['external_id'], $thold_data['id'], '', 'left');
 
 			form_selectable_cell($enabled, $thold_data['id'], '', 'left');
 
@@ -1063,7 +1074,7 @@ function list_tholds(): void {
 				form_selectable_cell($bl_type, $thold_data['id'], '', 'right');
 			}
 
-			form_selectable_cell($data_source, $thold_data['id'], '', 'right');
+			form_selectable_ecell($data_source, $thold_data['id'], '', 'right');
 			form_selectable_cell(thold_format_number($thold_data['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
 
 			switch($thold_data['thold_type']) {
@@ -1090,7 +1101,7 @@ function list_tholds(): void {
 					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
 
 					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
-					form_selectable_cell($timearray[$thold_data['bl_ref_time_range'] / $thold_data['rrd_step']], $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
 
 					break;
 				case 2:
@@ -1200,7 +1211,8 @@ function thold_edit(): void {
 			include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
 			if (thold_upgrade_database(true) === false) {
-				// The page header has been sent, so say why here instead of redirecting
+				// Say why here instead of redirecting, so the legacy schema is explained in the page
+				top_header();
 				html_start_box('', '100%', false, '3', 'center', '');
 				print "<tr class='tableRow'><td class='textError'>" . html_escape(thold_upgrade_legacy_message()) . '</td></tr>';
 				html_end_box();
@@ -1252,6 +1264,9 @@ function thold_edit(): void {
 	} else {
 		exit;
 	}
+
+	// Only start the page once the redirects above can no longer be needed
+	top_header();
 
 	$desc = db_fetch_cell_prepared('SELECT name_cache
 		FROM data_template_data
@@ -1408,8 +1423,8 @@ function thold_edit(): void {
 					}
 
 					$show_units   = ($td['show_units'] ? true : false);
-					$units_suffix = $thold_data['units_suffix'];
-					$decimals     = $thold_data['decimals'];
+					$units_suffix = html_escape($td['units_suffix']);
+					$decimals     = $td['decimals'];
 
 					if (empty($baseu)) {
 						cacti_log('WARNING: Graph Template for local_graph_id ' . $td['local_graph_id'] . ' has been removed!');
@@ -1558,10 +1573,10 @@ function thold_edit(): void {
 	$decimals     = $thold_data['decimals'];
 
 	if (isset($thold_data['lastread'])) {
-		$header_text = __('Data Source Item [ %s ] - Current value: [ %s ]',
+		$header_text = __esc('Data Source Item [ %s ] - Current value: [ %s ]',
 			(isset($template_rrd) ? $template_rrd['data_source_name'] : ''), thold_format_number($thold_data['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix), 'thold');
 	} else {
-		$header_text = __('Data Source Item [ %s ] - Current value: [ %s ]',
+		$header_text = __esc('Data Source Item [ %s ] - Current value: [ %s ]',
 			(isset($template_rrd) ? $template_rrd['data_source_name'] : ''), '-', 'thold');
 	}
 
@@ -2281,7 +2296,7 @@ function thold_edit(): void {
 
 	$form_array += $extra;
 
-	if (read_config_option('thold_enable_scripts')) {
+	if (thold_user_can_manage_commands()) {
 		$extra = [
 			'event_trigger' => [
 				'friendly_name' => __('Event Triggering (Shell Command)', 'thold'),

@@ -45,7 +45,11 @@ function get_reference_types(int|string $local_data_id = 0): array {
 
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
 
-	$poller_interval = read_config_option('poller_interval');
+	$poller_interval = intval(read_config_option('poller_interval'));
+
+	if ($poller_interval <= 0) {
+		$poller_interval = 300;
+	}
 
 	$rra_steps = db_fetch_assoc('SELECT DISTINCT dsp.step * dspr.steps AS frequency
 		FROM data_source_profiles AS dsp
@@ -53,7 +57,7 @@ function get_reference_types(int|string $local_data_id = 0): array {
 		ON dsp.id = dspr.data_source_profile_id
 		LEFT JOIN data_template_data AS dtd
 		ON dtd.data_source_profile_id=dspr.data_source_profile_id
-		WHERE dspr.steps > 1 ' . ($local_data_id > 0 ? "AND dtd.local_data_id = $local_data_id" : '') . '
+		WHERE dspr.steps > 1 ' . ($local_data_id > 0 ? 'AND dtd.local_data_id = ' . (int) $local_data_id : '') . '
 		ORDER BY frequency');
 
 	$reference_types = [];

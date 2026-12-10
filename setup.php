@@ -107,6 +107,8 @@ function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null
 		return false;
 	}
 
+	api_plugin_register_hook('thold', 'abilities_register', 'thold_abilities_register', 'includes/mcp.php');
+
 	// Insert CSS and JavaScript
 	api_plugin_register_hook($plugin, 'page_head', 'thold_page_head', 'setup.php');
 
@@ -186,7 +188,7 @@ function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null
 	api_plugin_register_realm($plugin, 'thold.php', 'Configure Thresholds', 1);
 	api_plugin_register_realm($plugin, 'thold_templates.php', 'Configure Threshold Templates', 1);
 	api_plugin_register_realm($plugin, 'notify_lists.php,notify_queue.php', 'Manage Notification', 1);
-	api_plugin_register_realm($plugin, 'thold_graph.php,graph_thold.php,thold_view_failures.php,thold_view_normal.php,thold_view_recover.php,thold_view_recent.php,thold_view_host.php', 'View Thresholds', 1);
+	api_plugin_register_realm($plugin, 'thold_graph.php', 'View Thresholds', 1);
 
 	include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
@@ -915,6 +917,11 @@ function thold_device_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
+	// Without a POST, Cacti has not checked the CSRF token.
+	if (!thold_request_is_post()) {
+		return $action;
+	}
+
 	$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 	if ($selected_items != false) {
@@ -1147,7 +1154,21 @@ function thold_data_sources_table(mixed $ds): mixed {
 function thold_graphs_new(): void {
 	global $config;
 
-	print '<span class="linkMarker">*</span><a class="autocreate linkEditMain" href="' . html_escape($config['url_path'] . 'plugins/thold/thold.php?action=autocreate&host_id=' . get_filter_request_var('host_id')) . '">' . __('Auto-create Thresholds', 'thold') . '</a><br>';
+	require_once(__DIR__ . '/includes/functions.php');
+
+	print '<span class="linkMarker">*</span><a class="autocreate linkEditMain tholdAutocreate" href="#" data-url="' . html_escape($config['url_path'] . 'plugins/thold/thold.php?action=autocreate&host_id=' . get_filter_request_var('host_id')) . '">' . __('Auto-create Thresholds', 'thold') . '</a><br>';
+	?>
+	<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
+	<?php print thold_post_action_script(); ?>
+
+	$(function() {
+		$('a.tholdAutocreate').off('click').on('click', function(event) {
+			event.preventDefault();
+			tholdPostAction($(this).attr('data-url'));
+		});
+	});
+	</script>
+	<?php
 }
 
 /**
@@ -1238,7 +1259,8 @@ function thold_data_source_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	if ($action == 'plugin_thold_create') {
+	// Without a POST, Cacti has not checked the CSRF token.
+	if ($action == 'plugin_thold_create' && thold_request_is_post()) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {
@@ -1449,7 +1471,8 @@ function thold_graphs_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	if ($action == 'plugin_thold_create') {
+	// Without a POST, Cacti has not checked the CSRF token.
+	if ($action == 'plugin_thold_create' && thold_request_is_post()) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {
@@ -1843,7 +1866,7 @@ function thold_device_edit_pre_bottom(): void {
 							<?php form_dropdown('thold_template_id', $available_thold_templates, 'name', 'id', '', '', ''); ?>
 						</td>
 						<td class='noHide'>
-							<input id='add_tt' type='button' class='ui-button ui-corner-all ui-widget' value='<?php print __esc('Add'); ?>' title='<?php print __esc('Add Threshold Template to Device', 'thold'); ?>' onClick='addThresholdTemplate()'>
+							<input id='add_tt' type='button' class='ui-button ui-corner-all ui-widget' value='<?php print __esc('Add'); ?>' title='<?php print __esc('Add Threshold Template to Device', 'thold'); ?>'>
 						</td>
 					</tr>
 				</table>
@@ -1858,6 +1881,8 @@ function thold_device_edit_pre_bottom(): void {
 						loadPageNoHeader(urlPath+'host.php?header=false&action=edit&id='+$('#id').val());
 					});
 				}
+
+				$('#add_tt').off('click').on('click', addThresholdTemplate);
 				</script>
 			</td>
 		</tr>
@@ -1884,87 +1909,113 @@ function thold_device_top(): void {
 		get_filter_request_var('host_id');
 		// ====================================================
 
-		form_start('host.php?action=edit&id' . get_request_var('host_id'));
-
-		html_start_box('', '100%', false, '3', 'center', '');
-
-		$template = db_fetch_row_prepared('SELECT *
-			FROM thold_template
-			WHERE id = ?',
-			[get_request_var('id')]);
-
-		?>
-		<tr>
-			<td class='topBoxAlt'>
-				<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device.', 'thold'); ?></p>
-				<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
-			</td>
-		</tr>
-		<tr>
-			<td align='right'>
-				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' onClick='$("#cdialog").dialog("close")' name='cancel'>
-				<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
-			</td>
-		</tr>
-		<?php
-
-		html_end_box();
-
-		form_end();
-
-		?>
-		<script type='text/javascript'>
-		$(function() {
-			$('#cdialog').dialog();
-		});
-
-		$('#continue').click(function(data) {
-			$.post('host.php?action=item_remove_tt', {
-				__csrf_magic: csrfMagicToken,
-				host_id: <?php print get_request_var('host_id'); ?>,
-				id: <?php print get_request_var('id'); ?>
-			}).done(function(data) {
-				$('#cdialog').dialog('close');
-				loadPageNoHeader('host.php?action=edit&header=false&id=<?php print get_request_var('host_id'); ?>');
-			});
-		});
-		</script>
-		<?php
+		// The page ends here; thold_device_remove_tt_confirm() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_remove_tt_confirm();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
 
-	if (get_request_var('action') == 'item_remove_tt') {
+	if (get_request_var('action') == 'item_remove_tt' || get_request_var('action') == 'item_add_tt') {
+		require_once(__DIR__ . '/includes/functions.php');
+
 		// ================= input validation =================
 		get_filter_request_var('id');
-		get_filter_request_var('host_id');
-		// ====================================================
-
-		db_execute_prepared('DELETE
-			FROM plugin_thold_host
-			WHERE thold_template_id = ?
-			AND host_id = ?',
-			[get_request_var('id'), get_request_var('host_id')]);
-
-		header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
-
-		exit;
-	}
-
-	if (get_request_var('action') == 'item_add_tt') {
-		// ================= input validation =================
 		get_filter_request_var('host_id');
 		get_filter_request_var('thold_template_id');
 		// ====================================================
 
-		db_execute_prepared('REPLACE INTO plugin_thold_host
-			(host_id, thold_template_id) VALUES (?, ?)',
-			[get_request_var('host_id'), get_request_var('thold_template_id')]);
+		// Without a POST, Cacti has not checked the CSRF token, so show the device instead.
+		if (!thold_request_is_post()) {
+			set_request_var('id', get_request_var('host_id'));
+			set_request_var('action', 'edit');
 
-		header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
+			return;
+		}
+
+		// The page ends here; thold_device_tt_change() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_tt_change();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
+}
+
+/**
+ * Prints the confirmation dialog for removing a threshold template from a device.
+ * Called by thold_device_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_remove_tt_confirm(): void {
+	form_start('host.php?action=edit&id=' . get_request_var('host_id'));
+
+	html_start_box('', '100%', false, '3', 'center', '');
+
+	$template = db_fetch_row_prepared('SELECT *
+		FROM thold_template
+		WHERE id = ?',
+		[get_request_var('id')]);
+
+	?>
+	<tr>
+		<td class='topBoxAlt'>
+			<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device.', 'thold'); ?></p>
+			<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
+		</td>
+	</tr>
+	<tr>
+		<td align='right'>
+			<input id='thold_device_tt_cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
+			<input id='thold_device_tt_continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
+		</td>
+	</tr>
+	<?php
+
+	html_end_box();
+
+	form_end();
+
+	?>
+	<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
+	$(function() {
+		$('#cdialog').dialog();
+	});
+
+	$('#thold_device_tt_cancel').on('click', function() {
+		$('#cdialog').dialog('close');
+	});
+
+	$('#thold_device_tt_continue').click(function(data) {
+		$.post('host.php?action=item_remove_tt', {
+			__csrf_magic: csrfMagicToken,
+			host_id: <?php print get_request_var('host_id'); ?>,
+			id: <?php print get_request_var('id'); ?>
+		}).done(function(data) {
+			$('#cdialog').dialog('close');
+			loadPageNoHeader('host.php?action=edit&header=false&id=<?php print get_request_var('host_id'); ?>');
+		});
+	});
+	</script>
+	<?php
+}
+
+/**
+ * Adds or removes the threshold template association a POSTed device request asks
+ * for, then redirects back to the device. Called by thold_device_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_tt_change(): void {
+	if (get_request_var('action') == 'item_remove_tt') {
+		thold_template_host_remove(get_request_var('host_id'), get_request_var('id'));
+	} else {
+		thold_template_host_add(get_request_var('host_id'), get_request_var('thold_template_id'));
+	}
+
+	header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
 }
 
 /**
@@ -2033,23 +2084,23 @@ function thold_device_template_edit(): void {
 							<?php form_dropdown('thold_template_id', $unmapped, 'name', 'id', '', '', ''); ?>
 						</td>
 						<td>
-							<input type='button' value='<?php print __esc('Add', 'thold'); ?>' id='add_tt' title='<?php print __esc('Add Threshold Template to Device Template', 'thold'); ?>' onClick='addThresholdTemplate()'>
+							<input type='button' value='<?php print __esc('Add', 'thold'); ?>' id='add_tt' title='<?php print __esc('Add Threshold Template to Device Template', 'thold'); ?>'>
 						</td>
 					</tr>
 				</table>
 				<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
 				function addThresholdTemplate() {
-					$('#add_tt').click(function() {
-						scrollTop = $(window).scrollTop();
-						$.post('host_templates.php?header=false&action=item_add_tt', {
-							host_template_id: $('#id').val(),
-							thold_template_id: $('#thold_template_id').val(),
-							__csrf_magic: csrfMagicToken})
-						.done(function(data) {
-							loadPageNoHeader(urlPath+'host_templates.php?header=false&action=edit&id='+$('#id').val());
-						});
+					scrollTop = $(window).scrollTop();
+					$.post('host_templates.php?header=false&action=item_add_tt', {
+						host_template_id: $('#id').val(),
+						thold_template_id: $('#thold_template_id').val(),
+						__csrf_magic: csrfMagicToken})
+					.done(function(data) {
+						loadPageNoHeader(urlPath+'host_templates.php?header=false&action=edit&id='+$('#id').val());
 					});
 				}
+
+				$('#add_tt').off('click').on('click', addThresholdTemplate);
 				</script>
 			</td>
 		</tr>
@@ -2073,87 +2124,113 @@ function thold_device_template_top(): void {
 		get_filter_request_var('host_template_id');
 		// ====================================================
 
-		form_start('host_templates.php?action=edit&id' . get_request_var('host_template_id'));
-
-		html_start_box('', '100%', false, '3', 'center', '');
-
-		$template = db_fetch_row_prepared('SELECT *
-			FROM thold_template
-			WHERE id = ?',
-			[get_request_var('id')]);
-
-		?>
-		<tr>
-			<td class='topBoxAlt'>
-				<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device Template.', 'thold'); ?></p>
-				<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
-			</td>
-		</tr>
-		<tr>
-			<td align='right'>
-				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' onClick='$("#cdialog").dialog("close")' name='cancel'>
-				<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
-			</td>
-		</tr>
-		<?php
-
-		html_end_box();
-
-		form_end();
-
-		?>
-		<script type='text/javascript'>
-		$(function() {
-			$('#cdialog').dialog();
-		});
-
-	    $('#continue').click(function(data) {
-			$.post('host_templates.php?action=item_remove_tt', {
-				__csrf_magic: csrfMagicToken,
-				host_template_id: <?php print get_request_var('host_template_id'); ?>,
-				id: <?php print get_request_var('id'); ?>
-			}).done(function(data) {
-				$('#cdialog').dialog('close');
-				loadPageNoHeader('host_templates.php?action=edit&header=false&id=<?php print get_request_var('host_template_id'); ?>');
-			});
-		});
-		</script>
-		<?php
+		// The page ends here; thold_device_template_remove_tt_confirm() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_template_remove_tt_confirm();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
 
-	if (get_request_var('action') == 'item_remove_tt') {
+	if (get_request_var('action') == 'item_remove_tt' || get_request_var('action') == 'item_add_tt') {
+		require_once(__DIR__ . '/includes/functions.php');
+
 		// ================= input validation =================
 		get_filter_request_var('id');
-		get_filter_request_var('host_template_id');
-		// ====================================================
-
-		db_execute_prepared('DELETE
-			FROM plugin_thold_host_template
-			WHERE thold_template_id = ?
-			AND host_template_id = ?',
-			[get_request_var('id'), get_request_var('host_template_id')]);
-
-		header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
-
-		exit;
-	}
-
-	if (get_request_var('action') == 'item_add_tt') {
-		// ================= input validation =================
 		get_filter_request_var('host_template_id');
 		get_filter_request_var('thold_template_id');
 		// ====================================================
 
-		db_execute_prepared('REPLACE INTO plugin_thold_host_template
-			(host_template_id, thold_template_id) VALUES (?, ?)',
-			[get_request_var('host_template_id'), get_request_var('thold_template_id')]);
+		// Without a POST, Cacti has not checked the CSRF token, so show the device template instead.
+		if (!thold_request_is_post()) {
+			set_request_var('id', get_request_var('host_template_id'));
+			set_request_var('action', 'edit');
 
-		header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
+			return;
+		}
+
+		// The page ends here; thold_device_template_tt_change() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_template_tt_change();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
+}
+
+/**
+ * Prints the confirmation dialog for removing a threshold template from a device template.
+ * Called by thold_device_template_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_template_remove_tt_confirm(): void {
+	form_start('host_templates.php?action=edit&id=' . get_request_var('host_template_id'));
+
+	html_start_box('', '100%', false, '3', 'center', '');
+
+	$template = db_fetch_row_prepared('SELECT *
+		FROM thold_template
+		WHERE id = ?',
+		[get_request_var('id')]);
+
+	?>
+	<tr>
+		<td class='topBoxAlt'>
+			<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device Template.', 'thold'); ?></p>
+			<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
+		</td>
+	</tr>
+	<tr>
+		<td align='right'>
+			<input id='thold_device_template_tt_cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
+			<input id='thold_device_template_tt_continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
+		</td>
+	</tr>
+	<?php
+
+	html_end_box();
+
+	form_end();
+
+	?>
+	<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
+	$(function() {
+		$('#cdialog').dialog();
+	});
+
+	$('#thold_device_template_tt_cancel').on('click', function() {
+		$('#cdialog').dialog('close');
+	});
+
+    $('#thold_device_template_tt_continue').click(function(data) {
+		$.post('host_templates.php?action=item_remove_tt', {
+			__csrf_magic: csrfMagicToken,
+			host_template_id: <?php print get_request_var('host_template_id'); ?>,
+			id: <?php print get_request_var('id'); ?>
+		}).done(function(data) {
+			$('#cdialog').dialog('close');
+			loadPageNoHeader('host_templates.php?action=edit&header=false&id=<?php print get_request_var('host_template_id'); ?>');
+		});
+	});
+	</script>
+	<?php
+}
+
+/**
+ * Adds or removes the threshold template association a POSTed device template request asks
+ * for, then redirects back to the device template. Called by thold_device_template_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_template_tt_change(): void {
+	if (get_request_var('action') == 'item_remove_tt') {
+		thold_template_host_template_remove(get_request_var('host_template_id'), get_request_var('id'));
+	} else {
+		thold_template_host_template_add(get_request_var('host_template_id'), get_request_var('thold_template_id'));
+	}
+
+	header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
 }
 
 /**
@@ -2162,13 +2239,18 @@ function thold_device_template_top(): void {
  * with every threshold template linked to the newly selected device
  * template. Registered as the 'device_template_change' Cacti hook.
  *
- * @param array|null $data The device template change payload,
- *                         including 'device_id' and
- *                         'device_template_id'.
+ * @param mixed $data The device template change payload,
+ *                    including 'device_id' and
+ *                    'device_template_id'.
  *
- * @return array|null The unmodified $data array, for hook chaining.
+ * @return mixed The unmodified $data, for hook chaining.
  */
-function thold_device_template_change(?array $data): ?array {
+function thold_device_template_change(mixed $data): mixed {
+	// An earlier plugin in the hook chain returned nothing: there is no device to update
+	if (!is_array($data) || !isset($data['device_id'], $data['device_template_id'])) {
+		return $data;
+	}
+
 	$device_id          = $data['device_id'];
 	$device_template_id = $data['device_template_id'];
 
@@ -2208,16 +2290,21 @@ function thold_device_autocreate(int|string $host_id): int|string {
  * setting is enabled. Registered as the
  * 'create_complete_graph_from_template' Cacti hook.
  *
- * @param array|null $save The newly created graph's saved field data,
- *                         including its 'id'.
+ * @param mixed $save The newly created graph's saved field data,
+ *                    including its 'id'.
  *
- * @return array|null The unmodified $save array, for hook chaining.
+ * @return mixed The unmodified $save, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_create_graph_thold(?array $save): ?array {
+function thold_create_graph_thold(mixed $save): mixed {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: there is no graph to act on
+	if (!is_array($save) || empty($save['id'])) {
+		return $save;
+	}
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
@@ -2251,17 +2338,18 @@ function thold_create_graph_thold(?array $save): ?array {
 function thold_data_source_remove(mixed $data_ids): mixed {
 	global $config;
 
-	// An earlier plugin in the hook chain returned nothing: there are no data sources to clean up
-	if (!is_array($data_ids)) {
+	// An earlier plugin in the hook chain returned nothing, or no data sources were removed: nothing to clean up
+	if (!is_array($data_ids) || !cacti_sizeof($data_ids)) {
 		return $data_ids;
 	}
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
 	$tholds = array_rekey(
-		db_fetch_assoc('SELECT id
+		db_fetch_assoc_prepared('SELECT id
 			FROM thold_data
-			WHERE local_data_id IN (' . implode(', ', $data_ids) . ')'),
+			WHERE local_data_id IN (' . implode(', ', array_fill(0, cacti_sizeof($data_ids), '?')) . ')',
+			array_values($data_ids)),
 		'id', 'id'
 	);
 

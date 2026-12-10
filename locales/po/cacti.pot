@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Cacti 1.8.3\n"
+"Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr ""
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr ""
+
+#: includes/display.php
+msgid "Date"
+msgstr ""
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr ""
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr ""
 
@@ -895,11 +907,11 @@ msgid "General"
 msgstr ""
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
+msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr ""
 
 #: includes/settings.php
-msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
+msgid "Disable All Thresholds"
 msgstr ""
 
 #: includes/settings.php
@@ -951,11 +963,11 @@ msgid "Notification Preferences"
 msgstr ""
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
+msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr ""
 
 #: includes/settings.php
-msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
+msgid "Disable Legacy Notifications"
 msgstr ""
 
 #: includes/settings.php
@@ -967,15 +979,11 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr ""
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
+msgid "Enable Command Execution"
 msgstr ""
 
 #: includes/settings.php
@@ -983,7 +991,7 @@ msgid "Checking this box will enable the ability to maintain custom Email bodies
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
+msgid "Enable Per Thold Notification"
 msgstr ""
 
 #: includes/settings.php
@@ -991,7 +999,7 @@ msgid "Checking this box will switch Thold from performing inline Notification t
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgid "Enable Notification Queue"
 msgstr ""
 
 #: includes/settings.php
@@ -999,11 +1007,11 @@ msgid "Check this box if you wish Warning Notification List recipients to receiv
 msgstr ""
 
 #: includes/settings.php
-msgid "Threshold Daemon"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
+msgid "Threshold Daemon"
 msgstr ""
 
 #: includes/settings.php
@@ -1011,11 +1019,15 @@ msgid "Checking this box will enable the use of a dedicated Threshold daemon. Th
 msgstr ""
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
+msgid "Enable Threshold Daemon"
 msgstr ""
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
+msgstr ""
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
 msgstr ""
 
 #: includes/settings.php
@@ -1053,11 +1065,11 @@ msgid "Logging"
 msgstr ""
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
+msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable logging of all Threshold failures to the Cacti Log."
+msgid "Log Threshold Breaches"
 msgstr ""
 
 #: includes/settings.php
@@ -1069,11 +1081,11 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr ""
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
+msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable logging of all Threshold changes to the Cacti Log."
+msgid "Log Threshold Changes"
 msgstr ""
 
 #: includes/settings.php
@@ -1213,15 +1225,11 @@ msgid "Emailing Options"
 msgstr ""
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr ""
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr ""
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
+msgid "Send Emails with Urgent Priority"
 msgstr ""
 
 #: includes/settings.php
@@ -1229,11 +1237,15 @@ msgid "If checked, this will cause all Alerts to be sent as plain text Emails wi
 msgstr ""
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
+msgid "Send Alerts as Text"
 msgstr ""
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
+msgstr ""
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
 msgstr ""
 
 #: includes/settings.php
@@ -1257,11 +1269,11 @@ msgid "Device Notification Options"
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Notifications"
+msgid "Enable Dead/Recovering host notification"
 msgstr ""
 
 #: includes/settings.php
-msgid "Enable Dead/Recovering host notification"
+msgid "Enable Notifications"
 msgstr ""
 
 #: includes/settings.php
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr ""
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr ""
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr ""
 
@@ -1317,11 +1333,11 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr ""
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgid "Down Message"
 msgstr ""
 
 #: includes/settings.php
-msgid "Down Message"
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
 msgstr ""
 
 #: includes/settings.php
@@ -1329,7 +1345,7 @@ msgid "This is the message that will be displayed as the message body of all UP 
 msgstr ""
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
 msgstr ""
 
 #: includes/settings.php
@@ -1341,7 +1357,7 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr ""
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
 msgstr ""
 
 #: includes/settings.php
@@ -1350,10 +1366,6 @@ msgstr ""
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-msgstr ""
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
 msgstr ""
 
 #: includes/settings.php
@@ -1369,7 +1381,7 @@ msgid "Alert/Warning Message Defaults"
 msgstr ""
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr ""
 
 #: includes/settings.php
@@ -1377,15 +1389,7 @@ msgid "This is the message that will be displayed at the top of all Threshold Al
 msgstr ""
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr ""
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr ""
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
 msgstr ""
 
 #: includes/settings.php
@@ -1393,7 +1397,15 @@ msgid "A Warning has been issued that requires your attention. <br><br><strong>D
 msgstr ""
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr ""
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr ""
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr ""
 
 #: includes/settings.php
@@ -1401,7 +1413,7 @@ msgid "This is the message that will be displayed at the top of all Threshold re
 msgstr ""
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
 msgstr ""
 
 #: includes/tab.php
@@ -1431,6 +1443,11 @@ msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
+msgstr ""
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
 msgstr ""
 
 #: includes/templates.php
@@ -3260,18 +3277,6 @@ msgstr ""
 
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
-msgstr ""
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr ""
-
-#: thold_graph.php
-msgid "Date"
-msgstr ""
-
-#: thold_graph.php
-msgid "Comment Not Found"
 msgstr ""
 
 #: thold_graph.php

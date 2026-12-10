@@ -36,12 +36,26 @@ set_default_action();
 
 $action = get_nfilter_request_var('action');
 
+if (thold_bulk_action_blocked()) {
+	header('Location: thold_templates.php?header=false');
+
+	exit;
+}
+
 if (isset_request_var('drp_action')) {
 	do_actions();
 }
 
 if (isset_request_var('import')) {
 	$action = 'import';
+}
+
+$thold_template_add_save = $action === 'add' && get_nfilter_request_var('save') != '';
+
+if (thold_state_change_blocked($action, ['add_tt', 'tt_remove', 'save']) || ($thold_template_add_save && !thold_request_is_post())) {
+	header('Location: thold_templates.php');
+
+	exit;
 }
 
 switch ($action) {
@@ -280,6 +294,11 @@ function do_actions(): never {
 
 	if (cacti_sizeof($tholds)) {
 		$thold_list = implode('</li><li>', $tholds);
+	} else {
+		// Nothing was selected: go back before any of the page has been sent
+		raise_message(40);
+		header('Location: thold_templates.php?header=false');
+		exit;
 	}
 
 	top_header();
@@ -331,15 +350,12 @@ function do_actions(): never {
 			</td>
 			</tr>\n";
 
-		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel', 'thold') . "'>";
+		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget tholdReturnTo' value='" . __esc('Cancel', 'thold') . "'>";
+		$save_html .= thold_return_to_script();
 
 		if (!empty($button)) {
 			$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
 		}
-	} else {
-		raise_message(40);
-		header('Location: thold_templates.php?header=false');
-		exit;
 	}
 
 	print "<tr>
@@ -363,34 +379,25 @@ function do_actions(): never {
 /**
  * Removes the association between a host and a threshold template.
  * Called from this script's main request-dispatch switch when
- * action=remove_host.
+ * action=tt_remove; refused unless the request is a POST for a device
+ * the user may manage.
  *
  * @return void
  */
 function template_remove_host_from_template(): void {
-	$host_id           = get_filter_request_var('host_id');
-	$thold_template_id = get_filter_request_var('thold_template_id');
-
-	db_execute_prepared('DELETE FROM plugin_thold_host
-		WHERE host_id = ?
-		AND thold_template_id = ?',
-		[$host_id, $thold_template_id]);
+	thold_template_host_remove(get_filter_request_var('host_id'), get_filter_request_var('thold_template_id'));
 }
 
 /**
  * Creates (or replaces) the association between a host and a threshold
  * template. Called from this script's main request-dispatch switch
- * when action=add_host.
+ * when action=add_tt; refused unless the request is a POST for a device
+ * the user may manage.
  *
  * @return void
  */
 function template_add_host_to_template(): void {
-	$host_id           = get_filter_request_var('host_id');
-	$thold_template_id = get_filter_request_var('thold_template_id');
-
-	db_execute_prepared('REPLACE INTO plugin_thold_host
-		(host_id, thold_template_id) VALUES (?, ?)',
-		[$host_id, $thold_template_id]);
+	thold_template_host_add(get_filter_request_var('host_id'), get_filter_request_var('thold_template_id'));
 }
 
 /**
@@ -889,9 +896,7 @@ function template_save_edit(): void {
 	$save['syslog_facility'] = get_request_var('syslog_facility');
 
 	// Command execution
-	$save['trigger_cmd_high'] = get_nfilter_request_var('trigger_cmd_high');
-	$save['trigger_cmd_low']  = get_nfilter_request_var('trigger_cmd_low');
-	$save['trigger_cmd_norm'] = get_nfilter_request_var('trigger_cmd_norm');
+	$save = thold_apply_command_columns($save, 'thold_template');
 
 	// Email Subject
 	$save['email_subject']          = get_nfilter_request_var('email_subject');
@@ -1826,7 +1831,7 @@ function template_edit(): void {
 
 	$form_array += $extra;
 
-	if (read_config_option('thold_enable_scripts') == 'on') {
+	if (thold_user_can_manage_commands()) {
 		$extra = [
 			'event_trigger' => [
 				'friendly_name' => __('Event Triggering (Shell Command)', 'thold'),
@@ -2250,7 +2255,7 @@ function templates(): void {
 	template_request_validation();
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -2348,11 +2353,13 @@ function templates(): void {
 		$sql_where .= 'WHERE thold_template.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%');
 	}
 
-	$sql_order = get_order_string();
-	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['name', 'external_id', 'thold_enabled', 'id', 'thresholds', 'data_template_name', 'thold_type', 'data_source_name'], 'name');
+	$sql_limit = ' LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
-	$total_rows = db_fetch_cell('SELECT count(*)
-		FROM thold_template');
+	$total_rows = db_fetch_cell("SELECT count(*)
+		FROM thold_template
+		$sql_where");
 
 	$template_list = db_fetch_assoc("SELECT
 		thold_template.*,
@@ -2479,7 +2486,7 @@ function templates(): void {
 						LIMIT 1',
 						[$template['data_template_id']]);
 
-					$value_duration = $template['bl_ref_time_range'] / $step;
+					$value_duration = ($step > 0 ? $template['bl_ref_time_range'] / $step : '');
 
 					break;
 				case 2:					// time
@@ -2499,7 +2506,7 @@ function templates(): void {
 			form_alternate_row('line' . $template['id']);
 
 			form_selectable_cell('<a class="linkEditMain" href="' . html_escape('thold_templates.php?action=edit&id=' . $template['id']) . '">' . $name . '</a>', $template['id']);
-			form_selectable_cell($template['external_id'], $template['id']);
+			form_selectable_ecell($template['external_id'], $template['id']);
 			form_selectable_cell($template['thold_enabled'] == 'on' ? __('Yes', 'thold') : __('No', 'thold'), $template['id']);
 			form_selectable_cell($template['id'], $template['id'], '', 'right');
 			form_selectable_cell('<a class="linkEditMain" href="' . html_escape('thold.php?reset=1&thold_template_id=' . $template['id']) . '">' . $template['thresholds'] . '</a>', $template['id'], '', 'right');
@@ -2513,7 +2520,7 @@ function templates(): void {
 			}
 
 //			form_selectable_cell($thold_types[$template['thold_type']], $template['id'], '', 'left');
-			form_selectable_cell($template['data_source_name'], $template['id'], '', 'left');
+			form_selectable_ecell($template['data_source_name'], $template['id'], '', 'left');
 			form_selectable_cell($value_hi . ' / ' . $value_warning_hi, $template['id'], '', 'center');
 			form_selectable_cell($value_lo . ' / ' . $value_warning_lo, $template['id'], '', 'center');
 

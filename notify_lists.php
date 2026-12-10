@@ -53,6 +53,12 @@ $tabs_thold = api_plugin_hook_function('notify_list_tabs', $tabs_thold);
 
 set_default_action();
 
+if (thold_state_change_blocked(get_request_var('action'), ['actions', 'save'])) {
+	header('Location: notify_lists.php?header=false');
+
+	exit;
+}
+
 switch (get_request_var('action')) {
 	case 'save':
 		form_save();
@@ -106,9 +112,9 @@ function form_save(): void {
 
 		foreach ($bccs as $email) {
 			if (array_search(trim($email), $emails, true) !== false) {
-				raise_message(
+				thold_raise_message_html(
 					'duplicate_email',
-					__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', $email, 'thold'),
+					__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape(trim($email)), 'thold'),
 					MESSAGE_LEVEL_WARN
 				);
 
@@ -122,9 +128,9 @@ function form_save(): void {
 		if (!$bad) {
 			foreach ($emails as $email) {
 				if (array_search(trim($email), $bccs, true) !== false) {
-					raise_message(
+					thold_raise_message_html(
 						'duplicate_email',
-						__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', $email, 'thold'),
+						__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape(trim($email)), 'thold'),
 						MESSAGE_LEVEL_WARN
 					);
 
@@ -723,6 +729,13 @@ function form_actions(): void {
 			}
 		}
 
+		// Nothing was selected: go back before any of the page has been sent
+		if (!cacti_sizeof($array)) {
+			raise_message(40);
+			header('Location: notify_lists.php?header=false');
+			exit;
+		}
+
 		top_header();
 
 		form_start('notify_lists.php');
@@ -738,7 +751,8 @@ function form_actions(): void {
 					</td>
 				</tr>";
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Delete Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Delete Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // duplicate
 				print "<tr>
 					<td class='textArea'>
@@ -750,12 +764,9 @@ function form_actions(): void {
 				print '</p></td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Duplicate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Duplicate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
-		} else {
-			raise_message(40);
-			header('Location: notify_lists.php?action=edit&header=false&id=' . get_request_var('id') . '&tab=' . get_request_var('tab'));
-			exit;
 		}
 
 		print "<tr>
@@ -791,6 +802,13 @@ function form_actions(): void {
 			}
 		}
 
+		// Nothing was selected: go back before any of the page has been sent
+		if (!cacti_sizeof($array)) {
+			raise_message(40);
+			header('Location: notify_lists.php?action=edit&header=false&id=' . get_filter_request_var('id') . '&tab=' . urlencode(get_nfilter_request_var('tab')));
+			exit;
+		}
+
 		top_header();
 
 		form_start('notify_lists.php');
@@ -812,7 +830,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // disassociate
 				print "<tr>
 					<td class='textArea'>
@@ -827,12 +846,9 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
-		} else {
-			raise_message(40);
-			header('Location: notify_lists.php?action=edit&header=false&id=' . get_request_var('id') . '&tab=' . get_request_var('tab'));
-			exit;
 		}
 
 		print "	<tr>
@@ -869,6 +885,13 @@ function form_actions(): void {
 			}
 		}
 
+		// Nothing was selected: go back before any of the page has been sent
+		if (!cacti_sizeof($array)) {
+			raise_message(40);
+			header('Location: notify_lists.php?action=edit&header=false&id=' . get_filter_request_var('id') . '&tab=' . urlencode(get_nfilter_request_var('tab')));
+			exit;
+		}
+
 		top_header();
 
 		form_start('notify_lists.php');
@@ -890,7 +913,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // disassociate
 				print "<tr>
 					<td class='textArea'>
@@ -905,12 +929,9 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
-		} else {
-			raise_message(40);
-			header('Location: notify_lists.php?action=edit&header=false&id=' . get_request_var('id') . '&tab=' . get_request_var('tab'));
-			exit;
 		}
 
 		print "	<tr>
@@ -946,6 +967,13 @@ function form_actions(): void {
 			}
 		}
 
+		// Nothing was selected: go back before any of the page has been sent
+		if (!cacti_sizeof($array)) {
+			raise_message(40);
+			header('Location: notify_lists.php?action=edit&header=false&id=' . get_filter_request_var('id') . '&tab=' . urlencode(get_nfilter_request_var('tab')));
+			exit;
+		}
+
 		top_header();
 
 		form_start('notify_lists.php');
@@ -971,7 +999,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // disassociate
 				print "<tr>
 					<td class='textArea'>
@@ -990,12 +1019,9 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
-		} else {
-			raise_message(40);
-			header('Location: notify_lists.php?action=edit&header=false&id=' . get_request_var('id') . '&tab=' . get_request_var('tab'));
-			exit;
 		}
 
 		print "<tr>
@@ -1269,7 +1295,7 @@ function thold_notify_list_hosts(string $header_label): void {
 	// ================= input validation =================
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -1419,8 +1445,10 @@ function thold_notify_list_hosts(string $header_label): void {
 		$sql_params[] = get_request_var('id');
 	}
 
-	$sql_limit = 'LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = get_order_string();
+	$sql_limit = 'LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
+
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['description', 'site_name', 'h.id', 'h.status', 'h.hostname'], 'description');
 
 	$total_rows = db_fetch_cell_prepared("SELECT
 		COUNT(h.id)
@@ -1531,7 +1559,7 @@ function thold_notify_list_hosts(string $header_label): void {
 				$name = db_fetch_cell_prepared('SELECT name
 					FROM plugin_notification_lists
 					WHERE id = ?',
-					[get_request_var('id')]);
+					[$host['thold_host_email']]);
 
 				form_selectable_cell('<span class="deviceDown">' . html_escape($name) . '</span>', $host['id']);
 			}
@@ -1598,7 +1626,7 @@ function thold_notify_list_tholds(string $header_label): void {
 	}
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -1606,8 +1634,9 @@ function thold_notify_list_tholds(string $header_label): void {
 
 	$sql_where = '';
 
-	$sort  = get_request_var('sort_column') . ' ' . get_request_var('sort_direction');
-	$limit = ($rows * (intval(get_request_var('page')) - 1)) . ", $rows";
+	// Keep in sync with the sortable columns of $display_text below.
+	$sort  = thold_get_order_by(['name_cache', 'id', 'thold_type', 'thold_alert', 'thold_enabled'], 'thold_alert', 'DESC');
+	$limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ", $rows";
 
 	if (!isempty_request_var('template') && get_request_var('template') != '-1') {
 		$sql_where .= ($sql_where == '' ? '' : ' AND ') . 'td.data_template_id = ' . get_request_var('template');
@@ -1950,15 +1979,16 @@ function thold_notify_list_templates(string $header_label): void {
 	thold_template_request_validation();
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
 	}
 
 	$sql_where = '';
-	$sql_order = get_order_string();
-	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['name', 'id', 'thold_type'], 'name');
+	$sql_limit = ' LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	if (get_request_var('associated') == 'true') {
 		$sql_where .= 'WHERE (notify_warning=' . get_request_var('id') . ' OR notify_alert=' . get_request_var('id') . ')';
@@ -2315,7 +2345,7 @@ function lists(): void {
 	// ================= input validation =================
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -2393,8 +2423,9 @@ function lists(): void {
 		FROM plugin_notification_lists
 		$sql_where");
 
-	$sql_order = get_order_string();
-	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['name', 'enabled', 'description', 'emails'], 'description');
+	$sql_limit = ' LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	$lists = db_fetch_assoc("SELECT id, name, enabled, description, emails,
 		(SELECT COUNT(id) FROM thold_data WHERE notify_alert = nl.id) as thold_alerts,

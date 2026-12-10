@@ -43,6 +43,12 @@ delete_old_thresholds();
 
 set_default_action('thold');
 
+if (thold_state_change_blocked(get_request_var('action'), ['ack_confirm', 'reset_ack', 'resume_ack', 'disable', 'enable'])) {
+	header('Location: thold_graph.php');
+
+	exit;
+}
+
 switch(get_request_var('action')) {
 	case 'ajax_hosts':
 		get_allowed_ajax_hosts(true, false, 'h.id IN (SELECT host_id FROM thold_data)');
@@ -230,8 +236,15 @@ function form_thold_filter(): void {
 		// Reload only while this filter is on screen, and wait while rows are selected or a tooltip is open.
 		<?php print thold_auto_refresh_script('thold'); ?>
 
+		<?php print thold_post_action_script(); ?>
+
 		$(function() {
 			tholdScheduleRefresh();
+
+			$('a.tholdPostAction').off('click').on('click', function(event) {
+				event.preventDefault();
+				tholdPostAction($(this).attr('data-url'));
+			});
 
 			$('#thold').submit(function(event) {
 				event.preventDefault();
@@ -391,7 +404,7 @@ function tholds(): void {
 	// ================= input validation =================
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = intval(read_config_option('num_rows_table'));
 	} else {
 		$rows = intval(get_request_var('rows'));
@@ -401,12 +414,13 @@ function tholds(): void {
 	form_thold_filter();
 	html_end_box();
 
-	$sql_order   = get_order_string();
-	$sql_limit   = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order   = str_replace('ORDER BY ', '', $sql_order);
+	$sql_limit   = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	if (get_request_var('sort_column') == 'severity') {
 		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
+	} else {
+		// Keep in sync with the sortable columns of $display_text below.
+		$sql_order = thold_get_order_by(['name_cache', 'external_id', 'id', 'thold_type', 'flastread', 'repeat_alert', 'thold_alert', 'instate', 'acknowledgment'], 'name_cache');
 	}
 
 	$sql_where   = '(h.status = 3';
@@ -636,7 +650,7 @@ function tholds(): void {
 			}
 
 			$show_units   = ($thold_data['show_units'] ? true : false);
-			$units_suffix = $thold_data['units_suffix'];
+			$units_suffix = html_escape($thold_data['units_suffix']);
 			$decimals     = $thold_data['decimals'];
 
 			if (empty($baseu)) {
@@ -655,10 +669,10 @@ function tholds(): void {
 
 			if (api_user_realm_auth('thold.php')) {
 				if ($thold_data['thold_per_enabled'] == 'on') {
-					$actions_url .= '<a class="pic" href="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=disable&id=' . $thold_data['id']) . '" title="' . __esc('Disable Threshold', 'thold') . '"><i class="tholdGlyphDisable fas fa-stop-circle"></i></a>';
+					$actions_url .= '<a class="pic tholdPostAction" href="#" data-url="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=disable&id=' . $thold_data['id']) . '" title="' . __esc('Disable Threshold', 'thold') . '"><i class="tholdGlyphDisable fas fa-stop-circle"></i></a>';
 				} elseif ((($thold_data['template_enabled'] == 'on' && $thold_data['thold_enabled'] == 'on') || $thold_data['template_enabled'] != 'on') &&
 					$thold_data['thold_per_enabled'] == '') {
-					$actions_url .= '<a class="pic" href="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=enable&id=' . $thold_data['id']) . '" title="' . __esc('Enable Threshold', 'thold') . '"><i class="tholdGlyphEnable fas fa-play-circle"></i></a>';
+					$actions_url .= '<a class="pic tholdPostAction" href="#" data-url="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=enable&id=' . $thold_data['id']) . '" title="' . __esc('Enable Threshold', 'thold') . '"><i class="tholdGlyphEnable fas fa-play-circle"></i></a>';
 				} else {
 					$actions_url .= '<a class="pic" href="#" title="' . __esc('To enable the Threshold, enable the Template first', 'thold') . '"><i class="deviceDisabled fas fa-play-circle"></i></a>';
 				}
@@ -675,10 +689,10 @@ function tholds(): void {
 					$actions_url .= "<a class='pic' href='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Acknowledge Threshold', 'thold') . "'><i class='tholdGlyphAcknowledge fas fa-clipboard-check'></i></a>";
 
 					if ($thold_data['reset_ack'] == 'on') {
-						$actions_url .= "<a class='pic' href='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=reset_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Suspend Notifications until the Threshold clears', 'thold') . "'><i class='tholdGlyphAcknowledgeSuspend fas fa-clipboard-check'></i></a>";
+						$actions_url .= "<a class='pic tholdPostAction' href='#' data-url='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=reset_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Suspend Notifications until the Threshold clears', 'thold') . "'><i class='tholdGlyphAcknowledgeSuspend fas fa-clipboard-check'></i></a>";
 					}
 				} elseif ($thold_data['thold_alert'] > 0 && $thold_data['reset_ack'] == 'on') {
-					$actions_url .= "<a class='pic' href='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=resume_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Resume Notifications for this breached Threshold', 'thold') . "'><i class='tholdGlyphAcknowledgeResume fas fa-clipboard-check'></i></a>";
+					$actions_url .= "<a class='pic tholdPostAction' href='#' data-url='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=resume_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Resume Notifications for this breached Threshold', 'thold') . "'><i class='tholdGlyphAcknowledgeResume fas fa-clipboard-check'></i></a>";
 				}
 			}
 
@@ -715,7 +729,7 @@ function tholds(): void {
 			form_selectable_cell($thold_data['name_cache'] != '' ? filter_value($thold_data['name_cache'], get_request_var('rfilter')) : __('No name set', 'thold'), $thold_data['id'], '', 'left');
 
 			form_selectable_cell("<span class='thold-pill " . $thold_states[$bgcolor]['class'] . "' data-state='" . ['red' => 101, 'orange' => 102, 'warning' => 103, 'yellow' => 104, 'green' => 105, 'purple' => 106, 'grey' => 107, 'recovered' => 108][$bgcolor] . "' tabindex='0' role='button'>" . html_escape($thold_states[$bgcolor]['display']) . '</span>', $thold_data['id'], '', 'left');
-			form_selectable_cell($thold_data['external_id'], $thold_data['id'], '', 'left');
+			form_selectable_ecell($thold_data['external_id'], $thold_data['id'], '', 'left');
 
 			if ((($thold_data['template_enabled'] == 'on' && $thold_data['thold_enabled'] == 'on') || $thold_data['template_enabled'] != 'on') && $thold_data['thold_per_enabled'] == 'on') {
 				$enabled = __('Yes', 'thold');
@@ -766,7 +780,7 @@ function tholds(): void {
 					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
 
 					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
-					form_selectable_cell($timearray[$thold_data['bl_ref_time_range'] / $thold_data['rrd_step']], $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
 
 					break;
 				case 2:
@@ -971,7 +985,7 @@ function hosts(): void {
 	// ================= input validation =================
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -1036,9 +1050,10 @@ function hosts(): void {
 
 	$sql_where .= ($sql_where != '' ? ')' : '');
 
-	$sql_order = get_order_string();
-	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = str_replace('ORDER BY ', '', $sql_order);
+	$sql_limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
+
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = thold_get_order_by(['description', 'id', 'graphs', 'data_sources', 'status', 'instate', 'snmp_sysUpTimeInstance', 'hostname', 'cur_time', 'avg_time', 'availability'], 'description');
 
 	$hosts = thold_get_allowed_devices($sql_where, $sql_order, $sql_limit, $total_rows);
 
@@ -1479,11 +1494,15 @@ function thold_export_log(): void {
 		header('Content-type: application/csv');
 		header('Content-Disposition: attachment; filename=thold_log_export.csv');
 
-		print implode(',', $columns) . PHP_EOL;
+		$output = fopen('php://output', 'w');
+
+		thold_csv_write_row($output, $columns);
 
 		foreach ($logs as $log) {
-			print implode(',', array_values($log)) . PHP_EOL;
+			thold_csv_write_row($output, array_values($log));
 		}
+
+		fclose($output);
 	} else {
 		raise_message('norows', __('No Export Rows Found.', 'thold'), MESSAGE_LEVEL_ERROR);
 		header('Location: thold_graph.php?action=log');
@@ -1523,7 +1542,7 @@ function thold_show_log(): void {
 	thold_validate_log_vars();
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -1590,9 +1609,10 @@ function thold_show_log(): void {
 		$sql_where .= ($sql_where == '' ? '' : ' AND') . ' tl.description ' . thold_rlike_clause(get_request_var('rfilter'));
 	}
 
-	$sql_order = get_order_string();
-	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = str_replace('ORDER BY ', '', $sql_order);
+	$sql_limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
+
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = thold_get_order_by(['hdescription', 'time', 'type', 'status', 'description', 'threshold_value', 'current'], 'time', 'DESC');
 
 	$logs = get_allowed_threshold_logs($sql_where, $sql_order, $sql_limit, $total_rows);
 
@@ -1664,7 +1684,7 @@ function thold_show_log(): void {
 			}
 
 			$show_units   = (db_fetch_cell_prepared('SELECT show_units FROM thold_data WHERE id = ?', [$l['threshold_id']]) ? true : false);
-			$units_suffix = db_fetch_cell_prepared('SELECT units_suffix FROM thold_data WHERE id = ?', [$l['threshold_id']]);
+			$units_suffix = html_escape((string) db_fetch_cell_prepared('SELECT units_suffix FROM thold_data WHERE id = ?', [$l['threshold_id']]));
 			$decimals     = db_fetch_cell_prepared('SELECT decimals FROM thold_data WHERE id = ?', [$l['threshold_id']]);
 
 			if (empty($baseu)) {
@@ -1674,7 +1694,7 @@ function thold_show_log(): void {
 
 			print "<tr class='tableRow selectable' id='line" . $l['id'] . "'>";
 
-			form_selectable_cell($l['hdescription'], $l['id'], '', 'left');
+			form_selectable_ecell($l['hdescription'], $l['id'], '', 'left');
 			form_selectable_cell(date('Y-m-d H:i:s', $l['time']), $l['id'], '', 'left');
 			form_selectable_cell($thold_types[$l['type']], $l['id'], '', 'left');
 			form_selectable_cell("<span class='thold-pill " . $thold_log_states[$l['status']]['class'] . "' data-state='" . $l['status'] . "' tabindex='0' role='button'>" . html_escape($thold_log_states[$l['status']]['display_short']) . '</span>', $l['id'], '', 'left');

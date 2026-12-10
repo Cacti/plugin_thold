@@ -513,6 +513,76 @@ function thold_prime_distribution(int|string|false|null $processes, bool $trunca
 }
 
 /**
+ * Plan the daemon's worker heartbeat from the registered child processes.
+ *
+ * Every worker is checked, not only the first. A worker whose process is gone
+ * is dead and its entry must be unregistered; one that has not heartbeat for
+ * $hung_after seconds is hung and must be killed. A healthy worker on a slot
+ * above $wanted is surplus. Every slot from 1 to $wanted that no healthy
+ * worker holds is launched, so a slot is never launched twice and a launch
+ * never reuses the slot of a worker that is still running. Pure.
+ *
+ * @param array<int, array<string, mixed>> $procs      The thold child rows from the processes table.
+ * @param int|string|false|null            $wanted     The configured number of worker threads.
+ * @param int                              $now        The current Unix time.
+ * @param callable(int): bool              $is_running Whether a pid is still running.
+ * @param int                              $hung_after Seconds without a heartbeat before a worker is hung.
+ *
+ * @return array{dead: array<int, array<string, mixed>>, hung: array<int, array<string, mixed>>, surplus: array<int, array<string, mixed>>, launch: array<int, int>}
+ */
+function thold_daemon_worker_plan(array $procs, int|string|false|null $wanted, int $now, callable $is_running, int $hung_after = 120): array {
+	$wanted  = max(1, (int) $wanted);
+	$plan    = ['dead' => [], 'hung' => [], 'surplus' => [], 'launch' => []];
+	$healthy = [];
+
+	foreach ($procs as $p) {
+		$taskid = (int) $p['taskid'];
+
+		if (!$is_running((int) $p['pid'])) {
+			$plan['dead'][] = $p;
+		} elseif ((int) strtotime((string) $p['last_update']) + $hung_after < $now) {
+			$plan['hung'][] = $p;
+		} elseif ($taskid > $wanted || isset($healthy[$taskid])) {
+			$plan['surplus'][] = $p;
+		} else {
+			$healthy[$taskid] = true;
+		}
+	}
+
+	for ($thread = 1; $thread <= $wanted; $thread++) {
+		if (!isset($healthy[$thread])) {
+			$plan['launch'][] = $thread;
+		}
+	}
+
+	return $plan;
+}
+
+/**
+ * Whether a daemon worker's pid is running. Without the posix functions
+ * nothing can be shown to have exited, so the worker counts as running.
+ *
+ * @param int           $pid    The worker's process id.
+ * @param callable|null $exists Reports whether a function exists; tests pass a
+ *                              stand-in to take each branch. Defaults to function_exists().
+ *
+ * @return bool
+ */
+function thold_daemon_worker_running(int $pid, ?callable $exists = null): bool {
+	$exists ??= 'function_exists';
+
+	if ($exists('posix_getpgid')) {
+		return posix_getpgid($pid) !== false;
+	}
+
+	if ($exists('posix_kill')) {
+		return posix_kill($pid, 0) || posix_get_last_error() === 1;
+	}
+
+	return true;
+}
+
+/**
  * Build one pure poller batching result for sample or status-only updates.
  *
  * @param array<string,mixed>   $thold_data

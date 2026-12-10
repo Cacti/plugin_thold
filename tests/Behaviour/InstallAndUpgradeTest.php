@@ -194,6 +194,11 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 
 		foreach (bdd_install_hooks() as $hook => $registrations) {
 			foreach ($registrations as [$function, $file]) {
+				// Optional-integration libraries load only when their hook fires.
+				if (!function_exists($function) && str_starts_with($file, 'includes/') && is_readable(dirname(__DIR__, 2) . '/' . $file)) {
+					require_once dirname(__DIR__, 2) . '/' . $file;
+				}
+
 				if (!function_exists($function) || !is_readable(dirname(__DIR__, 2) . '/' . $file)) {
 					$missing[] = $hook . ' -> ' . $function . ' (' . $file . ')';
 				}
@@ -221,7 +226,7 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 		'editing thresholds'          => ['thold.php', 'Configure Thresholds'],
 		'editing threshold templates' => ['thold_templates.php', 'Configure Threshold Templates'],
 		'notification management'     => ['notify_lists.php,notify_queue.php', 'Manage Notification'],
-		'viewing thresholds'          => ['thold_graph.php,graph_thold.php,thold_view_failures.php,thold_view_normal.php,thold_view_recover.php,thold_view_recent.php,thold_view_host.php', 'View Thresholds'],
+		'viewing thresholds'          => ['thold_graph.php', 'View Thresholds'],
 	]);
 
 	test('a fresh install builds the whole schema', function () {

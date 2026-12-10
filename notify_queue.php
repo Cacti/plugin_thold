@@ -41,6 +41,12 @@ $actions = [
 // set default action
 set_default_action();
 
+if (thold_state_change_blocked(get_request_var('action'), ['actions', 'suspend', 'resume', 'purge'])) {
+	header('Location: notify_queue.php');
+
+	exit;
+}
+
 switch (get_request_var('action')) {
 	case 'actions':
 		form_actions();
@@ -154,6 +160,13 @@ function form_actions(): void {
 		}
 	}
 
+	// Nothing was selected: go back before any of the page has been sent
+	if (!cacti_sizeof($notify_array)) {
+		raise_message(40);
+		header('Location: notify_queue.php?header=false');
+		exit;
+	}
+
 	top_header();
 
 	form_start('notify_queue.php');
@@ -169,12 +182,9 @@ function form_actions(): void {
 				</td>
 			</tr>";
 
-			$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __n('Delete Notification', 'Delete Notifications', cacti_sizeof($notify_array), 'thold') . "'>";
+			$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget tholdReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __n('Delete Notification', 'Delete Notifications', cacti_sizeof($notify_array), 'thold') . "'>";
+			$save_html .= thold_return_to_script();
 		}
-	} else {
-		raise_message(40);
-		header('Location: notify_queue.php?header=false');
-		exit;
 	}
 
 	print "<tr>
@@ -256,7 +266,7 @@ function notify_queue(): void {
 	validate_store_request_vars($filters, 'sess_notify_queue');
 	// ================= input validation =================
 
-	if (get_request_var('rows') == '-1') {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -344,6 +354,8 @@ function notify_queue(): void {
 				loadPageNoHeader(strURL);
 			}
 
+			<?php print thold_post_action_script(); ?>
+
 			$(function() {
 				$('#topic, #processed, #rows').change(function() {
 					applyFilter();
@@ -358,18 +370,15 @@ function notify_queue(): void {
 				});
 
 				$('#suspend').click(function() {
-					strURL = 'notify_queue.php?action=suspend';
-					loadPage(strURL);
+					tholdPostAction('notify_queue.php?action=suspend');
 				});
 
 				$('#resume').click(function() {
-					strURL = 'notify_queue.php?action=resume';
-					loadPage(strURL);
+					tholdPostAction('notify_queue.php?action=resume');
 				});
 
 				$('#purge').click(function() {
-					strURL = 'notify_queue.php?action=purge';
-					loadPage(strURL);
+					tholdPostAction('notify_queue.php?action=purge');
 				});
 
 				$('#form_notify').submit(function(event) {
@@ -409,8 +418,9 @@ function notify_queue(): void {
 		ON h.id = nq.host_id
 		$sql_where");
 
-	$sql_order = get_order_string();
-	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['topic', 'object_name', 'hostname', 'object_id', 'event_time', 'event_processed', 'error_code', 'attempt_count', 'next_attempt', 'event_processed_runtime'], 'object_name');
+	$sql_limit = ' LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	$notifications = db_fetch_assoc("SELECT nq.*, h.hostname
 		FROM notification_queue AS nq
@@ -510,16 +520,16 @@ function notify_queue(): void {
 			form_alternate_row('line' . $n['id'], false);
 
 			form_selectable_cell($thold_notification_topics[$n['topic']], $n['id']);
-			form_selectable_cell(html_escape($n['object_name']), $n['id']);
-			form_selectable_cell(html_escape($n['hostname']), $n['id']);
+			form_selectable_ecell($n['object_name'], $n['id']);
+			form_selectable_ecell($n['hostname'], $n['id']);
 
 			if (isset($lists[$n['notification_list_id']])) {
-				form_selectable_cell(html_escape($lists[$n['notification_list_id']]), $n['id']);
+				form_selectable_ecell($lists[$n['notification_list_id']], $n['id']);
 			} else {
 				form_selectable_cell(__('Not Specified', 'thold'), $n['id']);
 			}
 
-			form_selectable_cell($n['id'], $n['id'], '', 'right');
+			form_selectable_cell($n['object_id'], $n['id'], '', 'right');
 			form_selectable_cell($n['event_time'], $n['id'], '', 'right');
 
 			foreach (thold_notification_queue_status_cells($n) as $cell) {

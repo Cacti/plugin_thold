@@ -93,4 +93,24 @@ abstract class TestCase extends PHPUnit\Framework\TestCase {
 
 		thold_config_insert();
 	}
+
+	/**
+	 * Run PHP code that a test extracted from a plugin source file, by writing
+	 * it to a temporary file and requiring that, instead of evaluating a string.
+	 *
+	 * @param string $code PHP code without the opening tag.
+	 *
+	 * @return mixed What the code returns.
+	 */
+	protected static function requireExtractedCode(string $code): mixed {
+		$file = tempnam(sys_get_temp_dir(), 'thold-extract-');
+
+		file_put_contents($file, "<?php\n" . $code . "\n");
+
+		try {
+			return require $file;
+		} finally {
+			unlink($file);
+		}
+	}
 }

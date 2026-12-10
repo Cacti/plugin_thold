@@ -595,6 +595,9 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 			}
 		}
 
+		// Core's lib/variables.php does not set $device_id: leftover tokens come from the threshold's own device
+		$device_id = $device_id ?? ($thold_data['host_id'] ?? ($lg['host_id'] ?? 0));
+
 		if (strpos($str, '|host_') !== false && !empty($device_id)) {
 			$str = thold_substitute_host_data($str, '|', '|', $device_id, $shell, $deferred);
 		}
@@ -868,6 +871,8 @@ function thold_set_environ(?string $text, array &$thold, array &$h, mixed $curre
  *   thold_defer_placeholder() until every substitution phase has run.
  * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
  *   this call resolve its own placeholders before returning.
+ * @param bool $html When true (and $shell is false), substituted values are HTML-escaped
+ *   because $text is the body of an HTML email. The <URL> link is markup and is left as is.
  *
  * @global array $thold_types Threshold-type code => display label map.
  *
@@ -875,7 +880,7 @@ function thold_set_environ(?string $text, array &$thold, array &$h, mixed $curre
  *
  * @return string The text with all resolvable tags substituted.
  */
-function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mixed $currentval, int|string $local_graph_id, string $data_source_name, bool $shell = false, ?array &$deferred = null): string {
+function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mixed $currentval, int|string $local_graph_id, string $data_source_name, bool $shell = false, ?array &$deferred = null, bool $html = false): string {
 	global $thold_types;
 
 	$defer_internally = $deferred === null;
@@ -970,6 +975,16 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 		$replacements['<DURATION>'] = '';
 	}
 
+	// Device and threshold values are plain text; in an HTML email body they
+	// must not be able to inject markup.
+	if ($html && !$shell) {
+		foreach ($replacements as $tag => $value) {
+			if ($tag != '<URL>') {
+				$replacements[$tag] = html_escape((string) ($value ?? ''));
+			}
+		}
+	}
+
 	$text = strtr($text, array_map(static function (mixed $value): string {
 		return (string) ($value ?? '');
 	}, $replacements));
@@ -990,6 +1005,40 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 	}
 
 	return $text;
+}
+
+/**
+ * thold_html_notification_body - resolves the `<TAG>` placeholders in an HTML email body,
+ * HTML-escaping every substituted device and threshold value. The threshold notes have their
+ * literal text escaped, their own tags expanded, and are then inserted for `<NOTES>`.
+ *
+ * @param string $text The HTML email body template.
+ * @param array $thold The threshold row.
+ * @param array $h The device row the threshold belongs to.
+ * @param mixed $currentval The threshold's current sample value.
+ * @param int|string $local_graph_id The local graph id the threshold is attached to.
+ * @param string $data_source_name The data source name the threshold monitors.
+ *
+ * @return string The resolved HTML email body.
+ */
+function thold_html_notification_body(string $text, array $thold, array $h, mixed $currentval, int|string $local_graph_id, string $data_source_name): string {
+	if ($thold['notes'] != '') {
+		// Escape the literal note text but keep the notification tags, so <URL> still
+		// becomes a link and <GRAPH> is still found by thold_mail(). Any other markup,
+		// including uppercase HTML such as <SCRIPT>, is escaped.
+		$tokens  = ['CURRENTVALUE', 'DATE', 'DATE_RFC822', 'DESCRIPTION', 'DEVICENOTE', 'DNOTES', 'DSNAME', 'DURATION', 'EXTERNALID', 'GRAPH', 'GRAPHID', 'HI', 'HOSTNAME', 'LOCATION', 'LOW', 'SITE', 'SUBJECT', 'THOLD_ID', 'THOLDTYPE', 'THRESHOLDNAME', 'TIME', 'TRIGGER', 'URL'];
+		$parts   = preg_split('/(<(?:' . implode('|', $tokens) . ')>)/', (string) $thold['notes'], -1, PREG_SPLIT_DELIM_CAPTURE);
+		$escaped = '';
+
+		foreach ($parts as $index => $part) {
+			$escaped .= ($index % 2) ? $part : html_escape($part);
+		}
+
+		$notes = thold_replace_threshold_tags($escaped, $thold, $h, $currentval, $local_graph_id, $data_source_name, html: true);
+		$text  = thold_str_replace('<NOTES>', $notes, $text);
+	}
+
+	return thold_replace_threshold_tags($text, $thold, $h, $currentval, $local_graph_id, $data_source_name, html: true);
 }
 
 /**
@@ -1019,14 +1068,7 @@ function get_thold_alert_text(string $data_source_name, array $thold, array $h, 
 		$alert_text = __('<html><body>An alert has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>', 'thold');
 	}
 
-	if ($thold['notes'] != '') {
-		$notes      = thold_replace_threshold_tags($thold['notes'], $thold, $h, $currentval, $local_graph_id, $data_source_name);
-		$alert_text = thold_str_replace('<NOTES>', $notes, $alert_text);
-	}
-
-	$alert_text = thold_replace_threshold_tags($alert_text, $thold, $h, $currentval, $local_graph_id, $data_source_name);
-
-	return $alert_text;
+	return thold_html_notification_body($alert_text, $thold, $h, $currentval, $local_graph_id, $data_source_name);
 }
 
 /**
@@ -1056,14 +1098,7 @@ function get_thold_warning_text(string $data_source_name, array $thold, array $h
 		$warning_text = __('<html><body>A warning has been issued that requires your attention.<br><br><b>Device</b>: <DESCRIPTION> (<HOSTNAME>)<br><b>URL</b>: <URL><br><b>Message</b>: <SUBJECT><br><br><GRAPH></body></html>', 'thold');
 	}
 
-	if ($thold['notes'] != '') {
-		$notes        = thold_replace_threshold_tags($thold['notes'], $thold, $h, $currentval, $local_graph_id, $data_source_name);
-		$warning_text = thold_str_replace('<NOTES>', $notes, $warning_text);
-	}
-
-	$warning_text = thold_replace_threshold_tags($warning_text, $thold, $h, $currentval, $local_graph_id, $data_source_name);
-
-	return $warning_text;
+	return thold_html_notification_body($warning_text, $thold, $h, $currentval, $local_graph_id, $data_source_name);
 }
 
 /**
@@ -1093,14 +1128,19 @@ function get_thold_restoral_text(string $data_source_name, array $thold, array $
 		$restoral_text = __('<html><body>A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH></body></html>', 'thold');
 	}
 
-	if ($thold['notes'] != '') {
-		$notes         = thold_replace_threshold_tags($thold['notes'], $thold, $h, $currentval, $local_graph_id, $data_source_name);
-		$restoral_text = thold_str_replace('<NOTES>', $notes, $restoral_text);
-	}
+	return thold_html_notification_body($restoral_text, $thold, $h, $currentval, $local_graph_id, $data_source_name);
+}
 
-	$restoral_text = thold_replace_threshold_tags($restoral_text, $thold, $h, $currentval, $local_graph_id, $data_source_name);
-
-	return $restoral_text;
+/**
+ * thold_html_to_text - derives the plain-text alternative of an HTML email body: the tags are
+ * stripped and the entities the escaped values carry are decoded.
+ *
+ * @param string $html The HTML email body, with line breaks already turned into newlines.
+ *
+ * @return string The plain-text body.
+ */
+function thold_html_to_text(string $html): string {
+	return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
 
 // Sends a group of graphs to a user
@@ -1134,7 +1174,8 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 	global $config;
 
 	$subject = trim($subject);
-	$message = thold_str_replace('<SUBJECT>', $subject, $message);
+	// The body is HTML; the subject is plain text.
+	$message = thold_str_replace('<SUBJECT>', html_escape($subject), $message);
 
 	// A caller-supplied sender has no display name.
 	$from_name = '';
@@ -1216,10 +1257,10 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 		$message      = str_replace('<br>',  "\n", $message);
 		$message      = str_replace('<BR>',  "\n", $message);
 		$message      = str_replace('</BR>', "\n", $message);
-		$text['text'] = strip_tags(str_replace('<br>', "\n", $message));
+		$text['text'] = thold_html_to_text(str_replace('<br>', "\n", $message));
 	} else {
 		$text['html'] = $message . '<br>';
-		$text['text'] = strip_tags(str_replace('<br>', "\n", $message));
+		$text['text'] = thold_html_to_text(str_replace('<br>', "\n", $message));
 	}
 
 	$format_data = '';

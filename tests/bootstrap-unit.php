@@ -164,8 +164,8 @@ if (!function_exists('db_fetch_insert_id')) {
 /*
  * No database answers the processes table check, so the process registry
  * counts as not converted and the worker lease stays a named lock. A test of
- * the registry path unsets this or names a stand-in for Cacti's
- * cacti_process_registry_ensure_table() in $GLOBALS['thold_task_registry_core'].
+ * the registry path unsets this and names a stand-in for Cacti's
+ * cacti_process_registry_hostname() in $GLOBALS['thold_task_registry_hostname'].
  */
 $GLOBALS['thold_task_registry_converted'] = false;
 
@@ -293,6 +293,18 @@ if (!function_exists('html_start_box')) {
 if (!function_exists('html_end_box')) {
 	function html_end_box(...$args) {
 		CactiStubs::record('html_end_box');
+	}
+}
+
+if (!function_exists('top_header')) {
+	function top_header(...$args) {
+		CactiStubs::record('top_header');
+	}
+}
+
+if (!function_exists('bottom_footer')) {
+	function bottom_footer(...$args) {
+		CactiStubs::record('bottom_footer');
 	}
 }
 
@@ -611,10 +623,11 @@ if (!function_exists('get_selected_theme')) {
 if (!function_exists('mailer')) {
 	function mailer($from, $to, $cc = '', $bcc = '', $replyto = '', $subject = '', $body = '', $body_text = '', $attachments = null, $headers = [], $html = true) {
 		CactiStubs::$mail[] = [
-			'from'    => $from,
-			'to'      => is_array($to) ? implode(',', $to) : (string) $to,
-			'bcc'     => is_array($bcc) ? implode(',', $bcc) : (string) $bcc,
-			'subject' => (string) $subject,
+			'from'        => $from,
+			'to'          => is_array($to) ? implode(',', $to) : (string) $to,
+			'bcc'         => is_array($bcc) ? implode(',', $bcc) : (string) $bcc,
+			'subject'     => (string) $subject,
+			'attachments' => $attachments,
 		];
 
 		return CactiStubs::nextReturn('mailer', '');
@@ -732,13 +745,23 @@ if (!function_exists('get_current_page')) {
 
 if (!function_exists('api_user_realm_auth')) {
 	function api_user_realm_auth($filename = '') {
-		return CactiStubs::nextReturn('api_user_realm_auth', true);
+		return CactiStubs::nextReturn('api_user_realm_auth', true, (string) $filename);
 	}
 }
 
 if (!function_exists('is_graph_allowed')) {
 	function is_graph_allowed($local_graph_id, $user = 0) {
+		CactiStubs::record('is_graph_allowed', '', [$local_graph_id, $user]);
+
 		return CactiStubs::graphAllowed($local_graph_id);
+	}
+}
+
+if (!function_exists('is_device_allowed')) {
+	function is_device_allowed($device_id, $user_id = 0) {
+		CactiStubs::record('is_device_allowed', (string) $device_id);
+
+		return CactiStubs::nextReturn('is_device_allowed', true);
 	}
 }
 

@@ -99,4 +99,81 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 		$this->assertStringNotContainsString("<?php print get_request_var('id'); ?>", $source);
 		$this->assertSame(6, substr_count($source, "<?php print intval(get_request_var('id')); ?>"));
 	}
+
+	/**
+	 * form_selectable_cell() prints its contents as markup, so a stored
+	 * string goes through form_selectable_ecell(), which escapes it.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function escapedCellProvider(): array {
+		return [
+			'thold.php external id'                 => ['thold.php', "form_selectable_ecell(\$thold_data['external_id'],"],
+			'thold.php data source'                 => ['thold.php', 'form_selectable_ecell($data_source,'],
+			'thold_graph.php external id'           => ['thold_graph.php', "form_selectable_ecell(\$thold_data['external_id'],"],
+			'thold_graph.php log device'            => ['thold_graph.php', "form_selectable_ecell(\$l['hdescription'],"],
+			'thold_templates.php external id'       => ['thold_templates.php', "form_selectable_ecell(\$template['external_id'],"],
+			'thold_templates.php data source name'  => ['thold_templates.php', "form_selectable_ecell(\$template['data_source_name'],"],
+		];
+	}
+
+	/**
+	 * @dataProvider escapedCellProvider
+	 *
+	 * @param string $file   Plugin page.
+	 * @param string $needle The escaping call.
+	 *
+	 * @return void
+	 */
+	public function testStoredStringsAreEscapedInListCells(string $file, string $needle): void {
+		$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
+
+		$this->assertStringContainsString($needle, $source);
+		$this->assertDoesNotMatchRegularExpression('/form_selectable_cell\((\$thold_data\[\'external_id\'\]|\$data_source,|\$l\[\'hdescription\'\]|\$template\[\'(external_id|data_source_name)\'\])/', $source);
+	}
+
+	/**
+	 * The units suffix is user-editable and reaches the list cells through
+	 * thold_format_number(), so the pages escape it when they read it.
+	 *
+	 * @return void
+	 */
+	public function testTheUnitsSuffixIsEscapedOnThePages(): void {
+		foreach (['thold.php', 'thold_graph.php'] as $file) {
+			$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
+
+			$this->assertSame(2, substr_count($source, '$units_suffix = html_escape('), $file);
+		}
+	}
+
+	/**
+	 * The duplicate address is typed by the user and shown in an HTML message.
+	 *
+	 * @return void
+	 */
+	public function testNotifyListDuplicateEmailMessageEscapesTheAddress(): void {
+		$source = (string) file_get_contents(__DIR__ . '/../../notify_lists.php');
+
+		$this->assertSame(2, substr_count($source, "The Email below is invalid!<br><br>%s', html_escape(trim(\$email)), 'thold')"));
+		$this->assertStringNotContainsString("The Email below is invalid!<br><br>%s', \$email, 'thold')", $source);
+	}
+
+	/**
+	 * Without Cacti 1.3's raise_message_html() the markup goes to
+	 * raise_message() unchanged, so it is not escaped a second time.
+	 *
+	 * @return void
+	 */
+	public function testRaiseMessageHtmlPassesTheMarkupThrough(): void {
+		if (function_exists('raise_message_html')) {
+			$this->markTestSkipped('raise_message_html() is defined in this runtime.');
+		}
+
+		thold_raise_message_html('duplicate_email', 'invalid<br>&lt;b&gt;', MESSAGE_LEVEL_WARN);
+
+		$calls = CactiStubs::callsTo('raise_message');
+
+		$this->assertCount(1, $calls);
+		$this->assertSame('invalid<br>&lt;b&gt;', $calls[0]['params'][0]);
+	}
 }

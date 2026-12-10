@@ -198,7 +198,26 @@ final class PatchCoverageTest extends TestCase {
 
 		$this->assertSame(0, $status, $output);
 		$this->assertStringContainsString('no measured lines changed', $output);
+		$this->assertStringContainsString('NOTICE: patch coverage was not measured: all 1 changed line(s) are in allowlisted files', $output);
 		$this->assertStringContainsString("absent from Clover:\n  notify_queue.php\n", $output);
+	}
+
+	/**
+	 * A patch whose changed lines hold no statement passes, but says that
+	 * nothing was measured (#980).
+	 *
+	 * @return void
+	 */
+	public function testAPatchWithNoChangedStatementSaysNothingWasMeasured(): void {
+		$this->commitBaseAndChange(['includes/changed.php']);
+
+		file_put_contents($this->repo . '/clover.xml', '<?xml version="1.0"?><coverage><project><file name="includes/changed.php">'
+			. '<line num="3" type="stmt" count="1"/></file></project></coverage>');
+
+		[$status, $output] = $this->runScript($this->repo . '/clover.xml');
+
+		$this->assertSame(0, $status, $output);
+		$this->assertStringContainsString('NOTICE: patch coverage was not measured: the patch changes no executable PHP statement.', $output);
 	}
 
 	/**
