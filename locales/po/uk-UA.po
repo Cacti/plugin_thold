@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Ukrainian <https://translate.cacti.net/projects/cacti/thold/uk/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "За статусом"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Повідомлення з підтвердженням"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Дата"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Коментар не знайдено"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Часовий проміжок графіка"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "Загальні"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Вимкнути всі порогові значення"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Якщо встановити цей прапорець, буде вимкнено сповіщення про всі порогові значення.  Це можна використовувати, коли необхідно виконати технічне обслуговування вашої мережі."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Вимкнути всі порогові значення"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "Мої налаштування повідомлень"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Вимкнути застарілі сповіщення"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Позначення цього пункту вимикає попереднє сповіщення про всі порогові значення.  Попередні сповіщення визначаються як будь-які конкретні сповіщення електронною поштою, не пов 'язані зі списком сповіщень."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Вимкнути застарілі сповіщення"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Якщо позначено, при створенні в шаблоні порогового значення його налаштування сповіщень за замовчуванням будуть належати шаблону порогового значення."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Увімкнути виконання команди"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Позначення цього пункту дозволить запускати команди при порушенні порогового значення та відновленні."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Увімкнути сповіщення за раз"
+msgid "Enable Command Execution"
+msgstr "Увімкнути виконання команди"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Позначення цього пункту дозволить підтримувати користувацькі тіла електронної пошти для порогових значень."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Увімкнути чергу сповіщень"
+msgid "Enable Per Thold Notification"
+msgstr "Увімкнути сповіщення за раз"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Позначення цього пункту перемикає Thold з виконання вбудованого сповіщення на використання фонової служби сповіщень або сповіщень, виконаних поза смугою запитувачем сповіщень."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Увімкнути надсилання сповіщень електронною поштою до списків попереджень"
+msgid "Enable Notification Queue"
+msgstr "Увімкнути чергу сповіщень"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Установіть цей прапорець, якщо ви хочете, щоб одержувачі списку попереджень отримували електронні листи з попередженнями на додаток до одержувачів списку сповіщень.  Цей випадок застосовується, коли сповіщення про попередження надходять адміністраторам, а сповіщення про оповіщення - керівництву."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Пороговий демон"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Увімкнути надсилання сповіщень електронною поштою до списків попереджень"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Увімкнути порогову фонову службу"
+msgid "Threshold Daemon"
+msgstr "Пороговий демон"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Позначення цього пункту дозволить використовувати спеціальний демон Threshold. Це може бути використано для підвищення продуктивності системи та/або для розподілу моніторингу порогових значень на окремий сервер."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Примусове налагодження фонової служби"
+msgid "Enable Threshold Daemon"
+msgstr "Увімкнути порогову фонову службу"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Позначення цього пункту увімкне зневадження Threshold Daemon під час роботи з SystemD або через командний рядок.  Ця зміна є динамічною і набуде чинності, як тільки почнеться наступний цикл порогу."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Примусове налагодження фонової служби"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "Ведення журналу подій"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Порушення порогових значень журналу"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Увімкнути реєстрацію всіх порогових збоїв до журналу Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Порушення порогових значень журналу"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Показувати ім 'я джерела даних у журналі, якщо його немає."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Зареєструвати зміни порогового значення"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Увімкнути реєстрацію всіх порогових змін до журналу Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Зареєструвати зміни порогового значення"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "Параметри надсилання електронною поштою"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Надсилати електронні листи з терміновим пріоритетом"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Дозволяє встановлювати електронні листи з терміновим пріоритетом"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Надіслати сповіщення у вигляді тексту"
+msgid "Send Emails with Urgent Priority"
+msgstr "Надсилати електронні листи з терміновим пріоритетом"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Якщо позначено, це призведе до надсилання всіх сповіщень у вигляді звичайних текстових електронних листів без графіка.  За замовчуванням - це HTML-повідомлення електронної пошти з графіком, вбудованим в повідомлення електронної пошти."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Надіслати електронний лист окремо для кожної адреси"
+msgid "Send Alerts as Text"
+msgstr "Надіслати сповіщення у вигляді тексту"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Якщо позначено, це призведе до надсилання всіх електронних листів окремо для кожної адреси."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Надіслати електронний лист окремо для кожної адреси"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "Параметри сповіщень про пристрій"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Сповіщення"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Увімкнути сповіщення про смерть/відновлення хоста"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Сповіщення"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Це адреса електронної пошти, на яку будуть надсилатися сповіщення про мертві пристрої, якщо вибрано Глобальний список сповіщень."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Помилка пристрою: <DESCRIPTION> (<HOSTNAME>) не ПРАЦЮЄ"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Тема листа про недоступність"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Це тема електронного листа, яка використовуватиметься для повідомлень про недоступність пристрою. Існує кілька поширених тегів підстановки, які можна використовувати:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (тривалість попереднього стану роботи у разі повідомлення про недоступність) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Помилка пристрою: <DESCRIPTION> (<HOSTNAME>) не ПРАЦЮЄ"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Повідомлення внизу"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Системна помилка: <DESCRIPTION> (<HOSTNAME>) у стані <DOWN/UP><br><br>Майданчик: <SITE><br>Розташування: <LOCATION><br>Причина: <MESSAGE><br>Середній час відгуку системи: <AVG_TIME> мс<br>Доступність системи: <AVAILABILITY><br>Усього перевірок після очищення: <TOT_POLL><br>Усього невдалих перевірок: <FAIL_POLL><br>Дата останньої перевірки як Недоступний: <LAST_FAIL><br>Попередній час доступності пристрою: <DOWNTIME><br>ПРИМІТКИ: <NOTES><br>ПРИМІТКИ пристрою: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Це повідомлення, яке відображатиметься як основний текст усіх сповіщень про доступність/недоступність пристрою (макс. 1024 символи). HTML дозволено, але його буде вилучено для суто текстових листів. Є кілька поширених тегів заміни, які можна використовувати:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (тривалість останнього стану доступності у разі повідомлення про недоступність) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Системна помилка: <DESCRIPTION> (<HOSTNAME>) у стані <DOWN/UP><br><br>Майданчик: <SITE><br>Розташування: <LOCATION><br>Причина: <MESSAGE><br>Середній час відгуку системи: <AVG_TIME> мс<br>Доступність системи: <AVAILABILITY><br>Усього перевірок після очищення: <TOT_POLL><br>Усього невдалих перевірок: <FAIL_POLL><br>Дата останньої перевірки як Недоступний: <LAST_FAIL><br>Попередній час доступності пристрою: <DOWNTIME><br>ПРИМІТКИ: <NOTES><br>ПРИМІТКИ пристрою: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Примітка про пристрій: <DESCRIPTION> (<HOSTNAME>) повернуто зі стану \"ВНИЗ\""
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Це тема електронного листа, яка використовуватиметься для повідомлень про відновлення пристрою. Існує кілька поширених тегів підстановки, які можна використовувати:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Примітка про пристрій: <DESCRIPTION> (<HOSTNAME>) повернуто зі стану \"ВНИЗ\""
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Стан системи <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Майданчик: <SITE><br>Розташування: <LOCATION><br>Поточний час відгуку ping: <CUR_TIME> мс<br>Середній час відгуку системи: <AVG_TIME> мс<br>Доступність системи: <AVAILABILITY><br>Усього перевірок після очищення: <TOT_POLL><br>Усього невдалих перевірок: <FAIL_POLL><br>Дата останньої перевірки (Доступний): <LAST_FAIL><br>Час попередньої недоступності пристрою: <DOWNTIME><br><br>Відомості SNMP:<br>Ім'я - <SNMP_HOSTNAME><br>Розташування - <SNMP_LOCATION><br>Час безперервної роботи - <UPTIMETEXT> (<UPTIME> мс)<br>Система - <SNMP_SYSTEM><br><br>ПРИМІТКА: <NOTES><br>Примітки щодо пристрою: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "Відновлення повідомлення"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Це повідомлення, яке відображатиметься як основний текст усіх сповіщень про доступність/недоступність пристрою (макс. 1024 символи). HTML дозволено, але його буде вилучено для суто текстових листів. Є кілька поширених тегів заміни, які можна використовувати:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Стан системи <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Майданчик: <SITE><br>Розташування: <LOCATION><br>Поточний час відгуку ping: <CUR_TIME> мс<br>Середній час відгуку системи: <AVG_TIME> мс<br>Доступність системи: <AVAILABILITY><br>Усього перевірок після очищення: <TOT_POLL><br>Усього невдалих перевірок: <FAIL_POLL><br>Дата останньої перевірки (Доступний): <LAST_FAIL><br>Час попередньої недоступності пристрою: <DOWNTIME><br><br>Відомості SNMP:<br>Ім'я - <SNMP_HOSTNAME><br>Розташування - <SNMP_LOCATION><br>Час безперервної роботи - <UPTIMETEXT> (<UPTIME> мс)<br>Система - <SNMP_SYSTEM><br><br>ПРИМІТКА: <NOTES><br>Примітки щодо пристрою: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Попередження/попереджувальні повідомлення за замовчуванням"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Повідомлення попередження про порогове значення"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Було видано сповіщення, яке вимагає вашої уваги. <br><br><strong>Пристрій</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Повідомлення</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Це повідомлення, яке відображатиметься у верхній частині всіх порогових тривог (макс. 1024 символи). HTML дозволено, але його буде вилучено для суто текстових листів. Є кілька поширених тегів заміни, які можна використовувати:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Було видано сповіщення, яке вимагає вашої уваги. <br><br><strong>Пристрій</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Повідомлення</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Порогове попереджувальне повідомлення"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Це повідомлення, яке відображатиметься у верхній частині всіх порогових попереджень (макс. 1024 символи). HTML дозволено, але його буде вилучено для суто текстових листів. Є кілька поширених тегів заміни, які можна використовувати:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Повідомлення попередження про порогове значення"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Видано попередження, яке потребує вашої уваги. <br><br><strong>Пристрій</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Повідомлення</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Порогове відновлювальне повідомлення"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Це повідомлення, яке відображатиметься у верхній частині всіх порогових попереджень (макс. 1024 символи). HTML дозволено, але його буде вилучено для суто текстових листів. Є кілька поширених тегів заміни, які можна використовувати:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Порогове попереджувальне повідомлення"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Поріг повернувся до нормального стану. <br><br><strong>Пристрій</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Повідомлення</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Це повідомлення, яке відображатиметься у верхній частині всіх сповіщень про відновлення порогу (макс. 1024 символи). HTML дозволено, але його буде вилучено для суто текстових листів. Є кілька поширених тегів заміни, які можна використовувати:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Поріг повернувся до нормального стану. <br><br><strong>Пристрій</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Повідомлення</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Порогове відновлювальне повідомлення"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "Пороговий шаблон Шаблон даних підлегли
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Пороговий шаблон підлеглих джерел даних не знайдено!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3267,18 +3284,6 @@ msgstr "Призупинити сповіщення, поки порогове �
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Відновити сповіщення щодо цього порушеного порогу"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Повідомлення з підтвердженням"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Дата"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Коментар не знайдено"
 
 #: thold_graph.php
 msgid "Ack History"
