@@ -106,9 +106,9 @@ function form_save(): void {
 
 		foreach ($bccs as $email) {
 			if (array_search(trim($email), $emails, true) !== false) {
-				raise_message(
+				thold_raise_message_html(
 					'duplicate_email',
-					__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', $email, 'thold'),
+					__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape(trim($email)), 'thold'),
 					MESSAGE_LEVEL_WARN
 				);
 
@@ -122,9 +122,9 @@ function form_save(): void {
 		if (!$bad) {
 			foreach ($emails as $email) {
 				if (array_search(trim($email), $bccs, true) !== false) {
-					raise_message(
+					thold_raise_message_html(
 						'duplicate_email',
-						__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', $email, 'thold'),
+						__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape(trim($email)), 'thold'),
 						MESSAGE_LEVEL_WARN
 					);
 

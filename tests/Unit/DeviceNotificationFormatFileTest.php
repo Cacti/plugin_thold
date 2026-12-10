@@ -134,4 +134,42 @@ final class DeviceNotificationFormatFileTest extends TestCase {
 		$this->assertCount(1, $bodies);
 		$this->assertStringNotContainsString('data-format=', $bodies[0]);
 	}
+
+	/**
+	 * Device columns and the poller's last error are put in an HTML body, so
+	 * they must arrive as text.
+	 *
+	 * @return void
+	 */
+	public function testADownNoticeEscapesTheDeviceValues(): void {
+		$bodies = $this->queuedMailBodies([$this->device([
+			'status'            => HOST_DOWN,
+			'description'       => '<script>alert(1)</script>',
+			'notes'             => '<img src=x onerror=alert(2)>',
+			'status_last_error' => '<b>timeout</b>',
+		])]);
+
+		$this->assertCount(1, $bodies);
+		$this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $bodies[0]);
+		$this->assertStringContainsString('&lt;img src=x onerror=alert(2)&gt;', $bodies[0]);
+		$this->assertStringContainsString('&lt;b&gt;timeout&lt;/b&gt;', $bodies[0]);
+		$this->assertStringNotContainsString('<script>', $bodies[0]);
+		$this->assertStringNotContainsString('<img', $bodies[0]);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testAnUpNoticeEscapesTheDeviceValues(): void {
+		$bodies = $this->queuedMailBodies([], [['id' => 5, 'poller_id' => 1, 'host_id' => 42]], $this->device([
+			'status'      => HOST_UP,
+			'description' => '<script>alert(1)</script>',
+			'location'    => '<i>rack</i>',
+		]));
+
+		$this->assertCount(1, $bodies);
+		$this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $bodies[0]);
+		$this->assertStringContainsString('&lt;i&gt;rack&lt;/i&gt;', $bodies[0]);
+		$this->assertStringNotContainsString('<script>', $bodies[0]);
+	}
 }

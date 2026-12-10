@@ -91,4 +91,44 @@ final class SetupCspHooksTest extends TestCase {
 
 		$this->assertSame('nonce="unit"', plugin_thold_csp_nonce());
 	}
+
+	/**
+	 * Every inline script the plugin prints must carry the CSP nonce, or a
+	 * strict Content-Security-Policy blocks it. thold_device_top() and
+	 * thold_device_template_top() exit() after printing theirs, so they are
+	 * checked here by reading the source.
+	 *
+	 * @return void
+	 */
+	public function test_every_inline_script_carries_the_csp_nonce(): void {
+		$root  = dirname(__DIR__, 2);
+		$files = array_merge(glob($root . '/*.php'), glob($root . '/includes/*.php'));
+
+		$missing = [];
+
+		foreach ($files as $file) {
+			$lines = file($file);
+
+			foreach ($lines as $number => $line) {
+				if (preg_match('/<script\b/i', $line) && strpos($line, 'plugin_thold_csp_nonce()') === false && !preg_match('#^\s*(\*|//|/\*)#', $line)) {
+					$missing[] = basename($file) . ':' . ($number + 1);
+				}
+			}
+		}
+
+		$this->assertSame([], $missing);
+	}
+
+	/**
+	 * Inline event handlers are blocked by the same policy, so the remove
+	 * dialogs bind Cancel from their nonced script instead.
+	 *
+	 * @return void
+	 */
+	public function test_remove_template_dialogs_bind_cancel_without_an_inline_handler(): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/setup.php');
+
+		$this->assertStringNotContainsString('onClick=\'$("#cdialog").dialog("close")\'', $source);
+		$this->assertSame(2, substr_count($source, "\$('#cancel').on('click', function() {"));
+	}
 }

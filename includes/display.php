@@ -890,6 +890,28 @@ function thold_raise_message(string $message, int $level = MESSAGE_LEVEL_NONE): 
 }
 
 /**
+ * Raise a Cacti UI message whose text is trusted HTML.
+ *
+ * Cacti 1.3 escapes everything given to raise_message() and takes markup
+ * through raise_message_html(); Cacti 1.2 has only raise_message(), which
+ * prints the text as is. Either way the caller must escape every dynamic
+ * value in $html.
+ *
+ * @param string $message_id The message id.
+ * @param string $html       The message markup, with every dynamic value escaped.
+ * @param int    $level      The message severity (one of the MESSAGE_LEVEL_* constants).
+ *
+ * @return void
+ */
+function thold_raise_message_html(string $message_id, string $html, int $level = MESSAGE_LEVEL_NONE): void {
+	if (function_exists('raise_message_html')) {
+		raise_message_html($message_id, $html, $level);
+	} else {
+		raise_message($message_id, $html, $level);
+	}
+}
+
+/**
  * Substitute one tag, rendering an absent value as an empty string.
  *
  * Only null and false count as absent. Zero is a legitimate reading, and
