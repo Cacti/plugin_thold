@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Afrikaans\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Volgens status"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Erkenningsboodskap"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Datum"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Opmerking nie gevind nie"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Grafiektydperk"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Algemeen"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Deaktiveer alle drempels"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Deur hierdie blokkie te merk, word alarmering op alle Drempels gedeaktiveer.  Dit kan gebruik word wanneer dit nodig is om instandhouding op jou netwerk uit te voer."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Deaktiveer alle drempels"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Kennisgewingvoorkeure"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Deaktiveer verouderde kennisgewings"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Deur hierdie blokkie te merk, word Verouderde Alarmering op alle Drempels gedeaktiveer.  Verouderde Alarmering word gedefinieer as enige Spesifieke E-posalarms wat nie aan 'n Kennisgewinglys gekoppel is nie."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Deaktiveer verouderde kennisgewings"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Indien gemerk, sal die Kennisgewinginstellings van 'n Drempelsjabloon by verstek deur die Drempelsjabloon besit word wanneer dit geskep word."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Aktiveer opdraguitvoering"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Deur hierdie blokkie te merk, word die vermoë geaktiveer om opdragte uit te voer tydens Drempel-oortredings- en herstelgebeurtenisse."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Aktiveer kennisgewing per Thold"
+msgid "Enable Command Execution"
+msgstr "Aktiveer opdraguitvoering"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Deur hierdie blokkie te merk, word die vermoë geaktiveer om pasgemaakte E-posliggame vir Drempels in stand te hou."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Aktiveer kennisgewingwagry"
+msgid "Enable Per Thold Notification"
+msgstr "Aktiveer kennisgewing per Thold"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Deur hierdie blokkie te merk, skakel Thold oor van inlyn-kennisgewing na die gebruik van óf die Kennisgewing-daemon, óf kennisgewings wat buiteband deur die Kennisgewing-poller uitgevoer word."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Aktiveer die stuur van waarskuwings-e-posse na Waarskuwingskennisgewinglyste"
+msgid "Enable Notification Queue"
+msgstr "Aktiveer kennisgewingwagry"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Merk hierdie blokkie as jy wil hê dat ontvangers van die Waarskuwingskennisgewinglys benewens die ontvangers van die Alarmkennisgewinglys ook Alarm-e-posse moet ontvang.  Hierdie geval is van toepassing wanneer Waarskuwingskennisgewings na Administrateurs gaan en Alarmkennisgewings na Bestuur gaan."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Drempeldaemon"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Aktiveer die stuur van waarskuwings-e-posse na Waarskuwingskennisgewinglyste"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Aktiveer Drempel-daemon"
+msgid "Threshold Daemon"
+msgstr "Drempeldaemon"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Deur hierdie blokkie te merk, word die gebruik van 'n toegewyde Drempel-daemon geaktiveer. Dit kan gebruik word om stelselwerkverrigting te verhoog en/of om Drempelmonitering na 'n afsonderlike bediener te versprei."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Dwing Drempel-daemon-ontfouting af"
+msgid "Enable Threshold Daemon"
+msgstr "Aktiveer Drempel-daemon"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Deur hierdie blokkie te merk, word Drempel-daemon-ontfouting geaktiveer wanneer dit vanaf SystemD of via die opdragreël werk.  Hierdie verandering is dinamies en sal in werking tree sodra die volgende Drempel-lus begin."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Dwing Drempel-daemon-ontfouting af"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Loghouding"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Teken Drempeloortredings aan"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Aktiveer logboekregistrasie van alle Drempel-mislukkings na die Cacti-logboek."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Teken Drempeloortredings aan"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Wys die Databron-naam in die logboek indien dit nie teenwoordig is nie."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Teken Drempelveranderings aan"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Aktiveer logboekregistrasie van alle Drempel-veranderings na die Cacti-logboek."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Teken Drempelveranderings aan"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "E-posopsies"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Stuur E-posse met Dringende Prioriteit"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Laat u toe om E-posse met dringende prioriteit te stel"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Stuur Alarms as Teks"
+msgid "Send Emails with Urgent Priority"
+msgstr "Stuur E-posse met Dringende Prioriteit"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Indien gemerk, sal alle alarms as skoon teks-e-posse sonder 'n grafiek gestuur word.  Die verstekwaarde is HTML-e-posse met die grafiek in die e-pos ingebed."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Stuur E-pos afsonderlik vir elke adres"
+msgid "Send Alerts as Text"
+msgstr "Stuur Alarms as Teks"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Indien gemerk, sal alle e-posse afsonderlik vir elke adres gestuur word."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Stuur E-pos afsonderlik vir elke adres"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Toestelkennisgewing-opsies"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Aktiveer kennisgewings"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Aktiveer kennisgewing vir onbereikbare/herstellende gasheer"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Aktiveer kennisgewings"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Dit is die E-posadres waarheen Kennisgewings van Dooie Toestelle gestuur sal word as die Globale Kennisgewinglys gekies is."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Toestelfout: <DESCRIPTION> (<HOSTNAME>) is AF"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Af-onderwerp"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Dit is die E-posonderwerp wat gebruik sal word vir Af Toestel-boodskappe. Daar is verskeie algemene vervangingsetikette wat ingesluit kan word:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (laaste op-toestand-duur in die geval van 'n af-boodskap) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Toestelfout: <DESCRIPTION> (<HOSTNAME>) is AF"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Af-boodskap"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Stelselfout : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Terrein: <SITE><br>Ligging: <LOCATION><br>Rede: <MESSAGE><br>Gemiddelde stelselreaksie: <AVG_TIME> ms<br>Stelselbeskikbaarheid: <AVAILABILITY><br>Totale kontroles sedert terugstelling: <TOT_POLL><br>Totale mislukte kontroles: <FAIL_POLL><br>Laaste datum AF gekontroleer : <LAST_FAIL><br>Toestel voorheen OP vir: <DOWNTIME><br>NOTAS: <NOTES><br>Toestel-NOTAS: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Dit is die boodskap wat as die boodskapliggaam van alle OP / Af Toestel-boodskappe vertoon sal word (1024 Kar. MAKS). HTML word toegelaat, maar sal vir slegs-teks E-posse verwyder word. Daar is verskeie algemene vervangingsetikette wat ingesluit kan word:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (laaste op-toestand-duur in die geval van 'n af-boodskap) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Stelselfout : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Terrein: <SITE><br>Ligging: <LOCATION><br>Rede: <MESSAGE><br>Gemiddelde stelselreaksie: <AVG_TIME> ms<br>Stelselbeskikbaarheid: <AVAILABILITY><br>Totale kontroles sedert terugstelling: <TOT_POLL><br>Totale mislukte kontroles: <FAIL_POLL><br>Laaste datum AF gekontroleer : <LAST_FAIL><br>Toestel voorheen OP vir: <DOWNTIME><br>NOTAS: <NOTES><br>Toestel-NOTAS: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Toestelkennisgewing: <DESCRIPTION> (<HOSTNAME>) het uit AF-status teruggekeer"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Dit is die E-posonderwerp wat gebruik sal word vir Herstellende Toestel-boodskappe. Daar is verskeie algemene vervangingsetikette wat ingesluit kan word:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Toestelkennisgewing: <DESCRIPTION> (<HOSTNAME>) het uit AF-status teruggekeer"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Stelsel <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Terrein: <SITE><br>Ligging: <LOCATION><br>Huidige ping-respons: <CUR_TIME> ms<br>Gemiddelde stelselrespons: <AVG_TIME> ms<br>Stelselbeskikbaarheid: <AVAILABILITY><br>Totale toetse sedert skoonmaak: <TOT_POLL><br>Totale mislukte toetse: <FAIL_POLL><br>Laaste datum OP getoets: <LAST_FAIL><br>Toestel voorheen AF vir: <DOWNTIME><br><br>Snmp-inligting:<br>Naam - <SNMP_HOSTNAME><br>Ligging - <SNMP_LOCATION><br>Optyd - <UPTIMETEXT> (<UPTIME> ms)<br>Stelsel - <SNMP_SYSTEM><br><br>LET WEL: <NOTES><br>Toestelnotas: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Herstelboodskap"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Dit is die boodskap wat as die boodskapliggaam van alle OP / Af Toestel-boodskappe vertoon sal word (1024 Kar. MAKS). HTML word toegelaat, maar sal vir slegs-teks E-posse verwyder word. Daar is verskeie algemene vervangingsetikette wat ingesluit kan word:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Stelsel <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Terrein: <SITE><br>Ligging: <LOCATION><br>Huidige ping-respons: <CUR_TIME> ms<br>Gemiddelde stelselrespons: <AVG_TIME> ms<br>Stelselbeskikbaarheid: <AVAILABILITY><br>Totale toetse sedert skoonmaak: <TOT_POLL><br>Totale mislukte toetse: <FAIL_POLL><br>Laaste datum OP getoets: <LAST_FAIL><br>Toestel voorheen AF vir: <DOWNTIME><br><br>Snmp-inligting:<br>Naam - <SNMP_HOSTNAME><br>Ligging - <SNMP_LOCATION><br>Optyd - <UPTIMETEXT> (<UPTIME> ms)<br>Stelsel - <SNMP_SYSTEM><br><br>LET WEL: <NOTES><br>Toestelnotas: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Alarm-/waarskuwingsboodskap-verstekwaardes"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Drempelalarmboodskap"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "'n Waarskuwing is uitgereik wat u aandag vereis. <br><br><strong>Toestel</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Boodskap</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Dit is die boodskap wat boaan alle Drempelalarms vertoon sal word (maks. 1024 karakters). HTML word toegelaat, maar sal vir slegs-teks-e-posse verwyder word. Daar is verskeie algemene vervangingsetikette wat gebruik kan word:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "'n Waarskuwing is uitgereik wat u aandag vereis. <br><br><strong>Toestel</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Boodskap</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Waarskuwingsboodskap vir drempel"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Dit is die boodskap wat boaan alle Drempelwaarskuwings vertoon sal word (maks. 1024 karakters). HTML word toegelaat, maar sal vir slegs-teks-e-posse verwyder word. Daar is verskeie algemene vervangingsetikette wat gebruik kan word:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Drempelalarmboodskap"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "'n Waarskuwing is uitgereik wat jou aandag vereis. <br><br><strong>Toestel</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Boodskap</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Drempelherstelboodskap"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Dit is die boodskap wat boaan alle Drempelwaarskuwings vertoon sal word (maks. 1024 karakters). HTML word toegelaat, maar sal vir slegs-teks-e-posse verwyder word. Daar is verskeie algemene vervangingsetikette wat gebruik kan word:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Waarskuwingsboodskap vir drempel"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "'n Drempel het na normale status teruggekeer. <br><br><strong>Toestel</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Boodskap</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Dit is die boodskap wat boaan alle Drempelherstelkennisgewings vertoon sal word (maks. 1024 karakters). HTML word toegelaat, maar sal vir slegs-teks-e-posse verwyder word. Daar is verskeie algemene vervangingsetikette wat gebruik kan word:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "'n Drempel het na normale status teruggekeer. <br><br><strong>Toestel</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Boodskap</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Drempelherstelboodskap"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Ondergeskikte datasjabloon vir drempelsjabloon nie gevind nie!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Ondergeskikte databron vir drempelsjabloon nie gevind nie!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "Skort kennisgewings op totdat die drempel opklaar"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Hervat kennisgewings vir hierdie oorskryde Drempel"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Erkenningsboodskap"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Datum"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Opmerking nie gevind nie"
 
 #: thold_graph.php
 msgid "Ack History"
