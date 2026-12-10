@@ -519,7 +519,7 @@ function notify_queue(): void {
 				form_selectable_cell(__('Not Specified', 'thold'), $n['id']);
 			}
 
-			form_selectable_cell($n['id'], $n['id'], '', 'right');
+			form_selectable_cell($n['object_id'], $n['id'], '', 'right');
 			form_selectable_cell($n['event_time'], $n['id'], '', 'right');
 
 			foreach (thold_notification_queue_status_cells($n) as $cell) {

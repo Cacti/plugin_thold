@@ -611,10 +611,11 @@ if (!function_exists('get_selected_theme')) {
 if (!function_exists('mailer')) {
 	function mailer($from, $to, $cc = '', $bcc = '', $replyto = '', $subject = '', $body = '', $body_text = '', $attachments = null, $headers = [], $html = true) {
 		CactiStubs::$mail[] = [
-			'from'    => $from,
-			'to'      => is_array($to) ? implode(',', $to) : (string) $to,
-			'bcc'     => is_array($bcc) ? implode(',', $bcc) : (string) $bcc,
-			'subject' => (string) $subject,
+			'from'        => $from,
+			'to'          => is_array($to) ? implode(',', $to) : (string) $to,
+			'bcc'         => is_array($bcc) ? implode(',', $bcc) : (string) $bcc,
+			'subject'     => (string) $subject,
+			'attachments' => $attachments,
 		];
 
 		return CactiStubs::nextReturn('mailer', '');

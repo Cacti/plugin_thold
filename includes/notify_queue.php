@@ -1348,7 +1348,7 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 							$emails[$id]['pre_body'] .= '<br>' . $subject;
 
 							if (cacti_sizeof($attachments)) {
-								$emails[$id]['attachments'] += array_merge($emails[$id]['attachments'], $attachments);
+								$emails[$id]['attachments'] = array_merge($emails[$id]['attachments'], $attachments);
 							}
 						}
 
@@ -1398,7 +1398,7 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 					$heartbeat();
 				}
 
-				$attachments   = [];
+				$attachments   = $email['attachments'];
 				$from          = $email['from'];
 				$to            = $email['to'];
 				$cc            = $email['cc'];
@@ -1412,12 +1412,7 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 				$pre_body      = $email['pre_body'];
 				$pre_body_text = $email['pre_body_text'];
 
-				if (cacti_sizeof($email['attachments'])) {
-					foreach ($email['attachments'] as $index => $attach) {
-						$attachments[$index]['attachment'] = base64_decode($attach['attachment'], true);
-					}
-				}
-
+				// The attachments were decoded when the record was grouped.
 				$body      = $pre_body . '<br><hr><br>' . $body;
 				$body_text = $pre_body_text . PHP_EOL . PHP_EOL . $body_text;
 
