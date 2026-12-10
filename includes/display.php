@@ -494,6 +494,28 @@ function plugin_thold_duration_convert(int|string|null $rra, mixed $data, string
 }
 
 /**
+ * thold_baseline_range_label - returns the display label for a baseline threshold's reference
+ * time range, expressed in steps of its data source, guarding against a missing or zero step.
+ *
+ * @param array $timearray Step-count => display label map (loaded from arrays.php).
+ * @param int|string|null $range The baseline reference time range in seconds (bl_ref_time_range).
+ * @param int|string|null $step The data source's rrd_step in seconds.
+ *
+ * @return string The matching label, or '-' when the step is not positive or no label matches.
+ */
+function thold_baseline_range_label(array $timearray, int|string|null $range, int|string|null $step): string {
+	$step = intval($step);
+
+	if ($step <= 0) {
+		return '-';
+	}
+
+	$key = intdiv(intval($range), $step);
+
+	return isset($timearray[$key]) ? (string) $timearray[$key] : '-';
+}
+
+/**
  * get_thold_severity - derives a threshold's display severity (normal, alert, warning, notice,
  * ack-required, disabled, or baseline) from its current hi/lo, time-based, or baseline fail
  * counters and trigger settings.

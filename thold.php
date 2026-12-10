@@ -143,7 +143,6 @@ switch(get_request_var('action')) {
 		exit;
 	case 'edit':
 		thold_update_contacts();
-		top_header();
 		thold_edit();
 		bottom_footer();
 
@@ -432,6 +431,11 @@ function do_actions(): never {
 
 	if (cacti_sizeof($tholds)) {
 		$thold_list = implode('</li><li>', $tholds);
+	} else {
+		// Nothing was selected: go back before any of the page has been sent
+		raise_message(40);
+		header('Location: thold.php?header=false');
+		exit;
 	}
 
 	top_header();
@@ -513,10 +517,6 @@ function do_actions(): never {
 		if (!empty($button)) {
 			$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
 		}
-	} else {
-		raise_message(40);
-		header('Location: thold.php?header=false');
-		exit;
 	}
 
 	print "<tr>
@@ -647,7 +647,7 @@ function list_tholds(): void {
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -696,7 +696,7 @@ function list_tholds(): void {
 	}
 
 	$sql_order = get_order_string();
-	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	$sql_limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 	$sql_order = str_replace('ORDER BY ', '', $sql_order);
 
 	if (get_request_var('sort_column') == 'severity') {
@@ -1090,7 +1090,7 @@ function list_tholds(): void {
 					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
 
 					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
-					form_selectable_cell($timearray[$thold_data['bl_ref_time_range'] / $thold_data['rrd_step']], $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
 
 					break;
 				case 2:
@@ -1200,7 +1200,8 @@ function thold_edit(): void {
 			include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
 			if (thold_upgrade_database(true) === false) {
-				// The page header has been sent, so say why here instead of redirecting
+				// Say why here instead of redirecting, so the legacy schema is explained in the page
+				top_header();
 				html_start_box('', '100%', false, '3', 'center', '');
 				print "<tr class='tableRow'><td class='textError'>" . html_escape(thold_upgrade_legacy_message()) . '</td></tr>';
 				html_end_box();
@@ -1252,6 +1253,9 @@ function thold_edit(): void {
 	} else {
 		exit;
 	}
+
+	// Only start the page once the redirects above can no longer be needed
+	top_header();
 
 	$desc = db_fetch_cell_prepared('SELECT name_cache
 		FROM data_template_data
@@ -1408,8 +1412,8 @@ function thold_edit(): void {
 					}
 
 					$show_units   = ($td['show_units'] ? true : false);
-					$units_suffix = $thold_data['units_suffix'];
-					$decimals     = $thold_data['decimals'];
+					$units_suffix = $td['units_suffix'];
+					$decimals     = $td['decimals'];
 
 					if (empty($baseu)) {
 						cacti_log('WARNING: Graph Template for local_graph_id ' . $td['local_graph_id'] . ' has been removed!');

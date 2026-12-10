@@ -280,6 +280,11 @@ function do_actions(): never {
 
 	if (cacti_sizeof($tholds)) {
 		$thold_list = implode('</li><li>', $tholds);
+	} else {
+		// Nothing was selected: go back before any of the page has been sent
+		raise_message(40);
+		header('Location: thold_templates.php?header=false');
+		exit;
 	}
 
 	top_header();
@@ -336,10 +341,6 @@ function do_actions(): never {
 		if (!empty($button)) {
 			$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
 		}
-	} else {
-		raise_message(40);
-		header('Location: thold_templates.php?header=false');
-		exit;
 	}
 
 	print "<tr>
@@ -2250,7 +2251,7 @@ function templates(): void {
 	template_request_validation();
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -2349,10 +2350,11 @@ function templates(): void {
 	}
 
 	$sql_order = get_order_string();
-	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	$sql_limit = ' LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
-	$total_rows = db_fetch_cell('SELECT count(*)
-		FROM thold_template');
+	$total_rows = db_fetch_cell("SELECT count(*)
+		FROM thold_template
+		$sql_where");
 
 	$template_list = db_fetch_assoc("SELECT
 		thold_template.*,
@@ -2479,7 +2481,7 @@ function templates(): void {
 						LIMIT 1',
 						[$template['data_template_id']]);
 
-					$value_duration = $template['bl_ref_time_range'] / $step;
+					$value_duration = ($step > 0 ? $template['bl_ref_time_range'] / $step : '');
 
 					break;
 				case 2:					// time

@@ -1884,7 +1884,7 @@ function thold_device_top(): void {
 		get_filter_request_var('host_id');
 		// ====================================================
 
-		form_start('host.php?action=edit&id' . get_request_var('host_id'));
+		form_start('host.php?action=edit&id=' . get_request_var('host_id'));
 
 		html_start_box('', '100%', false, '3', 'center', '');
 
@@ -2162,13 +2162,18 @@ function thold_device_template_top(): void {
  * with every threshold template linked to the newly selected device
  * template. Registered as the 'device_template_change' Cacti hook.
  *
- * @param array|null $data The device template change payload,
- *                         including 'device_id' and
- *                         'device_template_id'.
+ * @param mixed $data The device template change payload,
+ *                    including 'device_id' and
+ *                    'device_template_id'.
  *
- * @return array|null The unmodified $data array, for hook chaining.
+ * @return mixed The unmodified $data, for hook chaining.
  */
-function thold_device_template_change(?array $data): ?array {
+function thold_device_template_change(mixed $data): mixed {
+	// An earlier plugin in the hook chain returned nothing: there is no device to update
+	if (!is_array($data) || !isset($data['device_id'], $data['device_template_id'])) {
+		return $data;
+	}
+
 	$device_id          = $data['device_id'];
 	$device_template_id = $data['device_template_id'];
 
@@ -2208,16 +2213,21 @@ function thold_device_autocreate(int|string $host_id): int|string {
  * setting is enabled. Registered as the
  * 'create_complete_graph_from_template' Cacti hook.
  *
- * @param array|null $save The newly created graph's saved field data,
- *                         including its 'id'.
+ * @param mixed $save The newly created graph's saved field data,
+ *                    including its 'id'.
  *
- * @return array|null The unmodified $save array, for hook chaining.
+ * @return mixed The unmodified $save, for hook chaining.
  *
  * @global array $config Cacti global configuration array; used to
  *                       locate the library file to include.
  */
-function thold_create_graph_thold(?array $save): ?array {
+function thold_create_graph_thold(mixed $save): mixed {
 	global $config;
+
+	// An earlier plugin in the hook chain returned nothing: there is no graph to act on
+	if (!is_array($save) || empty($save['id'])) {
+		return $save;
+	}
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
@@ -2251,17 +2261,18 @@ function thold_create_graph_thold(?array $save): ?array {
 function thold_data_source_remove(mixed $data_ids): mixed {
 	global $config;
 
-	// An earlier plugin in the hook chain returned nothing: there are no data sources to clean up
-	if (!is_array($data_ids)) {
+	// An earlier plugin in the hook chain returned nothing, or no data sources were removed: nothing to clean up
+	if (!is_array($data_ids) || !cacti_sizeof($data_ids)) {
 		return $data_ids;
 	}
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
 	$tholds = array_rekey(
-		db_fetch_assoc('SELECT id
+		db_fetch_assoc_prepared('SELECT id
 			FROM thold_data
-			WHERE local_data_id IN (' . implode(', ', $data_ids) . ')'),
+			WHERE local_data_id IN (' . implode(', ', array_fill(0, cacti_sizeof($data_ids), '?')) . ')',
+			array_values($data_ids)),
 		'id', 'id'
 	);
 
