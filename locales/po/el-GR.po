@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Greek <https://translate.cacti.net/projects/cacti/thold/el/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "Ανά κατάσταση"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Αποδοχή"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Ημερομηνία"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Το σχόλιο δεν βρέθηκε"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Πρότυπο γραφήματος"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "Γενικά"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Απενεργοποιήστε όλα τα όρια"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Ο έλεγχος αυτού του πλαισίου θα απενεργοποιήσει την ειδοποίηση σε όλα τα όρια. Αυτό μπορεί να χρησιμοποιηθεί όταν είναι απαραίτητο να πραγματοποιηθεί συντήρηση στο δίκτυό σας."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Απενεργοποιήστε όλα τα όρια"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "Προτιμήσεις ειδοποιήσεων"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Απενεργοποίηση ειδοποιήσεων παλαιού τύπου"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Ο έλεγχος αυτού του πλαισίου θα απενεργοποιήσει την ειδοποίηση κληρονομιών σε όλα τα όρια. Η Ειδοποίηση Κληρονομιών ορίζεται ως κάθε συγκεκριμένη Ειδοποίηση Email που δεν σχετίζεται με μια Λίστα ειδοποιήσεων."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Απενεργοποίηση ειδοποιήσεων παλαιού τύπου"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,23 +979,19 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Εάν επιλεγεί, κατά τη δημιουργία στο Threshold Template, οι Ρυθμίσεις ειδοποιήσεων θα ανήκουν, από προεπιλογή, στο Threshold Template."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Ενεργοποίηση εκτέλεσης εντολών"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Έλεγχος αυτού του κουτιού θα επιτρέψει τη δυνατότητα εκτέλεσης εντολών σε συμβάντα παραβίασης κατώτατων ορίων και επαναφοράς."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Ενεργοποίηση ανά ειδοποίηση"
+msgid "Enable Command Execution"
+msgstr "Ενεργοποίηση εκτέλεσης εντολών"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Έλεγχος αυτού του κουτιού θα επιτρέψει τη δυνατότητα διατήρησης προσαρμοσμένων σωμάτων ηλεκτρονικού ταχυδρομείου για κατώτατα όρια."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
+msgid "Enable Per Thold Notification"
 msgstr "Ενεργοποίηση ανά ειδοποίηση"
 
 #: includes/settings.php
@@ -991,32 +999,36 @@ msgid "Checking this box will switch Thold from performing inline Notification t
 msgstr "Επιλέγοντας αυτό το πλαίσιο, το Thold θα αλλάξει από την εκτέλεση ενσωματωμένης ειδοποίησης στη χρήση είτε του δαίμονα ειδοποίησης είτε των ειδοποιήσεων που εκτελούνται εκτός ζώνης από τον δημοκριτή ειδοποιήσεων."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Λίστα ειδοποιήσεων προειδοποίησης"
+msgid "Enable Notification Queue"
+msgstr "Ενεργοποίηση ανά ειδοποίηση"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Επιλέξτε αυτό το πλαίσιο εάν θέλετε οι παραλήπτες της λίστας ειδοποιήσεων να λαμβάνουν μηνύματα ηλεκτρονικού ταχυδρομείου ειδοποίησης εκτός από τους δέκτες της λίστας ειδοποιήσεων.  Αυτή η περίπτωση ισχύει όταν οι Ειδοποιήσεις μεταβαίνουν στους Διαχειριστές και οι Ειδοποιήσεις μεταβαίνουν στη Διαχείριση."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Δαίμονας κατωφλίου"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Λίστα ειδοποιήσεων προειδοποίησης"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Ενεργοποίηση του Daemon κατωφλίου"
+msgid "Threshold Daemon"
+msgstr "Δαίμονας κατωφλίου"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Ο έλεγχος αυτού του πλαισίου θα επιτρέψει τη χρήση ενός αποκλειστικού δαίμονα Threshold. Αυτό μπορεί να χρησιμοποιηθεί για την αύξηση της απόδοσης του συστήματος ή / και για τη διανομή της παρακολούθησης Threshold σε ένα ξεχωριστό διακομιστή."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Επιβολή αποσφαλμάτωσης δαίμονα κατωφλίου"
+msgid "Enable Threshold Daemon"
+msgstr "Ενεργοποίηση του Daemon κατωφλίου"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Επιλέγοντας αυτό το πλαίσιο θα ενεργοποιηθεί ο εντοπισμός σφαλμάτων Threshold Daemon κατά τη λειτουργία από το SystemD ή μέσω της γραμμής εντολών.  Αυτή η αλλαγή είναι δυναμική και θα τεθεί σε ισχύ μόλις ξεκινήσει ο επόμενος βρόχος κατωφλίου."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Επιβολή αποσφαλμάτωσης δαίμονα κατωφλίου"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "Καταγραφή"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Καταχωρήσεις κατωφλίων καταγραφής"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Ενεργοποιήστε την καταγραφή όλων των αποτυχιών Threshold στο αρχείο καταγραφής Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Καταχωρήσεις κατωφλίων καταγραφής"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Εμφάνιση του ονόματος προέλευσης δεδομένων στο αρχείο καταγραφής αν δεν υπάρχει."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Αλλαγές κατωφλίου καταγραφής"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Ενεργοποιήστε την καταγραφή όλων των αλλαγών Threshold στο αρχείο καταγραφής Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Αλλαγές κατωφλίου καταγραφής"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "Επιλογές ηλεκτρονικού ταχυδρομείου"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Αποστολή μηνυμάτων ηλεκτρονικού ταχυδρομείου με επείγουσα προτεραιότητα"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Σας δίνει τη δυνατότητα να ορίσετε τα μηνύματα ηλεκτρονικού ταχυδρομείου με επείγουσα προτεραιότητα"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Αποστολή ειδοποιήσεων ως κειμένου"
+msgid "Send Emails with Urgent Priority"
+msgstr "Αποστολή μηνυμάτων ηλεκτρονικού ταχυδρομείου με επείγουσα προτεραιότητα"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Εάν είναι επιλεγμένο, αυτό θα προκαλέσει την αποστολή όλων των ειδοποιήσεων ως απλού κειμένου μηνύματα ηλεκτρονικού ταχυδρομείου χωρίς γράφημα. Η προεπιλογή είναι τα μηνύματα ηλεκτρονικού ταχυδρομείου HTML με το γράφημα ενσωματωμένο στο μήνυμα ηλεκτρονικού ταχυδρομείου."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Αποστολή email ξεχωριστά για κάθε διεύθυνση"
+msgid "Send Alerts as Text"
+msgstr "Αποστολή ειδοποιήσεων ως κειμένου"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Εάν επιλεγεί, όλα τα email θα αποστέλλονται ξεχωριστά για κάθε διεύθυνση."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Αποστολή email ξεχωριστά για κάθε διεύθυνση"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "Επιλογές ειδοποίησης συσκευής"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Ενεργοποίηση ανά ειδοποίηση"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Ενεργοποίηση ειδοποίησης υποδοχής Dead / Recovering"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Ενεργοποίηση ανά ειδοποίηση"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Αυτή είναι η διεύθυνση ηλεκτρονικού ταχυδρομείου στην οποία θα αποστέλλονται οι Ειδοποιήσεις Νεκτής Συσκευής, αν έχει επιλεγεί η Παγκόσμια Λίστα ειδοποιήσεων."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Σφάλμα συσκευής: <DESCRIPTION> ( <HOSTNAME> ) είναι κάτω"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Κάτω θέμα συσκευής"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Αυτό είναι το θέμα του Email που θα χρησιμοποιείται για μηνύματα ανενεργής συσκευής. Υπάρχουν αρκετές κοινές ετικέτες αντικατάστασης που μπορούν να χρησιμοποιηθούν, όπως:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (διάρκεια τελευταίας ενεργής κατάστασης σε περίπτωση μηνύματος διακοπής) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Σφάλμα συσκευής: <DESCRIPTION> ( <HOSTNAME> ) είναι κάτω"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Μήνυμα συσκευής κάτω"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Σφάλμα συστήματος : <DESCRIPTION> (<HOSTNAME>) είναι <DOWN/UP><br><br>Ιστότοπος: <SITE><br>Τοποθεσία: <LOCATION><br>Αιτία: <MESSAGE><br>Μέση απόκριση συστήματος: <AVG_TIME> ms<br>Διαθεσιμότητα συστήματος: <AVAILABILITY><br>Συνολικοί έλεγχοι από την εκκαθάριση: <TOT_POLL><br>Συνολικοί αποτυχημένοι έλεγχοι: <FAIL_POLL><br>Τελευταία ημερομηνία ελέγχου DOWN : <LAST_FAIL><br>Η συσκευή ήταν προηγουμένως UP για: <DOWNTIME><br>ΣΗΜΕΙΩΣΕΙΣ: <NOTES><br>ΣΗΜΕΙΩΣΕΙΣ συσκευής: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Αυτό είναι το μήνυμα που θα εμφανίζεται ως κυρίως σώμα όλων των μηνυμάτων Ενεργής / Ανενεργής συσκευής (μέγιστο 1024 χαρακτήρες). Η HTML επιτρέπεται, αλλά θα αφαιρεθεί για Email μόνο κειμένου. Υπάρχουν αρκετές κοινές ετικέτες αντικατάστασης που μπορούν να χρησιμοποιηθούν, όπως:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (διάρκεια τελευταίας ενεργής κατάστασης σε περίπτωση μηνύματος διακοπής) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Σφάλμα συστήματος : <DESCRIPTION> (<HOSTNAME>) είναι <DOWN/UP><br><br>Ιστότοπος: <SITE><br>Τοποθεσία: <LOCATION><br>Αιτία: <MESSAGE><br>Μέση απόκριση συστήματος: <AVG_TIME> ms<br>Διαθεσιμότητα συστήματος: <AVAILABILITY><br>Συνολικοί έλεγχοι από την εκκαθάριση: <TOT_POLL><br>Συνολικοί αποτυχημένοι έλεγχοι: <FAIL_POLL><br>Τελευταία ημερομηνία ελέγχου DOWN : <LAST_FAIL><br>Η συσκευή ήταν προηγουμένως UP για: <DOWNTIME><br>ΣΗΜΕΙΩΣΕΙΣ: <NOTES><br>ΣΗΜΕΙΩΣΕΙΣ συσκευής: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Σημείωση συσκευής: <DESCRIPTION> ( <HOSTNAME> ) επέστρεψε από την κατάσταση ΚΑΤΩ"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Αυτό είναι το θέμα του Email που θα χρησιμοποιείται για μηνύματα ανάκαμψης συσκευής. Υπάρχουν αρκετές κοινές ετικέτες αντικατάστασης που μπορούν να χρησιμοποιηθούν, όπως:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Σημείωση συσκευής: <DESCRIPTION> ( <HOSTNAME> ) επέστρεψε από την κατάσταση ΚΑΤΩ"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Κατάσταση συστήματος <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Εγκατάσταση: <SITE><br>Τοποθεσία: <LOCATION><br>Τρέχουσα απόκριση ping: <CUR_TIME> ms<br>Μέση απόκριση συστήματος: <AVG_TIME> ms<br>Διαθεσιμότητα συστήματος: <AVAILABILITY><br>Συνολικοί έλεγχοι από την εκκαθάριση: <TOT_POLL><br>Συνολικοί αποτυχημένοι έλεγχοι: <FAIL_POLL><br>Τελευταία ημερομηνία ελέγχου σε κατάσταση UP: <LAST_FAIL><br>Η συσκευή ήταν προηγουμένως εκτός λειτουργίας για: <DOWNTIME><br><br>Πληροφορίες SNMP:<br>Όνομα - <SNMP_HOSTNAME><br>Τοποθεσία - <SNMP_LOCATION><br>Χρόνος λειτουργίας - <UPTIMETEXT> (<UPTIME> ms)<br>Σύστημα - <SNMP_SYSTEM><br><br>ΣΗΜΕΙΩΣΗ: <NOTES><br>Σημειώσεις συσκευής: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "Ανάκτηση μηνύματος συσκευής"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Αυτό είναι το μήνυμα που θα εμφανίζεται ως το κυρίως κείμενο όλων των μηνυμάτων συσκευών UP / Down (μέγιστο 1024 χαρακτήρες). Η HTML επιτρέπεται, αλλά θα αφαιρείται για email μόνο με κείμενο. Υπάρχουν διάφορες κοινές ετικέτες αντικατάστασης που μπορούν να συμπεριληφθούν:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Κατάσταση συστήματος <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Εγκατάσταση: <SITE><br>Τοποθεσία: <LOCATION><br>Τρέχουσα απόκριση ping: <CUR_TIME> ms<br>Μέση απόκριση συστήματος: <AVG_TIME> ms<br>Διαθεσιμότητα συστήματος: <AVAILABILITY><br>Συνολικοί έλεγχοι από την εκκαθάριση: <TOT_POLL><br>Συνολικοί αποτυχημένοι έλεγχοι: <FAIL_POLL><br>Τελευταία ημερομηνία ελέγχου σε κατάσταση UP: <LAST_FAIL><br>Η συσκευή ήταν προηγουμένως εκτός λειτουργίας για: <DOWNTIME><br><br>Πληροφορίες SNMP:<br>Όνομα - <SNMP_HOSTNAME><br>Τοποθεσία - <SNMP_LOCATION><br>Χρόνος λειτουργίας - <UPTIMETEXT> (<UPTIME> ms)<br>Σύστημα - <SNMP_SYSTEM><br><br>ΣΗΜΕΙΩΣΗ: <NOTES><br>Σημειώσεις συσκευής: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Προεπιλογή μηνύματος ειδοποίησης / προειδοποίησης"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Μήνυμα ειδοποίησης κατωφλίου"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Έχει εκδοθεί μια ειδοποίηση που απαιτεί την προσοχή σας. <br><br> <strong>Συσκευή</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Μήνυμα</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Αυτό είναι το μήνυμα που θα εμφανίζεται στο επάνω μέρος όλων των ειδοποιήσεων κατωφλίου (255 Char MAX). Η HTML επιτρέπεται, αλλά θα καταργηθεί μόνο για μηνύματα ηλεκτρονικού ταχυδρομείου κειμένου. Υπάρχουν αρκετοί περιγραφείς που μπορούν να χρησιμοποιηθούν. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Έχει εκδοθεί μια ειδοποίηση που απαιτεί την προσοχή σας. <br><br> <strong>Συσκευή</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Μήνυμα</strong> : <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Μήνυμα προειδοποίησης κατωφλίου"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Αυτό είναι το μήνυμα που θα εμφανιστεί στο επάνω μέρος όλων των προειδοποιήσεων Threshold (255 Char MAX). Η HTML επιτρέπεται, αλλά θα καταργηθεί μόνο για μηνύματα ηλεκτρονικού ταχυδρομείου κειμένου. Υπάρχουν αρκετοί περιγραφείς που μπορούν να χρησιμοποιηθούν. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062"
+msgid "Threshold Alert Message"
+msgstr "Μήνυμα ειδοποίησης κατωφλίου"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Έχει εκδοθεί προειδοποίηση που απαιτεί την προσοχή σας. <br><br> <strong>Συσκευή</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Μήνυμα</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Μήνυμα ειδοποίησης κατωφλίου"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Αυτό είναι το μήνυμα που θα εμφανιστεί στο επάνω μέρος όλων των προειδοποιήσεων Threshold (255 Char MAX). Η HTML επιτρέπεται, αλλά θα καταργηθεί μόνο για μηνύματα ηλεκτρονικού ταχυδρομείου κειμένου. Υπάρχουν αρκετοί περιγραφείς που μπορούν να χρησιμοποιηθούν. <br> &#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Μήνυμα προειδοποίησης κατωφλίου"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Ένα κατώφλι επανήλθε σε κανονική κατάσταση. <br><br><strong>Συσκευή</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Μήνυμα</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Αυτό είναι το μήνυμα που θα εμφανίζεται στο επάνω μέρος όλων των ειδοποιήσεων επαναφοράς κατωφλίου (μέγιστο 1024 χαρακτήρες). Η HTML επιτρέπεται, αλλά θα αφαιρείται για email μόνο με κείμενο. Υπάρχουν διάφορες κοινές ετικέτες αντικατάστασης που μπορούν να συμπεριληφθούν:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Ένα κατώφλι επανήλθε σε κανονική κατάσταση. <br><br><strong>Συσκευή</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Μήνυμα</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Μήνυμα ειδοποίησης κατωφλίου"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "Το πρότυπο δεδομένων υποδείγματος κατω
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Πρότυπο κατώτατου ορίου προέλευσης δεδομένων δεν βρέθηκε!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3265,18 +3282,6 @@ msgstr "Αναστολή ειδοποιήσεων έως ότου εκκαθαρ
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Συνέχιση ειδοποιήσεων για αυτό το παραβιασμένο κατώφλι"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Αποδοχή"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Ημερομηνία"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Το σχόλιο δεν βρέθηκε"
 
 #: thold_graph.php
 msgid "Ack History"
