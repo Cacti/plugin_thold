@@ -382,6 +382,7 @@ describe('Feature: the graphs created by the wizard are saved with the threshold
 		// Given two rows of data query 4 chosen for graph template 10 on device 2, with a custom graph title
 		$_POST                   = ['g_4_10_title' => 'Uplink'];
 		CactiStubs::$requestVars = ['selected_graphs_array' => serialize(['sg' => [4 => [10 => ['aaa' => true, 'bbb' => true]]]])];
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_snmp_query', 1);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM snmp_query_graph', 77);
 		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
 
@@ -405,5 +406,87 @@ describe('Feature: the graphs created by the wizard are saved with the threshold
 			->and(array_column(CactiStubs::callsTo('push_out_host'), 'sql'))->toBe(['2', '2'])
 			->and(array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0))->toBe(['Created graph: Traffic - eth0', 'Created graph: Traffic - eth0'])
 			->and($result['local_graph_id'])->toBe(31);
+	});
+});
+
+describe('Feature: the wizard only creates graphs the user may create on the device', function () {
+	test('a graph template of the device template is created on the device', function () {
+		// Given graph template 5 chosen for device 2, whose device template offers it
+		$_POST                   = [];
+		CactiStubs::$requestVars = ['selected_graphs_array' => serialize(['cg' => [5 => [5 => true]]])];
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT host_template_id', 7);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_template_graph', 1);
+		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
+
+		// When the new graphs are saved
+		$result = thold_new_graphs_save(2);
+
+		// Then the association was checked against the device and its template, and the graph is created
+		$check = array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'), function ($call) {
+			return strpos($call['sql'], 'host_template_graph') !== false;
+		}));
+
+		expect($check[0]['params'])->toBe([2, 5, 7, 5])
+			->and(CactiStubs::callsTo('create_complete_graph_from_template'))->toHaveCount(1)
+			->and($result['local_graph_id'])->toBe(31);
+	});
+
+	test('a selection the user may not create on the device creates nothing', function ($selection, $refuse) {
+		// Given a selection for device 2 that fails one of the checks
+		$_POST                   = [];
+		CactiStubs::$requestVars = ['selected_graphs_array' => serialize($selection)];
+		// The refusal is programmed first so that it wins over the associations below
+		$refuse();
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_template_graph', 1);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_snmp_query', 1);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM snmp_query_graph', 1);
+		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
+
+		// When the new graphs are saved
+		$result = thold_new_graphs_save(2);
+
+		// Then nothing is created and the user is told
+		expect($result)->toBeFalse()
+			->and(CactiStubs::callsTo('create_complete_graph_from_template'))->toBe([])
+			->and(CactiStubs::callsTo('push_out_host'))->toBe([])
+			->and(array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0))->toBe(['Permission Denied']);
+	})->with([
+		'a device the user may not manage' => [['cg' => [5 => [5 => true]]], function () {
+			CactiStubs::willAlwaysReturn('is_device_allowed', false);
+		}],
+		'a user without the New Graphs realm' => [['cg' => [5 => [5 => true]]], function () {
+			CactiStubs::willReturnFor('api_user_realm_auth', 'graphs_new.php', false);
+		}],
+		'a graph template not on the device' => [['cg' => [5 => [5 => true]]], function () {
+			CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_graph', 0);
+		}],
+		'a data query not on the device' => [['sg' => [4 => [10 => ['aaa' => true]]]], function () {
+			CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_snmp_query', 0);
+		}],
+		'a graph row of another data query' => [['sg' => [4 => [10 => ['aaa' => true]]]], function () {
+			CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM snmp_query_graph', 0);
+		}],
+	]);
+
+	test('a graph and threshold are not created for a device the user may not manage', function () {
+		// Given the one-step form for a device the user may not manage
+		CactiStubs::$requestVars = [
+			'save_component_new_graphs' => '1',
+			'host_id'                   => '2',
+			'thold_template_id'         => '3',
+			'selected_graphs_array'     => serialize(['cg' => [5 => [5 => true]]]),
+		];
+		CactiStubs::willAlwaysReturn('is_device_allowed', false);
+
+		// When it is saved
+		$return_url = null;
+		$result     = save_thold($return_url);
+
+		// Then it is refused before anything is read or created
+		expect($result)->toBeFalse()
+			->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([])
+			->and(CactiStubs::callsTo('create_complete_graph_from_template'))->toBe([])
+			->and(CactiStubs::callsTo('sql_save'))->toBe([])
+			->and(array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0))->toBe(['Permission Denied']);
 	});
 });

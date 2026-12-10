@@ -177,6 +177,13 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 
 		$device_id = get_filter_request_var('host_id');
 
+		if (!thold_device_allowed($device_id)) {
+			$banner = __('Permission Denied', 'thold');
+			thold_raise_message($banner, MESSAGE_LEVEL_ERROR);
+
+			return false;
+		}
+
 		if (isset_request_var('thold_template_id')) {
 			$template = db_fetch_row_prepared('SELECT *
 				FROM thold_template
