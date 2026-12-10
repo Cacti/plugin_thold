@@ -157,4 +157,32 @@ final class SetupCspHooksTest extends TestCase {
 
 		$this->assertSame([], $found);
 	}
+
+	/**
+	 * Cacti 1.3 no longer binds the cactiReturnTo class, so the plugin's Cancel
+	 * buttons use their own class and bind it from a nonced script.
+	 *
+	 * @return void
+	 */
+	public function test_cancel_buttons_use_the_plugin_bound_return_class(): void {
+		$root  = dirname(__DIR__, 2);
+		$found = [];
+
+		foreach (['thold.php', 'thold_templates.php', 'notify_queue.php', 'notify_lists.php'] as $file) {
+			$source = (string) file_get_contents($root . '/' . $file);
+
+			if (preg_match("/class='[^']*\\bcactiReturnTo\\b/", $source)) {
+				$found[] = $file;
+			}
+
+			$this->assertSame(substr_count($source, 'tholdReturnTo'), substr_count($source, 'thold_return_to_script()'), $file);
+		}
+
+		$this->assertSame([], $found);
+
+		$script = thold_return_to_script();
+
+		$this->assertStringContainsString("$('.tholdReturnTo').off('click').on('click'", $script);
+		$this->assertStringContainsString('cactiReturnTo(', $script);
+	}
 }

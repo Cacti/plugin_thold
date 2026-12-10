@@ -751,7 +751,8 @@ function form_actions(): void {
 					</td>
 				</tr>";
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Delete Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Delete Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // duplicate
 				print "<tr>
 					<td class='textArea'>
@@ -763,7 +764,8 @@ function form_actions(): void {
 				print '</p></td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Duplicate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Duplicate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
 		}
 
@@ -828,7 +830,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // disassociate
 				print "<tr>
 					<td class='textArea'>
@@ -843,7 +846,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
 		}
 
@@ -909,7 +913,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // disassociate
 				print "<tr>
 					<td class='textArea'>
@@ -924,7 +929,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
 		}
 
@@ -993,7 +999,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __esc('Continue', 'thold') . "' title='" . __esc('Associate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			} elseif (get_request_var('drp_action') == '2') { // disassociate
 				print "<tr>
 					<td class='textArea'>
@@ -1012,7 +1019,8 @@ function form_actions(): void {
 					</td>
 				</tr>';
 
-				$save_html = "<input class='cactiReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html = "<input class='tholdReturnTo' type='button' value='" . __esc('Cancel', 'thold') . "'>&nbsp;<input type='submit' value='" . __('Continue', 'thold') . "' title='" . __esc('Disassociate Notification List(s)', 'thold') . "'>";
+				$save_html .= thold_return_to_script();
 			}
 		}
 

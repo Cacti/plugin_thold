@@ -521,7 +521,8 @@ function do_actions(): never {
 			$returnTo = $config['url_path'] . 'plugins/thold/thold.php';
 		}
 
-		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel', 'thold') . "' data-url='$returnTo'>";
+		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget tholdReturnTo' value='" . __esc('Cancel', 'thold') . "' data-url='$returnTo'>";
+		$save_html .= thold_return_to_script();
 
 		if (!empty($button)) {
 			$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";

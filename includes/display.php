@@ -41,6 +41,27 @@ function plugin_thold_csp_nonce(): string {
 
 	return '';
 }
+
+/**
+ * thold_return_to_script - returns the nonce-bearing script that binds the plugin's
+ * `tholdReturnTo` Cancel buttons to cactiReturnTo(). Cacti 1.2.x binds its own
+ * `cactiReturnTo` class, but Cacti 1.3 does not, so the plugin binds its own class
+ * to work on both.
+ *
+ * @return string The script element to print after the Cancel button.
+ */
+function thold_return_to_script(): string {
+	return '<script type="text/javascript" ' . plugin_thold_csp_nonce() . ">
+	$(function() {
+		$('.tholdReturnTo').off('click').on('click', function() {
+			var url = $(this).data('url');
+
+			cactiReturnTo(url ? String(url) : undefined);
+		});
+	});
+	</script>";
+}
+
 /**
  * sanitize_thold_sort_string - cleans up a search string submitted by the user to be passed
  * to the database. NOTE: some of the code for this function came from the phpBB project.
