@@ -69,4 +69,18 @@ final class DaemonReconnectTest extends TestCase {
 
 		$this->assertMatchesRegularExpression('/db_connect_real\(\$database_hostname, \$database_username, \$database_password, \$database_default, \$database_type, \$database_port, \$database_retries, \$database_ssl, \$database_ssl_key, \$database_ssl_cert, \$database_ssl_ca\)/', $source);
 	}
+
+	/**
+	 * The daemon now treats every worker without a recent heartbeat as hung,
+	 * so a worker draining a backlog reports in after each batch, not only
+	 * when its queue is empty.
+	 *
+	 * @return void
+	 */
+	public function testTheWorkerHeartbeatsAfterEveryBatch(): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
+
+		$this->assertSame(1, preg_match('/while \(cacti_sizeof\(\$ids = thold_daemon_queue_batch_ids\(.*?\n\t\t\}\n/s', $source, $batch_loop));
+		$this->assertStringContainsString("heartbeat_process('thold', 'child', \$thread);", $batch_loop[0]);
+	}
 }

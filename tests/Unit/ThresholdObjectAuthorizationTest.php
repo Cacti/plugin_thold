@@ -618,14 +618,27 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	 *
 	 * @return void
 	 */
-	private function addFromTemplateForGraph($local_graph_id) {
+	private function addFromTemplateForGraph($local_graph_id, $method = 'POST') {
 		CactiStubs::$requestVars = ['host_id' => '1', 'local_graph_id' => (string) $local_graph_id, 'thold_template_id' => '3'];
+
+		$saved_method               = $_SERVER['REQUEST_METHOD'] ?? null;
+		$_SERVER['REQUEST_METHOD'] = $method;
 
 		// The action ends with a redirect; keep its header call out of the
 		// test output.
 		ob_start();
-		thold_add_graphs_action_execute();
-		ob_end_clean();
+
+		try {
+			thold_add_graphs_action_execute();
+		} finally {
+			ob_end_clean();
+
+			if ($saved_method === null) {
+				unset($_SERVER['REQUEST_METHOD']);
+			} else {
+				$_SERVER['REQUEST_METHOD'] = $saved_method;
+			}
+		}
 	}
 
 	/**
@@ -660,6 +673,34 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 
 		$this->assertNotSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
 		$this->assertNotContains('Permission Denied', array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0));
+	}
+
+	/**
+	 * Creating thresholds from a template changes state, so a GET does nothing,
+	 * even for a graph the user may view.
+	 *
+	 * @return void
+	 */
+	public function testSingleGraphTemplateAddDoesNothingOnGet(): void {
+		CactiStubs::$allowedGraphs = [2];
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $this->thresholdTemplate());
+
+		$this->addFromTemplateForGraph(2, 'GET');
+
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	}
+
+	/**
+	 * The wizard's graph selection must name graph templates and data queries
+	 * by positive numeric id; anything else is refused before a query runs.
+	 *
+	 * @return void
+	 */
+	public function testNewGraphsSelectionRefusesNonNumericIds(): void {
+		$this->assertFalse(thold_new_graphs_selection_allowed(1, ['cg' => ['1 OR 1=1' => [1 => true]]]));
+		$this->assertFalse(thold_new_graphs_selection_allowed(1, ['sg' => [0 => [1 => true]]]));
+		$this->assertSame([], array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'), fn ($call) => strpos($call['sql'], 'host_graph') !== false));
 	}
 
 	/**
@@ -964,7 +1005,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		$this->assertSame(1, preg_match('/\n\tforeach \(\$_POST as \$var => \$val\) \{\n(.*?)\n\t\}\n/s', substr($source, $start), $loop));
 
 		if (!function_exists('input_validate_input_number')) {
-			eval('function input_validate_input_number($value) { return $value; }');
+			self::requireExtractedCode('function input_validate_input_number($value) { return $value; }');
 		}
 
 		CactiStubs::$allowedGraphs = [2];
@@ -984,9 +1025,10 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 
 		$tholds      = [];
 		$tholds_list = [];
+		$collect     = self::requireExtractedCode('return function (array &$tholds, array &$tholds_list): void {' . $loop[0] . '};');
 
 		try {
-			eval($loop[0]);
+			$collect($tholds, $tholds_list);
 		} finally {
 			$_POST = $saved_post;
 		}

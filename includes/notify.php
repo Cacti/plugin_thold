@@ -1023,9 +1023,11 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
  */
 function thold_html_notification_body(string $text, array $thold, array $h, mixed $currentval, int|string $local_graph_id, string $data_source_name): string {
 	if ($thold['notes'] != '') {
-		// Escape the literal note text but keep its <TAG> placeholders, so <URL> still
-		// becomes a link and <GRAPH> is still found by thold_mail().
-		$parts   = preg_split('/(<[A-Z0-9_\/]+>)/', (string) $thold['notes'], -1, PREG_SPLIT_DELIM_CAPTURE);
+		// Escape the literal note text but keep the notification tags, so <URL> still
+		// becomes a link and <GRAPH> is still found by thold_mail(). Any other markup,
+		// including uppercase HTML such as <SCRIPT>, is escaped.
+		$tokens  = ['CURRENTVALUE', 'DATE', 'DATE_RFC822', 'DESCRIPTION', 'DEVICENOTE', 'DNOTES', 'DSNAME', 'DURATION', 'EXTERNALID', 'GRAPH', 'GRAPHID', 'HI', 'HOSTNAME', 'LOCATION', 'LOW', 'SITE', 'SUBJECT', 'THOLD_ID', 'THOLDTYPE', 'THRESHOLDNAME', 'TIME', 'TRIGGER', 'URL'];
+		$parts   = preg_split('/(<(?:' . implode('|', $tokens) . ')>)/', (string) $thold['notes'], -1, PREG_SPLIT_DELIM_CAPTURE);
 		$escaped = '';
 
 		foreach ($parts as $index => $part) {

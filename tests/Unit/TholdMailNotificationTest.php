@@ -260,6 +260,23 @@ final class TholdMailNotificationTest extends TestCase {
 	}
 
 	/**
+	 * Only the notification tags survive in the notes; uppercase HTML that
+	 * merely looks like a tag is escaped.
+	 *
+	 * @return void
+	 */
+	public function testUppercaseHtmlInTheNotesIsEscaped(): void {
+		CactiStubs::$configOptions['thold_alert_text'] = '<p><NOTES></p>';
+
+		$thold  = $this->threshold(['notes' => '<SCRIPT>alert(1)</SCRIPT> <B>forged</B> <HOSTNAME>']);
+		$device = $this->device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
+
+		$this->assertSame('<p>&lt;SCRIPT&gt;alert(1)&lt;/SCRIPT&gt; &lt;B&gt;forged&lt;/B&gt; 10.0.0.1</p>', $body);
+	}
+
+	/**
 	 * The subject is a plain-text header, but <SUBJECT> puts it in the HTML
 	 * body; the text alternative reads as typed.
 	 *

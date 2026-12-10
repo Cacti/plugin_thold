@@ -45,6 +45,13 @@ function thold_add_graphs_action_execute(): void {
 	$local_graph_id    = get_filter_request_var('local_graph_id');
 	$thold_template_id = get_filter_request_var('thold_template_id');
 
+	// Creating thresholds changes state, so it must arrive by POST with Cacti's CSRF token.
+	if (!thold_request_is_post()) {
+		thold_add_graphs_action_return();
+
+		return;
+	}
+
 	if (!is_thold_allowed_graph($local_graph_id)) {
 		thold_raise_message(__('Permission Denied', 'thold'), MESSAGE_LEVEL_ERROR);
 		thold_add_graphs_action_return();

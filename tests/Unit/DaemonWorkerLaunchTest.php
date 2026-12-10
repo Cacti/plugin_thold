@@ -52,7 +52,7 @@ final class DaemonWorkerLaunchTest extends TestCase {
 			self::fail('thold_daemon.php no longer defines thold_launch_worker()');
 		}
 
-		eval($matches[0]);
+		self::requireExtractedCode($matches[0]);
 	}
 
 	/**

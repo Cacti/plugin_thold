@@ -260,6 +260,10 @@ while (true) {
 				thold_cacti_log('WARNING: Failed to remove processed rows from the Threshold Daemon queue.', $thread);
 			}
 
+			// The parent treats a worker without a recent heartbeat as hung, so a
+			// worker draining a long backlog reports in after every batch.
+			heartbeat_process('thold', 'child', $thread);
+
 			unset($tholds, $rrd_reindexed, $rrd_time_reindexed);
 		}
 
