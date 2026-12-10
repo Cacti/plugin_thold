@@ -65,9 +65,40 @@ it('hands a non-array payload back unchanged', function (string $callback, mixed
 	expect(CactiStubs::callsTo('db_fetch_assoc'))->toBeEmpty();
 	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBeEmpty();
 })->with(function () {
-	foreach (['thold_data_sources_table', 'thold_rrd_graph_graph_options', 'thold_api_device_save', 'thold_user_admin_setup_sql_save', 'thold_data_source_remove'] as $callback) {
+	foreach (['thold_data_sources_table', 'thold_rrd_graph_graph_options', 'thold_api_device_save', 'thold_user_admin_setup_sql_save', 'thold_data_source_remove', 'thold_device_template_change', 'thold_create_graph_thold'] as $callback) {
 		foreach (['null' => null, 'false' => false, 'string' => 'x', 'int' => 7] as $kind => $input) {
 			yield "$callback given $kind" => [$callback, $input];
 		}
 	}
+});
+
+it('looks nothing up when no data sources were removed', function () {
+	expect(thold_data_source_remove([]))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_assoc'))->toBeEmpty();
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBeEmpty();
+});
+
+it('binds the removed data source ids instead of splicing them into the query', function () {
+	expect(thold_data_source_remove(['a' => 5, 'b' => 6]))->toBe(['a' => 5, 'b' => 6]);
+
+	$calls = CactiStubs::callsTo('db_fetch_assoc_prepared');
+
+	expect($calls)->toHaveCount(1);
+	expect(preg_replace('/\s+/', ' ', $calls[0]['sql']))->toContain('WHERE local_data_id IN (?, ?)');
+	expect($calls[0]['params'])->toBe([5, 6]);
+});
+
+it('ignores a device template change payload without a device or template', function (array $input) {
+	expect(thold_device_template_change($input))->toBe($input);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBeEmpty();
+})->with([
+	'no device'   => [['device_template_id' => 3]],
+	'no template' => [['device_id' => 4]],
+]);
+
+it('does not look up a graph for a create graph payload without an id', function () {
+	CactiStubs::$configOptions['thold_autocreate'] = 'on';
+
+	expect(thold_create_graph_thold([]))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBeEmpty();
 });

@@ -514,7 +514,9 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 			FROM data_template_rrd
 			WHERE id = ?',
 			[$data_template_rrd_id]);
-	} elseif (!empty($local_graph_id) && empty($graph_template_id)) {
+	}
+
+	if (!empty($local_graph_id) && empty($graph_template_id)) {
 		$graph_template_id = db_fetch_cell_prepared('SELECT graph_template_id
 			FROM graph_local
 			WHERE id = ?',

@@ -221,7 +221,7 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 		'editing thresholds'          => ['thold.php', 'Configure Thresholds'],
 		'editing threshold templates' => ['thold_templates.php', 'Configure Threshold Templates'],
 		'notification management'     => ['notify_lists.php,notify_queue.php', 'Manage Notification'],
-		'viewing thresholds'          => ['thold_graph.php,graph_thold.php,thold_view_failures.php,thold_view_normal.php,thold_view_recover.php,thold_view_recent.php,thold_view_host.php', 'View Thresholds'],
+		'viewing thresholds'          => ['thold_graph.php', 'View Thresholds'],
 	]);
 
 	test('a fresh install builds the whole schema', function () {

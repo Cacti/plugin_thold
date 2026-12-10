@@ -404,7 +404,7 @@ function tholds(): void {
 	// ================= input validation =================
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = intval(read_config_option('num_rows_table'));
 	} else {
 		$rows = intval(get_request_var('rows'));
@@ -414,7 +414,7 @@ function tholds(): void {
 	form_thold_filter();
 	html_end_box();
 
-	$sql_limit   = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	$sql_limit   = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	if (get_request_var('sort_column') == 'severity') {
 		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
@@ -780,7 +780,7 @@ function tholds(): void {
 					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
 
 					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
-					form_selectable_cell($timearray[$thold_data['bl_ref_time_range'] / $thold_data['rrd_step']], $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
 
 					break;
 				case 2:
@@ -985,7 +985,7 @@ function hosts(): void {
 	// ================= input validation =================
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -1050,7 +1050,7 @@ function hosts(): void {
 
 	$sql_where .= ($sql_where != '' ? ')' : '');
 
-	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	$sql_limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	// Keep in sync with the sortable columns of $display_text below.
 	$sql_order = thold_get_order_by(['description', 'id', 'graphs', 'data_sources', 'status', 'instate', 'snmp_sysUpTimeInstance', 'hostname', 'cur_time', 'avg_time', 'availability'], 'description');
@@ -1542,7 +1542,7 @@ function thold_show_log(): void {
 	thold_validate_log_vars();
 
 	// if the number of rows is -1, set it to the default
-	if (get_request_var('rows') == -1) {
+	if (get_request_var('rows') <= 0) {
 		$rows = read_config_option('num_rows_table');
 	} else {
 		$rows = get_request_var('rows');
@@ -1609,7 +1609,7 @@ function thold_show_log(): void {
 		$sql_where .= ($sql_where == '' ? '' : ' AND') . ' tl.description ' . thold_rlike_clause(get_request_var('rfilter'));
 	}
 
-	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
+	$sql_limit = ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
 
 	// Keep in sync with the sortable columns of $display_text below.
 	$sql_order = thold_get_order_by(['hdescription', 'time', 'type', 'status', 'description', 'threshold_value', 'current'], 'time', 'DESC');

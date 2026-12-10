@@ -131,4 +131,46 @@ final class IntervalLabelsAndNumberFormatTest extends TestCase {
 		$this->assertSame('900.00 bps', thold_format_number(900, 2, 1024, true, false, 'bps'));
 		$this->assertSame('1.50 K bps', thold_format_number(1536, 2, 1024, true, true, 'bps'));
 	}
+
+	/**
+	 * A baseline reference range is labelled in steps of its data source (#978).
+	 *
+	 * @return void
+	 */
+	public function testABaselineRangeIsLabelledInStepsOfItsDataSource(): void {
+		$timearray = $this->labels(300)['timearray'];
+
+		$this->assertSame('40 Minutes', thold_baseline_range_label($timearray, 2400, 300));
+		$this->assertSame('40 Minutes', thold_baseline_range_label($timearray, '2400', '300'));
+	}
+
+	/**
+	 * A data source without a usable step, or a range with no label, shows a
+	 * dash instead of dividing by zero or reading a missing key (#978).
+	 *
+	 * @return void
+	 */
+	public function testABaselineRangeWithoutAStepOrLabelIsADash(): void {
+		$timearray = $this->labels(300)['timearray'];
+
+		$this->assertSame('-', thold_baseline_range_label($timearray, 2400, 0));
+		$this->assertSame('-', thold_baseline_range_label($timearray, 2400, null));
+		$this->assertSame('-', thold_baseline_range_label($timearray, 2400, ''));
+		$this->assertSame('-', thold_baseline_range_label($timearray, 300 * 99999, 300));
+	}
+
+	/**
+	 * The baseline reference types fall back to a five minute poller when the
+	 * poller interval is not set, rather than dividing by zero (#978).
+	 *
+	 * @return void
+	 */
+	public function testReferenceTypesSurviveAMissingPollerInterval(): void {
+		CactiStubs::reset();
+		CactiStubs::willReturn('db_fetch_assoc', [['frequency' => 2400]]);
+
+		unset($GLOBALS['step']);
+
+		$this->assertSame([2400 => '8 Pollings'], get_reference_types());
+	}
 }

@@ -730,7 +730,7 @@ describe('Feature: thresholds are deleted', function () {
 
 	test('removing data sources removes their thresholds and returns the ids unchanged', function () {
 		// Given thresholds 5 and 6 watch the data sources being removed
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [['id' => 5], ['id' => 6]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'WHERE local_data_id IN', [['id' => 5], ['id' => 6]]);
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_data', ['data_template_id' => 3, 'data_source_name' => 'traffic_in']);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT name', 'Interface Traffic');
 		$returned = null;
@@ -741,10 +741,11 @@ describe('Feature: thresholds are deleted', function () {
 		});
 
 		// Then the thresholds are looked up by data source, logged and deleted
-		$lookup = CactiStubs::callsTo('db_fetch_assoc')[0]['sql'];
+		$lookup = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
 		expect($returned)->toBe([4, 9])
-			->and($lookup)->toContain('local_data_id IN (4, 9)')
+			->and($lookup['sql'])->toContain('local_data_id IN (?, ?)')
+			->and($lookup['params'])->toBe([4, 9])
 			->and($lines[0])->toBe('Threshold Deleted by User[poller] TH[5] DataTemplate[Interface Traffic] DataSource[traffic_in] Note[Deleted due to Data Source removal]')
 			->and(array_column(bdd_editing_writes('DELETE FROM thold_data'), 'params'))->toBe([[5], [6]]);
 	});

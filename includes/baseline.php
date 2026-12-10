@@ -45,7 +45,11 @@ function get_reference_types(int|string $local_data_id = 0): array {
 
 	include($config['base_path'] . '/plugins/thold/includes/arrays.php');
 
-	$poller_interval = read_config_option('poller_interval');
+	$poller_interval = intval(read_config_option('poller_interval'));
+
+	if ($poller_interval <= 0) {
+		$poller_interval = 300;
+	}
 
 	$rra_steps = db_fetch_assoc('SELECT DISTINCT dsp.step * dspr.steps AS frequency
 		FROM data_source_profiles AS dsp

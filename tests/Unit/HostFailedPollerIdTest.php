@@ -122,4 +122,58 @@ final class HostFailedPollerIdTest extends TestCase {
 	public function testTheMainPollerRecordsOne(): void {
 		$this->assertStringContainsString('VALUES (1, 77)', $this->rebuildOn(1));
 	}
+
+	/**
+	 * Run one host-status pass with a failed-host record for device 77 whose
+	 * device lookup returns $host, then report whether the record was deleted.
+	 *
+	 * @param mixed $host
+	 *
+	 * @return bool
+	 */
+	private function failedRecordDeletedWhenLookupReturns($host) {
+		$GLOBALS['config']['poller_id'] = 1;
+
+		CactiStubs::$configOptions['alert_deadnotify'] = 'on';
+
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM plugin_thold_host_failed', [['host_id' => 77]]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM host', $host);
+
+		set_error_handler(static fn (): bool => true);
+		ob_start();
+
+		try {
+			thold_update_host_status();
+		} finally {
+			ob_end_clean();
+			restore_error_handler();
+		}
+
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			if (strpos($call['sql'], 'FROM plugin_thold_host_failed') !== false && $call['params'] === [77]) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * A failed device lookup keeps the record for a later poll instead of
+	 * throwing on the false result (#975).
+	 *
+	 * @return void
+	 */
+	public function testAFailedDeviceLookupKeepsTheRecord(): void {
+		$this->assertFalse($this->failedRecordDeletedWhenLookupReturns(false));
+	}
+
+	/**
+	 * A device that no longer exists has its record removed.
+	 *
+	 * @return void
+	 */
+	public function testAMissingDeviceHasItsRecordRemoved(): void {
+		$this->assertTrue($this->failedRecordDeletedWhenLookupReturns([]));
+	}
 }
