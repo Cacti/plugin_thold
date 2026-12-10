@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/thold/he_IL/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "לפי סטטוס"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "הודעת אישור"
+
+#: includes/display.php
+msgid "Date"
+msgstr "תאריך"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "התגובה לא נמצאה"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "טווח זמן של הגרף"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "כללי"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "השבת את כל סף"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "סימון התיבה הזו ישבית את ההתראה בכל הספים. זה יכול לשמש כאשר יש צורך לבצע תחזוקה ברשת."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "השבת את כל סף"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "העדפות התראות"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "השבת הודעות מדור קודם"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "סימון התיבה הזו ישבית את התראות מדור קודם בכל הספים. התראה מדור קודם מוגדרת כהתראות אימייל ספציפיות שאינן משויכות לרשימת הודעות."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "השבת הודעות מדור קודם"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "אם מסומן, בעת יצירה בתבנית סף, הגדרות ההודעות שלה, כברירת מחדל יהיו בבעלות תבנית הסף."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "הפעל הרצת פקודות"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "סימון תיבה זו יאפשר את הפעלת פקודות על סף הפרה ואירועי רסטורציה."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "אפשר הודעה לכל הודעה"
+msgid "Enable Command Execution"
+msgstr "הפעל הרצת פקודות"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "סימון תיבה זו יאפשר את היכולת לשמור על גופי אימייל מותאמים אישית עבור סף."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "אפשר תור התראות"
+msgid "Enable Per Thold Notification"
+msgstr "אפשר הודעה לכל הודעה"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "סימון תיבה זו יעביר את Thold מביצוע הודעות בתוך השורה לשימוש ב- Notification Daemon, או בהודעות המבוצעות מחוץ לפס על-ידי סוקר ההודעות."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "אפשר שליחת הודעות התראה בדוא\"ל לרשימות הודעות אזהרה"
+msgid "Enable Notification Queue"
+msgstr "אפשר תור התראות"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "סמן תיבה זו אם ברצונך שנמעני רשימת הודעות אזהרה יקבלו הודעות התראה בנוסף למקבלי רשימת הודעות ההתראה.  מקרה זה ישים כאשר הודעות אזהרה עוברות למנהלי מערכת והודעות התראה עוברות לניהול."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "דמון סף"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "אפשר שליחת הודעות התראה בדוא\"ל לרשימות הודעות אזהרה"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "הפעל"
+msgid "Threshold Daemon"
+msgstr "דמון סף"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "סימון תיבה זו יאפשר שימוש ב- daemon Threshold ייעודי. זה יכול לשמש כדי להגדיל את ביצועי המערכת ו / או להפיץ ניטור סף לשרת נפרד."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "דמון סף"
+msgid "Enable Threshold Daemon"
+msgstr "הפעל"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "סימון תיבה זו יאפשר איתור באגים ב- Threshold Daemon בעת הפעלה מ- SystemD או דרך שורת הפקודה.  שינוי זה הוא דינמי וייכנס לתוקף ברגע שלולאת הסף הבאה תתחיל."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "דמון סף"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "רישום"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "כניסה סף הפרות"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "אפשר רישום של כל כשלי סף ליומן Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "כניסה סף הפרות"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "הצג את שם מקור הנתונים ביומן אם אינו קיים."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "כניסה לסף שינויים"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "אפשר רישום של כל שינויי סף ליומן Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "כניסה לסף שינויים"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "אפשרויות אימייל"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "שלח אימיילים עם עדיפות דחופה"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "מאפשר לך להגדיר אימייל עם עדיפות דחופה"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "שלח התראות כטקסט"
+msgid "Send Emails with Urgent Priority"
+msgstr "שלח אימיילים עם עדיפות דחופה"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "אם מסומנת, זה יגרום כל התראות להישלח כמו טקסט רגיל הודעות דוא\"ל ללא גרף. ברירת המחדל היא הודעות דוא\"ל של HTML עם התרשים המשובץ בדוא\"ל."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "שלח דוא\"ל בנפרד עבור כל כתובת"
+msgid "Send Alerts as Text"
+msgstr "שלח התראות כטקסט"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "אם מסומן, הדבר יגרום לשליחת כל הודעות הדוא\"ל בנפרד עבור כל כתובת."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "שלח דוא\"ל בנפרד עבור כל כתובת"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "אפשרויות הודעת מכשיר"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "אפשר התראות"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "אפשר המלח / שחזר הודעת מארח"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "אפשר התראות"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "זוהי כתובת הדואר האלקטרוני שבה הודעות המתים יישלחו אל אם נבחרה רשימת ההודעות הגלובלית."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "שגיאת התקן: <DESCRIPTION> ( <HOSTNAME> ) כבוי"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "למטה נושא המכשיר"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "זהו נושא הדוא\"ל שישמש עבור הודעות התקן לא פעיל. ישנן מספר תגיות החלפה נפוצות שניתן להשתמש בהן, כולל:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (משך הזמן במצב פעיל הקודם במקרה של הודעת אי-זמינות) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "שגיאת התקן: <DESCRIPTION> ( <HOSTNAME> ) כבוי"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "הודעה על מכשיר למטה"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "שגיאת מערכת: <DESCRIPTION> (<HOSTNAME>) במצב <DOWN/UP><br><br>אתר: <SITE><br>מיקום: <LOCATION><br>סיבה: <MESSAGE><br>תגובת מערכת ממוצעת: <AVG_TIME> מ\"ש<br>זמינות מערכת: <AVAILABILITY><br>סה\"כ בדיקות מאז הניקוי: <TOT_POLL><br>סה\"כ בדיקות שנכשלו: <FAIL_POLL><br>תאריך אחרון שנבדק כ-DOWN: <LAST_FAIL><br>התקן היה פעיל (UP) קודם לכן במשך: <DOWNTIME><br>הערות: <NOTES><br>הערות התקן: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "זוהי ההודעה שתוצג כגוף ההודעה של כל הודעות התקן פעיל / לא פעיל (מקסימום 1024 תווים). HTML מותר, אך יוסר עבור הודעות דוא\"ל של טקסט בלבד. ישנן מספר תגיות החלפה נפוצות שניתן להשתמש בהן, כולל:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (משך הזמן במצב פעיל הקודם במקרה של הודעת אי-זמינות) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "שגיאת מערכת: <DESCRIPTION> (<HOSTNAME>) במצב <DOWN/UP><br><br>אתר: <SITE><br>מיקום: <LOCATION><br>סיבה: <MESSAGE><br>תגובת מערכת ממוצעת: <AVG_TIME> מ\"ש<br>זמינות מערכת: <AVAILABILITY><br>סה\"כ בדיקות מאז הניקוי: <TOT_POLL><br>סה\"כ בדיקות שנכשלו: <FAIL_POLL><br>תאריך אחרון שנבדק כ-DOWN: <LAST_FAIL><br>התקן היה פעיל (UP) קודם לכן במשך: <DOWNTIME><br>הערות: <NOTES><br>הערות התקן: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "הודעת מכשיר: <DESCRIPTION> ( <HOSTNAME> ) חזרה ממצב DOWN"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "זהו נושא הדוא\"ל שישמש עבור הודעות התאוששות התקן. ישנן מספר תגיות החלפה נפוצות שניתן להשתמש בהן, כולל:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "הודעת מכשיר: <DESCRIPTION> ( <HOSTNAME> ) חזרה ממצב DOWN"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>מצב מערכת <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>אתר: <SITE><br>מיקום: <LOCATION><br>תגובת ping נוכחית: <CUR_TIME> ms<br>תגובת מערכת ממוצעת: <AVG_TIME> ms<br>זמינות מערכת: <AVAILABILITY><br>סך כל הבדיקות מאז האיפוס: <TOT_POLL><br>סך כל הבדיקות שנכשלו: <FAIL_POLL><br>תאריך בדיקה אחרון במצב UP: <LAST_FAIL><br>התקן שהיה במצב DOWN למשך: <DOWNTIME><br><br>פרטי SNMP:<br>שם - <SNMP_HOSTNAME><br>מיקום - <SNMP_LOCATION><br>זמן פעילות - <UPTIMETEXT> (<UPTIME> ms)<br>מערכת - <SNMP_SYSTEM><br><br>הערה: <NOTES><br>הערות התקן: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "שחזור הודעת מכשיר"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "זוהי ההודעה שתוצג כגוף ההודעה של כל הודעות ההתקנים במצב UP / Down (מקסימום 1024 תווים). קוד HTML מותר, אך יוסר עבור הודעות דוא\"ל של טקסט בלבד. קיימים מספר תגי החלפה נפוצים שניתן להשתמש בהם וכוללים:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>מצב מערכת <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>אתר: <SITE><br>מיקום: <LOCATION><br>תגובת ping נוכחית: <CUR_TIME> ms<br>תגובת מערכת ממוצעת: <AVG_TIME> ms<br>זמינות מערכת: <AVAILABILITY><br>סך כל הבדיקות מאז האיפוס: <TOT_POLL><br>סך כל הבדיקות שנכשלו: <FAIL_POLL><br>תאריך בדיקה אחרון במצב UP: <LAST_FAIL><br>התקן שהיה במצב DOWN למשך: <DOWNTIME><br><br>פרטי SNMP:<br>שם - <SNMP_HOSTNAME><br>מיקום - <SNMP_LOCATION><br>זמן פעילות - <UPTIMETEXT> (<UPTIME> ms)<br>מערכת - <SNMP_SYSTEM><br><br>הערה: <NOTES><br>הערות התקן: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "הגדרות ברירת מחדל של הודעות התראה / אזהרה"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "הודעת התראה על סף"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "הוצא התראה הדורשת את תשומת הלב שלך. <br><br> <strong>Device</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>כתובת אתר</strong> : <URL><br> <strong>הודעה</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "זוהי ההודעה שתוצג בחלק העליון של כל התראות הסף (מקסימום 1024 תווים). קוד HTML מותר, אך יוסר עבור הודעות דוא\"ל של טקסט בלבד. קיימים מספר תגי החלפה נפוצים שניתן להשתמש בהם וכוללים:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "הוצא התראה הדורשת את תשומת הלב שלך. <br><br> <strong>Device</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>כתובת אתר</strong> : <URL><br> <strong>הודעה</strong> : <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "הודעת אזהרת סף"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "זוהי ההודעה שתוצג בחלק העליון של כל אזהרות הסף (מקסימום 1024 תווים). קוד HTML מותר, אך יוסר עבור הודעות דוא\"ל של טקסט בלבד. קיימים מספר תגי החלפה נפוצים שניתן להשתמש בהם וכוללים:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "הודעת התראה על סף"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "הוצא אזהרה הדורשת את תשומת לבך. <br><br> <strong>Device</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>כתובת אתר</strong> : <URL><br> <strong>הודעה</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "הודעת שחזור סף"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "זוהי ההודעה שתוצג בחלק העליון של כל אזהרות הסף (מקסימום 1024 תווים). קוד HTML מותר, אך יוסר עבור הודעות דוא\"ל של טקסט בלבד. קיימים מספר תגי החלפה נפוצים שניתן להשתמש בהם וכוללים:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "הודעת אזהרת סף"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "סף חזר למצב תקין. <br><br><strong>התקן</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>כתובת URL</strong>: <URL><br><strong>הודעה</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "זוהי ההודעה שתוצג בחלק העליון של כל הודעות השחזור של הסף (מקסימום 1024 תווים). קוד HTML מותר, אך יוסר עבור הודעות דוא\"ל של טקסט בלבד. קיימים מספר תגי החלפה נפוצים שניתן להשתמש בהם וכוללים:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "סף חזר למצב תקין. <br><br><strong>התקן</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>כתובת URL</strong>: <URL><br><strong>הודעה</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "הודעת שחזור סף"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "תבנית סף תבנית נתונים כפוף לא נמצא!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "מקור סף מקור נתונים כפוף לא נמצא!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3269,18 +3286,6 @@ msgstr "השהה הודעות עד לניקוי הסף"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "המשך הודעות עבור סף מופר זה"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "הודעת אישור"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "תאריך"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "התגובה לא נמצאה"
 
 #: thold_graph.php
 msgid "Ack History"
