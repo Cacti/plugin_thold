@@ -1159,11 +1159,11 @@ function thold_substitute_custom_data(string $string, string $l_escape, string $
 	}
 
 	if (is_array($local_data_id)) {
-		$local_data_ids = $local_data_id;
+		$local_data_ids = array_map('intval', $local_data_id);
 	} elseif ($local_data_id == '') {
 		return $string;
 	} else {
-		$local_data_ids = [$local_data_id];
+		$local_data_ids = [(int) $local_data_id];
 	}
 
 	$match       = $l_escape . 'custom_';
@@ -1201,7 +1201,7 @@ function thold_substitute_custom_data(string $string, string $l_escape, string $
 		);
 
 		if (cacti_sizeof($ids)) {
-			$data_template_data_ids = implode(', ', $ids);
+			$data_template_data_ids = implode(', ', array_map('intval', $ids));
 
 			foreach ($matches as $match) {
 				$query_array[] = $match;
