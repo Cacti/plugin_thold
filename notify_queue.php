@@ -409,7 +409,8 @@ function notify_queue(): void {
 		ON h.id = nq.host_id
 		$sql_where");
 
-	$sql_order = get_order_string();
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['topic', 'object_name', 'hostname', 'object_id', 'event_time', 'event_processed', 'error_code', 'attempt_count', 'next_attempt', 'event_processed_runtime'], 'object_name');
 	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
 
 	$notifications = db_fetch_assoc("SELECT nq.*, h.hostname

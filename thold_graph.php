@@ -401,12 +401,13 @@ function tholds(): void {
 	form_thold_filter();
 	html_end_box();
 
-	$sql_order   = get_order_string();
 	$sql_limit   = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order   = str_replace('ORDER BY ', '', $sql_order);
 
 	if (get_request_var('sort_column') == 'severity') {
 		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
+	} else {
+		// Keep in sync with the sortable columns of $display_text below.
+		$sql_order = thold_get_order_by(['name_cache', 'external_id', 'id', 'thold_type', 'flastread', 'repeat_alert', 'thold_alert', 'instate', 'acknowledgment'], 'name_cache');
 	}
 
 	$sql_where   = '(h.status = 3';
@@ -1036,9 +1037,10 @@ function hosts(): void {
 
 	$sql_where .= ($sql_where != '' ? ')' : '');
 
-	$sql_order = get_order_string();
 	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = str_replace('ORDER BY ', '', $sql_order);
+
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = thold_get_order_by(['description', 'id', 'graphs', 'data_sources', 'status', 'instate', 'snmp_sysUpTimeInstance', 'hostname', 'cur_time', 'avg_time', 'availability'], 'description');
 
 	$hosts = thold_get_allowed_devices($sql_where, $sql_order, $sql_limit, $total_rows);
 
@@ -1590,9 +1592,10 @@ function thold_show_log(): void {
 		$sql_where .= ($sql_where == '' ? '' : ' AND') . ' tl.description ' . thold_rlike_clause(get_request_var('rfilter'));
 	}
 
-	$sql_order = get_order_string();
 	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = str_replace('ORDER BY ', '', $sql_order);
+
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = thold_get_order_by(['hdescription', 'time', 'type', 'status', 'description', 'threshold_value', 'current'], 'time', 'DESC');
 
 	$logs = get_allowed_threshold_logs($sql_where, $sql_order, $sql_limit, $total_rows);
 
