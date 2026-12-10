@@ -1481,11 +1481,15 @@ function thold_export_log(): void {
 		header('Content-type: application/csv');
 		header('Content-Disposition: attachment; filename=thold_log_export.csv');
 
-		print implode(',', $columns) . PHP_EOL;
+		$output = fopen('php://output', 'w');
+
+		thold_csv_write_row($output, $columns);
 
 		foreach ($logs as $log) {
-			print implode(',', array_values($log)) . PHP_EOL;
+			thold_csv_write_row($output, array_values($log));
 		}
+
+		fclose($output);
 	} else {
 		raise_message('norows', __('No Export Rows Found.', 'thold'), MESSAGE_LEVEL_ERROR);
 		header('Location: thold_graph.php?action=log');
