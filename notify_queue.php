@@ -41,7 +41,7 @@ $actions = [
 // set default action
 set_default_action();
 
-if (thold_state_change_blocked(get_request_var('action'), ['suspend', 'resume', 'purge'])) {
+if (thold_state_change_blocked(get_request_var('action'), ['actions', 'suspend', 'resume', 'purge'])) {
 	header('Location: notify_queue.php');
 
 	exit;

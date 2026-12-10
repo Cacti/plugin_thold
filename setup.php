@@ -917,6 +917,11 @@ function thold_device_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
+	// Without a POST, Cacti has not checked the CSRF token.
+	if (!thold_request_is_post()) {
+		return $action;
+	}
+
 	$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 	if ($selected_items != false) {
@@ -1254,7 +1259,8 @@ function thold_data_source_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	if ($action == 'plugin_thold_create') {
+	// Without a POST, Cacti has not checked the CSRF token.
+	if ($action == 'plugin_thold_create' && thold_request_is_post()) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {
@@ -1465,7 +1471,8 @@ function thold_graphs_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	if ($action == 'plugin_thold_create') {
+	// Without a POST, Cacti has not checked the CSRF token.
+	if ($action == 'plugin_thold_create' && thold_request_is_post()) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {

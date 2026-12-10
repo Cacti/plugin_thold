@@ -53,6 +53,12 @@ $tabs_thold = api_plugin_hook_function('notify_list_tabs', $tabs_thold);
 
 set_default_action();
 
+if (thold_state_change_blocked(get_request_var('action'), ['actions'])) {
+	header('Location: notify_lists.php?header=false');
+
+	exit;
+}
+
 switch (get_request_var('action')) {
 	case 'save':
 		form_save();

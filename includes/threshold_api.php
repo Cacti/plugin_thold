@@ -1152,6 +1152,17 @@ function thold_state_change_blocked(mixed $action, array $state_actions): bool {
 }
 
 /**
+ * thold_bulk_action_blocked - reports whether a list page's bulk action (a drp_action submit) did
+ * not arrive by POST, so that the page must refuse it rather than run it without a CSRF token
+ * check.
+ *
+ * @return bool True when a bulk action was requested and the request is not a POST.
+ */
+function thold_bulk_action_blocked(): bool {
+	return isset_request_var('drp_action') && !thold_request_is_post();
+}
+
+/**
  * thold_device_allowed - reports whether the current user may manage the given device, using
  * Cacti's per-device permission check. Fails closed when the core check is unavailable.
  *

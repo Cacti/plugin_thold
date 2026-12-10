@@ -36,6 +36,12 @@ set_default_action();
 
 $action = get_nfilter_request_var('action');
 
+if (thold_bulk_action_blocked()) {
+	header('Location: thold_templates.php?header=false');
+
+	exit;
+}
+
 if (isset_request_var('drp_action')) {
 	do_actions();
 }

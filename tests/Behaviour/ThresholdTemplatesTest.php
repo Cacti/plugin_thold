@@ -41,7 +41,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-	unset($GLOBALS['config']['is_web']);
+	unset($GLOBALS['config']['is_web'], $_SERVER['REQUEST_METHOD']);
 });
 
 /**
@@ -1137,7 +1137,8 @@ describe('Feature: thresholds are created automatically for a device', function 
 	]);
 
 	test('the Apply Thresholds device action creates thresholds for every selected device', function () {
-		// Given three devices selected in the device list
+		// Given three devices selected in the device list and posted
+		$_SERVER['REQUEST_METHOD']                 = 'POST';
 		CactiStubs::$requestVars['selected_items'] = serialize([2, 3, 4]);
 
 		// When the action executes
@@ -1193,7 +1194,8 @@ describe('Feature: thresholds are created automatically for a device', function 
 
 describe('Feature: thresholds are created from a template for selected data sources and graphs', function () {
 	test('every selected item gets a threshold and the total is reported', function ($function, $select) {
-		// Given template 3 and one selected item with one matching data source
+		// Given template 3 and one selected item with one matching data source, posted
+		$_SERVER['REQUEST_METHOD']                    = 'POST';
 		CactiStubs::$requestVars['selected_items']    = serialize([$select]);
 		CactiStubs::$requestVars['thold_template_id'] = '3';
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT * FROM thold_template', bdd_templates_template());
@@ -1213,7 +1215,8 @@ describe('Feature: thresholds are created from a template for selected data sour
 	]);
 
 	test('an unknown template is reported as an error and creates nothing', function ($function) {
-		// Given a selection but a template that no longer exists
+		// Given a selection but a template that no longer exists, posted
+		$_SERVER['REQUEST_METHOD']                    = 'POST';
 		CactiStubs::$requestVars['selected_items']    = serialize([4]);
 		CactiStubs::$requestVars['thold_template_id'] = '99';
 
@@ -1229,7 +1232,8 @@ describe('Feature: thresholds are created from a template for selected data sour
 	]);
 
 	test('a selection that matches nothing reports that no threshold was created', function ($function) {
-		// Given a template but selected items with no matching data source
+		// Given a template but selected items with no matching data source, posted
+		$_SERVER['REQUEST_METHOD']                    = 'POST';
 		CactiStubs::$requestVars['selected_items']    = serialize([4]);
 		CactiStubs::$requestVars['thold_template_id'] = '3';
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT * FROM thold_template', bdd_templates_template());

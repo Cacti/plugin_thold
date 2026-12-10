@@ -57,6 +57,12 @@ if (isset($_SERVER['HTTP_REFERER'])) {
 	kill_session_var('data_return');
 }
 
+if (thold_bulk_action_blocked()) {
+	header('Location: thold.php?header=false');
+
+	exit;
+}
+
 if (isset_request_var('drp_action')) {
 	do_actions();
 }

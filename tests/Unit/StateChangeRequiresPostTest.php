@@ -208,7 +208,8 @@ final class StateChangeRequiresPostTest extends TestCase {
 			'thold.php'           => ['thold.php', ['autocreate', 'disable', 'enable']],
 			'thold_graph.php'     => ['thold_graph.php', ['ack_confirm', 'reset_ack', 'resume_ack', 'disable', 'enable']],
 			'thold_templates.php' => ['thold_templates.php', ['add_tt', 'tt_remove']],
-			'notify_queue.php'    => ['notify_queue.php', ['suspend', 'resume', 'purge']],
+			'notify_queue.php'    => ['notify_queue.php', ['actions', 'suspend', 'resume', 'purge']],
+			'notify_lists.php'    => ['notify_lists.php', ['actions']],
 		];
 	}
 
@@ -265,5 +266,83 @@ final class StateChangeRequiresPostTest extends TestCase {
 
 		$this->assertStringContainsString("method: 'post'", $script);
 		$this->assertStringContainsString('csrfMagicToken', $script);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testBulkActionIsBlockedUnlessPosted(): void {
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		$this->assertFalse(thold_bulk_action_blocked());
+
+		CactiStubs::$requestVars = ['drp_action' => '1'];
+		$this->assertTrue(thold_bulk_action_blocked());
+
+		unset($_SERVER['REQUEST_METHOD']);
+		$this->assertTrue(thold_bulk_action_blocked());
+
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$this->assertFalse(thold_bulk_action_blocked());
+	}
+
+	/**
+	 * @return array<string, array{0: string}>
+	 */
+	public static function bulkActionPages(): array {
+		return [
+			'thold.php'           => ['thold.php'],
+			'thold_templates.php' => ['thold_templates.php'],
+		];
+	}
+
+	/**
+	 * The pages that run a bulk action whenever drp_action is present refuse it on GET first.
+	 *
+	 * @dataProvider bulkActionPages
+	 *
+	 * @param string $file
+	 *
+	 * @return void
+	 */
+	public function testPageRefusesBulkActionOnGet(string $file): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+
+		$guard_at   = strpos($source, "\nif (thold_bulk_action_blocked()) {");
+		$actions_at = strpos($source, "\n\tdo_actions();");
+
+		$this->assertNotFalse($guard_at, "$file runs its bulk actions on GET");
+		$this->assertNotFalse($actions_at);
+		$this->assertLessThan($actions_at, $guard_at, "$file runs its bulk actions before it checks the request method");
+	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function bulkActionHooks(): array {
+		return [
+			'device list'      => ['thold_device_action_execute', 'thold'],
+			'data source list' => ['thold_data_source_action_execute', 'plugin_thold_create'],
+			'graph list'       => ['thold_graphs_action_execute', 'plugin_thold_create'],
+		];
+	}
+
+	/**
+	 * The bulk actions the plugin adds to Cacti's device, data source and graph lists do nothing on GET.
+	 *
+	 * @dataProvider bulkActionHooks
+	 *
+	 * @param string $hook
+	 * @param string $action
+	 *
+	 * @return void
+	 */
+	public function testCoreListBulkActionDoesNothingOnGet(string $hook, string $action): void {
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		CactiStubs::$requestVars   = ['selected_items' => serialize([2]), 'thold_template_id' => '3'];
+
+		$this->assertSame($action, $hook($action));
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
+		$this->assertSame(0, $this->writes());
 	}
 }
