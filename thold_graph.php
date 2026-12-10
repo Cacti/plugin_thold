@@ -43,6 +43,12 @@ delete_old_thresholds();
 
 set_default_action('thold');
 
+if (thold_state_change_blocked(get_request_var('action'), ['ack_confirm', 'reset_ack', 'resume_ack', 'disable', 'enable'])) {
+	header('Location: thold_graph.php');
+
+	exit;
+}
+
 switch(get_request_var('action')) {
 	case 'ajax_hosts':
 		get_allowed_ajax_hosts(true, false, 'h.id IN (SELECT host_id FROM thold_data)');
@@ -230,8 +236,15 @@ function form_thold_filter(): void {
 		// Reload only while this filter is on screen, and wait while rows are selected or a tooltip is open.
 		<?php print thold_auto_refresh_script('thold'); ?>
 
+		<?php print thold_post_action_script(); ?>
+
 		$(function() {
 			tholdScheduleRefresh();
+
+			$('a.tholdPostAction').off('click').on('click', function(event) {
+				event.preventDefault();
+				tholdPostAction($(this).attr('data-url'));
+			});
 
 			$('#thold').submit(function(event) {
 				event.preventDefault();
@@ -655,10 +668,10 @@ function tholds(): void {
 
 			if (api_user_realm_auth('thold.php')) {
 				if ($thold_data['thold_per_enabled'] == 'on') {
-					$actions_url .= '<a class="pic" href="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=disable&id=' . $thold_data['id']) . '" title="' . __esc('Disable Threshold', 'thold') . '"><i class="tholdGlyphDisable fas fa-stop-circle"></i></a>';
+					$actions_url .= '<a class="pic tholdPostAction" href="#" data-url="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=disable&id=' . $thold_data['id']) . '" title="' . __esc('Disable Threshold', 'thold') . '"><i class="tholdGlyphDisable fas fa-stop-circle"></i></a>';
 				} elseif ((($thold_data['template_enabled'] == 'on' && $thold_data['thold_enabled'] == 'on') || $thold_data['template_enabled'] != 'on') &&
 					$thold_data['thold_per_enabled'] == '') {
-					$actions_url .= '<a class="pic" href="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=enable&id=' . $thold_data['id']) . '" title="' . __esc('Enable Threshold', 'thold') . '"><i class="tholdGlyphEnable fas fa-play-circle"></i></a>';
+					$actions_url .= '<a class="pic tholdPostAction" href="#" data-url="' . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=enable&id=' . $thold_data['id']) . '" title="' . __esc('Enable Threshold', 'thold') . '"><i class="tholdGlyphEnable fas fa-play-circle"></i></a>';
 				} else {
 					$actions_url .= '<a class="pic" href="#" title="' . __esc('To enable the Threshold, enable the Template first', 'thold') . '"><i class="deviceDisabled fas fa-play-circle"></i></a>';
 				}
@@ -675,10 +688,10 @@ function tholds(): void {
 					$actions_url .= "<a class='pic' href='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Acknowledge Threshold', 'thold') . "'><i class='tholdGlyphAcknowledge fas fa-clipboard-check'></i></a>";
 
 					if ($thold_data['reset_ack'] == 'on') {
-						$actions_url .= "<a class='pic' href='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=reset_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Suspend Notifications until the Threshold clears', 'thold') . "'><i class='tholdGlyphAcknowledgeSuspend fas fa-clipboard-check'></i></a>";
+						$actions_url .= "<a class='pic tholdPostAction' href='#' data-url='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=reset_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Suspend Notifications until the Threshold clears', 'thold') . "'><i class='tholdGlyphAcknowledgeSuspend fas fa-clipboard-check'></i></a>";
 					}
 				} elseif ($thold_data['thold_alert'] > 0 && $thold_data['reset_ack'] == 'on') {
-					$actions_url .= "<a class='pic' href='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=resume_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Resume Notifications for this breached Threshold', 'thold') . "'><i class='tholdGlyphAcknowledgeResume fas fa-clipboard-check'></i></a>";
+					$actions_url .= "<a class='pic tholdPostAction' href='#' data-url='" . html_escape($config['url_path'] . 'plugins/thold/thold_graph.php?action=resume_ack&threshold_id=' . $thold_data['id']) . "' title='" . __esc('Resume Notifications for this breached Threshold', 'thold') . "'><i class='tholdGlyphAcknowledgeResume fas fa-clipboard-check'></i></a>";
 				}
 			}
 

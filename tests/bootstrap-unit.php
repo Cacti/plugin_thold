@@ -742,6 +742,14 @@ if (!function_exists('is_graph_allowed')) {
 	}
 }
 
+if (!function_exists('is_device_allowed')) {
+	function is_device_allowed($device_id, $user_id = 0) {
+		CactiStubs::record('is_device_allowed', (string) $device_id);
+
+		return CactiStubs::nextReturn('is_device_allowed', true);
+	}
+}
+
 if (!function_exists('raise_message')) {
 	function raise_message($message_id, $message = '', $level = 0) {
 		CactiStubs::record('raise_message', (string) $message_id, [$message, $level]);

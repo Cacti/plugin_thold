@@ -41,6 +41,12 @@ $actions = [
 // set default action
 set_default_action();
 
+if (thold_state_change_blocked(get_request_var('action'), ['suspend', 'resume', 'purge'])) {
+	header('Location: notify_queue.php');
+
+	exit;
+}
+
 switch (get_request_var('action')) {
 	case 'actions':
 		form_actions();
@@ -344,6 +350,8 @@ function notify_queue(): void {
 				loadPageNoHeader(strURL);
 			}
 
+			<?php print thold_post_action_script(); ?>
+
 			$(function() {
 				$('#topic, #processed, #rows').change(function() {
 					applyFilter();
@@ -358,18 +366,15 @@ function notify_queue(): void {
 				});
 
 				$('#suspend').click(function() {
-					strURL = 'notify_queue.php?action=suspend';
-					loadPage(strURL);
+					tholdPostAction('notify_queue.php?action=suspend');
 				});
 
 				$('#resume').click(function() {
-					strURL = 'notify_queue.php?action=resume';
-					loadPage(strURL);
+					tholdPostAction('notify_queue.php?action=resume');
 				});
 
 				$('#purge').click(function() {
-					strURL = 'notify_queue.php?action=purge';
-					loadPage(strURL);
+					tholdPostAction('notify_queue.php?action=purge');
 				});
 
 				$('#form_notify').submit(function(event) {

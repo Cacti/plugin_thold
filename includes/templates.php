@@ -948,3 +948,94 @@ function validate_template_import_columns(array $template): bool {
 
 	return true;
 }
+
+/**
+ * thold_template_host_add - associates a threshold template with a device. The request must be a
+ * POST, so that Cacti's CSRF guard has validated its token, and the user must be permitted to
+ * manage the device.
+ *
+ * @param int|string|null $host_id           The device id.
+ * @param int|string|null $thold_template_id The threshold template id.
+ *
+ * @return bool True when the association was written.
+ */
+function thold_template_host_add(int|string|null $host_id, int|string|null $thold_template_id): bool {
+	if (!thold_request_is_post() || !thold_device_allowed($host_id)) {
+		return false;
+	}
+
+	db_execute_prepared('REPLACE INTO plugin_thold_host
+		(host_id, thold_template_id)
+		VALUES (?, ?)',
+		[$host_id, $thold_template_id]);
+
+	return true;
+}
+
+/**
+ * thold_template_host_remove - removes the association between a threshold template and a
+ * device. The request must be a POST, so that Cacti's CSRF guard has validated its token, and
+ * the user must be permitted to manage the device.
+ *
+ * @param int|string|null $host_id           The device id.
+ * @param int|string|null $thold_template_id The threshold template id.
+ *
+ * @return bool True when the association was removed.
+ */
+function thold_template_host_remove(int|string|null $host_id, int|string|null $thold_template_id): bool {
+	if (!thold_request_is_post() || !thold_device_allowed($host_id)) {
+		return false;
+	}
+
+	db_execute_prepared('DELETE FROM plugin_thold_host
+		WHERE host_id = ?
+		AND thold_template_id = ?',
+		[$host_id, $thold_template_id]);
+
+	return true;
+}
+
+/**
+ * thold_template_host_template_add - associates a threshold template with a device template. The
+ * request must be a POST, so that Cacti's CSRF guard has validated its token.
+ *
+ * @param int|string|null $host_template_id  The device template id.
+ * @param int|string|null $thold_template_id The threshold template id.
+ *
+ * @return bool True when the association was written.
+ */
+function thold_template_host_template_add(int|string|null $host_template_id, int|string|null $thold_template_id): bool {
+	if (!thold_request_is_post()) {
+		return false;
+	}
+
+	db_execute_prepared('REPLACE INTO plugin_thold_host_template
+		(host_template_id, thold_template_id)
+		VALUES (?, ?)',
+		[$host_template_id, $thold_template_id]);
+
+	return true;
+}
+
+/**
+ * thold_template_host_template_remove - removes the association between a threshold template and
+ * a device template. The request must be a POST, so that Cacti's CSRF guard has validated its
+ * token.
+ *
+ * @param int|string|null $host_template_id  The device template id.
+ * @param int|string|null $thold_template_id The threshold template id.
+ *
+ * @return bool True when the association was removed.
+ */
+function thold_template_host_template_remove(int|string|null $host_template_id, int|string|null $thold_template_id): bool {
+	if (!thold_request_is_post()) {
+		return false;
+	}
+
+	db_execute_prepared('DELETE FROM plugin_thold_host_template
+		WHERE thold_template_id = ?
+		AND host_template_id = ?',
+		[$thold_template_id, $host_template_id]);
+
+	return true;
+}

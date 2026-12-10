@@ -65,6 +65,16 @@ if (isset_request_var('id')) {
 	get_filter_request_var('id');
 }
 
+if (thold_state_change_blocked(get_request_var('action'), ['autocreate', 'disable', 'enable'])) {
+	if (get_request_var('action') == 'autocreate') {
+		header('Location: ' . $config['url_path'] . 'graphs_new.php?host_id=' . get_filter_request_var('host_id'));
+	} else {
+		header('Location: thold.php');
+	}
+
+	exit;
+}
+
 switch(get_request_var('action')) {
 	case 'ajax_hosts':
 		if (isset($_SESSION['type_type_id']) && $_SESSION['thold_type_id'] == 'template') {
@@ -115,13 +125,13 @@ switch(get_request_var('action')) {
 		}
 
 		if (isset($_SESSION['data_return'])) {
-			$return_to = thold_safe_redirect_target($_SESSION['data_return'], $config['url_path'] . 'graphs_new.php?header=false&host_id=' . get_request_var('host_id'));
+			$return_to = thold_safe_redirect_target($_SESSION['data_return'], $config['url_path'] . 'graphs_new.php?host_id=' . get_request_var('host_id'));
 			unset($_SESSION['data_return']);
 			kill_session_var('data_return');
 
 			header('Location: ' . $return_to);
 		} else {
-			header('Location: ' . $config['url_path'] . 'graphs_new.php?header=false&host_id=' . get_request_var('host_id'));
+			header('Location: ' . $config['url_path'] . 'graphs_new.php?host_id=' . get_request_var('host_id'));
 		}
 
 		break;

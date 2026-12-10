@@ -1109,6 +1109,76 @@ function thold_safe_redirect_target(mixed $url, string $fallback): string {
 }
 
 /**
+ * thold_request_is_post - reports whether the current request was submitted with the POST method.
+ * Cacti's CSRF guard only validates the token on POST requests, so every state-changing action
+ * must refuse to run on any other method.
+ *
+ * @return bool True when the request method is POST.
+ */
+function thold_request_is_post(): bool {
+	return strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) === 'POST';
+}
+
+/**
+ * thold_state_change_blocked - reports whether a requested action changes state but did not arrive
+ * by POST, so that the caller must refuse it rather than run it without a CSRF token check.
+ *
+ * @param mixed $action        The requested action.
+ * @param array $state_actions The actions of the page that change state.
+ *
+ * @return bool True when the action changes state and the request is not a POST.
+ */
+function thold_state_change_blocked(mixed $action, array $state_actions): bool {
+	if (!is_string($action) || !in_array($action, $state_actions, true)) {
+		return false;
+	}
+
+	return !thold_request_is_post();
+}
+
+/**
+ * thold_device_allowed - reports whether the current user may manage the given device, using
+ * Cacti's per-device permission check. Fails closed when the core check is unavailable.
+ *
+ * @param mixed $host_id The device id.
+ *
+ * @return bool True when the device exists in the user's permitted device set.
+ */
+function thold_device_allowed(mixed $host_id): bool {
+	if (!is_numeric($host_id) || (int) $host_id <= 0 || !function_exists('is_device_allowed')) {
+		return false;
+	}
+
+	return (bool) is_device_allowed((int) $host_id);
+}
+
+/**
+ * thold_post_action_script - returns the JavaScript that defines tholdPostAction(url), which
+ * submits a state-changing action as a POST form carrying Cacti's CSRF token instead of
+ * following a GET link. The query string of the URL becomes the form fields.
+ *
+ * @return string JavaScript source to embed in a nonce-bearing script element.
+ */
+function thold_post_action_script(): string {
+	return "function tholdPostAction(url) {
+		var parts = String(url).split('?');
+		var form  = $('<form>', {method: 'post', action: parts[0]});
+		var name  = (typeof csrfMagicName !== 'undefined' ? csrfMagicName : '__csrf_magic');
+
+		form.append($('<input>', {type: 'hidden', name: name, value: csrfMagicToken}));
+
+		if (parts.length > 1) {
+			new URLSearchParams(parts.slice(1).join('?')).forEach(function(value, key) {
+				form.append($('<input>', {type: 'hidden', name: key, value: value}));
+			});
+		}
+
+		form.appendTo('body');
+		form[0].submit();
+	}";
+}
+
+/**
  * thold_threshold_enable - enables a threshold (per-threshold enable flag) and resets its fail
  * counters/alert state, subject to the caller's realm authorization.
  *
