@@ -341,4 +341,65 @@ final class DaemonQueueTest extends TestCase {
 		$this->assertSame(1, thold_prime_distribution(0));
 		$this->assertSame([1, 5], $this->lastCall('db_execute_prepared')['params']);
 	}
+
+	/**
+	 * A worker row for the heartbeat planner.
+	 *
+	 * @param int $taskid
+	 * @param int $pid
+	 * @param int $last_update
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function worker($taskid, $pid, $last_update) {
+		return ['taskid' => $taskid, 'pid' => $pid, 'last_update' => date('Y-m-d H:i:s', $last_update)];
+	}
+
+	/**
+	 * Every worker is checked (#979): a dead or hung one past the first row is
+	 * found, a dead one is reported for unregistering, and only the slots no
+	 * healthy worker holds are launched, never a running worker's slot.
+	 *
+	 * @return void
+	 */
+	public function testTheHeartbeatPlanChecksEveryWorkerAndRelaunchesOnlyFreeSlots(): void {
+		$now   = 1700000000;
+		$procs = [
+			$this->worker(1, 101, $now),
+			$this->worker(2, 102, $now),
+			$this->worker(3, 103, $now - 600),
+			$this->worker(4, 104, $now),
+		];
+
+		$plan = thold_daemon_worker_plan($procs, 4, $now, function ($pid) {
+			return $pid !== 102;
+		});
+
+		$this->assertSame([102], array_column($plan['dead'], 'pid'));
+		$this->assertSame([103], array_column($plan['hung'], 'pid'));
+		$this->assertSame([], $plan['surplus']);
+		$this->assertSame([2, 3], $plan['launch']);
+	}
+
+	/**
+	 * Lowering the thread count stops the workers above it; raising it
+	 * launches the new slots after the highest running one.
+	 *
+	 * @return void
+	 */
+	public function testTheHeartbeatPlanFollowsTheConfiguredThreadCount(): void {
+		$now     = 1700000000;
+		$running = function ($pid) {
+			return true;
+		};
+		$procs   = [$this->worker(1, 101, $now), $this->worker(2, 102, $now), $this->worker(3, 103, $now)];
+
+		$shrink = thold_daemon_worker_plan($procs, 2, $now, $running);
+		$this->assertSame([103], array_column($shrink['surplus'], 'pid'));
+		$this->assertSame([], $shrink['launch']);
+
+		$grow = thold_daemon_worker_plan($procs, '5', $now, $running);
+		$this->assertSame([], $grow['surplus']);
+		$this->assertSame([4, 5], $grow['launch']);
+	}
 }
