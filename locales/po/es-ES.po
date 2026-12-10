@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Spanish <https://translate.cacti.net/projects/cacti/thold/es/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "Por estado"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Reconocimientos"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Fecha"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Comentario no encontrado"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Intervalo de tiempo del gráfico"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "General"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Desactivar todos los umbrales"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Al marcar esta casilla se deshabilitará la función de Alerta en todos los Umbrales.  Esto se puede utilizar cuando sea necesario para realizar el mantenimiento de su red."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Desactivar todos los umbrales"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "Preferencias de notificación"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Desactivar Notificaciones Legacy"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Al marcar esta casilla se deshabilitará la Alerta de Legado en todos los Umbrales.  Las Alertas Legacy se definen como cualquier Alerta de Correo Electrónico Específica no asociada con una Lista de Notificaciones."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Desactivar Notificaciones Legacy"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,23 +979,19 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Si se marca, al crear una plantilla de umbral, su configuración de notificación será, por defecto, propiedad de la plantilla de umbral."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Activar ejecución de comandos"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Al marcar esta casilla se habilitará la capacidad de ejecutar comandos en caso de incumplimiento del umbral y eventos de restauración."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Habilitar por notificación de espesor"
+msgid "Enable Command Execution"
+msgstr "Activar ejecución de comandos"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Si marca esta casilla, podrá mantener cuerpos de correo electrónico personalizados para los Umbrales."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
+msgid "Enable Per Thold Notification"
 msgstr "Habilitar por notificación de espesor"
 
 #: includes/settings.php
@@ -991,32 +999,36 @@ msgid "Checking this box will switch Thold from performing inline Notification t
 msgstr "Al marcar esta casilla, Thold pasará de realizar una notificación en línea a usar el demonio de notificación o las notificaciones realizadas fuera de banda por el sondeador de notificación."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Habilitar el envío de correos electrónicos de alerta a las listas de notificación de advertencias"
+msgid "Enable Notification Queue"
+msgstr "Habilitar por notificación de espesor"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Marque esta casilla si desea que los destinatarios de la lista de notificaciones de advertencia reciban correos electrónicos de alerta además de los receptores de la lista de notificaciones de alerta.  Este caso es aplicable cuando las notificaciones de advertencia van a los administradores y las notificaciones de alerta van a la administración."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Demonio de umbral"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Habilitar el envío de correos electrónicos de alerta a las listas de notificación de advertencias"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Activar Threshold Daemon"
+msgid "Threshold Daemon"
+msgstr "Demonio de umbral"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Al marcar esta casilla se habilitará el uso de un demonio Threshold dedicado. Esto se puede utilizar para aumentar el rendimiento del sistema y/o para distribuir la monitorización del umbral a un servidor separado."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Demonio de umbral"
+msgid "Enable Threshold Daemon"
+msgstr "Activar Threshold Daemon"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Al marcar esta casilla, se habilitará la depuración del demonio de umbral cuando se opere desde SystemD o a través de la línea de comandos.  Este cambio es dinámico y entrará en vigor tan pronto como comience el siguiente bucle de umbral."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Demonio de umbral"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "Registro de actividad"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Violaciones de los umbrales de registro"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Habilitar el registro de todas las fallas del Umbral en el Registro Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Violaciones de los umbrales de registro"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Mostrar el nombre de la fuente de datos en el registro si no está presente."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Cambios en los umbrales de registro"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Habilitar el registro de todos los cambios de umbral en el registro Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Cambios en los umbrales de registro"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "Opciones de envio de correo"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Enviar correos electrónicos con prioridad urgente"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Le permite establecer correos electrónicos con prioridad urgente"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Enviar alertas como texto"
+msgid "Send Emails with Urgent Priority"
+msgstr "Enviar correos electrónicos con prioridad urgente"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Si esta opción está seleccionada, todas las alertas se enviarán como correos electrónicos de texto sin gráficos.  El valor predeterminado es HTML Emails con el gráfico incrustado en el correo electrónico."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Enviar correo electrónico por separado para cada dirección"
+msgid "Send Alerts as Text"
+msgstr "Enviar alertas como texto"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Si se marca, todos los correos electrónicos se enviarán por separado a cada dirección."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Enviar correo electrónico por separado para cada dirección"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "Opciones de notificación de dispositivos"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Habilitar por notificación de espesor"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Habilitar la notificación de Muerto/Recuperación de host"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Habilitar por notificación de espesor"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Esta es la dirección de correo electrónico a la que se enviarán las notificaciones de dispositivos muertos si se selecciona la Lista de notificaciones globales."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Error de dispositivo: <DESCRIPTION> (<HOSTNAME>) está Inactivo"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Sujeto del dispositivo Down"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Este es el asunto del correo electrónico que se utilizará para los mensajes de dispositivo inactivo. Hay varias etiquetas de reemplazo comunes que pueden incluirse:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (duración del último estado activo en caso de mensaje de inactividad) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Error de dispositivo: <DESCRIPTION> (<HOSTNAME>) está Inactivo"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Mensaje de dispositivo caído"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Error del sistema: <DESCRIPTION> (<HOSTNAME>) está <DOWN/UP><br><br>Sitio: <SITE><br>Ubicación: <LOCATION><br>Motivo: <MESSAGE><br>Respuesta media del sistema: <AVG_TIME> ms<br>Disponibilidad del sistema: <AVAILABILITY><br>Total de comprobaciones desde la limpieza: <TOT_POLL><br>Total de comprobaciones fallidas: <FAIL_POLL><br>Última fecha comprobada como INACTIVO: <LAST_FAIL><br>Dispositivo previamente ACTIVO durante: <DOWNTIME><br>NOTAS: <NOTES><br>NOTAS del dispositivo: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Este es el mensaje que se mostrará como cuerpo del mensaje de todos los mensajes de dispositivo Activo / Inactivo (máx. 1024 caracteres). Se permite HTML, pero se eliminará en los correos de solo texto. Hay varias etiquetas de reemplazo comunes que pueden incluirse:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (duración del último estado activo en caso de mensaje de inactividad) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Error del sistema: <DESCRIPTION> (<HOSTNAME>) está <DOWN/UP><br><br>Sitio: <SITE><br>Ubicación: <LOCATION><br>Motivo: <MESSAGE><br>Respuesta media del sistema: <AVG_TIME> ms<br>Disponibilidad del sistema: <AVAILABILITY><br>Total de comprobaciones desde la limpieza: <TOT_POLL><br>Total de comprobaciones fallidas: <FAIL_POLL><br>Última fecha comprobada como INACTIVO: <LAST_FAIL><br>Dispositivo previamente ACTIVO durante: <DOWNTIME><br>NOTAS: <NOTES><br>NOTAS del dispositivo: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Aviso de dispositivo: <DESCRIPTION> (<HOSTNAME>) ha vuelto del estado Inactivo"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Este es el asunto del correo electrónico que se utilizará para los mensajes de recuperación de dispositivo. Hay varias etiquetas de reemplazo comunes que pueden incluirse:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Aviso de dispositivo: <DESCRIPTION> (<HOSTNAME>) ha vuelto del estado Inactivo"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Estado del sistema <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Sitio: <SITE><br>Ubicación: <LOCATION><br>Respuesta de ping actual: <CUR_TIME> ms<br>Respuesta media del sistema: <AVG_TIME> ms<br>Disponibilidad del sistema: <AVAILABILITY><br>Total de comprobaciones desde la limpieza: <TOT_POLL><br>Total de comprobaciones fallidas: <FAIL_POLL><br>Última fecha comprobada Activo: <LAST_FAIL><br>Dispositivo anteriormente Inactivo durante: <DOWNTIME><br><br>Información SNMP:<br>Nombre - <SNMP_HOSTNAME><br>Ubicación - <SNMP_LOCATION><br>Tiempo de actividad - <UPTIMETEXT> (<UPTIME> ms)<br>Sistema - <SNMP_SYSTEM><br><br>NOTA: <NOTES><br>Notas del dispositivo: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "Mensaje de recuperación del dispositivo"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Este es el mensaje que se mostrará como cuerpo del mensaje en todos los mensajes de dispositivo Activo / Inactivo (máx. 1024 caracteres).  Se permite HTML, pero se eliminará en los correos de solo texto.  Hay varias etiquetas de reemplazo comunes que se pueden usar, entre ellas:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Estado del sistema <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Sitio: <SITE><br>Ubicación: <LOCATION><br>Respuesta de ping actual: <CUR_TIME> ms<br>Respuesta media del sistema: <AVG_TIME> ms<br>Disponibilidad del sistema: <AVAILABILITY><br>Total de comprobaciones desde la limpieza: <TOT_POLL><br>Total de comprobaciones fallidas: <FAIL_POLL><br>Última fecha comprobada Activo: <LAST_FAIL><br>Dispositivo anteriormente Inactivo durante: <DOWNTIME><br><br>Información SNMP:<br>Nombre - <SNMP_HOSTNAME><br>Ubicación - <SNMP_LOCATION><br>Tiempo de actividad - <UPTIMETEXT> (<UPTIME> ms)<br>Sistema - <SNMP_SYSTEM><br><br>NOTA: <NOTES><br>Notas del dispositivo: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Mensaje de alerta/advertencia Predeterminados"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Mensaje de alerta de umbral"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Se ha emitido una alerta que requiere su atención. <br><br><strong>Dispositivo</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mensaje</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Este es el mensaje que se mostrará en la parte superior de todas las alertas de umbral (máx. 1024 caracteres).  Se permite HTML, pero se eliminará en los correos de solo texto.  Hay varias etiquetas de reemplazo comunes que se pueden usar, entre ellas:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Se ha emitido una alerta que requiere su atención. <br><br><strong>Dispositivo</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mensaje</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Mensaje de advertencia de umbral"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Este es el mensaje que se mostrará en la parte superior de todas las advertencias de umbral (máx. 1024 caracteres).  Se permite HTML, pero se eliminará en los correos de solo texto.  Hay varias etiquetas de reemplazo comunes que se pueden usar, entre ellas:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Mensaje de alerta de umbral"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Se ha emitido una advertencia que requiere su atención. <br><br><strong>Dispositivo</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mensaje</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Mensaje de restablecimiento de umbral"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Este es el mensaje que se mostrará en la parte superior de todas las advertencias de umbral (máx. 1024 caracteres).  Se permite HTML, pero se eliminará en los correos de solo texto.  Hay varias etiquetas de reemplazo comunes que se pueden usar, entre ellas:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Mensaje de advertencia de umbral"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Un umbral ha vuelto a su estado normal. <br><br><strong>Dispositivo</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mensaje</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Este es el mensaje que se mostrará en la parte superior de todas las notificaciones de restablecimiento de umbral (máx. 1024 caracteres).  Se permite HTML, pero se eliminará en los correos de solo texto.  Hay varias etiquetas de reemplazo comunes que se pueden usar, entre ellas:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Un umbral ha vuelto a su estado normal. <br><br><strong>Dispositivo</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Mensaje</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Mensaje de restablecimiento de umbral"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "Plantilla de umbral Plantilla de datos subordinados no encontrada!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Plantilla de umbral de fuente de datos subordinada no encontrada!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3265,18 +3282,6 @@ msgstr "Suspender las notificaciones hasta que se limpie el umbral"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Reanudar notificaciones para este umbral superado"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Reconocimientos"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Fecha"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Comentario no encontrado"
 
 #: thold_graph.php
 msgid "Ack History"
