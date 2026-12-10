@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: thold on cacti 1.1.34\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-25 17:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.cacti.net/projects/cacti/thold/zh_Hans/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "按状态"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "确认"
+
+#: includes/display.php
+msgid "Date"
+msgstr "日期"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "未找到注释"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "图形模板"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "基本"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "禁用所有阈值"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "选中此框将禁用所有阈值上的警报。 当需要在您的网络上执行维护时可以使用此功能。"
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "禁用所有阈值"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "通知首选项"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "禁用旧版通知"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "选中此框将禁用所有阈值上的传统警报。 传统警报定义为与通知列表无关的任何特定电子邮件警报。"
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "禁用旧版通知"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "如果选中，则在阈值模板上创建时，默认情况下，其通知设置将由阈值模板拥有。"
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "启用命令执行"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "选中此框将启用在阈值违规和恢复事件上运行命令的功能。"
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "启用死/恢复主机通知"
+msgid "Enable Command Execution"
+msgstr "启用命令执行"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "选中此框将能够维护阈值的自定义电子邮件正文。"
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "启用通知队列"
+msgid "Enable Per Thold Notification"
+msgstr "启用死/恢复主机通知"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "选中此框将Thold从执行内联通知切换到使用通知守护程序，或使用通知轮询器在带外执行的通知。"
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "警告通知列表"
+msgid "Enable Notification Queue"
+msgstr "启用通知队列"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "如果您希望“警告通知列表”收件人除了接收“警报通知”列表收件人之外，还接收“警报电子邮件”，请选中此框。当“警告通知”转到“管理员”，而“警报通知”转到了“管理”时，此情况适用。"
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "阈值守护进程"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "警告通知列表"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "启用阈值守护程序"
+msgid "Threshold Daemon"
+msgstr "阈值守护进程"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "选中此框将启用专用的Threshold守护进程。 这可以用来提高系统性能和/或将阈值监视分布到单独的服务器。"
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "强制阈值守护进程调试"
+msgid "Enable Threshold Daemon"
+msgstr "启用阈值守护程序"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "选中此框将在从SystemD或通过命令行进行操作时启用阈值守护程序调试。此更改是动态的，并将在下一个阈值循环开始时立即生效。"
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "强制阈值守护进程调试"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "记录"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "日志阈值违规"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "启用将所有阈值故障记录到Cacti日志。"
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "日志阈值违规"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "在日志中显示数据源名称如果不存在。"
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "日志阈值更改"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "启用将所有阈值更改记录到Cacti日志。"
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "日志阈值更改"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "电子邮件选项"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "以紧急优先发送电子邮件"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "允许您设置紧急优先的电子邮件"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "作为文本发送警报"
+msgid "Send Emails with Urgent Priority"
+msgstr "以紧急优先发送电子邮件"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "如果选中，这将导致所有警报以纯文本电子邮件的形式发送，而不显示图表。 默认值是HTML电子邮件，图中嵌入了电子邮件。"
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "为每个地址单独发送电子邮件"
+msgid "Send Alerts as Text"
+msgstr "作为文本发送警报"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "如果选中，将为每个地址单独发送所有电子邮件。"
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "为每个地址单独发送电子邮件"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,11 +1269,11 @@ msgid "Device Notification Options"
 msgstr "死设备通知"
 
 #: includes/settings.php
-msgid "Enable Notifications"
+msgid "Enable Dead/Recovering host notification"
 msgstr "启用死/恢复主机通知"
 
 #: includes/settings.php
-msgid "Enable Dead/Recovering host notification"
+msgid "Enable Notifications"
 msgstr "启用死/恢复主机通知"
 
 #: includes/settings.php
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "如果选择全局通知列表，则这是电子邮件地址，将发送死设备通知。"
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "设备错误： <DESCRIPTION> (<HOSTNAME>)挂了"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "离线设备主题"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "这是将用于设备宕机消息的电子邮件主题。可使用以下几个常用替换标签：<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062（如果是宕机消息，则为上次正常状态的持续时间）&#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "设备错误： <DESCRIPTION> (<HOSTNAME>)挂了"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "离线设备消息"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "系统错误: <DESCRIPTION> (<HOSTNAME>) 是 <DOWN/UP><br><br>站点: <SITE><br>位置: <LOCATION><br>原因: <MESSAGE><br>平均系统响应: <AVG_TIME> ms<br>系统可用性: <AVAILABILITY><br>清除之后的总检查: <TOT_POLL><br>总失败检查: <FAIL_POLL><br>上次日期检查DOWN: <LAST_FAIL><br>设备以前为: <DOWNTIME><br>注意: <NOTES><br>设备备注: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "这是将显示为所有正常/宕机设备消息正文的消息（最多 1024 个字符）。允许使用 HTML，但在纯文本电子邮件中会被移除。可使用以下几个常用替换标签：<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062（如果是宕机消息，则为上次正常状态的持续时间）&#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "系统错误: <DESCRIPTION> (<HOSTNAME>) 是 <DOWN/UP><br><br>站点: <SITE><br>位置: <LOCATION><br>原因: <MESSAGE><br>平均系统响应: <AVG_TIME> ms<br>系统可用性: <AVAILABILITY><br>清除之后的总检查: <TOT_POLL><br>总失败检查: <FAIL_POLL><br>上次日期检查DOWN: <LAST_FAIL><br>设备以前为: <DOWNTIME><br>注意: <NOTES><br>设备备注: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "设备注意： <DESCRIPTION> (<HOSTNAME>)从DOWN状态返回"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "这是将用于设备恢复消息的电子邮件主题。可使用以下几个常用替换标签：<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "设备注意： <DESCRIPTION> (<HOSTNAME>)从DOWN状态返回"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>系统 <DESCRIPTION> (<HOSTNAME>) 状态：<DOWN/UP><br><br>站点：<SITE><br>位置：<LOCATION><br>当前 ping 响应：<CUR_TIME> ms<br>平均系统响应：<AVG_TIME> ms<br>系统可用性：<AVAILABILITY><br>清除后的总检查次数：<TOT_POLL><br>总失败检查次数：<FAIL_POLL><br>上次检查为 UP 的日期：<LAST_FAIL><br>设备先前处于 DOWN 的时长：<DOWNTIME><br><br>SNMP 信息：<br>名称 - <SNMP_HOSTNAME><br>位置 - <SNMP_LOCATION><br>运行时间 - <UPTIMETEXT> (<UPTIME> ms)<br>系统 - <SNMP_SYSTEM><br><br>注意：<NOTES><br>设备备注：<DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "恢复设备消息"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "这是将显示为所有UP/DOWN设备消息（255 Char MAX）的消息主体的消息.  HTML是允许的, 但将被删除仅用于文本电子邮件。 有几个描述符可以使用.<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>系统 <DESCRIPTION> (<HOSTNAME>) 状态：<DOWN/UP><br><br>站点：<SITE><br>位置：<LOCATION><br>当前 ping 响应：<CUR_TIME> ms<br>平均系统响应：<AVG_TIME> ms<br>系统可用性：<AVAILABILITY><br>清除后的总检查次数：<TOT_POLL><br>总失败检查次数：<FAIL_POLL><br>上次检查为 UP 的日期：<LAST_FAIL><br>设备先前处于 DOWN 的时长：<DOWNTIME><br><br>SNMP 信息：<br>名称 - <SNMP_HOSTNAME><br>位置 - <SNMP_LOCATION><br>运行时间 - <UPTIMETEXT> (<UPTIME> ms)<br>系统 - <SNMP_SYSTEM><br><br>注意：<NOTES><br>设备备注：<DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "警报/警告消息默认值"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "阈值警报消息"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "警报已经发布，需要您的关注。<br><br><strong>设备</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>消息</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "这是将显示在所有阈值警报 (255 CHAR MAX) 顶部的消息. HTML是允许的, 但将仅删除文本电子邮件. 可以使用几个描述符<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060TIME&#062 &#060URL&#062 &#060GRAPHID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "警报已经发布，需要您的关注。<br><br><strong>设备</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>消息</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "阈值警告消息"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "这是将显示在所有阈值警告顶部的消息（最多 1024 个字符）。允许使用 HTML，但在纯文本电子邮件中将被移除。有几个常用的替换标签可供使用，包括：<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "阈值警报消息"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "警告已经发出，需要您的注意。<br><br><strong>设备</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>消息</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "阈值恢复消息"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "这是将显示在所有阈值警告顶部的消息（最多 1024 个字符）。允许使用 HTML，但在纯文本电子邮件中将被移除。有几个常用的替换标签可供使用，包括：<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "阈值警告消息"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "阈值已恢复正常状态。<br><br><strong>设备</strong>：<DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>：<URL><br><strong>消息</strong>：<SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "这是将显示在所有阈值恢复通知顶部的消息（最多 1024 个字符）。允许使用 HTML，但在纯文本电子邮件中将被移除。有几个常用的替换标签可供使用，包括：<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "阈值已恢复正常状态。<br><br><strong>设备</strong>：<DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>：<URL><br><strong>消息</strong>：<SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "阈值恢复消息"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "未找到阈值模板从属数据模板！"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "未找到阈值模板从属数据源！"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3263,18 +3280,6 @@ msgstr "暂停通知直到阈值解除"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "恢复此已越限阈值的通知"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "确认"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "日期"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "未找到注释"
 
 #: thold_graph.php
 msgid "Ack History"
