@@ -412,7 +412,8 @@ function thold_time_warning(array &$thold_data, array $context, array $h, bool $
 /**
  * thold_time_normal - Time Based evaluation when the reading is back within all limits: picks the
  * warning or alert restoral, or logs a restoral that never reached its trigger, and stores the
- * window counts.
+ * window counts. With "Disable Restoration Email" on, an alerting threshold resets without
+ * notifying.
  *
  * @param array $thold_data The threshold row, updated in place.
  * @param array $context    The shared settings and recipients from thold_evaluation_context().
@@ -441,15 +442,19 @@ function thold_time_normal(array &$thold_data, array $context, array $h, bool $m
 		thold_time_restoral_from_alert($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
 	} elseif ($alertstat != 0 && $warning_failures >= $warning_trigger && $thold_data['restored_alert'] != 'on') {
 		thold_time_restoral_from_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
-	} elseif ($alertstat != 0 && $thold_data['restored_alert'] != 'on') {
+	} elseif ($alertstat != 0) {
 		/*
 		 * Neither the warning nor the alert failure counts reached
 		 * their trigger, but the threshold was alerting last poll
 		 * and is normal now: log the restoral so it is visible in
 		 * the log, without re-sending a notification for a state
-		 * transition that never crossed its own trigger.
+		 * transition that never crossed its own trigger. With
+		 * "Disable Restoration Email" on, the state still resets,
+		 * silently, as on the Hi / Low path.
 		 */
-		thold_record_transition($thold_data, 2, '', ST_NOTIFYRS, $subject, false, '', '');
+		if ($thold_data['restored_alert'] != 'on') {
+			thold_record_transition($thold_data, 2, '', ST_NOTIFYRS, $subject, false, '', '');
+		}
 
 		db_execute_prepared('UPDATE thold_data
 			SET thold_alert = 0,
