@@ -58,6 +58,7 @@
 			<file>includes/threshold_api.php</file>
 			<file>includes/webapi.php</file>
 			<file>setup.php</file>
+			<file>includes/mcp.php</file>
 
 		</include>
 	</source>

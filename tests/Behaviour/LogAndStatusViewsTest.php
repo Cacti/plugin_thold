@@ -1154,3 +1154,42 @@ describe('Feature: the plugin writes its own diagnostics to the Cacti log', func
 		'a by-reference notice'      => ['Only variables should be passed by reference'],
 	]);
 });
+
+test('MCP counts the status buckets of the requested graph on an up device', function () {
+	thold_test_load(dirname(__DIR__, 2) . '/includes/mcp.php');
+	CactiStubs::$allowedGraphs = [41, 42, 43, 44];
+	CactiStubs::$configOptions['thold_recent_time'] = 600;
+	$pdo = bdd_logs_database([
+		['id' => 1, 'thold_alert' => 1, 'thold_hi' => 90, 'thold_fail_count' => 2],
+		['id' => 2, 'thold_type' => 1, 'bl_alert' => 1, 'bl_fail_count' => 2],
+		['id' => 3, 'thold_alert' => 1, 'thold_warning_hi' => 60, 'thold_warning_fail_count' => 2],
+		['id' => 4, 'thold_alert' => 1, 'thold_hi' => 90],
+		['id' => 5], ['id' => 6], ['id' => 7, 'acknowledgment' => 'on'],
+		['id' => 8, 'thold_enabled' => 'off'], ['id' => 9], ['id' => 10], ['id' => 11],
+	], [
+		['threshold_id' => 5, 'status' => ST_RESTORAL, 'time' => time() - 60],
+		['threshold_id' => 6, 'status' => ST_RESTORAL, 'time' => time() - 1200],
+	]);
+	$pdo->exec('CREATE TABLE graph_local (id INTEGER, host_id INTEGER)');
+	$pdo->exec('CREATE TABLE host (id INTEGER, status INTEGER)');
+	$pdo->exec('INSERT INTO host VALUES (1, 3), (2, 1)');
+	$pdo->exec('INSERT INTO graph_local VALUES (41, 1), (42, 1), (43, 2), (44, 1)');
+	$pdo->exec('ALTER TABLE thold_data ADD COLUMN local_graph_id INTEGER DEFAULT 41');
+	$pdo->exec('UPDATE thold_data SET local_graph_id = 42 WHERE id = 10');
+	$pdo->exec('UPDATE thold_data SET local_graph_id = 43 WHERE id = 11');
+	CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', function ($sql) use ($pdo) {
+		$calls = CactiStubs::callsTo('db_fetch_assoc_prepared');
+		$query = $pdo->prepare(str_replace('"', "'", $sql));
+		$query->execute(end($calls)['params']);
+
+		return $query->fetchAll(PDO::FETCH_ASSOC);
+	});
+
+	$counts = thold_mcp_graph_threshold_status(25, (object) ['graphId' => 41]);
+	expect($counts)->toBe(['alert' => 1, 'baselineAlert' => 1, 'warning' => 1, 'notice' => 1,
+		'recovered' => 1, 'ok' => 2, 'acknowledgment' => 1, 'disabled' => 1]);
+	$empty = array_fill_keys(array_keys($counts), 0);
+	expect(thold_mcp_graph_threshold_status(25, (object) ['graphId' => 42]))->toBe(array_replace($empty, ['ok' => 1]));
+	expect(thold_mcp_graph_threshold_status(25, (object) ['graphId' => 43]))->toBe($empty);
+	expect(thold_mcp_graph_threshold_status(25, (object) ['graphId' => 44]))->toBe($empty);
+});

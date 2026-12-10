@@ -107,6 +107,8 @@ function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null
 		return false;
 	}
 
+	api_plugin_register_hook('thold', 'abilities_register', 'thold_abilities_register', 'includes/mcp.php');
+
 	// Insert CSS and JavaScript
 	api_plugin_register_hook($plugin, 'page_head', 'thold_page_head', 'setup.php');
 
