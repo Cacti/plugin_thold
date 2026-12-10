@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Amharic\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "በሁኔታ"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "የማረጋገጫ መልዕክት"
+
+#: includes/display.php
+msgid "Date"
+msgstr "ቀን"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "አስተያየት አልተገኘም"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "የግራፍ የጊዜ ገደብ"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "አጠቃላይ"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "ሁሉንም ገደቦች አሰናክል"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "ይህን ሳጥን መምረጥ በሁሉም ገደቦች ላይ ማንቂያን ያሰናክላል። ይህ በአውታረ መረብዎ ላይ ጥገና ማድረግ አስፈላጊ በሚሆንበት ጊዜ ሊያገለግል ይችላል።"
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "ሁሉንም ገደቦች አሰናክል"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "የማሳወቂያ ምርጫዎች"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "የቆዩ ማሳወቂያዎችን አሰናክል"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "ይህን ሳጥን መምረጥ በሁሉም ገደቦች ላይ የቆየ ማንቂያን ያሰናክላል። የቆየ ማንቂያ ከማሳወቂያ ዝርዝር ጋር ያልተገናኘ ማንኛውም የተወሰነ የኢሜይል ማንቂያ ተብሎ ይገለጻል።"
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "የቆዩ ማሳወቂያዎችን አሰናክል"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "ይህ ከተመረጠ፣ የገደብ አብነት በሚፈጥሩበት ጊዜ፣ የማሳወቂያ ቅንብሮቹ በነባሪ በገደብ አብነቱ ባለቤትነት ስር ይሆናሉ።"
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "የትዕዛዝ አፈጻጸምን አንቃ"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "ይህን ሳጥን መምረጥ በገደብ ጥሰት እና መልሶ ማግኛ ክስተቶች ላይ ትዕዛዞችን የማስኬድ ችሎታን ያነቃል።"
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "የእያንዳንዱን Thold ማሳወቂያ አንቃ"
+msgid "Enable Command Execution"
+msgstr "የትዕዛዝ አፈጻጸምን አንቃ"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "ይህን ሳጥን መምረጥ ለገደቦች ብጁ የኢሜይል አካሎችን የማቆየት ችሎታን ያነቃል።"
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "የማሳወቂያ ወረፋን አንቃ"
+msgid "Enable Per Thold Notification"
+msgstr "የእያንዳንዱን Thold ማሳወቂያ አንቃ"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "ይህን ሳጥን መምረጥ Tholdን በመስመር ውስጥ ማሳወቂያ ከማድረግ ወደ የማሳወቂያ ዴሞንን ወይም በማሳወቂያ ፖለር በኩል ከባንድ ውጭ የሚከናወኑ ማሳወቂያዎችን ወደ መጠቀም ይቀይረዋል።"
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "የማስጠንቀቂያ ማሳወቂያ ዝርዝሮች ላይ የማንቂያ ኢሜይሎችን መላክን አንቃ"
+msgid "Enable Notification Queue"
+msgstr "የማሳወቂያ ወረፋን አንቃ"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "የማስጠንቀቂያ ማሳወቂያ ዝርዝር ተቀባዮች ከማንቂያ ማሳወቂያ ዝርዝር ተቀባዮች በተጨማሪ የማንቂያ ኢሜይሎችን እንዲቀበሉ ከፈለጉ ይህን ሳጥን ይምረጡ። ይህ ሁኔታ የማስጠንቀቂያ ማሳወቂያዎች ወደ አስተዳዳሪዎች እና የማንቂያ ማሳወቂያዎች ወደ አመራር ሲሄዱ ተግባራዊ ይሆናል።"
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "የገደብ ዴሞን"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "የማስጠንቀቂያ ማሳወቂያ ዝርዝሮች ላይ የማንቂያ ኢሜይሎችን መላክን አንቃ"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "የገደብ ዴሞንን አንቃ"
+msgid "Threshold Daemon"
+msgstr "የገደብ ዴሞን"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "ይህን ሳጥን መምረጥ የተወሰነ የገደብ ዴሞን አጠቃቀምን ያነቃል። ይህ የስርዓት አፈጻጸምን ለመጨመር እና/ወይም የገደብ ክትትልን ወደ ተለየ አገልጋይ ለማሰራጨት ሊያገለግል ይችላል።"
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "የገደብ ዴመን ማረሚያን አስገድድ"
+msgid "Enable Threshold Daemon"
+msgstr "የገደብ ዴሞንን አንቃ"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "ይህን ሳጥን መምረጥ ከSystemD ወይም በትዕዛዝ መስመር ሲሰራ የገደብ ዴሞን ማረምን (debug) ያነቃል። ይህ ለውጥ ተለዋዋጭ ነው እና ቀጣዩ የገደብ ዑደት እንደጀመረ ወዲያውኑ ተግባራዊ ይሆናል።"
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "የገደብ ዴመን ማረሚያን አስገድድ"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "ምዝገባ"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "የገደብ ጥሰቶችን መዝግብ"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "ሁሉንም የገደብ ውድቀቶች ወደ Cacti መዝገብ መመዝገብ አንቃ።"
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "የገደብ ጥሰቶችን መዝግብ"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "የውሂብ ምንጭ ስም ከሌለ በምዝግብ ማስታወሻው ውስጥ አሳይ።"
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "የገደብ ለውጦችን መዝግብ"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "ሁሉንም የገደብ ለውጦች ወደ Cacti መዝገብ መመዝገብ አንቃ።"
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "የገደብ ለውጦችን መዝግብ"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "የኢሜይል አማራጮች"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "ኢሜይሎችን በአስቸኳይ ቅድሚያ ላክ"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "ኢሜይሎችን በአስቸኳይ ቅድሚያ እንዲያዘጋጁ ያስችልዎታል"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "ማንቂያዎችን እንደ ጽሑፍ ላክ"
+msgid "Send Emails with Urgent Priority"
+msgstr "ኢሜይሎችን በአስቸኳይ ቅድሚያ ላክ"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "ይህ ከተመረጠ፣ ሁሉም ማንቂያዎች ያለ ግራፍ እንደ ግልጽ ጽሑፍ ኢሜይሎች እንዲላኩ ያደርጋል። ነባሪው ግራፉ በኢሜይሉ ውስጥ የተካተተ HTML ኢሜይሎች ነው።"
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "ለእያንዳንዱ አድራሻ ኢሜይልን በተናጠል ላክ"
+msgid "Send Alerts as Text"
+msgstr "ማንቂያዎችን እንደ ጽሑፍ ላክ"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "ይህ ከተመረጠ፣ ሁሉም ኢሜይሎች ለእያንዳንዱ አድራሻ በተናጠል እንዲላኩ ያደርጋል።"
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "ለእያንዳንዱ አድራሻ ኢሜይልን በተናጠል ላክ"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "የመሣሪያ ማሳወቂያ አማራጮች"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "ማሳወቂያዎችን አንቃ"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "የጠፋ/የሚያገግም አስተናጋጅ ማሳወቂያን አንቃ"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "ማሳወቂያዎችን አንቃ"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "ዓለም አቀፍ የማሳወቂያ ዝርዝር ከተመረጠ የሞቱ መሳሪያዎች ማሳወቂያዎች የሚላኩበት የኢሜይል አድራሻ ይህ ነው።"
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "የመሣሪያ ስህተት፡ <DESCRIPTION> (<HOSTNAME>) ጠፍቷል (DOWN)"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "የወረደ ርዕስ"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "ይህ ለተቋረጡ መሳሪያዎች መልእክቶች የሚያገለግለው የኢሜይል ርዕስ ነው። ሊካተቱ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች አሉ፦<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (የተቋረጠ መልእክት ከሆነ የመጨረሻው የሥራ ሁኔታ ቆይታ) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "የመሣሪያ ስህተት፡ <DESCRIPTION> (<HOSTNAME>) ጠፍቷል (DOWN)"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "የወረደ መልዕክት"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "የስርዓት ስህተት : <DESCRIPTION> (<HOSTNAME>) <DOWN/UP> ነው<br><br>ጣቢያ: <SITE><br>አካባቢ: <LOCATION><br>ምክንያት: <MESSAGE><br>አማካይ የስርዓት ምላሽ: <AVG_TIME> ms<br>የስርዓት ተገኝነት: <AVAILABILITY><br>ከጸዳ በኋላ ጠቅላላ ፍተሻዎች: <TOT_POLL><br>ጠቅላላ ያልተሳኩ ፍተሻዎች: <FAIL_POLL><br>ለመጨረሻ ጊዜ ወድቆ የተረጋገጠበት ቀን : <LAST_FAIL><br>መሣሪያው ቀደም ሲል የሰራበት ጊዜ: <DOWNTIME><br>ማስታወሻዎች: <NOTES><br>የመሣሪያ ማስታወሻዎች: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "ይህ የሁሉም የUP / Down መሣሪያ መልእክቶች ዋና አካል ሆኖ የሚታየው መልእክት ነው (ቢበዛ 1024 ቁምፊዎች)። HTML ይፈቀዳል፣ ነገር ግን ለጽሑፍ ብቻ ኢሜይሎች ይወገዳል። ሊካተቱ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች አሉ፦<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (የተቋረጠ መልእክት ከሆነ የመጨረሻው የሥራ ሁኔታ ቆይታ) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "የስርዓት ስህተት : <DESCRIPTION> (<HOSTNAME>) <DOWN/UP> ነው<br><br>ጣቢያ: <SITE><br>አካባቢ: <LOCATION><br>ምክንያት: <MESSAGE><br>አማካይ የስርዓት ምላሽ: <AVG_TIME> ms<br>የስርዓት ተገኝነት: <AVAILABILITY><br>ከጸዳ በኋላ ጠቅላላ ፍተሻዎች: <TOT_POLL><br>ጠቅላላ ያልተሳኩ ፍተሻዎች: <FAIL_POLL><br>ለመጨረሻ ጊዜ ወድቆ የተረጋገጠበት ቀን : <LAST_FAIL><br>መሣሪያው ቀደም ሲል የሰራበት ጊዜ: <DOWNTIME><br>ማስታወሻዎች: <NOTES><br>የመሣሪያ ማስታወሻዎች: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "የመሣሪያ ማሳወቂያ፡ <DESCRIPTION> (<HOSTNAME>) ከDOWN ሁኔታ ተመልሷል"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "ይህ ለሚያገግሙ መሳሪያዎች መልእክቶች የሚያገለግለው የኢሜይል ርዕስ ነው። ሊካተቱ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች አሉ፦<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "የመሣሪያ ማሳወቂያ፡ <DESCRIPTION> (<HOSTNAME>) ከDOWN ሁኔታ ተመልሷል"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>የስርዓት <DESCRIPTION> (<HOSTNAME>) ሁኔታ፦ <DOWN/UP><br><br>ጣቢያ፦ <SITE><br>አካባቢ፦ <LOCATION><br>የአሁኑ የping ምላሽ፦ <CUR_TIME> ms<br>አማካይ የስርዓት ምላሽ፦ <AVG_TIME> ms<br>የስርዓት ተገኝነት፦ <AVAILABILITY><br>ከጸዳ ወዲህ ጠቅላላ ፍተሻዎች፦ <TOT_POLL><br>ጠቅላላ ያልተሳኩ ፍተሻዎች፦ <FAIL_POLL><br>ለመጨረሻ ጊዜ UP የተፈተሸበት ቀን፦ <LAST_FAIL><br>መሣሪያ ቀደም ሲል DOWN የነበረበት ጊዜ፦ <DOWNTIME><br><br>የSNMP መረጃ፦<br>ስም - <SNMP_HOSTNAME><br>አካባቢ - <SNMP_LOCATION><br>የስራ ጊዜ - <UPTIMETEXT> (<UPTIME> ms)<br>ስርዓት - <SNMP_SYSTEM><br><br>ማስታወሻ፦ <NOTES><br>የመሣሪያ ማስታወሻዎች፦ <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "የማገገሚያ መልዕክት"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "ይህ የሁሉም የUP / Down መሣሪያ መልእክቶች ዋና አካል ሆኖ የሚታየው መልእክት ነው (ቢበዛ 1024 ቁምፊዎች)። HTML ይፈቀዳል፣ ነገር ግን ለጽሑፍ ብቻ ኢሜይሎች ይወገዳል። ሊካተቱ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች አሉ፦<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>የስርዓት <DESCRIPTION> (<HOSTNAME>) ሁኔታ፦ <DOWN/UP><br><br>ጣቢያ፦ <SITE><br>አካባቢ፦ <LOCATION><br>የአሁኑ የping ምላሽ፦ <CUR_TIME> ms<br>አማካይ የስርዓት ምላሽ፦ <AVG_TIME> ms<br>የስርዓት ተገኝነት፦ <AVAILABILITY><br>ከጸዳ ወዲህ ጠቅላላ ፍተሻዎች፦ <TOT_POLL><br>ጠቅላላ ያልተሳኩ ፍተሻዎች፦ <FAIL_POLL><br>ለመጨረሻ ጊዜ UP የተፈተሸበት ቀን፦ <LAST_FAIL><br>መሣሪያ ቀደም ሲል DOWN የነበረበት ጊዜ፦ <DOWNTIME><br><br>የSNMP መረጃ፦<br>ስም - <SNMP_HOSTNAME><br>አካባቢ - <SNMP_LOCATION><br>የስራ ጊዜ - <UPTIMETEXT> (<UPTIME> ms)<br>ስርዓት - <SNMP_SYSTEM><br><br>ማስታወሻ፦ <NOTES><br>የመሣሪያ ማስታወሻዎች፦ <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "የማንቂያ/ማስጠንቀቂያ መልእክት ነባሪዎች"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "የገደብ ማንቂያ መልእክት"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "ትኩረትዎን የሚፈልግ ማንቂያ ወጥቷል። <br><br><strong>መሣሪያ</strong>፦ <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>፦ <URL><br><strong>መልእክት</strong>፦ <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "ይህ በሁሉም የገደብ ማንቂያዎች አናት ላይ የሚታይ መልእክት ነው (ከፍተኛው 1024 ቁምፊዎች)። HTML ይፈቀዳል፣ ነገር ግን ለጽሑፍ ብቻ ኢሜይሎች ይወገዳል። ጥቅም ላይ ሊውሉ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች የሚከተሉትን ያካትታሉ፦<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "ትኩረትዎን የሚፈልግ ማንቂያ ወጥቷል። <br><br><strong>መሣሪያ</strong>፦ <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>፦ <URL><br><strong>መልእክት</strong>፦ <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "የገደብ ማስጠንቀቂያ መልዕክት"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "ይህ በሁሉም የገደብ ማስጠንቀቂያዎች አናት ላይ የሚታይ መልእክት ነው (ከፍተኛው 1024 ቁምፊዎች)። HTML ይፈቀዳል፣ ነገር ግን ለጽሑፍ ብቻ ኢሜይሎች ይወገዳል። ጥቅም ላይ ሊውሉ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች የሚከተሉትን ያካትታሉ፦<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
+msgid "Threshold Alert Message"
+msgstr "የገደብ ማንቂያ መልእክት"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "ትኩረትዎን የሚሻ ማስጠንቀቂያ ወጥቷል። <br><br><strong>መሣሪያ</strong>፦ <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>፦ <URL><br><strong>መልዕክት</strong>፦ <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "የገደብ ወደ ነበረበት መመለስ መልእክት"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "ይህ በሁሉም የገደብ ማስጠንቀቂያዎች አናት ላይ የሚታይ መልእክት ነው (ከፍተኛው 1024 ቁምፊዎች)። HTML ይፈቀዳል፣ ነገር ግን ለጽሑፍ ብቻ ኢሜይሎች ይወገዳል። ጥቅም ላይ ሊውሉ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች የሚከተሉትን ያካትታሉ፦<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "የገደብ ማስጠንቀቂያ መልዕክት"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "አንድ ገደብ ወደ መደበኛ ሁኔታ ተመልሷል። <br><br><strong>መሣሪያ</strong>፦ <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>፦ <URL><br><strong>መልዕክት</strong>፦ <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "ይህ በሁሉም የገደብ ወደ ነበረበት መመለስ ማሳወቂያዎች አናት ላይ የሚታይ መልእክት ነው (ከፍተኛው 1024 ቁምፊዎች)። HTML ይፈቀዳል፣ ነገር ግን ለጽሑፍ ብቻ ኢሜይሎች ይወገዳል። ጥቅም ላይ ሊውሉ የሚችሉ በርካታ የተለመዱ መተኪያ መለያዎች የሚከተሉትን ያካትታሉ፦<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#60DNOTES&#62"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "አንድ ገደብ ወደ መደበኛ ሁኔታ ተመልሷል። <br><br><strong>መሣሪያ</strong>፦ <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>፦ <URL><br><strong>መልዕክት</strong>፦ <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "የገደብ ወደ ነበረበት መመለስ መልእክት"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "የገደብ አብነት ተገዥ የውሂብ አብነት አልተ�
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "የገደብ አብነት ተገዥ የውሂብ ምንጭ አልተገኘም!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3264,18 +3281,6 @@ msgstr "ገደቡ እስኪጸዳ ድረስ ማሳወቂያዎችን አግድ"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "ለዚህ ለተጣሰ ገደብ ማሳወቂያዎችን አስቀጥል"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "የማረጋገጫ መልዕክት"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "ቀን"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "አስተያየት አልተገኘም"
 
 #: thold_graph.php
 msgid "Ack History"
