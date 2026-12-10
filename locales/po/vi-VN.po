@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/thold/vi/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "Theo trạng thái"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Lời xác nhận"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Ngày"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Không tìm thấy ghi chú"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Biểu đồ thời gian"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "Chung"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Vô hiệu hóa tất cả các ngưỡng"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Chọn hộp này sẽ tắt Cảnh báo trên tất cả Ngưỡng. Điều này có thể được sử dụng khi cần thiết để thực hiện bảo trì trên mạng của bạn."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Vô hiệu hóa tất cả các ngưỡng"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "Tùy chọn thông báo"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Vô hiệu hóa thông báo di sản"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Chọn hộp này sẽ vô hiệu hóa Cảnh báo kế thừa trên tất cả các Ngưỡng. Cảnh báo kế thừa được định nghĩa là bất kỳ Cảnh báo email cụ thể nào không được liên kết với Danh sách thông báo."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Vô hiệu hóa thông báo di sản"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Nếu được chọn, khi tạo tại Mẫu ngưỡng, Cài đặt thông báo của nó, theo mặc định sẽ thuộc sở hữu của Mẫu ngưỡng."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Bật thực thi lệnh"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Chọn hộp này sẽ cho phép khả năng chạy các lệnh đối với các sự kiện vi phạm và phục hồi Ngưỡng."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Kích hoạt thông báo mỗi lần"
+msgid "Enable Command Execution"
+msgstr "Bật thực thi lệnh"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Chọn hộp này sẽ cho phép khả năng duy trì các nội dung Email tùy chỉnh cho Ngưỡng."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Bật hàng đợi thông báo"
+msgid "Enable Per Thold Notification"
+msgstr "Kích hoạt thông báo mỗi lần"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Chọn hộp này sẽ chuyển Thold từ gửi thông báo trực tiếp sang sử dụng Notification Daemon hoặc gửi thông báo ngoài luồng bởi Poller thông báo."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Bật gửi email cảnh báo đến danh sách thông báo cảnh báo"
+msgid "Enable Notification Queue"
+msgstr "Bật hàng đợi thông báo"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Chọn hộp này nếu bạn muốn người nhận trong Danh sách thông báo cảnh báo mức Warning cũng nhận được email mức Alert bên cạnh người nhận trong danh sách thông báo Alert. Trường hợp này phù hợp khi thông báo Warning gửi cho Quản trị viên còn thông báo Alert gửi cho Ban quản lý."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Ngưỡng Daemon"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Bật gửi email cảnh báo đến danh sách thông báo cảnh báo"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Kích hoạt ngưỡng Daemon"
+msgid "Threshold Daemon"
+msgstr "Ngưỡng Daemon"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Chọn hộp này sẽ cho phép sử dụng trình nền Ngưỡng chuyên dụng. Điều này có thể được sử dụng để tăng hiệu suất hệ thống và / hoặc để phân phối giám sát Ngưỡng cho một máy chủ riêng biệt."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Ngưỡng Daemon"
+msgid "Enable Threshold Daemon"
+msgstr "Kích hoạt ngưỡng Daemon"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Chọn hộp này sẽ bật chế độ gỡ lỗi cho Threshold Daemon khi chạy từ SystemD hoặc qua dòng lệnh. Thay đổi này có hiệu lực động ngay khi vòng lặp Ngưỡng tiếp theo bắt đầu."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Ngưỡng Daemon"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "Đăng nhập"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Đăng nhập Ngưỡng vi phạm"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Cho phép ghi nhật ký tất cả các lỗi Ngưỡng vào Nhật ký Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Đăng nhập Ngưỡng vi phạm"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Hiển thị tên Nguồn dữ liệu trong Nhật ký nếu không có."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Thay đổi ngưỡng đăng nhập"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Cho phép ghi nhật ký tất cả các thay đổi Ngưỡng vào Nhật ký Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Thay đổi ngưỡng đăng nhập"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "Tùy chọn gửi email"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Gửi email với mức độ ưu tiên khẩn cấp"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Cho phép bạn đặt Email với mức độ ưu tiên khẩn cấp"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Gửi cảnh báo dưới dạng văn bản"
+msgid "Send Emails with Urgent Priority"
+msgstr "Gửi email với mức độ ưu tiên khẩn cấp"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Nếu được chọn, điều này sẽ khiến tất cả Cảnh báo được gửi dưới dạng Email văn bản thuần túy không có biểu đồ. Mặc định là Email HTML với biểu đồ được nhúng trong Email."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Gửi Email riêng cho từng địa chỉ"
+msgid "Send Alerts as Text"
+msgstr "Gửi cảnh báo dưới dạng văn bản"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Nếu được chọn, tất cả email sẽ được gửi riêng lẻ tới từng địa chỉ."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Gửi Email riêng cho từng địa chỉ"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "Tùy chọn thông báo thiết bị"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Kích hoạt thông báo mỗi lần"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Bật thông báo máy chủ chết / khôi phục"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Kích hoạt thông báo mỗi lần"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Đây là Địa chỉ Email mà Thông báo thiết bị chết sẽ được gửi đến nếu Danh sách thông báo toàn cầu được chọn."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Lỗi thiết bị: <DESCRIPTION> ( <HOSTNAME> ) là XUỐNG"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Tiêu đề thiết bị"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Đây là tiêu đề Email sẽ được sử dụng cho các thông báo Thiết bị ngừng hoạt động. Có một số thẻ thay thế phổ biến có thể được sử dụng:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (thời gian hoạt động ở trạng thái trước đó trong trường hợp thông báo ngừng hoạt động) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Lỗi thiết bị: <DESCRIPTION> ( <HOSTNAME> ) là XUỐNG"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Thông báo thiết bị xuống"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Lỗi hệ thống : <DESCRIPTION> (<HOSTNAME>) đang ở trạng thái <DOWN/UP><br><br>Địa điểm: <SITE><br>Vị trí: <LOCATION><br>Lý do: <MESSAGE><br>Phản hồi hệ thống trung bình: <AVG_TIME> ms<br>Mức độ sẵn sàng của hệ thống: <AVAILABILITY><br>Tổng số lần kiểm tra kể từ khi xóa trạng thái: <TOT_POLL><br>Tổng số lần kiểm tra thất bại: <FAIL_POLL><br>Ngày kiểm tra DOWN gần nhất : <LAST_FAIL><br>Thời gian thiết bị UP trước đó: <DOWNTIME><br>GHI CHÚ: <NOTES><br>GHI CHÚ thiết bị: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Đây là nội dung sẽ hiển thị làm phần thân của tất cả thông báo Thiết bị Hoạt động / Ngừng hoạt động (tối đa 1024 ký tự). Cho phép dùng HTML, nhưng sẽ bị loại bỏ đối với Email chỉ văn bản. Có một số thẻ thay thế phổ biến có thể được sử dụng:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (thời gian hoạt động ở trạng thái trước đó trong trường hợp thông báo ngừng hoạt động) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Lỗi hệ thống : <DESCRIPTION> (<HOSTNAME>) đang ở trạng thái <DOWN/UP><br><br>Địa điểm: <SITE><br>Vị trí: <LOCATION><br>Lý do: <MESSAGE><br>Phản hồi hệ thống trung bình: <AVG_TIME> ms<br>Mức độ sẵn sàng của hệ thống: <AVAILABILITY><br>Tổng số lần kiểm tra kể từ khi xóa trạng thái: <TOT_POLL><br>Tổng số lần kiểm tra thất bại: <FAIL_POLL><br>Ngày kiểm tra DOWN gần nhất : <LAST_FAIL><br>Thời gian thiết bị UP trước đó: <DOWNTIME><br>GHI CHÚ: <NOTES><br>GHI CHÚ thiết bị: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Thông báo thiết bị: <DESCRIPTION> ( <HOSTNAME> ) được trả về từ trạng thái DOWN"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Đây là tiêu đề Email sẽ được sử dụng cho các thông báo Thiết bị đang khôi phục. Có một số thẻ thay thế phổ biến có thể được sử dụng:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Thông báo thiết bị: <DESCRIPTION> ( <HOSTNAME> ) được trả về từ trạng thái DOWN"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Trạng thái hệ thống <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Địa điểm: <SITE><br>Vị trí: <LOCATION><br>Phản hồi ping hiện tại: <CUR_TIME> ms<br>Phản hồi hệ thống trung bình: <AVG_TIME> ms<br>Tính khả dụng của hệ thống: <AVAILABILITY><br>Tổng số lần kiểm tra từ khi xóa: <TOT_POLL><br>Tổng số lần kiểm tra thất bại: <FAIL_POLL><br>Ngày kiểm tra hoạt động (UP) gần nhất: <LAST_FAIL><br>Thời gian thiết bị ngừng hoạt động trước đó: <DOWNTIME><br><br>Thông tin SNMP:<br>Tên - <SNMP_HOSTNAME><br>Vị trí - <SNMP_LOCATION><br>Thời gian hoạt động - <UPTIMETEXT> (<UPTIME> ms)<br>Hệ thống - <SNMP_SYSTEM><br><br>LƯU Ý: <NOTES><br>Ghi chú thiết bị: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "Phục hồi tin nhắn thiết bị"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Đây là nội dung sẽ được hiển thị làm phần thân của tất cả thông báo Thiết bị UP / Down (tối đa 1024 ký tự).  Cho phép dùng HTML, nhưng sẽ bị loại bỏ đối với Email chỉ có văn bản thuần.  Có một số thẻ thay thế phổ biến có thể sử dụng bao gồm:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Trạng thái hệ thống <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Địa điểm: <SITE><br>Vị trí: <LOCATION><br>Phản hồi ping hiện tại: <CUR_TIME> ms<br>Phản hồi hệ thống trung bình: <AVG_TIME> ms<br>Tính khả dụng của hệ thống: <AVAILABILITY><br>Tổng số lần kiểm tra từ khi xóa: <TOT_POLL><br>Tổng số lần kiểm tra thất bại: <FAIL_POLL><br>Ngày kiểm tra hoạt động (UP) gần nhất: <LAST_FAIL><br>Thời gian thiết bị ngừng hoạt động trước đó: <DOWNTIME><br><br>Thông tin SNMP:<br>Tên - <SNMP_HOSTNAME><br>Vị trí - <SNMP_LOCATION><br>Thời gian hoạt động - <UPTIMETEXT> (<UPTIME> ms)<br>Hệ thống - <SNMP_SYSTEM><br><br>LƯU Ý: <NOTES><br>Ghi chú thiết bị: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Thông báo cảnh báo / cảnh báo mặc định"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Thông báo ngưỡng"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Một thông báo đã được đưa ra đòi hỏi sự chú ý của bạn. <br><br> <strong>Thiết bị</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Tin nhắn</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Đây là nội dung sẽ được hiển thị ở đầu tất cả Cảnh báo Ngưỡng (tối đa 1024 ký tự).  Cho phép dùng HTML, nhưng sẽ bị loại bỏ đối với Email chỉ có văn bản thuần.  Có một số thẻ thay thế phổ biến có thể sử dụng bao gồm:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Một thông báo đã được đưa ra đòi hỏi sự chú ý của bạn. <br><br> <strong>Thiết bị</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Tin nhắn</strong> : <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Thông báo cảnh báo ngưỡng"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Đây là nội dung sẽ được hiển thị ở đầu tất cả cảnh báo (Warning) Ngưỡng (tối đa 1024 ký tự).  Cho phép dùng HTML, nhưng sẽ bị loại bỏ đối với Email chỉ có văn bản thuần.  Có một số thẻ thay thế phổ biến có thể sử dụng bao gồm:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Thông báo ngưỡng"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Một cảnh báo đã được ban hành đòi hỏi sự chú ý của bạn. <br><br> <strong>Thiết bị</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>Tin nhắn</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Thông báo ngưỡng"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Đây là nội dung sẽ được hiển thị ở đầu tất cả cảnh báo (Warning) Ngưỡng (tối đa 1024 ký tự).  Cho phép dùng HTML, nhưng sẽ bị loại bỏ đối với Email chỉ có văn bản thuần.  Có một số thẻ thay thế phổ biến có thể sử dụng bao gồm:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Thông báo cảnh báo ngưỡng"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Một Ngưỡng đã trở về trạng thái bình thường. <br><br><strong>Thiết bị</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Thông báo</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Đây là nội dung sẽ được hiển thị ở đầu tất cả thông báo khôi phục Ngưỡng (tối đa 1024 ký tự).  Cho phép dùng HTML, nhưng sẽ bị loại bỏ đối với Email chỉ có văn bản thuần.  Có một số thẻ thay thế phổ biến có thể sử dụng bao gồm:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Một Ngưỡng đã trở về trạng thái bình thường. <br><br><strong>Thiết bị</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Thông báo</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Thông báo ngưỡng"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "Không tìm thấy Mẫu Ngưỡng Mẫu dữ liệu phụ!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Mẫu ngưỡng Ngưỡng nguồn dữ liệu phụ không tìm thấy!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3263,18 +3280,6 @@ msgstr "Tạm ngưng thông báo cho đến khi Ngưỡng hết vi phạm"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Tiếp tục thông báo cho Ngưỡng bị vi phạm này"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Lời xác nhận"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Ngày"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Không tìm thấy ghi chú"
 
 #: thold_graph.php
 msgid "Ack History"
