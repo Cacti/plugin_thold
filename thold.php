@@ -1025,7 +1025,7 @@ function list_tholds(): void {
 			}
 
 			$show_units   = ($thold_data['show_units'] ? true : false);
-			$units_suffix = $thold_data['units_suffix'];
+			$units_suffix = html_escape($thold_data['units_suffix']);
 			$decimals     = $thold_data['decimals'];
 
 			if ($baseu == '') {
@@ -1050,7 +1050,7 @@ function list_tholds(): void {
 				$enabled = __('No [Thold]', 'thold');
 			}
 
-			form_selectable_cell($thold_data['external_id'], $thold_data['id'], '', 'left');
+			form_selectable_cell(html_escape($thold_data['external_id']), $thold_data['id'], '', 'left');
 
 			form_selectable_cell($enabled, $thold_data['id'], '', 'left');
 
@@ -1063,7 +1063,7 @@ function list_tholds(): void {
 				form_selectable_cell($bl_type, $thold_data['id'], '', 'right');
 			}
 
-			form_selectable_cell($data_source, $thold_data['id'], '', 'right');
+			form_selectable_cell(html_escape($data_source), $thold_data['id'], '', 'right');
 			form_selectable_cell(thold_format_number($thold_data['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
 
 			switch($thold_data['thold_type']) {
@@ -1408,7 +1408,7 @@ function thold_edit(): void {
 					}
 
 					$show_units   = ($td['show_units'] ? true : false);
-					$units_suffix = $thold_data['units_suffix'];
+					$units_suffix = html_escape($thold_data['units_suffix']);
 					$decimals     = $thold_data['decimals'];
 
 					if (empty($baseu)) {
@@ -1558,10 +1558,10 @@ function thold_edit(): void {
 	$decimals     = $thold_data['decimals'];
 
 	if (isset($thold_data['lastread'])) {
-		$header_text = __('Data Source Item [ %s ] - Current value: [ %s ]',
+		$header_text = __esc('Data Source Item [ %s ] - Current value: [ %s ]',
 			(isset($template_rrd) ? $template_rrd['data_source_name'] : ''), thold_format_number($thold_data['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix), 'thold');
 	} else {
-		$header_text = __('Data Source Item [ %s ] - Current value: [ %s ]',
+		$header_text = __esc('Data Source Item [ %s ] - Current value: [ %s ]',
 			(isset($template_rrd) ? $template_rrd['data_source_name'] : ''), '-', 'thold');
 	}
 

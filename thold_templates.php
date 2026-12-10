@@ -2499,7 +2499,7 @@ function templates(): void {
 			form_alternate_row('line' . $template['id']);
 
 			form_selectable_cell('<a class="linkEditMain" href="' . html_escape('thold_templates.php?action=edit&id=' . $template['id']) . '">' . $name . '</a>', $template['id']);
-			form_selectable_cell($template['external_id'], $template['id']);
+			form_selectable_cell(html_escape($template['external_id']), $template['id']);
 			form_selectable_cell($template['thold_enabled'] == 'on' ? __('Yes', 'thold') : __('No', 'thold'), $template['id']);
 			form_selectable_cell($template['id'], $template['id'], '', 'right');
 			form_selectable_cell('<a class="linkEditMain" href="' . html_escape('thold.php?reset=1&thold_template_id=' . $template['id']) . '">' . $template['thresholds'] . '</a>', $template['id'], '', 'right');
@@ -2513,7 +2513,7 @@ function templates(): void {
 			}
 
 //			form_selectable_cell($thold_types[$template['thold_type']], $template['id'], '', 'left');
-			form_selectable_cell($template['data_source_name'], $template['id'], '', 'left');
+			form_selectable_cell(html_escape($template['data_source_name']), $template['id'], '', 'left');
 			form_selectable_cell($value_hi . ' / ' . $value_warning_hi, $template['id'], '', 'center');
 			form_selectable_cell($value_lo . ' / ' . $value_warning_lo, $template['id'], '', 'center');
 
