@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-28 02:00+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Latvian <https://translate.cacti.net/projects/cacti/thold/lv/>\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Pēc statusa"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Apstiprinājuma ziņojums"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Datums"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Komentārs nav atrasts"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Grafika laika posms"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Vispārīgi"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Atspējot visus sliekšņus"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Atzīmējot šo izvēles rūtiņu, tiks atspējotas trauksmes visiem sliekšņiem. To var izmantot, ja tīklā nepieciešams veikt apkopes darbus."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Atspējot visus sliekšņus"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Paziņojumu preferences"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Atspējot mantotos paziņojumus"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Atzīmējot šo izvēles rūtiņu, tiks atspējotas mantotās trauksmes visiem sliekšņiem. Mantotās trauksmes ir jebkuras konkrētas e-pasta trauksmes, kas nav saistītas ar paziņojumu sarakstu."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Atspējot mantotos paziņojumus"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Ja atzīmēts, izveidojot sliekšņa veidni, tās paziņojumu iestatījumi pēc noklusējuma piederēs sliekšņa veidnei."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Iespējot komandu izpildi"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Atzīmējot šo izvēles rūtiņu, tiks iespējota komandu izpilde sliekšņa pārkāpuma un atjaunošanās notikumos."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Iespējot atsevišķus paziņojumus katram slieksnim"
+msgid "Enable Command Execution"
+msgstr "Iespējot komandu izpildi"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Atzīmējot šo izvēles rūtiņu, tiks iespējota pielāgotu e-pasta tekstu uzturēšana sliekšņiem."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Iespējot paziņojumu rindu"
+msgid "Enable Per Thold Notification"
+msgstr "Iespējot atsevišķus paziņojumus katram slieksnim"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Atzīmējot šo izvēles rūtiņu, Thold pārslēgsies no tūlītējas paziņojumu nosūtīšanas uz paziņojumu dēmona izmantošanu vai paziņojumu nosūtīšanu ārpus joslas, ko veic paziņojumu aptaujātājs."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Iespējot trauksmes e-pastu sūtīšanu brīdinājumu paziņojumu sarakstiem"
+msgid "Enable Notification Queue"
+msgstr "Iespējot paziņojumu rindu"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Atzīmējiet šo izvēles rūtiņu, ja vēlaties, lai brīdinājumu paziņojumu saraksta saņēmēji saņemtu trauksmes e-pastus papildus trauksmes paziņojumu saraksta saņēmējiem. Šis gadījums ir piemērojams, ja brīdinājumu paziņojumi tiek sūtīti administratoriem, bet trauksmes paziņojumi tiek sūtīti vadībai."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Sliekšņu dēmons"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Iespējot trauksmes e-pastu sūtīšanu brīdinājumu paziņojumu sarakstiem"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Iespējot sliekšņu dēmonu"
+msgid "Threshold Daemon"
+msgstr "Sliekšņu dēmons"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Atzīmējot šo izvēles rūtiņu, tiks iespējota atsevišķa sliekšņu dēmona izmantošana. To var izmantot, lai uzlabotu sistēmas veiktspēju un/vai sadalītu sliekšņu pārraudzību uz atsevišķu serveri."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Piespiest sliekšņu dēmona atkļūdošanu"
+msgid "Enable Threshold Daemon"
+msgstr "Iespējot sliekšņu dēmonu"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Atzīmējot šo izvēles rūtiņu, tiks iespējota sliekšņu dēmona atkļūdošana, darbojoties ar SystemD vai no komandrindas. Šī izmaiņa ir dinamiska un stāsies spēkā, tiklīdz sāksies nākamais sliekšņu pārbaudes cikls."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Piespiest sliekšņu dēmona atkļūdošanu"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Žurnalēšana"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Žurnalēt sliekšņu pārkāpumus"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Iespējot visu sliekšņu pārkāpumu žurnalēšanu Cacti žurnālā."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Žurnalēt sliekšņu pārkāpumus"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Rādīt datu avota nosaukumu žurnālā, ja tas nav norādīts."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Žurnalēt sliekšņu izmaiņas"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Iespējot visu sliekšņu izmaiņu žurnalēšanu Cacti žurnālā."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Žurnalēt sliekšņu izmaiņas"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "E-pasta sūtīšanas opcijas"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Sūtīt e-pastus ar steidzamu prioritāti"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Ļauj iestatīt e-pastiem steidzamu prioritāti"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Sūtīt trauksmes kā tekstu"
+msgid "Send Emails with Urgent Priority"
+msgstr "Sūtīt e-pastus ar steidzamu prioritāti"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Ja atzīmēts, visas trauksmes tiks sūtītas kā vienkārša teksta e-pasti bez grafika. Noklusējums ir HTML e-pasti ar e-pastā iegultu grafiku."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Sūtīt e-pastu atsevišķi katrai adresei"
+msgid "Send Alerts as Text"
+msgstr "Sūtīt trauksmes kā tekstu"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Ja atzīmēts, visi e-pasti tiks sūtīti atsevišķi katrai adresei."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Sūtīt e-pastu atsevišķi katrai adresei"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Ierīces paziņojumu opcijas"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Iespējot paziņojumus"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Iespējot paziņojumus par nedarbojošos/atgūstošos resursdatoru"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Iespējot paziņojumus"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Šī ir e-pasta adrese, uz kuru tiks sūtīti paziņojumi par nedarbojošām ierīcēm, ja ir izvēlēts globālais paziņojumu saraksts."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Ierīces kļūda: <DESCRIPTION> (<HOSTNAME>) NEDARBOJAS"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Nedarbošanās paziņojuma temats"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Šis ir e-pasta temats, kas tiks izmantots ziņojumiem par nedarbojošām ierīcēm. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (iepriekšējā darbības stāvokļa ilgums nedarbošanās ziņojuma gadījumā) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Ierīces kļūda: <DESCRIPTION> (<HOSTNAME>) NEDARBOJAS"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Nedarbošanās ziņojums"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Sistēmas kļūda: <DESCRIPTION> (<HOSTNAME>) stāvoklis ir <DOWN/UP><br><br>Atrašanās vieta: <SITE><br>Novietojums: <LOCATION><br>Iemesls: <MESSAGE><br>Vidējais sistēmas reakcijas laiks: <AVG_TIME> ms<br>Sistēmas pieejamība: <AVAILABILITY><br>Kopējais pārbaužu skaits kopš notīrīšanas: <TOT_POLL><br>Kopējais neveiksmīgo pārbaužu skaits: <FAIL_POLL><br>Pēdējās pārbaudes datums stāvoklī Nedarbojas: <LAST_FAIL><br>Ierīce iepriekš darbojās: <DOWNTIME><br>PIEZĪMES: <NOTES><br>Ierīces PIEZĪMES: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Šis ir ziņojums, kas tiks attēlots kā ziņojuma teksts visiem darbojošos/nedarbojošos ierīču ziņojumiem (maks. 1024 rakstzīmes). HTML ir atļauts, taču tiks noņemts tikai teksta e-pastos. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (iepriekšējā darbības stāvokļa ilgums nedarbošanās ziņojuma gadījumā) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Sistēmas kļūda: <DESCRIPTION> (<HOSTNAME>) stāvoklis ir <DOWN/UP><br><br>Atrašanās vieta: <SITE><br>Novietojums: <LOCATION><br>Iemesls: <MESSAGE><br>Vidējais sistēmas reakcijas laiks: <AVG_TIME> ms<br>Sistēmas pieejamība: <AVAILABILITY><br>Kopējais pārbaužu skaits kopš notīrīšanas: <TOT_POLL><br>Kopējais neveiksmīgo pārbaužu skaits: <FAIL_POLL><br>Pēdējās pārbaudes datums stāvoklī Nedarbojas: <LAST_FAIL><br>Ierīce iepriekš darbojās: <DOWNTIME><br>PIEZĪMES: <NOTES><br>Ierīces PIEZĪMES: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Ierīces paziņojums: <DESCRIPTION> (<HOSTNAME>) atgriezās no nedarbošanās stāvokļa"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Šis ir e-pasta temats, kas tiks izmantots ziņojumiem par atgūstošām ierīcēm. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Ierīces paziņojums: <DESCRIPTION> (<HOSTNAME>) atgriezās no nedarbošanās stāvokļa"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Sistēmas <DESCRIPTION> (<HOSTNAME>) statuss: <DOWN/UP><br><br>Atrašanās vieta: <SITE><br>Novietojums: <LOCATION><br>Pašreizējais ping reakcijas laiks: <CUR_TIME> ms<br>Vidējais sistēmas reakcijas laiks: <AVG_TIME> ms<br>Sistēmas pieejamība: <AVAILABILITY><br>Kopējais pārbaužu skaits kopš notīrīšanas: <TOT_POLL><br>Kopējais neveiksmīgo pārbaužu skaits: <FAIL_POLL><br>Pēdējās pārbaudes datums stāvoklī Darbojas: <LAST_FAIL><br>Ierīce iepriekš nedarbojās: <DOWNTIME><br><br>SNMP informācija:<br>Nosaukums - <SNMP_HOSTNAME><br>Novietojums - <SNMP_LOCATION><br>Darbības laiks - <UPTIMETEXT> (<UPTIME> ms)<br>Sistēma - <SNMP_SYSTEM><br><br>PIEZĪME: <NOTES><br>Ierīces piezīmes: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Atgūšanās ziņojums"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Šis ir ziņojums, kas tiks attēlots kā ziņojuma teksts visiem darbojošos/nedarbojošos ierīču ziņojumiem (maks. 1024 rakstzīmes). HTML ir atļauts, taču tiks noņemts tikai teksta e-pastos. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Sistēmas <DESCRIPTION> (<HOSTNAME>) statuss: <DOWN/UP><br><br>Atrašanās vieta: <SITE><br>Novietojums: <LOCATION><br>Pašreizējais ping reakcijas laiks: <CUR_TIME> ms<br>Vidējais sistēmas reakcijas laiks: <AVG_TIME> ms<br>Sistēmas pieejamība: <AVAILABILITY><br>Kopējais pārbaužu skaits kopš notīrīšanas: <TOT_POLL><br>Kopējais neveiksmīgo pārbaužu skaits: <FAIL_POLL><br>Pēdējās pārbaudes datums stāvoklī Darbojas: <LAST_FAIL><br>Ierīce iepriekš nedarbojās: <DOWNTIME><br><br>SNMP informācija:<br>Nosaukums - <SNMP_HOSTNAME><br>Novietojums - <SNMP_LOCATION><br>Darbības laiks - <UPTIMETEXT> (<UPTIME> ms)<br>Sistēma - <SNMP_SYSTEM><br><br>PIEZĪME: <NOTES><br>Ierīces piezīmes: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Trauksmes/brīdinājuma ziņojumu noklusējuma iestatījumi"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Sliekšņa trauksmes ziņojums"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Ir izdota trauksme, kurai nepieciešama jūsu uzmanība. <br><br><strong>Ierīce</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ziņojums</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Šis ir ziņojums, kas tiks attēlots visu sliekšņu trauksmju augšdaļā (maks. 1024 rakstzīmes). HTML ir atļauts, taču tiks noņemts tikai teksta e-pastos. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Ir izdota trauksme, kurai nepieciešama jūsu uzmanība. <br><br><strong>Ierīce</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ziņojums</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Sliekšņa brīdinājuma ziņojums"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Šis ir ziņojums, kas tiks attēlots visu sliekšņu brīdinājumu augšdaļā (maks. 1024 rakstzīmes). HTML ir atļauts, taču tiks noņemts tikai teksta e-pastos. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Sliekšņa trauksmes ziņojums"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Ir izdots brīdinājums, kuram nepieciešama jūsu uzmanība. <br><br><strong>Ierīce</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ziņojums</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Sliekšņa atjaunošanās ziņojums"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Šis ir ziņojums, kas tiks attēlots visu sliekšņu brīdinājumu augšdaļā (maks. 1024 rakstzīmes). HTML ir atļauts, taču tiks noņemts tikai teksta e-pastos. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Sliekšņa brīdinājuma ziņojums"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Slieksnis ir atgriezies normālā statusā. <br><br><strong>Ierīce</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ziņojums</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Šis ir ziņojums, kas tiks attēlots visu sliekšņu atjaunošanās paziņojumu augšdaļā (maks. 1024 rakstzīmes). HTML ir atļauts, taču tiks noņemts tikai teksta e-pastos. Ir vairākas bieži izmantotas aizvietošanas birkas, kuras var iekļaut:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Slieksnis ir atgriezies normālā statusā. <br><br><strong>Ierīce</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ziņojums</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Sliekšņa atjaunošanās ziņojums"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Sliekšņa veidnes pakārtotā datu veidne netika atrasta!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Sliekšņa veidnes pakārtotais datu avots netika atrasts!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3266,18 +3283,6 @@ msgstr "Apturēt paziņojumus, līdz sliekšņa pārkāpums tiek novērsts"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Atsākt paziņojumus par šo pārkāpto slieksni"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Apstiprinājuma ziņojums"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Datums"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Komentārs nav atrasts"
 
 #: thold_graph.php
 msgid "Ack History"
