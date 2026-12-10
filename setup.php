@@ -1968,8 +1968,8 @@ function thold_device_remove_tt_confirm(): void {
 	</tr>
 	<tr>
 		<td align='right'>
-			<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
-			<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
+			<input id='thold_device_tt_cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
+			<input id='thold_device_tt_continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
 		</td>
 	</tr>
 	<?php
@@ -1984,11 +1984,11 @@ function thold_device_remove_tt_confirm(): void {
 		$('#cdialog').dialog();
 	});
 
-	$('#cancel').on('click', function() {
+	$('#thold_device_tt_cancel').on('click', function() {
 		$('#cdialog').dialog('close');
 	});
 
-	$('#continue').click(function(data) {
+	$('#thold_device_tt_continue').click(function(data) {
 		$.post('host.php?action=item_remove_tt', {
 			__csrf_magic: csrfMagicToken,
 			host_id: <?php print get_request_var('host_id'); ?>,
@@ -2183,8 +2183,8 @@ function thold_device_template_remove_tt_confirm(): void {
 	</tr>
 	<tr>
 		<td align='right'>
-			<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
-			<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
+			<input id='thold_device_template_tt_cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
+			<input id='thold_device_template_tt_continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
 		</td>
 	</tr>
 	<?php
@@ -2199,11 +2199,11 @@ function thold_device_template_remove_tt_confirm(): void {
 		$('#cdialog').dialog();
 	});
 
-	$('#cancel').on('click', function() {
+	$('#thold_device_template_tt_cancel').on('click', function() {
 		$('#cdialog').dialog('close');
 	});
 
-    $('#continue').click(function(data) {
+    $('#thold_device_template_tt_continue').click(function(data) {
 		$.post('host_templates.php?action=item_remove_tt', {
 			__csrf_magic: csrfMagicToken,
 			host_template_id: <?php print get_request_var('host_template_id'); ?>,

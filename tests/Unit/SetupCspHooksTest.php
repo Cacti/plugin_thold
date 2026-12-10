@@ -131,7 +131,8 @@ final class SetupCspHooksTest extends TestCase {
 		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/setup.php');
 
 		$this->assertStringNotContainsString('onClick=\'$("#cdialog").dialog("close")\'', $source);
-		$this->assertSame(2, substr_count($source, "\$('#cancel').on('click', function() {"));
+		$this->assertSame(1, substr_count($source, "\$('#thold_device_tt_cancel').on('click', function() {"));
+		$this->assertSame(1, substr_count($source, "\$('#thold_device_template_tt_cancel').on('click', function() {"));
 	}
 
 	/**

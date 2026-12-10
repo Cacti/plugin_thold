@@ -387,12 +387,12 @@ final class StateChangeRequiresPostTest extends TestCase {
 	}
 
 	/**
-	 * @return array<string, array{0: string, 1: string, 2: string}>
+	 * @return array<string, array{0: string, 1: string, 2: string, 3: string}>
 	 */
 	public static function removeConfirmDialogs(): array {
 		return [
-			'device'          => ['thold_device_remove_tt_confirm', 'host_id', 'host.php'],
-			'device template' => ['thold_device_template_remove_tt_confirm', 'host_template_id', 'host_templates.php'],
+			'device'          => ['thold_device_remove_tt_confirm', 'host_id', 'host.php', 'thold_device_tt'],
+			'device template' => ['thold_device_template_remove_tt_confirm', 'host_template_id', 'host_templates.php', 'thold_device_template_tt'],
 		];
 	}
 
@@ -405,10 +405,11 @@ final class StateChangeRequiresPostTest extends TestCase {
 	 * @param string $fn
 	 * @param string $parent
 	 * @param string $page
+	 * @param string $prefix
 	 *
 	 * @return void
 	 */
-	public function testRemoveConfirmDialogPostsTheRemoval(string $fn, string $parent, string $page): void {
+	public function testRemoveConfirmDialogPostsTheRemoval(string $fn, string $parent, string $page, string $prefix): void {
 		CactiStubs::$requestVars = ['action' => 'item_remove_tt_confirm', 'id' => '7', $parent => '5'];
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', ['name' => 'Disk <b>']);
 
@@ -419,7 +420,9 @@ final class StateChangeRequiresPostTest extends TestCase {
 		$this->assertStringContainsString("\$.post('$page?action=item_remove_tt', {", $html);
 		$this->assertStringContainsString('__csrf_magic: csrfMagicToken,', $html);
 		$this->assertStringContainsString("loadPageNoHeader('$page?action=edit&header=false&id=5')", $html);
-		$this->assertStringContainsString("\$('#cancel').on('click', function() {", $html);
+		$this->assertStringContainsString("id='{$prefix}_cancel'", $html);
+		$this->assertStringContainsString("\$('#{$prefix}_cancel').on('click', function() {", $html);
+		$this->assertStringContainsString("\$('#{$prefix}_continue').click(function(data) {", $html);
 	}
 
 	/**
