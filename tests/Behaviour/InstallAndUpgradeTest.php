@@ -194,6 +194,11 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 
 		foreach (bdd_install_hooks() as $hook => $registrations) {
 			foreach ($registrations as [$function, $file]) {
+				// Optional-integration libraries load only when their hook fires.
+				if (!function_exists($function) && str_starts_with($file, 'includes/') && is_readable(dirname(__DIR__, 2) . '/' . $file)) {
+					require_once dirname(__DIR__, 2) . '/' . $file;
+				}
+
 				if (!function_exists($function) || !is_readable(dirname(__DIR__, 2) . '/' . $file)) {
 					$missing[] = $hook . ' -> ' . $function . ' (' . $file . ')';
 				}

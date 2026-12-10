@@ -911,8 +911,9 @@ describe('Feature: the Console data source list links to thresholds', function (
 		// When the link is drawn
 		$html = bdd_editing_output('thold_graphs_new');
 
-		// Then it points at the autocreate action for that device
-		expect($html)->toContain('href="/cacti/plugins/thold/thold.php?action=autocreate&amp;host_id=4"')
+		// Then it posts the autocreate action for that device
+		expect($html)->toContain('data-url="/cacti/plugins/thold/thold.php?action=autocreate&amp;host_id=4"')
+			->and($html)->toContain('tholdPostAction(')
 			->and($html)->toContain('Auto-create Thresholds');
 	});
 });
