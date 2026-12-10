@@ -296,6 +296,18 @@ if (!function_exists('html_end_box')) {
 	}
 }
 
+if (!function_exists('top_header')) {
+	function top_header(...$args) {
+		CactiStubs::record('top_header');
+	}
+}
+
+if (!function_exists('bottom_footer')) {
+	function bottom_footer(...$args) {
+		CactiStubs::record('bottom_footer');
+	}
+}
+
 if (!function_exists('form_start')) {
 	function form_start(...$args) {
 		CactiStubs::record('form_start');

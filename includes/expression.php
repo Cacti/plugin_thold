@@ -1688,11 +1688,7 @@ function thold_build_cdef(int|string $cdef, mixed $value, int|string $local_data
 		return '';
 	}
 
-	if (!isset($stack[0]['value'])) {
-		return $oldvalue;
-	}
-
-	return $stack[0]['value'];
+	return $stack[0]['value'] ?? $oldvalue;
 }
 
 /**

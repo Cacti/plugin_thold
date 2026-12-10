@@ -1909,58 +1909,12 @@ function thold_device_top(): void {
 		get_filter_request_var('host_id');
 		// ====================================================
 
-		form_start('host.php?action=edit&id=' . get_request_var('host_id'));
-
-		html_start_box('', '100%', false, '3', 'center', '');
-
-		$template = db_fetch_row_prepared('SELECT *
-			FROM thold_template
-			WHERE id = ?',
-			[get_request_var('id')]);
-
-		?>
-		<tr>
-			<td class='topBoxAlt'>
-				<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device.', 'thold'); ?></p>
-				<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
-			</td>
-		</tr>
-		<tr>
-			<td align='right'>
-				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
-				<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
-			</td>
-		</tr>
-		<?php
-
-		html_end_box();
-
-		form_end();
-
-		?>
-		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
-		$(function() {
-			$('#cdialog').dialog();
-		});
-
-		$('#cancel').on('click', function() {
-			$('#cdialog').dialog('close');
-		});
-
-		$('#continue').click(function(data) {
-			$.post('host.php?action=item_remove_tt', {
-				__csrf_magic: csrfMagicToken,
-				host_id: <?php print get_request_var('host_id'); ?>,
-				id: <?php print get_request_var('id'); ?>
-			}).done(function(data) {
-				$('#cdialog').dialog('close');
-				loadPageNoHeader('host.php?action=edit&header=false&id=<?php print get_request_var('host_id'); ?>');
-			});
-		});
-		</script>
-		<?php
+		// The page ends here; thold_device_remove_tt_confirm() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_remove_tt_confirm();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
 
 	if (get_request_var('action') == 'item_remove_tt' || get_request_var('action') == 'item_add_tt') {
@@ -1980,16 +1934,88 @@ function thold_device_top(): void {
 			return;
 		}
 
-		if (get_request_var('action') == 'item_remove_tt') {
-			thold_template_host_remove(get_request_var('host_id'), get_request_var('id'));
-		} else {
-			thold_template_host_add(get_request_var('host_id'), get_request_var('thold_template_id'));
-		}
-
-		header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
+		// The page ends here; thold_device_tt_change() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_tt_change();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
+}
+
+/**
+ * Prints the confirmation dialog for removing a threshold template from a device.
+ * Called by thold_device_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_remove_tt_confirm(): void {
+	form_start('host.php?action=edit&id=' . get_request_var('host_id'));
+
+	html_start_box('', '100%', false, '3', 'center', '');
+
+	$template = db_fetch_row_prepared('SELECT *
+		FROM thold_template
+		WHERE id = ?',
+		[get_request_var('id')]);
+
+	?>
+	<tr>
+		<td class='topBoxAlt'>
+			<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device.', 'thold'); ?></p>
+			<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
+		</td>
+	</tr>
+	<tr>
+		<td align='right'>
+			<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
+			<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
+		</td>
+	</tr>
+	<?php
+
+	html_end_box();
+
+	form_end();
+
+	?>
+	<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
+	$(function() {
+		$('#cdialog').dialog();
+	});
+
+	$('#cancel').on('click', function() {
+		$('#cdialog').dialog('close');
+	});
+
+	$('#continue').click(function(data) {
+		$.post('host.php?action=item_remove_tt', {
+			__csrf_magic: csrfMagicToken,
+			host_id: <?php print get_request_var('host_id'); ?>,
+			id: <?php print get_request_var('id'); ?>
+		}).done(function(data) {
+			$('#cdialog').dialog('close');
+			loadPageNoHeader('host.php?action=edit&header=false&id=<?php print get_request_var('host_id'); ?>');
+		});
+	});
+	</script>
+	<?php
+}
+
+/**
+ * Adds or removes the threshold template association a POSTed device request asks
+ * for, then redirects back to the device. Called by thold_device_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_tt_change(): void {
+	if (get_request_var('action') == 'item_remove_tt') {
+		thold_template_host_remove(get_request_var('host_id'), get_request_var('id'));
+	} else {
+		thold_template_host_add(get_request_var('host_id'), get_request_var('thold_template_id'));
+	}
+
+	header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
 }
 
 /**
@@ -2098,58 +2124,12 @@ function thold_device_template_top(): void {
 		get_filter_request_var('host_template_id');
 		// ====================================================
 
-		form_start('host_templates.php?action=edit&id' . get_request_var('host_template_id'));
-
-		html_start_box('', '100%', false, '3', 'center', '');
-
-		$template = db_fetch_row_prepared('SELECT *
-			FROM thold_template
-			WHERE id = ?',
-			[get_request_var('id')]);
-
-		?>
-		<tr>
-			<td class='topBoxAlt'>
-				<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device Template.', 'thold'); ?></p>
-				<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
-			</td>
-		</tr>
-		<tr>
-			<td align='right'>
-				<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
-				<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
-			</td>
-		</tr>
-		<?php
-
-		html_end_box();
-
-		form_end();
-
-		?>
-		<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
-		$(function() {
-			$('#cdialog').dialog();
-		});
-
-		$('#cancel').on('click', function() {
-			$('#cdialog').dialog('close');
-		});
-
-	    $('#continue').click(function(data) {
-			$.post('host_templates.php?action=item_remove_tt', {
-				__csrf_magic: csrfMagicToken,
-				host_template_id: <?php print get_request_var('host_template_id'); ?>,
-				id: <?php print get_request_var('id'); ?>
-			}).done(function(data) {
-				$('#cdialog').dialog('close');
-				loadPageNoHeader('host_templates.php?action=edit&header=false&id=<?php print get_request_var('host_template_id'); ?>');
-			});
-		});
-		</script>
-		<?php
+		// The page ends here; thold_device_template_remove_tt_confirm() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_template_remove_tt_confirm();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
 
 	if (get_request_var('action') == 'item_remove_tt' || get_request_var('action') == 'item_add_tt') {
@@ -2169,16 +2149,88 @@ function thold_device_template_top(): void {
 			return;
 		}
 
-		if (get_request_var('action') == 'item_remove_tt') {
-			thold_template_host_template_remove(get_request_var('host_template_id'), get_request_var('id'));
-		} else {
-			thold_template_host_template_add(get_request_var('host_template_id'), get_request_var('thold_template_id'));
-		}
-
-		header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
+		// The page ends here; thold_device_template_tt_change() itself is unit tested.
+		// @codeCoverageIgnoreStart
+		thold_device_template_tt_change();
 
 		exit;
+		// @codeCoverageIgnoreEnd
 	}
+}
+
+/**
+ * Prints the confirmation dialog for removing a threshold template from a device template.
+ * Called by thold_device_template_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_template_remove_tt_confirm(): void {
+	form_start('host_templates.php?action=edit&id=' . get_request_var('host_template_id'));
+
+	html_start_box('', '100%', false, '3', 'center', '');
+
+	$template = db_fetch_row_prepared('SELECT *
+		FROM thold_template
+		WHERE id = ?',
+		[get_request_var('id')]);
+
+	?>
+	<tr>
+		<td class='topBoxAlt'>
+			<p><?php print __('Click \'Continue\' to Delete the following Threshold Template will be disassociated from the Device Template.', 'thold'); ?></p>
+			<p><?php print __esc('Threshold Template Name: %s', $template['name'], 'thold'); ?>'<br>
+		</td>
+	</tr>
+	<tr>
+		<td align='right'>
+			<input id='cancel' type='button' value='<?php print __esc('Cancel', 'thold'); ?>' name='cancel'>
+			<input id='continue' type='button' value='<?php print __esc('Continue', 'thold'); ?>' name='continue' title='<?php print __esc('Remove Threshold Template', 'thold'); ?>'>
+		</td>
+	</tr>
+	<?php
+
+	html_end_box();
+
+	form_end();
+
+	?>
+	<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
+	$(function() {
+		$('#cdialog').dialog();
+	});
+
+	$('#cancel').on('click', function() {
+		$('#cdialog').dialog('close');
+	});
+
+    $('#continue').click(function(data) {
+		$.post('host_templates.php?action=item_remove_tt', {
+			__csrf_magic: csrfMagicToken,
+			host_template_id: <?php print get_request_var('host_template_id'); ?>,
+			id: <?php print get_request_var('id'); ?>
+		}).done(function(data) {
+			$('#cdialog').dialog('close');
+			loadPageNoHeader('host_templates.php?action=edit&header=false&id=<?php print get_request_var('host_template_id'); ?>');
+		});
+	});
+	</script>
+	<?php
+}
+
+/**
+ * Adds or removes the threshold template association a POSTed device template request asks
+ * for, then redirects back to the device template. Called by thold_device_template_top(), which exits after it.
+ *
+ * @return void
+ */
+function thold_device_template_tt_change(): void {
+	if (get_request_var('action') == 'item_remove_tt') {
+		thold_template_host_template_remove(get_request_var('host_template_id'), get_request_var('id'));
+	} else {
+		thold_template_host_template_add(get_request_var('host_template_id'), get_request_var('thold_template_id'));
+	}
+
+	header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
 }
 
 /**

@@ -345,4 +345,97 @@ final class StateChangeRequiresPostTest extends TestCase {
 		$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
 		$this->assertSame(0, $this->writes());
 	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string, 2: string, 3: string}>
+	 */
+	public static function editPageChanges(): array {
+		return [
+			'device add'             => ['thold_device_tt_change', 'item_add_tt', 'host_id', 'plugin_thold_host '],
+			'device remove'          => ['thold_device_tt_change', 'item_remove_tt', 'host_id', 'plugin_thold_host '],
+			'device template add'    => ['thold_device_template_tt_change', 'item_add_tt', 'host_template_id', 'plugin_thold_host_template'],
+			'device template remove' => ['thold_device_template_tt_change', 'item_remove_tt', 'host_template_id', 'plugin_thold_host_template'],
+		];
+	}
+
+	/**
+	 * A POST to the edit page hooks changes the association it names.
+	 *
+	 * @dataProvider editPageChanges
+	 *
+	 * @param string $fn
+	 * @param string $action
+	 * @param string $parent
+	 * @param string $table
+	 *
+	 * @return void
+	 */
+	public function testEditPageChangeRunsOnPost(string $fn, string $action, string $parent, string $table): void {
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		CactiStubs::$requestVars   = ['action' => $action, 'id' => '7', 'thold_template_id' => '7', $parent => '5'];
+
+		ob_start();
+
+		try {
+			$fn();
+		} finally {
+			ob_end_clean();
+		}
+
+		$this->assertSame(1, $this->writes());
+		$this->assertStringContainsString(trim($table), CactiStubs::callsTo('db_execute_prepared')[0]['sql']);
+	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string, 2: string}>
+	 */
+	public static function removeConfirmDialogs(): array {
+		return [
+			'device'          => ['thold_device_remove_tt_confirm', 'host_id', 'host.php'],
+			'device template' => ['thold_device_template_remove_tt_confirm', 'host_template_id', 'host_templates.php'],
+		];
+	}
+
+	/**
+	 * The remove confirmation posts the removal with the CSRF token and returns
+	 * to the edit page of the same device or device template.
+	 *
+	 * @dataProvider removeConfirmDialogs
+	 *
+	 * @param string $fn
+	 * @param string $parent
+	 * @param string $page
+	 *
+	 * @return void
+	 */
+	public function testRemoveConfirmDialogPostsTheRemoval(string $fn, string $parent, string $page): void {
+		CactiStubs::$requestVars = ['action' => 'item_remove_tt_confirm', 'id' => '7', $parent => '5'];
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', ['name' => 'Disk <b>']);
+
+		ob_start();
+		$fn();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString("\$.post('$page?action=item_remove_tt', {", $html);
+		$this->assertStringContainsString('__csrf_magic: csrfMagicToken,', $html);
+		$this->assertStringContainsString("loadPageNoHeader('$page?action=edit&header=false&id=5')", $html);
+		$this->assertStringContainsString("\$('#cancel').on('click', function() {", $html);
+	}
+
+	/**
+	 * The acknowledgment prompt binds its Cancel button from a nonced script
+	 * and posts the acknowledgment.
+	 *
+	 * @return void
+	 */
+	public function testAcknowledgmentPromptBindsCancelWithoutAnInlineHandler(): void {
+		ob_start();
+		thold_threshold_ack_prompt(5);
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString("id='thold_ack_cancel'", $html);
+		$this->assertStringContainsString("\$('#thold_ack_cancel').on('click', function() {", $html);
+		$this->assertStringContainsString("name='action' value='ack_confirm'", $html);
+		$this->assertStringNotContainsString('onClick', $html);
+	}
 }

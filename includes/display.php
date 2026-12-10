@@ -947,11 +947,9 @@ function thold_raise_message(string $message, int $level = MESSAGE_LEVEL_NONE): 
  * @return void
  */
 function thold_raise_message_html(string $message_id, string $html, int $level = MESSAGE_LEVEL_NONE): void {
-	if (function_exists('raise_message_html')) {
-		raise_message_html($message_id, $html, $level);
-	} else {
-		raise_message($message_id, $html, $level);
-	}
+	$raise = function_exists('raise_message_html') ? 'raise_message_html' : 'raise_message';
+
+	$raise($message_id, $html, $level);
 }
 
 /**

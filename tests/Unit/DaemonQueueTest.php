@@ -402,4 +402,23 @@ final class DaemonQueueTest extends TestCase {
 		$this->assertSame([], $grow['surplus']);
 		$this->assertSame([4, 5], $grow['launch']);
 	}
+
+	/**
+	 * A worker counts as running when posix shows it, and when nothing can
+	 * show that it exited.
+	 *
+	 * @return void
+	 */
+	public function testWorkerLivenessUsesWhicheverPosixCheckExists(): void {
+		if (!function_exists('posix_getpgid') || !function_exists('posix_kill')) {
+			$this->markTestSkipped('posix is not available');
+		}
+
+		$only = fn (string $available) => fn (string $function) => $function === $available;
+
+		$this->assertTrue(thold_daemon_worker_running(getmypid()));
+		$this->assertTrue(thold_daemon_worker_running(getmypid(), $only('posix_kill')));
+		$this->assertFalse(thold_daemon_worker_running(2147483646, $only('posix_kill')));
+		$this->assertTrue(thold_daemon_worker_running(2147483646, $only('none')));
+	}
 }

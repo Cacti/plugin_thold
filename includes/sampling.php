@@ -562,16 +562,20 @@ function thold_daemon_worker_plan(array $procs, int|string|false|null $wanted, i
  * Whether a daemon worker's pid is running. Without the posix functions
  * nothing can be shown to have exited, so the worker counts as running.
  *
- * @param int $pid
+ * @param int           $pid    The worker's process id.
+ * @param callable|null $exists Reports whether a function exists; tests pass a
+ *                              stand-in to take each branch. Defaults to function_exists().
  *
  * @return bool
  */
-function thold_daemon_worker_running(int $pid): bool {
-	if (function_exists('posix_getpgid')) {
+function thold_daemon_worker_running(int $pid, ?callable $exists = null): bool {
+	$exists ??= 'function_exists';
+
+	if ($exists('posix_getpgid')) {
 		return posix_getpgid($pid) !== false;
 	}
 
-	if (function_exists('posix_kill')) {
+	if ($exists('posix_kill')) {
 		return posix_kill($pid, 0) || posix_get_last_error() === 1;
 	}
 
