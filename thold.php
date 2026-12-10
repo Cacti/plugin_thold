@@ -67,27 +67,11 @@ if (isset_request_var('id')) {
 
 switch(get_request_var('action')) {
 	case 'ajax_hosts':
-		if (isset($_SESSION['type_type_id']) && $_SESSION['thold_type_id'] == 'template') {
-			if (isset($_SESSION['sess_thold_hql'])) {
-				get_allowed_ajax_hosts(true, false, $_SESSION['sess_thold_hql']);
-			} else {
-				get_allowed_ajax_hosts(true, false, thold_template_avail_devices($_SESSION['thold_template_id']));
-			}
-		} else {
-			get_allowed_ajax_hosts(true, false, '');
-		}
+		get_allowed_ajax_hosts(true, false, '');
 
 		break;
 	case 'ajax_hosts_noany':
-		if (isset($_SESSION['type_type_id']) && $_SESSION['thold_type_id'] == 'template') {
-			if (isset($_SESSION['sess_thold_hql'])) {
-				get_allowed_ajax_hosts(false, false, $_SESSION['sess_thold_hql']);
-			} else {
-				get_allowed_ajax_hosts(false, false, thold_template_avail_devices($_SESSION['thold_template_id']));
-			}
-		} else {
-			get_allowed_ajax_hosts(false, false, '');
-		}
+		get_allowed_ajax_hosts(false, false, '');
 
 		break;
 	case 'add':
