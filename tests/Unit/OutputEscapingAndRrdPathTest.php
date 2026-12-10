@@ -102,18 +102,18 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 
 	/**
 	 * form_selectable_cell() prints its contents as markup, so a stored
-	 * string handed to it must be escaped first.
+	 * string goes through form_selectable_ecell(), which escapes it.
 	 *
 	 * @return array<string, array{0: string, 1: string}>
 	 */
 	public static function escapedCellProvider(): array {
 		return [
-			'thold.php external id'                 => ['thold.php', "form_selectable_cell(html_escape(\$thold_data['external_id'])"],
-			'thold.php data source'                 => ['thold.php', 'form_selectable_cell(html_escape($data_source)'],
-			'thold_graph.php external id'           => ['thold_graph.php', "form_selectable_cell(html_escape(\$thold_data['external_id'])"],
-			'thold_graph.php log device'            => ['thold_graph.php', "form_selectable_cell(html_escape(\$l['hdescription'])"],
-			'thold_templates.php external id'       => ['thold_templates.php', "form_selectable_cell(html_escape(\$template['external_id'])"],
-			'thold_templates.php data source name'  => ['thold_templates.php', "form_selectable_cell(html_escape(\$template['data_source_name'])"],
+			'thold.php external id'                 => ['thold.php', "form_selectable_ecell(\$thold_data['external_id'],"],
+			'thold.php data source'                 => ['thold.php', 'form_selectable_ecell($data_source,'],
+			'thold_graph.php external id'           => ['thold_graph.php', "form_selectable_ecell(\$thold_data['external_id'],"],
+			'thold_graph.php log device'            => ['thold_graph.php', "form_selectable_ecell(\$l['hdescription'],"],
+			'thold_templates.php external id'       => ['thold_templates.php', "form_selectable_ecell(\$template['external_id'],"],
+			'thold_templates.php data source name'  => ['thold_templates.php', "form_selectable_ecell(\$template['data_source_name'],"],
 		];
 	}
 
@@ -121,7 +121,7 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 	 * @dataProvider escapedCellProvider
 	 *
 	 * @param string $file   Plugin page.
-	 * @param string $needle The escaped call.
+	 * @param string $needle The escaping call.
 	 *
 	 * @return void
 	 */

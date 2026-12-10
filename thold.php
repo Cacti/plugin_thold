@@ -1061,7 +1061,7 @@ function list_tholds(): void {
 				$enabled = __('No [Thold]', 'thold');
 			}
 
-			form_selectable_cell(html_escape($thold_data['external_id']), $thold_data['id'], '', 'left');
+			form_selectable_ecell($thold_data['external_id'], $thold_data['id'], '', 'left');
 
 			form_selectable_cell($enabled, $thold_data['id'], '', 'left');
 
@@ -1074,7 +1074,7 @@ function list_tholds(): void {
 				form_selectable_cell($bl_type, $thold_data['id'], '', 'right');
 			}
 
-			form_selectable_cell(html_escape($data_source), $thold_data['id'], '', 'right');
+			form_selectable_ecell($data_source, $thold_data['id'], '', 'right');
 			form_selectable_cell(thold_format_number($thold_data['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
 
 			switch($thold_data['thold_type']) {
