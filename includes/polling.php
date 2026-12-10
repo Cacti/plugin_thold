@@ -507,7 +507,9 @@ function thold_update_host_status(): int {
 
 			$notify_list_id = 0;
 
-			if (!sizeof($host)) {
+			if ($host === false) {
+				// The lookup itself failed: keep the record so a later poll can still send the restoral
+			} elseif (!cacti_sizeof($host)) {
 				db_execute_prepared('DELETE
 					FROM plugin_thold_host_failed
 					WHERE host_id = ?',

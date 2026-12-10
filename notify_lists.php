@@ -1543,7 +1543,7 @@ function thold_notify_list_hosts(string $header_label): void {
 				$name = db_fetch_cell_prepared('SELECT name
 					FROM plugin_notification_lists
 					WHERE id = ?',
-					[get_request_var('id')]);
+					[$host['thold_host_email']]);
 
 				form_selectable_cell('<span class="deviceDown">' . html_escape($name) . '</span>', $host['id']);
 			}
