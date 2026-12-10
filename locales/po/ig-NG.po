@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Igbo\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Site na Ọnọdụ"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Ozi Nkwenye"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Ụbọchị"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "Ahụghị Okwu Nkọwa"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Ogologo Oge Eserese"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Izugbe"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Gbanyụọ Ọnụ ụzọ Niile"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Ịkaa akara n'igbe a ga-agbanyụ Ịma Mkpu n'Ọnụ ụzọ niile. Enwere ike iji nke a mgbe ọ dị mkpa ịrụ ọrụ mmezi na netwọkụ gị."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Gbanyụọ Ọnụ ụzọ Niile"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Mmasị Ọkwa"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Gbanyụọ Ọkwa Ochie"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Ịkaa akara n'igbe a ga-agbanyụ Ịma Mkpu Ochie n'Ọnụ ụzọ niile. A na-akọwa Ịma Mkpu Ochie dị ka Mkpu Ozi-e Pụrụ Iche ọ bụla na-ejikọghị na Ndepụta Ọkwa."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Gbanyụọ Ọkwa Ochie"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Ọ bụrụ na a kaa ya akara, mgbe a na-eke Nlereanya Ọnụ ụzọ, Ntọala Ọkwa ya ga-abụ nke Nlereanya Ọnụ ụzọ nwe site na ndabara."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Gbanye Mmezu Iwu"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Ịkaa akara n'igbe a ga-agbanye ikike ịgba iwu na mmebi Ọnụ ụzọ na ihe omume mweghachi."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Gbanye Ọkwa Maka Thold Ọ bụla"
+msgid "Enable Command Execution"
+msgstr "Gbanye Mmezu Iwu"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Ịkaa akara n'igbe a ga-agbanye ikike idobe ahụ Ozi-e ahaziri maka Ọnụ ụzọ Gasị."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Gbanye Ahịrị Ọkwa"
+msgid "Enable Per Thold Notification"
+msgstr "Gbanye Ọkwa Maka Thold Ọ bụla"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Ịkaa akara n'igbe a ga-atụgharị Thold site n'ime Ọkwa n'ahịrị gaa n'iji Notification Daemon, ma ọ bụ ọkwa nke Notification poller na-eme n'èzí."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Gbanye Izipu Ozi-e Mkpọku na Ndepụta Ọkwa Ịdọ aka ná ntị"
+msgid "Enable Notification Queue"
+msgstr "Gbanye Ahịrị Ọkwa"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Kaa akara n'igbe a ma ọ bụrụ na ịchọrọ ka ndị na-anata Ndepụta Ọkwa Ịdọ aka ná ntị nata Ozi-e Mkpu tinyere ndị na-anata ndepụta Ọkwa Mkpu. Ọnọdụ a na-adị ire mgbe Ọkwa Ịdọ aka ná ntị na-agara Ndị Nchịkwa ma Ọkwa Mkpu na-agara Ndị Isi."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon Ọnụ ụzọ"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Gbanye Izipu Ozi-e Mkpọku na Ndepụta Ọkwa Ịdọ aka ná ntị"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Gbanye Daemon Ọnụ ụzọ"
+msgid "Threshold Daemon"
+msgstr "Daemon Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Ịkaa akara n'igbe a ga-agbanye iji daemon Ọnụ ụzọ raara onwe ya nye. Enwere ike iji nke a mee ka arụmọrụ sistemụ dịkwuo elu na/ma ọ bụ kesaa nleba anya Ọnụ ụzọ na sava dị iche."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Manye Nchọpụta Mperi Daemon Ọnụ ụzọ"
+msgid "Enable Threshold Daemon"
+msgstr "Gbanye Daemon Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Ịkaa akara n'igbe a ga-agbanye nchọpụta njehie Threshold Daemon mgbe ọ na-arụ ọrụ site na SystemD ma ọ bụ site n'ahịrị iwu. Mgbanwe a na-adị ngwa ma ga-amalite ozugbo okirikiri Ọnụ ụzọ na-esote malitere."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Manye Nchọpụta Mperi Daemon Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Ndekọ"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Dekọọ Mmebi Ọnụ ụzọ"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Gbanye ndekọ nke ọdịda Ọnụ ụzọ niile na Ndekọ Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Dekọọ Mmebi Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Gosi aha Isi Iyi Data na Ndekọ ma ọ bụrụ na ọ dịghị."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Dekọọ Mgbanwe Ọnụ ụzọ"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Gbanye ndekọ nke mgbanwe Ọnụ ụzọ niile na Ndekọ Cacti."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Dekọọ Mgbanwe Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Nhọrọ Izipu Email"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Ziga Ozi-e na Mkpa Ngwa Ngwa"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Na-enye gị ohere ịtọ Ozi-e nwere mkpa ngwa ngwa"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Ziga Mkpu Dị Ka Ederede"
+msgid "Send Emails with Urgent Priority"
+msgstr "Ziga Ozi-e na Mkpa Ngwa Ngwa"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Ọ bụrụ na a kaa ya akara, nke a ga-eme ka e zipụ Mkpu niile dị ka Ozi-e ederede nkịtị na-enweghị eserese.  Nke ndabara bụ Ozi-e HTML nke nwere eserese etinyere n'ime Ozi-e ahụ."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Ziga Ozi-e iche maka adreesị ọ bụla"
+msgid "Send Alerts as Text"
+msgstr "Ziga Mkpu Dị Ka Ederede"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Ọ bụrụ na a kaa ya akara, nke a ga-eme ka e zipụ Ozi-e niile iche iche maka adreesị ọ bụla."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Ziga Ozi-e iche maka adreesị ọ bụla"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Nhọrọ Ọkwa Ngwaọrụ"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Gbanye Ọkwa"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Gbanye ọkwa onye nnabata Nwụrụ Anwụ/Na-agbake"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Gbanye Ọkwa"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Nke a bụ Adreesị Ozi-e a ga-ezigara Ọkwa Ngwaọrụ Nwụrụ Anwụ ma ọ bụrụ na ahọpụtara Ndepụta Ọkwa Zuru Ụwa."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Njehie Ngwaọrụ: <DESCRIPTION> (<HOSTNAME>) adaawo"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Isiokwu Adịghị Arụ Ọrụ"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Nke a bụ isiokwu Ozi-e a ga-eji maka Ozi Ngwaọrụ Kwụsịrị. E nwere ọtụtụ mkpado nnọchi a na-ahụkarị enwere ike iji gụnyere:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (ogologo oge ọ rụrụ ọrụ ikpeazụ maka ozi nkwụsị) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Njehie Ngwaọrụ: <DESCRIPTION> (<HOSTNAME>) adaawo"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Ozi Adịghị Arụ Ọrụ"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Njehie Sistemụ : <DESCRIPTION> (<HOSTNAME>) dị <DOWN/UP><br><br>Saịtị: <SITE><br>Ebe ọ dị: <LOCATION><br>Ihe kpatara ya: <MESSAGE><br>Nkezi nzaghachi sistemụ: <AVG_TIME> ms<br>Ịdị njikere sistemụ: <AVAILABILITY><br>Mkpokọta Nnyocha Kemgbe Mkpọchapụ: <TOT_POLL><br>Mkpokọta Nnyocha Dara: <FAIL_POLL><br>Ụbọchị Ikpeazụ E Nyochara DOWN : <LAST_FAIL><br>Oge Ngwaọrụ Nọrọ n'Ọrụ Mbụ: <DOWNTIME><br>NDETU: <NOTES><br>NDETU Ngwaọrụ: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Nke a bụ ozi a ga-egosipụta dị ka ahụ ozi nke Ozi Ngwaọrụ Na-arụ Ọrụ / Kwụsịrị niile (Kachasị Mkpụrụedemede 1024). E kwere HTML, mana a ga-ewepụ ya maka Ozi-e ederede naanị. E nwere ọtụtụ mkpado nnọchi a na-ahụkarị enwere ike iji gụnyere:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (ogologo oge ọ rụrụ ọrụ ikpeazụ maka ozi nkwụsị) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Njehie Sistemụ : <DESCRIPTION> (<HOSTNAME>) dị <DOWN/UP><br><br>Saịtị: <SITE><br>Ebe ọ dị: <LOCATION><br>Ihe kpatara ya: <MESSAGE><br>Nkezi nzaghachi sistemụ: <AVG_TIME> ms<br>Ịdị njikere sistemụ: <AVAILABILITY><br>Mkpokọta Nnyocha Kemgbe Mkpọchapụ: <TOT_POLL><br>Mkpokọta Nnyocha Dara: <FAIL_POLL><br>Ụbọchị Ikpeazụ E Nyochara DOWN : <LAST_FAIL><br>Oge Ngwaọrụ Nọrọ n'Ọrụ Mbụ: <DOWNTIME><br>NDETU: <NOTES><br>NDETU Ngwaọrụ: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Ọkwa Ngwaọrụ: <DESCRIPTION> (<HOSTNAME>) alọghachila site n'ọnọdụ ọdịda"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Nke a bụ isiokwu Ozi-e a ga-eji maka Ozi Ngwaọrụ Na-agbake. E nwere ọtụtụ mkpado nnọchi a na-ahụkarị enwere ike iji gụnyere:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Ọkwa Ngwaọrụ: <DESCRIPTION> (<HOSTNAME>) alọghachila site n'ọnọdụ ọdịda"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Ọnọdụ sistemụ <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Saịtị: <SITE><br>Ebe: <LOCATION><br>Nzaghachi ping ugbu a: <CUR_TIME> ms<br>Nkezi nzaghachi sistemụ: <AVG_TIME> ms<br>Nnwere onwe sistemụ: <AVAILABILITY><br>Ngụkọta nyocha kemgbe ekpochapụrụ: <TOT_POLL><br>Ngụkọta nyocha dara: <FAIL_POLL><br>Ụbọchị ikpeazụ enyochara dị elu: <LAST_FAIL><br>Ngwaọrụ dara na mbụ maka: <DOWNTIME><br><br>Ozi Snmp:<br>Aha - <SNMP_HOSTNAME><br>Ebe - <SNMP_LOCATION><br>Oge ọrụ - <UPTIMETEXT> (<UPTIME> ms)<br>Sistemụ - <SNMP_SYSTEM><br><br>RỊBA AMA: <NOTES><br>Ndetu Ngwaọrụ: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Ozi Ngbake"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Nke a bụ ozi a ga-egosipụta dị ka ahụ ozi nke Ozi Ngwaọrụ Na-arụ Ọrụ / Kwụsịrị niile (Kachasị Mkpụrụedemede 1024). E kwere HTML, mana a ga-ewepụ ya maka Ozi-e ederede naanị. E nwere ọtụtụ mkpado nnọchi a na-ahụkarị enwere ike iji gụnyere:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Ọnọdụ sistemụ <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Saịtị: <SITE><br>Ebe: <LOCATION><br>Nzaghachi ping ugbu a: <CUR_TIME> ms<br>Nkezi nzaghachi sistemụ: <AVG_TIME> ms<br>Nnwere onwe sistemụ: <AVAILABILITY><br>Ngụkọta nyocha kemgbe ekpochapụrụ: <TOT_POLL><br>Ngụkọta nyocha dara: <FAIL_POLL><br>Ụbọchị ikpeazụ enyochara dị elu: <LAST_FAIL><br>Ngwaọrụ dara na mbụ maka: <DOWNTIME><br><br>Ozi Snmp:<br>Aha - <SNMP_HOSTNAME><br>Ebe - <SNMP_LOCATION><br>Oge ọrụ - <UPTIMETEXT> (<UPTIME> ms)<br>Sistemụ - <SNMP_SYSTEM><br><br>RỊBA AMA: <NOTES><br>Ndetu Ngwaọrụ: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Ndabara Ozi Ịma ọkwa/Ịdọ aka ná ntị"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Ozi Ọkwa Ọnụ ụzọ"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Ewepụtala Mkpu chọrọ nlebara anya gị. <br><br><strong>Ngwaọrụ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ozi</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Nke a bụ ozi a ga-egosipụta n'elu Ọkwa Ọnụ ụzọ niile (Mkpụrụedemede 1024 KACHASỊ). A na-anabata HTML, mana a ga-ewepụ ya maka Ozi-e ederede naanị. E nwere ọtụtụ mkpado nnọchi nkịtị a pụrụ iji gụnyere:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Ewepụtala Mkpu chọrọ nlebara anya gị. <br><br><strong>Ngwaọrụ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ozi</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Ozi Ịdọ aka ná ntị Ọnụ ụzọ"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Nke a bụ ozi a ga-egosipụta n'elu ịdọ aka ná ntị Ọnụ ụzọ niile (Mkpụrụedemede 1024 KACHASỊ). A na-anabata HTML, mana a ga-ewepụ ya maka Ozi-e ederede naanị. E nwere ọtụtụ mkpado nnọchi nkịtị a pụrụ iji gụnyere:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Ozi Ọkwa Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "E wepụtala Ịdọ aka ná ntị nke chọrọ nlebara anya gị. <br><br><strong>Ngwaọrụ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ozi</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Ozi Mweghachi Ọnụ ụzọ"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Nke a bụ ozi a ga-egosipụta n'elu ịdọ aka ná ntị Ọnụ ụzọ niile (Mkpụrụedemede 1024 KACHASỊ). A na-anabata HTML, mana a ga-ewepụ ya maka Ozi-e ederede naanị. E nwere ọtụtụ mkpado nnọchi nkịtị a pụrụ iji gụnyere:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Ozi Ịdọ aka ná ntị Ọnụ ụzọ"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Ọnụ ụzọ alọghachila n'ọnọdụ nkịtị. <br><br><strong>Ngwaọrụ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ozi</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Nke a bụ ozi a ga-egosipụta n'elu ọkwa mweghachi Ọnụ ụzọ niile (Mkpụrụedemede 1024 KACHASỊ). A na-anabata HTML, mana a ga-ewepụ ya maka Ozi-e ederede naanị. E nwere ọtụtụ mkpado nnọchi nkịtị a pụrụ iji gụnyere:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Ọnụ ụzọ alọghachila n'ọnọdụ nkịtị. <br><br><strong>Ngwaọrụ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ozi</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Ozi Mweghachi Ọnụ ụzọ"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "Ahụghị Nlereanya Data Nke Nlereanya Ọnụ ụzọ!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "Ahụghị Isi Iyi Data Nke Nlereanya Ọnụ ụzọ!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3262,18 +3279,6 @@ msgstr "Kwụsịtụ Ọkwa Gasị ruo mgbe Ọnụ ụzọ kwụsịrị"
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Maliteghachi Ozi maka Ọnụ ụzọ a mebiri emebi"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Ozi Nkwenye"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Ụbọchị"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "Ahụghị Okwu Nkọwa"
 
 #: thold_graph.php
 msgid "Ack History"
