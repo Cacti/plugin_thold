@@ -53,7 +53,7 @@ function get_reference_types(int|string $local_data_id = 0): array {
 		ON dsp.id = dspr.data_source_profile_id
 		LEFT JOIN data_template_data AS dtd
 		ON dtd.data_source_profile_id=dspr.data_source_profile_id
-		WHERE dspr.steps > 1 ' . ($local_data_id > 0 ? "AND dtd.local_data_id = $local_data_id" : '') . '
+		WHERE dspr.steps > 1 ' . ($local_data_id > 0 ? 'AND dtd.local_data_id = ' . (int) $local_data_id : '') . '
 		ORDER BY frequency');
 
 	$reference_types = [];

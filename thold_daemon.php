@@ -349,11 +349,10 @@ function sig_handler(int $signo): void {
 function thold_launch_worker(int|string $thread): void {
 	global $config, $debug;
 
-	$path_php  = read_config_option('path_php_binary');
+	$path_php  = cacti_escapeshellcmd(read_config_option('path_php_binary'));
 
-	$process   = $config['base_path'] .
-		'/plugins/thold/thold_process.php ' .
-		' --thread=' . $thread .
+	$process   = cacti_escapeshellarg($config['base_path'] . '/plugins/thold/thold_process.php') .
+		' --thread=' . (int) $thread .
 		($debug ? ' --debug' : '') .
 		' > /dev/null';
 

@@ -1066,7 +1066,8 @@ function thold_edit_url(array $save): string {
 /**
  * thold_safe_redirect_target - vets a session- or referrer-supplied return URL
  * before it is used in a Location header. Only relative URLs and http(s) URLs
- * for the current host are accepted; anything else yields the fallback.
+ * for the current host are accepted; anything else, including any URL that
+ * contains a backslash, yields the fallback.
  *
  * @param mixed  $url      The candidate return URL.
  * @param string $fallback The URL to use when the candidate is empty or unsafe.
@@ -1074,9 +1075,16 @@ function thold_edit_url(array $save): string {
  * @return string The URL to redirect to.
  */
 function thold_safe_redirect_target(mixed $url, string $fallback): string {
-	$url = trim(sanitize_uri((string) $url));
+	$url = (string) $url;
 
-	if ($url === '') {
+	// Browsers treat a backslash as a slash, so "/\host" would become "//host".
+	if (str_contains($url, '\\') || stripos($url, '%5c') !== false) {
+		return $fallback;
+	}
+
+	$url = trim(sanitize_uri($url));
+
+	if ($url === '' || str_contains($url, '\\') || stripos($url, '%5c') !== false) {
 		return $fallback;
 	}
 
@@ -1101,7 +1109,7 @@ function thold_safe_redirect_target(mixed $url, string $fallback): string {
 		if (!isset($_SERVER['HTTP_HOST']) || strcasecmp($host, $_SERVER['HTTP_HOST']) !== 0) {
 			return $fallback;
 		}
-	} elseif (isset($parts['scheme'])) {
+	} elseif (isset($parts['scheme']) || str_starts_with($url, '//')) {
 		return $fallback;
 	}
 

@@ -695,12 +695,13 @@ function list_tholds(): void {
 		$sql_where .= ')';
 	}
 
-	$sql_order = get_order_string();
 	$sql_limit = ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = str_replace('ORDER BY ', '', $sql_order);
 
 	if (get_request_var('sort_column') == 'severity') {
 		$sql_order = thold_status_rank_sql() . ' ' . (get_request_var('sort_direction') == 'DESC' ? 'DESC' : 'ASC');
+	} else {
+		// Keep in sync with the sortable columns of $display_text below.
+		$sql_order = thold_get_order_by(['name_cache', 'external_id', 'id', 'thold_type', 'data_source', 'flastread', 'repeat_alert', 'thold_alert', 'instate', 'template_enabled'], 'thold_alert', 'DESC');
 	}
 
 	$tholds = get_allowed_thresholds($sql_where, $sql_order, $sql_limit, $total_rows);

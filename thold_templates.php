@@ -2348,7 +2348,8 @@ function templates(): void {
 		$sql_where .= 'WHERE thold_template.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%');
 	}
 
-	$sql_order = get_order_string();
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['name', 'external_id', 'thold_enabled', 'id', 'thresholds', 'data_template_name', 'thold_type', 'data_source_name'], 'name');
 	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
 
 	$total_rows = db_fetch_cell('SELECT count(*)

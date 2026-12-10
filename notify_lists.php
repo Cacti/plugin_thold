@@ -1420,7 +1420,9 @@ function thold_notify_list_hosts(string $header_label): void {
 	}
 
 	$sql_limit = 'LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
-	$sql_order = get_order_string();
+
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['description', 'site_name', 'h.id', 'h.status', 'h.hostname'], 'description');
 
 	$total_rows = db_fetch_cell_prepared("SELECT
 		COUNT(h.id)
@@ -1606,7 +1608,8 @@ function thold_notify_list_tholds(string $header_label): void {
 
 	$sql_where = '';
 
-	$sort  = get_request_var('sort_column') . ' ' . get_request_var('sort_direction');
+	// Keep in sync with the sortable columns of $display_text below.
+	$sort  = thold_get_order_by(['name_cache', 'id', 'thold_type', 'thold_alert', 'thold_enabled'], 'thold_alert', 'DESC');
 	$limit = ($rows * (intval(get_request_var('page')) - 1)) . ", $rows";
 
 	if (!isempty_request_var('template') && get_request_var('template') != '-1') {
@@ -1957,7 +1960,8 @@ function thold_notify_list_templates(string $header_label): void {
 	}
 
 	$sql_where = '';
-	$sql_order = get_order_string();
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['name', 'id', 'thold_type'], 'name');
 	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
 
 	if (get_request_var('associated') == 'true') {
@@ -2393,7 +2397,8 @@ function lists(): void {
 		FROM plugin_notification_lists
 		$sql_where");
 
-	$sql_order = get_order_string();
+	// Keep in sync with the sortable columns of $display_text below.
+	$sql_order = 'ORDER BY ' . thold_get_order_by(['name', 'enabled', 'description', 'emails'], 'description');
 	$sql_limit = ' LIMIT ' . ($rows * (intval(get_request_var('page')) - 1)) . ',' . $rows;
 
 	$lists = db_fetch_assoc("SELECT id, name, enabled, description, emails,

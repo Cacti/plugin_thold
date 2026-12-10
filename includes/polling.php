@@ -133,9 +133,11 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 
 	foreach ($rrd_update_array as $item) {
 		if (isset($item['times'][key($item['times'])])) {
-			$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $item['local_data_id'];
-			$rrd_reindexed[$item['local_data_id']]      = $item['times'][key($item['times'])];
-			$rrd_time_reindexed[$item['local_data_id']] = key($item['times']);
+			$local_data_id = (int) $item['local_data_id'];
+
+			$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $local_data_id;
+			$rrd_reindexed[$local_data_id]      = $item['times'][key($item['times'])];
+			$rrd_time_reindexed[$local_data_id] = key($item['times']);
 		}
 	}
 
@@ -152,10 +154,12 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 
 				foreach ($rrd_update_array_chunk as $item) {
 					if (isset($item['times'][key($item['times'])])) {
-						$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $item['local_data_id'];
+						$local_data_id = (int) $item['local_data_id'];
 
-						$rrd_reindexed[$item['local_data_id']]	     = $item['times'][key($item['times'])];
-						$rrd_time_reindexed[$item['local_data_id']] = key($item['times']);
+						$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $local_data_id;
+
+						$rrd_reindexed[$local_data_id]      = $item['times'][key($item['times'])];
+						$rrd_time_reindexed[$local_data_id] = key($item['times']);
 					}
 				}
 
@@ -177,13 +181,18 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 						(poller_id, id, thread_id, rrd_reindexed, rrd_time_reindexed) VALUES ';
 
 					foreach ($thold_items as $packet) {
-						$sql_values = '';
+						$placeholders = implode(', ', array_fill(0, cacti_sizeof($packet), '(?, ?, ?, ?, ?)'));
+						$params       = [];
 
 						foreach ($packet as $thold_item) {
-							$sql_values .= ($sql_values != '' ? ', ' : '') . '(' . $config['poller_id'] . ', ' . $thold_item['id'] . ', ' . $thold_item['thread_id'] . ',  ' . db_qstr(json_encode($rrd_reindexed[$thold_item['local_data_id']])) . ', ' . $rrd_time_reindexed[$thold_item['local_data_id']] . ')';
+							$params[] = $config['poller_id'];
+							$params[] = $thold_item['id'];
+							$params[] = $thold_item['thread_id'];
+							$params[] = json_encode($rrd_reindexed[$thold_item['local_data_id']]);
+							$params[] = $rrd_time_reindexed[$thold_item['local_data_id']];
 						}
 
-						db_execute($sql_insert . $sql_values);
+						db_execute_prepared($sql_insert . $placeholders, $params);
 					}
 				}
 			}
@@ -379,7 +388,7 @@ function thold_check_all_thresholds(): int {
 				ON h.id = td.host_id
 				LEFT JOIN data_template_rrd AS dtr
 				ON dtr.id = td.data_template_rrd_id
-				WHERE h.poller_id = ' . $config['poller_id'] . "
+				WHERE h.poller_id = ' . (int) $config['poller_id'] . "
 				AND thold_per_enabled = 'on'
 				AND (
 					thold_template_id = 0

@@ -503,16 +503,15 @@ describe('Feature: the poller batches what it samples', function () {
 		$returned = thold_poller_output($update);
 
 		// Then the reading is queued for poller 3, thread 2, with its sample time, and nothing is evaluated
-		$queued = array_values(array_filter(CactiStubs::callsTo('db_execute'), function ($call) {
+		$queued = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), function ($call) {
 			return strpos($call['sql'], 'INSERT INTO plugin_thold_daemon_data') !== false;
 		}));
 
 		expect($returned)->toBe($update)
 			->and($queued)->toHaveCount(1)
-			->and($queued[0]['sql'])->toContain('(3, 7, 2,')
-			->and($queued[0]['sql'])->toContain('traffic_in')
-			->and($queued[0]['sql'])->toContain('1700000300)')
-			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+			->and($queued[0]['sql'])->toContain('(?, ?, ?, ?, ?)')
+			->and($queued[0]['params'])->toBe([3, 7, 2, '{"traffic_in":5}', 1700000300])
+			->and(CactiStubs::callsTo('db_execute'))->toBe([]);
 	});
 });
 

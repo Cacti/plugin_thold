@@ -71,6 +71,40 @@ function sanitize_thold_sort_string(string $string): string {
 }
 
 /**
+ * thold_csv_safe_cell - neutralizes a CSV cell that a spreadsheet would run as a formula. Text
+ * starting with =, +, -, @, a tab or a carriage return gets a leading single quote; numbers such
+ * as -5 or -1.2 are left as they are.
+ *
+ * @param mixed $value The cell value.
+ *
+ * @return mixed The value, prefixed with a quote when it would be read as a formula.
+ */
+function thold_csv_safe_cell(mixed $value): mixed {
+	if (!is_string($value) || $value === '' || is_numeric($value)) {
+		return $value;
+	}
+
+	if (strpbrk($value[0], "=+-@\t\r") !== false) {
+		return "'" . $value;
+	}
+
+	return $value;
+}
+
+/**
+ * thold_csv_write_row - writes one row of an export as RFC 4180 CSV, with every cell passed
+ * through thold_csv_safe_cell().
+ *
+ * @param resource $handle The stream to write to, e.g. php://output.
+ * @param array    $row    The cell values.
+ *
+ * @return void
+ */
+function thold_csv_write_row($handle, array $row): void {
+	fputcsv($handle, array_map('thold_csv_safe_cell', $row), ',', '"', '');
+}
+
+/**
  * get_time_since_last_event - renders a human-readable elapsed-time string describing how long a
  * threshold has been in its current alert state.
  *
