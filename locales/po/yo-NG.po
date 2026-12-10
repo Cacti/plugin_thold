@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Yoruba\n"
@@ -624,6 +624,18 @@ msgid "By Status"
 msgstr "Nípa Ipò"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "Ìránṣẹ́ Ìjẹ́wọ́"
+
+#: includes/display.php
+msgid "Date"
+msgstr "Ọjọ́"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "A Kò Rí Àsọyé"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "Àkókò Gírífù"
 
@@ -894,12 +906,12 @@ msgid "General"
 msgstr "Gbogbogbò"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "Ṣe àìṣiṣẹ́ Gbogbo Àlà"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "Fífì àmì sí àpótí yìí yóò pa Ìtànijí run lórí gbogbo Àlà. Èyí ṣeé lò nígbà tí ó bá pọn dandan láti ṣe àtúnṣe lórí nẹ́tíwọ́ọ̀kì rẹ."
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "Ṣe àìṣiṣẹ́ Gbogbo Àlà"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -950,12 +962,12 @@ msgid "Notification Preferences"
 msgstr "Àwọn Ààyò Ìfitọ́nilétí"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "Ṣe àìṣiṣẹ́ Àwọn Ìfitónilétí Àtijọ́"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "Fífì àmì sí àpótí yìí yóò pa Ìtànijí Àtijọ́ run lórí gbogbo Àlà. A túmọ̀ Ìtànijí Àtijọ́ sí Àwọn Ìtànijí Ímeèlì Pàtó èyíkéyìí tí kò ní í ṣe pẹ̀lú Àkójọ Ìfitónilétí kan."
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "Ṣe àìṣiṣẹ́ Àwọn Ìfitónilétí Àtijọ́"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -966,56 +978,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "Tí a bá yàn án, nígbà tí o bá ń ṣẹ̀dá Àdàkọ Àlà, Àwọn Ètò Ìfitónilétí rẹ̀ yóò jẹ́ ti Àdàkọ Àlà náà ní ìbẹ̀rẹ̀."
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "Mú Ìṣiṣẹ́ Àṣẹ ṣiṣẹ́"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "Fífì àmì sí àpótí yìí yóò mú agbára láti ṣiṣẹ́ àwọn àṣẹ lórí ìrúfin Àlà àti àwọn ìṣẹ̀lẹ̀ ìmúpadàbọ̀sípò ṣiṣẹ́."
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "Mú Ìfitónilétí Fún Thold Kọ̀ọ̀kan ṣiṣẹ́"
+msgid "Enable Command Execution"
+msgstr "Mú Ìṣiṣẹ́ Àṣẹ ṣiṣẹ́"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "Fífì àmì sí àpótí yìí yóò mú agbára láti tọ́jú àwọn ara Ímeèlì àdáni fún Àlà ṣiṣẹ́."
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "Mú Ìlà Ìfitónilétí ṣiṣẹ́"
+msgid "Enable Per Thold Notification"
+msgstr "Mú Ìfitónilétí Fún Thold Kọ̀ọ̀kan ṣiṣẹ́"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "Fífì àmì sí àpótí yìí yóò yí Thold padà kúrò ní ṣíṣe Ìfitónilétí ní ìlà sí lílo yálà Dẹ́mọ̀nì Ìfitónilétí, tàbí àwọn ìfitónilétí tí Olùṣàyẹ̀wò Ìfitónilétí ń ṣe lọ́tọ̀."
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "Mú Fífiranṣẹ́ Àwọn Ímeèlì Ìtànijí sí Àwọn Àkójọ Ìfitónilétí Ìkìlọ̀ ṣiṣẹ́"
+msgid "Enable Notification Queue"
+msgstr "Mú Ìlà Ìfitónilétí ṣiṣẹ́"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "Fi àmì sí àpótí yìí tí o bá fẹ́ kí àwọn olùgbà Àkójọ Ìfitónilétí Ìkìlọ̀ gba Àwọn Ímeèlì Ìtànijí ní àfikún sí àwọn olùgbà àkójọ Ìfitónilétí Ìtànijí. Ọ̀ràn yìí wúlò nígbà tí Àwọn Ìfitónilétí Ìkìlọ̀ bá ń lọ sí ọ̀dọ̀ Àwọn Olùṣàkóso tí Àwọn Ìfitónilétí Ìtànijí sì ń lọ sí ọ̀dọ̀ Àwọn Alákòóso Àgbà."
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon Àlà"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "Mú Fífiranṣẹ́ Àwọn Ímeèlì Ìtànijí sí Àwọn Àkójọ Ìfitónilétí Ìkìlọ̀ ṣiṣẹ́"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "Mú Daemon Àlà ṣiṣẹ́"
+msgid "Threshold Daemon"
+msgstr "Daemon Àlà"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "Fífì àmì sí àpótí yìí yóò mú lílo dẹ́mọ̀nì Àlà àkànṣe ṣiṣẹ́. Èyí ṣeé lò láti mú iṣẹ́ ètò pọ̀ sí i àti/tàbí láti pín ìṣàkíyèsí Àlà sí olùpèsè ọ̀tọ̀."
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "Fipá Mú Àṣàyẹ̀wò Àṣìṣe Daemon Àlà"
+msgid "Enable Threshold Daemon"
+msgstr "Mú Daemon Àlà ṣiṣẹ́"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "Fífì àmì sí àpótí yìí yóò mú àṣàyẹ̀wò àṣìṣe Dẹ́mọ̀nì Àlà ṣiṣẹ́ nígbà tí ó bá ń ṣiṣẹ́ láti SystemD tàbí nípasẹ̀ ìlà àṣẹ. Àyípadà yìí máa ń yí padà lẹ́sẹ̀kẹsẹ̀, yóò sì bẹ̀rẹ̀ sí í ṣiṣẹ́ nígbà tí ìyípo Àlà tí ó tẹ̀ lé e bá bẹ̀rẹ̀."
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "Fipá Mú Àṣàyẹ̀wò Àṣìṣe Daemon Àlà"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1052,12 +1064,12 @@ msgid "Logging"
 msgstr "Ìkọsílẹ̀"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "Ṣàkọsílẹ̀ Ìrékọjá Àlà"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "Mú gbígba àkọsílẹ̀ gbogbo ìkùnà Àlà sínú Àkọsílẹ̀ Cacti ṣiṣẹ́."
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "Ṣàkọsílẹ̀ Ìrékọjá Àlà"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1068,12 +1080,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "Ṣàfihàn orúkọ Orísun Dátà nínú Àkọsílẹ̀ bí kò bá sí níbẹ̀."
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "Ṣàkọsílẹ̀ Àwọn Àyípadà Àlà"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "Mú gbígba àkọsílẹ̀ gbogbo àyípadà Àlà sínú Àkọsílẹ̀ Cacti ṣiṣẹ́."
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "Ṣàkọsílẹ̀ Àwọn Àyípadà Àlà"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1212,28 +1224,28 @@ msgid "Emailing Options"
 msgstr "Àwọn Àṣàyàn Fífi Ímeèlì Ránṣẹ́"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "Fi Àwọn Ímeèlì Ránṣẹ́ pẹ̀lú Ìpò Kánjúkánjú"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "Ó ń gba ọ láàyè láti ṣètò Àwọn Ímeèlì pẹ̀lú ipò ìkánjú"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "Fi Àwọn Ìkìlọ̀ Ránṣẹ́ Gẹ́gẹ́ Bí Ọ̀rọ̀"
+msgid "Send Emails with Urgent Priority"
+msgstr "Fi Àwọn Ímeèlì Ránṣẹ́ pẹ̀lú Ìpò Kánjúkánjú"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "Tí a bá yàn án, èyí yóò mú kí gbogbo Àwọn Ìtanijí jẹ́ fífiránṣẹ́ gẹ́gẹ́ bí Ímeèlì ọ̀rọ̀ lasan láìsí Gíráfù. Àṣàyàn àtìbẹ̀rẹ̀ ni Ímeèlì HTML pẹ̀lú Gíráfù tí a fi sínú Ímeèlì náà."
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "Fi Ímeèlì ránṣẹ́ lọ́tọ̀ọ̀tọ̀ fún àdírẹ́sì kọ̀ọ̀kan"
+msgid "Send Alerts as Text"
+msgstr "Fi Àwọn Ìkìlọ̀ Ránṣẹ́ Gẹ́gẹ́ Bí Ọ̀rọ̀"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "Tí a bá yàn án, èyí yóò mú kí gbogbo Ímeèlì jẹ́ fífiránṣẹ́ lọ́tọ̀ọ̀tọ̀ fún àdírẹ́sì kọ̀ọ̀kan."
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "Fi Ímeèlì ránṣẹ́ lọ́tọ̀ọ̀tọ̀ fún àdírẹ́sì kọ̀ọ̀kan"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1256,12 +1268,12 @@ msgid "Device Notification Options"
 msgstr "Àwọn Àṣàyàn Ìfitónilétí Ẹ̀rọ"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "Mú Àwọn Ìfitónilétí ṣiṣẹ́"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "Mú ìfitónilétí olùgbàlejò Tí Ó Kú/Tí Ó Ń Bọ̀sípò ṣiṣẹ́"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "Mú Àwọn Ìfitónilétí ṣiṣẹ́"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1308,6 +1320,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "Èyí ni Àdírẹ́sì Ímeèlì tí a ó fi Àwọn Ìfitónilétí Ẹ̀rọ Tó Kú ránṣẹ́ sí tí a bá yan Àkójọ Ìfitónilétí Gbogbogbò."
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "Àṣìṣe Ẹ̀rọ: <DESCRIPTION> (<HOSTNAME>) ti WÁLẸ̀"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "Àkọlé Kò Ṣiṣẹ́"
 
@@ -1316,20 +1332,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "Èyí ni kókó-ọ̀rọ̀ Ímeèlì tí a ó lò fún Àwọn Ìfiranṣẹ́ Ẹ̀rọ Tó Dáwọ́ Dúró. Ọ̀pọ̀lọpọ̀ àwọn àmì àrọ́pò wọ́pọ̀ ló wà tí a lè lò pẹ̀lú:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (àkókò tó kẹ́yìn ní ipò ìṣiṣẹ́ tí ìfiranṣẹ́ bá jẹ́ ti ìdáwọ́dúró) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "Àṣìṣe Ẹ̀rọ: <DESCRIPTION> (<HOSTNAME>) ti WÁLẸ̀"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "Ìránṣẹ́ Kò Ṣiṣẹ́"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "Àṣìṣe Ètò : <DESCRIPTION> (<HOSTNAME>) wà ní <DOWN/UP><br><br>Ibùdó: <SITE><br>Ààyè: <LOCATION><br>Ìdí: <MESSAGE><br>Ìpíndọ́gba ìdáhùn ètò: <AVG_TIME> ms<br>Wíwà ètò lárọ̀wọ́tó: <AVAILABILITY><br>Àpapọ̀ Àyẹ̀wò Látìgbà Ìfọ̀mọ́: <TOT_POLL><br>Àpapọ̀ Àwọn Àyẹ̀wò Tó Kùnà: <FAIL_POLL><br>Ọjọ́ Tí A Kẹ́yìn Yẹ̀ ẹ́ Wò Ní DOWN : <LAST_FAIL><br>Ìgbà Tí Ẹ̀rọ Wà LÓKÈ Tẹ́lẹ̀: <DOWNTIME><br>ÀWỌN ÀKỌSÍLẸ̀: <NOTES><br>ÀWỌN ÀKỌSÍLẸ̀ Ẹ̀rọ: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Èyí ni ìfiranṣẹ́ tí yóò hàn gẹ́gẹ́ bí ara ìfiranṣẹ́ ti gbogbo Àwọn Ìfiranṣẹ́ Ẹ̀rọ Tó Ń Ṣiṣẹ́ / Tó Dáwọ́ Dúró (Lẹ́tà 1024 PỌ̀ JÙLỌ). A gba HTML láàyè, ṣùgbọ́n a ó yọ ọ́ kúrò fún Àwọn Ímeèlì ọ̀rọ̀ nìkan. Ọ̀pọ̀lọpọ̀ àwọn àmì àrọ́pò wọ́pọ̀ ló wà tí a lè lò pẹ̀lú:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (àkókò tó kẹ́yìn ní ipò ìṣiṣẹ́ tí ìfiranṣẹ́ bá jẹ́ ti ìdáwọ́dúró) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "Àṣìṣe Ètò : <DESCRIPTION> (<HOSTNAME>) wà ní <DOWN/UP><br><br>Ibùdó: <SITE><br>Ààyè: <LOCATION><br>Ìdí: <MESSAGE><br>Ìpíndọ́gba ìdáhùn ètò: <AVG_TIME> ms<br>Wíwà ètò lárọ̀wọ́tó: <AVAILABILITY><br>Àpapọ̀ Àyẹ̀wò Látìgbà Ìfọ̀mọ́: <TOT_POLL><br>Àpapọ̀ Àwọn Àyẹ̀wò Tó Kùnà: <FAIL_POLL><br>Ọjọ́ Tí A Kẹ́yìn Yẹ̀ ẹ́ Wò Ní DOWN : <LAST_FAIL><br>Ìgbà Tí Ẹ̀rọ Wà LÓKÈ Tẹ́lẹ̀: <DOWNTIME><br>ÀWỌN ÀKỌSÍLẸ̀: <NOTES><br>ÀWỌN ÀKỌSÍLẸ̀ Ẹ̀rọ: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "Ìfitónilétí Ẹ̀rọ: <DESCRIPTION> (<HOSTNAME>) ti padà láti ipò WÁLẸ̀"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1340,8 +1356,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "Èyí ni kókó-ọ̀rọ̀ Ímeèlì tí a ó lò fún Àwọn Ìfiranṣẹ́ Ẹ̀rọ Tó Ń Padà Bọ̀ Sípò. Ọ̀pọ̀lọpọ̀ àwọn àmì àrọ́pò wọ́pọ̀ ló wà tí a lè lò pẹ̀lú:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "Ìfitónilétí Ẹ̀rọ: <DESCRIPTION> (<HOSTNAME>) ti padà láti ipò WÁLẸ̀"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>Ipò ètò <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Ibùdó: <SITE><br>Ipò ilẹ̀: <LOCATION><br>Ìdáhùn ping lọ́wọ́lọ́wọ́: <CUR_TIME> ms<br>Ìdáhùn ètò ìpíndọ́gba: <AVG_TIME> ms<br>Wíwà ètò: <AVAILABILITY><br>Àpapọ̀ Àyẹ̀wò Láti Ìgbà Ìfọ̀mọ́: <TOT_POLL><br>Àpapọ̀ Àyẹ̀wò Tó Kùnà: <FAIL_POLL><br>Ọjọ́ Tó Kẹ́yìn Tó Wà Lókè: <LAST_FAIL><br>Ẹ̀rọ Tó Wà NÍLẸ̀ Tẹ́lẹ̀ fún: <DOWNTIME><br><br>Ìròyìn SNMP:<br>Orúkọ - <SNMP_HOSTNAME><br>Ipò ilẹ̀ - <SNMP_LOCATION><br>Àkókò ìṣiṣẹ́ - <UPTIMETEXT> (<UPTIME> ms)<br>Ètò - <SNMP_SYSTEM><br><br>ÀKÍYÈSÍ: <NOTES><br>Àkọsílẹ̀ Ẹ̀rọ: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1350,10 +1366,6 @@ msgstr "Ìránṣẹ́ Ìgba-padà"
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "Èyí ni ìfiranṣẹ́ tí yóò hàn gẹ́gẹ́ bí ara ìfiranṣẹ́ ti gbogbo Àwọn Ìfiranṣẹ́ Ẹ̀rọ Tó Ń Ṣiṣẹ́ / Tó Dáwọ́ Dúró (Lẹ́tà 1024 PỌ̀ JÙLỌ). A gba HTML láàyè, ṣùgbọ́n a ó yọ ọ́ kúrò fún Àwọn Ímeèlì ọ̀rọ̀ nìkan. Ọ̀pọ̀lọpọ̀ àwọn àmì àrọ́pò wọ́pọ̀ ló wà tí a lè lò pẹ̀lú:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>Ipò ètò <DESCRIPTION> (<HOSTNAME>): <DOWN/UP><br><br>Ibùdó: <SITE><br>Ipò ilẹ̀: <LOCATION><br>Ìdáhùn ping lọ́wọ́lọ́wọ́: <CUR_TIME> ms<br>Ìdáhùn ètò ìpíndọ́gba: <AVG_TIME> ms<br>Wíwà ètò: <AVAILABILITY><br>Àpapọ̀ Àyẹ̀wò Láti Ìgbà Ìfọ̀mọ́: <TOT_POLL><br>Àpapọ̀ Àyẹ̀wò Tó Kùnà: <FAIL_POLL><br>Ọjọ́ Tó Kẹ́yìn Tó Wà Lókè: <LAST_FAIL><br>Ẹ̀rọ Tó Wà NÍLẸ̀ Tẹ́lẹ̀ fún: <DOWNTIME><br><br>Ìròyìn SNMP:<br>Orúkọ - <SNMP_HOSTNAME><br>Ipò ilẹ̀ - <SNMP_LOCATION><br>Àkókò ìṣiṣẹ́ - <UPTIMETEXT> (<UPTIME> ms)<br>Ètò - <SNMP_SYSTEM><br><br>ÀKÍYÈSÍ: <NOTES><br>Àkọsílẹ̀ Ẹ̀rọ: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1368,40 +1380,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "Àwọn Àìyípadà Ìfiránṣẹ́ Ìfiyèsí/Ìkìlọ̀"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "Ìránṣẹ́ Ìtànijí Àlà"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "A ti fi Ìkìlọ̀ kan jáde tí ó nílò àfiyèsí rẹ. <br><br><strong>Ẹ̀rọ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ìránṣẹ́</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Èyí ni ìránṣẹ́ tí yóò hàn ní òkè gbogbo Àwọn Ìtànijí Àlà (Àmì-ọ̀rọ̀ 1024 Ó PỌ̀ JÙ). A gba HTML láàyè, ṣùgbọ́n a ó yọ ọ́ kúrò fún Àwọn Ímeèlì ọ̀rọ̀ nìkan. Ọ̀pọ̀lọpọ̀ àmì ìrọ́pò wọ́pọ̀ wà tí a lè lò láti fi kún un:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "A ti fi Ìkìlọ̀ kan jáde tí ó nílò àfiyèsí rẹ. <br><br><strong>Ẹ̀rọ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ìránṣẹ́</strong>: <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "Ìfiránṣẹ́ Ìkìlọ̀ Àlà"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "Èyí ni ìránṣẹ́ tí yóò hàn ní òkè gbogbo àwọn ìkìlọ̀ Àlà (Àmì-ọ̀rọ̀ 1024 Ó PỌ̀ JÙ). A gba HTML láàyè, ṣùgbọ́n a ó yọ ọ́ kúrò fún Àwọn Ímeèlì ọ̀rọ̀ nìkan. Ọ̀pọ̀lọpọ̀ àmì ìrọ́pò wọ́pọ̀ wà tí a lè lò láti fi kún un:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "Ìránṣẹ́ Ìtànijí Àlà"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "Ìkìlọ̀ kan ti jáde tí ó nílò àfiyèsí rẹ. <br><br><strong>Ẹ̀rọ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ìfiranṣẹ́</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "Ìránṣẹ́ Ìmúpadàbọ̀sípò Àlà"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "Èyí ni ìránṣẹ́ tí yóò hàn ní òkè gbogbo àwọn ìkìlọ̀ Àlà (Àmì-ọ̀rọ̀ 1024 Ó PỌ̀ JÙ). A gba HTML láàyè, ṣùgbọ́n a ó yọ ọ́ kúrò fún Àwọn Ímeèlì ọ̀rọ̀ nìkan. Ọ̀pọ̀lọpọ̀ àmì ìrọ́pò wọ́pọ̀ wà tí a lè lò láti fi kún un:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "Ìfiránṣẹ́ Ìkìlọ̀ Àlà"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "Àlà kan ti padà sí ipò déédéé. <br><br><strong>Ẹ̀rọ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ìfiranṣẹ́</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "Èyí ni ìránṣẹ́ tí yóò hàn ní òkè gbogbo àwọn ìfitónilétí ìmúpadàbọ̀sípò Àlà (Àmì-ọ̀rọ̀ 1024 Ó PỌ̀ JÙ). A gba HTML láàyè, ṣùgbọ́n a ó yọ ọ́ kúrò fún Àwọn Ímeèlì ọ̀rọ̀ nìkan. Ọ̀pọ̀lọpọ̀ àmì ìrọ́pò wọ́pọ̀ wà tí a lè lò láti fi kún un:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "Àlà kan ti padà sí ipò déédéé. <br><br><strong>Ẹ̀rọ</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Ìfiranṣẹ́</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "Ìránṣẹ́ Ìmúpadàbọ̀sípò Àlà"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1431,6 +1443,11 @@ msgstr "A Kò Rí Àdàkọ Dátà Abẹ́ Àdàkọ Àlà!"
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "A Kò Rí Orísun Dátà Abẹ́ Àdàkọ Àlà!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3262,18 +3279,6 @@ msgstr "Dá Àwọn Ìfitónilétí Dúró Díẹ̀ títí tí Àlà yóò fi k�
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "Bẹ̀rẹ̀ Àwọn Ìfitọ́nilétí Padà fún Àlà tí a ti ré kọjá yìí"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "Ìránṣẹ́ Ìjẹ́wọ́"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "Ọjọ́"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "A Kò Rí Àsọyé"
 
 #: thold_graph.php
 msgid "Ack History"
