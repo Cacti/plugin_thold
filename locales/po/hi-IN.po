@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 22:56-0500\n"
+"POT-Creation-Date: 2026-12-10 13:03-0500\n"
 "PO-Revision-Date: 2026-11-26 05:53+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hindi <https://translate.cacti.net/projects/cacti/thold/hi/>\n"
@@ -625,6 +625,18 @@ msgid "By Status"
 msgstr "स्थिति के अनुसार"
 
 #: includes/display.php
+msgid "Acknowledgement Message"
+msgstr "स्वीकार करते हैं"
+
+#: includes/display.php
+msgid "Date"
+msgstr "दिनांक"
+
+#: includes/display.php
+msgid "Comment Not Found"
+msgstr "टिप्पणी नहीं मिली"
+
+#: includes/display.php
 msgid "Graph Timespan"
 msgstr "ग्राफ टेम्पलेट"
 
@@ -895,12 +907,12 @@ msgid "General"
 msgstr "सामान्य"
 
 #: includes/settings.php
-msgid "Disable All Thresholds"
-msgstr "सभी थ्रेसहोल्ड को अक्षम करें"
-
-#: includes/settings.php
 msgid "Checking this box will disable Alerting on all Thresholds.  This can be used when it is necessary to perform maintenance on your network."
 msgstr "इस बॉक्स की जाँच करने से सभी थ्रेसहोल्ड पर अलर्ट निष्क्रिय हो जाएगा। इसका उपयोग तब किया जा सकता है जब आपके नेटवर्क पर रखरखाव करना आवश्यक हो।"
+
+#: includes/settings.php
+msgid "Disable All Thresholds"
+msgstr "सभी थ्रेसहोल्ड को अक्षम करें"
 
 #: includes/settings.php
 msgid "Auto Create Thresholds"
@@ -951,12 +963,12 @@ msgid "Notification Preferences"
 msgstr "अधिसूचना प्राथमिकताएं"
 
 #: includes/settings.php
-msgid "Disable Legacy Notifications"
-msgstr "विरासत की सूचनाएं अक्षम करें"
-
-#: includes/settings.php
 msgid "Checking this box will disable Legacy Alerting on all Thresholds.  Legacy Alerting is defined as any Specific Email Alerts not associated with a Notification List."
 msgstr "इस बॉक्स को चेक करने से सभी थ्रेसहोल्ड पर लिगेसी अलर्टिंग निष्क्रिय हो जाएगी। विरासत चेतावनी को किसी भी विशिष्ट ईमेल अलर्ट के रूप में परिभाषित किया गया है जो अधिसूचना सूची से संबद्ध नहीं है।"
+
+#: includes/settings.php
+msgid "Disable Legacy Notifications"
+msgstr "विरासत की सूचनाएं अक्षम करें"
 
 #: includes/settings.php
 msgid "Threshold Notification Templated"
@@ -967,56 +979,56 @@ msgid "If checked, when creating at Threshold Template, its Notification Setting
 msgstr "यदि चयनित है, तो थ्रेशोल्ड टेम्पलेट बनाते समय उसकी सूचना सेटिंग्स डिफ़ॉल्ट रूप से थ्रेशोल्ड टेम्पलेट के स्वामित्व में होंगी।"
 
 #: includes/settings.php
-msgid "Enable Command Execution"
-msgstr "कमांड निष्पादन सक्षम करें"
-
-#: includes/settings.php
 msgid "Checking this box will enable the ability to run commands on Threshold breach and restoral events."
 msgstr "इस बॉक्स की जाँच करने से थ्रेशोल्ड ब्रीच और रीस्टोर इवेंट पर कमांड चलाने की क्षमता प्राप्त होगी।"
 
 #: includes/settings.php
-msgid "Enable Per Thold Notification"
-msgstr "प्रति सूचना को सक्षम करें"
+msgid "Enable Command Execution"
+msgstr "कमांड निष्पादन सक्षम करें"
 
 #: includes/settings.php
 msgid "Checking this box will enable the ability to maintain custom Email bodies for Thresholds."
 msgstr "इस बॉक्स की जाँच करने से थ्रेसहोल्ड के लिए कस्टम ईमेल निकायों को बनाए रखने की क्षमता सक्षम होगी।"
 
 #: includes/settings.php
-msgid "Enable Notification Queue"
-msgstr "सूचना कतार सक्षम करें"
+msgid "Enable Per Thold Notification"
+msgstr "प्रति सूचना को सक्षम करें"
 
 #: includes/settings.php
 msgid "Checking this box will switch Thold from performing inline Notification to using either the Notification Daemon, or notifications performed out of band by the Notification poller."
 msgstr "इस बॉक्स को चेक करने से Thold इनलाइन सूचना देने के बजाय या तो नोटिफिकेशन डीमन (Notification Daemon) का उपयोग करेगा, या नोटिफिकेशन पोलर (Poller) द्वारा आउट-ऑफ़-बैंड भेजी जाने वाली सूचनाओं का उपयोग करेगा।"
 
 #: includes/settings.php
-msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr "चेतावनी सूचना सूचियों को अलर्ट ईमेल भेजना सक्षम करें"
+msgid "Enable Notification Queue"
+msgstr "सूचना कतार सक्षम करें"
 
 #: includes/settings.php
 msgid "Check this box if you wish Warning Notification List recipients to receive Alert Emails in addition to the Alert Notification list receivers.  This case is applicable when Warning Notifications goes to Administrators and Alert Notifications go to Management."
 msgstr "यदि आप चाहते हैं कि चेतावनी सूचना सूची (Warning Notification List) के प्राप्तकर्ताओं को अलर्ट सूचना सूची के प्राप्तकर्ताओं के अतिरिक्त अलर्ट ईमेल भी मिलें, तो इस बॉक्स को चेक करें। यह स्थिति तब लागू होती है जब चेतावनी सूचनाएँ प्रशासकों को और अलर्ट सूचनाएँ प्रबंधन को भेजी जाती हैं।"
 
 #: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "थ्रेसहोल्ड डेमॉन"
+msgid "Enable Sending Alert Emails to Warning Notification Lists"
+msgstr "चेतावनी सूचना सूचियों को अलर्ट ईमेल भेजना सक्षम करें"
 
 #: includes/settings.php
-msgid "Enable Threshold Daemon"
-msgstr "थ्रेसहोल्ड डेमन सक्षम करें"
+msgid "Threshold Daemon"
+msgstr "थ्रेसहोल्ड डेमॉन"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
 msgstr "इस बॉक्स की जाँच करने से एक समर्पित थ्रेसहोल्ड डेमॉन का उपयोग हो सकेगा। इसका उपयोग सिस्टम प्रदर्शन बढ़ाने और / या थ्रेशोल्ड मॉनिटरिंग को एक अलग सर्वर पर वितरित करने के लिए किया जा सकता है।"
 
 #: includes/settings.php
-msgid "Force Threshold Daemon Debug"
-msgstr "थ्रेसहोल्ड डेमॉन"
+msgid "Enable Threshold Daemon"
+msgstr "थ्रेसहोल्ड डेमन सक्षम करें"
 
 #: includes/settings.php
 msgid "Checking this box will enable Threshold Daemon debug when operating from SystemD or through the command line.  This change is dynamic and will take effect as soon as the next Threshold loop commences."
 msgstr "इस बॉक्स को चेक करने से SystemD से या कमांड लाइन के माध्यम से संचालन करते समय थ्रेशोल्ड डीमन (Threshold Daemon) डीबग सक्षम हो जाएगा। यह परिवर्तन गतिशील है और अगला थ्रेशोल्ड लूप शुरू होते ही प्रभावी होगा।"
+
+#: includes/settings.php
+msgid "Force Threshold Daemon Debug"
+msgstr "थ्रेसहोल्ड डेमॉन"
 
 #: includes/settings.php
 msgid "Daemon Down Notification Frequency"
@@ -1053,12 +1065,12 @@ msgid "Logging"
 msgstr "लॉगिंग"
 
 #: includes/settings.php
-msgid "Log Threshold Breaches"
-msgstr "लॉग थ्रेसहोल्ड ब्रीच"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold failures to the Cacti Log."
 msgstr "कैक्टि लॉग में सभी थ्रेसहोल्ड विफलताओं का लॉगिंग सक्षम करें।"
+
+#: includes/settings.php
+msgid "Log Threshold Breaches"
+msgstr "लॉग थ्रेसहोल्ड ब्रीच"
 
 #: includes/settings.php
 msgid "Show Data Source in Log"
@@ -1069,12 +1081,12 @@ msgid "Show the Data Source name in the Log if not present."
 msgstr "यदि मौजूद नहीं है तो लॉग में डेटा स्रोत का नाम दिखाएं।"
 
 #: includes/settings.php
-msgid "Log Threshold Changes"
-msgstr "लॉग थ्रेसहोल्ड परिवर्तन"
-
-#: includes/settings.php
 msgid "Enable logging of all Threshold changes to the Cacti Log."
 msgstr "कैक्टि लॉग में सभी थ्रेसहोल्ड परिवर्तनों के लॉगिंग को सक्षम करें।"
+
+#: includes/settings.php
+msgid "Log Threshold Changes"
+msgstr "लॉग थ्रेसहोल्ड परिवर्तन"
 
 #: includes/settings.php
 msgid "Debug Log"
@@ -1213,28 +1225,28 @@ msgid "Emailing Options"
 msgstr "ईमेल विकल्प"
 
 #: includes/settings.php
-msgid "Send Emails with Urgent Priority"
-msgstr "तत्काल प्राथमिकता के साथ ईमेल भेजें"
-
-#: includes/settings.php
 msgid "Allows you to set Emails with urgent priority"
 msgstr "आपको तत्काल प्राथमिकता के साथ ईमेल सेट करने की अनुमति देता है"
 
 #: includes/settings.php
-msgid "Send Alerts as Text"
-msgstr "पाठ के रूप में अलर्ट भेजें"
+msgid "Send Emails with Urgent Priority"
+msgstr "तत्काल प्राथमिकता के साथ ईमेल भेजें"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Alerts to be sent as plain text Emails with no graph.  The default is HTML Emails with the graph embedded in the Email."
 msgstr "यदि जाँच की जाती है, तो इससे सभी अलर्ट को बिना किसी ग्राफ़ के सादे पाठ ईमेल के रूप में भेजा जाएगा। डिफ़ॉल्ट HTML ईमेल में ईमेल के साथ एम्बेडेड ईमेल है।"
 
 #: includes/settings.php
-msgid "Send Email separately for each address"
-msgstr "प्रत्येक पते के लिए अलग से ईमेल भेजें"
+msgid "Send Alerts as Text"
+msgstr "पाठ के रूप में अलर्ट भेजें"
 
 #: includes/settings.php
 msgid "If checked, this will cause all Emails to be sent separately for each address."
 msgstr "यदि चयनित है, तो प्रत्येक पते के लिए सभी ईमेल अलग-अलग भेजे जाएंगे।"
+
+#: includes/settings.php
+msgid "Send Email separately for each address"
+msgstr "प्रत्येक पते के लिए अलग से ईमेल भेजें"
 
 #: includes/settings.php
 msgid "From Email Address"
@@ -1257,12 +1269,12 @@ msgid "Device Notification Options"
 msgstr "डिवाइस अधिसूचना विकल्प"
 
 #: includes/settings.php
-msgid "Enable Notifications"
-msgstr "प्रति सूचना को सक्षम करें"
-
-#: includes/settings.php
 msgid "Enable Dead/Recovering host notification"
 msgstr "डेड / रिकवरिंग होस्ट नोटिफिकेशन सक्षम करें"
+
+#: includes/settings.php
+msgid "Enable Notifications"
+msgstr "प्रति सूचना को सक्षम करें"
 
 #: includes/settings.php
 msgid "Single Email Notification"
@@ -1309,6 +1321,10 @@ msgid "This is the Email Address that the Dead Device Notifications will be sent
 msgstr "यह ईमेल पता है कि ग्लोबल नोटिफिकेशन सूची का चयन होने पर डेड डिवाइस सूचनाएं भेजी जाएंगी।"
 
 #: includes/settings.php
+msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
+msgstr "डिवाइस त्रुटि: <DESCRIPTION> ( <HOSTNAME> ) खराब है"
+
+#: includes/settings.php
 msgid "Down Subject"
 msgstr "डाउन डिवाइस विषय"
 
@@ -1317,20 +1333,20 @@ msgid "This is the Email subject that will be used for Down Device Messages. The
 msgstr "यह ईमेल विषय है जिसका उपयोग डाउन डिवाइस संदेशों के लिए किया जाएगा। कई सामान्य प्रतिस्थापन टैग हैं जिनका उपयोग किया जा सकता है, जिनमें शामिल हैं:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 (डाउन संदेश के मामले में अंतिम अप स्थिति की अवधि) &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Error: <DESCRIPTION> (<HOSTNAME>) is DOWN"
-msgstr "डिवाइस त्रुटि: <DESCRIPTION> ( <HOSTNAME> ) खराब है"
-
-#: includes/settings.php
 msgid "Down Message"
 msgstr "डिवाइस संदेश नीचे"
+
+#: includes/settings.php
+msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
+msgstr "सिस्टम त्रुटि : <DESCRIPTION> (<HOSTNAME>) <DOWN/UP> है<br><br>साइट: <SITE><br>स्थान: <LOCATION><br>कारण: <MESSAGE><br>औसत सिस्टम प्रतिक्रिया: <AVG_TIME> ms<br>सिस्टम उपलब्धता: <AVAILABILITY><br>साफ़ करने के बाद कुल जांच: <TOT_POLL><br>कुल विफल जांच: <FAIL_POLL><br>अंतिम बार DOWN जांच की तिथि : <LAST_FAIL><br>डिवाइस पहले UP रहा: <DOWNTIME><br>टिप्पणियाँ: <NOTES><br>डिवाइस टिप्पणियाँ: <DNOTES>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (last state up duration in case down message) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "यह वह संदेश है जो सभी UP / Down डिवाइस संदेशों के मुख्य भाग (message body) के रूप में प्रदर्शित होगा (अधिकतम 1024 वर्ण)। HTML की अनुमति है, लेकिन केवल-टेक्स्ट ईमेल के लिए इसे हटा दिया जाएगा। कई सामान्य प्रतिस्थापन टैग हैं जिनका उपयोग किया जा सकता है, जिनमें शामिल हैं:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 (डाउन संदेश के मामले में अंतिम अप स्थिति की अवधि) &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "System Error : <DESCRIPTION> (<HOSTNAME>) is <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Reason: <MESSAGE><br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked DOWN : <LAST_FAIL><br>Device Previously UP for: <DOWNTIME><br>NOTES: <NOTES><br>Device NOTES: <DNOTES>"
-msgstr "सिस्टम त्रुटि : <DESCRIPTION> (<HOSTNAME>) <DOWN/UP> है<br><br>साइट: <SITE><br>स्थान: <LOCATION><br>कारण: <MESSAGE><br>औसत सिस्टम प्रतिक्रिया: <AVG_TIME> ms<br>सिस्टम उपलब्धता: <AVAILABILITY><br>साफ़ करने के बाद कुल जांच: <TOT_POLL><br>कुल विफल जांच: <FAIL_POLL><br>अंतिम बार DOWN जांच की तिथि : <LAST_FAIL><br>डिवाइस पहले UP रहा: <DOWNTIME><br>टिप्पणियाँ: <NOTES><br>डिवाइस टिप्पणियाँ: <DNOTES>"
+msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
+msgstr "डिवाइस सूचना: <DESCRIPTION> ( <HOSTNAME> ) DOWN राज्य से लौटा"
 
 #: includes/settings.php
 msgid "Recovering Subject"
@@ -1341,8 +1357,8 @@ msgid "This is the Email subject that will be used for Recovering Device Message
 msgstr "यह ईमेल विषय है जिसका उपयोग रिकवर हो रहे डिवाइस संदेशों के लिए किया जाएगा। कई सामान्य प्रतिस्थापन टैग हैं जिनका उपयोग किया जा सकता है, जिनमें शामिल हैं:<br>&#060HOSTNAME&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060DOWN/UP&#062 &#060DOWNTIME&#062 &#060NOTES&#062"
 
 #: includes/settings.php
-msgid "Device Notice: <DESCRIPTION> (<HOSTNAME>) returned from DOWN state"
-msgstr "डिवाइस सूचना: <DESCRIPTION> ( <HOSTNAME> ) DOWN राज्य से लौटा"
+msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
+msgstr "<br>सिस्टम <DESCRIPTION> (<HOSTNAME>) स्थिति: <DOWN/UP><br><br>साइट: <SITE><br>स्थान: <LOCATION><br>वर्तमान पिंग प्रतिक्रिया: <CUR_TIME> ms<br>औसत सिस्टम प्रतिक्रिया: <AVG_TIME> ms<br>सिस्टम उपलब्धता: <AVAILABILITY><br>साफ़ करने के बाद कुल जांच: <TOT_POLL><br>कुल विफल जांच: <FAIL_POLL><br>अंतिम बार UP जांच की दिनांक: <LAST_FAIL><br>डिवाइस पहले DOWN रहने की अवधि: <DOWNTIME><br><br>SNMP जानकारी:<br>नाम - <SNMP_HOSTNAME><br>स्थान - <SNMP_LOCATION><br>अपटाइम - <UPTIMETEXT> (<UPTIME> ms)<br>सिस्टम - <SNMP_SYSTEM><br><br>नोट: <NOTES><br>डिवाइस नोट्स: <DNOTES>"
 
 #: includes/settings.php
 msgid "Recovering Message"
@@ -1351,10 +1367,6 @@ msgstr "डिवाइस संदेश पुनर्प्राप्त 
 #: includes/settings.php
 msgid "This is the message that will be displayed as the message body of all UP / Down Device Messages (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
 msgstr "यह वह संदेश है जो सभी UP / Down डिवाइस संदेशों के मुख्य भाग (message body) के रूप में प्रदर्शित होगा (अधिकतम 1024 वर्ण)। HTML की अनुमति है, लेकिन केवल-टेक्स्ट ईमेल के लिए इसे हटा दिया जाएगा। कई सामान्य प्रतिस्थापन टैग हैं जिनका उपयोग किया जा सकता है, जिनमें शामिल हैं:<br>&#060HOSTNAME&#062 &#060HOST_ID&#062 &#060DESCRIPTION&#062 &#060SITE&#062 &#060LOCATION&#062 &#060UPTIME&#062 &#060UPTIMETEXT&#062 &#060DOWNTIME&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060MESSAGE&#062 &#060SUBJECT&#062 &#060DOWN/UP&#062 &#060SNMP_HOSTNAME&#062 &#060SNMP_LOCATION&#062 &#060SNMP_CONTACT&#062 &#060SNMP_SYSTEM&#062 &#060LAST_FAIL&#062 &#060AVAILABILITY&#062 &#060TOT_POLL&#062 &#060FAIL_POLL&#062 &#060CUR_TIME&#062 &#060AVG_TIME&#062 &#060NOTES&#062"
-
-#: includes/settings.php
-msgid "<br>System <DESCRIPTION> (<HOSTNAME>) status: <DOWN/UP><br><br>Site: <SITE><br>Location: <LOCATION><br>Current ping response: <CUR_TIME> ms<br>Average system response: <AVG_TIME> ms<br>System availability: <AVAILABILITY><br>Total Checks Since Clear: <TOT_POLL><br>Total Failed Checks: <FAIL_POLL><br>Last Date Checked UP: <LAST_FAIL><br>Device Previously DOWN for: <DOWNTIME><br><br>Snmp Info:<br>Name - <SNMP_HOSTNAME><br>Location - <SNMP_LOCATION><br>Uptime - <UPTIMETEXT> (<UPTIME> ms)<br>System - <SNMP_SYSTEM><br><br>NOTE: <NOTES><br>Device Notes: <DNOTES>"
-msgstr "<br>सिस्टम <DESCRIPTION> (<HOSTNAME>) स्थिति: <DOWN/UP><br><br>साइट: <SITE><br>स्थान: <LOCATION><br>वर्तमान पिंग प्रतिक्रिया: <CUR_TIME> ms<br>औसत सिस्टम प्रतिक्रिया: <AVG_TIME> ms<br>सिस्टम उपलब्धता: <AVAILABILITY><br>साफ़ करने के बाद कुल जांच: <TOT_POLL><br>कुल विफल जांच: <FAIL_POLL><br>अंतिम बार UP जांच की दिनांक: <LAST_FAIL><br>डिवाइस पहले DOWN रहने की अवधि: <DOWNTIME><br><br>SNMP जानकारी:<br>नाम - <SNMP_HOSTNAME><br>स्थान - <SNMP_LOCATION><br>अपटाइम - <UPTIMETEXT> (<UPTIME> ms)<br>सिस्टम - <SNMP_SYSTEM><br><br>नोट: <NOTES><br>डिवाइस नोट्स: <DNOTES>"
 
 #: includes/settings.php
 msgid "Status Change Command"
@@ -1369,40 +1381,40 @@ msgid "Alert/Warning Message Defaults"
 msgstr "अलर्ट/चेतावनी संदेश डिफ़ॉल्ट"
 
 #: includes/settings.php
-msgid "Threshold Alert Message"
-msgstr "थ्रेसहोल्ड अलर्ट संदेश"
+msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "एक अलर्ट जारी किया गया है जिसे आपके ध्यान की आवश्यकता है। <br><br> <strong>डिवाइस</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>संदेश</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold Alerts (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "यह वह संदेश है जो सभी थ्रेशोल्ड अलर्ट के शीर्ष पर प्रदर्शित होगा (अधिकतम 1024 वर्ण)। HTML की अनुमति है, लेकिन केवल-टेक्स्ट ईमेल के लिए इसे हटा दिया जाएगा। कई सामान्य प्रतिस्थापन टैग हैं जिनका उपयोग किया जा सकता है, जिनमें शामिल हैं:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "An Alert has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "एक अलर्ट जारी किया गया है जिसे आपके ध्यान की आवश्यकता है। <br><br> <strong>डिवाइस</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>संदेश</strong> : <SUBJECT><br><br><GRAPH>"
-
-#: includes/settings.php
-msgid "Threshold Warning Message"
-msgstr "थ्रेसहोल्ड चेतावनी संदेश"
-
-#: includes/settings.php
-msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
-msgstr "यह वह संदेश है जो सभी थ्रेशोल्ड चेतावनियों के शीर्ष पर प्रदर्शित किया जाएगा (अधिकतम 1024 अक्षर)। HTML की अनुमति है, लेकिन केवल टेक्स्ट वाले ईमेल के लिए इसे हटा दिया जाएगा। इसमें उपयोग किए जा सकने वाले कई सामान्य प्रतिस्थापन टैग शामिल हैं:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+msgid "Threshold Alert Message"
+msgstr "थ्रेसहोल्ड अलर्ट संदेश"
 
 #: includes/settings.php
 msgid "A Warning has been issued that requires your attention. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
 msgstr "एक चेतावनी जारी की गई है जिसे आपके ध्यान की आवश्यकता है। <br><br> <strong>डिवाइस</strong> : <DESCRIPTION> ( <HOSTNAME> ) <br> <strong>URL</strong> : <URL><br> <strong>संदेश</strong> : <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
-msgid "Threshold Restoral Message"
-msgstr "थ्रेशोल्ड बहाली संदेश"
+msgid "This is the message that will be displayed at the top of all Threshold warnings (1024 Char MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
+msgstr "यह वह संदेश है जो सभी थ्रेशोल्ड चेतावनियों के शीर्ष पर प्रदर्शित किया जाएगा (अधिकतम 1024 अक्षर)। HTML की अनुमति है, लेकिन केवल टेक्स्ट वाले ईमेल के लिए इसे हटा दिया जाएगा। इसमें उपयोग किए जा सकने वाले कई सामान्य प्रतिस्थापन टैग शामिल हैं:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
+
+#: includes/settings.php
+msgid "Threshold Warning Message"
+msgstr "थ्रेसहोल्ड चेतावनी संदेश"
+
+#: includes/settings.php
+msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
+msgstr "एक थ्रेशोल्ड सामान्य स्थिति में लौट आया है। <br><br><strong>डिवाइस</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>संदेश</strong>: <SUBJECT><br><br><GRAPH>"
 
 #: includes/settings.php
 msgid "This is the message that will be displayed at the top of all Threshold restoral notifications (1024 Chars MAX).  HTML is allowed, but will be removed for text only Emails.  There are several common replacement tags that may be used in include:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062  &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062  &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#60NOTES&#62 &#060DNOTES&#062"
 msgstr "यह वह संदेश है जो सभी थ्रेशोल्ड बहाली सूचनाओं के शीर्ष पर प्रदर्शित किया जाएगा (अधिकतम 1024 अक्षर)। HTML की अनुमति है, लेकिन केवल टेक्स्ट वाले ईमेल के लिए इसे हटा दिया जाएगा। इसमें उपयोग किए जा सकने वाले कई सामान्य प्रतिस्थापन टैग शामिल हैं:<br>&#060DESCRIPTION&#062 &#060HOSTNAME&#062 &#060HOST_ID&#062 &#060SITE&#062 &#060LOCATION&#062 &#060TIME&#062 &#060DATE&#062 &#060DATE_RFC822&#062 &#060BREACHED_ITEMS&#062 &#060URL&#062 &#060GRAPHID&#062 &#060THOLD_ID&#062 &#060CURRENTVALUE&#062 &#060THRESHOLDNAME&#062 &#060DSNAME&#062 &#060SUBJECT&#062 &#060GRAPH&#062 &#060NOTES&#062 &#060DNOTES&#062"
 
 #: includes/settings.php
-msgid "A Threshold has returned to normal status. <br><br><strong>Device</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>Message</strong>: <SUBJECT><br><br><GRAPH>"
-msgstr "एक थ्रेशोल्ड सामान्य स्थिति में लौट आया है। <br><br><strong>डिवाइस</strong>: <DESCRIPTION> (<HOSTNAME>)<br><strong>URL</strong>: <URL><br><strong>संदेश</strong>: <SUBJECT><br><br><GRAPH>"
+msgid "Threshold Restoral Message"
+msgstr "थ्रेशोल्ड बहाली संदेश"
 
 #: includes/tab.php
 msgid "Thold"
@@ -1432,6 +1444,11 @@ msgstr "थ्रेसहोल्ड टेम्पलेट अधीनस�
 #: includes/templates.php
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr "थ्रेशोल्ड टेम्पलेट अधीनस्थ डेटा स्रोत नहीं मिला!"
+
+#: includes/templates.php
+#, php-format
+msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
+msgstr ""
 
 #: includes/templates.php
 msgid "Threshold Template import columns do not match the database schema"
@@ -3265,18 +3282,6 @@ msgstr "थ्रेशोल्ड साफ़ होने तक अधि�
 #: thold_graph.php
 msgid "Resume Notifications for this breached Threshold"
 msgstr "इस उल्लंघन किए गए थ्रेशोल्ड के लिए अधिसूचनाएं फिर से शुरू करें"
-
-#: thold_graph.php
-msgid "Acknowledgement Message"
-msgstr "स्वीकार करते हैं"
-
-#: thold_graph.php
-msgid "Date"
-msgstr "दिनांक"
-
-#: thold_graph.php
-msgid "Comment Not Found"
-msgstr "टिप्पणी नहीं मिली"
 
 #: thold_graph.php
 msgid "Ack History"
