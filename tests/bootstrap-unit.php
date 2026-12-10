@@ -733,7 +733,7 @@ if (!function_exists('get_current_page')) {
 
 if (!function_exists('api_user_realm_auth')) {
 	function api_user_realm_auth($filename = '') {
-		return CactiStubs::nextReturn('api_user_realm_auth', true);
+		return CactiStubs::nextReturn('api_user_realm_auth', true, (string) $filename);
 	}
 }
 

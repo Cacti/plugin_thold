@@ -2280,7 +2280,7 @@ function thold_edit(): void {
 
 	$form_array += $extra;
 
-	if (read_config_option('thold_enable_scripts')) {
+	if (thold_user_can_manage_commands()) {
 		$extra = [
 			'event_trigger' => [
 				'friendly_name' => __('Event Triggering (Shell Command)', 'thold'),

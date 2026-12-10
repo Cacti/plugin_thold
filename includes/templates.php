@@ -822,6 +822,9 @@ function thold_template_import(string|false $xml_data): array {
 				$tname = '';
 
 				if (cacti_sizeof($contents)) {
+					$can_manage_commands = thold_user_can_manage_commands();
+					$dropped_commands    = false;
+
 					foreach ($contents as $name => $value) {
 						switch($name) {
 							case 'data_template_id':
@@ -878,12 +881,25 @@ function thold_template_import(string|false $xml_data): array {
 
 								break;
 							default:
+								if (in_array($name, thold_command_columns(), true) && !$can_manage_commands) {
+									// Only a user who may manage commands can import them; the stored commands stay as they are.
+									$dropped_commands = $dropped_commands || $value != '';
+
+									break;
+								}
+
 								if (db_column_exists('thold_template', $name)) {
 									$save[$name] = $value;
 								}
 
 								break;
 						}
+					}
+
+					if ($dropped_commands) {
+						cacti_log(sprintf('WARNING: The commands of Threshold Template \'%s\' were not imported, the user may not manage Threshold commands', $tname), false, 'THOLD');
+
+						$debug_data['errors'][] = __esc('The commands of Threshold Template \'%s\' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled.', $tname, 'thold');
 					}
 				}
 

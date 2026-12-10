@@ -672,9 +672,7 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 	$save['email_body_restoral'] = get_nfilter_request_var('email_body_restoral');
 
 	// Command execution
-	$save['trigger_cmd_high'] = get_nfilter_request_var('trigger_cmd_high');
-	$save['trigger_cmd_low']  = get_nfilter_request_var('trigger_cmd_low');
-	$save['trigger_cmd_norm'] = get_nfilter_request_var('trigger_cmd_norm');
+	$save = thold_apply_command_columns($save, 'thold_data');
 
 	// SNMP Information
 	$save['snmp_event_category']         = get_filter_request_var('snmp_event_category');
@@ -1160,6 +1158,82 @@ function thold_device_allowed(mixed $host_id): bool {
 	}
 
 	return (bool) is_device_allowed((int) $host_id);
+}
+
+/**
+ * thold_command_columns - returns the threshold and threshold template columns holding the
+ * commands that are run on a high breach, a low breach and a restoral.
+ *
+ * @return array<int, string> The command column names.
+ */
+function thold_command_columns(): array {
+	return ['trigger_cmd_high', 'trigger_cmd_low', 'trigger_cmd_norm'];
+}
+
+/**
+ * thold_user_can_manage_commands - reports whether the current user may set the commands that a
+ * threshold runs. The commands run on the Cacti server, so on the web they are reserved to users
+ * who hold Cacti's Settings realm, and only while command execution is enabled. The command line
+ * runs as the Cacti administrator and is always allowed.
+ *
+ * @global array $config Cacti's global configuration array.
+ *
+ * @return bool True when the user may add or change threshold commands.
+ */
+function thold_user_can_manage_commands(): bool {
+	global $config;
+
+	if (is_array($config) && array_key_exists('is_web', $config) && !$config['is_web']) {
+		return true;
+	}
+
+	if (read_config_option('thold_enable_scripts') != 'on') {
+		return false;
+	}
+
+	return function_exists('api_user_realm_auth') && (bool) api_user_realm_auth('settings.php');
+}
+
+/**
+ * thold_apply_command_columns - sets the command columns of a threshold or threshold template
+ * being saved. A user who may manage commands saves the submitted commands; for anyone else the
+ * submitted commands are ignored, an existing row keeps its stored commands, and a new row keeps
+ * the commands it was seeded with (from its template), or none.
+ *
+ * @param array  $save  The row being saved, with its 'id' (0 or empty for a new row).
+ * @param string $table The table being saved: 'thold_data' or 'thold_template'.
+ *
+ * @return array The row with its command columns set.
+ */
+function thold_apply_command_columns(array $save, string $table): array {
+	$columns = thold_command_columns();
+
+	if (thold_user_can_manage_commands()) {
+		foreach ($columns as $column) {
+			$save[$column] = get_nfilter_request_var($column);
+		}
+
+		return $save;
+	}
+
+	$stored = [];
+
+	if (in_array($table, ['thold_data', 'thold_template'], true) && !empty($save['id'])) {
+		$stored = db_fetch_row_prepared('SELECT trigger_cmd_high, trigger_cmd_low, trigger_cmd_norm
+			FROM ' . $table . '
+			WHERE id = ?',
+			[$save['id']]);
+	}
+
+	foreach ($columns as $column) {
+		if (is_array($stored) && array_key_exists($column, $stored)) {
+			$save[$column] = $stored[$column];
+		} elseif (!isset($save[$column])) {
+			$save[$column] = '';
+		}
+	}
+
+	return $save;
 }
 
 /**

@@ -887,9 +887,7 @@ function template_save_edit(): void {
 	$save['syslog_facility'] = get_request_var('syslog_facility');
 
 	// Command execution
-	$save['trigger_cmd_high'] = get_nfilter_request_var('trigger_cmd_high');
-	$save['trigger_cmd_low']  = get_nfilter_request_var('trigger_cmd_low');
-	$save['trigger_cmd_norm'] = get_nfilter_request_var('trigger_cmd_norm');
+	$save = thold_apply_command_columns($save, 'thold_template');
 
 	// Email Subject
 	$save['email_subject']          = get_nfilter_request_var('email_subject');
@@ -1824,7 +1822,7 @@ function template_edit(): void {
 
 	$form_array += $extra;
 
-	if (read_config_option('thold_enable_scripts') == 'on') {
+	if (thold_user_can_manage_commands()) {
 		$extra = [
 			'event_trigger' => [
 				'friendly_name' => __('Event Triggering (Shell Command)', 'thold'),
