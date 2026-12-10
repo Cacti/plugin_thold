@@ -413,10 +413,19 @@ function do_actions(): never {
 			$thold_id = $matches[1];
 			input_validate_input_number($thold_id);
 
+			// The same check the action applies: leave out what the user may not see.
+			if (!is_thold_allowed($thold_id)) {
+				continue;
+			}
+
 			$thold = db_fetch_row_prepared('SELECT name, name_cache, local_data_id, local_graph_id, thold_template_id
 				FROM thold_data
 				WHERE id = ?',
 				[$thold_id]);
+
+			if (!cacti_sizeof($thold)) {
+				continue;
+			}
 
 			$tholds[$thold_id] = html_escape($thold['name_cache']);
 			$tholds_list[]     = $thold_id;

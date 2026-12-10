@@ -948,4 +948,50 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 		$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
 		$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
 	}
+
+	/**
+	 * The confirmation step of the bulk actions lists only the thresholds the
+	 * user may act on, as the action itself does, so the names of others are
+	 * not disclosed.
+	 *
+	 * @return void
+	 */
+	public function testBulkActionConfirmationListsOnlyPermittedThresholds(): void {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
+		$start  = strpos($source, 'function do_actions(');
+
+		$this->assertNotFalse($start);
+		$this->assertSame(1, preg_match('/\n\tforeach \(\$_POST as \$var => \$val\) \{\n(.*?)\n\t\}\n/s', substr($source, $start), $loop));
+
+		if (!function_exists('input_validate_input_number')) {
+			eval('function input_validate_input_number($value) { return $value; }');
+		}
+
+		CactiStubs::$allowedGraphs = [2];
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT local_graph_id, local_data_id', function () {
+			$calls = CactiStubs::callsTo('db_fetch_row_prepared');
+
+			return ['local_graph_id' => (int) end($calls)['params'][0] === 5 ? 2 : 6, 'local_data_id' => 0];
+		});
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT name, name_cache', function () {
+			$calls = CactiStubs::callsTo('db_fetch_row_prepared');
+
+			return ['name' => '', 'name_cache' => 'Threshold ' . end($calls)['params'][0]];
+		});
+
+		$saved_post = $_POST;
+		$_POST      = ['chk_5' => 'on', 'chk_9' => 'on'];
+
+		$tholds      = [];
+		$tholds_list = [];
+
+		try {
+			eval($loop[0]);
+		} finally {
+			$_POST = $saved_post;
+		}
+
+		$this->assertSame([5 => 'Threshold 5'], $tholds);
+		$this->assertSame(['5'], array_map('strval', $tholds_list));
+	}
 }
