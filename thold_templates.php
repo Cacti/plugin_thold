@@ -44,6 +44,12 @@ if (isset_request_var('import')) {
 	$action = 'import';
 }
 
+if (thold_state_change_blocked($action, ['add_tt', 'tt_remove'])) {
+	header('Location: thold_templates.php');
+
+	exit;
+}
+
 switch ($action) {
 	case 'add':
 		template_add();
@@ -363,34 +369,25 @@ function do_actions(): never {
 /**
  * Removes the association between a host and a threshold template.
  * Called from this script's main request-dispatch switch when
- * action=remove_host.
+ * action=tt_remove; refused unless the request is a POST for a device
+ * the user may manage.
  *
  * @return void
  */
 function template_remove_host_from_template(): void {
-	$host_id           = get_filter_request_var('host_id');
-	$thold_template_id = get_filter_request_var('thold_template_id');
-
-	db_execute_prepared('DELETE FROM plugin_thold_host
-		WHERE host_id = ?
-		AND thold_template_id = ?',
-		[$host_id, $thold_template_id]);
+	thold_template_host_remove(get_filter_request_var('host_id'), get_filter_request_var('thold_template_id'));
 }
 
 /**
  * Creates (or replaces) the association between a host and a threshold
  * template. Called from this script's main request-dispatch switch
- * when action=add_host.
+ * when action=add_tt; refused unless the request is a POST for a device
+ * the user may manage.
  *
  * @return void
  */
 function template_add_host_to_template(): void {
-	$host_id           = get_filter_request_var('host_id');
-	$thold_template_id = get_filter_request_var('thold_template_id');
-
-	db_execute_prepared('REPLACE INTO plugin_thold_host
-		(host_id, thold_template_id) VALUES (?, ?)',
-		[$host_id, $thold_template_id]);
+	thold_template_host_add(get_filter_request_var('host_id'), get_filter_request_var('thold_template_id'));
 }
 
 /**

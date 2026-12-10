@@ -1147,7 +1147,21 @@ function thold_data_sources_table(mixed $ds): mixed {
 function thold_graphs_new(): void {
 	global $config;
 
-	print '<span class="linkMarker">*</span><a class="autocreate linkEditMain" href="' . html_escape($config['url_path'] . 'plugins/thold/thold.php?action=autocreate&host_id=' . get_filter_request_var('host_id')) . '">' . __('Auto-create Thresholds', 'thold') . '</a><br>';
+	require_once(__DIR__ . '/includes/functions.php');
+
+	print '<span class="linkMarker">*</span><a class="autocreate linkEditMain tholdAutocreate" href="#" data-url="' . html_escape($config['url_path'] . 'plugins/thold/thold.php?action=autocreate&host_id=' . get_filter_request_var('host_id')) . '">' . __('Auto-create Thresholds', 'thold') . '</a><br>';
+	?>
+	<script type='text/javascript' <?php print plugin_thold_csp_nonce(); ?>>
+	<?php print thold_post_action_script(); ?>
+
+	$(function() {
+		$('a.tholdAutocreate').off('click').on('click', function(event) {
+			event.preventDefault();
+			tholdPostAction($(this).attr('data-url'));
+		});
+	});
+	</script>
+	<?php
 }
 
 /**
@@ -1938,32 +1952,28 @@ function thold_device_top(): void {
 		exit;
 	}
 
-	if (get_request_var('action') == 'item_remove_tt') {
+	if (get_request_var('action') == 'item_remove_tt' || get_request_var('action') == 'item_add_tt') {
+		require_once(__DIR__ . '/includes/functions.php');
+
 		// ================= input validation =================
 		get_filter_request_var('id');
-		get_filter_request_var('host_id');
-		// ====================================================
-
-		db_execute_prepared('DELETE
-			FROM plugin_thold_host
-			WHERE thold_template_id = ?
-			AND host_id = ?',
-			[get_request_var('id'), get_request_var('host_id')]);
-
-		header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
-
-		exit;
-	}
-
-	if (get_request_var('action') == 'item_add_tt') {
-		// ================= input validation =================
 		get_filter_request_var('host_id');
 		get_filter_request_var('thold_template_id');
 		// ====================================================
 
-		db_execute_prepared('REPLACE INTO plugin_thold_host
-			(host_id, thold_template_id) VALUES (?, ?)',
-			[get_request_var('host_id'), get_request_var('thold_template_id')]);
+		// Without a POST, Cacti has not checked the CSRF token, so show the device instead.
+		if (!thold_request_is_post()) {
+			set_request_var('id', get_request_var('host_id'));
+			set_request_var('action', 'edit');
+
+			return;
+		}
+
+		if (get_request_var('action') == 'item_remove_tt') {
+			thold_template_host_remove(get_request_var('host_id'), get_request_var('id'));
+		} else {
+			thold_template_host_add(get_request_var('host_id'), get_request_var('thold_template_id'));
+		}
 
 		header('Location: host.php?header=false&action=edit&id=' . get_request_var('host_id'));
 
@@ -2131,32 +2141,28 @@ function thold_device_template_top(): void {
 		exit;
 	}
 
-	if (get_request_var('action') == 'item_remove_tt') {
+	if (get_request_var('action') == 'item_remove_tt' || get_request_var('action') == 'item_add_tt') {
+		require_once(__DIR__ . '/includes/functions.php');
+
 		// ================= input validation =================
 		get_filter_request_var('id');
-		get_filter_request_var('host_template_id');
-		// ====================================================
-
-		db_execute_prepared('DELETE
-			FROM plugin_thold_host_template
-			WHERE thold_template_id = ?
-			AND host_template_id = ?',
-			[get_request_var('id'), get_request_var('host_template_id')]);
-
-		header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
-
-		exit;
-	}
-
-	if (get_request_var('action') == 'item_add_tt') {
-		// ================= input validation =================
 		get_filter_request_var('host_template_id');
 		get_filter_request_var('thold_template_id');
 		// ====================================================
 
-		db_execute_prepared('REPLACE INTO plugin_thold_host_template
-			(host_template_id, thold_template_id) VALUES (?, ?)',
-			[get_request_var('host_template_id'), get_request_var('thold_template_id')]);
+		// Without a POST, Cacti has not checked the CSRF token, so show the device template instead.
+		if (!thold_request_is_post()) {
+			set_request_var('id', get_request_var('host_template_id'));
+			set_request_var('action', 'edit');
+
+			return;
+		}
+
+		if (get_request_var('action') == 'item_remove_tt') {
+			thold_template_host_template_remove(get_request_var('host_template_id'), get_request_var('id'));
+		} else {
+			thold_template_host_template_add(get_request_var('host_template_id'), get_request_var('thold_template_id'));
+		}
 
 		header('Location: host_templates.php?header=false&action=edit&id=' . get_request_var('host_template_id'));
 
