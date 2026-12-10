@@ -1,57 +1,87 @@
 ## ChangeLog
 
-Documentation update (unreleased): Refresh README release/source compatibility,
-installation guidance and source-checked behavior.
+--- 2.0 ---
 
---- develop ---
+* security: Require POST, and with it Cacti's CSRF token, for the threshold enable, disable and autocreate actions, acknowledgment, threshold template add and remove on device and device template pages, the notification queue's suspend, resume and purge, and every bulk action; a GET now changes nothing and returns to the page
+* security: Check that the user may view a device before adding or removing its threshold template association, and before the threshold wizard's save creates graphs for it; that save also requires the New Graphs realm and accepts only graph templates and data queries associated with the device
+* security: Accept High, Low and Normal trigger commands only from a user who holds the Settings realm while Command Execution is enabled, on thresholds, threshold templates and template imports; other users keep the stored commands and do not see the command fields, and saving while Command Execution is off no longer clears them
+* security: Allowlist the sort column and direction on every list page instead of passing the request to ORDER BY, and cast or bind the identifiers the poller, baseline and expression helpers put into SQL
+* security: Escape stored device, threshold and template strings (external id, data source name, device description, units) on the Thresholds, Threshold Status, Threshold Templates and Notification List pages, and the duplicate address in the notification list error
+* security: Escape device and threshold values in HTML alert, warning, restoral and device up/down emails; plain-text mail, subjects, syslog, SNMP traps and commands are unchanged, and HTML in threshold or device notes is now shown as text
+* security: Add the CSP nonce to the threshold template scripts on the device and device template pages, and replace the remaining inline event handlers with jQuery bindings in nonced scripts
+* security: Write the Threshold Log export with fputcsv() and prefix text cells starting with =, +, -, @, tab or carriage return with a single quote so a spreadsheet does not run them as formulas
+* security: Refuse return URLs containing a backslash, raw or encoded, which browsers read as a second slash
+* security: Escape the PHP binary and script path on the Threshold Daemon worker command line
+* security: List only the thresholds the user may access on the bulk action confirmation page
 * security: URL-encode the selected graph id when the threshold edit page refreshes its graph preview `src`, so the value can only ever be a query parameter of the `urlPath`-anchored `graph_image.php` URL
 * security: Escape the operator's acknowledgement comment in the Ack History tooltip on the Thresholds page. The comment is stored as typed and the tooltip renders the table as HTML, so markup in a comment ran in the browser of anyone who opened the tooltip
-* bug: On Cacti 1.2.32 and later 1.2.x, and on Cacti 1.3.0 once its upgrade has converted the processes table, the notification worker's lease on its queue slot is held in Cacti's process registry instead of GET_LOCK(), so it stays exclusive on a database cluster where named locks are granted per node; on Cacti 1.2.29 to 1.2.31 the registry is used once the processes table has been converted to InnoDB as the README describes, and otherwise the named lock is kept. The worker renews the registry lease at each heartbeat and stops if it was retired; it renews and releases the lease by the registry row id it was given, so a same-numbered pid on another host can not take it over (Cacti/plugin_syslog#502)
-* issue#972: Declare PHP 8.1 as the minimum (`php = 8.1` in `INFO`, README requirements). The native types added in the PHP 8.1 type clean-up do not parse on PHP 7.4, which Cacti 1.2.29 - 1.2.31 still accept, and `setup.php` loads on every page, so such a site showed a blank page. `plugin_thold_install()`, `plugin_thold_check_config()` and `thold_check_dependencies()` now refuse on an older PHP that can still read the file (PHP 8.0) and log why; on PHP 7.4 nothing in the plugin can run, so upgrade PHP first
-* issue#972: Accept a non-array payload in the chained hook callbacks `thold_draw_navigation_text()`, `thold_device_action_array()`, `thold_data_source_action_array()`, `thold_graphs_action_array()`, `thold_clog_regex_array()`, `thold_data_sources_table()`, `thold_rrd_graph_graph_options()`, `thold_api_device_save()`, `thold_user_admin_setup_sql_save()` and `thold_data_source_remove()`. Cacti hands each plugin the previous plugin's return value, so a plugin earlier in the chain that returned nothing made these throw a TypeError (a blank page for the navigation hook). The list-building hooks now start from an empty array and the others return the value unchanged
-* issue#967: The threshold creation wizard checks that the user may view the chosen device before it reads the device's data query rows, template, description or graphs, and its templated device list offers only devices the user may view
-* issue#966: Baseline types 5 and 7 band the plain average when there is no average for the chosen consolidation function, instead of 0
-* issue#960: Baseline type 5 (% Deviation Avg of CF) now applies the percentage deviation to the average of the chosen consolidation function instead of the plain average
-* issue#959: The threshold creation wizard checks that the user may view a graph before it reads the graph or its data sources
-* issue#958: Remove breadcrumbs for five threshold view pages that no longer ship
-* issue#957: RPN AND and OR no longer count an unknown operand as true
-* issue#956: Make RPN MIN, MAX, ATAN2, ADDNAN, AVG, TIME, LTIME and IF match rrdtool for unknowns, infinities and argument order
-* issue#955: Use the notification list's format file for device down and up notifications; the lookup read a table that does not exist and was never called
-* issue#954: Reset the queued Device Down Command environment for each device, so a queued command carries only its own device's THOLD_* values
-* issue#947: Correct the 40 minute, 2 polling and 48 polling labels, and drop the bare "i" after an unscaled base 1024 value
-* issue#946: Fill <THRESHOLDVALUE> in restoral subjects, keep the object id of queued mail, spell the queue placeholder name correctly, send bcc on separately sent mail, and report the alert limits in Time Based SNMP traps
-* issue#945: Log suspend and resume of acknowledgment, summarise a notified restoral as a restoral, report an error when a threshold save fails, and apply a template-linked save to the threshold being edited
-* issue#944: Send the warning recipients the alert or restoral text when the alert list is empty, log a Time Based alert easing to warning like Hi / Low, and send a Time Based alert restoral to the alert recipients
-* issue#934: Give five required text columns the empty default an upgrade already sets, so a fresh install and an upgraded install have the same schema
-* dev: Clear the PHPStan level 6 findings in the plugin's production code and declare native parameter and return types on every function, closure and arrow function (PHP 8.1 types). `notify_lists.php`'s `hosts()`, `tholds()` and `templates()` are now `thold_notify_list_hosts()`, `thold_notify_list_tholds()` and `thold_notify_list_templates()`, and `thold_daemon.php`'s `thold_daemon_debug()` is `thold_daemon_parent_debug()`, so they no longer collide with Cacti core or the other thold scripts. The CI PHPStan step now excludes only the plugin's tests
-* issue#910: Add a `(threshold_id, status, time)` key to `plugin_thold_log` so the Recovered status and the Status column sort answer each threshold's restoral lookup from the key instead of reading its log rows. With 20,000 thresholds and 1,000,000 log rows the sort dropped from about 0.6 s to about 0.12 s. The upgrade adds the key once; on a very large log that `ALTER TABLE` takes several seconds and waits behind any long-running read, so upgrade at a quiet time
-* issue#906: Split the 12,000 line `includes/functions.php` into files by function (`evaluate`, `expression`, `sampling`, `baseline`, `notify`, `notify_queue`, `queries`, `display`, `logging`, `templates`, `threshold_api`, `constants`). `includes/functions.php` stays the file to include and now loads them. Functions moved unchanged; `tests/bin/check-function-moves.php` proves it, and the patch coverage gate no longer counts lines git reports as moved
+* security: Escape the data template name in the Associated Thresholds Template filter, and skip data sources whose RRD file name contains whitespace or quote characters instead of passing the path to rrdtool
+* security: Replace the confirmation pages' inline `onClick='cactiReturnTo()'` Cancel buttons with the CSP-safe `cactiReturnTo` class so they no longer trip Cacti's Content-Security-Policy `script-src-attr` directive
+* security: Move the filter controls' inline `onChange`/`onClick` handlers into jQuery `ready()` event bindings on the threshold, notification list, notification queue, template and device/log status pages so they no longer trip Cacti's Content-Security-Policy `script-src-attr` directive
+* security: Add a version-safe CSP nonce (`plugin_thold_csp_nonce()`) to every inline `<script>` tag so pages stay compatible with Cacti's Content-Security-Policy nonce enforcement, while falling back cleanly on older Cacti releases that lack the `CactiSecureHeaders` class
+* security: Use prepared statements for the bulk form actions in notify_lists.php and notify_queue.php
+* security: Bind $graph_id in get_allowed_thresholds() and get_allowed_threshold_logs() instead of interpolating it
+* security: Route rfilter through db_qstr_rlike() where Cacti provides it, and quote it otherwise
+* security: Quote the values substituted into trigger commands
+* security: Escape the page, id and drp_action values printed into hidden inputs
+* security: Remove the eval() calls from the RPN expression evaluator
+* security: Replace eval() in RPN binary math operations with safe dispatch function (GHSA-vr4v-qvqm-gm9j, CWE-95)
+* security: Replace rand() with hrtime(true) for graph image cache-buster (GHSA-vhwj-hfwg-gfg3, CWE-338)
+* security: Replace eval() in RPN unary math functions with safe dispatch function (GHSA-4mmp-mv2x-m9f6, CWE-95)
+* security: Replace md5() with sha256 for email dedup cache key (GHSA-gf2h-84m3-q6m3, CWE-1240)
+* issue#686: Applying a templated threshold to a graph via the wrench icon, creates a duplicate graph
+* issue#691: Validate a new threshold's values before its first save, so one created from Console > Data Sources can no longer be saved with impossible or missing limits; only the non-templated wizard's empty first save skips validation. A rejected save now returns to the edit form with its data source instead of a blank page
+* issue#707: Excessive timeout for row caching prevents data from being updated timely
+* issue#710: Fixing Typo in thold_daemons.service File
+* issue#714: Increase the Name column to 255 characters
+* issue#719: Plugin Disabled due to mix of string and int
+* issue#757: Log each template import error using its own message
+* issue#784: Retry failed queued email notifications with bounded exponential backoff
+* issue#812: Recover stale notification claims, scope worker drains, and deprecate the ignored notification --thread option
+* issue#814: Normalize nullable notification template text before replacement
+* issue#815: Keep counter sample values and timestamps synchronized, recover from backward sample clocks, preserve alert state while samples are unavailable, and fail closed when expression sources cannot be resolved
 * issue#839: The plugin upgrade now migrates only from Thold 1.5 or later, which retires the 1.0.1 - 1.2.4 migrations and everything before 1.0 from `includes/database.php`. An older install is refused with a Cacti log error, nothing changed, until `php plugins/thold/cli/upgrade_legacy.php` (with `--dry-run` and `--debug`) has brought a 1.0 - 1.4 install to 1.5 and run the normal upgrade. Installs older than 1.0 are no longer supported. A forced upgrade now re-runs the migrations from 1.5
 * issue#839: Move the non-polling command line scripts into `cli/` without the `cli_` prefix: `cli_thresholds.php` is now `cli/thresholds.php`, `cli_import.php` is `cli/import.php`, and `extras/upgrade.php` and `extras/apply_realms.php` are `cli/upgrade.php` and `cli/apply_realms.php`. The old paths and `extras/` are tombstoned, so an upgrade removes them
-* issue#907: Keep the threshold log when Alert Log Retention is set to 'Indefinitely'. The setting's value of -1 was used as a number of days, so every poller run deleted all of `plugin_thold_log`
-* issue#908: Stop cleanly when an install older than Thold 1.5 has not been through `cli/upgrade_legacy.php`: the poller no longer checks thresholds against the old schema (which ended in a fatal error and Cacti disabling the plugin), `cli/upgrade.php` reports the refusal and exits non-zero instead of printing 'Upgrade Complete!', and Thold pages show a message naming the legacy upgrade script
-* issue#909: Scale a percentage threshold's HRULE with the CDEF of the first drawn graph item that has one, instead of the CDEF with the highest id, and strip whitespace from numeric CDEF values so a stray newline cannot break the graph
-* issue#691: Validate a new threshold's values before its first save, so one created from Console > Data Sources can no longer be saved with impossible or missing limits; only the non-templated wizard's empty first save skips validation. A rejected save now returns to the edit form with its data source instead of a blank page
+* issue#877: Remove the `.travis.yml` that 1.8.2 and earlier shipped when upgrading, instead of logging it as an unknown file
 * issue#882: Replace triple percent (`%%%`) format specifiers with `%%` in `includes/arrays.php`, `includes/functions.php`, and `setup.php` so PHP 8 `sprintf()` and `msgfmt --check-format` handle percent signs cleanly, and refresh `locales/po/cacti.pot`; also fold the four alert/warning percentage HRULE blocks in `setup.php` into one loop with no behavior change, to keep new-code duplication under the project's quality gate; remove orphan `locales/LC_MESSAGES/ka.mo` and `locales/LC_MESSAGES/uk.mo`
 * issue#889: Read the Threshold Daemon queue in bounded batches, check each queued threshold once, delete exactly the rows a worker read, and purge rows for deleted thresholds
 * issue#890: Assign only unassigned Threshold Daemon thresholds, keeping each device on its thread and placing new devices on the least-loaded one, instead of reassigning every threshold whenever one is unassigned
-* dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
-* security: Escape the data template name in the Associated Thresholds Template filter, and skip data sources whose RRD file name contains whitespace or quote characters instead of passing the path to rrdtool
+* issue#906: Split the 12,000 line `includes/functions.php` into files by function (`evaluate`, `expression`, `sampling`, `baseline`, `notify`, `notify_queue`, `queries`, `display`, `logging`, `templates`, `threshold_api`, `constants`). `includes/functions.php` stays the file to include and now loads them. Functions moved unchanged; `tests/bin/check-function-moves.php` proves it, and the patch coverage gate no longer counts lines git reports as moved
+* issue#907: Keep the threshold log when Alert Log Retention is set to 'Indefinitely'. The setting's value of -1 was used as a number of days, so every poller run deleted all of `plugin_thold_log`
+* issue#908: Stop cleanly when an install older than Thold 1.5 has not been through `cli/upgrade_legacy.php`: the poller no longer checks thresholds against the old schema (which ended in a fatal error and Cacti disabling the plugin), `cli/upgrade.php` reports the refusal and exits non-zero instead of printing 'Upgrade Complete!', and Thold pages show a message naming the legacy upgrade script
+* issue#909: Scale a percentage threshold's HRULE with the CDEF of the first drawn graph item that has one, instead of the CDEF with the highest id, and strip whitespace from numeric CDEF values so a stray newline cannot break the graph
+* issue#910: Add a `(threshold_id, status, time)` key to `plugin_thold_log` so the Recovered status and the Status column sort answer each threshold's restoral lookup from the key instead of reading its log rows. With 20,000 thresholds and 1,000,000 log rows the sort dropped from about 0.6 s to about 0.12 s. The upgrade adds the key once; on a very large log that `ALTER TABLE` takes several seconds and waits behind any long-running read, so upgrade at a quiet time
+* issue#934: Give five required text columns the empty default an upgrade already sets, so a fresh install and an upgraded install have the same schema
+* issue#935: Register only `thold_graph.php` under the View Thresholds realm; the six other pages it listed have not shipped since before 1.0, and an upgrade rewrites the realm's file list without changing permissions
+* issue#944: Send the warning recipients the alert or restoral text when the alert list is empty, log a Time Based alert easing to warning like Hi / Low, and send a Time Based alert restoral to the alert recipients
+* issue#945: Log suspend and resume of acknowledgment, summarise a notified restoral as a restoral, report an error when a threshold save fails, and apply a template-linked save to the threshold being edited
+* issue#946: Fill <THRESHOLDVALUE> in restoral subjects, keep the object id of queued mail, spell the queue placeholder name correctly, send bcc on separately sent mail, and report the alert limits in Time Based SNMP traps
+* issue#947: Correct the 40 minute, 2 polling and 48 polling labels, and drop the bare "i" after an unscaled base 1024 value
+* issue#954: Reset the queued Device Down Command environment for each device, so a queued command carries only its own device's THOLD_* values
+* issue#955: Use the notification list's format file for device down and up notifications; the lookup read a table that does not exist and was never called
+* issue#956: Make RPN MIN, MAX, ATAN2, ADDNAN, AVG, TIME, LTIME and IF match rrdtool for unknowns, infinities and argument order
+* issue#957: RPN AND and OR no longer count an unknown operand as true
+* issue#958: Remove breadcrumbs for five threshold view pages that no longer ship
+* issue#959: The threshold creation wizard checks that the user may view a graph before it reads the graph or its data sources
+* issue#960: Baseline type 5 (% Deviation Avg of CF) now applies the percentage deviation to the average of the chosen consolidation function instead of the plain average
+* issue#966: Baseline types 5 and 7 band the plain average when there is no average for the chosen consolidation function, instead of 0
+* issue#967: The threshold creation wizard checks that the user may view the chosen device before it reads the device's data query rows, template, description or graphs, and its templated device list offers only devices the user may view
+* issue#968: Remove the unreachable template branch from the threshold device lookups, which read session keys that nothing sets
+* issue#972: Declare PHP 8.1 as the minimum (`php = 8.1` in `INFO`, README requirements). The native types added in the PHP 8.1 type clean-up do not parse on PHP 7.4, which Cacti 1.2.29 - 1.2.31 still accept, and `setup.php` loads on every page, so such a site showed a blank page. `plugin_thold_install()`, `plugin_thold_check_config()` and `thold_check_dependencies()` now refuse on an older PHP that can still read the file (PHP 8.0) and log why; on PHP 7.4 nothing in the plugin can run, so upgrade PHP first
+* issue#972: Accept a non-array payload in the chained hook callbacks `thold_draw_navigation_text()`, `thold_device_action_array()`, `thold_data_source_action_array()`, `thold_graphs_action_array()`, `thold_clog_regex_array()`, `thold_data_sources_table()`, `thold_rrd_graph_graph_options()`, `thold_api_device_save()`, `thold_user_admin_setup_sql_save()` and `thold_data_source_remove()`. Cacti hands each plugin the previous plugin's return value, so a plugin earlier in the chain that returned nothing made these throw a TypeError (a blank page for the navigation hook). The list-building hooks now start from an empty array and the others return the value unchanged
+* issue#975: Keep a failed device's record when its lookup query fails and remove it only after a successful lookup finds no device, and show each device's own notification list on a list's Devices tab
+* issue#977: Hold the notification worker's lease in Cacti's process registry only on a host-aware Cacti (1.3.0 and later), so it stays exclusive on a database cluster where named locks are granted per node; Cacti 1.2.x keeps GET_LOCK(), because its poller maintenance removes live registry entries of other hosts (Cacti/cacti#9360). The lease is renewed at each heartbeat, renewed and released by its registry row id so a same-numbered pid on another host can not take it over, released at shutdown, and retired after ten minutes without a heartbeat (Cacti/plugin_syslog#502)
+* issue#978: Guard the baseline range label and baseline step against a zero step or poller interval, keep the page number at 1 or more so a list never asks for a negative LIMIT offset, use the edit tab's own units and decimals, look up a missing graph template on save, correct the device form URL, count only filtered templates, pass a null hook payload through unchanged, skip an empty data source list, and send redirects before page output
+* issue#979: Reset a Time Based threshold's alert when it returns to normal with Disable Restoration Email on, without sending or logging a restoral
+* issue#979: Check every Threshold Daemon worker at each heartbeat, unregister dead workers, start new workers only in free slots, guard posix_kill(), and reconnect workers with the same retries and SSL settings as the daemon
+* issue#979: Decode grouped device mail attachments once, keeping their file name and type, and show the object id in the notification queue's Object ID column
+* issue#979: Guard PHP 8 type errors on empty settings, missing device rows, empty last-check times and short RPN stacks, and fill `|host_*|` tokens from the threshold's own device
+* issue#980: Print a notice when the patch coverage check measured no lines instead of passing silently
+* issue: Bind the confirmation pages' Cancel buttons from the plugin, so they work on Cacti 1.3, which no longer binds the cactiReturnTo class
+* issue: Refresh the README release and source compatibility, installation guidance and source-checked behavior
 * issue: Shorten the VRULE graph drilldown button title so it reads cleanly as a label in Cacti's graph action menu, using two complete 'Toggle Threshold VRULES On'/'Off' strings (keeping the Threshold reference) so the label stays grammatical across translations
-* issue: Log each template import error using its own message (#757)
-* bug: Element-qualify the `.thold-pill` CSS so it outranks the single-class theme rules (e.g. `.deviceUpFull` `width:14%`) that were clipping the pill to a fixed width; status pills now size to their label on the Device Status page and everywhere else
-* feature: Expose threshold status counts for a visible graph as an optional read-only MCP ability.
-* feature: Clicking an already-selected status pill now clears that filter (resets to All) instead of re-applying it, on the Thresholds, Device Status and Threshold Log sub-tabs
-* bug: Pass a boolean (not the integer `1`) to `api_plugin_register_hook()`'s `$enable` argument so the hook registration stays type-correct under Cacti 1.3's strict `bool $enable` type-hint (the int only coerces while this file lacks `declare(strict_types=1)`)
-* feature: Show each threshold's status as a sortable, clickable pill in a new Status column (right of Name) on the Thresholds page instead of colouring the whole row; rows now zebra-stripe, clicking a pill filters the list to that status, and the Status filter gains per-severity options
-* feature: Extend the clickable status pills to the Device Status and Threshold Log pages (thold_graph.php) - device rows now show a status pill and zebra-stripe instead of full-row colouring, and the Threshold Log gains a Status pill column right after Type; clicking a pill filters that list to the chosen status, the Device Status filter gains an exact Error option, and each status filter now classifies the per-host failure-count override the same way as the pill so a clicked pill returns exactly the rows showing that state
-* security: Replace the confirmation pages' inline `onClick='cactiReturnTo()'` Cancel buttons with the CSP-safe `cactiReturnTo` class so they no longer trip Cacti's Content-Security-Policy `script-src-attr` directive
-* security: Move the filter controls' inline `onChange`/`onClick` handlers into jQuery `ready()` event bindings on the threshold, notification list, notification queue, template and device/log status pages so they no longer trip Cacti's Content-Security-Policy `script-src-attr` directive
-* dev: Remove the inert COMPOSER_ROOT_VERSION env from the Pest CI step
-* feature: Restyle the Thold, Host status and Log status legends as rounded, evenly-spaced solid-colour chips for a clearer, more readable status key across every theme
-* dev: Keep the status-legend chips equal width (sized to the longest label) as the legend wraps responsively
-* dev: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, and limit workflow permissions and runtime
-* security: Add a version-safe CSP nonce (`plugin_thold_csp_nonce()`) to every inline `<script>` tag so pages stay compatible with Cacti's Content-Security-Policy nonce enforcement, while falling back cleanly on older Cacti releases that lack the `CactiSecureHeaders` class
+* issue: Element-qualify the `.thold-pill` CSS so it outranks the single-class theme rules (e.g. `.deviceUpFull` `width:14%`) that were clipping the pill to a fixed width; status pills now size to their label on the Device Status page and everywhere else
+* issue: Pass a boolean (not the integer `1`) to `api_plugin_register_hook()`'s `$enable` argument so the hook registration stays type-correct under Cacti 1.3's strict `bool $enable` type-hint (the int only coerces while this file lacks `declare(strict_types=1)`)
 * issue: Center-align the "Not Monitored" status cell on the Device Status page (thold_graph.php) so it matches the other status values instead of rendering right-aligned
 * issue: Define `plugin_thold_csp_nonce()` in thold_functions.php instead of setup.php so it is always available on plugin pages, fixing a fatal "Call to undefined function plugin_thold_csp_nonce()" that disabled the plugin when a page loaded without setup.php
 * issue: Quote the reserved word `current_timestamp` used as a column alias in thold_notification_register_process(), which caused a SQL syntax error that broke notification worker registration on MariaDB/MySQL
@@ -60,34 +90,23 @@ installation guidance and source-checked behavior.
 * issue: Keep zero readings and stop falling back to the wrong data source (PR #790)
 * issue: Correct the expression evaluator against rrdtool semantics (PR #788)
 * issue: Thold integration dependency installation (PR #777)
-
-* security: Use prepared statements for the bulk form actions in notify_lists.php and notify_queue.php
-* security: Bind $graph_id in get_allowed_thresholds() and get_allowed_threshold_logs() instead of interpolating it
-* security: Route rfilter through db_qstr_rlike() where Cacti provides it, and quote it otherwise
-* security: Quote the values substituted into trigger commands
-* security: Escape the page, id and drp_action values printed into hidden inputs
-* security: Remove the eval() calls from the RPN expression evaluator
 * issue: Bulk actions on the Notification Lists page did nothing, because the action allowlist compared an int against strings
 * issue: Bulk writes were discarded on MySQL, where Cacti's db_commit_transaction() never commits
 * issue: An RPN expression dividing zero by zero pushed no result, corrupting the rest of the stack
 * issue: An RPN expression taking the modulo of zero, the square root of a negative, or the log of zero aborted the poller or produced NAN
 * issue: Deleting a notification list left soft-deleted devices pointing at it
-* issue#686: Applying a templated threshold to a graph via the wrench icon, creates a duplicate graph
-* issue#707: Excessive timeout for row caching prevents data from being updated timely
-* issue#710: Fixing Typo in thold_daemons.service File
-* issue#714: Increase the Name column to 255 characters
-* issue#719: Plugin Disabled due to mix of string and int
-* issue#815: Keep counter sample values and timestamps synchronized, recover from backward sample clocks, preserve alert state while samples are unavailable, and fail closed when expression sources cannot be resolved
-* issue#814: Normalize nullable notification template text before replacement
-* issue#784: Retry failed queued email notifications with bounded exponential backoff
-* issue#812: Recover stale notification claims, scope worker drains, and deprecate the ignored notification --thread option
-* issue: All Columns checkd on Thresholds page
+* issue: All Columns checked on Thresholds page
 * issue: Special character previous value handling broken on data query indexes with special characters
-* security: Replace eval() in RPN binary math operations with safe dispatch function (GHSA-vr4v-qvqm-gm9j, CWE-95)
-* security: Replace rand() with hrtime(true) for graph image cache-buster (GHSA-vhwj-hfwg-gfg3, CWE-338)
-* security: Replace eval() in RPN unary math functions with safe dispatch function (GHSA-4mmp-mv2x-m9f6, CWE-95)
-* security: Replace md5() with sha256 for email dedup cache key (GHSA-gf2h-84m3-q6m3, CWE-1240)
-* issue: Remove the `.travis.yml` that 1.8.2 and earlier shipped when upgrading, instead of logging it as an unknown file (#877)
+* feature#986: Read the threshold status counts of a graph the token owner may view through an optional, read-only MCP ability, hidden until an administrator enables it under Management > MCP > Abilities
+* feature: Clicking an already-selected status pill now clears that filter (resets to All) instead of re-applying it, on the Thresholds, Device Status and Threshold Log sub-tabs
+* feature: Show each threshold's status as a sortable, clickable pill in a new Status column (right of Name) on the Thresholds page instead of colouring the whole row; rows now zebra-stripe, clicking a pill filters the list to that status, and the Status filter gains per-severity options
+* feature: Extend the clickable status pills to the Device Status and Threshold Log pages (thold_graph.php) - device rows now show a status pill and zebra-stripe instead of full-row colouring, and the Threshold Log gains a Status pill column right after Type; clicking a pill filters that list to the chosen status, the Device Status filter gains an exact Error option, and each status filter now classifies the per-host failure-count override the same way as the pill so a clicked pill returns exactly the rows showing that state
+* feature: Restyle the Thold, Host status and Log status legends as rounded, evenly-spaced solid-colour chips for a clearer, more readable status key across every theme
+* dev: Clear the PHPStan level 6 findings in the plugin's production code and declare native parameter and return types on every function, closure and arrow function (PHP 8.1 types). `notify_lists.php`'s `hosts()`, `tholds()` and `templates()` are now `thold_notify_list_hosts()`, `thold_notify_list_tholds()` and `thold_notify_list_templates()`, and `thold_daemon.php`'s `thold_daemon_debug()` is `thold_daemon_parent_debug()`, so they no longer collide with Cacti core or the other thold scripts. The CI PHPStan step now excludes only the plugin's tests
+* dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
+* dev: Remove the inert COMPOSER_ROOT_VERSION env from the Pest CI step
+* dev: Keep the status-legend chips equal width (sized to the longest label) as the legend wraps responsively
+* dev: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, and limit workflow permissions and runtime
 
 --- 1.8.2 ---
 
