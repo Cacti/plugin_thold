@@ -31,7 +31,8 @@ thold/                                      # Repository root (install to plugin
 ├── includes/                               # functions.php (loads the function library, split by function: evaluate, expression, sampling, baseline, notify, notify_queue, queries, display, logging, templates, threshold_api, constants), webapi.php (web API), polling.php (poller hooks), settings.php (config UI), tab.php
 ├── service/                                # systemd unit for thold_daemon
 ├── tests/                                  # Test suite (phpunit.xml)
-├── css/                                    # CSS theme overlays
+├── css/                                    # CSS theme overlays, the Threshold Dashboard rules and the bundled Card API stylesheets
+├── js/                                     # thold_dashboard.js (Threshold Dashboard adapter) and the bundled Card API controller (cards.js)
 ├── notify_lists.php / notify_queue.php     # Notification list/queue administration
 ├── thold.php                               # Main threshold administration UI
 ├── thold_daemon.php                        # Standalone high-scale daemon (bypasses poller hook)

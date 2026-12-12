@@ -169,9 +169,10 @@ function thold_tabs(): void {
 
 	// present a tabbed interface
 	$tabs = [
-		'thold'    => __('Thresholds', 'thold'),
-		'log'      => __('Log', 'thold'),
-		'hoststat' => __('Device Status', 'thold')
+		'dashboard' => __('Dashboard', 'thold'),
+		'thold'     => __('Thresholds', 'thold'),
+		'log'       => __('Log', 'thold'),
+		'hoststat'  => __('Device Status', 'thold')
 	];
 
 	$tabs = api_plugin_hook_function('thold_graph_tabs', $tabs);

@@ -21,6 +21,7 @@
         "images/",
         "includes/",
         "index.php",
+        "js/",
         "locales/",
         "manifest.json",
         "notify_lists.php",

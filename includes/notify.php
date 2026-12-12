@@ -759,6 +759,10 @@ function thold_putenv(string $name_value_pair, bool $reset = false): array {
 
 	if ($reset == true) {
 		$env_queue = [];
+
+		if ($queue != 'on') {
+			thold_clear_environ();
+		}
 	}
 
 	if ($queue == 'on') {
@@ -768,6 +772,25 @@ function thold_putenv(string $name_value_pair, bool $reset = false): array {
 	}
 
 	return $env_queue;
+}
+
+/**
+ * Removes every THOLD_* variable from this process's environment.
+ *
+ * The poller and the notification worker run one command after another in
+ * the same process, and putenv() keeps each value until it is replaced. A
+ * variable one command sets and the next does not, such as the device
+ * variables before a threshold command, would otherwise reach the next
+ * command with the earlier value.
+ *
+ * @return void
+ */
+function thold_clear_environ(): void {
+	foreach (array_keys(getenv()) as $name) {
+		if (str_starts_with((string) $name, 'THOLD_')) {
+			putenv((string) $name);
+		}
+	}
 }
 
 /**
@@ -824,9 +847,7 @@ function thold_set_environ(?string $text, array &$thold, array &$h, mixed $curre
 		thold_putenv('THOLD_NOTES=' . '');
 	}
 
-	if ($thold['external_id'] != '') {
-		thold_putenv('THOLD_EXTERNAL_ID=' . $thold['external_id']);
-	}
+	thold_putenv('THOLD_EXTERNAL_ID=' . $thold['external_id']);
 
 	thold_putenv('THOLD_DEVICENOTE=' . $thold['dnotes']);
 
@@ -1272,9 +1293,13 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 		$theme = 'classic';
 	}
 
+	// Format files live in Cacti's formats/ directory; Cacti before 1.2.31 does not check the name
+	$format_file = basename((string) $format_file);
+
 	// process the format file as applicable
-	if ($format_file != '') {
+	if ($format_file != '' && $format_file != '.' && $format_file != '..') {
 		include_once($config['library_path'] . '/reports.php');
+
 		$format_ok = reports_load_format_file($format_file, $format_data, $report_tag, $theme);
 	}
 

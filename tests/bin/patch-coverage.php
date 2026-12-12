@@ -173,58 +173,57 @@ foreach ($clover->xpath('//file') as $file) {
 	}
 }
 
-/*
- * These entry points require a complete running Cacti and cannot safely be
- * loaded into the isolated unit process. Keep the exception explicit: any
- * newly changed production PHP file must either appear in Clover or be added
- * here with reviewable justification.
+/**
+ * The files a unit process cannot load, so the coverage report never measures
+ * them: entry points and hook callbacks that need a running Cacti. The list is
+ * the coverage_unmeasured input of .github/workflows/plugin-ci-workflow.yml,
+ * which the shared CI harness reads, with the reason for each file beside it;
+ * keeping that the only copy stops the two from drifting. Any newly changed
+ * production PHP file must either appear in Clover or be added there.
+ *
+ * @param string $workflow Path of the workflow file.
+ *
+ * @return array<int, string>
  */
-$unmeasured_allowlist = [
-	// Database migration/schema declarations require a live Cacti database.
-	'includes/database.php',
-	// Authenticated web entry point; its status mapping lives in the covered
-	// thold_notification_queue_status_cells() helper.
-	'notify_queue.php',
-	'thold_notify.php',
-	// Daemon entry point: does CLI bootstrap, pcntl signal handling, and
-	// argv parsing at the top level, so it cannot be require()'d into the
-	// isolated unit process. Its persistence/evaluation logic lives in the
-	// covered thold_daemon_persist_sample()/thold_check_threshold() helpers.
-	'thold_process.php',
-	// CLI entry points: include cli_check.php / chdir and execute at the
-	// top level, so they cannot be require()'d into the isolated unit process.
-	'cli/import.php',
-	'cli/thresholds.php',
-	'cli/upgrade.php',
-	'cli/apply_realms.php',
-	'cli/upgrade_legacy.php',
-	// Directory-listing guards: a bare Location redirect with no logic.
-	'cli/index.php',
-	'docs/index.php',
-	// Poller entry point: bootstraps the poller environment and executes
-	// at the top level, so it cannot be require()'d into the isolated unit
-	// process.
-	'poller_thold.php',
-	// Authenticated web entry points: chdir + include(auth.php) and several
-	// lib/* includes at the top level, so they cannot be require()'d into
-	// the isolated unit process.
-	'thold.php',
-	'thold_graph.php',
-	'thold_templates.php',
-	'notify_lists.php',
-	// Daemon entry point, same category as thold_process.php above (pcntl
-	// signal handling at the top level).
-	'thold_daemon.php',
-	// Settings-page and header-tab-bar hook callbacks: only meaningful when
-	// invoked by Cacti's plugin hook dispatcher inside a live page render,
-	// with the real $settings/$config arrays and database populated.
-	'includes/settings.php',
-	'includes/tab.php',
-	// Web-page action handlers (thold_wizard() et al.) that read $_REQUEST
-	// and read/write the Cacti database directly; only meaningful inside a
-	// live authenticated request, not the isolated unit process.
-	'includes/webapi.php',
-];
+function unmeasured_allowlist($workflow) {
+	$lines = is_readable($workflow) ? file($workflow, FILE_IGNORE_NEW_LINES) : false;
+
+	if ($lines === false) {
+		fwrite(STDERR, "cannot read the workflow: $workflow\n");
+
+		exit(2);
+	}
+
+	$list   = [];
+	$indent = null;
+
+	foreach ($lines as $line) {
+		if ($indent === null) {
+			// Only a literal block (|) is read; another style leaves the list empty, which fails closed
+			if (preg_match('/^( *)coverage_unmeasured: *\|/', $line, $match)) {
+				$indent = strlen($match[1]);
+			}
+
+			continue;
+		}
+
+		if (trim($line) === '') {
+			continue;
+		}
+
+		// The block ends at the first line indented no deeper than its key
+		if (strlen($line) - strlen(ltrim($line, ' ')) <= $indent) {
+			break;
+		}
+
+		$list[] = trim($line);
+	}
+
+	return $list;
+}
+
+// PATCH_COVERAGE_WORKFLOW points the tests at a fixture workflow
+$unmeasured_allowlist  = unmeasured_allowlist(getenv('PATCH_COVERAGE_WORKFLOW') ?: dirname(__DIR__, 2) . '/.github/workflows/plugin-ci-workflow.yml');
 $unmeasured            = array_values(array_diff(array_keys($changed), array_keys($measured)));
 $unexpected_unmeasured = array_values(array_diff($unmeasured, $unmeasured_allowlist));
 

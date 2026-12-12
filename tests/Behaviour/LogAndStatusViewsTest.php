@@ -877,7 +877,7 @@ describe('Feature: old log rows and orphaned records are cleaned up', function (
 });
 
 describe('Feature: the threshold views show tabs, ages and filters', function () {
-	test('the tabs are Thresholds, Log and Device Status with the current one selected', function ($action, $selected) {
+	test('the tabs are Dashboard, Thresholds, Log and Device Status with the current one selected', function ($action, $selected) {
 		// Given the page being viewed
 		CactiStubs::$requestVars['action'] = $action;
 		$GLOBALS['config']['url_path']     = '/cacti/';
@@ -885,17 +885,19 @@ describe('Feature: the threshold views show tabs, ages and filters', function ()
 		// When the tabs are drawn
 		$html = bdd_logs_output('thold_tabs');
 
-		// Then all three tabs are linked and only the current one is selected
+		// Then all four tabs are linked, the Dashboard first, and only the current one is selected
 		preg_match_all("/<a class='tab( selected)?' href='([^']+)'>([^<]+)<\\/a>/", $html, $tabs, PREG_SET_ORDER);
 
-		expect(array_column($tabs, 3))->toBe(['Thresholds', 'Log', 'Device Status'])
+		expect(array_column($tabs, 3))->toBe(['Dashboard', 'Thresholds', 'Log', 'Device Status'])
 			->and(array_column($tabs, 2))->toBe([
+				'/cacti/plugins/thold/thold_graph.php?action=dashboard',
 				'/cacti/plugins/thold/thold_graph.php?action=thold',
 				'/cacti/plugins/thold/thold_graph.php?action=log',
 				'/cacti/plugins/thold/thold_graph.php?action=hoststat',
 			])
 			->and(array_values(array_filter(array_column($tabs, 3), fn($label, $i) => $tabs[$i][1] === ' selected', ARRAY_FILTER_USE_BOTH)))->toBe([$selected]);
 	})->with([
+		'dashboard'     => ['dashboard', 'Dashboard'],
 		'thresholds'    => ['thold', 'Thresholds'],
 		'log'           => ['log', 'Log'],
 		'device status' => ['hoststat', 'Device Status'],

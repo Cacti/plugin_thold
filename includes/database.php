@@ -998,6 +998,10 @@ function thold_setup_database(): void {
 	$data['comment']   = 'Holds Transactions to be processed by Thold';
 	api_plugin_db_table_create('thold', 'notification_queue', $data);
 
+	// The Threshold Dashboard's snapshot, kept by the thold run
+	include_once(__DIR__ . '/dashboard_data.php');
+	thold_dash_cache_create();
+
 	db_add_index('data_local', 'INDEX', 'data_template_id', ['data_template_id']);
 	db_add_index('data_local', 'INDEX', 'snmp_query_id', ['snmp_query_id']);
 	db_add_index('host_snmp_cache', 'INDEX', 'snmp_query_id', ['snmp_query_id']);
