@@ -59,6 +59,12 @@
         "url": "thold_graph.php",
         "level": "0"
     },
+    "thold_graph.php:dashboard": {
+        "title": "Threshold Dashboard",
+        "mapping": "",
+        "url": "thold_graph.php",
+        "level": "0"
+    },
     "thold_templates.php:": {
         "title": "Threshold Templates",
         "mapping": "index.php:",

@@ -1,0 +1,942 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+// Cacti's include/global_constants.php
+if (!defined('FILTER_VALIDATE_IS_NUMERIC_LIST')) {
+	define('FILTER_VALIDATE_IS_NUMERIC_LIST', 100001);
+}
+
+// Cacti core functions the dashboard calls that the shared bootstrap does not declare.
+if (!function_exists('is_realm_allowed')) {
+	function is_realm_allowed($realm, $check_user = false) {
+		CactiStubs::record('is_realm_allowed', '', [$realm, $check_user]);
+
+		return CactiStubs::nextReturn('is_realm_allowed', false);
+	}
+}
+
+if (!function_exists('db_table_exists')) {
+	function db_table_exists(...$args) {
+		return true;
+	}
+}
+
+if (!function_exists('set_user_setting')) {
+	function set_user_setting($name, $value, $user = -1) {
+		CactiStubs::record('set_user_setting', '', [$name, $value]);
+	}
+}
+
+if (!function_exists('csrf_check')) {
+	function csrf_check($fatal = true) {
+		return !empty($GLOBALS['thold_test_csrf_ok']);
+	}
+}
+
+if (!function_exists('set_page_refresh')) {
+	function set_page_refresh($refresh) {
+		$GLOBALS['thold_test_page_refresh'] = $refresh;
+	}
+}
+
+if (!function_exists('load_current_session_value')) {
+	function load_current_session_value($request_var_name, $session_var_name, $default_value) {
+	}
+}
+
+if (!function_exists('plugin_thold_csp_nonce')) {
+	require_once dirname(__DIR__, 2) . '/includes/display.php';
+}
+
+/**
+ * The Threshold Dashboard: Site scope, threshold states, the card bodies and
+ * their severities, layout and refresh persistence, the toolbar and page, and
+ * the AJAX endpoints.
+ */
+final class DashboardTest extends TestCase {
+	/**
+	 * Every test renders for its own user so the per-user memoization in
+	 * includes/dashboard.php never leaks a previous test's rows.
+	 *
+	 * @var int
+	 */
+	private static $user = 1000;
+
+	/**
+	 * @return void
+	 */
+	public static function setUpBeforeClass(): void {
+		self::loadPluginSource('includes/functions.php');
+		self::loadPluginConstants();
+		self::loadPluginSource('includes/dashboard.php');
+	}
+
+	/**
+	 * @return void
+	 */
+	protected function setUp(): void {
+		parent::setUp();
+
+		$GLOBALS['graph_timespans']       = [GT_LAST_DAY => 'Last Day'];
+		$GLOBALS['page_refresh_interval'] = [60 => '1 Minute', 300 => '5 Minutes'];
+		$GLOBALS['thold_test_csrf_ok']    = false;
+		$_SERVER['REQUEST_METHOD']        = 'GET';
+
+		thold_dash_user(++self::$user);
+		thold_dash_window(['begin' => time() - 86400, 'end' => time(), 'custom' => false, 'preset' => GT_LAST_DAY]);
+		thold_dash_cut(0, true);
+
+		// Every realm is granted unless a test says otherwise.
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_realms', 5);
+		CactiStubs::willAlwaysReturn('is_realm_allowed', true);
+	}
+
+	/**
+	 * @return void
+	 */
+	protected function tearDown(): void {
+		thold_dash_user(0);
+		unset($_SERVER['REQUEST_METHOD']);
+
+		parent::tearDown();
+	}
+
+	/**
+	 * A threshold row as thold_dash_thresholds() selects it.
+	 *
+	 * @param array $overrides Columns to change.
+	 *
+	 * @return array
+	 */
+	public static function row(array $overrides = []): array {
+		return $overrides + [
+			'id'                         => 1,
+			'name'                       => 'raw name',
+			'name_cache'                 => 'router - cpu',
+			'host_id'                    => 1,
+			'local_graph_id'             => 10,
+			'thold_template_id'          => 0,
+			'template_enabled'           => '',
+			'thold_enabled'              => 'on',
+			'thold_per_enabled'          => 'on',
+			'thold_type'                 => 0,
+			'thold_alert'                => 0,
+			'thold_hi'                   => '90',
+			'thold_low'                  => '',
+			'thold_fail_count'           => 0,
+			'thold_fail_trigger'         => 1,
+			'thold_warning_hi'           => '',
+			'thold_warning_low'          => '',
+			'thold_warning_fail_count'   => 0,
+			'thold_warning_fail_trigger' => 1,
+			'time_hi'                    => '',
+			'time_low'                   => '',
+			'time_fail_trigger'          => 1,
+			'time_warning_hi'            => '',
+			'time_warning_low'           => '',
+			'time_warning_fail_trigger'  => 1,
+			'bl_alert'                   => 0,
+			'bl_fail_count'              => 0,
+			'bl_fail_trigger'            => 1,
+			'acknowledgment'             => '',
+			'lastread'                   => '50',
+			'lastchanged_ts'             => time() - 3600,
+			'template_name'              => '',
+			'hdescription'               => 'router',
+			'hdisabled'                  => '',
+			'hstatus'                    => 3,
+			'site_id'                    => 0,
+			'severity'                   => 5,
+			'recovered'                  => 0,
+		];
+	}
+
+	/**
+	 * One threshold in every state, on three devices and two templates.
+	 *
+	 * @return array
+	 */
+	public static function fleet(): array {
+		return [
+			self::row(['id' => 1, 'severity' => 1, 'lastread' => '95', 'thold_template_id' => 7, 'template_name' => 'CPU', 'lastchanged_ts' => time() - 90061]),
+			self::row(['id' => 2, 'severity' => 3, 'host_id' => 2, 'hdescription' => 'switch', 'thold_template_id' => 7, 'template_name' => 'CPU']),
+			self::row(['id' => 3, 'severity' => 4, 'lastread' => 'n/a', 'acknowledgment' => 'on']),
+			self::row(['id' => 4, 'severity' => 2, 'thold_type' => 1, 'thold_template_id' => 9]),
+			self::row(['id' => 5, 'severity' => 6, 'acknowledgment' => 'on', 'name_cache' => '', 'host_id' => 3, 'lastchanged_ts' => 0]),
+			self::row(['id' => 6, 'severity' => 7, 'host_id' => 4, 'hdisabled' => 'on']),
+			self::row(['id' => 7, 'thold_type' => 2, 'local_graph_id' => 0, 'host_id' => 5, 'hstatus' => 0, 'site_id' => 4]),
+			self::row(['id' => 8, 'recovered' => 1]),
+			self::row(['id' => 9, 'host_id' => 7, 'hstatus' => 2, 'acknowledgment' => 'on']),
+			self::row(['id' => 10, 'host_id' => 8, 'hstatus' => 1]),
+		];
+	}
+
+	/**
+	 * Answer the threshold query with $rows.
+	 *
+	 * @param array $rows The threshold rows.
+	 *
+	 * @return void
+	 */
+	private function seed(array $rows): void {
+		// A later match never replaces an earlier one, so start the stubs afresh.
+		CactiStubs::reset();
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_realms', 5);
+		CactiStubs::willAlwaysReturn('is_realm_allowed', true);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'td.acknowledgment, td.lastread', $rows);
+	}
+
+	/**
+	 * Answer the log queries: totals, buckets, grouped breaches and recent rows.
+	 *
+	 * @return void
+	 */
+	private function seedLog(): void {
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_log', ['alerts' => 4, 'warnings' => 3, 'realerts' => 1, 'downgrades' => 1, 'restorals' => 2]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FLOOR((tl.time', [
+			['bucket' => 0, 'alerts' => 2, 'warnings' => 1, 'realerts' => 1, 'downgrades' => 0, 'restorals' => 0],
+			['bucket' => 99, 'alerts' => 2, 'warnings' => 2, 'realerts' => 0, 'downgrades' => 1, 'restorals' => 2],
+		]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'COUNT(*) AS events', function ($sql) {
+			if (strpos($sql, 'td.thold_template_id AS id') !== false) {
+				return [['id' => 7, 'events' => 5, 'last' => time()], ['id' => 9, 'events' => 2, 'last' => time()]];
+			}
+
+			if (strpos($sql, 'td.host_id AS id') !== false) {
+				return [['id' => 1, 'events' => 4, 'last' => time()], ['id' => 9, 'events' => 1, 'last' => time()]];
+			}
+
+			return [['id' => 1, 'events' => 4, 'last' => time() - 60], ['id' => 2, 'events' => 4, 'last' => time()], ['id' => 99, 'events' => 9, 'last' => time()]];
+		});
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'ORDER BY tl.time DESC', [
+			['time' => time(), 'status' => 4, 'type' => 0, 'current' => '95', 'threshold_id' => 1, 'name' => 'n', 'name_cache' => 'router - cpu', 'local_graph_id' => 10, 'hdescription' => 'router'],
+			['time' => time(), 'status' => 0, 'type' => 99, 'current' => '', 'threshold_id' => 2, 'name' => 'm', 'name_cache' => '', 'local_graph_id' => 0, 'hdescription' => ''],
+		]);
+	}
+
+	/**
+	 * Capture what a callable prints.
+	 *
+	 * @param callable $fn The callable.
+	 *
+	 * @return string
+	 */
+	private function capture(callable $fn): string {
+		ob_start();
+
+		try {
+			$fn();
+		} finally {
+			$output = (string) ob_get_clean();
+		}
+
+		return $output;
+	}
+
+	public function testSiteListNormalizesValuesAndAllSites(): void {
+		$this->assertSame([0, 3, 5], thold_dash_site_list('5, 3,x,0,3,-2'));
+		$this->assertSame([2], thold_dash_site_list(['2', [], 'a']));
+		$this->assertSame([], thold_dash_site_list('3,-1'));
+		$this->assertSame([], thold_dash_site_list(null));
+		$this->assertSame('-1', thold_dash_site_value([]));
+		$this->assertSame('0,4', thold_dash_site_value([0, 4]));
+		$this->assertSame('?, ?, ?', thold_dash_placeholders(3));
+	}
+
+	public function testKnownSitesDropsDeletedSitesButKeepsNoSite(): void {
+		$this->assertSame([0], thold_dash_known_sites([0]));
+
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4]]);
+
+		$this->assertSame([0, 4], thold_dash_known_sites([0, 4, 8]));
+	}
+
+	public function testResolveSiteRemembersARequestedScope(): void {
+		CactiStubs::$requestVars['site'] = '4';
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4]]);
+
+		$this->assertSame([4], thold_dash_resolve_site());
+		$this->assertSame([['thold_dash_site', '4']], array_column(CactiStubs::callsTo('set_user_setting'), 'params'));
+
+		CactiStubs::reset();
+		CactiStubs::willReturn('read_user_setting', '0');
+
+		$this->assertSame([0], thold_dash_resolve_site());
+		$this->assertSame([], CactiStubs::callsTo('set_user_setting'));
+	}
+
+	public function testSiteClauseMatchesSitesAndDevicesWithoutOne(): void {
+		$this->assertSame(['', []], thold_dash_site_clause([]));
+
+		[$clause, $params] = thold_dash_site_clause([0, 2, 3]);
+
+		$this->assertStringContainsString('h.site_id IN (?, ?)', $clause);
+		$this->assertStringContainsString('NOT EXISTS (SELECT 1 FROM sites AS ns WHERE ns.id = h.site_id)', $clause);
+		$this->assertSame([2, 3], $params);
+		$this->assertStringNotContainsString('IN (', thold_dash_site_clause([0])[0]);
+	}
+
+	public function testWhereAppliesTheGraphPermissionsOfTheDashboardUser(): void {
+		[$where, $params] = thold_dash_where([2], 'tl.time > ?', [9]);
+
+		$this->assertSame('WHERE (h.site_id IN (?)) AND tl.time > ?', $where);
+		$this->assertSame([2, 9], $params);
+		$this->assertSame(['WHERE 1 = 1', []], thold_dash_where([]));
+
+		// With authentication on and no user to render for, nothing is visible.
+		CactiStubs::$configOptions['auth_method'] = '1';
+		thold_dash_user(0);
+
+		$this->assertSame(['WHERE 1 = 0', []], thold_dash_where([]));
+	}
+
+	public function testRealmCheckUsesTheGivenUserOrTheSession(): void {
+		$this->assertTrue(thold_dash_realm_allowed('thold.php', 12));
+		$this->assertSame([105, 12], CactiStubs::callsTo('is_realm_allowed')[0]['params']);
+		$this->assertTrue(thold_dash_realm_allowed('thold.php'));
+		$this->assertSame([105, false], CactiStubs::callsTo('is_realm_allowed')[1]['params']);
+
+		CactiStubs::reset();
+
+		$this->assertFalse(thold_dash_realm_allowed('thold.php', 12));
+	}
+
+	public function testThresholdStatesFollowTheSeverityAndEnabledFlags(): void {
+		$states = array_map('thold_dash_threshold_state', self::fleet());
+
+		$this->assertSame(['alert', 'warning', 'notice', 'baseline', 'ack', 'disabled', 'nodevice', 'recovered', 'nodevice', 'nodevice'], $states);
+		$this->assertSame('ok', thold_dash_threshold_state(self::row()));
+		$this->assertSame('ok', thold_dash_threshold_state(['hstatus' => '3']));
+		$this->assertTrue(thold_dash_is_breach('notice'));
+		$this->assertFalse(thold_dash_is_breach('ack'));
+	}
+
+	public function testThresholdNameFallsBackToTheRawNameAndThenTheId(): void {
+		$this->assertSame('router - cpu', thold_dash_threshold_name(self::row()));
+		$this->assertSame('raw name', thold_dash_threshold_name(self::row(['name_cache' => ' '])));
+		$this->assertSame('Threshold 4', thold_dash_threshold_name(['id' => 4, 'name' => '', 'name_cache' => '']));
+		$this->assertSame('Threshold 8', thold_dash_threshold_name(['threshold_id' => 8]));
+	}
+
+	public function testStateCountsAndTheirSeverity(): void {
+		$this->seed(self::fleet());
+
+		$counts = thold_dash_state_counts([]);
+
+		$this->assertSame(['alert' => 1, 'baseline' => 1, 'warning' => 1, 'notice' => 1, 'ack' => 1, 'recovered' => 1, 'ok' => 0, 'disabled' => 1, 'nodevice' => 3, 'total' => 10], $counts);
+		$this->assertSame('down', thold_dash_counts_severity($counts));
+		$this->assertSame('warn', thold_dash_counts_severity(['ack' => 1]));
+		$this->assertSame('up', thold_dash_counts_severity(['ok' => 2]));
+		$this->assertSame('up', thold_dash_counts_severity(['recovered' => 1]));
+		$this->assertSame('', thold_dash_counts_severity([]));
+
+		// Memoized: the threshold query runs once per user and scope.
+		thold_dash_thresholds([]);
+
+		$this->assertCount(1, array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), function ($call) {
+			return strpos($call['sql'], 'td.lastread') !== false;
+		}));
+	}
+
+	public function testFormatters(): void {
+		$this->assertSame('N/A', thold_dash_num(null));
+		$this->assertSame('N/A', thold_dash_num('x'));
+		$this->assertSame('1,234.5', thold_dash_num(1234.5, 1));
+		$this->assertSame('N/A', thold_dash_pct(null));
+		$this->assertSame('50%', thold_dash_pct(50.0));
+		$this->assertSame('99.5%', thold_dash_pct(99.5));
+		$this->assertSame('N/A', thold_dash_duration(-1));
+		$this->assertSame('N/A', thold_dash_duration(null));
+		$this->assertSame('0s', thold_dash_duration(0));
+		$this->assertSame('1h', thold_dash_duration(3600));
+		$this->assertSame('1d 1h', thold_dash_duration(90061));
+		$this->assertSame('2m 5s', thold_dash_duration(125));
+		$this->assertSame('up', thold_dash_sev('good'));
+		$this->assertSame('warn', thold_dash_sev('Recovering'));
+		$this->assertSame('down', thold_dash_sev('error'));
+		$this->assertSame('none', thold_dash_sev(''));
+		$this->assertSame(100.0, thold_dash_clamp(140));
+		$this->assertSame(0.0, thold_dash_clamp('x'));
+		$this->assertSame(0.0, thold_dash_clamp(INF));
+		$this->assertNull(thold_dash_delta(5, 0));
+		$this->assertSame(50.0, thold_dash_delta(6, 4));
+	}
+
+	public function testChartMarkup(): void {
+		$this->assertStringContainsString('<p class="ccEmpty">a &amp; b</p>', thold_dash_empty('a & b'));
+		$this->assertStringContainsString('--cc-pct:40.00', thold_dash_ring(40, '40%', 'ok', 'up'));
+		$this->assertStringNotContainsString('ccRingSub', thold_dash_ring(40, '40%'));
+		$this->assertStringContainsString('ccTile--down tholdDashTileLink" href="/x?a=1&amp;b=2" title="t"', thold_dash_tiles([['value' => 1, 'label' => 'L', 'severity' => 'down', 'href' => '/x?a=1&b=2', 'title' => 't']]));
+		$this->assertStringContainsString('<div class="ccTile ccTile--none">', thold_dash_tiles([['value' => 1, 'label' => 'L']]));
+		$this->assertStringContainsString('ccStatDelta--none', thold_dash_stat('1', 'x', 0.0));
+		$this->assertStringContainsString('ccStatDelta--down', thold_dash_stat('1', 'x', 10.0, false));
+		$this->assertStringContainsString('ccStatDelta--up', thold_dash_stat('1', 'x', -10.0, false));
+		$this->assertStringNotContainsString('ccStatDelta', thold_dash_stat('1', 'x'));
+		$this->assertStringContainsString('ccPill--warn', thold_dash_pill('w', 'warning'));
+		$this->assertSame('', thold_dash_stack([['count' => 0, 'severity' => 'up', 'label' => 'x']]));
+		$this->assertStringContainsString('width:75.00%', thold_dash_stack([['count' => 3, 'severity' => 'up', 'label' => 'a'], ['count' => 1, 'severity' => 'down', 'label' => 'b'], ['count' => 0, 'severity' => 'warn', 'label' => 'c']]));
+
+		$gauge = thold_dash_gauge(50, '1 s', 'of 300 s', 'up', [80]);
+
+		$this->assertStringContainsString('stroke-dasharray="50.00 100"', $gauge);
+		$this->assertStringContainsString('ccGaugeTick', $gauge);
+		$this->assertStringNotContainsString('ccGaugeValue ', thold_dash_gauge(0, '0', '', 'up'));
+		$this->assertStringContainsString('width:100.00%', thold_dash_distribution([['label' => 'a', 'value' => 0], ['label' => 'b', 'value' => 4, 'severity' => 'down']]));
+		$this->assertStringContainsString('ccSpark--empty', thold_dash_multiline([['values' => [1], 'label' => 'a']], 'x'));
+
+		$multi = thold_dash_multiline([['values' => [0, 2, 1], 'label' => 'Alerts'], ['values' => [], 'label' => 'None']], 'x');
+
+		$this->assertStringContainsString('ccSparkLine--s1', $multi);
+		$this->assertStringContainsString('ccStackChip--s2', $multi);
+		$this->assertSame('0.00,14.00 100.00,14.00', thold_dash_polyline([0 => 1.0, 1 => 1.0], 1.0, 0.0, 2));
+		$this->assertStringContainsString('<th class="tholdDashSortable tholdDashNum" data-sort="num">', thold_dash_th('n', true));
+		$this->assertStringContainsString('data-sort-value=""', thold_dash_num_td('x', 'x'));
+	}
+
+	public function testDonutAndColumnsFallBackWithoutTheCoreHelpers(): void {
+		$this->assertSame('', thold_dash_donut([['count' => 0, 'label' => 'a']], '0', 'x'));
+
+		if (!function_exists('card_donut')) {
+			$this->assertStringContainsString('ccDistRow', thold_dash_donut([['count' => 2, 'label' => 'a'], ['count' => 1, 'label' => 'b']], '3', 'x'));
+			$this->assertStringContainsString('ccCols--empty', thold_dash_columns([], 'x', 'up'));
+			$this->assertStringContainsString('ccColsBar--down', thold_dash_columns([0, 3], 'x', 'down'));
+
+			self::requireExtractedCode('function card_donut($parts, $center, $sub, $legend) { return "<svg><title>t</title>" . count($parts) . "</svg>"; }
+				function card_columns($values, $label, $severity) { return "core-columns"; }');
+		}
+
+		$this->assertSame('<svg>2</svg>', thold_dash_donut([['count' => 2, 'label' => 'a'], ['count' => 1, 'label' => 'b']], '3', 'x'));
+		$this->assertSame('core-columns', thold_dash_columns([1], 'x', 'up'));
+	}
+
+	public function testCardChromeCarriesTheHintAndTools(): void {
+		$html = thold_dash_card_chrome('k', 'Title <b>', 12, true, true, 'down', 'hint', 'BODY');
+
+		$this->assertStringContainsString('class="ccCard ccW8 ccCardExpandable ccCardExpanded" data-card="k" data-severity="down" data-expandable="1" data-expanded="1"', $html);
+		$this->assertStringContainsString('data-tool="expand"', $html);
+		$this->assertStringContainsString('<p class="tholdDashHint">hint</p>BODY', $html);
+		$this->assertStringContainsString('Title &lt;b&gt;', $html);
+
+		$plain = thold_dash_card_chrome('k', 'T', 0, false, false, '', '', 'B');
+
+		$this->assertStringContainsString('ccCard ccW1"', $plain);
+		$this->assertStringNotContainsString('data-tool="expand"', $plain);
+		$this->assertStringNotContainsString('tholdDashHint', $plain);
+	}
+
+	public function testLayoutNormalizeKeepsKnownCardsAndAppendsNewOnes(): void {
+		$this->assertSame(['order' => ['a', 'b'], 'expanded' => []], thold_dash_layout_normalize(null, ['a', 'b']));
+		$this->assertSame(['order' => ['b', 'c'], 'expanded' => ['b' => true]], thold_dash_layout_normalize(['order' => ['b', 'x', 'b', 1], 'removed' => ['a'], 'expanded' => ['b' => 1, 'x' => 1, 'c' => 0]], ['a', 'b', 'c']));
+		$this->assertSame(['order' => ['b'], 'expanded' => []], thold_dash_layout_normalize(['order' => ['b']], ['a', 'b']));
+	}
+
+	public function testLayoutPostedAndMergedAcrossScopes(): void {
+		$this->assertSame(['order' => [], 'expanded' => [], 'removed' => ['a']], thold_dash_layout_posted(['a']));
+
+		CactiStubs::$requestVars['layout'] = json_encode(['order' => ['b', 'a'], 'expanded' => ['a' => true]]);
+
+		$posted = thold_dash_layout_posted(['a', 'b', 'c']);
+
+		$this->assertSame(['order' => ['b', 'a'], 'expanded' => ['a' => true], 'removed' => ['c']], $posted);
+		$this->assertSame($posted, thold_dash_layout_merge($posted, null, ['a', 'b', 'c']));
+
+		$merged = thold_dash_layout_merge($posted, ['order' => ['z', 'a', 'b', 'c', 'y'], 'expanded' => ['z' => true, 'q' => true], 'removed' => ['w', 'c']], ['a', 'b', 'c']);
+
+		$this->assertSame(['z', 'b', 'a', 'y'], $merged['order']);
+		$this->assertSame(['a' => true, 'z' => true], $merged['expanded']);
+		$this->assertSame(['c', 'w'], $merged['removed']);
+
+		$this->assertSame(['order' => ['b', 'a', 'd'], 'expanded' => [], 'removed' => []], thold_dash_layout_merge(['order' => ['b', 'a', 'd'], 'expanded' => [], 'removed' => []], ['order' => ['a']], ['a', 'b', 'd']));
+	}
+
+	public function testLayoutStoreSavesAndRefusesAnOversizedLayout(): void {
+		CactiStubs::$requestVars['layout'] = json_encode(['order' => ['a']]);
+		CactiStubs::willReturn('read_user_setting', json_encode(['order' => array_map(function ($i) {
+			return str_repeat('x', 30) . $i;
+		}, range(1, 80))]));
+
+		$this->assertSame('{"ok":true}', thold_dash_layout_store('thold_dash_layout', ['a']));
+		$this->assertSame('{"order":["a"],"expanded":[],"removed":[]}', CactiStubs::callsTo('set_user_setting')[0]['params'][1]);
+
+		CactiStubs::willReturn('read_user_setting', json_encode(['removed' => array_map(function ($i) {
+			return str_repeat('x', 30) . $i;
+		}, range(1, 80))]));
+
+		$this->assertStringContainsString('too many cards', thold_dash_layout_store('thold_dash_layout', ['a']));
+	}
+
+	public function testRefreshIntervalsAndTheirPersistence(): void {
+		$this->assertSame([0 => 'No Refresh', 60 => '1 Minute', 300 => '5 Minutes'], thold_dash_refresh_intervals());
+
+		$GLOBALS['page_refresh_interval'] = null;
+
+		$this->assertSame([0, 30, 60, 300], array_keys(thold_dash_refresh_intervals()));
+		$this->assertStringContainsString('Invalid request', thold_dash_refresh_save('s'));
+
+		$_SERVER['REQUEST_METHOD']     = 'POST';
+		$GLOBALS['thold_test_csrf_ok'] = true;
+
+		CactiStubs::$requestVars['refresh'] = '45';
+
+		$this->assertStringContainsString('Invalid refresh interval', thold_dash_refresh_save('s'));
+
+		CactiStubs::$requestVars['refresh'] = '60';
+
+		$this->assertSame('{"ok":true}', thold_dash_refresh_store());
+		$this->assertSame([['thold_dash_refresh', 60]], array_column(CactiStubs::callsTo('set_user_setting'), 'params'));
+	}
+
+	public function testCoreTimerMirrorsCactiSessionRules(): void {
+		CactiStubs::$configOptions['auth_cache_enabled'] = 'on';
+		$_SESSION['cacti_remembers']                     = true;
+
+		$this->assertSame(99999999, thold_dash_core_timer()['seconds']);
+
+		unset($_SESSION['cacti_remembers']);
+		CactiStubs::willAlwaysReturn('read_user_setting', 600);
+
+		$this->assertSame(['seconds' => 600, 'page' => '/cacti/logout.php?action=timeout', 'logout' => true], thold_dash_core_timer());
+
+		CactiStubs::willAlwaysReturn('read_user_setting', 0);
+
+		$this->assertSame((int) ini_get('session.gc_maxlifetime'), thold_dash_core_timer()['seconds']);
+
+		CactiStubs::$configOptions['auth_method'] = 2;
+
+		$this->assertFalse(thold_dash_core_timer()['logout']);
+	}
+
+	public function testPageRefreshIsArmedOnlyForAnInterval(): void {
+		unset($GLOBALS['thold_test_page_refresh']);
+
+		thold_dash_print_refresh(0, '/p');
+
+		$this->assertArrayNotHasKey('thold_test_page_refresh', $GLOBALS);
+
+		thold_dash_print_refresh(60, '/p');
+
+		$this->assertSame(['seconds' => 60, 'page' => '/p', 'logout' => 'false'], $GLOBALS['thold_test_page_refresh']);
+	}
+
+	public function testToolbarOffersTheSiteFilterTimespanAndCatalogue(): void {
+		$html = $this->capture(function () {
+			thold_dash_toolbar(['options' => [-1 => 'All Sites', 0 => 'No Site', 4 => 'Edge & Co'], 'selected' => [0, 4]], ['begin' => 0, 'end' => 60, 'custom' => true, 'preset' => 0], ['ack'], ['ack' => ['title' => 'Awaiting']], 60);
+		});
+
+		$this->assertMatchesRegularExpression('/<select id="site" class="tholdSiteFilter (select2-multi-count|multiselect)" multiple/', $html);
+		$this->assertStringContainsString('<option value="4" selected>Edge &amp; Co</option>', $html);
+		$this->assertStringContainsString('<option value="-1">All Sites</option>', $html);
+		$this->assertStringContainsString('<option value="0" selected>Custom</option>', $html);
+		$this->assertStringContainsString('<option value="7">Last Day</option>', $html);
+		$this->assertStringContainsString('<option value="ack">Awaiting</option>', $html);
+		$this->assertStringContainsString('<option value="60" selected>1 Minute</option>', $html);
+		$this->assertSame(file_exists($GLOBALS['config']['base_path'] . '/include/js/select2.js'), thold_dash_select2_multi());
+	}
+
+	public function testHealthCard(): void {
+		$this->seed(self::fleet());
+
+		$html = thold_dash_body_health([]);
+
+		$this->assertStringContainsString('within limits', $html);
+		$this->assertStringContainsString('--cc-pct:33.33', $html);
+		$this->assertStringContainsString('10 thresholds, 6 monitored</p>', $html);
+		$this->assertStringContainsString('<a class="ccTile ccTile--down tholdDashTileLink" href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;state=101&amp;site_id=-1&amp;host_id=-1&amp;thold_template_id=-1&amp;data_template_id=-1&amp;rfilter=&amp;page=1" title="List these thresholds"><span class="ccTileValue">1</span><span class="ccTileLabel">Alert</span>', $html);
+		$this->assertStringContainsString('state=108', $html);
+		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=hoststat" title="Thresholds on devices that are not up', $html);
+		$this->assertSame('down', thold_dash_card_state('health', []));
+	}
+
+	public function testTilesListOneSiteAndSayWhenTheListCannotFollowTheScope(): void {
+		$this->assertStringContainsString('state=4&site_id=3&', thold_dash_list_url([3], 4));
+		$this->assertStringContainsString('state=4&site_id=-1&', thold_dash_list_url([0], 4));
+		$this->assertStringContainsString('state=4&site_id=-1&', thold_dash_list_url([2, 3], 4));
+
+		$this->seed([self::row(['site_id' => 3])]);
+
+		$this->assertStringNotContainsString('single Site', thold_dash_body_health([3]));
+		$this->assertStringContainsString('so the tiles list all Sites', thold_dash_body_health([2, 3]));
+		$this->assertStringContainsString('so the tiles list all Sites', thold_dash_body_health([0]));
+	}
+
+	public function testCardsReportAnEmptyScope(): void {
+		$this->seed([]);
+
+		foreach (['health', 'breached', 'templates', 'types', 'devices', 'offenders', 'ack', 'device_status', 'trend', 'recent'] as $key) {
+			$this->assertStringContainsString('ccEmpty', thold_dash_card_body($key, []), $key);
+		}
+
+		$this->assertStringContainsString('No threshold events', thold_dash_body_events([]));
+		$this->assertSame('', thold_dash_card_body('unknown', []));
+		$this->assertSame('', thold_dash_card_state('unknown', []));
+		$this->assertSame('', thold_dash_card_state('ack', []));
+		$this->assertSame('', thold_dash_card_state('device_status', []));
+		$this->assertSame('', thold_dash_card_hint('unknown'));
+	}
+
+	public function testHealthCardWithOnlyDisabledThresholds(): void {
+		$this->seed([self::row(['severity' => 7])]);
+
+		$this->assertStringContainsString('N/A', thold_dash_body_health([]));
+	}
+
+	public function testBreachedCardListsAlertsFirstWithinTheRowBudget(): void {
+		$this->seed(self::fleet());
+
+		$html = thold_dash_body_breached([]);
+
+		$this->assertLessThan(strpos($html, 'switch'), strpos($html, 'router - cpu'));
+		$this->assertStringContainsString('1d 1h', $html);
+		$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="">n/a</td>', $html);
+		$this->assertStringContainsString('href="/cacti/graph.php?action=view&amp;local_graph_id=10&amp;rra_id=all"', $html);
+		$this->assertSame(4, substr_count($html, '<tr><td class="tholdDashName"'));
+
+		thold_dash_body_breached([], 3);
+
+		$this->assertSame(3, thold_dash_cut());
+		$this->assertSame(2, thold_dash_take(2, 5, 1));
+		$this->assertSame(1, thold_dash_take(9, 2, 1));
+	}
+
+	public function testTemplatesCardRanksTemplatesByBreaches(): void {
+		$this->seed(self::fleet());
+		$this->seedLog();
+
+		$html = thold_dash_body_templates([]);
+
+		$this->assertStringContainsString('ccDistRow', $html);
+		$this->assertLessThan(strpos($html, 'Template 9'), strpos($html, '>CPU<'));
+		$this->assertStringContainsString('No Template', $html);
+		$this->assertSame('down', thold_dash_card_state('templates', []));
+
+		thold_dash_body_templates([], 4);
+
+		$this->assertSame(2, thold_dash_cut());
+	}
+
+	public function testTemplatesCardWithoutBreachesShowsNoBars(): void {
+		$this->seed([self::row()]);
+
+		$this->assertStringNotContainsString('ccDistRow', thold_dash_body_templates([]));
+	}
+
+	public function testEventsAndTrendCards(): void {
+		$this->seed(self::fleet());
+		$this->seedLog();
+
+		$html = thold_dash_body_events([]);
+
+		$this->assertStringContainsString('<span class="ccStatValue">7</span>', $html);
+		$this->assertStringContainsString('ccStatDelta--none', $html);
+		$this->assertStringContainsString('Re-Alerts (1)', $html);
+		$this->assertStringContainsString('Warnings (4)', $html);
+		$this->assertStringContainsString('ccSparkLine--s3', thold_dash_body_trend([]));
+		$this->assertSame('down', thold_dash_card_state('events', []));
+
+		$series = thold_dash_log_series([]);
+
+		$this->assertSame(24, count($series['alerts']));
+		$this->assertSame(3, $series['alerts'][0]);
+		$this->assertSame(3, $series['warnings'][23]);
+	}
+
+	public function testEventsCardSkipsTheChangeWhenTheLogNoLongerCoversThePreviousPeriod(): void {
+		CactiStubs::$configOptions['thold_log_storage'] = '1';
+		$this->seedLog();
+
+		$this->assertStringNotContainsString('ccStatDelta', thold_dash_body_events([]));
+	}
+
+	public function testEventSeverityFallsFromAlertsToWarningsToUp(): void {
+		CactiStubs::willReturn('db_fetch_row_prepared', ['alerts' => 0, 'warnings' => 2]);
+
+		$this->assertSame('warn', thold_dash_card_state('trend', [1]));
+
+		CactiStubs::willReturn('db_fetch_row_prepared', []);
+
+		$this->assertSame('up', thold_dash_card_state('trend', [2]));
+	}
+
+	public function testTypesCard(): void {
+		$this->seed(array_merge(self::fleet(), [self::row(['id' => 11, 'thold_type' => 7])]));
+
+		$html = thold_dash_body_types([]);
+
+		$this->assertStringContainsString('Baseline Deviation', $html);
+		$this->assertStringContainsString('<td>High / Low</td><td class="tholdDashNum" data-sort-value="9">9</td><td class="tholdDashNum" data-sort-value="3">3</td>', $html);
+	}
+
+	public function testDevicesCard(): void {
+		$this->seed(self::fleet());
+		$this->seedLog();
+
+		$html = thold_dash_body_devices([]);
+
+		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;host_id=1"', $html);
+		$this->assertStringContainsString('switch', $html);
+		$this->assertStringNotContainsString('host_id=4', $html);
+
+		$this->seed([self::row(['host_id' => 3, 'hdescription' => '', 'severity' => 1])]);
+		thold_dash_user(++self::$user);
+
+		$this->assertStringContainsString('Device 3', thold_dash_body_devices([], 1));
+		$this->assertSame(0, thold_dash_cut());
+	}
+
+	public function testOffendersCardSkipsThresholdsOutOfScope(): void {
+		$this->seed(self::fleet());
+		$this->seedLog();
+
+		$html = thold_dash_body_offenders([]);
+
+		$this->assertLessThan(strpos($html, '>router<'), strpos($html, '>switch<'));
+		$this->assertSame(2, substr_count($html, '<tr><td class="tholdDashName"'));
+		$this->assertStringNotContainsString('Threshold 99', $html);
+	}
+
+	public function testAckCardListsOldestFirst(): void {
+		$this->seed(self::fleet());
+
+		$html = thold_dash_body_ack([]);
+
+		$this->assertLessThan(strpos($html, 'router - cpu'), strpos($html, 'raw name'));
+		$this->assertStringContainsString('Ack Required', $html);
+		$this->assertStringContainsString('state=4&amp;site_id=-1&amp;', $html);
+		$this->assertStringContainsString('List all 2 in the Thresholds tab', $html);
+		$this->assertStringNotContainsString('Thresholds tab', thold_dash_body_ack([], 10));
+		$this->assertSame('warn', thold_dash_card_state('ack', []));
+	}
+
+	public function testDeviceStatusCard(): void {
+		$this->seed(self::fleet());
+
+		$this->assertSame(['up' => 3, 'down' => 1, 'recovering' => 1, 'unknown' => 1, 'disabled' => 1], thold_dash_device_counts([]));
+		$this->assertStringContainsString('Unknown or Disabled (2)', thold_dash_body_device_status([]));
+		$this->assertSame('down', thold_dash_card_state('device_status', []));
+
+		$this->seed([self::row(['hstatus' => 2]), self::row(['id' => 2, 'host_id' => 0])]);
+		thold_dash_user(++self::$user);
+
+		$this->assertSame('warn', thold_dash_card_state('device_status', []));
+
+		$this->seed([self::row()]);
+		thold_dash_user(++self::$user);
+
+		$this->assertSame('up', thold_dash_card_state('device_status', []));
+	}
+
+	public function testRecentCardLabelsEveryEvent(): void {
+		$this->seedLog();
+
+		$html = thold_dash_body_recent([], 5);
+
+		$this->assertStringContainsString('ccPill--down">Alert<', $html);
+		$this->assertStringContainsString('Acknowledged', $html);
+		$this->assertStringContainsString('<td class="tholdDashName" title="m">m</td>', $html);
+
+		$labels = [];
+
+		foreach ([[1, 0], [2, 0], [3, 0], [8, 0], [7, 0], [5, 0], [0, 99]] as [$status, $type]) {
+			$labels[] = thold_dash_event_label($status, $type)[0];
+		}
+
+		$this->assertSame(['Alert', 'Re-Alert', 'Warning', 'Re-Warning', 'Alert to Warning', 'Restored', 'Acknowledged'], $labels);
+	}
+
+	public function testRunStatisticsFromThePollerHook(): void {
+		CactiStubs::$configOptions['stats_thold']     = 'Time:240.00 Tholds:12 TotalDevices:4 DownDevices:1 NewDownDevices:0 junk';
+		CactiStubs::$configOptions['poller_interval'] = '300';
+
+		$run = thold_dash_run_stats();
+
+		$this->assertFalse($run['daemon']);
+		$this->assertSame(12.0, $run['runs'][0]['stats']['Tholds']);
+		$this->assertSame('warn', thold_dash_run_severity($run));
+
+		$html = thold_dash_body_run_stats();
+
+		$this->assertStringContainsString('stroke-dasharray="80.00 100"', $html);
+		$this->assertStringContainsString('Main Poller', $html);
+		$this->assertStringNotContainsString('Threshold Daemon', $html);
+
+		CactiStubs::$configOptions['stats_thold'] = 'Time:1.00';
+
+		$this->assertSame('up', thold_dash_card_state('run_stats', []));
+	}
+
+	public function testRunStatisticsFromTheDaemon(): void {
+		CactiStubs::$configOptions['thold_daemon_enable']    = 'on';
+		CactiStubs::$configOptions['stats_thold_1']          = 'Time:2.50 TotalDevices:4 DownDevices:0 NewDownDevices:0 Threads:2 Thresholds:30';
+		CactiStubs::$configOptions['thold_daemon_heartbeat'] = (string) microtime(true);
+		CactiStubs::willReturn('db_fetch_assoc', [['id' => 1, 'name' => 'Main'], ['id' => 2, 'name' => 'Remote']]);
+		CactiStubs::willReturn('db_fetch_cell', 3);
+
+		$run = thold_dash_run_stats();
+
+		$this->assertTrue($run['daemon']);
+		$this->assertSame(300, $run['interval']);
+		$this->assertCount(1, $run['runs']);
+		$this->assertSame(3, $run['queued']);
+		$this->assertSame('up', thold_dash_run_severity($run));
+
+		CactiStubs::willReturn('db_fetch_assoc', [['id' => 1, 'name' => 'Main']]);
+
+		$html = thold_dash_body_run_stats();
+
+		$this->assertStringContainsString('Heartbeat', $html);
+		$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="30">30</td>', $html);
+
+		CactiStubs::$configOptions['thold_daemon_heartbeat'] = '';
+		CactiStubs::willReturn('db_fetch_assoc', []);
+
+		$html = thold_dash_body_run_stats();
+
+		$this->assertStringContainsString('Not Running', $html);
+		$this->assertStringContainsString('No threshold run', $html);
+		$this->assertSame('down', thold_dash_run_severity(['daemon' => true, 'heartbeat' => 0.0, 'interval' => 300, 'runs' => []]));
+		$this->assertSame('', thold_dash_run_severity(['daemon' => false, 'heartbeat' => 0.0, 'interval' => 300, 'runs' => []]));
+	}
+
+	public function testNotificationQueueCard(): void {
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM notification_queue', ['pending' => 2, 'retrying' => 1, 'sent' => 3, 'failed' => 1]);
+
+		$html = thold_dash_body_notify([4]);
+
+		$this->assertStringContainsString('75% of notifications delivered', $html);
+		$this->assertStringContainsString('href="/cacti/plugins/thold/notify_queue.php"', $html);
+		$this->assertSame('down', thold_dash_card_state('notify', [4]));
+		$this->assertStringContainsString('WHERE (h.site_id IN (?))', CactiStubs::callsTo('db_fetch_row_prepared')[0]['sql']);
+
+		CactiStubs::reset();
+		CactiStubs::willReturn('db_fetch_row_prepared', ['retrying' => 1]);
+
+		$this->assertSame('warn', thold_dash_card_state('notify', []));
+
+		CactiStubs::willReturn('db_fetch_row_prepared', []);
+
+		$this->assertStringNotContainsString('delivered', thold_dash_body_notify([]));
+		$this->assertSame('up', thold_dash_card_state('notify', []));
+	}
+
+	public function testHintsTellLiveCardsFromTimespanCards(): void {
+		foreach (array_keys(thold_dash_card_catalog()) as $key) {
+			$this->assertNotSame('', thold_dash_card_hint($key), $key);
+		}
+
+		$this->assertStringEndsWith('· now', thold_dash_card_hint('health'));
+		$this->assertStringEndsWith('· Last Day', thold_dash_card_hint('events'));
+
+		CactiStubs::$configOptions['thold_log_storage'] = '-1';
+
+		$this->assertSame(0, thold_dash_retention());
+
+		thold_dash_window(['begin' => time() - 90 * 86400, 'end' => time(), 'custom' => true, 'preset' => 0]);
+		CactiStubs::$configOptions['thold_log_storage'] = '';
+
+		$this->assertSame(31, thold_dash_retention());
+		$this->assertStringContainsString('the log is kept for 31 days', thold_dash_card_hint('recent'));
+		$this->assertStringContainsString(' to ', thold_dash_card_hint('recent'));
+	}
+
+	public function testBucketsCoverTheTimespan(): void {
+		$this->assertSame(24, thold_dash_bucket_count(['begin' => 0, 'end' => 86400]));
+		$this->assertSame(3600, thold_dash_bucket_seconds(['begin' => 0, 'end' => 86400]));
+		$this->assertSame(2, thold_dash_bucket_count(['begin' => 0, 'end' => 150]));
+		$this->assertSame(1, thold_dash_bucket_count(['begin' => 0, 'end' => 30]));
+	}
+
+	public function testCardsNeedTheRealmsOfTheirPages(): void {
+		CactiStubs::willAlwaysReturn('is_realm_allowed', false);
+
+		$meta = thold_dash_card_meta();
+
+		$this->assertArrayNotHasKey('run_stats', $meta);
+		$this->assertArrayNotHasKey('notify', $meta);
+		$this->assertArrayHasKey('health', $meta);
+		$this->assertSame('', thold_dash_render_card('run_stats', []));
+		$this->assertFalse(thold_dash_card_available('unknown'));
+	}
+
+	public function testRenderCardWrapsTheBodyInChrome(): void {
+		$this->seed(self::fleet());
+
+		$html = thold_dash_render_card('ack', [], true);
+
+		$this->assertStringContainsString('data-card="ack" data-severity="warn"', $html);
+		$this->assertStringContainsString('ccCardExpanded', $html);
+	}
+
+	public function testSiteOptionsListSitesHoldingThresholds(): void {
+		$this->seed(self::fleet());
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4, 'name' => 'Edge'], ['id' => 8, 'name' => 'Old']]);
+
+		$this->assertSame([-1 => 'All Sites', 0 => 'No Site', 4 => 'Edge', 8 => 'Old'], thold_dash_site_options([8]));
+		$this->assertSame([4, 8], CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['params']);
+
+		$this->seed([]);
+		thold_dash_user(++self::$user);
+
+		$this->assertSame([-1 => 'All Sites', 0 => 'No Site'], thold_dash_site_options());
+	}
+
+	public function testCardEndpointRendersKnownCardsForAValidPost(): void {
+		$this->assertStringContainsString('Invalid request', thold_dash_card_ajax());
+		$this->assertStringContainsString('Invalid request', thold_dash_layout_save());
+
+		$_SERVER['REQUEST_METHOD']       = 'POST';
+		$GLOBALS['thold_test_csrf_ok']   = true;
+		CactiStubs::$requestVars['card'] = 'nope';
+
+		$this->assertStringContainsString('Unknown card', thold_dash_card_ajax());
+
+		$this->seed(self::fleet());
+		CactiStubs::$requestVars['card']     = 'ack';
+		CactiStubs::$requestVars['expanded'] = '1';
+
+		$response = json_decode(thold_dash_card_ajax(), true);
+
+		$this->assertSame('ack', $response['card']);
+		$this->assertStringContainsString('ccCardExpanded', $response['html']);
+
+		CactiStubs::$requestVars['layout'] = json_encode(['order' => ['ack']]);
+
+		$this->assertSame('{"ok":true}', thold_dash_layout_save());
+	}
+
+	public function testDashboardIsTheFirstThresholdTab(): void {
+		CactiStubs::$requestVars['action'] = 'dashboard';
+
+		$html = $this->capture('thold_tabs');
+
+		$this->assertStringContainsString("<li><a class='tab selected' href='/cacti/plugins/thold/thold_graph.php?action=dashboard'>Dashboard</a></li>", $html);
+		$this->assertLessThan(strpos($html, 'action=thold'), strpos($html, 'action=dashboard'));
+	}
+
+	public function testPagePrintsTheToolbarGridAndAdapter(): void {
+		$this->seed(self::fleet());
+		CactiStubs::willAlwaysReturn('read_user_setting', '');
+
+		$html = $this->capture('thold_dash_page');
+
+		$this->assertStringContainsString('plugins/thold/css/dashboard.css', $html);
+		$this->assertStringContainsString('plugins/thold/js/thold_dashboard.js?v=', $html);
+		$this->assertStringContainsString('<div id="thold_dashboard" class="ccGrid" data-scope="-1"', $html);
+		$this->assertStringContainsString('data-reload="thold_graph.php?action=dashboard&amp;site=-1"', $html);
+		$this->assertSame(13, substr_count($html, '<section class="ccCard'));
+		$this->assertStringContainsString('initTholdDashboard();', $html);
+		$this->assertStringContainsString('"health":"Threshold Health"', $html);
+	}
+}

@@ -60,6 +60,9 @@
 			<file>includes/webapi.php</file>
 			<file>setup.php</file>
 			<file>includes/mcp.php</file>
+			<file>includes/dashboard.php</file>
+			<file>includes/dashboard_common.php</file>
+			<file>includes/intropage.php</file>
 
 		</include>
 	</source>

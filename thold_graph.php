@@ -49,7 +49,31 @@ if (thold_state_change_blocked(get_request_var('action'), ['ack_confirm', 'reset
 	exit;
 }
 
+$thold_dashboard_ajax = [
+	'dashboard_card'    => 'thold_dash_card_ajax',
+	'dashboard_layout'  => 'thold_dash_layout_save',
+	'dashboard_refresh' => 'thold_dash_refresh_store',
+];
+
+if (get_request_var('action') == 'dashboard' || isset($thold_dashboard_ajax[get_request_var('action')])) {
+	include_once($config['base_path'] . '/plugins/thold/includes/dashboard.php');
+}
+
+if (isset($thold_dashboard_ajax[get_request_var('action')])) {
+	header('Content-Type: application/json; charset=utf-8');
+	print $thold_dashboard_ajax[get_request_var('action')]();
+
+	exit;
+}
+
 switch(get_request_var('action')) {
+	case 'dashboard':
+		general_header();
+		thold_tabs();
+		thold_dash_page();
+		bottom_footer();
+
+		break;
 	case 'ajax_hosts':
 		get_allowed_ajax_hosts(true, false, 'h.id IN (SELECT host_id FROM thold_data)');
 

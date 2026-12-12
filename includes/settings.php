@@ -55,7 +55,7 @@ function thold_draw_navigation_text(mixed $nav): array {
 	]);
 	thold_navigation_add($nav, 'thold.php', 'index.php:', '2', ['autocreate' => __('Thresholds', 'thold')]);
 	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['' => __('Thresholds', 'thold'), 'thold' => __('Thresholds', 'thold')]);
-	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['log' => __('Threshold Logs', 'thold'), 'hoststat' => __('Device Status', 'thold')]);
+	thold_navigation_add($nav, 'thold_graph.php', '', '0', ['log' => __('Threshold Logs', 'thold'), 'hoststat' => __('Device Status', 'thold'), 'dashboard' => __('Threshold Dashboard', 'thold')]);
 	thold_navigation_add($nav, 'thold_templates.php', 'index.php:', '1', [
 		''        => __('Threshold Templates', 'thold'),
 		'edit'    => __('Threshold Templates', 'thold'),

@@ -79,6 +79,7 @@ jobs:
         docs/index.php
         images/index.php
         includes/index.php
+        js/index.php
         locales/index.php
         locales/LC_MESSAGES/index.php
         locales/po/index.php
