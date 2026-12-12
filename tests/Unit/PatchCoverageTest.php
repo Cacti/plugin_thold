@@ -215,8 +215,9 @@ final class PatchCoverageTest extends TestCase {
 		[$status, $output] = $this->runScript($this->writeClover([]));
 
 		$this->assertSame(1, $status, $output);
-		$this->assertStringContainsString("not measured or allowlisted:\n  includes/changed.php\n", $output);
-		$this->assertStringNotContainsString("allowlisted:\n  includes/webapi.php", $output);
+		$failures = substr($output, (int) strpos($output, 'not measured or allowlisted:'));
+
+		$this->assertSame("not measured or allowlisted:\n  includes/changed.php\n", $failures);
 	}
 
 	public function testAPatchWithNoChangedStatementSaysNothingWasMeasured(): void {
