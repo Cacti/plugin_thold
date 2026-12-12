@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-10 13:03-0500\n"
+"POT-Creation-Date: 2026-12-12 17:10-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Igbo\n"
@@ -86,32 +86,32 @@ msgstr "Site na Afọ %d Gara Aga"
 msgid "From %d Years Ago"
 msgstr "Site na Afọ %d Gara Aga"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Down"
 msgstr "Dara ada"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Error"
 msgstr "Njehie"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Recovering"
 msgstr "Na-agbake"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Up"
 msgstr "Na-arụ ọrụ"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Unknown"
 msgstr "Amaghị"
 
-#: includes/arrays.php includes/display.php includes/settings.php
-#: notify_lists.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
+#: includes/settings.php notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Gbanyụrụ"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Not Monitored"
 msgstr "Anaghị Elekọta Ya"
 
@@ -119,7 +119,7 @@ msgstr "Anaghị Elekọta Ya"
 msgid "Notify - Alert"
 msgstr "Zipu Ọkwa - Mkpu"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Alert"
 msgstr "Ịma ọkwa"
 
@@ -135,7 +135,7 @@ msgstr "Alert2Warn"
 msgid "Notify - Warning"
 msgstr "Zipu Ọkwa - Ịdọ aka ná ntị"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Warning"
 msgstr "Ịdọ aka ná ntị"
 
@@ -207,11 +207,11 @@ msgstr "Ịma ọkwa-Ịdọ aka ná ntị"
 msgid "Acknowledgment"
 msgstr "Nkwenye"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Mkpu Akara ntọala"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Notice"
 msgstr "Ọkwa"
 
@@ -219,7 +219,7 @@ msgstr "Ọkwa"
 msgid "Ok"
 msgstr "Ọ dị mma"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -288,7 +288,7 @@ msgstr "Ọnwa Ọ Bụla"
 msgid "%d Minute"
 msgstr "Nkeji %d"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard_common.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Nkeji %d"
@@ -347,15 +347,15 @@ msgstr "%d Ntụle"
 msgid "%d Pollings"
 msgstr "%d Ntụle"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "High / Low"
 msgstr "Dị Elu / Dị Ala"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Baseline Deviation"
 msgstr "Nchigharị Akara ntọala"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Time Based"
 msgstr "Dabere n'Oge"
 
@@ -532,6 +532,685 @@ msgstr "%% Ndịiche [AOT:%s]"
 msgid "Abs Val [AOT:%s]"
 msgstr "Uru Zuru Oke [AOT:%s]"
 
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Threshold Cmd"
+msgid "Threshold %d"
+msgstr "Iwu Ọnụ ụzọ"
+
+#: includes/dashboard.php includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Achọrọ Nkwenye"
+
+#: includes/dashboard.php
+msgid "OK"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Device"
+msgid "Device Not Up"
+msgstr "Ngwaọrụ"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s to %s"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "the log is kept for %d days"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Low"
+msgid "now"
+msgstr "Dị ala"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Acknowledge"
+msgid "Acknowledged"
+msgstr "Kwenye"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Re-Alerting"
+msgid "Re-Alert"
+msgstr "Mkpọsa Ọzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Re-Warning"
+msgstr "Ịdọ aka ná ntị"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert2Warn"
+msgid "Alert to Warning"
+msgstr "Alert2Warn"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Restore"
+msgid "Restored"
+msgstr "Weghachi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold Health"
+msgstr "Ozi Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breach Count"
+msgid "Breach Events"
+msgstr "Ọnụọgụgụ Mmebi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Created Threshold: %s"
+msgid "Breached Thresholds"
+msgstr "Ọnụ ụzọ Emepụtara: %s"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Graph Template"
+msgid "Breaches by Template"
+msgstr "Nlereanya Eserese"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Event - Restoral"
+msgid "Alerts and Restorals"
+msgstr "Ihe Omume - Mweghachi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Type"
+msgid "Threshold Types"
+msgstr "Ụdị Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "No Devices"
+msgid "Top Devices"
+msgstr "Enweghị Ngwaọrụ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "No Thresholds"
+msgid "Noisiest Thresholds"
+msgstr "Enweghị Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Acknowledgment"
+msgid "Awaiting Acknowledgment"
+msgstr "Nkwenye"
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: thold_graph.php
+msgid "Device Status"
+msgstr "Ọnọdụ Ngwaọrụ"
+
+#: includes/dashboard.php
+msgid "Run Statistics"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Notification Queue"
+msgstr "Ahịrị Ọkwa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert Event"
+msgid "Recent Events"
+msgstr "Mmemme Ịma ọkwa"
+
+#: includes/dashboard.php
+msgid "No thresholds in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Created %s thresholds"
+msgid "List these thresholds"
+msgstr "Emepụtara ọnụ ụzọ %s"
+
+#: includes/dashboard.php
+msgid "Thresholds on devices that are not up; the Thresholds tab does not list them"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "within limits"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "No Thresholds Found"
+msgid "%s thresholds, %s monitored"
+msgstr "Ahụghị Ọnụ ụzọ Ọ bụla"
+
+#: includes/dashboard.php
+msgid "the Thresholds tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "new alerts and warnings"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "New alerts and warnings per interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert"
+msgid "Alerts"
+msgstr "Ịma ọkwa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Re-Alerting"
+msgid "Re-Alerts"
+msgstr "Mkpọsa Ọzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Warnings"
+msgstr "Ịdọ aka ná ntị"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Re-Warnings"
+msgstr "Ịdọ aka ná ntị"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Restoral"
+msgid "Restorals"
+msgstr "Mweghachi"
+
+#: includes/dashboard.php
+msgid "No threshold events in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Log Threshold Breaches"
+msgid "No threshold is breached."
+msgstr "Dekọọ Mmebi Ọnụ ụzọ"
+
+#: includes/dashboard.php includes/webapi.php thold_graph.php
+msgid "Device"
+msgstr "Ngwaọrụ"
+
+#: includes/dashboard.php includes/settings.php thold_graph.php
+msgid "Threshold"
+msgstr "Ọnụ ụzọ"
+
+#: includes/dashboard.php thold.php thold_graph.php
+msgid "Current"
+msgstr "Ugbu a"
+
+#: includes/dashboard.php
+msgid "For"
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php
+msgid "State"
+msgstr "Steeti"
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s longest breached of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+msgid "Template"
+msgstr "Nlereanya"
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: notify_lists.php thold.php thold_graph.php thold_templates.php
+msgid "Thresholds"
+msgstr "Ọnụ ụzọ Gasị"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breached"
+msgid "Breached Now"
+msgstr "Emebiri"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breached"
+msgid "Breaches"
+msgstr "Emebiri"
+
+#: includes/dashboard.php
+msgid "Alerts, warnings and restorals per interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Thresholds"
+msgid "thresholds"
+msgstr "Ọnụ ụzọ Gasị"
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "Type"
+msgstr "Ụdị"
+
+#: includes/dashboard.php
+msgid "No device has breached a threshold in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Device"
+msgid "Device %d"
+msgstr "Ngwaọrụ"
+
+#: includes/dashboard.php
+msgid "No threshold breached in this timespan."
+msgstr ""
+
+#: includes/dashboard.php thold.php thold_templates.php
+msgid "Last"
+msgstr "Ikpeazụ"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s noisiest of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "No threshold awaits an acknowledgment."
+msgstr "E kwetala Ọnụ ụzọ ahụ."
+
+#: includes/dashboard.php
+msgid "Waiting"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Disable Threshold(s)"
+msgid "List all %s in the Thresholds tab"
+msgstr "Gbanyụọ Ọnụ ụzọ(gasị)"
+
+#: includes/dashboard.php
+msgid "No devices in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "List these devices"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Down or Error"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "the Device Status tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Main Poller"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Threshold Daemon"
+msgstr "Daemon Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, php-format
+msgid "Heartbeat %s ago"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Not Running"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s queued"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "No threshold run has been recorded yet."
+msgstr "E kwetala Ọnụ ụzọ ahụ."
+
+#: includes/dashboard.php
+#, php-format
+msgid "housekeeping of a %s s polling interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "%d Polling Interval"
+msgid "of a %s s polling interval"
+msgstr "%d Oge Ntụle"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Collector"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Housekeeping"
+msgstr ""
+
+#: includes/dashboard.php notify_queue.php
+msgid "Run Time"
+msgstr "Oge Ọrụ"
+
+#: includes/dashboard.php notify_lists.php thold_graph.php
+msgid "Devices"
+msgstr "Ngwaọrụ"
+
+#: includes/dashboard.php includes/notify_queue.php
+msgid "Pending"
+msgstr "Na-echere"
+
+#: includes/dashboard.php
+msgid "Retrying"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Sent"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Threshold Notification Templated"
+msgid "%s of notifications delivered"
+msgstr "Ọkwa Ọnụ ụzọ Nwere Nlereanya"
+
+#: includes/dashboard.php thold_graph.php
+msgid "Time"
+msgstr "Oge"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Event"
+msgstr "Oge Ihe Omume"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Exact Value"
+msgid "Value"
+msgstr "Ọnụọgụgụ Kpọmkwem"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Thresholds - Failures"
+msgid "Thresholds by current state"
+msgstr "Ọnụ ụzọ Gasị - Ọdịda"
+
+#: includes/dashboard.php
+msgid "New alerts and warnings logged"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Template Import"
+msgid "Thresholds past their limits"
+msgstr "Mbubata Nlereanya Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Select a Threshold Template"
+msgid "Breaches per threshold template"
+msgstr "Họrọ Nlereanya Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Creation Criteria"
+msgid "Threshold events per interval"
+msgstr "Ụkpụrụ Mmepụta Ọnụ ụzọ"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Type"
+msgid "Thresholds per type"
+msgstr "Ụdị Ọnụ ụzọ"
+
+#: includes/dashboard.php
+msgid "Devices with the most breaches"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds that breached most often"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "Thresholds requiring an acknowledgment"
+msgstr "E kwetala Ọnụ ụzọ ahụ."
+
+#: includes/dashboard.php
+msgid "Devices per Device Status tab status"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Latest threshold check, all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Pending now, delivered and failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Create Threshold from Template"
+msgid "Latest threshold log entries"
+msgstr "Mepụta Ọnụ ụzọ site na Nlereanya"
+
+#: includes/dashboard.php
+#, php-format
+msgid "as of %s"
+msgstr ""
+
+#: includes/dashboard.php includes/dashboard_common.php
+#, fuzzy
+#| msgid "Site"
+msgid "All Sites"
+msgstr "Saịtị"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Saịtị"
+
+#: includes/dashboard.php includes/dashboard_common.php
+msgid "Invalid request. Please try again."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Unknown"
+msgid "Unknown card."
+msgstr "Amaghị"
+
+#: includes/dashboard_common.php includes/notify_queue.php includes/polling.php
+#: thold.php thold_graph.php
+msgid "N/A"
+msgstr "Ọ dịghị"
+
+#: includes/dashboard_common.php
+#, fuzzy, php-format
+#| msgid "Add"
+msgid "%dd"
+msgstr "Tinye"
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dm"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy, php-format
+#| msgid "%d Days"
+msgid "%ds"
+msgstr "Ụbọchị %d"
+
+#: includes/dashboard_common.php
+msgid "Show more"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Show Units"
+msgid "Show less"
+msgstr "Gosi Ngalaba Ntụle"
+
+#: includes/dashboard_common.php
+msgid "Open in a dialog"
+msgstr ""
+
+#: includes/dashboard_common.php thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Remove Threshold Template"
+msgid "Remove from page"
+msgstr "Wepụ Templeeti Oke"
+
+#: includes/dashboard_common.php
+msgid "Drag to reorder card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Better"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Worse"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "This dashboard has too many cards to save its layout."
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "No Thresholds"
+msgid "No Refresh"
+msgstr "Enweghị Ọnụ ụzọ"
+
+#: includes/dashboard_common.php includes/display.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Sekọnd %d"
+
+#: includes/dashboard_common.php includes/display.php
+msgid "1 Minute"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Invalid refresh interval."
+msgstr ""
+
+#: includes/dashboard_common.php notify_lists.php thold.php thold_graph.php
+msgid "Site"
+msgstr "Saịtị"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Selected Graph"
+msgid "Selected"
+msgstr "Eserese A Họọrọ"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Users Selected"
+msgid "# Selected"
+msgstr "Ndị Ọrụ Ahọpụtara"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Graph Timespan"
+msgid "Timespan"
+msgstr "Ogologo Oge Eserese"
+
+#: includes/dashboard_common.php
+msgid "Custom"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "From Name"
+msgid "From"
+msgstr "Site na Aha"
+
+#: includes/dashboard_common.php
+msgid "To"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Apply"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add a card…"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Set/Refresh Filters"
+msgid "Refresh all cards"
+msgstr "Tọọ/Megharịa Ihe nzacha"
+
+#: includes/dashboard_data.php
+#, fuzzy
+#| msgid "Non Templated"
+msgid "No Template"
+msgstr "Enweghị Ụkpụrụ"
+
+#: includes/dashboard_data.php
+#, fuzzy, php-format
+#| msgid "Templated"
+msgid "Template %d"
+msgstr "Emere nlereanya"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
@@ -545,30 +1224,16 @@ msgstr "< Nkeji 1"
 msgid "Since Created"
 msgstr "Kemgbe E Kepụtara"
 
-#: includes/display.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Thresholds"
-msgstr "Ọnụ ụzọ Gasị"
+#: includes/display.php
+msgid "Dashboard"
+msgstr ""
 
 #: includes/display.php
 msgid "Log"
 msgstr "Ndekọ"
 
-#: includes/display.php includes/settings.php thold_graph.php
-msgid "Device Status"
-msgstr "Ọnọdụ Ngwaọrụ"
-
 #: includes/display.php
 msgid "1 Hour"
-msgstr ""
-
-#: includes/display.php thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Sekọnd %d"
-
-#: includes/display.php
-msgid "1 Minute"
 msgstr ""
 
 #: includes/display.php includes/notify.php thold_templates.php
@@ -614,10 +1279,6 @@ msgstr "Gbanyụrụ na Nlereanya"
 #: includes/display.php
 msgid "Disabled at Threshold"
 msgstr "Gbanyụrụ na Ọnụ ụzọ"
-
-#: includes/display.php thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Achọrọ Nkwenye"
 
 #: includes/display.php
 msgid "By Status"
@@ -675,6 +1336,42 @@ msgstr "Tinye CDEF a tupu ịweghachi data ahụ."
 msgid "Only logging, maint device"
 msgstr "Naanị idekọ, ngwaọrụ ndozi"
 
+#: includes/intropage.php
+#, php-format
+msgid "The %s card of the Threshold Dashboard."
+msgstr ""
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "This Threshold panel is no longer available."
+msgstr "Ozi Ọkwa Ọnụ ụzọ"
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You do not have permission to view this Threshold panel."
+msgstr "Ị nweghị ikike ịgbanwe otu ma ọ bụ karịa n'ime Ọnụ ụzọ ahọpụtara"
+
+#: includes/intropage.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: includes/intropage.php
+msgid "This card holds too much data to show here."
+msgstr ""
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "Enable Threshold Daemon"
+msgid "Open the Threshold Dashboard"
+msgstr "Gbanye Daemon Ọnụ ụzọ"
+
+#: includes/intropage.php
+msgid "You do not have permission to view the Threshold Dashboard."
+msgstr ""
+
 #: includes/logging.php
 msgid "Time:"
 msgstr "Oge:"
@@ -720,16 +1417,8 @@ msgid "Done"
 msgstr "Emechara"
 
 #: includes/notify_queue.php
-msgid "Pending"
-msgstr "Na-echere"
-
-#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Nwere Njehie"
-
-#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
-msgid "N/A"
-msgstr "Ọ dịghị"
 
 #: includes/notify_queue.php
 msgid "Success"
@@ -776,6 +1465,12 @@ msgid "(add)"
 msgstr "(tinye)"
 
 #: includes/settings.php
+#, fuzzy
+#| msgid "Threshold Daemon"
+msgid "Threshold Dashboard"
+msgstr "Daemon Ọnụ ụzọ"
+
+#: includes/settings.php
 msgid "Threshold Logs"
 msgstr "Ndekọ Ọnụ ụzọ"
 
@@ -796,20 +1491,12 @@ msgid "Notification Lists (edit)"
 msgstr "Ndepụta Ọkwa (dezie)"
 
 #: includes/settings.php
-msgid "Notification Queue"
-msgstr "Ahịrị Ọkwa"
-
-#: includes/settings.php
 msgid "Management"
 msgstr "Njikwa"
 
 #: includes/settings.php notify_lists.php thold_templates.php
 msgid "Templates"
 msgstr "Nlereanya Gasị"
-
-#: includes/settings.php thold_graph.php
-msgid "Threshold"
-msgstr "Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "A template with that Data Source already exists!"
@@ -1008,10 +1695,6 @@ msgstr "Kaa akara n'igbe a ma ọ bụrụ na ịchọrọ ka ndị na-anata Nde
 #: includes/settings.php
 msgid "Enable Sending Alert Emails to Warning Notification Lists"
 msgstr "Gbanye Izipu Ozi-e Mkpọku na Ndepụta Ọkwa Ịdọ aka ná ntị"
-
-#: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon Ọnụ ụzọ"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
@@ -1692,10 +2375,6 @@ msgstr "Họrọ Nlereanya Eserese ị ga-eji maka Eserese a ga-emepụta."
 msgid "Select a Graph Template"
 msgstr "Họrọ Nlereanya Eserese"
 
-#: includes/webapi.php thold_graph.php
-msgid "Device"
-msgstr "Ngwaọrụ"
-
 #: includes/webapi.php
 msgid "Select a Device to use for the Threshold and Graph to be created."
 msgstr "Họrọ Ngwaọrụ iji mee ihe maka Ọnụ ụzọ na Eserese a ga-emepụta."
@@ -1784,10 +2463,6 @@ msgstr "Jikọọ"
 #: notify_lists.php
 msgid "Disassociate"
 msgstr "Kwụpụ njikọ"
-
-#: notify_lists.php thold_graph.php
-msgid "Devices"
-msgstr "Ngwaọrụ"
 
 #: notify_lists.php
 #, php-format
@@ -1980,10 +2655,6 @@ msgstr "Ngwaọrụ Ejikọtara"
 msgid "Search"
 msgstr "Chọọ"
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Site"
-msgstr "Saịtị"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Ụkpụrụ Ngwaọrụ"
@@ -2050,14 +2721,6 @@ msgstr "Ahụghị Ngwaọrụ Njikọ Ọ Bụla"
 msgid "Associated Thresholds"
 msgstr "Ọnụ ụzọ Ejikọtara"
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Template"
-msgstr "Nlereanya"
-
-#: notify_lists.php
-msgid "State"
-msgstr "Steeti"
-
 #: notify_lists.php
 msgid "Warning Lists"
 msgstr "Ndepụta Ịdọ Aka Ná Ntị"
@@ -2065,10 +2728,6 @@ msgstr "Ndepụta Ịdọ Aka Ná Ntị"
 #: notify_lists.php
 msgid "Alert Lists"
 msgstr "Ndepụta Ịma ọkwa"
-
-#: notify_lists.php thold.php thold_graph.php thold_templates.php
-msgid "Type"
-msgstr "Ụdị"
 
 #: notify_lists.php thold.php
 msgid "Templated"
@@ -2286,10 +2945,6 @@ msgstr "Nnwale Na-esote"
 #: notify_queue.php
 msgid "When a failed notification is eligible for its next retry."
 msgstr "Mgbe ọkwa dara ada tozuru maka nnwale ọzọ ya."
-
-#: notify_queue.php
-msgid "Run Time"
-msgstr "Oge Ọrụ"
 
 #: notify_queue.php
 msgid "The time in seconds it took to process the event."
@@ -2564,10 +3219,6 @@ msgstr "Ụdị Ọnụ ụzọ.  Maka Ụdị Ntọala: [TIP] na-ezo aka na Oge
 #: thold.php
 msgid "DSName"
 msgstr "Aha DS"
-
-#: thold.php thold_graph.php
-msgid "Current"
-msgstr "Ugbu a"
 
 #: thold.php thold_graph.php
 msgid "The last measured value for the Data Source"
@@ -2913,10 +3564,6 @@ msgid "Maximum"
 msgstr "Kachasị Elu"
 
 #: thold.php thold_templates.php
-msgid "Last"
-msgstr "Ikpeazụ"
-
-#: thold.php thold_templates.php
 msgid "The Consolidation function to use for the Baseline Type value calculation."
 msgstr "Ọrụ Nchikọta a ga-eji maka mgbako uru Ụdị Ntọala."
 
@@ -3233,10 +3880,6 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "Ọnụ ụzọ ahụ ga-amaliteghachi iwepụta Mkpọku."
 
 #: thold_graph.php
-msgid "Refresh"
-msgstr ""
-
-#: thold_graph.php
 msgid "Threshold Status"
 msgstr "Ọnọdụ Ọnụ ụzọ"
 
@@ -3389,10 +4032,6 @@ msgstr "Ndekọ Ọnụ ụzọ maka [ %s ]"
 #: thold_graph.php
 msgid "Log Entries"
 msgstr "Ndekọ Log"
-
-#: thold_graph.php
-msgid "Time"
-msgstr "Oge"
 
 #: thold_graph.php
 msgid "Alert Value"
@@ -3751,9 +4390,6 @@ msgstr "RỊBA AMA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "NJEHIE:"
-
-#~ msgid "Thresholds - Failures"
-#~ msgstr "Ọnụ ụzọ Gasị - Ọdịda"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Ọnụ ụzọ Gasị - Nke Nkịtị"
