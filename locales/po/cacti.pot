@@ -8,10 +8,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-10 13:03-0500\n"
+"POT-Creation-Date: 2026-12-12 17:10-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Cacti Developers <developers@cacti.net>>\n"
-"Language-Team: Cacti Developers <developers@cacti.net>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -87,32 +87,32 @@ msgstr ""
 msgid "From %d Years Ago"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Down"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Error"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Recovering"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Up"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Unknown"
 msgstr ""
 
-#: includes/arrays.php includes/display.php includes/settings.php
-#: notify_lists.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
+#: includes/settings.php notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Not Monitored"
 msgstr ""
 
@@ -120,7 +120,7 @@ msgstr ""
 msgid "Notify - Alert"
 msgstr ""
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Alert"
 msgstr ""
 
@@ -136,7 +136,7 @@ msgstr ""
 msgid "Notify - Warning"
 msgstr ""
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Warning"
 msgstr ""
 
@@ -208,11 +208,11 @@ msgstr ""
 msgid "Acknowledgment"
 msgstr ""
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Baseline Alert"
 msgstr ""
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Notice"
 msgstr ""
 
@@ -220,7 +220,7 @@ msgstr ""
 msgid "Ok"
 msgstr ""
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -289,7 +289,7 @@ msgstr ""
 msgid "%d Minute"
 msgstr ""
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard_common.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr ""
@@ -348,15 +348,15 @@ msgstr ""
 msgid "%d Pollings"
 msgstr ""
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "High / Low"
 msgstr ""
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Baseline Deviation"
 msgstr ""
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Time Based"
 msgstr ""
 
@@ -533,6 +533,576 @@ msgstr ""
 msgid "Abs Val [AOT:%s]"
 msgstr ""
 
+#: includes/dashboard.php
+#, php-format
+msgid "Threshold %d"
+msgstr ""
+
+#: includes/dashboard.php includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "OK"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Device Not Up"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s to %s"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "the log is kept for %d days"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "now"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Acknowledged"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Re-Alert"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Re-Warning"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Alert to Warning"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Restored"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Threshold Health"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Breach Events"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Breached Thresholds"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Breaches by Template"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Alerts and Restorals"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Threshold Types"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Top Devices"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Noisiest Thresholds"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Awaiting Acknowledgment"
+msgstr ""
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: thold_graph.php
+msgid "Device Status"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Run Statistics"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Notification Queue"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Recent Events"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No thresholds in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "List these thresholds"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds on devices that are not up; the Thresholds tab does not list them"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "within limits"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s thresholds, %s monitored"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "the Thresholds tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "new alerts and warnings"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "New alerts and warnings per interval"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Alerts"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Re-Alerts"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Warnings"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Re-Warnings"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Restorals"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No threshold events in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No threshold is breached."
+msgstr ""
+
+#: includes/dashboard.php includes/webapi.php thold_graph.php
+msgid "Device"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php thold_graph.php
+msgid "Threshold"
+msgstr ""
+
+#: includes/dashboard.php thold.php thold_graph.php
+msgid "Current"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "For"
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php
+msgid "State"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s longest breached of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+msgid "Template"
+msgstr ""
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: notify_lists.php thold.php thold_graph.php thold_templates.php
+msgid "Thresholds"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Breached Now"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Breaches"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Alerts, warnings and restorals per interval"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "thresholds"
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "Type"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No device has breached a threshold in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "Device %d"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No threshold breached in this timespan."
+msgstr ""
+
+#: includes/dashboard.php thold.php thold_templates.php
+msgid "Last"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s noisiest of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No threshold awaits an acknowledgment."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Waiting"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "List all %s in the Thresholds tab"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No devices in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "List these devices"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Down or Error"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "the Device Status tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Main Poller"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Threshold Daemon"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "Heartbeat %s ago"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Not Running"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s queued"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No threshold run has been recorded yet."
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "housekeeping of a %s s polling interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "of a %s s polling interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Collector"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Housekeeping"
+msgstr ""
+
+#: includes/dashboard.php notify_queue.php
+msgid "Run Time"
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php thold_graph.php
+msgid "Devices"
+msgstr ""
+
+#: includes/dashboard.php includes/notify_queue.php
+msgid "Pending"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Retrying"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Sent"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s of notifications delivered"
+msgstr ""
+
+#: includes/dashboard.php thold_graph.php
+msgid "Time"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Event"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Value"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds by current state"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "New alerts and warnings logged"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds past their limits"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Breaches per threshold template"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Threshold events per interval"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds per type"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Devices with the most breaches"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds that breached most often"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds requiring an acknowledgment"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Devices per Device Status tab status"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Latest threshold check, all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Pending now, delivered and failed"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Latest threshold log entries"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "as of %s"
+msgstr ""
+
+#: includes/dashboard.php includes/dashboard_common.php
+msgid "All Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "No Site"
+msgstr ""
+
+#: includes/dashboard.php includes/dashboard_common.php
+msgid "Invalid request. Please try again."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Unknown card."
+msgstr ""
+
+#: includes/dashboard_common.php includes/notify_queue.php includes/polling.php
+#: thold.php thold_graph.php
+msgid "N/A"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dd"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dm"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%ds"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Show more"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Show less"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Open in a dialog"
+msgstr ""
+
+#: includes/dashboard_common.php thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Remove from page"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Drag to reorder card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Better"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Worse"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "This dashboard has too many cards to save its layout."
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "No Refresh"
+msgstr ""
+
+#: includes/dashboard_common.php includes/display.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr ""
+
+#: includes/dashboard_common.php includes/display.php
+msgid "1 Minute"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Invalid refresh interval."
+msgstr ""
+
+#: includes/dashboard_common.php notify_lists.php thold.php thold_graph.php
+msgid "Site"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Selected"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "# Selected"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Timespan"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Custom"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "From"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "To"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Apply"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add a card…"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Refresh all cards"
+msgstr ""
+
+#: includes/dashboard_data.php
+msgid "No Template"
+msgstr ""
+
+#: includes/dashboard_data.php
+#, php-format
+msgid "Template %d"
+msgstr ""
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
@@ -546,30 +1116,16 @@ msgstr ""
 msgid "Since Created"
 msgstr ""
 
-#: includes/display.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Thresholds"
+#: includes/display.php
+msgid "Dashboard"
 msgstr ""
 
 #: includes/display.php
 msgid "Log"
 msgstr ""
 
-#: includes/display.php includes/settings.php thold_graph.php
-msgid "Device Status"
-msgstr ""
-
 #: includes/display.php
 msgid "1 Hour"
-msgstr ""
-
-#: includes/display.php thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr ""
-
-#: includes/display.php
-msgid "1 Minute"
 msgstr ""
 
 #: includes/display.php includes/notify.php thold_templates.php
@@ -614,10 +1170,6 @@ msgstr ""
 
 #: includes/display.php
 msgid "Disabled at Threshold"
-msgstr ""
-
-#: includes/display.php thold.php thold_graph.php
-msgid "Ack Required"
 msgstr ""
 
 #: includes/display.php
@@ -676,6 +1228,36 @@ msgstr ""
 msgid "Only logging, maint device"
 msgstr ""
 
+#: includes/intropage.php
+#, php-format
+msgid "The %s card of the Threshold Dashboard."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This Threshold panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "You do not have permission to view this Threshold panel."
+msgstr ""
+
+#: includes/intropage.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: includes/intropage.php
+msgid "This card holds too much data to show here."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Open the Threshold Dashboard"
+msgstr ""
+
+#: includes/intropage.php
+msgid "You do not have permission to view the Threshold Dashboard."
+msgstr ""
+
 #: includes/logging.php
 msgid "Time:"
 msgstr ""
@@ -721,15 +1303,7 @@ msgid "Done"
 msgstr ""
 
 #: includes/notify_queue.php
-msgid "Pending"
-msgstr ""
-
-#: includes/notify_queue.php
 msgid "Errored"
-msgstr ""
-
-#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
-msgid "N/A"
 msgstr ""
 
 #: includes/notify_queue.php
@@ -777,6 +1351,10 @@ msgid "(add)"
 msgstr ""
 
 #: includes/settings.php
+msgid "Threshold Dashboard"
+msgstr ""
+
+#: includes/settings.php
 msgid "Threshold Logs"
 msgstr ""
 
@@ -797,19 +1375,11 @@ msgid "Notification Lists (edit)"
 msgstr ""
 
 #: includes/settings.php
-msgid "Notification Queue"
-msgstr ""
-
-#: includes/settings.php
 msgid "Management"
 msgstr ""
 
 #: includes/settings.php notify_lists.php thold_templates.php
 msgid "Templates"
-msgstr ""
-
-#: includes/settings.php thold_graph.php
-msgid "Threshold"
 msgstr ""
 
 #: includes/settings.php
@@ -1008,10 +1578,6 @@ msgstr ""
 
 #: includes/settings.php
 msgid "Enable Sending Alert Emails to Warning Notification Lists"
-msgstr ""
-
-#: includes/settings.php
-msgid "Threshold Daemon"
 msgstr ""
 
 #: includes/settings.php
@@ -1691,10 +2257,6 @@ msgstr ""
 msgid "Select a Graph Template"
 msgstr ""
 
-#: includes/webapi.php thold_graph.php
-msgid "Device"
-msgstr ""
-
 #: includes/webapi.php
 msgid "Select a Device to use for the Threshold and Graph to be created."
 msgstr ""
@@ -1782,10 +2344,6 @@ msgstr ""
 
 #: notify_lists.php
 msgid "Disassociate"
-msgstr ""
-
-#: notify_lists.php thold_graph.php
-msgid "Devices"
 msgstr ""
 
 #: notify_lists.php
@@ -1979,10 +2537,6 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Site"
-msgstr ""
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr ""
@@ -2049,24 +2603,12 @@ msgstr ""
 msgid "Associated Thresholds"
 msgstr ""
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Template"
-msgstr ""
-
-#: notify_lists.php
-msgid "State"
-msgstr ""
-
 #: notify_lists.php
 msgid "Warning Lists"
 msgstr ""
 
 #: notify_lists.php
 msgid "Alert Lists"
-msgstr ""
-
-#: notify_lists.php thold.php thold_graph.php thold_templates.php
-msgid "Type"
 msgstr ""
 
 #: notify_lists.php thold.php
@@ -2286,10 +2828,6 @@ msgstr ""
 
 #: notify_queue.php
 msgid "When a failed notification is eligible for its next retry."
-msgstr ""
-
-#: notify_queue.php
-msgid "Run Time"
 msgstr ""
 
 #: notify_queue.php
@@ -2564,10 +3102,6 @@ msgstr ""
 
 #: thold.php
 msgid "DSName"
-msgstr ""
-
-#: thold.php thold_graph.php
-msgid "Current"
 msgstr ""
 
 #: thold.php thold_graph.php
@@ -2912,10 +3446,6 @@ msgid "Maximum"
 msgstr ""
 
 #: thold.php thold_templates.php
-msgid "Last"
-msgstr ""
-
-#: thold.php thold_templates.php
 msgid "The Consolidation function to use for the Baseline Type value calculation."
 msgstr ""
 
@@ -3232,10 +3762,6 @@ msgid "The Threshold will restart generating Alerts."
 msgstr ""
 
 #: thold_graph.php
-msgid "Refresh"
-msgstr ""
-
-#: thold_graph.php
 msgid "Threshold Status"
 msgstr ""
 
@@ -3387,10 +3913,6 @@ msgstr ""
 
 #: thold_graph.php
 msgid "Log Entries"
-msgstr ""
-
-#: thold_graph.php
-msgid "Time"
 msgstr ""
 
 #: thold_graph.php

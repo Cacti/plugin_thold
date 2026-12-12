@@ -36,7 +36,7 @@
         "level": "2"
     },
     "thold_graph.php:": {
-        "title": "Thresholds",
+        "title": "Threshold Dashboard",
         "mapping": "",
         "url": "thold_graph.php",
         "level": "0"
@@ -55,6 +55,12 @@
     },
     "thold_graph.php:hoststat": {
         "title": "Device Status",
+        "mapping": "",
+        "url": "thold_graph.php",
+        "level": "0"
+    },
+    "thold_graph.php:dashboard": {
+        "title": "Threshold Dashboard",
         "mapping": "",
         "url": "thold_graph.php",
         "level": "0"

@@ -187,12 +187,33 @@ final class TholdSetEnvironTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function testExternalIdIsExportedOnlyWhenSet(): void {
+	public function testExternalIdIsAlwaysExportedSoAnEarlierValueCannotLinger(): void {
 		$env = $this->environment($this->threshold(), $this->device());
-		$this->assertArrayNotHasKey('THOLD_EXTERNAL_ID', $env);
+		$this->assertSame('', $env['THOLD_EXTERNAL_ID']);
 
 		$env = $this->environment($this->threshold(['external_id' => 'INC-42']), $this->device());
 		$this->assertSame('INC-42', $env['THOLD_EXTERNAL_ID']);
+	}
+
+	/**
+	 * Without the queue the variables are exported to this process, which runs
+	 * the next command too; a variable only the device commands set must not
+	 * reach it.
+	 *
+	 * @return void
+	 */
+	public function testExportingDirectlyClearsVariablesAnEarlierCommandSet(): void {
+		CactiStubs::$configOptions['thold_notification_queue'] = '';
+		putenv('THOLD_SUBJECT=Device down');
+
+		try {
+			$this->environment($this->threshold(['external_id' => 'INC-42']), $this->device());
+
+			$this->assertFalse(getenv('THOLD_SUBJECT'));
+			$this->assertSame('INC-42', getenv('THOLD_EXTERNAL_ID'));
+		} finally {
+			thold_clear_environ();
+		}
 	}
 
 	/**

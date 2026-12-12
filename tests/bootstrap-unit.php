@@ -602,8 +602,11 @@ if (!function_exists('rrdtool_function_graph')) {
 
 if (!function_exists('get_timespan')) {
 	function get_timespan(&$timespan, $time, $span, $first_weekdayid) {
+		// A calendar period such as This Day ends in the future
+		$ahead = empty($GLOBALS['thold_test_future_span']) ? 0 : 3600;
+
 		$timespan['begin_now'] = $time - 86400;
-		$timespan['end_now']   = $time;
+		$timespan['end_now']   = $time + $ahead;
 	}
 }
 
