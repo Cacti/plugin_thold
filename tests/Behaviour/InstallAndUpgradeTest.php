@@ -743,4 +743,45 @@ describe('Feature: a page load that finds the plugin out of date upgrades it onc
 		'another request holds the lock'        => [0, ['1.6'], ['plugin_config', 'GET_LOCK']],
 		'the upgrade finished meanwhile'        => [1, ['1.6', plugin_thold_version()['version']], ['plugin_config', 'GET_LOCK', 'plugin_config', 'RELEASE_LOCK']],
 	]);
+
+	test('a request that gets the lock while the upgrade is still due runs it and releases the lock', function () {
+		// Given a plugin page, an out of date recorded version and a lock that is granted
+		// The Cacti version is 1.0 so the reinstall stops at once; the manifest is unreadable so the file prune only logs
+		global $config;
+
+		$saved = [$config['base_path'], $config['cacti_version']];
+		$root  = sys_get_temp_dir() . '/thold-upgrade-' . bin2hex(random_bytes(4));
+
+		mkdir($root . '/plugins/thold', 0777, true);
+		file_put_contents($root . '/plugins/thold/manifest.json', '{not json');
+		copy($config['base_path'] . '/plugins/thold/INFO', $root . '/plugins/thold/INFO');
+
+		$config['base_path']     = $root;
+		$config['cacti_version'] = '1.0';
+
+		CactiStubs::willAlwaysReturn('get_current_page', 'thold.php');
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.6');
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+
+		try {
+			// When the upgrade check runs
+			$result = plugin_thold_upgrade();
+		} finally {
+			[$config['base_path'], $config['cacti_version']] = $saved;
+
+			unlink($root . '/plugins/thold/manifest.json');
+			unlink($root . '/plugins/thold/INFO');
+			rmdir($root . '/plugins/thold');
+			rmdir($root . '/plugins');
+			rmdir($root);
+		}
+
+		$asked  = array_map(fn($call) => preg_match('/(GET_LOCK|RELEASE_LOCK|plugin_config)/', $call['sql'], $m) ? $m[1] : '', CactiStubs::callsTo('db_fetch_cell'));
+		$pruned = array_filter(CactiStubs::callsTo('cacti_log'), fn($call) => strpos((string) $call['params'][0], 'manifest.json could not be parsed') !== false);
+
+		// Then the upgrade ran between taking the lock and releasing it
+		expect($result)->toBeTrue()
+			->and($asked)->toBe(['plugin_config', 'GET_LOCK', 'plugin_config', 'RELEASE_LOCK'])
+			->and($pruned)->toHaveCount(1);
+	});
 });
