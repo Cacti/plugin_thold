@@ -214,7 +214,7 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 
 	thold_debug("Alert Time:'$time', Alert Trigger:'$trigger', Alert Failures:'$failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
-	$notify = ($failures == $trigger || $ra) && !$maint_dev;
+	$notify = ($failures == $trigger || $ra || ($failures > $trigger && !$maint_dev && !thold_time_breach_alerted($thold_data))) && !$maint_dev;
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
@@ -279,6 +279,27 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 		thold_fail_count = ?
 		WHERE id = ?',
 		[$thold_data['thold_alert'], $failures, $thold_data['id']]);
+}
+
+/**
+ * thold_time_breach_alerted - whether an alert was sent for the current breach of a Time Based
+ * threshold, that is since the threshold last changed state. Breaches logged during maintenance
+ * count towards the window but send nothing, so a breach that lasts past maintenance can be over
+ * its trigger before its first alert.
+ *
+ * @param array $thold_data The threshold row.
+ *
+ * @return bool
+ */
+function thold_time_breach_alerted(array $thold_data): bool {
+	return (int) db_fetch_cell_prepared('SELECT COUNT(*)
+		FROM plugin_thold_log AS tl
+		INNER JOIN thold_data AS td
+		ON td.id = tl.threshold_id
+		WHERE tl.threshold_id = ?
+		AND tl.status IN (?, ?)
+		AND tl.time >= UNIX_TIMESTAMP(td.lastchanged)',
+		[$thold_data['id'], ST_NOTIFYAL, ST_NOTIFYRA]) > 0;
 }
 
 /**

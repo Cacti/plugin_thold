@@ -118,7 +118,7 @@ final class DaemonQueueTest extends TestCase {
 		$sql  = $this->flat($call['sql']);
 
 		$this->assertStringContainsString('WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)', $sql);
-		$this->assertStringContainsString("AND dtr.data_source_name != '' ORDER BY tdd.id, tdd.time", $sql);
+		$this->assertStringContainsString("AND dtr.data_source_name != '' ORDER BY tdd.time, tdd.id", $sql);
 		$this->assertStringNotContainsString('thread_id', $sql);
 		$this->assertSame([7, 12, 1700000000], $call['params']);
 	}

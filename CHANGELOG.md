@@ -2,6 +2,7 @@
 
 --- 2.0 ---
 
+* issue#1002: Send the restoral for a notified Hi / Low alert that returns to normal by way of the warning band, alert on a Time Based breach whose window is past its trigger without an alert for it (after maintenance, or on a breach that returns while the window is still full), value daemon expressions over a counter from the same poll, check the same enabled thresholds in the daemon as in the poller, and scale CDEF limits only by the CDEF chosen on the threshold
 * feature: Add an Emerald theme stylesheet (css/emerald.css) that matches the Emerald core theme's www.cacti.net palette
 * security: Require POST, and with it Cacti's CSRF token, for threshold, threshold template and notification list saves, template import, applying a threshold template to a graph, the threshold enable, disable and autocreate actions, acknowledgment, threshold template add and remove on device and device template pages, the notification queue's suspend, resume and purge, and every bulk action; a GET now changes nothing and returns to the page
 * security: Check that the user may view a device before adding or removing its threshold template association, and before the threshold wizard's save creates graphs for it; that save also requires the New Graphs realm and accepts only graph templates and data queries associated with the device

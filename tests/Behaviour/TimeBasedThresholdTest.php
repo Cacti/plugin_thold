@@ -61,6 +61,9 @@ function bdd_time(array $overrides = [], $alerts = 0, $warnings = 0, $lastemailt
 
 	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT time FROM plugin_thold_log', $lastemailtime);
 
+	// A logged alert belongs to the current breach
+	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_thold_log AS tl', $lastemailtime === false ? 0 : 1);
+
 	return $scenario;
 }
 
@@ -211,6 +214,17 @@ describe('Feature: a Time Based threshold alerts when the breaches in its window
 		expect($outcome->mailCount())->toBe(0)
 			->and($outcome->persistedFailCounts()['alert'])->toBe(2)
 			->and($outcome->logStatuses())->toBe([ST_TRIGGERA]);
+	});
+});
+
+describe('Feature: a Time Based threshold alerts on a breach that lasted through maintenance', function () {
+	test('the first breach after maintenance alerts when the window already holds the trigger', function () {
+		// Given a breach that was logged through a maintenance window, so the window holds the trigger of two, and no alert was sent
+		$outcome = bdd_time(['lastread' => 95, 'time_fail_trigger' => 2], 2, 0)->poll();
+
+		// When the device leaves maintenance and the breach continues, the alert is sent
+		expect($outcome->logStatuses())->toBe([ST_NOTIFYAL])
+			->and($outcome->mailCount())->toBe(1);
 	});
 });
 

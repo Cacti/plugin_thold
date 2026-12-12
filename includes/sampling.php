@@ -229,6 +229,117 @@ function thold_daemon_persist_sample(array $thold_data, array $item, mixed $curr
 }
 
 /**
+ * Value and store one batch of queued daemon samples.
+ *
+ * An expression reads the stored state of the other thresholds on its data
+ * source, so every sample of one poll is valued before any of them is stored:
+ * storing a counter first would leave its expression no interval to measure.
+ * The batch is read oldest first. When a threshold's next sample comes up, the
+ * samples valued so far are stored first, so expressions valued after that
+ * read the later poll's state; the threshold's own samples are valued against
+ * the state its batch row was read with, as before.
+ *
+ * @param array<int, array<string, mixed>> $tholds The batch from thold_daemon_queue_samples().
+ *
+ * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
+ */
+function thold_daemon_process_samples(array $tholds): array {
+	$rrd_reindexed      = [];
+	$rrd_time_reindexed = [];
+	$pending            = [];
+	$results            = [];
+
+	foreach ($tholds as $thold_data) {
+		if (isset($pending[$thold_data['thold_id']])) {
+			$results = array_merge($results, thold_daemon_store_samples($pending));
+			$pending = [];
+		}
+
+		if (substr($thold_data['rrd_reindexed'], 0, 1) == 'a') {
+			$rrd_reindexed[$thold_data['local_data_id']] = cacti_unserialize($thold_data['rrd_reindexed']);
+		} else {
+			$rrd_reindexed[$thold_data['local_data_id']] = json_decode($thold_data['rrd_reindexed'], true);
+		}
+
+		$rrd_time_reindexed[$thold_data['local_data_id']] = $thold_data['rrd_time_reindexed'];
+
+		$item        = [];
+		$currenttime = 0;
+		$currentval  = thold_get_currentval($thold_data, $rrd_reindexed, $rrd_time_reindexed, $item, $currenttime);
+
+		switch ($thold_data['data_type']) {
+			case 1:
+				if ($thold_data['cdef'] > 0) {
+					$currentval = thold_build_cdef($thold_data['cdef'], $currentval, $thold_data['local_data_id'], $thold_data['data_template_rrd_id']);
+				}
+
+				break;
+			case 2:
+				if ($thold_data['percent_ds'] != '') {
+					$currentval = thold_calculate_percent($thold_data, $currentval, $rrd_reindexed);
+				}
+
+				break;
+			case 3:
+				if ($thold_data['expression'] != '') {
+					$currentval = thold_calculate_expression($thold_data, $currentval, $rrd_reindexed, $rrd_time_reindexed);
+				}
+
+				break;
+			case 4:
+				if ($thold_data['upper_ds'] != '') {
+					$currentval = thold_calculate_lower_upper($thold_data, $currentval, $rrd_reindexed);
+				}
+
+				break;
+		}
+
+		$pending[$thold_data['thold_id']] = [
+			'thold' => $thold_data,
+			'item'  => is_array($item) ? $item : [],
+			'value' => is_numeric($currentval) ? round($currentval, 4) : '',
+			'time'  => $currenttime,
+		];
+	}
+
+	return array_merge($results, thold_daemon_store_samples($pending));
+}
+
+/**
+ * Store the daemon samples valued so far, in the order they were valued.
+ *
+ * @param array<int|string, array{thold: array<string, mixed>, item: array<string, mixed>, value: float|int|string, time: float|int|string|null}> $pending
+ *
+ * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
+ */
+function thold_daemon_store_samples(array $pending): array {
+	$results = [];
+
+	foreach ($pending as $sample) {
+		$results[] = [
+			'thold'  => $sample['thold'],
+			'value'  => $sample['value'],
+			'time'   => $sample['time'],
+			'stored' => (bool) thold_daemon_persist_sample($sample['thold'], $sample['item'], $sample['value'], $sample['time']),
+		];
+	}
+
+	return $results;
+}
+
+/**
+ * The SQL condition for a threshold that is switched on: enabled itself and,
+ * while it follows an enabled template, enabled by that template. The poller
+ * and the threshold daemon check exactly these thresholds.
+ *
+ * @return string A condition on the thold_data alias td.
+ */
+function thold_enabled_sql(): string {
+	return "td.thold_per_enabled = 'on' AND (td.thold_template_id = 0"
+		. " OR (td.thold_template_id > 0 AND (td.template_enabled != 'on' OR (td.template_enabled = 'on' AND td.thold_enabled = 'on'))))";
+}
+
+/**
  * Restrict a daemon queue query to this poller when remote storage is in use.
  *
  * @return array{0:string,1:array<int,int>} The SQL fragment and its parameters.
@@ -317,7 +428,7 @@ function thold_daemon_queue_samples(array $ids, int $cutoff): array {
 		WHERE tdd.id IN (' . thold_daemon_queue_placeholders($ids) . ')
 		AND tdd.time <= FROM_UNIXTIME(?)
 		AND dtr.data_source_name != \'\'' . $poller_sql . '
-		ORDER BY tdd.id, tdd.time',
+		ORDER BY tdd.time, tdd.id',
 		array_merge($ids, [(int) $cutoff], $poller_params));
 
 	return is_array($rows) ? $rows : [];
@@ -346,8 +457,7 @@ function thold_daemon_queue_checks(int|string $thread, array $ids): array {
 		ON td.host_id = h.id
 		WHERE td.id IN (' . thold_daemon_queue_placeholders($ids) . ')
 		AND td.thread_id = ?
-		AND td.thold_enabled = \'on\'
-		AND td.thold_per_enabled = \'on\'
+		AND ' . thold_enabled_sql() . '
 		AND td.tcheck = 1
 		AND h.status = 3
 		ORDER BY td.id',
