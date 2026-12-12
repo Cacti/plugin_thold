@@ -78,6 +78,7 @@
 * issue#979: Decode grouped device mail attachments once, keeping their file name and type, and show the object id in the notification queue's Object ID column
 * issue#979: Guard PHP 8 type errors on empty settings, missing device rows, empty last-check times and short RPN stacks, and fill `|host_*|` tokens from the threshold's own device
 * issue#980: Print a notice when the patch coverage check measured no lines instead of passing silently
+* issue#1006: Keep the filter in the notification queue and threshold template pager links, link Cacti log threshold references without building invalid SQL from an empty id or escaping the name twice, escape the notification list name once in its page titles, and export THOLD_URL as a plain URL
 * issue: Bind the confirmation pages' Cancel buttons from the plugin, so they work on Cacti 1.3, which no longer binds the cactiReturnTo class
 * issue: Refresh the README release and source compatibility, installation guidance and source-checked behavior
 * issue: Shorten the VRULE graph drilldown button title so it reads cleanly as a label in Cacti's graph action menu, using two complete 'Toggle Threshold VRULES On'/'Off' strings (keeping the Threshold reference) so the label stays grammatical across translations

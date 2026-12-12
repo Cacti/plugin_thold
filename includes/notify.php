@@ -851,7 +851,8 @@ function thold_set_environ(?string $text, array &$thold, array &$h, mixed $curre
 	thold_putenv('THOLD_DATE=' . date(CACTI_DATE_TIME_FORMAT));
 	thold_putenv('THOLD_DATE_RFC822=' . date(DATE_RFC822));
 
-	$environment = thold_putenv('THOLD_URL=' . html_escape("$httpurl/graph.php?local_graph_id=$local_graph_id"));
+	// A plain URL for the command, not HTML
+	$environment = thold_putenv('THOLD_URL=' . "$httpurl/graph.php?local_graph_id=$local_graph_id");
 
 	return $environment;
 }

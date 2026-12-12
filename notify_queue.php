@@ -437,7 +437,7 @@ function notify_queue(): void {
 		'id', 'name'
 	);
 
-	$nav = html_nav_bar('notify_queue.php?filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 5, __('Notifications', 'thold'), 'page', 'main');
+	$nav = html_nav_bar('notify_queue.php?filter=' . rawurlencode(get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 5, __('Notifications', 'thold'), 'page', 'main');
 
 	form_start('notify_queue.php', 'chk');
 

@@ -2411,23 +2411,24 @@ function thold_clog_regex_threshold(array $matches): string {
 
 	$result = $matches[0];
 
-	$threshold_ids = explode(',', str_replace(' ', '', $matches[2]));
+	// The pattern allows empty items, as in "TH[1,]"; only the ids are looked up and linked
+	$threshold_ids = array_values(array_map('intval', array_filter(explode(',', str_replace(' ', '', $matches[2] ?? '')), 'ctype_digit')));
 
 	if (cacti_sizeof($threshold_ids)) {
 		$result     = '';
-		$thresholds = db_fetch_assoc('SELECT id, name, name_cache, local_data_id
+		$thresholds = db_fetch_assoc_prepared('SELECT id, name, name_cache, local_data_id
 			FROM thold_data
-			WHERE id IN (' . implode(',',$threshold_ids) . ')');
+			WHERE id IN (' . implode(', ', array_fill(0, count($threshold_ids), '?')) . ')',
+			$threshold_ids);
 
 		$thresholdDescriptions = [];
 
 		if (cacti_sizeof($thresholds)) {
 			foreach ($thresholds as $threshold) {
-				$thresholdDescriptions[$threshold['id']] = html_escape(
-					!empty($threshold['name_cache']) ?
-						$threshold['name_cache'] :
-						thold_substitute_data_source_description($threshold['name'], $threshold['local_data_id'])
-				);
+				// Escaped once, where the link is printed
+				$thresholdDescriptions[$threshold['id']] = !empty($threshold['name_cache']) ?
+					$threshold['name_cache'] :
+					thold_substitute_data_source_description($threshold['name'], $threshold['local_data_id']);
 			}
 		}
 

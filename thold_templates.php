@@ -2369,7 +2369,7 @@ function templates(): void {
 		$sql_order
 		$sql_limit");
 
-	$nav = html_nav_bar('thold_templates.php?filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 10, __('Templates', 'thold'), 'page', 'main');
+	$nav = html_nav_bar('thold_templates.php?filter=' . rawurlencode(get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 10, __('Templates', 'thold'), 'page', 'main');
 
 	form_start('thold_templates.php', 'chk');
 
