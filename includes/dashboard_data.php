@@ -665,7 +665,8 @@ function thold_dash_cache_refresh(bool $force = false): bool {
 
 	$now = time();
 
-	thold_dash_window(['begin' => $now - 86400, 'end' => $now, 'custom' => false, 'preset' => GT_LAST_DAY]);
+	// The Last Day the page shows, so a card reads the same figures from the snapshot as live
+	thold_dash_window(thold_dash_preset_window(GT_LAST_DAY));
 
 	if (!thold_dash_cache_lock(true)) {
 		return false;

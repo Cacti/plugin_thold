@@ -381,9 +381,7 @@ function thold_intropage_update(array $panel, int $user_id): void {
 		} else {
 			thold_dash_user($user_id);
 
-			$now = time();
-
-			thold_dash_window(['begin' => $now - 86400, 'end' => $now, 'custom' => false, 'preset' => GT_LAST_DAY]);
+			thold_dash_window(thold_dash_preset_window(GT_LAST_DAY));
 
 			$sites  = thold_dash_known_sites(thold_dash_site_list($panel['vars']['site'] ?? '-1'));
 			$result = thold_intropage_render(thold_intropage_card_key((string) ($panel['panel_id'] ?? '')), $sites, thold_intropage_lines($panel, $user_id));

@@ -600,6 +600,13 @@ final class DashboardTest extends TestCase {
 		$this->assertTrue(thold_dash_cache_refresh(true));
 		$this->assertStringContainsString('REPLACE INTO plugin_thold_dashboard_cache', CactiStubs::callsTo('db_execute_prepared')[0]['sql']);
 		$this->assertSame(GT_LAST_DAY, thold_dash_window()['preset']);
+
+		// Over the Last Day the page shows: from the last poll, through core's get_timespan()
+		CactiStubs::$configOptions['poller_lastrun_1'] = (string) (time() - 120);
+
+		$this->assertTrue(thold_dash_cache_refresh(true));
+		$this->assertSame(time() - 120, thold_dash_window()['end']);
+		$this->assertSame(time(), (int) CactiStubs::callsTo('db_execute_prepared')[1]['params'][2], 'kept with the time it was built');
 	}
 
 	public function testOpeningTheDashboardIsNotedAtMostHourly(): void {

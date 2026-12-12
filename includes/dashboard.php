@@ -509,30 +509,46 @@ function thold_dash_posted_window(): ?array {
 	}
 
 	if ($preset > 0) {
-		// As core's set_preset_timespan() on a graph page (thold_graph.php is one): from the last poll
-		$anchor = (int) read_config_option('poller_lastrun_1', true);
-		$span   = [];
-
-		// @codeCoverageIgnoreStart
-		if (!function_exists('get_timespan')) {
-			global $config;
-
-			include_once($config['base_path'] . '/lib/time.php');
-		}
-		// @codeCoverageIgnoreEnd
-
-		get_timespan($span, $anchor > 0 ? $anchor : time(), $preset, read_user_setting('first_weekdayid'));
-
-		$begin = (int) $span['begin_now'];
-		$end   = (int) $span['end_now'];
-
-		// As core's finalize_timespan(): a calendar period stops at now unless graphs may show the future
-		if ($end > time() && read_user_setting('allow_graph_dates_in_future') == '') {
-			$end = time();
-		}
+		return thold_dash_preset_window($preset);
 	}
 
-	return ['begin' => min($begin, $end - 60), 'end' => $end, 'custom' => $preset <= 0, 'preset' => $preset];
+	return ['begin' => min($begin, $end - 60), 'end' => $end, 'custom' => true, 'preset' => $preset];
+}
+
+/**
+ * The window of a timespan preset as the dashboard page gets it from core:
+ * worked out by get_timespan() from the last poll (as set_preset_timespan()
+ * does on a graph page, which thold_graph.php is), or now when there is
+ * none, and stopped at now unless graphs may show the future (as
+ * finalize_timespan() does). Last Day is therefore a calendar day, which
+ * spans 23 or 25 hours across a daylight saving change.
+ *
+ * @param int $preset A GT_* timespan preset.
+ *
+ * @return array A thold_dash_window() value.
+ */
+function thold_dash_preset_window(int $preset): array {
+	$anchor = (int) read_config_option('poller_lastrun_1', true);
+	$span   = [];
+
+	// @codeCoverageIgnoreStart
+	if (!function_exists('get_timespan')) {
+		global $config;
+
+		include_once($config['base_path'] . '/lib/time.php');
+	}
+	// @codeCoverageIgnoreEnd
+
+	get_timespan($span, $anchor > 0 ? $anchor : time(), $preset, read_user_setting('first_weekdayid'));
+
+	$begin = (int) $span['begin_now'];
+	$end   = (int) $span['end_now'];
+
+	if ($end > time() && read_user_setting('allow_graph_dates_in_future') == '') {
+		$end = time();
+	}
+
+	return ['begin' => min($begin, $end - 60), 'end' => $end, 'custom' => false, 'preset' => $preset];
 }
 
 /**
