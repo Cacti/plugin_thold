@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-12 14:51-0500\n"
+"POT-Creation-Date: 2026-12-12 15:08-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -773,6 +773,11 @@ msgstr ""
 #: includes/dashboard.php
 #, php-format
 msgid "%s ago"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s noisiest of %s are shown."
 msgstr ""
 
 #: includes/dashboard.php

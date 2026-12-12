@@ -51,6 +51,7 @@ if (thold_state_change_blocked(get_request_var('action'), ['ack_confirm', 'reset
 
 $thold_dashboard_ajax = [
 	'dashboard_card'    => 'thold_dash_card_ajax',
+	'dashboard_cards'   => 'thold_dash_cards_ajax',
 	'dashboard_layout'  => 'thold_dash_layout_save',
 	'dashboard_refresh' => 'thold_dash_refresh_store',
 ];

@@ -868,7 +868,7 @@ function thold_dash_body_breached(array $sites, ?int $lines = null): string {
 	thold_dash_cut($lines === null ? 0 : $data['breached_total'] - cacti_sizeof($rows));
 
 	foreach (array_slice($rows, 0, $shown) as $row) {
-		$since = (int) $row['lastchanged_ts'] > 0 ? $now - (int) $row['lastchanged_ts'] : null;
+		$since = (int) $row['since'] > 0 ? $now - (int) $row['since'] : null;
 
 		$html .= '<tr>' . thold_dash_threshold_td($row)
 			. '<td>' . html_escape($row['hdescription']) . '</td>'
@@ -1043,7 +1043,8 @@ function thold_dash_body_devices(array $sites, ?int $lines = null): string {
  * @return string
  */
 function thold_dash_body_offenders(array $sites, ?int $lines = null): string {
-	$rows = thold_dash_data($sites)['offenders'];
+	$data = thold_dash_data($sites);
+	$rows = $data['offenders'];
 
 	if (!cacti_sizeof($rows)) {
 		return thold_dash_empty(__('No threshold breached in this timespan.', 'thold'));
@@ -1055,6 +1056,9 @@ function thold_dash_body_offenders(array $sites, ?int $lines = null): string {
 		. thold_dash_th(__('Breaches', 'thold'), true) . thold_dash_th(__('Last', 'thold'), true)
 		. '</tr></thead><tbody>';
 
+	// The rows past the kept list count as left out, so a panel's "+N more" includes them
+	thold_dash_cut($lines === null ? 0 : $data['offenders_total'] - cacti_sizeof($rows));
+
 	foreach (array_slice($rows, 0, thold_dash_take(cacti_sizeof($rows), $lines, 1)) as $row) {
 		$html .= '<tr>' . thold_dash_threshold_td($row)
 			. '<td>' . html_escape($row['hdescription']) . '</td>'
@@ -1062,7 +1066,13 @@ function thold_dash_body_offenders(array $sites, ?int $lines = null): string {
 			. thold_dash_num_td(__('%s ago', thold_dash_duration(max(0, $now - $row['last'])), 'thold'), $row['last']) . '</tr>';
 	}
 
-	return $html . '</tbody></table>';
+	$html .= '</tbody></table>';
+
+	if ($lines === null && $data['offenders_total'] > cacti_sizeof($rows)) {
+		$html .= '<p class="tholdDashNote">' . __esc('The %s noisiest of %s are shown.', number_format_i18n(cacti_sizeof($rows), 0), number_format_i18n($data['offenders_total'], 0), 'thold') . '</p>';
+	}
+
+	return $html;
 }
 
 /**
@@ -1094,7 +1104,7 @@ function thold_dash_body_ack(array $sites, ?int $lines = null): string {
 	thold_dash_cut($lines === null ? 0 : $data['ack_total'] - cacti_sizeof($rows));
 
 	foreach (array_slice($rows, 0, $shown) as $row) {
-		$since = (int) $row['lastchanged_ts'] > 0 ? $now - (int) $row['lastchanged_ts'] : null;
+		$since = (int) $row['since'] > 0 ? $now - (int) $row['since'] : null;
 
 		$html .= '<tr>' . thold_dash_threshold_td($row)
 			. '<td>' . html_escape($row['hdescription']) . '</td>'
@@ -1765,6 +1775,35 @@ function thold_dash_card_ajax(): string {
 	thold_dash_live(isset_request_var('live') && get_nfilter_request_var('live') === '1');
 
 	return thold_dash_json(['card' => $key, 'html' => thold_dash_render_card($key, $sites, $expanded)]);
+}
+
+/**
+ * AJAX: render several cards at once, live, for Refresh all, so they share
+ * one dataset (and one snapshot rebuild) instead of one per card. The posted
+ * 'cards' value is a JSON object of card key => expanded; unknown keys are
+ * skipped.
+ *
+ * @return string A JSON document holding the cards' markup keyed by card.
+ */
+function thold_dash_cards_ajax(): string {
+	if (!thold_dash_valid_post()) {
+		return thold_dash_json(['error' => __('Invalid request. Please try again.', 'thold')]);
+	}
+
+	$sites = thold_dash_resolve_site();
+	$list  = json_decode(isset_request_var('cards') ? (string) get_nfilter_request_var('cards') : '', true);
+	$meta  = thold_dash_card_meta();
+	$cards = [];
+
+	thold_dash_live(true);
+
+	foreach (is_array($list) ? $list : [] as $key => $expanded) {
+		if (isset($meta[$key])) {
+			$cards[$key] = thold_dash_render_card((string) $key, $sites, $expanded === true);
+		}
+	}
+
+	return thold_dash_json(['cards' => $cards]);
 }
 
 /**

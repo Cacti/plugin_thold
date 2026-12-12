@@ -465,29 +465,38 @@ function initTholdDashboard() {
 
 		$('#thold_dashboard_refresh_now').off('click.thold').on('click.thold', function() {
 			var icon    = $(this).find('.fa, .fas');
-			var cards   = $(grid).find('.ccCard').get();
-			var pending = cards.length;
+			var cards = $(grid).find('.ccCard').get();
 
-			if (!pending) {
+			if (!cards.length) {
 				return;
 			}
 
 			icon.addClass('fa-spin');
 
+			// One request for every card, so the server works the data out once.
+			// A card a newer request has superseded keeps its own response.
+			var expanded    = {};
+			var generations = {};
+
 			$.each(cards, function(index, card) {
-				var wasExpanded = $(card).hasClass('ccCardExpanded');
+				var id = $(card).data('card');
 
-				fetchCard($(card).data('card'), wasExpanded, true).then(function(html) {
-					if (html && window.CactiCards) {
-						CactiCards.replaceCard(grid, adapter, card, html, wasExpanded);
-					}
-				}).always(function() {
-					pending--;
+				expanded[id]       = $(card).hasClass('ccCardExpanded');
+				generations[id]    = (cardGeneration[id] || 0) + 1;
+				cardGeneration[id] = generations[id];
+			});
 
-					if (pending <= 0) {
-						icon.removeClass('fa-spin');
+			$.post(tholdDashPage, tholdDashPost(grid, {action: 'dashboard_cards', cards: JSON.stringify(expanded)}), null, 'json').done(function(d) {
+				$.each(cards, function(index, card) {
+					var id   = $(card).data('card');
+					var html = d && d.cards ? d.cards[id] : null;
+
+					if (html && cardGeneration[id] === generations[id] && window.CactiCards) {
+						CactiCards.replaceCard(grid, adapter, card, html, expanded[id]);
 					}
 				});
+			}).always(function() {
+				icon.removeClass('fa-spin');
 			});
 		});
 	});

@@ -55,6 +55,9 @@ const THOLD_DASH_OFFENDER_ROWS = 25;
  */
 const THOLD_DASH_SNAPSHOT = 'snapshot';
 
+// Bump when a dataset's shape changes, so an older snapshot is rebuilt rather than read
+const THOLD_DASH_SNAPSHOT_VERSION = 2;
+
 /**
  * Whether the current request reads live data: a card refresh does.
  *
@@ -177,19 +180,55 @@ function thold_dash_totals(array $row): array {
  */
 function thold_dash_empty_data(int $slots, bool $previous): array {
 	return [
-		'states'         => array_fill_keys(array_keys(thold_dash_states()), 0),
-		'types'          => array_fill_keys(array_keys(thold_dash_types()), ['total' => 0, 'breached' => 0]),
-		'templates'      => [],
-		'devices'        => [],
-		'breached'       => [],
-		'breached_total' => 0,
-		'ack'            => [],
-		'ack_total'      => 0,
-		'offenders'      => [],
-		'totals'         => thold_dash_totals([]),
-		'previous'       => $previous ? thold_dash_totals([]) : null,
-		'series'         => array_fill_keys(['alerts', 'warnings', 'restorals', 'breaches'], array_fill(0, $slots, 0)),
+		'states'          => array_fill_keys(array_keys(thold_dash_states()), 0),
+		'types'           => array_fill_keys(array_keys(thold_dash_types()), ['total' => 0, 'breached' => 0]),
+		'templates'       => [],
+		'devices'         => [],
+		'breached'        => [],
+		'breached_total'  => 0,
+		'ack'             => [],
+		'ack_total'       => 0,
+		'offenders'       => [],
+		'offenders_total' => 0,
+		'totals'          => thold_dash_totals([]),
+		'previous'        => $previous ? thold_dash_totals([]) : null,
+		'series'          => array_fill_keys(['alerts', 'warnings', 'restorals', 'breaches'], array_fill(0, $slots, 0)),
 	];
+}
+
+/**
+ * When each threshold awaiting an acknowledgment started to: its first new
+ * alert or warning after its last acknowledgment. A threshold keeps awaiting
+ * one through a restoral, which resets lastchanged, so that cannot be used.
+ *
+ * @param int[] $sites        The Site scope.
+ * @param bool  $unrestricted Ignore graph permissions.
+ *
+ * @return array<int, int> Unix times keyed by threshold id; a threshold whose
+ *                         breach the log no longer holds is left out.
+ */
+function thold_dash_ack_since(array $sites, bool $unrestricted): array {
+	[$where, $params] = thold_dash_where($sites, 'td.acknowledgment = "on" AND tl.type != 99 AND tl.status IN (3, 4) AND tl.time > IFNULL(ak.acked, 0)', [], $unrestricted);
+
+	$rows = db_fetch_assoc_prepared('SELECT tl.threshold_id AS id, MIN(tl.time) AS since
+		FROM plugin_thold_log AS tl
+		INNER JOIN ' . thold_dash_from() . '
+		ON td.id = tl.threshold_id
+		LEFT JOIN (
+			SELECT a.threshold_id, MAX(a.time) AS acked
+			FROM plugin_thold_log AS a
+			INNER JOIN thold_data AS ad
+			ON ad.id = a.threshold_id
+			AND ad.acknowledgment = "on"
+			WHERE a.type = 99
+			GROUP BY a.threshold_id
+		) AS ak
+		ON ak.threshold_id = tl.threshold_id
+		' . $where . '
+		GROUP BY tl.threshold_id',
+		$params);
+
+	return array_map('intval', array_column(is_array($rows) ? $rows : [], 'since', 'id'));
 }
 
 /**
@@ -227,13 +266,17 @@ function thold_dash_build(array $sites, bool $unrestricted = false): array {
 		GROUP BY tl.threshold_id',
 		$params);
 	$events = array_column(is_array($rows) ? $rows : [], null, 'id');
+	$rows   = thold_dash_thresholds($sites, $unrestricted);
 
-	foreach (thold_dash_thresholds($sites, $unrestricted) as $id => $row) {
+	// The log is only searched when some threshold awaits an acknowledgment
+	$acked = in_array('on', array_column($rows, 'acknowledgment'), true) ? thold_dash_ack_since($sites, $unrestricted) : [];
+
+	foreach ($rows as $id => $row) {
 		$site   = (int) $row['bucket'];
 		$breach = thold_dash_is_breach($row['state']);
 		$count  = (int) ($events[$id]['events'] ?? 0);
 		$type   = array_key_exists((int) $row['thold_type'], thold_dash_types()) ? (int) $row['thold_type'] : 0;
-		$entry  = array_intersect_key($row, array_flip(['id', 'name', 'name_cache', 'local_graph_id', 'hdescription', 'lastread', 'lastchanged_ts', 'state']));
+		$entry  = array_intersect_key($row, array_flip(['id', 'name', 'name_cache', 'local_graph_id', 'hdescription', 'lastread', 'state']));
 
 		$bucket($site);
 
@@ -265,18 +308,20 @@ function thold_dash_build(array $sites, bool $unrestricted = false): array {
 		$data[$site]['devices'][$host]['events']   += $count;
 
 		if ($breach) {
-			$data[$site]['breached'][] = $entry;
+			// A Notice has not reached its trigger, so lastchanged still holds the previous transition
+			$data[$site]['breached'][] = $entry + ['since' => $row['state'] === 'notice' ? 0 : (int) $row['lastchanged_ts']];
 			$data[$site]['breached_total']++;
 		}
 
 		// The Thresholds tab's Ack Required list holds only thresholds of devices that are up
 		if ($row['acknowledgment'] === 'on' && $row['state'] !== 'nodevice') {
-			$data[$site]['ack'][] = $entry;
+			$data[$site]['ack'][] = $entry + ['since' => $acked[$id] ?? 0];
 			$data[$site]['ack_total']++;
 		}
 
 		if ($count > 0) {
 			$data[$site]['offenders'][] = $entry + ['events' => $count, 'last' => (int) $events[$id]['last']];
+			$data[$site]['offenders_total']++;
 		}
 	}
 
@@ -336,11 +381,12 @@ function thold_dash_sort_lists(array $data): array {
 	$rank = ['alert' => 0, 'baseline' => 1, 'warning' => 2, 'notice' => 3];
 
 	usort($data['breached'], function ($a, $b) use ($rank) {
-		return [$rank[$a['state']] ?? 4, (int) $a['lastchanged_ts'], (int) $a['id']] <=> [$rank[$b['state']] ?? 4, (int) $b['lastchanged_ts'], (int) $b['id']];
+		return [$rank[$a['state']] ?? 4, (int) $a['since'], (int) $a['id']] <=> [$rank[$b['state']] ?? 4, (int) $b['since'], (int) $b['id']];
 	});
 
 	usort($data['ack'], function ($a, $b) {
-		return [(int) $a['lastchanged_ts'], (int) $a['id']] <=> [(int) $b['lastchanged_ts'], (int) $b['id']];
+		// An unknown start (0) is older than the log goes back, so it sorts first
+		return [(int) $a['since'], (int) $a['id']] <=> [(int) $b['since'], (int) $b['id']];
 	});
 
 	usort($data['offenders'], function ($a, $b) {
@@ -398,8 +444,9 @@ function thold_dash_merge(array $buckets, array $sites, int $slots, bool $previo
 			$scope[$list] = array_merge($scope[$list], $data[$list]);
 		}
 
-		$scope['breached_total'] += (int) $data['breached_total'];
-		$scope['ack_total']      += (int) $data['ack_total'];
+		$scope['breached_total']  += (int) $data['breached_total'];
+		$scope['ack_total']       += (int) $data['ack_total'];
+		$scope['offenders_total'] += (int) $data['offenders_total'];
 
 		foreach ($data['totals'] as $column => $count) {
 			$scope['totals'][$column] += (int) $count;
@@ -553,9 +600,13 @@ function thold_dash_cache_get(): ?array {
 		return null;
 	}
 
-	$buckets = json_decode((string) $row['data'], true);
+	$snapshot = json_decode((string) $row['data'], true);
 
-	return is_array($buckets) ? ['taken' => (int) $row['last_update'], 'buckets' => $buckets] : null;
+	if (!is_array($snapshot) || ($snapshot['version'] ?? 0) !== THOLD_DASH_SNAPSHOT_VERSION || !is_array($snapshot['buckets'] ?? null)) {
+		return null;
+	}
+
+	return ['taken' => (int) $row['last_update'], 'buckets' => $snapshot['buckets']];
 }
 
 /**
@@ -574,12 +625,12 @@ function thold_dash_cache_set(array $buckets, int $taken): bool {
 	return (bool) db_execute_prepared('REPLACE INTO plugin_thold_dashboard_cache
 		(name, data, last_update)
 		VALUES (?, ?, ?)',
-		[THOLD_DASH_SNAPSHOT, (string) json_encode($buckets), $taken]);
+		[THOLD_DASH_SNAPSHOT, (string) json_encode(['version' => THOLD_DASH_SNAPSHOT_VERSION, 'buckets' => $buckets]), $taken]);
 }
 
 /**
  * Take or release the lock that lets one request rebuild the snapshot while
- * concurrent requests, such as the cards of a Refresh all, read live.
+ * concurrent ones, such as two viewers refreshing at once, read live.
  *
  * @param bool $take Take the lock (true) or release it (false).
  *

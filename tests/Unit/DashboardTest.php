@@ -426,7 +426,7 @@ final class DashboardTest extends TestCase {
 		$site0['totals']['alerts']     = 1;
 		$site0['series']['breaches'][] = 1;
 
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_dashboard_cache', ['data' => json_encode([4 => $site4, 0 => $site0]), 'last_update' => time() - $age]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_dashboard_cache', ['data' => json_encode(['version' => THOLD_DASH_SNAPSHOT_VERSION, 'buckets' => [4 => $site4, 0 => $site0]]), 'last_update' => time() - $age]);
 	}
 
 	public function testTheSnapshotAnswersOnlyWhatALiveReadWouldGive(): void {
@@ -501,7 +501,7 @@ final class DashboardTest extends TestCase {
 		$this->assertCount(1, $store);
 		$this->assertStringContainsString('REPLACE INTO plugin_thold_dashboard_cache', $store[0]['sql']);
 		$this->assertSame('snapshot', $store[0]['params'][0]);
-		$this->assertSame([0, 4], array_keys(json_decode($store[0]['params'][1], true)));
+		$this->assertSame([0, 4], array_keys(json_decode($store[0]['params'][1], true)['buckets']));
 
 		// The snapshot ignores graph permissions and the Site scope
 		$threshold_sql = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql'];
@@ -902,7 +902,8 @@ final class DashboardTest extends TestCase {
 
 		$this->assertLessThan(strpos($html, 'switch'), strpos($html, 'router - cpu'));
 		$this->assertStringContainsString('1d 1h', $html);
-		$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="">n/a</td>', $html);
+		// A Notice has not reached its trigger, so how long it has breached is not known
+		$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="">n/a</td><td class="tholdDashNum" data-sort-value="">N/A</td>', $html);
 		$this->assertStringContainsString('href="/cacti/graph.php?action=view&amp;local_graph_id=10&amp;rra_id=all"', $html);
 		$this->assertSame(4, substr_count($html, '<tr><td class="tholdDashName"'));
 
@@ -1026,12 +1027,39 @@ final class DashboardTest extends TestCase {
 		$this->assertStringNotContainsString('Threshold 99', $html);
 	}
 
+	public function testOffendersCardCountsTheThresholdsPastItsList(): void {
+		$rows   = [];
+		$events = [];
+
+		foreach (range(1, 30) as $id) {
+			$rows[]   = self::row(['id' => $id]);
+			$events[] = ['id' => $id, 'events' => $id, 'last' => time()];
+		}
+
+		$this->seed($rows);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'COUNT(*) AS events', $events);
+
+		$this->assertStringContainsString('The 25 noisiest of 30 are shown.', thold_dash_body_offenders([]));
+
+		$shown = substr_count(thold_dash_body_offenders([], 5), '<tr><td class="tholdDashName"');
+
+		$this->assertSame(30, $shown + thold_dash_cut());
+
+		// Nothing awaits an acknowledgment, so the log is not searched for when it started to
+		$this->assertSame([], array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'AS since') !== false));
+	}
+
 	public function testAckCardListsOldestFirst(): void {
 		$this->seed(self::fleet());
+
+		// Threshold 5 restored after it alerted: its wait runs from the alert, not the restoral
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'AS since', [['id' => 3, 'since' => time() - 600], ['id' => 5, 'since' => time() - 7200]]);
 
 		$html = thold_dash_body_ack([]);
 
 		$this->assertLessThan(strpos($html, 'router - cpu'), strpos($html, 'raw name'));
+		$this->assertStringContainsString('data-sort-value="7200">2h</td>', $html);
+		$this->assertStringContainsString('tl.time > IFNULL(ak.acked, 0)', implode(' ', array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql')));
 		$this->assertStringContainsString('Ack Required', $html);
 		$this->assertStringContainsString('state=4&amp;site_id=-1&amp;', $html);
 		$this->assertStringContainsString('List all 2 in the Thresholds tab', $html);
@@ -1322,6 +1350,29 @@ final class DashboardTest extends TestCase {
 		CactiStubs::$requestVars['layout'] = json_encode(['order' => ['ack']]);
 
 		$this->assertSame('{"ok":true}', thold_dash_layout_save());
+	}
+
+	public function testRefreshAllRendersTheCardsLiveFromOneDataset(): void {
+		$this->assertStringContainsString('Invalid request', thold_dash_cards_ajax());
+
+		$this->seed(self::fleet());
+		$_SERVER['REQUEST_METHOD']        = 'POST';
+		$GLOBALS['thold_test_csrf_ok']    = true;
+		CactiStubs::$requestVars['cards'] = json_encode(['ack' => true, 'nope' => false, 'breached' => false]);
+
+		$response = json_decode(thold_dash_cards_ajax(), true);
+
+		$this->assertSame(['ack', 'breached'], array_keys($response['cards']));
+		$this->assertStringContainsString('ccCardExpanded', $response['cards']['ack']);
+		$this->assertStringNotContainsString('ccCardExpanded', $response['cards']['breached']);
+		$this->assertTrue(thold_dash_live());
+		$this->assertCount(1, array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false));
+
+		CactiStubs::$requestVars['cards'] = 'not json';
+
+		$this->assertSame('{"cards":[]}', thold_dash_cards_ajax());
+
+		thold_dash_live(false);
 	}
 
 	public function testDashboardIsTheFirstThresholdTab(): void {
