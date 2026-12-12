@@ -1378,6 +1378,19 @@ final class DashboardTest extends TestCase {
 		$this->assertGreaterThanOrEqual(time() - 5, $window['end']);
 		$this->assertFalse($window['custom']);
 
+		// A calendar period ending in the future stops at now unless graphs may show the future
+		$GLOBALS['thold_test_future_span'] = true;
+
+		$this->assertLessThanOrEqual(time(), thold_dash_posted_window()['end']);
+
+		// first_weekdayid, then allow_graph_dates_in_future
+		CactiStubs::willReturn('read_user_setting', '1');
+		CactiStubs::willReturn('read_user_setting', 'on');
+
+		$this->assertGreaterThan(time() + 3000, thold_dash_posted_window()['end']);
+
+		unset($GLOBALS['thold_test_future_span']);
+
 		CactiStubs::$requestVars['span_end'] = '1000';
 
 		$this->assertNull(thold_dash_posted_window());

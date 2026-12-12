@@ -522,6 +522,11 @@ function thold_dash_posted_window(): ?array {
 
 		$begin = (int) $span['begin_now'];
 		$end   = (int) $span['end_now'];
+
+		// As core's finalize_timespan(): a calendar period stops at now unless graphs may show the future
+		if ($end > time() && read_user_setting('allow_graph_dates_in_future') == '') {
+			$end = time();
+		}
 	}
 
 	return ['begin' => min($begin, $end - 60), 'end' => $end, 'custom' => $preset <= 0, 'preset' => $preset];
