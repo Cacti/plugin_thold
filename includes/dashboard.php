@@ -399,10 +399,8 @@ function thold_dash_list_url(array $sites, int $filter, int $host_id = -1): stri
  * @return string
  */
 function thold_dash_state_url(array $sites, string $state): string {
-	global $config;
-
 	if ($state === 'nodevice') {
-		return $config['url_path'] . 'plugins/thold/thold_graph.php?action=hoststat';
+		return thold_dash_hoststat_url($sites, -4);
 	}
 
 	return thold_dash_list_url($sites, thold_dash_states()[$state]['filter']);
@@ -1327,78 +1325,122 @@ function thold_dash_list_link(array $sites, int $filter, ?int $lines, int $count
 }
 
 /**
- * The status counts of the devices that hold thresholds in a Site scope.
+ * The Device Status tab URL listing one of its status filters in a Site
+ * scope, with its other remembered filters cleared. That tab filters one Site
+ * at a time, so a scope of several Sites lists all Sites.
  *
- * @param int[] $sites The Site scope.
+ * @param int[] $sites  The Site scope.
+ * @param int   $status The tab's host_status filter (3 Up, 1 Down, -2 Disabled, -4 Not Up or Disabled, ...).
  *
- * @return array{up: int, down: int, recovering: int, unknown: int, disabled: int}
+ * @return string
  */
-function thold_dash_device_counts(array $sites): array {
-	$hosts = [];
+function thold_dash_hoststat_url(array $sites, int $status): string {
+	global $config;
 
-	foreach (thold_dash_thresholds($sites) as $row) {
-		if ((int) $row['host_id'] > 0) {
-			$hosts[(int) $row['host_id']] = $row;
-		}
-	}
+	$site = cacti_sizeof($sites) === 1 ? $sites[0] : -1;
 
-	$counts = ['up' => 0, 'down' => 0, 'recovering' => 0, 'unknown' => 0, 'disabled' => 0];
-
-	foreach ($hosts as $host) {
-		if ($host['hdisabled'] === 'on') {
-			$counts['disabled']++;
-		} else {
-			switch ((int) $host['hstatus']) {
-				case 1:
-					$counts['down']++;
-
-					break;
-				case 2:
-					$counts['recovering']++;
-
-					break;
-				case 3:
-					$counts['up']++;
-
-					break;
-				default:
-					$counts['unknown']++;
-			}
-		}
-	}
-
-	return $counts;
+	return $config['url_path'] . 'plugins/thold/thold_graph.php?action=hoststat&host_status=' . $status . '&site_id=' . $site
+		. '&host_template_id=-1&rfilter=&page=1';
 }
 
 /**
- * Device Status: the availability of the devices that hold thresholds.
+ * The status counts of the devices the Device Status tab lists for the
+ * dashboard user in a Site scope, classified as that tab classifies them: a
+ * device whose Thold failure count override is reached counts as Down unless
+ * it is recovering. Every count matches one of that tab's status filters, so
+ * Disabled and Not Monitored may overlap.
+ *
+ * @param int[] $sites The Site scope; Site 0 is the tab's "devices without a Site".
+ *
+ * @return array{up: int, down: int, recovering: int, unknown: int, error: int, disabled: int, notmon: int}
+ */
+function thold_dash_device_counts(array $sites): array {
+	static $cache = [];
+
+	$key = thold_dash_user() . '|' . implode(',', $sites);
+
+	if (!isset($cache[$key])) {
+		$where = [];
+
+		foreach ($sites as $site) {
+			$where[] = 'h.site_id = ' . (int) $site;
+		}
+
+		$total   = 0;
+		$devices = thold_get_allowed_devices(cacti_sizeof($where) ? '(' . implode(' OR ', $where) . ')' : '', 'description', '', $total, thold_dash_user());
+		$counts  = ['up' => 0, 'down' => 0, 'recovering' => 0, 'unknown' => 0, 'error' => 0, 'disabled' => 0, 'notmon' => 0];
+
+		foreach ($devices as $device) {
+			$status = (int) $device['status'];
+
+			if ((int) $device['availability_method'] === 0) {
+				$counts['notmon']++;
+			}
+
+			if ($device['disabled'] === 'on') {
+				$counts['disabled']++;
+			} elseif ((int) $device['availability_method'] !== 0) {
+				if ((int) $device['thold_failure_count'] > 0 && $status !== 2 && (int) $device['status_event_count'] >= (int) $device['thold_failure_count']) {
+					$counts['down']++;
+				} else {
+					$counts[[1 => 'down', 2 => 'recovering', 3 => 'up', 4 => 'error'][$status] ?? 'unknown']++;
+				}
+			}
+		}
+
+		$cache[$key] = $counts;
+	}
+
+	return $cache[$key];
+}
+
+/**
+ * Device Status: the devices of the Device Status tab per status, each tile
+ * opening that tab filtered to it.
  *
  * @param int[] $sites The Site scope.
  *
  * @return string
  */
 function thold_dash_body_device_status(array $sites): string {
-	global $config;
-
 	$counts = thold_dash_device_counts($sites);
 
 	if (array_sum($counts) === 0) {
-		return thold_dash_empty(__('No devices hold thresholds in this scope.', 'thold'));
+		return thold_dash_empty(__('No devices in this scope.', 'thold'));
 	}
 
-	$url = $config['url_path'] . 'plugins/thold/thold_graph.php?action=hoststat';
+	$tiles = [
+		['up', 3, __('Up', 'thold'), 'up'],
+		['down', 1, __('Down', 'thold'), 'down'],
+		['recovering', 2, __('Recovering', 'thold'), 'warn'],
+		['unknown', 0, __('Unknown', 'thold'), ''],
+		['error', 4, __('Error', 'thold'), 'down'],
+		['disabled', -2, __('Disabled', 'thold'), ''],
+		['notmon', -5, __('Not Monitored', 'thold'), ''],
+	];
+	$html = [];
 
-	return thold_dash_tiles([
-		['value' => number_format_i18n($counts['up'], 0), 'label' => __('Up', 'thold'), 'severity' => $counts['up'] > 0 ? 'up' : '', 'href' => $url],
-		['value' => number_format_i18n($counts['down'], 0), 'label' => __('Down', 'thold'), 'severity' => $counts['down'] > 0 ? 'down' : '', 'href' => $url],
-		['value' => number_format_i18n($counts['recovering'], 0), 'label' => __('Recovering', 'thold'), 'severity' => $counts['recovering'] > 0 ? 'warn' : '', 'href' => $url],
-		['value' => number_format_i18n($counts['unknown'] + $counts['disabled'], 0), 'label' => __('Unknown or Disabled', 'thold'), 'href' => $url],
-	]) . thold_dash_stack([
+	foreach ($tiles as [$key, $filter, $label, $severity]) {
+		// Error and Not Monitored appear only when they hold devices.
+		if ($counts[$key] === 0 && in_array($key, ['error', 'notmon'], true)) {
+			continue;
+		}
+
+		$html[] = [
+			'value'    => number_format_i18n($counts[$key], 0),
+			'label'    => $label,
+			'severity' => $counts[$key] > 0 ? $severity : '',
+			'href'     => thold_dash_hoststat_url($sites, $filter),
+			'title'    => __('List these devices', 'thold'),
+		];
+	}
+
+	return thold_dash_tiles($html) . thold_dash_stack([
 		['count' => $counts['up'], 'severity' => 'up', 'label' => __('Up', 'thold')],
 		['count' => $counts['recovering'], 'severity' => 'warn', 'label' => __('Recovering', 'thold')],
-		['count' => $counts['down'], 'severity' => 'down', 'label' => __('Down', 'thold')],
-		['count' => $counts['unknown'] + $counts['disabled'], 'severity' => 'none', 'label' => __('Unknown or Disabled', 'thold')],
-	]);
+		['count' => $counts['down'] + $counts['error'], 'severity' => 'down', 'label' => __('Down or Error', 'thold')],
+		['count' => $counts['unknown'], 'severity' => 'none', 'label' => __('Unknown', 'thold')],
+	]) . (cacti_sizeof($sites) > 1 ? '<p class="tholdDashNote">' . __esc('the Device Status tab filters a single Site, so the tiles list all Sites', 'thold') . '</p>' : '');
 }
 
 /**
@@ -1707,7 +1749,7 @@ function thold_dash_card_hint(string $key): string {
 		case 'ack':
 			return thold_dash_live_hint(__('Thresholds requiring an acknowledgment', 'thold'));
 		case 'device_status':
-			return thold_dash_live_hint(__('Devices holding thresholds', 'thold'));
+			return thold_dash_live_hint(__('Devices per Device Status tab status', 'thold'));
 		case 'run_stats':
 			return thold_dash_live_hint(__('Latest threshold check, all Sites', 'thold'));
 		case 'notify':

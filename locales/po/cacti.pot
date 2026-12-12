@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-12 12:42-0500\n"
+"POT-Creation-Date: 2026-12-12 13:18-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,7 +91,7 @@ msgstr ""
 msgid "Down"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Error"
 msgstr ""
 
@@ -103,7 +103,7 @@ msgstr ""
 msgid "Up"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Unknown"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Not Monitored"
 msgstr ""
 
@@ -793,11 +793,19 @@ msgid "List all %s in the Thresholds tab"
 msgstr ""
 
 #: includes/dashboard.php
-msgid "No devices hold thresholds in this scope."
+msgid "No devices in this scope."
 msgstr ""
 
 #: includes/dashboard.php
-msgid "Unknown or Disabled"
+msgid "List these devices"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Down or Error"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "the Device Status tab filters a single Site, so the tiles list all Sites"
 msgstr ""
 
 #: includes/dashboard.php
@@ -918,7 +926,7 @@ msgid "Thresholds requiring an acknowledgment"
 msgstr ""
 
 #: includes/dashboard.php
-msgid "Devices holding thresholds"
+msgid "Devices per Device Status tab status"
 msgstr ""
 
 #: includes/dashboard.php

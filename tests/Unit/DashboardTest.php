@@ -54,6 +54,12 @@ if (!function_exists('get_allowed_devices')) {
 	}
 }
 
+if (!function_exists('get_simple_device_perms')) {
+	function get_simple_device_perms($user_id) {
+		return CactiStubs::nextReturn('get_simple_device_perms', true);
+	}
+}
+
 if (!function_exists('set_page_refresh')) {
 	function set_page_refresh($refresh) {
 		$GLOBALS['thold_test_page_refresh'] = $refresh;
@@ -564,7 +570,7 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('10 thresholds, 6 monitored</p>', $html);
 		$this->assertStringContainsString('<a class="ccTile ccTile--down tholdDashTileLink" href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;state=101&amp;site_id=-1&amp;host_id=-1&amp;thold_template_id=-1&amp;data_template_id=-1&amp;rfilter=&amp;page=1" title="List these thresholds"><span class="ccTileValue">1</span><span class="ccTileLabel">Alert</span>', $html);
 		$this->assertStringContainsString('state=108', $html);
-		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=hoststat" title="Thresholds on devices that are not up', $html);
+		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=hoststat&amp;host_status=-4&amp;site_id=-1&amp;host_template_id=-1&amp;rfilter=&amp;page=1" title="Thresholds on devices that are not up', $html);
 		$this->assertSame('down', thold_dash_card_state('health', []));
 	}
 
@@ -737,19 +743,56 @@ final class DashboardTest extends TestCase {
 		$this->assertSame('warn', thold_dash_card_state('ack', []));
 	}
 
-	public function testDeviceStatusCard(): void {
-		$this->seed(self::fleet());
+	/**
+	 * A device as the Device Status tab lists it.
+	 *
+	 * @param array $overrides Columns to change.
+	 *
+	 * @return array
+	 */
+	private static function device(array $overrides): array {
+		return $overrides + ['status' => 3, 'disabled' => '', 'availability_method' => 2, 'thold_failure_count' => 0, 'status_event_count' => 0];
+	}
 
-		$this->assertSame(['up' => 3, 'down' => 1, 'recovering' => 1, 'unknown' => 1, 'disabled' => 1], thold_dash_device_counts([]));
-		$this->assertStringContainsString('Unknown or Disabled (2)', thold_dash_body_device_status([]));
+	public function testDeviceStatusCardClassifiesDevicesAsTheDeviceStatusTabDoes(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM host AS h1', [
+			self::device([]),
+			self::device(['status' => 3, 'thold_failure_count' => 2, 'status_event_count' => 2]),
+			self::device(['status' => 2, 'thold_failure_count' => 2, 'status_event_count' => 5]),
+			self::device(['status' => 1]),
+			self::device(['status' => 0]),
+			self::device(['status' => 4]),
+			self::device(['disabled' => 'on', 'availability_method' => 0]),
+			self::device(['availability_method' => 0, 'status' => 1]),
+		]);
+
+		// The override reached on an up device makes it Down; a recovering device stays Recovering
+		$this->assertSame(['up' => 1, 'down' => 2, 'recovering' => 1, 'unknown' => 1, 'error' => 1, 'disabled' => 1, 'notmon' => 2], thold_dash_device_counts([]));
+
+		$html = thold_dash_body_device_status([]);
+
+		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=hoststat&amp;host_status=3&amp;site_id=-1&amp;host_template_id=-1&amp;rfilter=&amp;page=1"', $html);
+		$this->assertStringContainsString('host_status=-5&amp;', $html);
+		$this->assertStringContainsString('<span class="ccTileValue">1</span><span class="ccTileLabel">Error</span>', $html);
 		$this->assertSame('down', thold_dash_card_state('device_status', []));
+	}
 
-		$this->seed([self::row(['hstatus' => 2]), self::row(['id' => 2, 'host_id' => 0])]);
-		thold_dash_user(++self::$user);
+	public function testDeviceStatusCardFollowsTheSiteScope(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM host AS h1', [self::device(['status' => 2])]);
 
-		$this->assertSame('warn', thold_dash_card_state('device_status', []));
+		$this->assertSame('warn', thold_dash_card_state('device_status', [4]));
+		$this->assertStringContainsString('h.site_id = 4', CactiStubs::callsTo('db_fetch_assoc')[0]['sql']);
 
-		$this->seed([self::row()]);
+		$html = thold_dash_body_device_status([0, 4]);
+
+		$this->assertStringNotContainsString('>Error<', $html);
+		$this->assertStringContainsString('(h.site_id = 0 OR h.site_id = 4)', CactiStubs::callsTo('db_fetch_assoc')[1]['sql']);
+		$this->assertStringContainsString('so the tiles list all Sites', $html);
+		$this->assertStringContainsString('host_status=2&amp;site_id=4&amp;', thold_dash_body_device_status([4]));
+		$this->assertSame('/cacti/plugins/thold/thold_graph.php?action=hoststat&host_status=2&site_id=0&host_template_id=-1&rfilter=&page=1', thold_dash_hoststat_url([0], 2));
+
+		CactiStubs::reset();
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM host AS h1', [self::device([])]);
 		thold_dash_user(++self::$user);
 
 		$this->assertSame('up', thold_dash_card_state('device_status', []));
