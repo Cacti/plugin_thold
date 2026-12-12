@@ -31,6 +31,7 @@
  * registered as Intropage panels (includes/intropage.php).
  */
 
+include_once(__DIR__ . '/functions.php');
 include_once(__DIR__ . '/dashboard_common.php');
 
 /**
