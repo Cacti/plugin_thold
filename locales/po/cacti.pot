@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-12 13:51-0500\n"
+"POT-Creation-Date: 2026-12-12 14:45-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -667,7 +667,7 @@ msgid "new alerts and warnings"
 msgstr ""
 
 #: includes/dashboard.php
-msgid "Alerts and warnings per interval"
+msgid "New alerts and warnings per interval"
 msgstr ""
 
 #: includes/dashboard.php
@@ -719,12 +719,8 @@ msgid "State"
 msgstr ""
 
 #: includes/dashboard.php
-msgid "No Template"
-msgstr ""
-
-#: includes/dashboard.php
 #, php-format
-msgid "Template %d"
+msgid "The %s longest breached of %s are shown."
 msgstr ""
 
 #: includes/dashboard.php notify_lists.php thold.php thold_graph.php
@@ -941,6 +937,11 @@ msgstr ""
 msgid "Latest threshold log entries"
 msgstr ""
 
+#: includes/dashboard.php
+#, php-format
+msgid "as of %s"
+msgstr ""
+
 #: includes/dashboard.php includes/dashboard_common.php
 msgid "All Sites"
 msgstr ""
@@ -1077,6 +1078,15 @@ msgstr ""
 
 #: includes/dashboard_common.php
 msgid "Refresh all cards"
+msgstr ""
+
+#: includes/dashboard_data.php
+msgid "No Template"
+msgstr ""
+
+#: includes/dashboard_data.php
+#, php-format
+msgid "Template %d"
 msgstr ""
 
 #: includes/database.php

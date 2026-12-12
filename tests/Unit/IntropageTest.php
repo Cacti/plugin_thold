@@ -257,7 +257,7 @@ final class IntropageTest extends TestCase {
 		$rows = [];
 
 		for ($i = 1; $i <= 400; $i++) {
-			$rows[] = DashboardTest::row(['id' => $i, 'severity' => 1, 'name_cache' => str_repeat('n', 100) . $i]);
+			$rows[] = DashboardTest::row(['id' => $i, 'severity' => 1, 'name_cache' => str_repeat('n', 300) . $i]);
 		}
 
 		thold_dash_user(4002);
@@ -274,8 +274,8 @@ final class IntropageTest extends TestCase {
 	public function testUpdateRendersForTheUserAndSiteThenSaves(): void {
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_realms', 5);
 		CactiStubs::willAlwaysReturn('is_realm_allowed', true);
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4]]);
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'td.acknowledgment, td.lastread', [DashboardTest::row(['acknowledgment' => 'on'])]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites WHERE id IN', [['id' => 4]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'td.acknowledgment, td.lastread', [DashboardTest::row(['acknowledgment' => 'on', 'site_id' => 4, 'bucket' => 4])]);
 
 		thold_intropage_update(['panel_id' => 'thold_dash_ack', 'id' => 3, 'vars' => ['site' => [4, 9]]], 4003);
 

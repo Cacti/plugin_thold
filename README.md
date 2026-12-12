@@ -283,6 +283,23 @@ and refresh interval are saved per user.  The Card API stylesheets and script
 (`css/cards.css`, `css/card-widgets.css`, `js/cards.js`) are copies of Cacti
 core's and load only on Cacti releases that do not ship them.
 
+### Caching
+
+The threshold cards are worked out from `thold_data` and the Threshold Log,
+which takes a while on a large install.  At the end of each thold run, the main
+data collector builds a snapshot of them for every Site over the last day and
+keeps it as JSON in `plugin_thold_dashboard_cache`.  It does not do this while
+nobody has opened the dashboard for a day.
+
+The dashboard reads the snapshot only when it is exactly what a live read would
+show: the timespan is Last Day, and the viewer sees every graph (no
+authentication, or graph permissions without exceptions).  The card hints then
+say when it was taken ("as of 14:05").  A card's refresh button and Refresh all
+read live, and a refresh by such a viewer also rebuilds the snapshot.  Users
+with restricted graph permissions, other timespans and the Intropage panels are
+always read live.  Device Status, Run Statistics, Notification Queue and Recent
+Events are always read live.
+
 ### Intropage panels
 
 When the Intropage plugin is installed, every card is also registered as an

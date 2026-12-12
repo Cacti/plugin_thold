@@ -327,14 +327,16 @@ function initTholdDashboard() {
 		// Every card request goes through fetchCard(), which tags it with the
 		// card's next generation; a response a newer request for the same card
 		// has superseded resolves to null and leaves the live card as it is.
+		// A refresh reads live data; adding a card back reads the thold run's
+		// snapshot like the page does.
 		var cardGeneration = {};
 
-		function fetchCard(id, expanded) {
+		function fetchCard(id, expanded, live) {
 			var generation = (cardGeneration[id] || 0) + 1;
 
 			cardGeneration[id] = generation;
 
-			return $.post(tholdDashPage, tholdDashPost(grid, {action: 'dashboard_card', card: id, expanded: expanded ? '1' : '0'}), null, 'json').then(function(d) {
+			return $.post(tholdDashPage, tholdDashPost(grid, {action: 'dashboard_card', card: id, expanded: expanded ? '1' : '0', live: live ? '1' : '0'}), null, 'json').then(function(d) {
 				if (cardGeneration[id] !== generation) {
 					return null;
 				}
@@ -373,11 +375,11 @@ function initTholdDashboard() {
 			},
 
 			fetchCard: function(id, state) {
-				return fetchCard(id, state && state.expanded);
+				return fetchCard(id, state && state.expanded, true);
 			},
 
 			onAddCard: function(id) {
-				return fetchCard(id, false);
+				return fetchCard(id, false, false);
 			},
 
 			onLayoutChange: function(state) {
@@ -475,7 +477,7 @@ function initTholdDashboard() {
 			$.each(cards, function(index, card) {
 				var wasExpanded = $(card).hasClass('ccCardExpanded');
 
-				fetchCard($(card).data('card'), wasExpanded).then(function(html) {
+				fetchCard($(card).data('card'), wasExpanded, true).then(function(html) {
 					if (html && window.CactiCards) {
 						CactiCards.replaceCard(grid, adapter, card, html, wasExpanded);
 					}

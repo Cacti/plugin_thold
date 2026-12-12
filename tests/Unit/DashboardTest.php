@@ -30,6 +30,16 @@ if (!function_exists('is_realm_allowed')) {
 
 if (!function_exists('db_table_exists')) {
 	function db_table_exists(...$args) {
+		return CactiStubs::nextReturn('db_table_exists', true);
+	}
+}
+
+// Records as tests/Behaviour/InstallAndUpgradeTest.php does, whichever is defined first
+if (!function_exists('api_plugin_db_table_create')) {
+	function api_plugin_db_table_create($plugin, $table, $data) {
+		$GLOBALS['bdd_install_schema'][] = ['api_plugin_db_table_create', $plugin, $table, $data];
+		$GLOBALS['schema_calls'][]       = ['api_plugin_db_table_create', defined('IN_PLUGIN_INSTALL')];
+
 		return true;
 	}
 }
@@ -175,6 +185,7 @@ final class DashboardTest extends TestCase {
 			'site_id'                    => 0,
 			'severity'                   => 5,
 			'recovered'                  => 0,
+			'bucket'                     => 0,
 		];
 	}
 
@@ -191,7 +202,7 @@ final class DashboardTest extends TestCase {
 			self::row(['id' => 4, 'severity' => 2, 'thold_type' => 1, 'thold_template_id' => 9]),
 			self::row(['id' => 5, 'severity' => 6, 'acknowledgment' => 'on', 'name_cache' => '', 'host_id' => 3, 'lastchanged_ts' => 0]),
 			self::row(['id' => 6, 'severity' => 7, 'host_id' => 4, 'hdisabled' => 'on']),
-			self::row(['id' => 7, 'thold_type' => 2, 'local_graph_id' => 0, 'host_id' => 5, 'hstatus' => 0, 'site_id' => 4]),
+			self::row(['id' => 7, 'thold_type' => 2, 'local_graph_id' => 0, 'host_id' => 5, 'hstatus' => 0, 'site_id' => 4, 'bucket' => 4]),
 			self::row(['id' => 8, 'recovered' => 1]),
 			self::row(['id' => 9, 'host_id' => 7, 'hstatus' => 2, 'acknowledgment' => 'on']),
 			self::row(['id' => 10, 'host_id' => 8, 'hstatus' => 1]),
@@ -219,22 +230,17 @@ final class DashboardTest extends TestCase {
 	 * @return void
 	 */
 	private function seedLog(): void {
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_log', ['alerts' => 4, 'warnings' => 3, 'realerts' => 1, 'rewarnings' => 2, 'downgrades' => 1, 'restorals' => 2]);
 		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FLOOR((tl.time', [
-			['bucket' => 0, 'alerts' => 2, 'warnings' => 1, 'realerts' => 1, 'rewarnings' => 0, 'downgrades' => 0, 'restorals' => 0],
-			['bucket' => 99, 'alerts' => 2, 'warnings' => 2, 'realerts' => 0, 'rewarnings' => 2, 'downgrades' => 1, 'restorals' => 2],
+			['bucket' => 0, 'slot' => 0, 'alerts' => 2, 'warnings' => 1, 'realerts' => 1, 'rewarnings' => 0, 'downgrades' => 0, 'restorals' => 0],
+			['bucket' => 0, 'slot' => 99, 'alerts' => 2, 'warnings' => 2, 'realerts' => 0, 'rewarnings' => 2, 'downgrades' => 1, 'restorals' => 2],
 		]);
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'COUNT(*) AS events', function ($sql) {
-			if (strpos($sql, 'td.thold_template_id AS id') !== false) {
-				return [['id' => 7, 'events' => 5, 'last' => time()], ['id' => 9, 'events' => 2, 'last' => time()]];
-			}
-
-			if (strpos($sql, 'td.host_id AS id') !== false) {
-				return [['id' => 1, 'events' => 4, 'last' => time()], ['id' => 9, 'events' => 1, 'last' => time()]];
-			}
-
-			return [['id' => 1, 'events' => 4, 'last' => time() - 60], ['id' => 2, 'events' => 4, 'last' => time()], ['id' => 99, 'events' => 9, 'last' => time()]];
-		});
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'AS bucket, SUM(', [['bucket' => 0, 'alerts' => 4, 'warnings' => 3, 'realerts' => 1, 'rewarnings' => 2, 'downgrades' => 1, 'restorals' => 2]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'COUNT(*) AS events', [
+			['id' => 1, 'events' => 4, 'last' => time() - 60],
+			['id' => 2, 'events' => 4, 'last' => time()],
+			['id' => 4, 'events' => 1, 'last' => time()],
+			['id' => 99, 'events' => 9, 'last' => time()],
+		]);
 		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'ORDER BY tl.time DESC', [
 			['time' => time(), 'status' => 4, 'type' => 0, 'current' => '95', 'threshold_id' => 1, 'name' => 'n', 'name_cache' => 'router - cpu', 'local_graph_id' => 10, 'hdescription' => 'router'],
 			['time' => time(), 'status' => 0, 'type' => 99, 'current' => '', 'threshold_id' => 2, 'name' => 'm', 'name_cache' => '', 'local_graph_id' => 0, 'hdescription' => ''],
@@ -273,14 +279,14 @@ final class DashboardTest extends TestCase {
 	public function testKnownSitesDropsDeletedSitesButKeepsNoSite(): void {
 		$this->assertSame([0], thold_dash_known_sites([0]));
 
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites WHERE id IN', [['id' => 4]]);
 
 		$this->assertSame([0, 4], thold_dash_known_sites([0, 4, 8]));
 	}
 
 	public function testResolveSiteRemembersARequestedScope(): void {
 		CactiStubs::$requestVars['site'] = '4';
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites WHERE id IN', [['id' => 4]]);
 
 		$this->assertSame([4], thold_dash_resolve_site());
 		$this->assertSame([['thold_dash_site', '4']], array_column(CactiStubs::callsTo('set_user_setting'), 'params'));
@@ -358,7 +364,7 @@ final class DashboardTest extends TestCase {
 		$this->assertSame('', thold_dash_counts_severity([]));
 
 		// Memoized: the threshold query runs once per user and scope.
-		thold_dash_thresholds([]);
+		thold_dash_state_counts([]);
 
 		$this->assertCount(1, array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), function ($call) {
 			return strpos($call['sql'], 'td.lastread') !== false;
@@ -376,18 +382,275 @@ final class DashboardTest extends TestCase {
 
 		$first = thold_dash_user();
 
-		thold_dash_thresholds([]);
-		thold_dash_thresholds([]);
+		thold_dash_data([]);
+		thold_dash_data([]);
 
 		$this->assertSame(1, $queries());
 
 		// Another user's render drops the first user's rows, so they are read again
 		thold_dash_user(++self::$user);
-		thold_dash_thresholds([]);
+		thold_dash_data([]);
 		thold_dash_user($first);
-		thold_dash_thresholds([]);
+		thold_dash_data([]);
 
 		$this->assertSame(3, $queries());
+	}
+
+	/**
+	 * Render as a web user who sees every graph, for the last day, with a
+	 * window of its own so no earlier test's memo answers.
+	 *
+	 * @return void
+	 */
+	private function asCacheViewer(): void {
+		thold_dash_user(0);
+		thold_dash_window(['begin' => time() - 86400 - (++self::$user), 'end' => time(), 'custom' => false, 'preset' => GT_LAST_DAY]);
+		CactiStubs::$configOptions['auth_method'] = '0';
+	}
+
+	/**
+	 * A snapshot holding two Sites.
+	 *
+	 * @param int $age Seconds since it was taken.
+	 *
+	 * @return void
+	 */
+	private function seedSnapshot(int $age): void {
+		$site4 = thold_dash_empty_data(24, true);
+		$site0 = thold_dash_empty_data(24, true);
+
+		$site4['states']['alert']      = 2;
+		$site4['templates'][7]         = ['name' => 'CPU', 'total' => 2, 'breached' => 2, 'alerting' => 2, 'events' => 3];
+		$site0['states']['ok']         = 5;
+		$site0['templates'][7]         = ['name' => 'CPU', 'total' => 5, 'breached' => 0, 'alerting' => 0, 'events' => 1];
+		$site0['totals']['alerts']     = 1;
+		$site0['series']['breaches'][] = 1;
+
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_dashboard_cache', ['data' => json_encode([4 => $site4, 0 => $site0]), 'last_update' => time() - $age]);
+	}
+
+	public function testTheSnapshotAnswersOnlyWhatALiveReadWouldGive(): void {
+		// Intropage panels are rendered per user, so they are always live
+		$this->assertFalse(thold_dash_cache_eligible());
+
+		$this->asCacheViewer();
+
+		$this->assertTrue(thold_dash_cache_eligible());
+
+		thold_dash_window(['begin' => 0, 'end' => 60, 'custom' => true, 'preset' => 0]);
+
+		$this->assertFalse(thold_dash_cache_eligible());
+
+		thold_dash_window(['begin' => 0, 'end' => 60, 'custom' => false, 'preset' => GT_LAST_DAY + 1]);
+
+		$this->assertFalse(thold_dash_cache_eligible());
+
+		thold_dash_window(['begin' => 0, 'end' => 60, 'custom' => false, 'preset' => GT_LAST_DAY]);
+		CactiStubs::$configOptions['auth_method'] = '1';
+
+		// With authentication, only a session user whose graph permissions hide nothing
+		$this->assertFalse(thold_dash_cache_eligible());
+
+		$_SESSION['sess_user_id'] = 7;
+		CactiStubs::willReturn('get_simple_graph_perms', true);
+
+		$this->assertTrue(thold_dash_cache_eligible());
+
+		CactiStubs::willReturn('get_simple_graph_perms', false);
+
+		$this->assertFalse(thold_dash_cache_eligible());
+	}
+
+	public function testCardsReadARecentSnapshotAndSayWhenItWasTaken(): void {
+		$this->asCacheViewer();
+		$this->seedSnapshot(60);
+
+		$data = thold_dash_data([4]);
+
+		$this->assertSame('cache', $data['source']);
+		$this->assertSame(2, $data['states']['alert']);
+		$this->assertSame(0, $data['states']['ok']);
+
+		// All Sites adds the Sites together
+		$all = thold_dash_data([]);
+
+		$this->assertSame(['name' => 'CPU', 'total' => 7, 'breached' => 2, 'alerting' => 2, 'events' => 4], $all['templates'][7]);
+		$this->assertSame(1, $all['totals']['alerts']);
+		$this->assertSame([], array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false));
+
+		$html = thold_dash_render_card('health', [4]);
+
+		$this->assertStringContainsString('Thresholds by current state · now · as of ' . date('H:i', time() - 60), $html);
+		$this->assertStringNotContainsString('as of', thold_dash_render_card('device_status', [4]));
+	}
+
+	public function testAStaleSnapshotIsRebuiltForEveryThresholdAndKept(): void {
+		$this->asCacheViewer();
+		$this->seedSnapshot(3600);
+		$this->seedLog();
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'td.acknowledgment, td.lastread', self::fleet());
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+
+		$data = thold_dash_data([4]);
+
+		$this->assertSame('live', $data['source']);
+		$this->assertSame(1, $data['states']['nodevice']);
+
+		$store = CactiStubs::callsTo('db_execute_prepared');
+
+		$this->assertCount(1, $store);
+		$this->assertStringContainsString('REPLACE INTO plugin_thold_dashboard_cache', $store[0]['sql']);
+		$this->assertSame('snapshot', $store[0]['params'][0]);
+		$this->assertSame([0, 4], array_keys(json_decode($store[0]['params'][1], true)));
+
+		// The snapshot ignores graph permissions and the Site scope
+		$threshold_sql = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql'];
+
+		$this->assertStringNotContainsString('h.site_id IN', $threshold_sql);
+		// The lock is taken, then released
+		$this->assertStringContainsString('GET_LOCK', CactiStubs::callsTo('db_fetch_cell')[0]['sql']);
+		$this->assertStringContainsString('RELEASE_LOCK', CactiStubs::callsTo('db_fetch_cell')[1]['sql']);
+	}
+
+	public function testWhileAnotherRequestRebuildsTheSnapshotTheScopeIsReadLive(): void {
+		$this->asCacheViewer();
+		$this->seed(self::fleet());
+		$this->asCacheViewer();
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 0);
+
+		$data = thold_dash_data([4]);
+
+		$this->assertSame('live', $data['source']);
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+		$this->assertStringContainsString('h.site_id IN (?)', array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql']);
+	}
+
+	public function testACardRefreshReadsLiveEvenWithARecentSnapshot(): void {
+		$this->asCacheViewer();
+		$this->seedSnapshot(60);
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+
+		thold_dash_live(true);
+
+		try {
+			$this->assertSame('live', thold_dash_data([4])['source']);
+			$this->assertCount(1, CactiStubs::callsTo('db_execute_prepared'));
+		} finally {
+			thold_dash_live(false);
+		}
+	}
+
+	public function testTheCardEndpointReadsLiveOnlyForARefresh(): void {
+		$_SERVER['REQUEST_METHOD']           = 'POST';
+		$GLOBALS['thold_test_csrf_ok']       = true;
+		CactiStubs::$requestVars['card']     = 'run_stats';
+		CactiStubs::$requestVars['live']     = '1';
+
+		thold_dash_card_ajax();
+
+		$this->assertTrue(thold_dash_live());
+
+		CactiStubs::$requestVars['live'] = '0';
+
+		thold_dash_card_ajax();
+
+		$this->assertFalse(thold_dash_live());
+	}
+
+	public function testTheSnapshotStoreGuardsItsTable(): void {
+		CactiStubs::willReturn('db_table_exists', false);
+
+		$this->assertNull(thold_dash_cache_get());
+
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_dashboard_cache', ['data' => '{not json', 'last_update' => time()]);
+
+		$this->assertNull(thold_dash_cache_get());
+
+		CactiStubs::reset();
+
+		$this->assertNull(thold_dash_cache_get());
+
+		// The table is created when it is missing, then registered for removal on uninstall
+		$GLOBALS['schema_calls'] = [];
+		CactiStubs::willReturn('db_table_exists', false);
+
+		$this->assertTrue(thold_dash_cache_set([], 5));
+		$this->assertSame('api_plugin_db_table_create', $GLOBALS['schema_calls'][0][0]);
+		$this->assertSame(900, thold_dash_cache_max_age());
+
+		CactiStubs::$configOptions['poller_interval'] = '600';
+
+		$this->assertSame(1800, thold_dash_cache_max_age());
+	}
+
+	public function testTheTholdRunRebuildsTheSnapshotOnlyWhileTheDashboardIsInUse(): void {
+		CactiStubs::$configOptions['thold_dash_viewed'] = (string) (time() - 2 * 86400);
+
+		$this->assertFalse(thold_dash_cache_refresh());
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_cell'));
+
+		CactiStubs::$configOptions['thold_dash_viewed'] = (string) time();
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 0);
+
+		$this->assertFalse(thold_dash_cache_refresh());
+
+		CactiStubs::reset();
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+
+		$this->assertTrue(thold_dash_cache_refresh(true));
+		$this->assertStringContainsString('REPLACE INTO plugin_thold_dashboard_cache', CactiStubs::callsTo('db_execute_prepared')[0]['sql']);
+		$this->assertSame(GT_LAST_DAY, thold_dash_window()['preset']);
+	}
+
+	public function testOpeningTheDashboardIsNotedAtMostHourly(): void {
+		CactiStubs::$configOptions['thold_dash_viewed'] = (string) (time() - 60);
+
+		thold_dash_mark_viewed();
+
+		$this->assertSame((string) (time() - 60), CactiStubs::$configOptions['thold_dash_viewed']);
+
+		CactiStubs::$configOptions['thold_dash_viewed'] = (string) (time() - 7200);
+
+		thold_dash_mark_viewed();
+
+		$this->assertEqualsWithDelta(time(), (int) CactiStubs::$configOptions['thold_dash_viewed'], 2);
+	}
+
+	public function testSitesAddUpAndAMissingPreviousPeriodStaysMissing(): void {
+		$a = thold_dash_empty_data(2, true);
+		$b = thold_dash_empty_data(2, false);
+
+		$a['previous']['breaches'] = 3;
+		$a['devices'][1]           = ['name' => 'r1', 'total' => 1, 'breached' => 0, 'events' => 0];
+		$b['devices'][2]           = ['name' => 'r2', 'total' => 1, 'breached' => 1, 'events' => 2];
+		$b['series']['alerts']     = [1, 2, 9];
+
+		$merged = thold_dash_merge([1 => $a, 2 => $b], [], 2, true);
+
+		$this->assertSame(3, $merged['previous']['breaches']);
+		$this->assertSame([1, 2], array_keys($merged['devices']));
+		$this->assertSame([1, 2], $merged['series']['alerts']);
+		$this->assertNull(thold_dash_merge([1 => $a], [], 2, false)['previous']);
+		$this->assertSame([], thold_dash_merge([1 => $a], [2], 2, true)['devices']);
+	}
+
+	public function testTheBreachedListKeepsTheLongestAndCountsTheRest(): void {
+		$rows = [];
+
+		foreach (range(1, 120) as $id) {
+			$rows[] = self::row(['id' => $id, 'severity' => 1, 'lastchanged_ts' => time() - $id]);
+		}
+
+		$this->seed($rows);
+
+		$html = thold_dash_body_breached([]);
+
+		$this->assertSame(100, substr_count($html, '<tr><td class="tholdDashName"'));
+		$this->assertStringContainsString('The 100 longest breached of 120 are shown.', $html);
+
+		thold_dash_body_breached([], 5);
+
+		$this->assertSame(117, thold_dash_cut());
 	}
 
 	public function testFormatters(): void {
@@ -604,7 +867,7 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('state=4&site_id=-1&', thold_dash_list_url([0], 4));
 		$this->assertStringContainsString('state=4&site_id=-1&', thold_dash_list_url([2, 3], 4));
 
-		$this->seed([self::row(['site_id' => 3])]);
+		$this->seed([self::row(['site_id' => 3, 'bucket' => 3]), self::row(['id' => 2])]);
 
 		$this->assertStringNotContainsString('single Site', thold_dash_body_health([3]));
 		$this->assertStringContainsString('so the tiles list all Sites', thold_dash_body_health([2, 3]));
@@ -689,11 +952,16 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('ccSparkLine--s3', thold_dash_body_trend([]));
 		$this->assertSame('down', thold_dash_card_state('events', []));
 
-		$series = thold_dash_log_series([]);
+		$series = thold_dash_data([])['series'];
 
 		$this->assertSame(24, count($series['alerts']));
 		$this->assertSame(3, $series['alerts'][0]);
 		$this->assertSame(5, $series['warnings'][23]);
+
+		// The columns count only what the headline counts: new alerts and warnings
+		$this->assertSame(3, $series['breaches'][0]);
+		$this->assertSame(4, $series['breaches'][23]);
+		$this->assertSame(7, array_sum($series['breaches']));
 	}
 
 	public function testEventsCardSkipsTheChangeWhenTheLogNoLongerCoversThePreviousPeriod(): void {
@@ -704,18 +972,20 @@ final class DashboardTest extends TestCase {
 	}
 
 	public function testEventSeverityFallsFromAlertsToWarningsToUp(): void {
-		CactiStubs::willReturn('db_fetch_row_prepared', ['alerts' => 0, 'warnings' => 2]);
+		$severity = function (array $totals): string {
+			CactiStubs::reset();
+			CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'AS bucket, SUM(', [['bucket' => 1] + $totals]);
+			thold_dash_user(++self::$user);
 
-		$this->assertSame('warn', thold_dash_card_state('trend', [1]));
+			return thold_dash_card_state('trend', [1]);
+		};
 
-		CactiStubs::willReturn('db_fetch_row_prepared', ['realerts' => 0, 'rewarnings' => 1]);
+		$this->assertSame('warn', $severity(['alerts' => 0, 'warnings' => 2]));
 
 		// A repeated warning is a warning, not an alert
-		$this->assertSame('warn', thold_dash_card_state('trend', [3]));
-
-		CactiStubs::willReturn('db_fetch_row_prepared', []);
-
-		$this->assertSame('up', thold_dash_card_state('trend', [2]));
+		$this->assertSame('warn', $severity(['realerts' => 0, 'rewarnings' => 1]));
+		$this->assertSame('down', $severity(['realerts' => 1]));
+		$this->assertSame('up', $severity([]));
 	}
 
 	public function testTypesCard(): void {
@@ -752,7 +1022,7 @@ final class DashboardTest extends TestCase {
 
 		$this->assertLessThan(strpos($html, '>router<'), strpos($html, '>switch<'));
 		$this->assertStringContainsString('tl.status IN (3, 4)', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
-		$this->assertSame(2, substr_count($html, '<tr><td class="tholdDashName"'));
+		$this->assertSame(3, substr_count($html, '<tr><td class="tholdDashName"'));
 		$this->assertStringNotContainsString('Threshold 99', $html);
 	}
 
@@ -1016,14 +1286,16 @@ final class DashboardTest extends TestCase {
 	}
 
 	public function testSiteOptionsListSitesHoldingThresholds(): void {
-		$this->seed(self::fleet());
-		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites', [['id' => 4, 'name' => 'Edge'], ['id' => 8, 'name' => 'Old']]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT DISTINCT h.site_id', [['site_id' => 4], ['site_id' => 0]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM sites WHERE id IN', [['id' => 4, 'name' => 'Edge'], ['id' => 8, 'name' => 'Old']]);
 
 		$this->assertSame([-1 => 'All Sites', 0 => 'No Site', 4 => 'Edge', 8 => 'Old'], thold_dash_site_options([8]));
 		$this->assertSame([4, 8], CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['params']);
 
-		$this->seed([]);
-		thold_dash_user(++self::$user);
+		// One DISTINCT query, not the threshold rows
+		$this->assertStringNotContainsString('td.lastread', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
+
+		CactiStubs::reset();
 
 		$this->assertSame([-1 => 'All Sites', 0 => 'No Site'], thold_dash_site_options());
 	}
