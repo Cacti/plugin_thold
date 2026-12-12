@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-10 13:03-0500\n"
+"POT-Creation-Date: 2026-12-12 17:10-0500\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Serbian <developers@cacti.net>\n"
@@ -85,32 +85,32 @@ msgstr "Од пре %d годину"
 msgid "From %d Years Ago"
 msgstr "Од пре %d година"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Down"
 msgstr "Недоступан"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Error"
 msgstr "Грешка"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Recovering"
 msgstr "Опоравак"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Up"
 msgstr "Доступан"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Unknown"
 msgstr "Непознато"
 
-#: includes/arrays.php includes/display.php includes/settings.php
-#: notify_lists.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
+#: includes/settings.php notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "Онемогућено"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Not Monitored"
 msgstr "Не надгледа се"
 
@@ -118,7 +118,7 @@ msgstr "Не надгледа се"
 msgid "Notify - Alert"
 msgstr "Обавештење - Узбуна"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Alert"
 msgstr "Узбуна"
 
@@ -134,7 +134,7 @@ msgstr "Узбуна у упозорење"
 msgid "Notify - Warning"
 msgstr "Обавештење - Упозорење"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Warning"
 msgstr "Упозорење"
 
@@ -206,11 +206,11 @@ msgstr "Узбуна-Упозорење"
 msgid "Acknowledgment"
 msgstr "Потврда"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Узбуна основне линије"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Notice"
 msgstr "Напомена"
 
@@ -218,7 +218,7 @@ msgstr "Напомена"
 msgid "Ok"
 msgstr "У реду"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr "Сваког месеца"
 msgid "%d Minute"
 msgstr "%d минут"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard_common.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d минута"
@@ -346,15 +346,15 @@ msgstr "%d испитивање"
 msgid "%d Pollings"
 msgstr "%d испитивања"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "High / Low"
 msgstr "Високо / Ниско"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Baseline Deviation"
 msgstr "Одступање од основне линије"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Time Based"
 msgstr "Временски засновано"
 
@@ -531,6 +531,685 @@ msgstr "%% одст. [AOT:%s]"
 msgid "Abs Val [AOT:%s]"
 msgstr "Апс. вред. [AOT:%s]"
 
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Threshold Cmd"
+msgid "Threshold %d"
+msgstr "Команда за праг"
+
+#: includes/dashboard.php includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Потребна потврда"
+
+#: includes/dashboard.php
+msgid "OK"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Device"
+msgid "Device Not Up"
+msgstr "Уређај"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s to %s"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "the log is kept for %d days"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Low"
+msgid "now"
+msgstr "Низак"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Acknowledge"
+msgid "Acknowledged"
+msgstr "Потврди"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Re-Alerting"
+msgid "Re-Alert"
+msgstr "Поновно алармирање"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Re-Warning"
+msgstr "Упозорење"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert2Warn"
+msgid "Alert to Warning"
+msgstr "Узбуна у упозорење"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Restore"
+msgid "Restored"
+msgstr "Опорави"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold Health"
+msgstr "Е-пошта за праг"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breach Count"
+msgid "Breach Events"
+msgstr "Број прекорачења"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Created Threshold: %s"
+msgid "Breached Thresholds"
+msgstr "Креиран праг: %s"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Graph Template"
+msgid "Breaches by Template"
+msgstr "Шаблон графикона"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Event - Restoral"
+msgid "Alerts and Restorals"
+msgstr "Догађај - Опоравак"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Type"
+msgid "Threshold Types"
+msgstr "Тип прага"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "No Devices"
+msgid "Top Devices"
+msgstr "Нема уређаја"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "No Thresholds"
+msgid "Noisiest Thresholds"
+msgstr "Нема прагова"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Acknowledgment"
+msgid "Awaiting Acknowledgment"
+msgstr "Потврда"
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: thold_graph.php
+msgid "Device Status"
+msgstr "Статус уређаја"
+
+#: includes/dashboard.php
+msgid "Run Statistics"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Notification Queue"
+msgstr "Ред за обавештења"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert Event"
+msgid "Recent Events"
+msgstr "Догађај узбуне"
+
+#: includes/dashboard.php
+msgid "No thresholds in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Created %s thresholds"
+msgid "List these thresholds"
+msgstr "Креирано је %s прагова"
+
+#: includes/dashboard.php
+msgid "Thresholds on devices that are not up; the Thresholds tab does not list them"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "within limits"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "No Thresholds Found"
+msgid "%s thresholds, %s monitored"
+msgstr "Нису пронађени прагови"
+
+#: includes/dashboard.php
+msgid "the Thresholds tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "new alerts and warnings"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "New alerts and warnings per interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert"
+msgid "Alerts"
+msgstr "Узбуна"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Re-Alerting"
+msgid "Re-Alerts"
+msgstr "Поновно алармирање"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Warnings"
+msgstr "Упозорење"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Re-Warnings"
+msgstr "Упозорење"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Restoral"
+msgid "Restorals"
+msgstr "Опоравак"
+
+#: includes/dashboard.php
+msgid "No threshold events in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Log Threshold Breaches"
+msgid "No threshold is breached."
+msgstr "Бележи прекорачења прагова у дневник"
+
+#: includes/dashboard.php includes/webapi.php thold_graph.php
+msgid "Device"
+msgstr "Уређај"
+
+#: includes/dashboard.php includes/settings.php thold_graph.php
+msgid "Threshold"
+msgstr "Праг"
+
+#: includes/dashboard.php thold.php thold_graph.php
+msgid "Current"
+msgstr "Тренутно"
+
+#: includes/dashboard.php
+msgid "For"
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php
+msgid "State"
+msgstr "Савезна држава"
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s longest breached of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+msgid "Template"
+msgstr "Шаблон"
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: notify_lists.php thold.php thold_graph.php thold_templates.php
+msgid "Thresholds"
+msgstr "Прагови"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breached"
+msgid "Breached Now"
+msgstr "Прекорачено"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breached"
+msgid "Breaches"
+msgstr "Прекорачено"
+
+#: includes/dashboard.php
+msgid "Alerts, warnings and restorals per interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Thresholds"
+msgid "thresholds"
+msgstr "Прагови"
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "Type"
+msgstr "Тип"
+
+#: includes/dashboard.php
+msgid "No device has breached a threshold in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Device"
+msgid "Device %d"
+msgstr "Уређај"
+
+#: includes/dashboard.php
+msgid "No threshold breached in this timespan."
+msgstr ""
+
+#: includes/dashboard.php thold.php thold_templates.php
+msgid "Last"
+msgstr "Последњи"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s noisiest of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "No threshold awaits an acknowledgment."
+msgstr "Праг је потврђен."
+
+#: includes/dashboard.php
+msgid "Waiting"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Disable Threshold(s)"
+msgid "List all %s in the Thresholds tab"
+msgstr "Онемогући прагове"
+
+#: includes/dashboard.php
+msgid "No devices in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "List these devices"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Down or Error"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "the Device Status tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Main Poller"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Threshold Daemon"
+msgstr "Демон за прагове"
+
+#: includes/dashboard.php
+#, php-format
+msgid "Heartbeat %s ago"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Not Running"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s queued"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "No threshold run has been recorded yet."
+msgstr "Праг је потврђен."
+
+#: includes/dashboard.php
+#, php-format
+msgid "housekeeping of a %s s polling interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "%d Polling Interval"
+msgid "of a %s s polling interval"
+msgstr "%d интервал прозивања"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Collector"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Housekeeping"
+msgstr ""
+
+#: includes/dashboard.php notify_queue.php
+msgid "Run Time"
+msgstr "Време извршавања"
+
+#: includes/dashboard.php notify_lists.php thold_graph.php
+msgid "Devices"
+msgstr "Уређаји"
+
+#: includes/dashboard.php includes/notify_queue.php
+msgid "Pending"
+msgstr "На чекању"
+
+#: includes/dashboard.php
+msgid "Retrying"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Sent"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Threshold Notification Templated"
+msgid "%s of notifications delivered"
+msgstr "Обавештења прага преко шаблона"
+
+#: includes/dashboard.php thold_graph.php
+msgid "Time"
+msgstr "Време"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Event"
+msgstr "Време догађаја"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Exact Value"
+msgid "Value"
+msgstr "Тачна вредност"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Thresholds - Failures"
+msgid "Thresholds by current state"
+msgstr "Прагови - Откази"
+
+#: includes/dashboard.php
+msgid "New alerts and warnings logged"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Template Import"
+msgid "Thresholds past their limits"
+msgstr "Увоз шаблона прага"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Select a Threshold Template"
+msgid "Breaches per threshold template"
+msgstr "Изаберите шаблон прага"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Creation Criteria"
+msgid "Threshold events per interval"
+msgstr "Критеријуми за креирање прага"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Type"
+msgid "Thresholds per type"
+msgstr "Тип прага"
+
+#: includes/dashboard.php
+msgid "Devices with the most breaches"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds that breached most often"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "Thresholds requiring an acknowledgment"
+msgstr "Праг је потврђен."
+
+#: includes/dashboard.php
+msgid "Devices per Device Status tab status"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Latest threshold check, all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Pending now, delivered and failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Create Threshold from Template"
+msgid "Latest threshold log entries"
+msgstr "Креирај праг из шаблона"
+
+#: includes/dashboard.php
+#, php-format
+msgid "as of %s"
+msgstr ""
+
+#: includes/dashboard.php includes/dashboard_common.php
+#, fuzzy
+#| msgid "Site"
+msgid "All Sites"
+msgstr "Локација"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Локација"
+
+#: includes/dashboard.php includes/dashboard_common.php
+msgid "Invalid request. Please try again."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Unknown"
+msgid "Unknown card."
+msgstr "Непознато"
+
+#: includes/dashboard_common.php includes/notify_queue.php includes/polling.php
+#: thold.php thold_graph.php
+msgid "N/A"
+msgstr "Н/Д"
+
+#: includes/dashboard_common.php
+#, fuzzy, php-format
+#| msgid "Add"
+msgid "%dd"
+msgstr "Додај"
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dm"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy, php-format
+#| msgid "%d Days"
+msgid "%ds"
+msgstr "%d дана"
+
+#: includes/dashboard_common.php
+msgid "Show more"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Show Units"
+msgid "Show less"
+msgstr "Прикажи јединице"
+
+#: includes/dashboard_common.php
+msgid "Open in a dialog"
+msgstr ""
+
+#: includes/dashboard_common.php thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Remove Threshold Template"
+msgid "Remove from page"
+msgstr "Уклони шаблон прага"
+
+#: includes/dashboard_common.php
+msgid "Drag to reorder card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Better"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Worse"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "This dashboard has too many cards to save its layout."
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "No Thresholds"
+msgid "No Refresh"
+msgstr "Нема прагова"
+
+#: includes/dashboard_common.php includes/display.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d секунди"
+
+#: includes/dashboard_common.php includes/display.php
+msgid "1 Minute"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Invalid refresh interval."
+msgstr ""
+
+#: includes/dashboard_common.php notify_lists.php thold.php thold_graph.php
+msgid "Site"
+msgstr "Локација"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Selected Graph"
+msgid "Selected"
+msgstr "Изабрани графикон"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Users Selected"
+msgid "# Selected"
+msgstr "Изабрани корисници"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Graph Timespan"
+msgid "Timespan"
+msgstr "Временски период графикона"
+
+#: includes/dashboard_common.php
+msgid "Custom"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "From Name"
+msgid "From"
+msgstr "Име пошиљаоца"
+
+#: includes/dashboard_common.php
+msgid "To"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Apply"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add a card…"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Set/Refresh Filters"
+msgid "Refresh all cards"
+msgstr "Постави/освежи филтере"
+
+#: includes/dashboard_data.php
+#, fuzzy
+#| msgid "Non Templated"
+msgid "No Template"
+msgstr "Без шаблона"
+
+#: includes/dashboard_data.php
+#, fuzzy, php-format
+#| msgid "Templated"
+msgid "Template %d"
+msgstr "По шаблону"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
@@ -544,30 +1223,16 @@ msgstr "< 1 минут"
 msgid "Since Created"
 msgstr "Од креирања"
 
-#: includes/display.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Thresholds"
-msgstr "Прагови"
+#: includes/display.php
+msgid "Dashboard"
+msgstr ""
 
 #: includes/display.php
 msgid "Log"
 msgstr "Дневник"
 
-#: includes/display.php includes/settings.php thold_graph.php
-msgid "Device Status"
-msgstr "Статус уређаја"
-
 #: includes/display.php
 msgid "1 Hour"
-msgstr ""
-
-#: includes/display.php thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d секунди"
-
-#: includes/display.php
-msgid "1 Minute"
 msgstr ""
 
 #: includes/display.php includes/notify.php thold_templates.php
@@ -613,10 +1278,6 @@ msgstr "Онемогућено на шаблону"
 #: includes/display.php
 msgid "Disabled at Threshold"
 msgstr "Онемогућено на прагу"
-
-#: includes/display.php thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Потребна потврда"
 
 #: includes/display.php
 msgid "By Status"
@@ -674,6 +1335,42 @@ msgstr "Примени овај CDEF пре враћања података."
 msgid "Only logging, maint device"
 msgstr "Само евидентирање, уређај у одржавању"
 
+#: includes/intropage.php
+#, php-format
+msgid "The %s card of the Threshold Dashboard."
+msgstr ""
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "This Threshold panel is no longer available."
+msgstr "Порука узбуне за праг"
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You do not have permission to view this Threshold panel."
+msgstr "Нисте овлашћени да мењате један или више изабраних прагова"
+
+#: includes/intropage.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: includes/intropage.php
+msgid "This card holds too much data to show here."
+msgstr ""
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "Enable Threshold Daemon"
+msgid "Open the Threshold Dashboard"
+msgstr "Омогући демон за прагове"
+
+#: includes/intropage.php
+msgid "You do not have permission to view the Threshold Dashboard."
+msgstr ""
+
 #: includes/logging.php
 msgid "Time:"
 msgstr "Време:"
@@ -719,16 +1416,8 @@ msgid "Done"
 msgstr "Готово"
 
 #: includes/notify_queue.php
-msgid "Pending"
-msgstr "На чекању"
-
-#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Са грешком"
-
-#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
-msgid "N/A"
-msgstr "Н/Д"
 
 #: includes/notify_queue.php
 msgid "Success"
@@ -775,6 +1464,12 @@ msgid "(add)"
 msgstr "(додај)"
 
 #: includes/settings.php
+#, fuzzy
+#| msgid "Threshold Daemon"
+msgid "Threshold Dashboard"
+msgstr "Демон за прагове"
+
+#: includes/settings.php
 msgid "Threshold Logs"
 msgstr "Дневници прагова"
 
@@ -795,20 +1490,12 @@ msgid "Notification Lists (edit)"
 msgstr "Листе обавештења (уређивање)"
 
 #: includes/settings.php
-msgid "Notification Queue"
-msgstr "Ред за обавештења"
-
-#: includes/settings.php
 msgid "Management"
 msgstr "Управљање"
 
 #: includes/settings.php notify_lists.php thold_templates.php
 msgid "Templates"
 msgstr "Шаблони"
-
-#: includes/settings.php thold_graph.php
-msgid "Threshold"
-msgstr "Праг"
 
 #: includes/settings.php
 msgid "A template with that Data Source already exists!"
@@ -1007,10 +1694,6 @@ msgstr "Означите ово поље ако желите да примаоц
 #: includes/settings.php
 msgid "Enable Sending Alert Emails to Warning Notification Lists"
 msgstr "Омогући слање алармних порука е-поште на листе обавештења упозорења"
-
-#: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Демон за прагове"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
@@ -1691,10 +2374,6 @@ msgstr "Изаберите шаблон графикона који ће се к
 msgid "Select a Graph Template"
 msgstr "Изаберите шаблон графикона"
 
-#: includes/webapi.php thold_graph.php
-msgid "Device"
-msgstr "Уређај"
-
 #: includes/webapi.php
 msgid "Select a Device to use for the Threshold and Graph to be created."
 msgstr "Изаберите уређај који ће се користити за праг и графикон који треба креирати."
@@ -1783,10 +2462,6 @@ msgstr "Повежи"
 #: notify_lists.php
 msgid "Disassociate"
 msgstr "Одвоји"
-
-#: notify_lists.php thold_graph.php
-msgid "Devices"
-msgstr "Уређаји"
 
 #: notify_lists.php
 #, php-format
@@ -1979,10 +2654,6 @@ msgstr "Повезани уређаји"
 msgid "Search"
 msgstr "Претражи"
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Site"
-msgstr "Локација"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Шаблон уређаја"
@@ -2049,14 +2720,6 @@ msgstr "Нису пронађени повезани уређаји"
 msgid "Associated Thresholds"
 msgstr "Повезани прагови"
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Template"
-msgstr "Шаблон"
-
-#: notify_lists.php
-msgid "State"
-msgstr "Савезна држава"
-
 #: notify_lists.php
 msgid "Warning Lists"
 msgstr "Листе упозорења"
@@ -2064,10 +2727,6 @@ msgstr "Листе упозорења"
 #: notify_lists.php
 msgid "Alert Lists"
 msgstr "Листе аларма"
-
-#: notify_lists.php thold.php thold_graph.php thold_templates.php
-msgid "Type"
-msgstr "Тип"
 
 #: notify_lists.php thold.php
 msgid "Templated"
@@ -2289,10 +2948,6 @@ msgstr "Следећи покушај"
 #: notify_queue.php
 msgid "When a failed notification is eligible for its next retry."
 msgstr "Када неуспело обавештење стиче право на следећи покушај."
-
-#: notify_queue.php
-msgid "Run Time"
-msgstr "Време извршавања"
 
 #: notify_queue.php
 msgid "The time in seconds it took to process the event."
@@ -2567,10 +3222,6 @@ msgstr "Тип прага. За базне типове: [TIP] се односи
 #: thold.php
 msgid "DSName"
 msgstr "Назив извора података"
-
-#: thold.php thold_graph.php
-msgid "Current"
-msgstr "Тренутно"
 
 #: thold.php thold_graph.php
 msgid "The last measured value for the Data Source"
@@ -2916,10 +3567,6 @@ msgid "Maximum"
 msgstr "Максимум"
 
 #: thold.php thold_templates.php
-msgid "Last"
-msgstr "Последњи"
-
-#: thold.php thold_templates.php
 msgid "The Consolidation function to use for the Baseline Type value calculation."
 msgstr "Функција консолидације која се користи за израчунавање вредности типа основне линије."
 
@@ -3236,10 +3883,6 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "Праг ће поново почети да генерише аларме."
 
 #: thold_graph.php
-msgid "Refresh"
-msgstr ""
-
-#: thold_graph.php
 msgid "Threshold Status"
 msgstr "Статус прага"
 
@@ -3392,10 +4035,6 @@ msgstr "Дневник прага за [ %s ]"
 #: thold_graph.php
 msgid "Log Entries"
 msgstr "Ставке дневника"
-
-#: thold_graph.php
-msgid "Time"
-msgstr "Време"
 
 #: thold_graph.php
 msgid "Alert Value"
@@ -3754,9 +4393,6 @@ msgstr "НАПОМЕНА:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ГРЕШКА:"
-
-#~ msgid "Thresholds - Failures"
-#~ msgstr "Прагови - Откази"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Прагови - Нормално"

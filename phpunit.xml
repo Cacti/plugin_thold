@@ -52,6 +52,7 @@
 			<file>includes/notify_queue.php</file>
 			<file>includes/polling.php</file>
 			<file>includes/queries.php</file>
+			<file>includes/settings.php</file>
 			<file>includes/sampling.php</file>
 			<file>includes/task_lock.php</file>
 			<file>includes/templates.php</file>
@@ -60,6 +61,10 @@
 			<file>includes/webapi.php</file>
 			<file>setup.php</file>
 			<file>includes/mcp.php</file>
+			<file>includes/dashboard.php</file>
+			<file>includes/dashboard_common.php</file>
+			<file>includes/dashboard_data.php</file>
+			<file>includes/intropage.php</file>
 
 		</include>
 	</source>

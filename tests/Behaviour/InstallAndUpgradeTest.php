@@ -257,6 +257,7 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 			'plugin_thold_host_template',
 			'plugin_thold_host',
 			'notification_queue',
+			'plugin_thold_dashboard_cache',
 		]);
 	});
 

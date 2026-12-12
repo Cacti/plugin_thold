@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-10 13:03-0500\n"
+"POT-Creation-Date: 2026-12-12 17:10-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hausa\n"
@@ -86,32 +86,32 @@ msgstr "Daga Shekara %d da Ta Wuce"
 msgid "From %d Years Ago"
 msgstr "Daga Shekaru %d da Suka Wuce"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Down"
 msgstr "Ba Ya Aiki"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Error"
 msgstr "Kuskure"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Recovering"
 msgstr "Yana Farfaɗowa"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Up"
 msgstr "Yana Aiki"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Unknown"
 msgstr "Ba a sani ba"
 
-#: includes/arrays.php includes/display.php includes/settings.php
-#: notify_lists.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
+#: includes/settings.php notify_lists.php thold_graph.php
 msgid "Disabled"
 msgstr "An kashe"
 
-#: includes/arrays.php thold_graph.php
+#: includes/arrays.php includes/dashboard.php thold_graph.php
 msgid "Not Monitored"
 msgstr "Ba A Kula Da Shi Ba"
 
@@ -119,7 +119,7 @@ msgstr "Ba A Kula Da Shi Ba"
 msgid "Notify - Alert"
 msgstr "Sanar - Faɗakarwa"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Alert"
 msgstr "Faɗakarwa"
 
@@ -135,7 +135,7 @@ msgstr "FaɗakarwaZuwaGargaɗi"
 msgid "Notify - Warning"
 msgstr "Sanar - Gargaɗi"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Warning"
 msgstr "Gargaɗi"
 
@@ -207,11 +207,11 @@ msgstr "Faɗakarwa-Gargaɗi"
 msgid "Acknowledgment"
 msgstr "Tabbatarwa"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Baseline Alert"
 msgstr "Faɗakarwar Ma'aunin Asali"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Notice"
 msgstr "Sanarwa"
 
@@ -219,7 +219,7 @@ msgstr "Sanarwa"
 msgid "Ok"
 msgstr "To"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Recovered"
 msgstr ""
 
@@ -288,7 +288,7 @@ msgstr "Kowane Wata"
 msgid "%d Minute"
 msgstr "Minti %d"
 
-#: includes/arrays.php includes/display.php
+#: includes/arrays.php includes/dashboard_common.php includes/display.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Mintuna %d"
@@ -347,15 +347,15 @@ msgstr "Tattara Bayanai %d"
 msgid "%d Pollings"
 msgstr "Tattara Bayanai %d"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "High / Low"
 msgstr "Sama / Ƙasa"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Baseline Deviation"
 msgstr "Karkatar Ma'aunin Asali"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/dashboard.php
 msgid "Time Based"
 msgstr "Dangane da Lokaci"
 
@@ -532,6 +532,685 @@ msgstr "%% Karkata [AOT:%s]"
 msgid "Abs Val [AOT:%s]"
 msgstr "Ƙimar Gaske [AOT:%s]"
 
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Threshold Cmd"
+msgid "Threshold %d"
+msgstr "Umarnin Iyaka"
+
+#: includes/dashboard.php includes/display.php thold.php thold_graph.php
+msgid "Ack Required"
+msgstr "Ana Buƙatar Tabbatarwa"
+
+#: includes/dashboard.php
+msgid "OK"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Device"
+msgid "Device Not Up"
+msgstr "Na'ura"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s to %s"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "the log is kept for %d days"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Low"
+msgid "now"
+msgstr "Ƙasa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Acknowledge"
+msgid "Acknowledged"
+msgstr "Tabbatar da sani"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Re-Alerting"
+msgid "Re-Alert"
+msgstr "Sake faɗakarwa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Re-Warning"
+msgstr "Gargaɗi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert2Warn"
+msgid "Alert to Warning"
+msgstr "FaɗakarwaZuwaGargaɗi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Restore"
+msgid "Restored"
+msgstr "Maido"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold Health"
+msgstr "Saƙon Imel na Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breach Count"
+msgid "Breach Events"
+msgstr "Adadin Keta Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Created Threshold: %s"
+msgid "Breached Thresholds"
+msgstr "An ƙirƙiri Iyaka: %s"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Graph Template"
+msgid "Breaches by Template"
+msgstr "Samfurin Jadawali"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Event - Restoral"
+msgid "Alerts and Restorals"
+msgstr "Lamari - Maido da yanayi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Type"
+msgid "Threshold Types"
+msgstr "Nau'in Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "No Devices"
+msgid "Top Devices"
+msgstr "Babu Na'urori"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "No Thresholds"
+msgid "Noisiest Thresholds"
+msgstr "Babu Iyakoki"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Acknowledgment"
+msgid "Awaiting Acknowledgment"
+msgstr "Tabbatarwa"
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: thold_graph.php
+msgid "Device Status"
+msgstr "Matsayin Na'ura"
+
+#: includes/dashboard.php
+msgid "Run Statistics"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Notification Queue"
+msgstr "Layin Jiran Sanarwa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert Event"
+msgid "Recent Events"
+msgstr "Lamarin Faɗakarwa"
+
+#: includes/dashboard.php
+msgid "No thresholds in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Created %s thresholds"
+msgid "List these thresholds"
+msgstr "An ƙirƙiri iyakoki %s"
+
+#: includes/dashboard.php
+msgid "Thresholds on devices that are not up; the Thresholds tab does not list them"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "within limits"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "No Thresholds Found"
+msgid "%s thresholds, %s monitored"
+msgstr "Ba a Samu Iyakoki ba"
+
+#: includes/dashboard.php
+msgid "the Thresholds tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "new alerts and warnings"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "New alerts and warnings per interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Alert"
+msgid "Alerts"
+msgstr "Faɗakarwa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Re-Alerting"
+msgid "Re-Alerts"
+msgstr "Sake faɗakarwa"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Warnings"
+msgstr "Gargaɗi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Warning"
+msgid "Re-Warnings"
+msgstr "Gargaɗi"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Restoral"
+msgid "Restorals"
+msgstr "Maidowa"
+
+#: includes/dashboard.php
+msgid "No threshold events in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Log Threshold Breaches"
+msgid "No threshold is breached."
+msgstr "Yi Rajistar Ketare Iyaka"
+
+#: includes/dashboard.php includes/webapi.php thold_graph.php
+msgid "Device"
+msgstr "Na'ura"
+
+#: includes/dashboard.php includes/settings.php thold_graph.php
+msgid "Threshold"
+msgstr "Iyaka"
+
+#: includes/dashboard.php thold.php thold_graph.php
+msgid "Current"
+msgstr "Na Yanzu"
+
+#: includes/dashboard.php
+msgid "For"
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php
+msgid "State"
+msgstr "Jiha"
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s longest breached of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+msgid "Template"
+msgstr "Samfuri"
+
+#: includes/dashboard.php includes/display.php includes/settings.php
+#: notify_lists.php thold.php thold_graph.php thold_templates.php
+msgid "Thresholds"
+msgstr "Iyakoki"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breached"
+msgid "Breached Now"
+msgstr "An Keta Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Breached"
+msgid "Breaches"
+msgstr "An Keta Iyaka"
+
+#: includes/dashboard.php
+msgid "Alerts, warnings and restorals per interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Thresholds"
+msgid "thresholds"
+msgstr "Iyakoki"
+
+#: includes/dashboard.php notify_lists.php thold.php thold_graph.php
+#: thold_templates.php
+msgid "Type"
+msgstr "Nau'i"
+
+#: includes/dashboard.php
+msgid "No device has breached a threshold in this timespan."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Device"
+msgid "Device %d"
+msgstr "Na'ura"
+
+#: includes/dashboard.php
+msgid "No threshold breached in this timespan."
+msgstr ""
+
+#: includes/dashboard.php thold.php thold_templates.php
+msgid "Last"
+msgstr "Ƙarshe"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "The %s noisiest of %s are shown."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "No threshold awaits an acknowledgment."
+msgstr "An Tabbatar da Sanin Iyakar."
+
+#: includes/dashboard.php
+msgid "Waiting"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Disable Threshold(s)"
+msgid "List all %s in the Thresholds tab"
+msgstr "Kashe Iyaka/Iyakoki"
+
+#: includes/dashboard.php
+msgid "No devices in this scope."
+msgstr ""
+
+#: includes/dashboard.php
+msgid "List these devices"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Down or Error"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "the Device Status tab filters a single Site, so the tiles list all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Main Poller"
+msgstr ""
+
+#: includes/dashboard.php includes/settings.php
+msgid "Threshold Daemon"
+msgstr "Daemon na Iyaka"
+
+#: includes/dashboard.php
+#, php-format
+msgid "Heartbeat %s ago"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Not Running"
+msgstr ""
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s queued"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "No threshold run has been recorded yet."
+msgstr "An Tabbatar da Sanin Iyakar."
+
+#: includes/dashboard.php
+#, php-format
+msgid "housekeeping of a %s s polling interval"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "%d Polling Interval"
+msgid "of a %s s polling interval"
+msgstr "Tazarar Tattara Bayanai %d"
+
+#: includes/dashboard.php
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Collector"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Housekeeping"
+msgstr ""
+
+#: includes/dashboard.php notify_queue.php
+msgid "Run Time"
+msgstr "Lokacin Gudana"
+
+#: includes/dashboard.php notify_lists.php thold_graph.php
+msgid "Devices"
+msgstr "Na'urori"
+
+#: includes/dashboard.php includes/notify_queue.php
+msgid "Pending"
+msgstr "Ana jira"
+
+#: includes/dashboard.php
+msgid "Retrying"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Sent"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy, php-format
+#| msgid "Threshold Notification Templated"
+msgid "%s of notifications delivered"
+msgstr "Sanarwar Iyaka Mai Samfuri"
+
+#: includes/dashboard.php thold_graph.php
+msgid "Time"
+msgstr "Lokaci"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Event Time"
+msgid "Event"
+msgstr "Lokacin Lamari"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Exact Value"
+msgid "Value"
+msgstr "Takamaiman Daraja"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Thresholds - Failures"
+msgid "Thresholds by current state"
+msgstr "Iyakoki - Gazawa"
+
+#: includes/dashboard.php
+msgid "New alerts and warnings logged"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Template Import"
+msgid "Thresholds past their limits"
+msgstr "Shigo da Samfurin Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Select a Threshold Template"
+msgid "Breaches per threshold template"
+msgstr "Zaɓi Samfurin Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Creation Criteria"
+msgid "Threshold events per interval"
+msgstr "Sharuddan Ƙirƙirar Iyaka"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Threshold Type"
+msgid "Thresholds per type"
+msgstr "Nau'in Iyaka"
+
+#: includes/dashboard.php
+msgid "Devices with the most breaches"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Thresholds that breached most often"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "Thresholds requiring an acknowledgment"
+msgstr "An Tabbatar da Sanin Iyakar."
+
+#: includes/dashboard.php
+msgid "Devices per Device Status tab status"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Latest threshold check, all Sites"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Pending now, delivered and failed"
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Create Threshold from Template"
+msgid "Latest threshold log entries"
+msgstr "Ƙirƙiri Iyaka daga Samfuri"
+
+#: includes/dashboard.php
+#, php-format
+msgid "as of %s"
+msgstr ""
+
+#: includes/dashboard.php includes/dashboard_common.php
+#, fuzzy
+#| msgid "Site"
+msgid "All Sites"
+msgstr "Wuri"
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Wuri"
+
+#: includes/dashboard.php includes/dashboard_common.php
+msgid "Invalid request. Please try again."
+msgstr ""
+
+#: includes/dashboard.php
+#, fuzzy
+#| msgid "Unknown"
+msgid "Unknown card."
+msgstr "Ba a sani ba"
+
+#: includes/dashboard_common.php includes/notify_queue.php includes/polling.php
+#: thold.php thold_graph.php
+msgid "N/A"
+msgstr "Babu"
+
+#: includes/dashboard_common.php
+#, fuzzy, php-format
+#| msgid "Add"
+msgid "%dd"
+msgstr "Ƙara"
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, php-format
+msgid "%dm"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy, php-format
+#| msgid "%d Days"
+msgid "%ds"
+msgstr "Kwanaki %d"
+
+#: includes/dashboard_common.php
+msgid "Show more"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Show Units"
+msgid "Show less"
+msgstr "Nuna Raka'o'i"
+
+#: includes/dashboard_common.php
+msgid "Open in a dialog"
+msgstr ""
+
+#: includes/dashboard_common.php thold_graph.php
+msgid "Refresh"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Remove Threshold Template"
+msgid "Remove from page"
+msgstr "Cire Samfurin Iyaka"
+
+#: includes/dashboard_common.php
+msgid "Drag to reorder card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Better"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Worse"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "This dashboard has too many cards to save its layout."
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "No Thresholds"
+msgid "No Refresh"
+msgstr "Babu Iyakoki"
+
+#: includes/dashboard_common.php includes/display.php thold_templates.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Daƙiƙa %d"
+
+#: includes/dashboard_common.php includes/display.php
+msgid "1 Minute"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Invalid refresh interval."
+msgstr ""
+
+#: includes/dashboard_common.php notify_lists.php thold.php thold_graph.php
+msgid "Site"
+msgstr "Wuri"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Selected Graph"
+msgid "Selected"
+msgstr "Jadawalin Da Aka Zaɓa"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Users Selected"
+msgid "# Selected"
+msgstr "Masu Amfani da aka Zaɓa"
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Graph Timespan"
+msgid "Timespan"
+msgstr "Tsawon Lokacin Zane"
+
+#: includes/dashboard_common.php
+msgid "Custom"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "From Name"
+msgid "From"
+msgstr "Sunan Mai Aikawa"
+
+#: includes/dashboard_common.php
+msgid "To"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Apply"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add card"
+msgstr ""
+
+#: includes/dashboard_common.php
+msgid "Add a card…"
+msgstr ""
+
+#: includes/dashboard_common.php
+#, fuzzy
+#| msgid "Set/Refresh Filters"
+msgid "Refresh all cards"
+msgstr "Saita/Sabunta Matatu"
+
+#: includes/dashboard_data.php
+#, fuzzy
+#| msgid "Non Templated"
+msgid "No Template"
+msgstr "Ba Tare da Samfuri Ba"
+
+#: includes/dashboard_data.php
+#, fuzzy, php-format
+#| msgid "Templated"
+msgid "Template %d"
+msgstr "An saita da Samfuri"
+
 #: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
@@ -545,30 +1224,16 @@ msgstr "< Minti 1"
 msgid "Since Created"
 msgstr "Tun Lokacin da Aka Ƙirƙira"
 
-#: includes/display.php includes/settings.php notify_lists.php thold.php
-#: thold_graph.php thold_templates.php
-msgid "Thresholds"
-msgstr "Iyakoki"
+#: includes/display.php
+msgid "Dashboard"
+msgstr ""
 
 #: includes/display.php
 msgid "Log"
 msgstr "Rajista"
 
-#: includes/display.php includes/settings.php thold_graph.php
-msgid "Device Status"
-msgstr "Matsayin Na'ura"
-
 #: includes/display.php
 msgid "1 Hour"
-msgstr ""
-
-#: includes/display.php thold_templates.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Daƙiƙa %d"
-
-#: includes/display.php
-msgid "1 Minute"
 msgstr ""
 
 #: includes/display.php includes/notify.php thold_templates.php
@@ -614,10 +1279,6 @@ msgstr "An kashe a Samfuri"
 #: includes/display.php
 msgid "Disabled at Threshold"
 msgstr "An kashe a Iyaka"
-
-#: includes/display.php thold.php thold_graph.php
-msgid "Ack Required"
-msgstr "Ana Buƙatar Tabbatarwa"
 
 #: includes/display.php
 msgid "By Status"
@@ -675,6 +1336,42 @@ msgstr "Aiwatar da wannan CDEF kafin dawo da bayanan."
 msgid "Only logging, maint device"
 msgstr "Rubuta rajista kawai, na'urar gyara"
 
+#: includes/intropage.php
+#, php-format
+msgid "The %s card of the Threshold Dashboard."
+msgstr ""
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "Threshold Alert Message"
+msgid "This Threshold panel is no longer available."
+msgstr "Saƙon Faɗakarwar Iyaka"
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "You are not authorized to modify one or more of the Thresholds selected"
+msgid "You do not have permission to view this Threshold panel."
+msgstr "Ba ka da izinin gyara ɗaya ko fiye daga cikin Iyakokin da aka zaɓa"
+
+#: includes/intropage.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: includes/intropage.php
+msgid "This card holds too much data to show here."
+msgstr ""
+
+#: includes/intropage.php
+#, fuzzy
+#| msgid "Enable Threshold Daemon"
+msgid "Open the Threshold Dashboard"
+msgstr "Kunna Daemon na Iyaka"
+
+#: includes/intropage.php
+msgid "You do not have permission to view the Threshold Dashboard."
+msgstr ""
+
 #: includes/logging.php
 msgid "Time:"
 msgstr "Lokaci:"
@@ -720,16 +1417,8 @@ msgid "Done"
 msgstr "An gama"
 
 #: includes/notify_queue.php
-msgid "Pending"
-msgstr "Ana jira"
-
-#: includes/notify_queue.php
 msgid "Errored"
 msgstr "Masu Kuskure"
-
-#: includes/notify_queue.php includes/polling.php thold.php thold_graph.php
-msgid "N/A"
-msgstr "Babu"
 
 #: includes/notify_queue.php
 msgid "Success"
@@ -776,6 +1465,12 @@ msgid "(add)"
 msgstr "(ƙara)"
 
 #: includes/settings.php
+#, fuzzy
+#| msgid "Threshold Daemon"
+msgid "Threshold Dashboard"
+msgstr "Daemon na Iyaka"
+
+#: includes/settings.php
 msgid "Threshold Logs"
 msgstr "Rajistocin Iyaka"
 
@@ -796,20 +1491,12 @@ msgid "Notification Lists (edit)"
 msgstr "Jerukan Sanarwa (gyara)"
 
 #: includes/settings.php
-msgid "Notification Queue"
-msgstr "Layin Jiran Sanarwa"
-
-#: includes/settings.php
 msgid "Management"
 msgstr "Gudanarwa"
 
 #: includes/settings.php notify_lists.php thold_templates.php
 msgid "Templates"
 msgstr "Samfura"
-
-#: includes/settings.php thold_graph.php
-msgid "Threshold"
-msgstr "Iyaka"
 
 #: includes/settings.php
 msgid "A template with that Data Source already exists!"
@@ -1008,10 +1695,6 @@ msgstr "Yi alama a wannan akwatin idan kana son masu karɓa a Jerin Sanarwar Gar
 #: includes/settings.php
 msgid "Enable Sending Alert Emails to Warning Notification Lists"
 msgstr "Kunna Aika Imel ɗin Faɗakarwa zuwa Jerin Sanarwoyin Gargaɗi"
-
-#: includes/settings.php
-msgid "Threshold Daemon"
-msgstr "Daemon na Iyaka"
 
 #: includes/settings.php
 msgid "Checking this box will enable the use of a dedicated Threshold daemon. This can be used to increase system performance and/or to distribute Threshold monitoring to a separate server."
@@ -1692,10 +2375,6 @@ msgstr "Zaɓi Samfurin Jadawali da za a yi amfani da shi don ƙirƙirar Jadawali
 msgid "Select a Graph Template"
 msgstr "Zaɓi Samfurin Jadawali"
 
-#: includes/webapi.php thold_graph.php
-msgid "Device"
-msgstr "Na'ura"
-
 #: includes/webapi.php
 msgid "Select a Device to use for the Threshold and Graph to be created."
 msgstr "Zaɓi Na'ura da za a yi amfani da ita don Iyaka da Jadawali da za a ƙirƙira."
@@ -1784,10 +2463,6 @@ msgstr "Alaƙanta"
 #: notify_lists.php
 msgid "Disassociate"
 msgstr "Cire alaƙa"
-
-#: notify_lists.php thold_graph.php
-msgid "Devices"
-msgstr "Na'urori"
 
 #: notify_lists.php
 #, php-format
@@ -1980,10 +2655,6 @@ msgstr "Na'urori Masu Alaƙa"
 msgid "Search"
 msgstr "Bincika"
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Site"
-msgstr "Wuri"
-
 #: notify_lists.php
 msgid "Device Template"
 msgstr "Samfurin Na'ura"
@@ -2050,14 +2721,6 @@ msgstr "Ba a Sami Na'urori Masu Alaƙa ba"
 msgid "Associated Thresholds"
 msgstr "Iyakoki Masu Alaƙa"
 
-#: notify_lists.php thold.php thold_graph.php
-msgid "Template"
-msgstr "Samfuri"
-
-#: notify_lists.php
-msgid "State"
-msgstr "Jiha"
-
 #: notify_lists.php
 msgid "Warning Lists"
 msgstr "Jerin Gargaɗi"
@@ -2065,10 +2728,6 @@ msgstr "Jerin Gargaɗi"
 #: notify_lists.php
 msgid "Alert Lists"
 msgstr "Jerin Faɗakarwa"
-
-#: notify_lists.php thold.php thold_graph.php thold_templates.php
-msgid "Type"
-msgstr "Nau'i"
 
 #: notify_lists.php thold.php
 msgid "Templated"
@@ -2288,10 +2947,6 @@ msgstr "Gwaji na Gaba"
 #: notify_queue.php
 msgid "When a failed notification is eligible for its next retry."
 msgstr "Lokacin da sanarwar da ta gaza ta cancanci sake gwadawa ta gaba."
-
-#: notify_queue.php
-msgid "Run Time"
-msgstr "Lokacin Gudana"
 
 #: notify_queue.php
 msgid "The time in seconds it took to process the event."
@@ -2566,10 +3221,6 @@ msgstr "Nau'in Iyaka.  Don Nau'ikan Tushe: [TIP] yana nufin Lokaci A Baya tare d
 #: thold.php
 msgid "DSName"
 msgstr "Sunan DS"
-
-#: thold.php thold_graph.php
-msgid "Current"
-msgstr "Na Yanzu"
 
 #: thold.php thold_graph.php
 msgid "The last measured value for the Data Source"
@@ -2915,10 +3566,6 @@ msgid "Maximum"
 msgstr "Mafi Girma"
 
 #: thold.php thold_templates.php
-msgid "Last"
-msgstr "Ƙarshe"
-
-#: thold.php thold_templates.php
 msgid "The Consolidation function to use for the Baseline Type value calculation."
 msgstr "Aikin Haɗa Bayanai (Consolidation function) da za a yi amfani da shi wajen lissafin ƙimar Nau'in Ma'aunin Asali (Baseline Type)."
 
@@ -3235,10 +3882,6 @@ msgid "The Threshold will restart generating Alerts."
 msgstr "Iyakar za ta sake fara samar da Faɗakarwa."
 
 #: thold_graph.php
-msgid "Refresh"
-msgstr ""
-
-#: thold_graph.php
 msgid "Threshold Status"
 msgstr "Matsayin Iyaka"
 
@@ -3391,10 +4034,6 @@ msgstr "Rajistan Iyaka na [ %s ]"
 #: thold_graph.php
 msgid "Log Entries"
 msgstr "Shigarwar Rajista"
-
-#: thold_graph.php
-msgid "Time"
-msgstr "Lokaci"
 
 #: thold_graph.php
 msgid "Alert Value"
@@ -3753,9 +4392,6 @@ msgstr "LURA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "KUSKURE:"
-
-#~ msgid "Thresholds - Failures"
-#~ msgstr "Iyakoki - Gazawa"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Iyakoki - Na al'ada"
