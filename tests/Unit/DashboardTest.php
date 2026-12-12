@@ -1378,6 +1378,13 @@ final class DashboardTest extends TestCase {
 		$this->assertGreaterThanOrEqual(time() - 5, $window['end']);
 		$this->assertFalse($window['custom']);
 
+		// Anchored to the last poll, as the page is
+		CactiStubs::$configOptions['poller_lastrun_1'] = (string) (time() - 120);
+
+		$this->assertSame(time() - 120, thold_dash_posted_window()['end']);
+
+		unset(CactiStubs::$configOptions['poller_lastrun_1']);
+
 		// A calendar period ending in the future stops at now unless graphs may show the future
 		$GLOBALS['thold_test_future_span'] = true;
 

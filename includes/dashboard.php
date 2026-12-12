@@ -509,7 +509,9 @@ function thold_dash_posted_window(): ?array {
 	}
 
 	if ($preset > 0) {
-		$span = [];
+		// As core's set_preset_timespan() on a graph page (thold_graph.php is one): from the last poll
+		$anchor = (int) read_config_option('poller_lastrun_1', true);
+		$span   = [];
 
 		// @codeCoverageIgnoreStart
 		if (!function_exists('get_timespan')) {
@@ -519,7 +521,7 @@ function thold_dash_posted_window(): ?array {
 		}
 		// @codeCoverageIgnoreEnd
 
-		get_timespan($span, time(), $preset, read_user_setting('first_weekdayid'));
+		get_timespan($span, $anchor > 0 ? $anchor : time(), $preset, read_user_setting('first_weekdayid'));
 
 		$begin = (int) $span['begin_now'];
 		$end   = (int) $span['end_now'];
