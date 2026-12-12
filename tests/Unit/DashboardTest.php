@@ -602,11 +602,19 @@ final class DashboardTest extends TestCase {
 		$this->assertSame(GT_LAST_DAY, thold_dash_window()['preset']);
 
 		// Over the Last Day the page shows: from the last poll, through core's get_timespan()
-		CactiStubs::$configOptions['poller_lastrun_1'] = (string) (time() - 120);
+		$anchor = time() - 120;
+		$before = time();
+
+		CactiStubs::$configOptions['poller_lastrun_1'] = (string) $anchor;
 
 		$this->assertTrue(thold_dash_cache_refresh(true));
-		$this->assertSame(time() - 120, thold_dash_window()['end']);
-		$this->assertSame(time(), (int) CactiStubs::callsTo('db_execute_prepared')[1]['params'][2], 'kept with the time it was built');
+		$this->assertSame($anchor, thold_dash_window()['end']);
+
+		$taken = (int) CactiStubs::callsTo('db_execute_prepared')[1]['params'][2];
+
+		// Kept with the time it was built, not the poll it covers
+		$this->assertGreaterThanOrEqual($before, $taken);
+		$this->assertLessThanOrEqual(time(), $taken);
 	}
 
 	public function testOpeningTheDashboardIsNotedAtMostHourly(): void {
@@ -1386,9 +1394,11 @@ final class DashboardTest extends TestCase {
 		$this->assertFalse($window['custom']);
 
 		// Anchored to the last poll, as the page is
-		CactiStubs::$configOptions['poller_lastrun_1'] = (string) (time() - 120);
+		$anchor = time() - 120;
 
-		$this->assertSame(time() - 120, thold_dash_posted_window()['end']);
+		CactiStubs::$configOptions['poller_lastrun_1'] = (string) $anchor;
+
+		$this->assertSame($anchor, thold_dash_posted_window()['end']);
 
 		unset(CactiStubs::$configOptions['poller_lastrun_1']);
 
