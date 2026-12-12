@@ -33,30 +33,35 @@ if (!function_exists('cacti_escapeshellcmd')) {
  * registration sync and its cleanup, and the panel rendering for a user and
  * Site scope.
  *
- * Intropage's registration API is loaded the way a poller run loads it, from
- * a stand-in plugins/intropage/includes/registration.php, so the first test
- * runs without it.
+ * Intropage's registration API comes from a stand-in
+ * plugins/intropage/includes/registration.php. Every test loads what it needs
+ * in setUp(), so any test passes on its own. The two that start without the
+ * API are declared first: PHP cannot unload the API once a test loaded it,
+ * and process isolation cannot start under Cacti's vendored PHPUnit, so the
+ * no-Intropage test skips when an earlier test already loaded it.
  */
 final class IntropageTest extends TestCase {
 	/**
-	 * @var string
+	 * The tests that need Intropage's API not to be loaded yet.
 	 */
-	private static $root = '';
+	private const WITHOUT_API = ['testSyncIsANoOpWithoutIntropage', 'testSyncLoadsIntropageAndRegistersEveryCard'];
 
 	/**
-	 * @return void
+	 * The stand-in Cacti root holding plugins/intropage, written once per process.
+	 *
+	 * @return string
 	 */
-	public static function setUpBeforeClass(): void {
-		self::loadPluginSource('includes/functions.php');
-		self::loadPluginConstants();
-		self::loadPluginSource('includes/intropage.php');
-		self::loadPluginSource('includes/polling.php');
+	private static function root(): string {
+		$root = sys_get_temp_dir() . '/thold-intropage-' . getmypid();
+		$file = $root . '/plugins/intropage/includes/registration.php';
 
-		self::$root = sys_get_temp_dir() . '/thold-intropage-' . getmypid();
+		if (is_file($file)) {
+			return $root;
+		}
 
-		@mkdir(self::$root . '/plugins/intropage/includes', 0777, true);
+		@mkdir(dirname($file), 0777, true);
 
-		file_put_contents(self::$root . '/plugins/intropage/includes/registration.php', '<?php
+		file_put_contents($file, '<?php
 			function intropage_registration_request_var_types() { return ["string" => "", "numeric_list" => ""]; }
 			function intropage_get_panel_registrations($plugin) { return $GLOBALS["thold_test_ip"]["registered"]; }
 			function intropage_register_panel($panel) { $GLOBALS["thold_test_ip"]["calls"][] = ["register", $panel["panel_id"]]; return $GLOBALS["thold_test_ip"]["result"]; }
@@ -66,24 +71,43 @@ final class IntropageTest extends TestCase {
 			function get_panel_lines_count($height, $user_id) { return $height === "double" ? 10 : 5; }
 			function save_panel_result($panel, $user_id) { $GLOBALS["thold_test_ip"]["saved"][] = [$panel, $user_id]; }
 		');
+
+		return $root;
 	}
 
 	/**
 	 * @return void
 	 */
 	public static function tearDownAfterClass(): void {
-		@unlink(self::$root . '/plugins/intropage/includes/registration.php');
-		@rmdir(self::$root . '/plugins/intropage/includes');
-		@rmdir(self::$root . '/plugins/intropage');
-		@rmdir(self::$root . '/plugins');
-		@rmdir(self::$root);
+		$root = sys_get_temp_dir() . '/thold-intropage-' . getmypid();
+
+		@unlink($root . '/plugins/intropage/includes/registration.php');
+		@rmdir($root . '/plugins/intropage/includes');
+		@rmdir($root . '/plugins/intropage');
+		@rmdir($root . '/plugins');
+		@rmdir($root);
 	}
 
 	/**
+	 * Load the plugin and, unless the test needs it absent, Intropage's API.
+	 *
 	 * @return void
 	 */
 	protected function setUp(): void {
 		parent::setUp();
+
+		self::loadPluginSource('includes/functions.php');
+
+		if (!defined('ST_RESTORAL')) {
+			self::loadPluginConstants();
+		}
+
+		self::loadPluginSource('includes/intropage.php');
+		self::loadPluginSource('includes/polling.php');
+
+		if (!in_array($this->name(), self::WITHOUT_API, true)) {
+			require_once self::root() . '/plugins/intropage/includes/registration.php';
+		}
 
 		$GLOBALS['thold_test_ip']   = ['registered' => [], 'result' => true, 'calls' => [], 'saved' => []];
 		$GLOBALS['graph_timespans'] = [GT_LAST_DAY => 'Last Day'];
@@ -106,7 +130,7 @@ final class IntropageTest extends TestCase {
 
 	public function testSyncIsANoOpWithoutIntropage(): void {
 		if (function_exists('intropage_register_panel')) {
-			$this->markTestSkipped('Intropage\'s registration API is already loaded in this process.');
+			$this->markTestSkipped('Intropage\'s registration API was loaded by an earlier test in this process.');
 		}
 
 		$this->assertSame('string', thold_intropage_site_var_type());
@@ -118,7 +142,7 @@ final class IntropageTest extends TestCase {
 	}
 
 	public function testSyncLoadsIntropageAndRegistersEveryCard(): void {
-		$GLOBALS['config']['base_path'] = self::$root;
+		$GLOBALS['config']['base_path'] = self::root();
 		CactiStubs::willAlwaysReturn('api_plugin_is_enabled', true);
 
 		thold_intropage_sync();

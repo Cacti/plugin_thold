@@ -726,6 +726,7 @@ final class DashboardTest extends TestCase {
 		$html = thold_dash_body_offenders([]);
 
 		$this->assertLessThan(strpos($html, '>router<'), strpos($html, '>switch<'));
+		$this->assertStringContainsString('tl.status IN (3, 4)', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
 		$this->assertSame(2, substr_count($html, '<tr><td class="tholdDashName"'));
 		$this->assertStringNotContainsString('Threshold 99', $html);
 	}
@@ -781,21 +782,30 @@ final class DashboardTest extends TestCase {
 		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM host AS h1', [self::device(['status' => 2])]);
 
 		$this->assertSame('warn', thold_dash_card_state('device_status', [4]));
-		$this->assertStringContainsString('h.site_id = 4', CactiStubs::callsTo('db_fetch_assoc')[0]['sql']);
+		$this->assertStringContainsString('(h.site_id IN (4))', CactiStubs::callsTo('db_fetch_assoc')[0]['sql']);
 
 		$html = thold_dash_body_device_status([0, 4]);
 
 		$this->assertStringNotContainsString('>Error<', $html);
-		$this->assertStringContainsString('(h.site_id = 0 OR h.site_id = 4)', CactiStubs::callsTo('db_fetch_assoc')[1]['sql']);
+		$this->assertStringContainsString('(h.site_id IN (4) OR (h.id IS NULL OR NOT EXISTS (SELECT 1 FROM sites AS ns WHERE ns.id = h.site_id)))', CactiStubs::callsTo('db_fetch_assoc')[1]['sql']);
 		$this->assertStringContainsString('so the tiles list all Sites', $html);
 		$this->assertStringContainsString('host_status=2&amp;site_id=4&amp;', thold_dash_body_device_status([4]));
-		$this->assertSame('/cacti/plugins/thold/thold_graph.php?action=hoststat&host_status=2&site_id=0&host_template_id=-1&rfilter=&page=1', thold_dash_hoststat_url([0], 2));
+		// The tab's No Site leaves out devices whose Site was deleted, so No Site lists all Sites
+		$this->assertSame('/cacti/plugins/thold/thold_graph.php?action=hoststat&host_status=2&site_id=-1&host_template_id=-1&rfilter=&page=1', thold_dash_hoststat_url([0], 2));
+		$this->assertStringContainsString('so the tiles list all Sites', thold_dash_body_device_status([0]));
 
 		CactiStubs::reset();
 		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM host AS h1', [self::device([])]);
 		thold_dash_user(++self::$user);
 
 		$this->assertSame('up', thold_dash_card_state('device_status', []));
+
+		CactiStubs::reset();
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM host AS h1', [self::device([]), self::device(['status' => 4])]);
+		thold_dash_user(++self::$user);
+
+		// An Error device makes the card red, like its tile
+		$this->assertSame('down', thold_dash_card_state('device_status', []));
 	}
 
 	public function testRecentCardLabelsEveryEvent(): void {
@@ -807,9 +817,12 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('Acknowledged', $html);
 		$this->assertStringContainsString('<td class="tholdDashName" title="m">m</td>', $html);
 
+		// The per-poll Baseline and Time Based breach samples are not events
+		$this->assertStringContainsString('WHERE tl.status NOT IN (1, 6) AND tl.time BETWEEN ? AND ?', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
+
 		$labels = [];
 
-		foreach ([[1, 0], [2, 0], [3, 0], [8, 0], [7, 0], [5, 0], [0, 99]] as [$status, $type]) {
+		foreach ([[4, 0], [2, 0], [3, 0], [8, 0], [7, 0], [5, 0], [0, 99]] as [$status, $type]) {
 			$labels[] = thold_dash_event_label($status, $type)[0];
 		}
 
@@ -868,6 +881,24 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('No threshold run', $html);
 		$this->assertSame('down', thold_dash_run_severity(['daemon' => true, 'heartbeat' => 0.0, 'interval' => 300, 'runs' => []]));
 		$this->assertSame('', thold_dash_run_severity(['daemon' => false, 'heartbeat' => 0.0, 'interval' => 300, 'runs' => []]));
+	}
+
+	public function testRunStatisticsFitThePanelRows(): void {
+		CactiStubs::$configOptions['thold_daemon_enable']    = 'on';
+		CactiStubs::$configOptions['thold_daemon_heartbeat'] = (string) microtime(true);
+
+		foreach (range(1, 6) as $id) {
+			CactiStubs::$configOptions['stats_thold_' . $id] = 'Time:1.00 TotalDevices:4 DownDevices:0 Thresholds:3';
+		}
+
+		CactiStubs::willAlwaysReturn('db_fetch_assoc', array_map(fn ($id) => ['id' => $id, 'name' => 'Collector ' . $id], range(1, 6)));
+
+		$this->assertSame(6, substr_count(thold_dash_body_run_stats(), '<td>Collector '));
+
+		// The daemon note, gauge and header take five of eight rows, one goes to "+N more"
+		$this->assertSame(2, substr_count(thold_dash_body_run_stats(8), '<td>Collector '));
+		$this->assertSame(4, thold_dash_cut());
+		$this->assertSame(1, substr_count(thold_dash_card_body('run_stats', [], 5), '<td>Collector '));
 	}
 
 	public function testNotificationQueueCard(): void {

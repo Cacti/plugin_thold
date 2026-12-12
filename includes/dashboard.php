@@ -210,10 +210,20 @@ function thold_dash_site_clause(array $sites): array {
 	}
 
 	if (in_array(0, $sites, true)) {
-		$clauses[] = '(h.id IS NULL OR NOT EXISTS (SELECT 1 FROM sites AS ns WHERE ns.id = h.site_id))';
+		$clauses[] = thold_dash_no_site_sql();
 	}
 
 	return ['(' . implode(' OR ', $clauses) . ')', $ids];
+}
+
+/**
+ * The condition (over alias 'h') of No Site: thresholds without a device,
+ * devices without a Site and devices whose Site was deleted.
+ *
+ * @return string
+ */
+function thold_dash_no_site_sql(): string {
+	return '(h.id IS NULL OR NOT EXISTS (SELECT 1 FROM sites AS ns WHERE ns.id = h.site_id))';
 }
 
 /**
@@ -590,21 +600,33 @@ function thold_dash_bucket_seconds(array $window): int {
 }
 
 /**
- * The SQL summing the log rows of each event class. Notifications and
- * evaluator events are logged once per transition: alerts (1, 4), re-alerts
- * (2), warnings (3, 6), re-warnings (8), alert to warning (7) and
- * restorals (0, 5). Acknowledgments are logged with type 99 and excluded by
- * the callers.
+ * The SQL summing the log rows of each event class, one row per transition:
+ * alerts (4), re-alerts (2), warnings (3), re-warnings (8), alert to warning
+ * (7) and restorals (0, 5). The Baseline and Time Based evaluators also log
+ * a sample (1 alert, 6 warning) on every poll while breached; those are not
+ * events and are left out (see thold_dash_sample_sql()). Acknowledgments are
+ * logged with type 99 and excluded by the callers.
  *
  * @return string
  */
 function thold_dash_event_sums(): string {
-	return 'SUM(tl.status IN (1, 4)) AS alerts,
-		SUM(tl.status IN (3, 6)) AS warnings,
+	return 'SUM(tl.status = 4) AS alerts,
+		SUM(tl.status = 3) AS warnings,
 		SUM(tl.status = 2) AS realerts,
 		SUM(tl.status = 8) AS rewarnings,
 		SUM(tl.status = 7) AS downgrades,
 		SUM(tl.status IN (0, 5)) AS restorals';
+}
+
+/**
+ * The condition leaving out the per-poll breach samples (statuses 1 and 6)
+ * the Baseline and Time Based evaluators log while a threshold stays
+ * breached, so they never count as new events.
+ *
+ * @return string
+ */
+function thold_dash_sample_sql(): string {
+	return 'tl.status NOT IN (1, 6)';
 }
 
 /**
@@ -621,13 +643,11 @@ function thold_dash_event_label(int $status, int $type): array {
 	}
 
 	switch ($status) {
-		case 1:
 		case 4:
 			return [__('Alert', 'thold'), 'down'];
 		case 2:
 			return [__('Re-Alert', 'thold'), 'down'];
 		case 3:
-		case 6:
 			return [__('Warning', 'thold'), 'warn'];
 		case 8:
 			return [__('Re-Warning', 'thold'), 'warn'];
@@ -720,7 +740,7 @@ function thold_dash_log_series(array $sites): array {
 function thold_dash_breaches_by(array $sites, string $column): array {
 	$window = thold_dash_window();
 
-	[$where, $params] = thold_dash_where($sites, 'tl.type != 99 AND tl.status IN (1, 3, 4, 6) AND tl.time BETWEEN ? AND ?', [$window['begin'], $window['end']]);
+	[$where, $params] = thold_dash_where($sites, 'tl.type != 99 AND tl.status IN (3, 4) AND tl.time BETWEEN ? AND ?', [$window['begin'], $window['end']]);
 
 	$rows = db_fetch_assoc_prepared('SELECT ' . $column . ' AS id, COUNT(*) AS events, MAX(tl.time) AS last
 		FROM plugin_thold_log AS tl
@@ -1327,7 +1347,8 @@ function thold_dash_list_link(array $sites, int $filter, ?int $lines, int $count
 /**
  * The Device Status tab URL listing one of its status filters in a Site
  * scope, with its other remembered filters cleared. That tab filters one Site
- * at a time, so a scope of several Sites lists all Sites.
+ * at a time and its No Site leaves out devices whose Site was deleted, so a
+ * scope of several Sites, or with No Site, lists all Sites.
  *
  * @param int[] $sites  The Site scope.
  * @param int   $status The tab's host_status filter (3 Up, 1 Down, -2 Disabled, -4 Not Up or Disabled, ...).
@@ -1337,7 +1358,7 @@ function thold_dash_list_link(array $sites, int $filter, ?int $lines, int $count
 function thold_dash_hoststat_url(array $sites, int $status): string {
 	global $config;
 
-	$site = cacti_sizeof($sites) === 1 ? $sites[0] : -1;
+	$site = (cacti_sizeof($sites) === 1 && $sites[0] > 0) ? $sites[0] : -1;
 
 	return $config['url_path'] . 'plugins/thold/thold_graph.php?action=hoststat&host_status=' . $status . '&site_id=' . $site
 		. '&host_template_id=-1&rfilter=&page=1';
@@ -1350,7 +1371,7 @@ function thold_dash_hoststat_url(array $sites, int $status): string {
  * it is recovering. Every count matches one of that tab's status filters, so
  * Disabled and Not Monitored may overlap.
  *
- * @param int[] $sites The Site scope; Site 0 is the tab's "devices without a Site".
+ * @param int[] $sites The Site scope; Site 0 also covers devices whose Site was deleted, as on every card.
  *
  * @return array{up: int, down: int, recovering: int, unknown: int, error: int, disabled: int, notmon: int}
  */
@@ -1360,14 +1381,16 @@ function thold_dash_device_counts(array $sites): array {
 	$key = thold_dash_user() . '|' . implode(',', $sites);
 
 	if (!isset($cache[$key])) {
-		$where = [];
+		// thold_get_allowed_devices() takes no bound values, so the whole-number ids are inlined.
+		$ids     = array_map('intval', array_filter($sites, fn ($site) => $site > 0));
+		$clauses = cacti_sizeof($ids) ? ['h.site_id IN (' . implode(', ', $ids) . ')'] : [];
 
-		foreach ($sites as $site) {
-			$where[] = 'h.site_id = ' . (int) $site;
+		if (in_array(0, $sites, true)) {
+			$clauses[] = thold_dash_no_site_sql();
 		}
 
 		$total   = 0;
-		$devices = thold_get_allowed_devices(cacti_sizeof($where) ? '(' . implode(' OR ', $where) . ')' : '', 'description', '', $total, thold_dash_user());
+		$devices = thold_get_allowed_devices(cacti_sizeof($clauses) ? '(' . implode(' OR ', $clauses) . ')' : '', 'description', '', $total, thold_dash_user());
 		$counts  = ['up' => 0, 'down' => 0, 'recovering' => 0, 'unknown' => 0, 'error' => 0, 'disabled' => 0, 'notmon' => 0];
 
 		foreach ($devices as $device) {
@@ -1440,7 +1463,7 @@ function thold_dash_body_device_status(array $sites): string {
 		['count' => $counts['recovering'], 'severity' => 'warn', 'label' => __('Recovering', 'thold')],
 		['count' => $counts['down'] + $counts['error'], 'severity' => 'down', 'label' => __('Down or Error', 'thold')],
 		['count' => $counts['unknown'], 'severity' => 'none', 'label' => __('Unknown', 'thold')],
-	]) . (cacti_sizeof($sites) > 1 ? '<p class="tholdDashNote">' . __esc('the Device Status tab filters a single Site, so the tiles list all Sites', 'thold') . '</p>' : '');
+	]) . (cacti_sizeof($sites) > 1 || in_array(0, $sites, true) ? '<p class="tholdDashNote">' . __esc('the Device Status tab filters a single Site, so the tiles list all Sites', 'thold') . '</p>' : '');
 }
 
 /**
@@ -1547,9 +1570,11 @@ function thold_dash_run_max(array $run): float {
  * Run Statistics: how long the latest threshold check took against the
  * polling interval, what it checked and, with the daemon, its heartbeat.
  *
+ * @param ?int $lines The panel row limit; null for none.
+ *
  * @return string
  */
-function thold_dash_body_run_stats(): string {
+function thold_dash_body_run_stats(?int $lines = null): string {
 	$run      = thold_dash_run_stats();
 	$severity = thold_dash_run_severity($run);
 	$html     = '';
@@ -1573,7 +1598,10 @@ function thold_dash_body_run_stats(): string {
 		. thold_dash_th(__('Thresholds', 'thold'), true) . thold_dash_th(__('Devices', 'thold'), true) . thold_dash_th(__('Down', 'thold'), true)
 		. '</tr></thead><tbody>';
 
-	foreach ($run['runs'] as $entry) {
+	// The daemon note, the gauge (three rows) and the table header come first.
+	$used = ($run['daemon'] ? 1 : 0) + 4;
+
+	foreach (array_slice($run['runs'], 0, thold_dash_take(cacti_sizeof($run['runs']), $lines, $used)) as $entry) {
 		$stats      = $entry['stats'];
 		$thresholds = $stats['Tholds'] ?? $stats['Thresholds'] ?? null;
 
@@ -1686,7 +1714,7 @@ function thold_dash_body_notify(array $sites): string {
 function thold_dash_body_recent(array $sites, ?int $lines = null): string {
 	$window = thold_dash_window();
 
-	[$where, $params] = thold_dash_where($sites, 'tl.time BETWEEN ? AND ?', [$window['begin'], $window['end']]);
+	[$where, $params] = thold_dash_where($sites, thold_dash_sample_sql() . ' AND tl.time BETWEEN ? AND ?', [$window['begin'], $window['end']]);
 
 	$rows = db_fetch_assoc_prepared('SELECT tl.time, tl.status, tl.type, tl.current, tl.threshold_id,
 		td.name, td.name_cache, td.local_graph_id, IFNULL(h.description, "") AS hdescription
@@ -1793,7 +1821,7 @@ function thold_dash_card_body(string $key, array $sites, ?int $lines = null): st
 		case 'device_status':
 			return thold_dash_body_device_status($sites);
 		case 'run_stats':
-			return thold_dash_body_run_stats();
+			return thold_dash_body_run_stats($lines);
 		case 'notify':
 			return thold_dash_body_notify($sites);
 		case 'recent':
@@ -1835,7 +1863,7 @@ function thold_dash_card_state(string $key, array $sites): string {
 		case 'device_status':
 			$counts = thold_dash_device_counts($sites);
 
-			return $counts['down'] > 0 ? 'down' : ($counts['recovering'] > 0 ? 'warn' : ($counts['up'] > 0 ? 'up' : ''));
+			return $counts['down'] + $counts['error'] > 0 ? 'down' : ($counts['recovering'] > 0 ? 'warn' : ($counts['up'] > 0 ? 'up' : ''));
 		case 'run_stats':
 			return thold_dash_run_severity(thold_dash_run_stats());
 		case 'notify':
