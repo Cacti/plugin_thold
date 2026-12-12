@@ -208,6 +208,17 @@ final class PatchCoverageTest extends TestCase {
 	 *
 	 * @return void
 	 */
+	public function testAChangedFileMissingFromTheWorkflowListFails(): void {
+		// includes/webapi.php ends the workflow's coverage_unmeasured list
+		$this->commitBaseAndChange(['includes/webapi.php', 'includes/changed.php']);
+
+		[$status, $output] = $this->runScript($this->writeClover([]));
+
+		$this->assertSame(1, $status, $output);
+		$this->assertStringContainsString("not measured or allowlisted:\n  includes/changed.php\n", $output);
+		$this->assertStringNotContainsString("allowlisted:\n  includes/webapi.php", $output);
+	}
+
 	public function testAPatchWithNoChangedStatementSaysNothingWasMeasured(): void {
 		$this->commitBaseAndChange(['includes/changed.php']);
 
