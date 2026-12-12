@@ -203,23 +203,38 @@ final class PatchCoverageTest extends TestCase {
 	}
 
 	/**
+	 * The allowlist is the coverage_unmeasured block of the workflow, read to
+	 * its last entry and no further: a changed file it lists passes unmeasured,
+	 * one it does not list fails, as does a later key's value.
+	 *
+	 * @return void
+	 */
+	public function testTheWorkflowListDecidesWhichUnmeasuredFilesPass(): void {
+		$workflow = $this->repo . '-workflow.yml';
+
+		file_put_contents($workflow, "jobs:\n  test:\n    with:\n      coverage_unmeasured: |\n        listed.php\n\n        last.php\n      plugin_checks: |\n        after.php\n");
+
+		$this->commitBaseAndChange(['listed.php', 'last.php', 'after.php', 'unlisted.php']);
+
+		putenv('PATCH_COVERAGE_WORKFLOW=' . $workflow);
+
+		try {
+			[$status, $output] = $this->runScript($this->writeClover([]));
+		} finally {
+			putenv('PATCH_COVERAGE_WORKFLOW');
+			unlink($workflow);
+		}
+
+		$this->assertSame(1, $status, $output);
+		$this->assertSame("not measured or allowlisted:\n  after.php\n  unlisted.php\n", substr($output, (int) strpos($output, 'not measured or allowlisted:')));
+	}
+
+	/**
 	 * A patch whose changed lines hold no statement passes, but says that
 	 * nothing was measured (#980).
 	 *
 	 * @return void
 	 */
-	public function testAChangedFileMissingFromTheWorkflowListFails(): void {
-		// includes/webapi.php ends the workflow's coverage_unmeasured list
-		$this->commitBaseAndChange(['includes/webapi.php', 'includes/changed.php']);
-
-		[$status, $output] = $this->runScript($this->writeClover([]));
-
-		$this->assertSame(1, $status, $output);
-		$failures = substr($output, (int) strpos($output, 'not measured or allowlisted:'));
-
-		$this->assertSame("not measured or allowlisted:\n  includes/changed.php\n", $failures);
-	}
-
 	public function testAPatchWithNoChangedStatementSaysNothingWasMeasured(): void {
 		$this->commitBaseAndChange(['includes/changed.php']);
 

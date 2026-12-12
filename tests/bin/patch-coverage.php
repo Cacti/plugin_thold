@@ -199,6 +199,7 @@ function unmeasured_allowlist($workflow) {
 
 	foreach ($lines as $line) {
 		if ($indent === null) {
+			// Only a literal block (|) is read; another style leaves the list empty, which fails closed
 			if (preg_match('/^( *)coverage_unmeasured: *\|/', $line, $match)) {
 				$indent = strlen($match[1]);
 			}
@@ -221,7 +222,8 @@ function unmeasured_allowlist($workflow) {
 	return $list;
 }
 
-$unmeasured_allowlist  = unmeasured_allowlist(dirname(__DIR__, 2) . '/.github/workflows/plugin-ci-workflow.yml');
+// PATCH_COVERAGE_WORKFLOW points the tests at a fixture workflow
+$unmeasured_allowlist  = unmeasured_allowlist(getenv('PATCH_COVERAGE_WORKFLOW') ?: dirname(__DIR__, 2) . '/.github/workflows/plugin-ci-workflow.yml');
 $unmeasured            = array_values(array_diff(array_keys($changed), array_keys($measured)));
 $unexpected_unmeasured = array_values(array_diff($unmeasured, $unmeasured_allowlist));
 
