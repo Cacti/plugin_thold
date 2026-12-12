@@ -59,8 +59,9 @@ function thold_intropage_panels(): array {
 		$panels[] = [
 			'panel_id'     => 'thold_dash_' . $key,
 			'plugin'       => 'thold',
-			'name'         => $card['title'],
-			'description'  => __('The %s card of the Threshold Dashboard.', $card['title'], 'thold'),
+			// Intropage caps these in bytes; a longer translation would be refused, so it is cut on a character boundary.
+			'name'         => mb_strcut($card['title'], 0, 30, 'UTF-8'),
+			'description'  => mb_strcut(__('The %s card of the Threshold Dashboard.', $card['title'], 'thold'), 0, 200, 'UTF-8'),
 			'class'        => 'thold',
 			// PANEL_USER: each user's panel is rendered for that user, so the
 			// View Thresholds realm and graph permissions apply per user.
