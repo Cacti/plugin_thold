@@ -26,9 +26,10 @@
 
 var tholdDashPage = 'thold_graph.php';
 
-/* Build a POST payload, adding the CSRF token and the grid's Site scope. */
+/* Build a POST payload, adding the CSRF token and the grid's Site scope. The
+ * raw attribute is read because .data() turns "0" (No Site) into a number. */
 function tholdDashPost(grid, extra) {
-	return $.extend({__csrf_magic: csrfMagicToken, site: String($(grid).data('scope') || '-1')}, extra);
+	return $.extend({__csrf_magic: csrfMagicToken, site: $(grid).attr('data-scope') || '-1'}, extra);
 }
 
 /* Re-render the dashboard in place through Cacti's ajax page loader rather
@@ -424,7 +425,7 @@ function initTholdDashboard() {
 			bridging = false;
 		});
 
-		tholdDashSiteFilter($(grid).data('scope'));
+		tholdDashSiteFilter($(grid).attr('data-scope'));
 
 		// A timespan preset goes through Cacti's session timespan, shared with
 		// the graph pages. 'Custom' is only shown while a custom range is active.

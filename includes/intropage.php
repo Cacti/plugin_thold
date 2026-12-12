@@ -106,6 +106,27 @@ function thold_intropage_hash(array $panels): string {
 }
 
 /**
+ * Load Intropage's registration API from its plugin directory when it is not
+ * loaded yet: Intropage's setup.php provides it only when it was included,
+ * which a poller run or a disabled Intropage may not have done.
+ *
+ * @param bool $enabled_only Load it only while Intropage is enabled.
+ *
+ * @return bool Whether the API is available.
+ */
+function thold_intropage_load_api(bool $enabled_only): bool {
+	global $config;
+
+	$file = $config['base_path'] . '/plugins/intropage/includes/registration.php';
+
+	if (!function_exists('intropage_register_panel') && (!$enabled_only || api_plugin_is_enabled('intropage')) && file_exists($file)) {
+		include_once($file);
+	}
+
+	return function_exists('intropage_register_panel');
+}
+
+/**
  * Register the panels with Intropage when their definitions changed since the
  * last sync, the registered panel ids differ from the defined ones or $force
  * is set, and withdraw panels this plugin registered that are no longer
@@ -116,14 +137,7 @@ function thold_intropage_hash(array $panels): string {
  * @return void
  */
 function thold_intropage_sync(bool $force = false): void {
-	global $config;
-
-	// Intropage's API loads with its setup.php, which a poller run may not have included yet.
-	if (!function_exists('intropage_register_panel') && api_plugin_is_enabled('intropage') && file_exists($config['base_path'] . '/plugins/intropage/includes/registration.php')) {
-		include_once($config['base_path'] . '/plugins/intropage/includes/registration.php');
-	}
-
-	if (!function_exists('intropage_register_panel')) {
+	if (!thold_intropage_load_api(true)) {
 		return;
 	}
 
@@ -181,7 +195,8 @@ function thold_intropage_sync(bool $force = false): void {
  * @return void
  */
 function thold_intropage_unregister(): void {
-	if (function_exists('intropage_unregister_plugin_panels')) {
+	// A disabled Intropage still keeps the registrations, so withdraw them anyway.
+	if (thold_intropage_load_api(false) && function_exists('intropage_unregister_plugin_panels')) {
 		intropage_unregister_plugin_panels('thold');
 	}
 

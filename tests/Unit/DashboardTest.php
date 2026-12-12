@@ -46,6 +46,14 @@ if (!function_exists('csrf_check')) {
 	}
 }
 
+if (!function_exists('get_allowed_devices')) {
+	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0, $user_id = 0, $device_id = 0) {
+		CactiStubs::record('get_allowed_devices', (string) $sql_where);
+
+		return CactiStubs::nextReturn('get_allowed_devices', []);
+	}
+}
+
 if (!function_exists('set_page_refresh')) {
 	function set_page_refresh($refresh) {
 		$GLOBALS['thold_test_page_refresh'] = $refresh;
@@ -205,10 +213,10 @@ final class DashboardTest extends TestCase {
 	 * @return void
 	 */
 	private function seedLog(): void {
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_log', ['alerts' => 4, 'warnings' => 3, 'realerts' => 1, 'downgrades' => 1, 'restorals' => 2]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM plugin_thold_log', ['alerts' => 4, 'warnings' => 3, 'realerts' => 1, 'rewarnings' => 2, 'downgrades' => 1, 'restorals' => 2]);
 		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FLOOR((tl.time', [
-			['bucket' => 0, 'alerts' => 2, 'warnings' => 1, 'realerts' => 1, 'downgrades' => 0, 'restorals' => 0],
-			['bucket' => 99, 'alerts' => 2, 'warnings' => 2, 'realerts' => 0, 'downgrades' => 1, 'restorals' => 2],
+			['bucket' => 0, 'alerts' => 2, 'warnings' => 1, 'realerts' => 1, 'rewarnings' => 0, 'downgrades' => 0, 'restorals' => 0],
+			['bucket' => 99, 'alerts' => 2, 'warnings' => 2, 'realerts' => 0, 'rewarnings' => 2, 'downgrades' => 1, 'restorals' => 2],
 		]);
 		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'COUNT(*) AS events', function ($sql) {
 			if (strpos($sql, 'td.thold_template_id AS id') !== false) {
@@ -622,9 +630,12 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('No Template', $html);
 		$this->assertSame('down', thold_dash_card_state('templates', []));
 
-		thold_dash_body_templates([], 4);
+		$panel = thold_dash_body_templates([], 4);
 
+		// One bar fits beside the header, a row and the "+N more" line
+		$this->assertSame(1, substr_count($panel, 'ccDistRow'));
 		$this->assertSame(2, thold_dash_cut());
+		$this->assertSame(0, substr_count(thold_dash_body_templates([], 3), 'ccDistRow'));
 	}
 
 	public function testTemplatesCardWithoutBreachesShowsNoBars(): void {
@@ -643,6 +654,7 @@ final class DashboardTest extends TestCase {
 		$this->assertStringContainsString('ccStatDelta--none', $html);
 		$this->assertStringContainsString('Re-Alerts (1)', $html);
 		$this->assertStringContainsString('Warnings (4)', $html);
+		$this->assertStringContainsString('Re-Warnings (2)', $html);
 		$this->assertStringContainsString('ccSparkLine--s3', thold_dash_body_trend([]));
 		$this->assertSame('down', thold_dash_card_state('events', []));
 
@@ -650,7 +662,7 @@ final class DashboardTest extends TestCase {
 
 		$this->assertSame(24, count($series['alerts']));
 		$this->assertSame(3, $series['alerts'][0]);
-		$this->assertSame(3, $series['warnings'][23]);
+		$this->assertSame(5, $series['warnings'][23]);
 	}
 
 	public function testEventsCardSkipsTheChangeWhenTheLogNoLongerCoversThePreviousPeriod(): void {
@@ -664,6 +676,11 @@ final class DashboardTest extends TestCase {
 		CactiStubs::willReturn('db_fetch_row_prepared', ['alerts' => 0, 'warnings' => 2]);
 
 		$this->assertSame('warn', thold_dash_card_state('trend', [1]));
+
+		CactiStubs::willReturn('db_fetch_row_prepared', ['realerts' => 0, 'rewarnings' => 1]);
+
+		// A repeated warning is a warning, not an alert
+		$this->assertSame('warn', thold_dash_card_state('trend', [3]));
 
 		CactiStubs::willReturn('db_fetch_row_prepared', []);
 
@@ -685,7 +702,7 @@ final class DashboardTest extends TestCase {
 
 		$html = thold_dash_body_devices([]);
 
-		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;host_id=1"', $html);
+		$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;state=-1&amp;site_id=-1&amp;host_id=1&amp;thold_template_id=-1&amp;data_template_id=-1&amp;rfilter=&amp;page=1"', $html);
 		$this->assertStringContainsString('switch', $html);
 		$this->assertStringNotContainsString('host_id=4', $html);
 
@@ -828,7 +845,27 @@ final class DashboardTest extends TestCase {
 		CactiStubs::willReturn('db_fetch_row_prepared', []);
 
 		$this->assertStringNotContainsString('delivered', thold_dash_body_notify([]));
+		$this->assertStringNotContainsString('nq.host_id IN', CactiStubs::callsTo('db_fetch_row_prepared')[1]['sql']);
 		$this->assertSame('up', thold_dash_card_state('notify', []));
+	}
+
+	public function testNotificationQueueCountsOnlyDevicesTheUserMaySee(): void {
+		CactiStubs::$configOptions['auth_method'] = '1';
+		CactiStubs::willReturn('get_allowed_devices', [['id' => '4'], ['id' => '9']]);
+
+		thold_dash_notify_counts([]);
+		thold_dash_notify_counts([2]);
+
+		$calls = CactiStubs::callsTo('db_fetch_row_prepared');
+
+		$this->assertStringContainsString('WHERE nq.host_id IN (4, 9)', $calls[0]['sql']);
+		$this->assertStringContainsString('WHERE (h.site_id IN (?)) AND nq.host_id IN (4, 9)', $calls[1]['sql']);
+		$this->assertCount(1, CactiStubs::callsTo('get_allowed_devices'));
+
+		thold_dash_user(++self::$user);
+		thold_dash_notify_counts([]);
+
+		$this->assertStringContainsString('WHERE 1 = 0', CactiStubs::callsTo('db_fetch_row_prepared')[2]['sql']);
 	}
 
 	public function testHintsTellLiveCardsFromTimespanCards(): void {

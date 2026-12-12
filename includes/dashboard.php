@@ -374,18 +374,19 @@ function thold_dash_states(): array {
  * other filter cleared. That tab filters one Site at a time, so a scope of
  * several Sites (or of No Site, which it cannot express) lists all Sites.
  *
- * @param int[] $sites  The Site scope.
- * @param int   $filter The Status filter (e.g. 101 for Alert, 4 for Ack Required).
+ * @param int[] $sites   The Site scope.
+ * @param int   $filter  The Status filter (e.g. 101 for Alert, 4 for Ack Required, -1 for all).
+ * @param int   $host_id A device to list, or -1 for every device.
  *
  * @return string
  */
-function thold_dash_list_url(array $sites, int $filter): string {
+function thold_dash_list_url(array $sites, int $filter, int $host_id = -1): string {
 	global $config;
 
 	$site = (cacti_sizeof($sites) === 1 && $sites[0] > 0) ? $sites[0] : -1;
 
 	return $config['url_path'] . 'plugins/thold/thold_graph.php?action=thold&state=' . $filter . '&site_id=' . $site
-		. '&host_id=-1&thold_template_id=-1&data_template_id=-1&rfilter=&page=1';
+		. '&host_id=' . $host_id . '&thold_template_id=-1&data_template_id=-1&rfilter=&page=1';
 }
 
 /**
@@ -593,7 +594,7 @@ function thold_dash_bucket_seconds(array $window): int {
 /**
  * The SQL summing the log rows of each event class. Notifications and
  * evaluator events are logged once per transition: alerts (1, 4), re-alerts
- * (2), warnings (3, 6), repeated warnings (8), alert to warning (7) and
+ * (2), warnings (3, 6), re-warnings (8), alert to warning (7) and
  * restorals (0, 5). Acknowledgments are logged with type 99 and excluded by
  * the callers.
  *
@@ -602,7 +603,8 @@ function thold_dash_bucket_seconds(array $window): int {
 function thold_dash_event_sums(): string {
 	return 'SUM(tl.status IN (1, 4)) AS alerts,
 		SUM(tl.status IN (3, 6)) AS warnings,
-		SUM(tl.status IN (2, 8)) AS realerts,
+		SUM(tl.status = 2) AS realerts,
+		SUM(tl.status = 8) AS rewarnings,
 		SUM(tl.status = 7) AS downgrades,
 		SUM(tl.status IN (0, 5)) AS restorals';
 }
@@ -645,7 +647,7 @@ function thold_dash_event_label(int $status, int $type): array {
  * @param int   $begin The start (unix time).
  * @param int   $end   The end (unix time).
  *
- * @return array{alerts: int, warnings: int, realerts: int, downgrades: int, restorals: int, breaches: int}
+ * @return array{alerts: int, warnings: int, realerts: int, rewarnings: int, downgrades: int, restorals: int, breaches: int}
  */
 function thold_dash_log_totals(array $sites, int $begin, int $end): array {
 	static $cache = [];
@@ -664,7 +666,7 @@ function thold_dash_log_totals(array $sites, int $begin, int $end): array {
 
 		$totals = [];
 
-		foreach (['alerts', 'warnings', 'realerts', 'downgrades', 'restorals'] as $column) {
+		foreach (['alerts', 'warnings', 'realerts', 'rewarnings', 'downgrades', 'restorals'] as $column) {
 			$totals[$column] = (int) ($row[$column] ?? 0);
 		}
 
@@ -702,7 +704,7 @@ function thold_dash_log_series(array $sites): array {
 		$bucket = min($count - 1, max(0, (int) $row['bucket']));
 
 		$series['alerts'][$bucket]    += (int) $row['alerts'] + (int) $row['realerts'];
-		$series['warnings'][$bucket]  += (int) $row['warnings'] + (int) $row['downgrades'];
+		$series['warnings'][$bucket]  += (int) $row['warnings'] + (int) $row['rewarnings'] + (int) $row['downgrades'];
 		$series['restorals'][$bucket] += (int) $row['restorals'];
 	}
 
@@ -813,16 +815,16 @@ function thold_dash_threshold_td(array $row): string {
 }
 
 /**
- * The Thresholds tab URL filtered to a device.
+ * The Thresholds tab URL listing every threshold of a device, with the tab's
+ * other remembered filters cleared.
  *
- * @param int $host_id The device.
+ * @param int[] $sites   The Site scope.
+ * @param int   $host_id The device.
  *
  * @return string
  */
-function thold_dash_device_url(int $host_id): string {
-	global $config;
-
-	return $config['url_path'] . 'plugins/thold/thold_graph.php?action=thold&host_id=' . $host_id;
+function thold_dash_device_url(array $sites, int $host_id): string {
+	return thold_dash_list_url($sites, -1, $host_id);
 }
 
 /**
@@ -970,6 +972,7 @@ function thold_dash_body_events(array $sites): string {
 			['count' => $totals['alerts'], 'severity' => 'down', 'label' => __('Alerts', 'thold')],
 			['count' => $totals['realerts'], 'severity' => 'down', 'label' => __('Re-Alerts', 'thold')],
 			['count' => $totals['warnings'] + $totals['downgrades'], 'severity' => 'warn', 'label' => __('Warnings', 'thold')],
+			['count' => $totals['rewarnings'], 'severity' => 'warn', 'label' => __('Re-Warnings', 'thold')],
 			['count' => $totals['restorals'], 'severity' => 'up', 'label' => __('Restorals', 'thold')],
 		]) ?: thold_dash_empty(__('No threshold events in this timespan.', 'thold')));
 }
@@ -1065,7 +1068,10 @@ function thold_dash_body_templates(array $sites, ?int $lines = null): string {
 
 	$bars = [];
 
-	foreach (array_slice($templates, 0, 5) as $template) {
+	// In a panel the bars leave room for the table header, a row and the "+N more" line.
+	$limit = $lines === null ? 5 : max(0, min(5, $lines - 3));
+
+	foreach (array_slice($templates, 0, $limit) as $template) {
 		if ($template['events'] > 0) {
 			$bars[] = ['label' => $template['name'], 'value' => $template['events'], 'display' => number_format_i18n($template['events'], 0), 'severity' => $template['alerting'] > 0 ? 'down' : 'warn'];
 		}
@@ -1205,7 +1211,7 @@ function thold_dash_body_devices(array $sites, ?int $lines = null): string {
 
 	foreach (array_slice($devices, 0, thold_dash_take(cacti_sizeof($devices), $lines, 1), true) as $id => $device) {
 		$name  = $device['name'] !== '' ? $device['name'] : __('Device %d', $id, 'thold');
-		$html .= '<tr><td class="tholdDashName" title="' . html_escape($name) . '"><a class="linkEditMain" href="' . html_escape(thold_dash_device_url($id)) . '">' . html_escape($name) . '</a></td>'
+		$html .= '<tr><td class="tholdDashName" title="' . html_escape($name) . '"><a class="linkEditMain" href="' . html_escape(thold_dash_device_url($sites, $id)) . '">' . html_escape($name) . '</a></td>'
 			. thold_dash_num_td(number_format_i18n($device['total'], 0), $device['total'])
 			. thold_dash_num_td(number_format_i18n($device['breached'], 0), $device['breached'])
 			. thold_dash_num_td(number_format_i18n($device['events'], 0), $device['events']) . '</tr>';
@@ -1540,8 +1546,35 @@ function thold_dash_body_run_stats(): string {
 }
 
 /**
+ * The ids of the devices the dashboard user may see under Cacti's device
+ * permissions, or null when Cacti runs without authentication. Memoized per
+ * user.
+ *
+ * @return int[]|null
+ */
+function thold_dash_allowed_host_ids(): ?array {
+	static $cache = [];
+
+	if ((int) read_config_option('auth_method') === 0) {
+		return null;
+	}
+
+	$user = thold_dash_user();
+
+	if (!isset($cache[$user])) {
+		$total = 0;
+		$rows  = get_allowed_devices('', 'description', '', $total, $user);
+
+		$cache[$user] = array_map('intval', array_column(is_array($rows) ? $rows : [], 'id'));
+	}
+
+	return $cache[$user];
+}
+
+/**
  * The notification queue of a Site scope: pending and retrying now, sent and
- * failed in the timespan.
+ * failed in the timespan. Only rows of devices the dashboard user may see are
+ * counted.
  *
  * @param int[] $sites The Site scope.
  *
@@ -1552,6 +1585,13 @@ function thold_dash_notify_counts(array $sites): array {
 
 	[$site_where, $site_params] = thold_dash_site_clause($sites);
 
+	$where = $site_where !== '' ? [$site_where] : [];
+	$hosts = thold_dash_allowed_host_ids();
+
+	if ($hosts !== null) {
+		$where[] = cacti_sizeof($hosts) ? 'nq.host_id IN (' . implode(', ', $hosts) . ')' : '1 = 0';
+	}
+
 	$row = db_fetch_row_prepared('SELECT SUM(nq.event_processed = 0) AS pending,
 		SUM(nq.event_processed = 0 AND nq.attempt_count > 0) AS retrying,
 		SUM(nq.event_processed = 1 AND nq.error_code = 0 AND nq.event_processed_time BETWEEN FROM_UNIXTIME(?) AND FROM_UNIXTIME(?)) AS sent,
@@ -1559,7 +1599,7 @@ function thold_dash_notify_counts(array $sites): array {
 		FROM notification_queue AS nq
 		LEFT JOIN host AS h
 		ON h.id = nq.host_id
-		' . ($site_where !== '' ? 'WHERE ' . $site_where : ''),
+		' . (cacti_sizeof($where) ? 'WHERE ' . implode(' AND ', $where) : ''),
 		array_merge([$window['begin'], $window['end'], $window['begin'], $window['end']], $site_params));
 
 	return [
@@ -1741,7 +1781,7 @@ function thold_dash_card_state(string $key, array $sites): string {
 			$window = thold_dash_window();
 			$totals = thold_dash_log_totals($sites, $window['begin'], $window['end']);
 
-			return $totals['alerts'] + $totals['realerts'] > 0 ? 'down' : ($totals['warnings'] + $totals['downgrades'] > 0 ? 'warn' : 'up');
+			return $totals['alerts'] + $totals['realerts'] > 0 ? 'down' : ($totals['warnings'] + $totals['rewarnings'] + $totals['downgrades'] > 0 ? 'warn' : 'up');
 		case 'ack':
 			foreach (thold_dash_thresholds($sites) as $row) {
 				if ($row['acknowledgment'] === 'on' && $row['state'] !== 'nodevice') {
