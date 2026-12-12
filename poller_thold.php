@@ -102,6 +102,17 @@ if (!register_process_start('thold', 'master', $config['poller_id'], read_config
 // perform all key thold functions
 perform_thold_processes();
 
+// Keep the Threshold Dashboard's snapshot on the main data collector; skipped while nobody opens the dashboard
+if ($config['poller_id'] == 1) {
+	include_once($config['base_path'] . '/plugins/thold/includes/dashboard.php');
+
+	try {
+		thold_dash_cache_refresh();
+	} catch (Throwable $e) {
+		cacti_log('WARNING: Unable to refresh the Threshold Dashboard snapshot: ' . $e->getMessage(), false, 'THOLD');
+	}
+}
+
 unregister_process('thold', 'master', $config['poller_id']);
 
 /**

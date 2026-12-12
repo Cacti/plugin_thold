@@ -66,6 +66,12 @@ function thold_poller_bottom(): void {
 	} else {
 		cacti_log('FATAL: The Threshold Processing Script \'poller_thold.php\' is missing', false, 'THOLD');
 	}
+
+	// Keep the Threshold Dashboard's Intropage panels registered (a no-op when unchanged)
+	if ((int) ($config['poller_id'] ?? 1) === 1) {
+		include_once(__DIR__ . '/intropage.php');
+		thold_intropage_sync();
+	}
 }
 
 /**

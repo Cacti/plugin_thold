@@ -1216,6 +1216,49 @@ function thold_notification_record_deliveries(array $records, int|string $pid, m
 }
 
 /**
+ * thold_notification_run_command - runs a claimed command notification with only the THOLD_*
+ * environment queued with it, clearing the variables an earlier command set, then records the
+ * command's output and marks the entry processed.
+ *
+ * @param array      $r      The claimed notification_queue row.
+ * @param int|string $pid    The worker's process id, which owns the claim.
+ * @param string     $topic  The notification topic.
+ * @param float      $nstart microtime(true) when processing of the row began.
+ *
+ * @return void
+ */
+function thold_notification_run_command(array $r, int|string $pid, string $topic, float $nstart): void {
+	$data = json_decode($r['event_data'], true);
+
+	['environment' => $environment, 'command' => $command, 'data' => $data] = thold_notification_fields($data, ['environment', 'command', 'data']);
+
+	$output = [];
+	$return = 0;
+
+	thold_clear_environ();
+
+	if (cacti_sizeof($environment)) {
+		foreach ($environment as $e) {
+			putenv($e);
+		}
+	}
+
+	exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+
+	thold_process_command_output($output, $return, $topic, $data, $command);
+
+	$nend = microtime(true);
+
+	thold_notification_complete('UPDATE notification_queue
+		SET error_code = ?, error_message = ?, event_processed = 1, event_processed_time=NOW(), event_processed_runtime = ?
+		WHERE id = ?
+		AND process_id = ?',
+		[$return, thold_notification_error_message(implode("\n", $output)), $nend - $nstart, $r['id'], $pid],
+		[$r['id']],
+		$pid);
+}
+
+/**
  * process_device_notifications - drains this worker's claimed device up/down notification_queue
  * entries (mail and command topics), sending mail (optionally consolidating all device
  * notifications for this run into a single digest email) or running the configured command, and
@@ -1359,32 +1402,7 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 					break;
 				case 'thold_dhost_cmd':
 				case 'thold_uhost_cmd':
-					$data = json_decode($r['event_data'], true);
-
-					['environment' => $environment, 'command' => $command, 'data' => $data] = thold_notification_fields($data, ['environment', 'command', 'data']);
-
-					$output = [];
-					$return = 0;
-
-					if (cacti_sizeof($environment)) {
-						foreach ($environment as $e) {
-							putenv($e);
-						}
-					}
-
-					exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
-
-					thold_process_command_output($output, $return, $topic, $data, $command);
-
-					$nend = microtime(true);
-
-					thold_notification_complete('UPDATE notification_queue
-						SET error_code = ?, error_message = ?, event_processed = 1, event_processed_time=NOW(), event_processed_runtime = ?
-						WHERE id = ?
-						AND process_id = ?',
-						[$return, thold_notification_error_message(implode("\n", $output)), $nend - $nstart, $r['id'], $pid],
-						[$r['id']],
-						$pid);
+					thold_notification_run_command($r, $pid, (string) $topic, (float) $nstart);
 
 					break;
 				default:
@@ -1524,32 +1542,7 @@ function process_non_device_notifications(int|string $pid, int|string $max_recor
 
 					break;
 				case 'thold_cmd':
-					$data = json_decode($r['event_data'], true);
-
-					['environment' => $environment, 'command' => $command, 'data' => $data] = thold_notification_fields($data, ['environment', 'command', 'data']);
-
-					$output = [];
-					$return = 0;
-
-					if (cacti_sizeof($environment)) {
-						foreach ($environment as $e) {
-							putenv($e);
-						}
-					}
-
-					exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
-
-					thold_process_command_output($output, $return, $topic, $data, $command);
-
-					$nend = microtime(true);
-
-					thold_notification_complete('UPDATE notification_queue
-						SET error_code = ?, error_message = ?, event_processed = 1, event_processed_time=NOW(), event_processed_runtime = ?
-						WHERE id = ?
-						AND process_id = ?',
-						[$return, thold_notification_error_message(implode("\n", $output)), $nend - $nstart, $r['id'], $pid],
-						[$r['id']],
-						$pid);
+					thold_notification_run_command($r, $pid, (string) $topic, (float) $nstart);
 
 					break;
 				default:

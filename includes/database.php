@@ -1018,6 +1018,10 @@ function thold_setup_database(): void {
 	$data['comment']   = 'Holds Transactions to be processed by Thold';
 	api_plugin_db_table_create('thold', 'notification_queue', $data);
 
+	// The Threshold Dashboard's snapshot, kept by the thold run
+	include_once(__DIR__ . '/dashboard_data.php');
+	thold_dash_cache_create();
+
 	// Core's db_add_index() drops and rebuilds an index that already exists, and Cacti ships these
 	foreach ([['data_local', 'data_template_id'], ['data_local', 'snmp_query_id'], ['host_snmp_cache', 'snmp_query_id']] as [$table, $column]) {
 		if (!db_index_exists($table, $column)) {

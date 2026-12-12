@@ -202,6 +202,10 @@ function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null
 		thold_setup_database();
 		thold_snmpagent_cache_install();
 	}
+
+	// Register the Threshold Dashboard cards as Intropage panels (a no-op without Intropage)
+	include_once($config['base_path'] . '/plugins/thold/includes/intropage.php');
+	thold_intropage_sync(true);
 	// @codeCoverageIgnoreEnd
 
 	return null;
@@ -217,6 +221,10 @@ function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null
 function plugin_thold_uninstall(): void {
 	// Do any extra Uninstall stuff here
 	thold_snmpagent_cache_uninstall();
+
+	// Withdraw the Threshold Dashboard's Intropage panels
+	include_once(__DIR__ . '/includes/intropage.php');
+	thold_intropage_unregister();
 
 	// Remove items from the settings table
 	db_execute('DELETE FROM settings

@@ -26,6 +26,14 @@ if (!function_exists('html_host_filter')) {
 	}
 }
 
+/*
+ * Read the recording switch when the file loads: threshold commands run by
+ * earlier tests clear the THOLD_* environment, this variable included.
+ */
+if (!defined('THOLD_TEST_RECORD_GOLDEN')) {
+	define('THOLD_TEST_RECORD_GOLDEN', getenv('THOLD_RECORD_GOLDEN') === '1');
+}
+
 /**
  * Byte-for-byte record of every filter form the list pages print.
  *
@@ -93,7 +101,7 @@ final class FilterFormGoldenTest extends TestCase {
 		$name   = preg_replace('/[^a-z0-9]+/', '-', strtolower("$file-$function-$state"));
 		$golden = dirname(__DIR__) . "/Fixtures/filter-markup/$name.golden";
 
-		if (getenv('THOLD_RECORD_GOLDEN') === '1') {
+		if (THOLD_TEST_RECORD_GOLDEN) {
 			@mkdir(dirname($golden), 0777, true);
 			file_put_contents($golden, $actual);
 		}

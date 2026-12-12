@@ -700,6 +700,38 @@ final class NotificationQueueClaimTest extends TestCase {
 	}
 
 	/**
+	 * The worker runs queued commands one after another in one process, so it
+	 * clears the THOLD_* variables an earlier command left before applying the
+	 * next command's own.
+	 *
+	 * @return void
+	 */
+	public function testQueuedCommandsStartFromAClearedEnvironment(): void {
+		foreach (['thold_dhost_cmd' => 'process_device_notifications', 'thold_cmd' => 'process_non_device_notifications'] as $topic => $process) {
+			CactiStubs::reset();
+			putenv('THOLD_STALE=earlier command');
+			CactiStubs::willReturn('db_fetch_assoc_prepared', [[
+				'id'         => 103,
+				'topic'      => $topic,
+				'event_data' => json_encode([
+					'environment' => ['THOLD_EXTERNAL_ID=INC-7'],
+					'command'     => 'true',
+					'data'        => ['id' => 7],
+				]),
+			]]);
+
+			try {
+				$process(77, 'all', 0);
+
+				$this->assertFalse(getenv('THOLD_STALE'), $topic);
+				$this->assertSame('INC-7', getenv('THOLD_EXTERNAL_ID'), $topic);
+			} finally {
+				thold_clear_environ();
+			}
+		}
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testIndividualDeviceMailCompletionRequiresItsOwner(): void {

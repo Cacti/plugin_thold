@@ -244,6 +244,72 @@ different sources.  These forks of thold are not necessarily compatible with the
 current version of Cacti's thold plugin.  Please be aware of this when
 installing thold for the first time.
 
+## Threshold Dashboard
+
+The Thold page opens on its Dashboard tab (`thold_graph.php?action=dashboard`),
+a dashboard of cards built on Cacti's shared Card API; the threshold list is
+the Thresholds tab (`thold_graph.php?action=thold`).  It needs the View
+Thresholds realm, and every card shows only the thresholds the user may see
+under Cacti's graph permissions.
+
+- **Site**: a multi-select filter (All Sites, No Site and each Site holding
+  thresholds) that scopes every card.  It is remembered per user.  No Site also
+  covers devices whose Site was deleted.
+- **Timespan**: Cacti's graph timespan, a preset or a custom From/To range.  It
+  drives the cards built from the Threshold Log; a card says when the timespan
+  reaches back further than the log is kept (Log Retention).
+- **Cards**: each card says what it measures and whether it shows the current
+  state ("now") or the timespan.
+
+| Card | Shows |
+|---|---|
+| Threshold Health | Thresholds per state (Alert, Baseline Alert, Warning, Breaching, Ack Required, OK, Disabled) and the share of enabled thresholds within limits |
+| Breach Events | New alerts and warnings in the timespan, the change from the previous period, a column per interval and the split by event type |
+| Breached Thresholds | Thresholds past their limits now, alerts first, with the current value and how long they have been in that state |
+| Breaches by Template | Breaches per threshold template, with the thresholds and those breached now per template |
+| Alerts and Restorals | Alerts, warnings and restorals per interval |
+| Threshold Types | Thresholds per type (High / Low, Baseline Deviation, Time Based) and those breached now |
+| Top Devices | Devices with the most breached thresholds and breaches, linked to their thresholds |
+| Noisiest Thresholds | Thresholds that breached most often in the timespan |
+| Awaiting Acknowledgment | Thresholds that require an acknowledgment, oldest first |
+| Device Status | Up, down and recovering devices among those holding thresholds |
+| Run Statistics | The latest threshold check against the polling interval, per data collector with the Threshold Daemon, and the daemon's heartbeat and queue (Configure Thresholds realm) |
+| Notification Queue | Notifications pending and retrying now, sent and failed in the timespan (Manage Notification realm) |
+| Recent Events | The latest Threshold Log entries |
+
+Cards can be reordered, removed, added back, expanded, opened in a dialog and
+refreshed one at a time or together, with an optional auto-refresh.  The layout
+and refresh interval are saved per user.  The Card API stylesheets and script
+(`css/cards.css`, `css/card-widgets.css`, `js/cards.js`) are copies of Cacti
+core's and load only on Cacti releases that do not ship them.
+
+### Caching
+
+The threshold cards are worked out from `thold_data` and the Threshold Log,
+which takes a while on a large install.  At the end of each thold run, the main
+data collector builds a snapshot of them for every Site over the last day and
+keeps it as JSON in `plugin_thold_dashboard_cache`.  It does not do this while
+nobody has opened the dashboard for a day.
+
+The dashboard reads the snapshot only when it is exactly what a live read would
+show: the timespan is Last Day, and the viewer sees every graph (no
+authentication, or graph permissions without exceptions).  The card hints then
+say when it was taken ("as of 14:05").  A card's refresh button and Refresh all
+read live, and a refresh by such a viewer also rebuilds the snapshot.  Users
+with restricted graph permissions, other timespans and the Intropage panels are
+always read live.  Device Status, Run Statistics, Notification Queue and Recent
+Events are always read live.
+
+### Intropage panels
+
+When the Intropage plugin is installed, every card is also registered as an
+Intropage panel (`thold_dash_<card>`): on install, again from the poller when
+the definitions change, and withdrawn on uninstall.  The panels are rendered
+for each user with that user's permissions, cover the last day, size their
+tables to the panel's rows and link to the dashboard for the rest.  They
+declare Intropage's `site` filter, so Intropage's Site filter scopes them
+exactly as the dashboard's own does.
+
 ## Design documents
 
 Proposals that are under discussion live in [docs/](docs/):
