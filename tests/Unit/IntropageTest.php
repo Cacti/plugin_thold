@@ -295,5 +295,59 @@ final class IntropageTest extends TestCase {
 
 		$this->assertStringContainsString('do not have permission to view the Threshold Dashboard', $panel['data']);
 		$this->assertSame('grey', $panel['alarm']);
+
+		// A real user the realm is not granted to
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_realms', 5);
+
+		thold_intropage_update(['panel_id' => 'thold_dash_health'], 4005);
+
+		[$panel, $user] = $GLOBALS['thold_test_ip']['saved'][1];
+
+		$this->assertSame(4005, $user);
+		$this->assertStringContainsString('do not have permission to view the Threshold Dashboard', $panel['data']);
+		$this->assertSame([105, 4005], CactiStubs::callsTo('is_realm_allowed')[0]['params']);
+	}
+
+	public function testUpdateScopesEachPanelUserByTheirOwnGraphPermissions(): void {
+		CactiStubs::$configOptions['auth_method'] = '1';
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_realms', 5);
+		CactiStubs::willAlwaysReturn('is_realm_allowed', true);
+		CactiStubs::willAlwaysReturn('get_policy_where', 'WHERE gl.id IN (SELECT policy_marker)');
+
+		$seen = [];
+
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', function ($sql) use (&$seen) {
+			$seen[] = $_SESSION;
+
+			return [];
+		});
+
+		// What the poller's session holds after rendering an earlier user
+		$_SESSION = ['sess_user_id' => 4003, 'sess_simple_perms' => true, 'sess_user_config_array' => ['hide_disabled' => 'on'], 'sess_user_realms' => [105 => true]];
+		$before   = $_SESSION;
+
+		CactiStubs::willAlwaysReturn('get_simple_graph_perms', true);
+		thold_intropage_update(['panel_id' => 'thold_dash_events', 'id' => 3, 'vars' => []], 4003);
+
+		$this->assertSame([], CactiStubs::callsTo('get_policy_where'));
+
+		CactiStubs::willAlwaysReturn('get_simple_graph_perms', false);
+		thold_intropage_update(['panel_id' => 'thold_dash_events', 'id' => 4, 'vars' => []], 4004);
+
+		$queries = array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql');
+		$scoped  = array_values(array_filter($queries, fn ($sql) => strpos($sql, 'policy_marker') !== false));
+
+		$this->assertNotEmpty(array_filter($scoped, fn ($sql) => strpos($sql, 'FROM thold_data') !== false), 'the threshold query carries the policy');
+		$this->assertNotEmpty(array_filter($scoped, fn ($sql) => strpos($sql, 'FROM plugin_thold_log') !== false), 'the log query carries the policy');
+
+		// No per-user session cache reaches either render, and the session comes back as it was
+		$this->assertNotEmpty($seen);
+
+		foreach ($seen as $session) {
+			$this->assertSame(['sess_user_id' => 4003], $session);
+		}
+
+		$this->assertSame($before, $_SESSION);
+		$this->assertSame(0, thold_dash_user());
 	}
 }

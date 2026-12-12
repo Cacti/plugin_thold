@@ -36,6 +36,22 @@
 include_once(__DIR__ . '/functions.php');
 include_once(__DIR__ . '/dashboard.php');
 
+/* The per-user session caches cleared around each panel render: the keys
+ * core's auth_clear_session_caches() clears (not in every supported release)
+ * plus the permissions key, as intropage_panel_render() does. User settings
+ * such as hide_disabled are cached in sess_user_config_array. */
+const THOLD_INTROPAGE_SESSION_KEYS = [
+	'sess_user_realms',
+	'sess_user_config_array',
+	'sess_config_array',
+	'sess_auth_names',
+	'sess_tree_perms',
+	'sess_simple_perms',
+	'sess_simple_template_perms',
+	'selected_theme',
+	'sess_user_language',
+	'sess_user_perms_key',
+];
 /**
  * The request variable type of the panels' 'site' variable: numeric_list when
  * the installed Intropage supports it, otherwise string, which older
@@ -350,21 +366,32 @@ function thold_intropage_render(string $key, array $sites, int $lines = 5): arra
  * @return void
  */
 function thold_intropage_update(array $panel, int $user_id): void {
-	if ($user_id <= 0 || !thold_dash_realm_allowed('thold_graph.php', $user_id)) {
-		$result = ['data' => thold_intropage_notice(__('You do not have permission to view the Threshold Dashboard.', 'thold')), 'alarm' => 'grey'];
-	} else {
-		thold_dash_user($user_id);
+	/* Intropage's poller renders every user's panels in one process and only
+	 * switches sess_user_id, so permissions and settings that older cores
+	 * cache in the session must not carry over from the previous user. */
+	$saved = $_SESSION ?? [];
 
-		$now = time();
+	foreach (THOLD_INTROPAGE_SESSION_KEYS as $key) {
+		unset($_SESSION[$key]);
+	}
 
-		thold_dash_window(['begin' => $now - 86400, 'end' => $now, 'custom' => false, 'preset' => GT_LAST_DAY]);
+	try {
+		if ($user_id <= 0 || !thold_dash_realm_allowed('thold_graph.php', $user_id)) {
+			$result = ['data' => thold_intropage_notice(__('You do not have permission to view the Threshold Dashboard.', 'thold')), 'alarm' => 'grey'];
+		} else {
+			thold_dash_user($user_id);
 
-		try {
+			$now = time();
+
+			thold_dash_window(['begin' => $now - 86400, 'end' => $now, 'custom' => false, 'preset' => GT_LAST_DAY]);
+
 			$sites  = thold_dash_known_sites(thold_dash_site_list($panel['vars']['site'] ?? '-1'));
 			$result = thold_intropage_render(thold_intropage_card_key((string) ($panel['panel_id'] ?? '')), $sites, thold_intropage_lines($panel, $user_id));
-		} finally {
-			thold_dash_user(0);
 		}
+	} finally {
+		thold_dash_user(0);
+
+		$_SESSION = $saved;
 	}
 
 	$panel['data']  = $result['data'];
