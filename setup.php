@@ -291,8 +291,20 @@ function plugin_thold_upgrade(): bool {
 			return true;
 		}
 
-		plugin_thold_install(true);
-		thold_prune_files();
+		// One request upgrades; the others carry on and see the new version on a later load
+		if (!thold_upgrade_lock()) {
+			return true;
+		}
+
+		try {
+			// Another request may have finished the upgrade while this one waited to look
+			if (db_fetch_cell('SELECT version FROM plugin_config WHERE directory="thold"') != $current) {
+				plugin_thold_install(true);
+				thold_prune_files();
+			}
+		} finally {
+			thold_upgrade_unlock();
+		}
 	}
 
 	return true;

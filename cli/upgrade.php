@@ -32,7 +32,19 @@ include_once('./plugins/thold/includes/database.php');
 
 print 'Force Running Thold Upgrade' . PHP_EOL;
 
-if (thold_upgrade_database(true) === false) {
+if (!thold_upgrade_lock()) {
+	print 'ERROR: Another Thold upgrade is running. Try again when it has finished.' . PHP_EOL;
+
+	exit(1);
+}
+
+try {
+	$refused = thold_upgrade_database(true) === false;
+} finally {
+	thold_upgrade_unlock();
+}
+
+if ($refused) {
 	print 'ERROR: This Thold install is older than ' . THOLD_UPGRADE_BASELINE . ' and was not upgraded.' . PHP_EOL;
 	print 'Run \'php plugins/thold/cli/upgrade_legacy.php\' from the Cacti directory first.' . PHP_EOL;
 

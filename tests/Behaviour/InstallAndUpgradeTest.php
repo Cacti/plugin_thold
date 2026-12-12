@@ -35,6 +35,7 @@ thold_test_load(dirname(__DIR__, 2) . '/includes/settings.php');
 thold_test_load(dirname(__DIR__, 2) . '/includes/tab.php');
 thold_test_load(dirname(__DIR__, 2) . '/includes/database.php');
 thold_test_load(dirname(__DIR__, 2) . '/setup.php');
+thold_test_load(dirname(__DIR__, 2) . '/includes/upgrade_legacy.php');
 
 /*
  * The schema installer functions of Cacti core. Each call is kept in full for the
@@ -577,5 +578,169 @@ describe('Feature: an install is checked against the upgrade baseline', function
 	})->with([
 		'on the web'          => [true, 1],
 		'on the command line' => [false, 0],
+	]);
+});
+
+describe('Feature: an upgrade keeps the schema it builds and runs once', function () {
+	test('the upgrade widens the threshold name without changing whether it may be empty', function () {
+		// Given the schema the plugin builds and the statement the upgrade widens the name with
+		thold_setup_database();
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/includes/database.php');
+
+		preg_match('/MODIFY COLUMN name varchar\(255\) ([^\'"]*)[\'"]/', $source, $alter);
+
+		// When the two are compared
+		$nullable = bdd_install_columns('thold_data')['name']['NULL'];
+
+		// Then both allow an empty name, so neither undoes the other on the next upgrade
+		expect($nullable)->toBeTrue()
+			->and(trim($alter[1] ?? ''))->toBe('NULL');
+	});
+
+	test('a device or device template is associated with a threshold template once', function ($table, $key, array $columns) {
+		// Given a database whose association tables lack their unique keys
+		thold_setup_database();
+
+		$declared = bdd_install_table($table)['unique_keys'] ?? [];
+		$added    = array_values(array_filter($GLOBALS['bdd_install_schema'], function ($call) use ($table) {
+			return $call[0] === 'db_add_index' && $call[1] === $table;
+		}));
+		$deduped  = array_values(array_filter(CactiStubs::callsTo('db_execute'), function ($call) use ($table) {
+			return strpos($call['sql'], "DELETE newer FROM $table AS newer") !== false;
+		}));
+
+		// Then the repeats are removed first, and the unique key is declared and added
+		expect($declared)->toBe([['name' => $key, 'columns' => implode('`, `', $columns)]])
+			->and($added)->toBe([['db_add_index', $table, 'UNIQUE INDEX', $key, $columns]])
+			->and($deduped)->toHaveCount(1)
+			->and(preg_replace('/\s+/', ' ', $deduped[0]['sql']))->toContain("ON newer.{$columns[0]} = older.{$columns[0]} AND newer.{$columns[1]} = older.{$columns[1]} AND newer.id > older.id");
+	})->with([
+		'device'          => ['plugin_thold_host', 'host_thold_template', ['host_id', 'thold_template_id']],
+		'device template' => ['plugin_thold_host_template', 'host_template_thold_template', ['host_template_id', 'thold_template_id']],
+	]);
+
+	test('a unique key that is already there is left alone, and a missing table is not deduplicated', function () {
+		// Given both keys present and the device template table missing
+		CactiStubs::willAlwaysReturn('db_index_exists', true);
+		CactiStubs::willReturnFor('db_table_exists', 'plugin_thold_host_template', false);
+
+		thold_setup_database();
+
+		$deduped = array_filter(CactiStubs::callsTo('db_execute'), function ($call) {
+			return strpos($call['sql'], 'DELETE newer FROM') !== false;
+		});
+
+		// Then no index is added and only the device table is deduplicated
+		expect(array_filter($GLOBALS['bdd_install_schema'], fn($call) => $call[0] === 'db_add_index' && strpos($call[1], 'plugin_thold_host') === 0))->toBe([])
+			->and(array_values(array_map(fn($call) => preg_replace('/\s+/', ' ', $call['sql']), $deduped)))->toHaveCount(1)
+			->and(array_values($deduped)[0]['sql'])->toContain('DELETE newer FROM plugin_thold_host AS newer');
+	});
+});
+
+describe('Feature: the legacy upgrade keeps what the schema build would lose', function () {
+	test('settings that followed old columns are kept before the build adds those columns', function () {
+		// Given a 1.0.5 install with a per-threshold body and trigger commands, and no misspelled column
+		CactiStubs::willReturn('db_column_exists', true);
+		CactiStubs::willReturn('db_column_exists', true);
+		CactiStubs::willReturn('db_column_exists', false);
+
+		thold_legacy_preserve_columns('1.0.5');
+
+		// Then both settings are switched on and nothing is altered
+		expect(CactiStubs::$configOptions['thold_enable_per_thold_body'] ?? null)->toBe('on')
+			->and(CactiStubs::$configOptions['thold_enable_scripts'] ?? null)->toBe('on')
+			->and(CactiStubs::callsTo('db_execute'))->toBe([]);
+	});
+
+	test('the misspelled acknowledgement column is renamed, or merged and dropped', function (array $exists, array $statements) {
+		// Given a 1.2 install with the misspelled column and maybe the correct one as well
+		foreach ($exists as $answer) {
+			CactiStubs::willReturn('db_column_exists', $answer);
+		}
+
+		thold_legacy_preserve_columns('1.2');
+
+		// Then its values survive under the correct name
+		expect(array_map(fn($call) => preg_replace('/\s+/', ' ', $call['sql']), CactiStubs::callsTo('db_execute')))->toBe($statements)
+			->and(CactiStubs::$configOptions)->not->toHaveKey('thold_enable_scripts');
+	})->with([
+		'only the misspelled column' => [[true, false], ['ALTER TABLE thold_data CHANGE COLUMN acknowledgement acknowledgment char(3) NOT NULL default ""']],
+		'both columns'               => [[true, true], ['UPDATE thold_data SET acknowledgment = acknowledgement WHERE acknowledgment = ""', 'ALTER TABLE thold_data DROP COLUMN acknowledgement']],
+	]);
+
+	test('an install from 1.2.1 on needs nothing kept', function () {
+		thold_legacy_preserve_columns('1.2.1');
+
+		expect(CactiStubs::callsTo('db_column_exists'))->toBe([])
+			->and(CactiStubs::callsTo('db_execute'))->toBe([]);
+	});
+});
+
+describe('Feature: only one request runs an upgrade', function () {
+	afterEach(function () {
+		unset($GLOBALS['thold_task_registry_hostname'], $GLOBALS['thold_task_shutdown'], $GLOBALS['thold_task_ids'], $GLOBALS['thold_upgrade_lease']);
+		$GLOBALS['thold_task_registry_converted'] = false;
+	});
+
+	test('on Cacti 1.2 the upgrade holds a named lock and releases it', function ($granted) {
+		// Given a Cacti without the cluster-wide process registry
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', $granted);
+
+		// When the upgrade lock is taken and released
+		$held = thold_upgrade_lock();
+		thold_upgrade_unlock();
+
+		$sql = array_map(fn($call) => $call['sql'], CactiStubs::callsTo('db_fetch_cell'));
+
+		// Then the named lock is asked for without waiting and released
+		expect($held)->toBe($granted === 1)
+			->and($sql)->toBe(["SELECT GET_LOCK(CONCAT(DATABASE(), ':thold_upgrade'), 0)", "SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':thold_upgrade'))"]);
+	})->with([
+		'granted' => [1],
+		'held by another request' => [0],
+	]);
+
+	test('with the process registry the upgrade registers a task and removes it', function () {
+		// Given a host-aware Cacti whose registry admits the task
+		// Any defined function stands in for core's registry host name lookup
+		$GLOBALS['thold_task_registry_hostname']  = 'gethostname';
+		$GLOBALS['thold_task_registry_converted'] = true;
+		$GLOBALS['thold_task_shutdown']           = true;
+		CactiStubs::willAlwaysReturn('db_fetch_insert_id', '17');
+
+		// When the upgrade lock is taken and released
+		$held = thold_upgrade_lock();
+		thold_upgrade_unlock();
+
+		$removed = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), fn($call) => strpos($call['sql'], 'DELETE FROM processes') !== false));
+
+		// Then the upgrade task row it registered is the one removed, and no named lock is used
+		expect($held)->toBeTrue()
+			->and(CactiStubs::callsTo('db_fetch_cell'))->toBe([])
+			->and(end($removed)['params'])->toBe([17, 'thold', 'upgrade', 0]);
+	});
+});
+
+describe('Feature: a page load that finds the plugin out of date upgrades it once', function () {
+	test('a request that does not get the upgrade lock, or finds the upgrade done, leaves it alone', function ($lock, array $versions, array $expected) {
+		// Given a plugin page and a recorded version older than the code
+		CactiStubs::willAlwaysReturn('get_current_page', 'thold.php');
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', function () use (&$versions) {
+			return array_shift($versions);
+		});
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', $lock);
+
+		// When the upgrade check runs
+		$result = plugin_thold_upgrade();
+
+		// Then nothing is reinstalled, and a lock that was taken is released
+		$asked = array_map(fn($call) => preg_match('/(GET_LOCK|RELEASE_LOCK|plugin_config)/', $call['sql'], $m) ? $m[1] : '', CactiStubs::callsTo('db_fetch_cell'));
+
+		expect($result)->toBeTrue()
+			->and($asked)->toBe($expected)
+			->and(CactiStubs::callsTo('api_plugin_register_hook'))->toBe([]);
+	})->with([
+		'another request holds the lock'        => [0, ['1.6'], ['plugin_config', 'GET_LOCK']],
+		'the upgrade finished meanwhile'        => [1, ['1.6', plugin_thold_version()['version']], ['plugin_config', 'GET_LOCK', 'plugin_config', 'RELEASE_LOCK']],
 	]);
 });

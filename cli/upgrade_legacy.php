@@ -50,6 +50,7 @@ include('./include/cli_check.php');
 include_once($config['base_path'] . '/plugins/thold/setup.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 include_once($config['base_path'] . '/plugins/thold/includes/database.php');
+include_once($config['base_path'] . '/plugins/thold/includes/upgrade_legacy.php');
 
 // The oldest install this script still migrates
 define('THOLD_LEGACY_MINIMUM', '1.0');
@@ -127,6 +128,17 @@ if ($dry_run) {
 	print 'Dry run: no changes made.' . PHP_EOL;
 	exit(0);
 }
+
+/*
+ * Core keeps a column check's answer for the rest of the request unless this is defined, so the
+ * migrations below would see the columns as they were before the preserve step and the build.
+ */
+if (!defined('IN_PLUGIN_INSTALL')) {
+	define('IN_PLUGIN_INSTALL', 1);
+}
+
+// Before the schema build, which drops the misspelled acknowledgement column and adds the columns some settings follow
+thold_legacy_preserve_columns($oldv);
 
 thold_setup_database();
 
@@ -339,16 +351,6 @@ function thold_upgrade_legacy_database(string $oldv): void {
 
 				db_execute('ALTER TABLE thold_data DROP COLUMN acknowledgement');
 			}
-		}
-
-		// For backport legacy support
-		if (db_column_exists('thold_data', 'email_body')) {
-			set_config_option('thold_enable_per_thold_body', 'on');
-		}
-
-		// For backport legacy support
-		if (db_column_exists('thold_data', 'trigger_cmd_high')) {
-			set_config_option('thold_enable_scripts', 'on');
 		}
 
 		// Move modifiable Email body into thold

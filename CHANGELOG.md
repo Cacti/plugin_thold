@@ -2,6 +2,7 @@
 
 --- 2.0 ---
 
+* issue#1005: Widen the threshold name without flipping it to NOT NULL, keep the misspelled acknowledgement column's values and the settings that followed old columns when cli/upgrade_legacy.php builds the schema, let only one page load or cli/upgrade.php run an upgrade at a time, and give the device and device template associations a unique key, removing duplicates first
 * feature: Add an Emerald theme stylesheet (css/emerald.css) that matches the Emerald core theme's www.cacti.net palette
 * security: Require POST, and with it Cacti's CSRF token, for threshold, threshold template and notification list saves, template import, applying a threshold template to a graph, the threshold enable, disable and autocreate actions, acknowledgment, threshold template add and remove on device and device template pages, the notification queue's suspend, resume and purge, and every bulk action; a GET now changes nothing and returns to the page
 * security: Check that the user may view a device before adding or removing its threshold template association, and before the threshold wizard's save creates graphs for it; that save also requires the New Graphs realm and accepts only graph templates and data queries associated with the device
