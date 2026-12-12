@@ -41,10 +41,10 @@ plugin_thold_upgrade();
 
 delete_old_thresholds();
 
-set_default_action('thold');
+set_default_action('dashboard');
 
 if (thold_state_change_blocked(get_request_var('action'), ['ack_confirm', 'reset_ack', 'resume_ack', 'disable', 'enable'])) {
-	header('Location: thold_graph.php');
+	header('Location: thold_graph.php?action=thold');
 
 	exit;
 }
@@ -97,33 +97,33 @@ switch(get_request_var('action')) {
 		thold_threshold_ack(get_filter_request_var('threshold_id'));
 		raise_message('reset_ack', __('The Threshold has been Ascknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
 
-		header('Location: thold_graph.php');
+		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'reset_ack':
 		thold_threshold_suspend_ack(get_filter_request_var('threshold_id'));
 		raise_message('reset_ack', __('The Threshold will no longer generate Alerts, Notifications, or execute commands.', 'thold'), MESSAGE_LEVEL_INFO);
 
-		header('Location: thold_graph.php');
+		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'resume_ack':
 		thold_threshold_resume_ack(get_filter_request_var('threshold_id'));
 		raise_message('reset_ack', __('The Threshold will restart generating Alerts.', 'thold'), MESSAGE_LEVEL_INFO);
 
-		header('Location: thold_graph.php');
+		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'disable':
 		thold_threshold_disable(get_filter_request_var('id'));
 
-		header('Location: thold_graph.php');
+		header('Location: thold_graph.php?action=thold');
 
 		exit;
 	case 'enable':
 		thold_threshold_enable(get_filter_request_var('id'));
 
-		header('Location: thold_graph.php');
+		header('Location: thold_graph.php?action=thold');
 
 		exit;
 	case 'exportlog':

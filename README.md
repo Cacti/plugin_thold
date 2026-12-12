@@ -246,8 +246,9 @@ installing thold for the first time.
 
 ## Threshold Dashboard
 
-The first tab of the Thold page (`thold_graph.php?action=dashboard`) is a
-dashboard of cards built on Cacti's shared Card API.  It needs the View
+The Thold page opens on its Dashboard tab (`thold_graph.php?action=dashboard`),
+a dashboard of cards built on Cacti's shared Card API; the threshold list is
+the Thresholds tab (`thold_graph.php?action=thold`).  It needs the View
 Thresholds realm, and every card shows only the thresholds the user may see
 under Cacti's graph permissions.
 
