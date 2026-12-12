@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-12 15:08-0500\n"
+"POT-Creation-Date: 2026-12-12 15:43-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -837,7 +837,7 @@ msgstr ""
 
 #: includes/dashboard.php
 #, php-format
-msgid "%s s"
+msgid "housekeeping of a %s s polling interval"
 msgstr ""
 
 #: includes/dashboard.php
@@ -846,7 +846,16 @@ msgid "of a %s s polling interval"
 msgstr ""
 
 #: includes/dashboard.php
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#: includes/dashboard.php
 msgid "Collector"
+msgstr ""
+
+#: includes/dashboard.php
+msgid "Housekeeping"
 msgstr ""
 
 #: includes/dashboard.php notify_queue.php

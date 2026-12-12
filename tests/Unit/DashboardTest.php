@@ -1059,7 +1059,12 @@ final class DashboardTest extends TestCase {
 
 		$this->assertLessThan(strpos($html, 'router - cpu'), strpos($html, 'raw name'));
 		$this->assertStringContainsString('data-sort-value="7200">2h</td>', $html);
-		$this->assertStringContainsString('tl.time > IFNULL(ak.acked, 0)', implode(' ', array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql')));
+		$sql = implode(' ', array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql'));
+
+		$this->assertStringContainsString('tl.time > IFNULL(ak.acked, 0)', $sql);
+
+		// With reset acknowledgment a restoral clears the flag without logging an acknowledgment
+		$this->assertStringContainsString('WHERE a.type = 99 OR (ad.reset_ack = "on" AND a.status IN (0, 5))', preg_replace('/\s+/', ' ', $sql));
 		$this->assertStringContainsString('Ack Required', $html);
 		$this->assertStringContainsString('state=4&amp;site_id=-1&amp;', $html);
 		$this->assertStringContainsString('List all 2 in the Thresholds tab', $html);
@@ -1194,6 +1199,11 @@ final class DashboardTest extends TestCase {
 
 		$this->assertStringContainsString('Heartbeat', $html);
 		$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="30">30</td>', $html);
+
+		// The daemon evaluates on its own, so the poller's run time is its housekeeping
+		$this->assertStringContainsString('housekeeping of a 300 s polling interval', $html);
+		$this->assertStringContainsString('>Housekeeping<', $html);
+		$this->assertStringNotContainsString('Run Time', $html);
 
 		CactiStubs::$configOptions['thold_daemon_heartbeat'] = '';
 		CactiStubs::willReturn('db_fetch_assoc', []);
@@ -1350,6 +1360,49 @@ final class DashboardTest extends TestCase {
 		CactiStubs::$requestVars['layout'] = json_encode(['order' => ['ack']]);
 
 		$this->assertSame('{"ok":true}', thold_dash_layout_save());
+	}
+
+	public function testCardRequestsUseTheTimespanThePageShows(): void {
+		$this->assertNull(thold_dash_posted_window());
+
+		CactiStubs::$requestVars += ['span_preset' => '0', 'span_begin' => '1000', 'span_end' => '5000'];
+
+		$this->assertSame(['begin' => 1000, 'end' => 5000, 'custom' => true, 'preset' => 0], thold_dash_posted_window());
+
+		// A preset is worked out again from now
+		CactiStubs::$requestVars['span_preset'] = (string) GT_LAST_DAY;
+
+		$window = thold_dash_posted_window();
+
+		$this->assertSame(86400, $window['end'] - $window['begin']);
+		$this->assertGreaterThanOrEqual(time() - 5, $window['end']);
+		$this->assertFalse($window['custom']);
+
+		CactiStubs::$requestVars['span_end'] = '1000';
+
+		$this->assertNull(thold_dash_posted_window());
+
+		CactiStubs::$requestVars['span_end'] = '5e3';
+
+		$this->assertNull(thold_dash_posted_window());
+
+		// The card endpoint renders for the posted range
+		$this->seed(self::fleet());
+		$_SERVER['REQUEST_METHOD']     = 'POST';
+		$GLOBALS['thold_test_csrf_ok'] = true;
+		CactiStubs::$requestVars       = ['card' => 'health', 'span_preset' => '0', 'span_begin' => '1000', 'span_end' => '5000'];
+
+		thold_dash_card_ajax();
+
+		$this->assertSame(1000, thold_dash_window()['begin']);
+
+		CactiStubs::$requestVars = ['cards' => '{}', 'span_preset' => '0', 'span_begin' => '2000', 'span_end' => '5000'];
+
+		thold_dash_cards_ajax();
+
+		$this->assertSame(2000, thold_dash_window()['begin']);
+
+		thold_dash_live(false);
 	}
 
 	public function testRefreshAllRendersTheCardsLiveFromOneDataset(): void {

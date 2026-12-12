@@ -198,8 +198,11 @@ function thold_dash_empty_data(int $slots, bool $previous): array {
 
 /**
  * When each threshold awaiting an acknowledgment started to: its first new
- * alert or warning after its last acknowledgment. A threshold keeps awaiting
- * one through a restoral, which resets lastchanged, so that cannot be used.
+ * alert or warning after its last acknowledgment. With persistent
+ * acknowledgment a threshold keeps awaiting one through a restoral, which
+ * resets lastchanged, so that cannot be used; with reset acknowledgment a
+ * restoral clears it without writing an acknowledgment, so a restoral ends
+ * the previous wait too.
  *
  * @param int[] $sites        The Site scope.
  * @param bool  $unrestricted Ignore graph permissions.
@@ -221,6 +224,7 @@ function thold_dash_ack_since(array $sites, bool $unrestricted): array {
 			ON ad.id = a.threshold_id
 			AND ad.acknowledgment = "on"
 			WHERE a.type = 99
+			OR (ad.reset_ack = "on" AND a.status IN (0, 5))
 			GROUP BY a.threshold_id
 		) AS ak
 		ON ak.threshold_id = tl.threshold_id

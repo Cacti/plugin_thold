@@ -26,10 +26,18 @@
 
 var tholdDashPage = 'thold_graph.php';
 
-/* Build a POST payload, adding the CSRF token and the grid's Site scope. The
- * raw attribute is read because .data() turns "0" (No Site) into a number. */
+/* Build a POST payload, adding the CSRF token, the grid's Site scope and the
+ * timespan the page shows, so a card is not rendered for a timespan another
+ * tab has since chosen. The raw attributes are read because .data() turns
+ * "0" (No Site) into a number. */
 function tholdDashPost(grid, extra) {
-	return $.extend({__csrf_magic: csrfMagicToken, site: $(grid).attr('data-scope') || '-1'}, extra);
+	return $.extend({
+		__csrf_magic: csrfMagicToken,
+		site: $(grid).attr('data-scope') || '-1',
+		span_preset: $(grid).attr('data-span-preset'),
+		span_begin: $(grid).attr('data-span-begin'),
+		span_end: $(grid).attr('data-span-end')
+	}, extra);
 }
 
 /* Re-render the dashboard in place through Cacti's ajax page loader rather

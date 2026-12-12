@@ -479,6 +479,55 @@ function thold_dash_window(?array $set = null): array {
 }
 
 /**
+ * The timespan a card request was made for: the one the dashboard page shows,
+ * posted with the request, rather than Cacti's shared timespan session, which
+ * another tab may have changed since. A preset is worked out again from now,
+ * as the page would; a custom range is kept as posted.
+ *
+ * @return ?array A thold_dash_window() value, or null when none was posted.
+ */
+function thold_dash_posted_window(): ?array {
+	$values = [];
+
+	foreach (['span_preset', 'span_begin', 'span_end'] as $name) {
+		$value = isset_request_var($name) ? (string) get_nfilter_request_var($name) : '';
+
+		if (!preg_match('/^-?\d+$/', $value)) {
+			return null;
+		}
+
+		$values[$name] = (int) $value;
+	}
+
+	$preset = $values['span_preset'];
+	$begin  = $values['span_begin'];
+	$end    = $values['span_end'];
+
+	if ($end <= $begin) {
+		return null;
+	}
+
+	if ($preset > 0) {
+		$span = [];
+
+		// @codeCoverageIgnoreStart
+		if (!function_exists('get_timespan')) {
+			global $config;
+
+			include_once($config['base_path'] . '/lib/time.php');
+		}
+		// @codeCoverageIgnoreEnd
+
+		get_timespan($span, time(), $preset, read_user_setting('first_weekdayid'));
+
+		$begin = (int) $span['begin_now'];
+		$end   = (int) $span['end_now'];
+	}
+
+	return ['begin' => min($begin, $end - 60), 'end' => $end, 'custom' => $preset <= 0, 'preset' => $preset];
+}
+
+/**
  * The days thold keeps its log (thold_log_storage); 0 keeps it forever.
  *
  * @return int
@@ -1366,7 +1415,9 @@ function thold_dash_run_max(array $run): float {
 
 /**
  * Run Statistics: how long the latest threshold check took against the
- * polling interval, what it checked and, with the daemon, its heartbeat.
+ * polling interval, what it checked and, with the daemon, its heartbeat and
+ * queue. The daemon records no evaluation time, so with it the run time is
+ * the poller's housekeeping and is labelled so.
  *
  * @param ?int $lines The panel row limit; null for none.
  *
@@ -1389,10 +1440,15 @@ function thold_dash_body_run_stats(?int $lines = null): string {
 	}
 
 	$max   = thold_dash_run_max($run);
-	$html .= thold_dash_gauge($max / $run['interval'] * 100, __('%s s', number_format_i18n($max, 2), 'thold'), __('of a %s s polling interval', number_format_i18n($run['interval'], 0), 'thold'), $severity, [80]);
+	// The daemon evaluates thresholds on its own; the poller's run only queues them and keeps house
+	$caption = $run['daemon']
+		? __('housekeeping of a %s s polling interval', number_format_i18n($run['interval'], 0), 'thold')
+		: __('of a %s s polling interval', number_format_i18n($run['interval'], 0), 'thold');
+
+	$html .= thold_dash_gauge($max / $run['interval'] * 100, __('%s s', number_format_i18n($max, 2), 'thold'), $caption, $severity, [80]);
 
 	$html .= '<table class="tholdDashTable"><thead><tr>'
-		. thold_dash_th(__('Collector', 'thold')) . thold_dash_th(__('Run Time', 'thold'), true)
+		. thold_dash_th(__('Collector', 'thold')) . thold_dash_th($run['daemon'] ? __('Housekeeping', 'thold') : __('Run Time', 'thold'), true)
 		. thold_dash_th(__('Thresholds', 'thold'), true) . thold_dash_th(__('Devices', 'thold'), true) . thold_dash_th(__('Down', 'thold'), true)
 		. '</tr></thead><tbody>';
 
@@ -1771,6 +1827,8 @@ function thold_dash_card_ajax(): string {
 
 	$expanded = isset_request_var('expanded') && get_nfilter_request_var('expanded') === '1';
 
+	thold_dash_window(thold_dash_posted_window());
+
 	// A card's refresh button and Refresh all read live; adding a card back reads the snapshot
 	thold_dash_live(isset_request_var('live') && get_nfilter_request_var('live') === '1');
 
@@ -1796,6 +1854,7 @@ function thold_dash_cards_ajax(): string {
 	$cards = [];
 
 	thold_dash_live(true);
+	thold_dash_window(thold_dash_posted_window());
 
 	foreach (is_array($list) ? $list : [] as $key => $expanded) {
 		if (isset($meta[$key])) {
@@ -1859,6 +1918,9 @@ function thold_dash_page(): void {
 
 	print '<div id="thold_dashboard" class="ccGrid"'
 		. ' data-scope="' . html_escape($scope) . '"'
+		. ' data-span-preset="' . ($window['custom'] ? 0 : (int) $window['preset']) . '"'
+		. ' data-span-begin="' . (int) $window['begin'] . '"'
+		. ' data-span-end="' . (int) $window['end'] . '"'
 		. ' data-core-timer="' . html_escape((string) json_encode(thold_dash_core_timer())) . '"'
 		. ' data-reload="' . html_escape($reload) . '">';
 
