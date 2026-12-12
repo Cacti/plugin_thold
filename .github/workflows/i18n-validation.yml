@@ -33,8 +33,7 @@ concurrency:
 jobs:
   validate-i18n:
     name: Validate Translations and POT Template
-    # The steps and scripts live in Cacti/cacti so every plugin runs the same checks.
-    uses: Cacti/cacti/.github/workflows/reusable-i18n-validation.yml@341b7663a96fdebbd2d44943dc44cb1589dc9cee # develop 2026-12-10
+    # The steps live in Cacti/.github; the scripts come from Cacti/cacti at tools_ref.
+    uses: Cacti/.github/.github/workflows/i18n-validation.yml@dfb8062b804056631a9f0e52614eb532ed459eca # main 2026-12-12
     with:
-      # Load the shared audit scripts from the same pinned commit
-      tools_ref: de86f2753d153d4f0cac82d851d0a8c5f5f869d9
+      tools_ref: e22a776cb7e18d7da8976ed64fef0d061b6d25d3
