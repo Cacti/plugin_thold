@@ -503,7 +503,8 @@ function thold_dash_posted_window(): ?array {
 	$begin  = $values['span_begin'];
 	$end    = $values['span_end'];
 
-	if ($end <= $begin) {
+	// A malformed request gets the session timespan, not arithmetic on extreme integers
+	if ($end <= $begin || $begin < 0 || $end > time() + 366 * 86400) {
 		return null;
 	}
 

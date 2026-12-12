@@ -1399,6 +1399,15 @@ final class DashboardTest extends TestCase {
 
 		$this->assertNull(thold_dash_posted_window());
 
+		CactiStubs::$requestVars['span_end'] = (string) PHP_INT_MAX;
+
+		$this->assertNull(thold_dash_posted_window());
+
+		CactiStubs::$requestVars['span_begin'] = (string) PHP_INT_MIN;
+		CactiStubs::$requestVars['span_end']   = '5000';
+
+		$this->assertNull(thold_dash_posted_window());
+
 		// The card endpoint renders for the posted range
 		$this->seed(self::fleet());
 		$_SERVER['REQUEST_METHOD']     = 'POST';
