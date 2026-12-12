@@ -279,6 +279,13 @@ function thold_dash_from(): string {
  */
 function thold_dash_thresholds(array $sites): array {
 	static $cache = [];
+	static $owner = null;
+
+	// Intropage renders many users in one process: keep only the current user's entries.
+	if ($owner !== thold_dash_user()) {
+		$cache = [];
+		$owner = thold_dash_user();
+	}
 
 	$key = thold_dash_user() . '|' . implode(',', $sites);
 
@@ -669,6 +676,13 @@ function thold_dash_event_label(int $status, int $type): array {
  */
 function thold_dash_log_totals(array $sites, int $begin, int $end): array {
 	static $cache = [];
+	static $owner = null;
+
+	// Intropage renders many users in one process: keep only the current user's entries.
+	if ($owner !== thold_dash_user()) {
+		$cache = [];
+		$owner = thold_dash_user();
+	}
 
 	$key = thold_dash_user() . '|' . implode(',', $sites) . "|$begin|$end";
 
@@ -1377,6 +1391,13 @@ function thold_dash_hoststat_url(array $sites, int $status): string {
  */
 function thold_dash_device_counts(array $sites): array {
 	static $cache = [];
+	static $owner = null;
+
+	// Intropage renders many users in one process: keep only the current user's entries.
+	if ($owner !== thold_dash_user()) {
+		$cache = [];
+		$owner = thold_dash_user();
+	}
 
 	$key = thold_dash_user() . '|' . implode(',', $sites);
 
@@ -1624,6 +1645,13 @@ function thold_dash_body_run_stats(?int $lines = null): string {
  */
 function thold_dash_allowed_host_ids(): ?array {
 	static $cache = [];
+	static $owner = null;
+
+	// Intropage renders many users in one process: keep only the current user's entries.
+	if ($owner !== thold_dash_user()) {
+		$cache = [];
+		$owner = thold_dash_user();
+	}
 
 	if ((int) read_config_option('auth_method') === 0) {
 		return null;

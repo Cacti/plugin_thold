@@ -365,6 +365,31 @@ final class DashboardTest extends TestCase {
 		}));
 	}
 
+	public function testCachesKeepOnlyTheCurrentUsersRows(): void {
+		$this->seed(self::fleet());
+
+		$queries = function (): int {
+			return cacti_sizeof(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), function ($call) {
+				return strpos($call['sql'], 'td.lastread') !== false;
+			}));
+		};
+
+		$first = thold_dash_user();
+
+		thold_dash_thresholds([]);
+		thold_dash_thresholds([]);
+
+		$this->assertSame(1, $queries());
+
+		// Another user's render drops the first user's rows, so they are read again
+		thold_dash_user(++self::$user);
+		thold_dash_thresholds([]);
+		thold_dash_user($first);
+		thold_dash_thresholds([]);
+
+		$this->assertSame(3, $queries());
+	}
+
 	public function testFormatters(): void {
 		$this->assertSame('N/A', thold_dash_num(null));
 		$this->assertSame('N/A', thold_dash_num('x'));
