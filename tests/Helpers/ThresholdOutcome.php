@@ -94,7 +94,7 @@ final class ThresholdOutcome {
 	 */
 	public function touchedLastChanged() {
 		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
-			if (strpos($call['sql'], 'lastchanged = NOW()') !== false) {
+			if (preg_match('/lastchanged = (NOW\(\)|FROM_UNIXTIME\(\?\))/', $call['sql'])) {
 				return true;
 			}
 		}

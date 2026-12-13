@@ -430,6 +430,23 @@ if (!function_exists('cacti_sizeof')) {
 	}
 }
 
+if (!function_exists('cacti_unserialize')) {
+	/**
+	 * Core's class-free unserialize, as lib/functions.php defines it.
+	 *
+	 * @param string|null $strobj
+	 *
+	 * @return mixed
+	 */
+	function cacti_unserialize($strobj) {
+		if ($strobj === null || $strobj === '') {
+			return false;
+		}
+
+		return @unserialize($strobj, ['allowed_classes' => false]);
+	}
+}
+
 if (!function_exists('cacti_count')) {
 	function cacti_count($array) {
 		return cacti_sizeof($array);

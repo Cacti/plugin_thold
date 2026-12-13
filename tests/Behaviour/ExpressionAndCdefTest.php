@@ -643,6 +643,25 @@ describe('Feature: a CDEF rewrites the reading the poller stores', function () {
 });
 
 describe('Feature: a CDEF rescales the limits but not the stored reading', function () {
+	test('a CDEF threshold with no CDEF chosen judges its raw reading against its limits as configured', function () {
+		// Given a graph item that carries a CDEF of x8, and a CDEF threshold with none chosen
+		bdd_exprcdef_cdef([[4, 'CURRENT_DATA_SOURCE'], [6, '8'], [2, 3]]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT MAX(cdef_id)', 5);
+		$stored = bdd_exprcdef_poll(['used' => 100], ['data_type' => 1, 'cdef' => 0]);
+
+		// When the stored reading is checked against a limit of 90
+		$outcome = ThresholdScenario::threshold([
+			'data_type' => 1,
+			'cdef'      => 0,
+			'thold_hi'  => 90,
+			'lastread'  => $stored,
+		])->alertRecipient('ops@example.org')->poll();
+
+		// Then the raw reading of 100 breaches the limit of 90
+		expect($stored)->toBe(100)
+			->and($outcome->subjects())->toBe(['ALERT: CPU utilisation went above Threshold of 90.00 with 100.00']);
+	});
+
 	test('Hi / Low limits are scaled and the reading is left alone', function () {
 		// Given a CDEF of x8
 		bdd_exprcdef_cdef([[4, 'CURRENT_DATA_SOURCE'], [6, '8'], [2, 3]]);
@@ -739,30 +758,21 @@ describe('Feature: a CDEF rescales the limits but not the stored reading', funct
 		expect($asked)->toBeEmpty()->and($thold['thold_hi'])->toEqual(800);
 	});
 
-	test('a threshold with no CDEF of its own follows the CDEF on its graph item', function () {
-		// Given a graph item that carries a CDEF of x8
+	test('a threshold with no CDEF of its own keeps its limits whatever its graph item carries', function ($graph_cdef) {
+		// Given a graph item with or without a CDEF of x8, and no CDEF on the threshold
 		bdd_exprcdef_cdef([[4, 'CURRENT_DATA_SOURCE'], [6, '8'], [2, 3]]);
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT MAX(cdef_id)', 5);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT MAX(cdef_id)', $graph_cdef);
 		$thold = bdd_exprcdef_bounds(['cdef' => 0]);
 
 		// When the limits are modified for the CDEF
 		thold_modify_values_by_cdef($thold);
 
-		// Then the limits are scaled
-		expect($thold['thold_hi'])->toEqual(800);
-	});
-
-	test('a graph item without a CDEF leaves the limits alone', function () {
-		// Given no CDEF on the threshold or on the graph item
-		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT MAX(cdef_id)', null);
-		$thold = bdd_exprcdef_bounds(['cdef' => 0]);
-
-		// When the limits are modified for the CDEF
-		thold_modify_values_by_cdef($thold);
-
-		// Then no limit changes
+		// Then no limit changes, as the reading has no CDEF either
 		expect([$thold['thold_hi'], $thold['thold_low']])->toBe([100, 10]);
-	});
+	})->with([
+		'a graph item CDEF' => [5],
+		'none'              => [null],
+	]);
 
 	test('a CDEF that cannot be applied leaves the limits as configured', function () {
 		// Given a CDEF over a property thold does not implement

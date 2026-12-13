@@ -167,9 +167,6 @@ while (true) {
 
 			thold_daemon_debug(sprintf('Found %u queued samples for %u Thresholds to check for current values.', cacti_sizeof($tholds), cacti_sizeof($ids)), $thread);
 
-			$rrd_reindexed      = [];
-			$rrd_time_reindexed = [];
-
 			thold_daemon_debug('Getting current values and normalizing multi-item Data Sources for Thresholds', $thread);
 
 			/**
@@ -180,59 +177,11 @@ while (true) {
 			 */
 			db_execute('START TRANSACTION');
 
-			foreach ($tholds as $thold_data) {
-				$item = [];
+			foreach (thold_daemon_process_samples($tholds) as $sample) {
+				thold_daemon_debug(sprintf('Checked Name:%s, Graph:%s, Value:%s, Time:%s', $sample['thold']['thold_name'], $sample['thold']['local_graph_id'], $sample['value'], $sample['time']), $thread);
 
-				if (substr($thold_data['rrd_reindexed'], 0, 1) == 'a') {
-					$rrd_reindexed[$thold_data['local_data_id']] = cacti_unserialize($thold_data['rrd_reindexed']);
-				} else {
-					$rrd_reindexed[$thold_data['local_data_id']] = json_decode($thold_data['rrd_reindexed'], true);
-				}
-
-				$rrd_time_reindexed[$thold_data['local_data_id']] = $thold_data['rrd_time_reindexed'];
-
-				$currenttime = 0;
-				$currentval  = thold_get_currentval($thold_data, $rrd_reindexed, $rrd_time_reindexed, $item, $currenttime);
-
-				switch ($thold_data['data_type']) {
-					case 0:
-						break;
-					case 1:
-						if ($thold_data['cdef'] > 0) {
-							$currentval = thold_build_cdef($thold_data['cdef'], $currentval, $thold_data['local_data_id'], $thold_data['data_template_rrd_id']);
-						}
-
-						break;
-					case 2:
-						if ($thold_data['percent_ds'] != '') {
-							$currentval = thold_calculate_percent($thold_data, $currentval, $rrd_reindexed);
-						}
-
-						break;
-					case 3:
-						if ($thold_data['expression'] != '') {
-							$currentval = thold_calculate_expression($thold_data, $currentval, $rrd_reindexed, $rrd_time_reindexed);
-						}
-
-						break;
-					case 4:
-						if ($thold_data['upper_ds'] != '') {
-							$currentval = thold_calculate_lower_upper($thold_data, $currentval, $rrd_reindexed);
-						}
-
-						break;
-				}
-
-				if (is_numeric($currentval)) {
-					$currentval = round($currentval, 4);
-				} else {
-					$currentval = '';
-				}
-
-				thold_daemon_debug(sprintf('Checked Name:%s, Graph:%s, Value:%s, Time:%s', $thold_data['thold_name'], $thold_data['local_graph_id'], $currentval, $currenttime), $thread);
-
-				if (!thold_daemon_persist_sample($thold_data, $item, $currentval, $currenttime)) {
-					thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $thold_data['thold_id']), $thread);
+				if (!$sample['stored']) {
+					thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $sample['thold']['thold_id']), $thread);
 				}
 			}
 
@@ -264,7 +213,7 @@ while (true) {
 			// worker draining a long backlog reports in after every batch.
 			heartbeat_process('thold', 'child', $thread);
 
-			unset($tholds, $rrd_reindexed, $rrd_time_reindexed);
+			unset($tholds);
 		}
 
 		if ($batches > 0) {

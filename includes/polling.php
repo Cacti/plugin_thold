@@ -420,71 +420,27 @@ function thold_check_all_thresholds(): int {
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 	include_once($config['base_path'] . '/lib/time.php');
 
+	$sql_where = '';
+
 	if (read_config_option('remote_storage_method') == 1) {
 		if ($config['poller_id'] == 1) {
-			$sql_query = "SELECT td.*, h.hostname,
-				h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
-				FROM thold_data AS td
-				LEFT JOIN host AS h
-				ON h.id = td.host_id
-				LEFT JOIN data_template_rrd AS dtr
-				ON dtr.id = td.data_template_rrd_id
-				WHERE thold_per_enabled = 'on'
-				AND (
-					thold_template_id = 0
-					OR (
-						thold_template_id > 0
-						AND (
-							template_enabled != 'on' OR (template_enabled = 'on' AND thold_enabled = 'on')
-						)
-					)
-				)
-				AND (h.poller_id = 1 OR h.poller_id IS NULL)
-				AND td.tcheck = 1
-				AND h.status = 3";
+			$sql_where = 'AND (h.poller_id = 1 OR h.poller_id IS NULL)';
 		} else {
-			$sql_query = 'SELECT td.*, h.hostname,
-				h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
-				FROM thold_data AS td
-				LEFT JOIN host AS h
-				ON h.id = td.host_id
-				LEFT JOIN data_template_rrd AS dtr
-				ON dtr.id = td.data_template_rrd_id
-				WHERE h.poller_id = ' . (int) $config['poller_id'] . "
-				AND thold_per_enabled = 'on'
-				AND (
-					thold_template_id = 0
-					OR (
-						thold_template_id > 0
-						AND (
-							template_enabled != 'on' OR (template_enabled = 'on' AND thold_enabled = 'on')
-						)
-					)
-				)
-				AND td.tcheck = 1
-				AND h.status = 3";
+			$sql_where = 'AND h.poller_id = ' . (int) $config['poller_id'];
 		}
-	} else {
-		$sql_query = "SELECT td.*, h.hostname,
-			h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
-			FROM thold_data AS td
-			LEFT JOIN data_template_rrd AS dtr
-			ON dtr.id = td.data_template_rrd_id
-			LEFT JOIN host as h
-			ON td.host_id = h.id
-			WHERE thold_per_enabled = 'on'
-			AND (
-				thold_template_id = 0
-				OR (
-					thold_template_id > 0
-					AND (
-						template_enabled != 'on' OR (template_enabled = 'on' AND thold_enabled = 'on')
-					)
-				)
-			)
-			AND td.tcheck = 1
-			AND h.status = 3";
 	}
+
+	$sql_query = 'SELECT td.*, h.hostname,
+		h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
+		FROM thold_data AS td
+		LEFT JOIN host AS h
+		ON h.id = td.host_id
+		LEFT JOIN data_template_rrd AS dtr
+		ON dtr.id = td.data_template_rrd_id
+		WHERE ' . thold_enabled_sql() . "
+		$sql_where
+		AND td.tcheck = 1
+		AND h.status = 3";
 
 	$tholds = api_plugin_hook_function('thold_get_live_hosts', db_fetch_assoc($sql_query));
 	$tholds = is_array($tholds) ? $tholds : [];
