@@ -1025,7 +1025,7 @@ function edit(): void {
 	if ($current_tab == 'general') {
 		form_start('notify_lists.php');
 
-		html_start_box(__('List General Settings', 'thold') . ' ' . html_escape($header_label), '100%', false, '3', 'center', '');
+		html_start_box(__('List General Settings', 'thold') . ' ' . $header_label, '100%', false, '3', 'center', '');
 
 		$fields_notification = [
 			'name' => [
@@ -1187,7 +1187,7 @@ function thold_notify_list_hosts(string $header_label): void {
 		$rows = get_request_var('rows');
 	}
 
-	html_start_box(__('Associated Devices', 'thold') . ' ' . html_escape($header_label), '100%', false, '3', 'center', '');
+	html_start_box(__('Associated Devices', 'thold') . ' ' . $header_label, '100%', false, '3', 'center', '');
 
 	?>
 	<tr class='even'>
@@ -1510,7 +1510,7 @@ function thold_notify_list_tholds(string $header_label): void {
 		ON td.data_template_id = dt.id
 		ORDER BY dt.name');
 
-	html_start_box(__('Associated Thresholds', 'thold') . ' ' . html_escape($header_label) , '100%', false, '3', 'center', '');
+	html_start_box(__('Associated Thresholds', 'thold') . ' ' . $header_label, '100%', false, '3', 'center', '');
 	?>
 	<tr class='even'>
 		<td>
@@ -1846,7 +1846,7 @@ function thold_notify_list_templates(string $header_label): void {
 
 	$result = db_fetch_assoc($sql);
 
-	html_start_box(__('Associated Templates', 'thold') . ' ' . html_escape($header_label), '100%', false, '3', 'center', '');
+	html_start_box(__('Associated Templates', 'thold') . ' ' . $header_label, '100%', false, '3', 'center', '');
 	?>
 	<tr class='even'>
 		<td>
