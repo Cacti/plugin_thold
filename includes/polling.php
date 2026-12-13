@@ -59,11 +59,10 @@ function thold_poller_bottom(): void {
 	global $config, $database_type, $database_default, $database_hostname;
 	global $database_username, $database_password, $database_port, $database_ssl;
 
-	$command_string = cacti_escapeshellcmd(read_config_option('path_php_binary'));
-	$file_path      = $config['base_path'] . '/plugins/thold/poller_thold.php';
+	$file_path = $config['base_path'] . '/plugins/thold/poller_thold.php';
 
 	if (file_exists($file_path)) {
-		exec_background($command_string, $file_path);
+		thold_launch_php_script($file_path);
 	} else {
 		cacti_log('FATAL: The Threshold Processing Script \'poller_thold.php\' is missing', false, 'THOLD');
 	}
@@ -73,6 +72,63 @@ function thold_poller_bottom(): void {
 		include_once(__DIR__ . '/intropage.php');
 		thold_intropage_sync();
 	}
+}
+
+/**
+ * Starts a Thold PHP script in the background with the configured PHP
+ * binary.
+ *
+ * Where Cacti provides exec_background_process() (1.2.x and develop after
+ * the 1.2.31 release), exec_background() also quotes the binary and every
+ * array argument, except in develop snapshots from August to September 2026.
+ * On Unix the script is started through exec_background(), whose shell
+ * detaches it, so a long-running parent such as the Threshold Daemon is
+ * not left with exited children to reap. On Windows it is started with
+ * exec_background_process(), which passes the configured path unchanged
+ * without a shell.
+ *
+ * Older releases only have exec_background(), which checks that the file
+ * exists and, on Unix, hands the name to the shell unquoted. The name
+ * cannot be quoted for the shell without failing that check, so a path
+ * containing whitespace or characters that shell escaping would change is
+ * logged and not started. On Windows these releases escape the name
+ * themselves, which also changes backslashes, so only paths written with
+ * forward slashes start there.
+ *
+ * @param string        $script Absolute path of the script to run.
+ * @param array<scalar> $args   Arguments for the script, one per element.
+ *
+ * @return bool Whether the process was handed to Cacti to start.
+ *
+ * @global array $config Cacti global configuration array; read for the
+ *                       server operating system.
+ */
+function thold_launch_php_script(string $script, array $args = []): bool {
+	global $config;
+
+	$php     = (string) read_config_option('path_php_binary');
+	$argv    = array_merge([$script], array_map('strval', $args));
+	$windows = ($config['cacti_server_os'] == 'win32');
+
+	if (function_exists('exec_background_process')) {
+		if ($windows) {
+			return exec_background_process($php, $argv);
+		}
+
+		exec_background($php, $argv);
+
+		return true;
+	}
+
+	if (!$windows && (cacti_escapeshellcmd($php) !== $php || preg_match('/\s/', $php))) {
+		cacti_log('ERROR: The PHP binary path contains characters this Cacti version cannot pass to the shell, so ' . basename($script) . ' was not started', false, 'THOLD');
+
+		return false;
+	}
+
+	exec_background($php, implode(' ', array_map('cacti_escapeshellarg', $argv)));
+
+	return true;
 }
 
 /**

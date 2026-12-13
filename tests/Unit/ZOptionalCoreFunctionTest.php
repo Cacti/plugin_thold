@@ -14,6 +14,13 @@
  +-------------------------------------------------------------------------+
 */
 
+// Cacti core's exec_background(), as DaemonWorkerLaunchTest stubs it: records the command it was given.
+if (!function_exists('exec_background')) {
+	function exec_background($filename, $args = '', $redirect_args = '') {
+		$GLOBALS['__thold_test_exec_background'][] = [$filename, $args];
+	}
+}
+
 /**
  * Behaviour when the running Cacti provides the functions the plugin treats as
  * optional.
@@ -97,5 +104,60 @@ final class OptionalCoreFunctionTest extends TestCase {
 
 		$this->assertSame([], CactiStubs::callsTo('get_total_row_data'));
 		$this->assertNotEmpty(CactiStubs::callsTo('db_fetch_cell_prepared'));
+	}
+
+	/**
+	 * On Windows, where Cacti provides exec_background_process(), the binary
+	 * starts without a shell, so the configured path and every argument reach
+	 * it unchanged (#989).
+	 *
+	 * @return void
+	 */
+	public function testWindowsScriptsStartWithoutAShellWhereCoreCan(): void {
+		require_once dirname(__DIR__, 2) . '/includes/polling.php';
+
+		$saved_os                             = $GLOBALS['config']['cacti_server_os'] ?? null;
+		$GLOBALS['config']['cacti_server_os'] = 'win32';
+
+		CactiStubs::$configOptions['path_php_binary'] = 'C:\\Program Files\\PHP\\php.exe';
+		CactiStubs::willReturn('exec_background_process', false);
+
+		try {
+			$this->assertFalse(thold_launch_php_script('C:/cacti/plugins/thold/thold_process.php', ['--thread=2', '--debug']));
+		} finally {
+			$GLOBALS['config']['cacti_server_os'] = $saved_os;
+		}
+
+		$this->assertSame([[
+			'fn'     => 'exec_background_process',
+			'sql'    => 'C:\\Program Files\\PHP\\php.exe',
+			'params' => ['C:/cacti/plugins/thold/thold_process.php', '--thread=2', '--debug'],
+		]], CactiStubs::callsTo('exec_background_process'));
+	}
+
+	/**
+	 * On Unix the same releases quote the binary and each array argument in
+	 * exec_background(), whose shell detaches the script, so the daemon is
+	 * not left with exited workers to reap.
+	 *
+	 * @return void
+	 */
+	public function testUnixScriptsAreDetachedThroughTheQuotingShellWhereCoreCan(): void {
+		require_once dirname(__DIR__, 2) . '/includes/polling.php';
+
+		$saved_os                             = $GLOBALS['config']['cacti_server_os'] ?? null;
+		$GLOBALS['config']['cacti_server_os'] = 'unix';
+
+		CactiStubs::$configOptions['path_php_binary'] = '/opt/php(8.3)/bin/php';
+		unset($GLOBALS['__thold_test_exec_background']);
+
+		try {
+			$this->assertTrue(thold_launch_php_script('/var/www/cacti $(id)/plugins/thold/thold_process.php', ['--thread=2', 3]));
+		} finally {
+			$GLOBALS['config']['cacti_server_os'] = $saved_os;
+		}
+
+		$this->assertSame([], CactiStubs::callsTo('exec_background_process'));
+		$this->assertSame([['/opt/php(8.3)/bin/php', ['/var/www/cacti $(id)/plugins/thold/thold_process.php', '--thread=2', '3']]], $GLOBALS['__thold_test_exec_background'] ?? null);
 	}
 }

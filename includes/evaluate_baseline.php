@@ -232,7 +232,8 @@ function thold_baseline_breached(array &$thold_data, array $context, array $h, b
 	$ra = thold_baseline_realert_due($thold_data['bl_fail_count'], $bl_fail_trigger, $thold_data['repeat_alert'], $realert);
 
 	if ($thold_data['bl_fail_count'] == $bl_fail_trigger || $ra) {
-		if (!$ra) {
+		// The count stays at the trigger during maintenance; do not re-arm the acknowledgment each poll
+		if (!$ra && !$maint_dev) {
 			db_execute_prepared('UPDATE thold_data
 				SET lastchanged = NOW()
 				WHERE id = ?',

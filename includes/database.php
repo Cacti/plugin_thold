@@ -112,6 +112,10 @@ function thold_upgrade_database(bool $force = false): ?bool {
 		return false;
 	}
 
+	// One-time data changes are gated on the version actually recorded, so a forced re-run of the
+	// schema migrations does not repeat them
+	$recorded = $oldv;
+
 	if ($force) {
 		// Re-run every migration this file still carries
 		$oldv = THOLD_UPGRADE_BASELINE;
@@ -323,11 +327,24 @@ function thold_upgrade_database(bool $force = false): ?bool {
 	}
 
 	if (cacti_version_compare($oldv, '1.8', '<')) {
-		db_execute('INSERT INTO plugin_thold_host (host_id, thold_template_id)
-			SELECT h.id, ptht.thold_template_id
-			FROM host AS h
-			INNER JOIN plugin_thold_host_template AS ptht
-			ON h.host_template_id = ptht.host_template_id');
+		/*
+		 * Copy the device template links once, on the real upgrade from before
+		 * 1.8, so a forced upgrade does not restore links an admin removed.
+		 * plugin_thold_host has no unique key, so skip pairs already present.
+		 */
+		if (cacti_version_compare($recorded, '1.8', '<')) {
+			db_execute('INSERT INTO plugin_thold_host (host_id, thold_template_id)
+				SELECT h.id, ptht.thold_template_id
+				FROM host AS h
+				INNER JOIN plugin_thold_host_template AS ptht
+				ON h.host_template_id = ptht.host_template_id
+				WHERE NOT EXISTS (
+					SELECT 1
+					FROM plugin_thold_host AS pth
+					WHERE pth.host_id = h.id
+					AND pth.thold_template_id = ptht.thold_template_id
+				)');
+		}
 
 		db_add_column('plugin_notification_lists', [
 			'name'    => 'enabled',
@@ -578,7 +595,10 @@ function thold_upgrade_database(bool $force = false): ?bool {
 		db_add_index('notification_queue', 'INDEX', 'host_id', ['host_id']);
 		db_add_index('notification_queue', 'INDEX', 'hostname', ['hostname']);
 
-		db_execute('UPDATE plugin_notification_lists SET enabled = "on"');
+		// Lists predating 1.8 had no enabled flag; once it exists, a list may be disabled on purpose
+		if (cacti_version_compare($recorded, '1.8', '<')) {
+			db_execute('UPDATE plugin_notification_lists SET enabled = "on"');
+		}
 	}
 
 	if (cacti_version_compare($oldv, '1.8.3', '<')) {
@@ -1002,9 +1022,12 @@ function thold_setup_database(): void {
 	include_once(__DIR__ . '/dashboard_data.php');
 	thold_dash_cache_create();
 
-	db_add_index('data_local', 'INDEX', 'data_template_id', ['data_template_id']);
-	db_add_index('data_local', 'INDEX', 'snmp_query_id', ['snmp_query_id']);
-	db_add_index('host_snmp_cache', 'INDEX', 'snmp_query_id', ['snmp_query_id']);
+	// Core's db_add_index() drops and rebuilds an index that already exists, and Cacti ships these
+	foreach ([['data_local', 'data_template_id'], ['data_local', 'snmp_query_id'], ['host_snmp_cache', 'snmp_query_id']] as [$table, $column]) {
+		if (!db_index_exists($table, $column)) {
+			db_add_index($table, 'INDEX', $column, [$column]);
+		}
+	}
 
 	// increase the size of the settings table
 	db_execute("ALTER TABLE settings

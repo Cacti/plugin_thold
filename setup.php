@@ -187,7 +187,7 @@ function plugin_thold_install(bool $upgrade = false, ?int $php_version_id = null
 	// Setup permissions
 	api_plugin_register_realm($plugin, 'thold.php', 'Configure Thresholds', 1);
 	api_plugin_register_realm($plugin, 'thold_templates.php', 'Configure Threshold Templates', 1);
-	api_plugin_register_realm($plugin, 'notify_lists.php,notify_queue.php', 'Manage Notification', 1);
+	api_plugin_register_realm($plugin, 'notify_lists.php,notify_queue.php', 'Manage Notification Lists', 1);
 	api_plugin_register_realm($plugin, 'thold_graph.php', 'View Thresholds', 1);
 
 	include_once($config['base_path'] . '/plugins/thold/includes/database.php');

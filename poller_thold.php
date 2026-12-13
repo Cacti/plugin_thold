@@ -182,11 +182,10 @@ function perform_thold_processes(): void {
 	if ($notification_queue == 'on' && $notification_daemon == '') {
 		thold_debug('Launching Thold notification process.');
 
-		$command_string = cacti_escapeshellcmd(read_config_option('path_php_binary'));
-		$file_path      = $config['base_path'] . '/plugins/thold/thold_notify.php';
+		$file_path = $config['base_path'] . '/plugins/thold/thold_notify.php';
 
 		if (file_exists($file_path)) {
-			exec_background($command_string, $file_path);
+			thold_launch_php_script($file_path);
 		}
 	}
 

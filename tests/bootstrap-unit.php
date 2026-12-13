@@ -572,6 +572,22 @@ if (!function_exists('db_column_exists')) {
 	}
 }
 
+if (!function_exists('db_index_exists')) {
+	/**
+	 * @param string $table
+	 * @param string $index
+	 * @param bool   $log
+	 * @param mixed  $db_conn
+	 *
+	 * @return bool
+	 */
+	function db_index_exists($table, $index, $log = true, $db_conn = false) {
+		CactiStubs::record('db_index_exists', $table, [$index]);
+
+		return CactiStubs::nextReturn('db_index_exists', false, $table . '.' . $index);
+	}
+}
+
 if (!function_exists('xml2array')) {
 	/**
 	 * @param string $data

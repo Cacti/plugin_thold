@@ -55,12 +55,6 @@ if (!function_exists('api_plugin_upgrade_register')) {
 	}
 }
 
-if (!function_exists('db_index_exists')) {
-	function db_index_exists(...$args) {
-		return true;
-	}
-}
-
 if (!function_exists('db_table_exists')) {
 	function db_table_exists(...$args) {
 		return true;

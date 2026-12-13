@@ -31,6 +31,8 @@
 * security: Replace rand() with hrtime(true) for graph image cache-buster (GHSA-vhwj-hfwg-gfg3, CWE-338)
 * security: Replace eval() in RPN unary math functions with safe dispatch function (GHSA-4mmp-mv2x-m9f6, CWE-95)
 * security: Replace md5() with sha256 for email dedup cache key (GHSA-gf2h-84m3-q6m3, CWE-1240)
+* security#1000: Load a notification format file by its file name only, and clear the THOLD_* variables an earlier command set before each trigger command runs
+* security#1001: Act only on, and list only, the devices, thresholds and graphs the user may view on notification lists, the Threshold Log filter and the threshold edit page, and require the Configure Thresholds realm for the console bulk threshold actions
 * issue#686: Applying a templated threshold to a graph via the wrench icon, creates a duplicate graph
 * issue#691: Validate a new threshold's values before its first save, so one created from Console > Data Sources can no longer be saved with impossible or missing limits; only the non-templated wizard's empty first save skips validation. A rejected save now returns to the edit form with its data source instead of a blank page
 * issue#707: Excessive timeout for row caching prevents data from being updated timely
@@ -79,6 +81,9 @@
 * issue#979: Decode grouped device mail attachments once, keeping their file name and type, and show the object id in the notification queue's Object ID column
 * issue#979: Guard PHP 8 type errors on empty settings, missing device rows, empty last-check times and short RPN stacks, and fill `|host_*|` tokens from the threshold's own device
 * issue#980: Print a notice when the patch coverage check measured no lines instead of passing silently
+* issue#989: Start the Threshold processes with the configured PHP path, including Windows paths, without leaving the Threshold Daemon exited workers to reap
+* issue#997: Make a forced upgrade safe to repeat: keep removed device template links and disabled notification lists, and leave the indexes Cacti already has in place
+* issue#998: Keep a baseline alert when the reference window has no data, and leave the acknowledgment alone during maintenance
 * issue#1006: Keep the filter in the notification queue and threshold template pager links, link Cacti log threshold references without building invalid SQL from an empty id or escaping the name twice, escape the notification list name once in its page titles, and export THOLD_URL as a plain URL
 * issue: Bind the confirmation pages' Cancel buttons from the plugin, so they work on Cacti 1.3, which no longer binds the cactiReturnTo class
 * issue: Refresh the README release and source compatibility, installation guidance and source-checked behavior
