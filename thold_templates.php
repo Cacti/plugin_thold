@@ -146,7 +146,7 @@ function do_actions(): never {
 
 						$(function() {
 							//debugger;
-							DownloadStart(\'thold_templates.php?action=export&selected_items=' . get_nfilter_request_var('selected_items') . '\');
+							DownloadStart(' . json_encode('thold_templates.php?action=export&selected_items=' . rawurlencode(serialize($selected_items)), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) . ');
 						});
 					</script>
 					<iframe id="download_iframe" style="display:none;"></iframe>';

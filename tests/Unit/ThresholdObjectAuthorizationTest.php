@@ -466,6 +466,20 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	}
 
 	/**
+	 * Leaving out data_template_rrd_id does not skip the data source check: the
+	 * posted data source must still be on a graph the user may view.
+	 *
+	 * @return void
+	 */
+	public function testADataSourcePostedWithoutItsRrdIdIsStillChecked(): void {
+		CactiStubs::$allowedGraphs = [2];
+		$this->saveRequest(['data_template_rrd_id' => '']);
+		$this->dataSourceOnGraphs(7, [6]);
+
+		$this->assertSaveRefused('A data source on a forbidden graph must be rejected without its rrd id too.');
+	}
+
+	/**
 	 * What the edit form checks for a threshold, as thold_edit() builds it.
 	 *
 	 * @param array<string, int> $overrides
@@ -673,6 +687,29 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 
 		$this->assertNotSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
 		$this->assertNotContains('Permission Denied', array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0));
+	}
+
+	/**
+	 * The data template and field names are template settings, so the success
+	 * message escapes them before it is shown as HTML.
+	 *
+	 * @return void
+	 */
+	public function testTheCreatedMessageEscapesTheTemplateNames(): void {
+		CactiStubs::$allowedGraphs = [2];
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $this->thresholdTemplate());
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.*', ['data_template_id' => 2, 'local_data_id' => 7]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM data_local', ['data_template_id' => 2, 'host_id' => 1]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT id, data_input_field_id', [['id' => 18, 'data_input_field_id' => 4]]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_template WHERE', 'Load <b>');
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_input_fields', 'in & out');
+
+		$this->addFromTemplateForGraph(2);
+
+		$messages = array_values(array_filter(CactiStubs::callsTo('raise_message'), static fn ($call) => $call['sql'] === 'thold_created'));
+
+		$this->assertCount(1, $messages);
+		$this->assertSame("Created Threshold for the Graph 'Load &lt;b&gt;' using the Data Source 'in &amp; out'<br>", $messages[0]['params'][0]);
 	}
 
 	/**

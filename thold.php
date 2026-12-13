@@ -1355,6 +1355,10 @@ function thold_edit(): void {
 			<select id='local_graph_id' name='local_graph_id'>
 				<?php
 				foreach ($grapharr as $g) {
+					if (!is_thold_allowed_graph($g['local_graph_id'])) {
+						continue;
+					}
+
 					$graph_desc = db_fetch_row_prepared('SELECT local_graph_id, title, title_cache
 						FROM graph_templates_graph
 						WHERE local_graph_id = ?',

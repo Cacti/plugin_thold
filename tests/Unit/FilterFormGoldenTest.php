@@ -137,7 +137,11 @@ final class FilterFormGoldenTest extends TestCase {
 			['FROM host_template', [['id' => '5', 'name' => 'Cisco & Co'], ['id' => '7', 'name' => 'Linux']]],
 			['FROM thold_template', [['id' => '3', 'name' => 'Template <3>'], ['id' => '4', 'name' => 'Template 4']]],
 			['SELECT DISTINCT data_template.id', [['id' => '4', 'name' => 'Traffic'], ['id' => '6', 'name' => 'Errors & Drops']]],
-			['SELECT DISTINCT td.id', [['id' => '9', 'name_cache' => 'Threshold <9>'], ['id' => '10', 'name_cache' => 'Threshold 10']]],
+		];
+
+		// The threshold log filter lists the thresholds through get_allowed_thresholds()
+		CactiStubs::$matchedReturns['db_fetch_assoc_prepared'] = [
+			['FROM thold_data AS td', [['id' => '9', 'name_cache' => 'Threshold <9>'], ['id' => '10', 'name_cache' => 'Threshold 10']]],
 		];
 
 		if ($state === 'selected') {

@@ -296,6 +296,9 @@ function form_actions(): void {
 
 		if (isset_request_var('save_associate')) {
 			if ($selected_items != false) {
+				// Act only on the devices the user may view
+				$selected_items = array_values(array_filter($selected_items, 'thold_device_allowed'));
+
 				get_filter_request_var('id');
 				get_filter_request_var('notification_action');
 				get_filter_request_var('notification_warning_action');
@@ -305,144 +308,13 @@ function form_actions(): void {
 
 				$ok = true;
 
-				if (get_request_var('drp_action') == '1') { // associate
-					for ($i = 0; ($i < cacti_sizeof($selected_items)); $i++) {
-						// set the notification list
-						if (!db_execute_prepared('UPDATE host
-							SET thold_host_email = ?
-							WHERE id = ?
-							AND deleted = ""',
-							[get_request_var('id'), $selected_items[$i]])) {
-							$ok = false;
-						}
+				$associate = (get_request_var('drp_action') == '1');
 
-						// set the global/list election
-						$ok = db_execute_prepared('UPDATE host
-							SET thold_send_email = ?
-							WHERE id = ?
-							AND deleted = ""',
-							[get_request_var('notification_action'), $selected_items[$i]]) && $ok;
-
-						if (get_request_var('notification_warning_action') > 0) {
-							// clear other settings
-							if (get_request_var('notification_warning_action') == 1) {
-								// set the notification list
-								$ok = db_execute_prepared('UPDATE thold_data AS td
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									SET td.notify_warning = ?
-									WHERE td.host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]]) && $ok;
-
-								// clear other items
-								$ok = db_execute_prepared('UPDATE thold_data AS td
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									SET td.notify_warning_extra = \'\'
-									WHERE td.host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[$selected_items[$i]]) && $ok;
-							} else {
-								// set the notification list
-								$ok = db_execute_prepared('UPDATE thold_data AS td
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									SET td.notify_warning = ?
-									WHERE td.host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]]) && $ok;
-							}
-						}
-
-						if (get_request_var('notification_alert_action') > 0) {
-							// clear other settings
-							if (get_request_var('notification_alert_action') == 1) {
-								// set the notification list
-								$ok = db_execute_prepared('UPDATE thold_data AS td
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									SET td.notify_alert = ?
-									WHERE td.host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]]) && $ok;
-
-								// clear other items
-								$ok = db_execute_prepared('UPDATE thold_data AS td
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									SET td.notify_extra = \'\'
-									WHERE host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[$selected_items[$i]]) && $ok;
-
-								// remove legacy contacts
-								$ok = db_execute_prepared('DELETE pttc
-									FROM plugin_thold_threshold_contact AS pttc
-									INNER JOIN thold_data AS td
-									ON pttc.thold_id = td.id
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									WHERE td.host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[$selected_items[$i]]) && $ok;
-							} else {
-								// set the notification list
-								$ok = db_execute_prepared('UPDATE thold_data AS td
-									LEFT JOIN thold_template AS tt
-									ON td.thold_template_id = tt.id
-									SET td.notify_alert = ?
-									WHERE td.host_id = ?
-									AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)',
-									[get_request_var('id'), $selected_items[$i]]) && $ok;
-							}
-						}
-
-						if (!$ok) {
-							break;
-						}
-					}
-				} elseif (get_request_var('drp_action') == '2') { // disassociate
-					for ($i = 0; ($i < cacti_sizeof($selected_items)); $i++) {
-						// set the notification list
-						if (!db_execute_prepared('UPDATE host
-							SET thold_host_email = 0
-							WHERE id = ?
-							AND deleted = ""',
-							[$selected_items[$i]])) {
-							$ok = false;
-						}
-
-						// set the global/list election
-						$ok = db_execute_prepared('UPDATE host
-							SET thold_send_email = ?
-							WHERE id = ?
-							AND deleted = ""',
-							[get_request_var('notification_action'), $selected_items[$i]]) && $ok;
-
-						if (get_request_var('notification_warning_action') > 0) {
-							// set the notification list
-							$ok = db_execute_prepared('UPDATE thold_data AS td
-								LEFT JOIN thold_template AS tt
-								ON td.thold_template_id = tt.id
-								SET td.notify_warning = 0
-								WHERE td.host_id = ?
-								AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)
-								AND td.notify_warning = ?',
-								[$selected_items[$i], get_request_var('id')]) && $ok;
-						}
-
-						if (get_request_var('notification_alert_action') > 0) {
-							// set the notification list
-							$ok = db_execute_prepared('UPDATE thold_data AS td
-								LEFT JOIN thold_template AS tt
-								ON td.thold_template_id = tt.id
-								SET td.notify_alert = 0
-								WHERE td.host_id = ?
-								AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)
-								AND td.notify_alert = ?',
-								[$selected_items[$i], get_request_var('id')]) && $ok;
-						}
+				if ($associate || get_request_var('drp_action') == '2') {
+					foreach ($selected_items as $host_id) {
+						$ok = thold_notify_list_set_device((int) get_request_var('id'), (int) $host_id, $associate,
+							(int) get_request_var('notification_action'), (int) get_request_var('notification_warning_action'),
+							(int) get_request_var('notification_alert_action'));
 
 						if (!$ok) {
 							break;
@@ -452,6 +324,9 @@ function form_actions(): void {
 
 				if ($ok) {
 					db_execute('COMMIT');
+
+					// The Devices tab's count is cached by Cacti until devices change
+					set_config_option('time_last_change_device', time());
 				} else {
 					db_execute('ROLLBACK');
 				}
@@ -585,6 +460,9 @@ function form_actions(): void {
 
 		if (isset_request_var('save_tholds')) {
 			if ($selected_items != false) {
+				// Only the thresholds the user may view; the list page shows no others
+				$selected_items = array_values(array_filter($selected_items, 'is_thold_allowed'));
+
 				get_filter_request_var('id');
 				get_filter_request_var('notification_action');
 				get_filter_request_var('notification_warning_action');
@@ -875,6 +753,10 @@ function form_actions(): void {
 				input_validate_input_number($matches[1]);
 				// ====================================================
 
+				if (!is_thold_allowed($matches[1])) {
+					continue;
+				}
+
 				$name = db_fetch_cell_prepared('SELECT name_cache
 					FROM thold_data
 					WHERE id = ?',
@@ -957,6 +839,10 @@ function form_actions(): void {
 				// ================= input validation =================
 				input_validate_input_number($matches[1]);
 				// ====================================================
+
+				if (!thold_device_allowed($matches[1])) {
+					continue;
+				}
 
 				$name = db_fetch_cell_prepared('SELECT description
 					FROM host WHERE id = ?',
@@ -1407,54 +1293,16 @@ function thold_notify_list_hosts(string $header_label): void {
 
 	html_end_box();
 
-	$sql_where  = '';
-	$sql_params = [];
-
-	// form the 'where' clause for our main sql query
-	if (strlen(get_request_var('rfilter'))) {
-		$sql_where = 'WHERE (
-			h.hostname RLIKE ?
-			OR h.description RLIKE ?)';
-
-		$sql_params[] = get_request_var('rfilter');
-		$sql_params[] = get_request_var('rfilter');
-	}
-
-	if (get_request_var('site_id') == '-1') {
-		// Show all items
-	} elseif (get_request_var('site_id') == '0') {
-		$sql_where .= ($sql_where == '' ? 'WHERE' : ' AND ') . ' h.site_id = 0';
-	} elseif (!isempty_request_var('site_id')) {
-		$sql_where .= ($sql_where == '' ? 'WHERE' : ' AND ') . ' h.site_id = ?';
-		$sql_params[] = get_request_var('site_id');
-	}
-
-	if (get_request_var('host_template_id') == '-1') {
-		// Show all items
-	} elseif (get_request_var('host_template_id') == '0') {
-		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . ' h.host_template_id = 0';
-	} elseif (!isempty_request_var('host_template_id')) {
-		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . ' h.host_template_id = ?';
-		$sql_params[] = get_request_var('host_template_id');
-	}
-
-	if (get_request_var('associated') == 'false') {
-		// Show all items
-	} else {
-		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . ' (h.thold_send_email > 1 AND h.thold_host_email = ?)';
-		$sql_params[] = get_request_var('id');
-	}
-
-	$sql_limit = 'LIMIT ' . ($rows * (max(1, intval(get_request_var('page'))) - 1)) . ',' . $rows;
-
 	// Keep in sync with the sortable columns of $display_text below.
-	$sql_order = 'ORDER BY ' . thold_get_order_by(['description', 'site_name', 'h.id', 'h.status', 'h.hostname'], 'description');
+	$sql_order = thold_get_order_by(['description', 'site_name', 'id', 'status', 'hostname'], 'description');
 
-	$total_rows = db_fetch_cell_prepared("SELECT
-		COUNT(h.id)
-		FROM host AS h
-		$sql_where",
-		$sql_params);
+	$total_rows = 0;
+	$hosts      = thold_notify_list_devices([
+		'rfilter'          => get_request_var('rfilter'),
+		'site_id'          => get_request_var('site_id'),
+		'host_template_id' => get_request_var('host_template_id'),
+		'associated'       => get_request_var('associated'),
+	], (int) get_request_var('id'), $sql_order, (int) $rows, (int) get_request_var('page'), $total_rows);
 
 	$host_graphs = array_rekey(
 		db_fetch_assoc('SELECT host_id, COUNT(*) AS graphs
@@ -1469,16 +1317,6 @@ function thold_notify_list_hosts(string $header_label): void {
 			GROUP BY host_id'),
 		'host_id', 'data_sources'
 	);
-
-	$sql_query = "SELECT h.*, s.name AS site_name
-		FROM host AS h
-		LEFT JOIN sites AS s
-		ON h.site_id = s.id
-		$sql_where
-		$sql_order
-		$sql_limit";
-
-	$hosts = db_fetch_assoc_prepared($sql_query, $sql_params);
 
 	$nav = html_nav_bar('notify_lists.php?action=edit&id=' . get_request_var('id'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 10, __('Devices', 'thold'), 'page', 'main');
 
@@ -1499,12 +1337,12 @@ function thold_notify_list_hosts(string $header_label): void {
 			'align'   => 'left',
 			'sort'    => 'ASC',
 		],
-		'h.id' => [
+		'id' => [
 			'display' => __('ID', 'thold'),
 			'align'   => 'left',
 			'sort'    => 'ASC',
 		],
-		'h.status' => [
+		'status' => [
 			'display' => __('Status', 'thold'),
 			'align'   => 'left',
 			'sort'    => 'ASC',
@@ -1524,7 +1362,7 @@ function thold_notify_list_hosts(string $header_label): void {
 			'align'   => 'right',
 			'sort'    => 'DESC',
 		],
-		'h.hostname' => [
+		'hostname' => [
 			'display' => __('Hostname', 'thold'),
 			'align'   => 'right',
 			'sort'    => 'ASC',

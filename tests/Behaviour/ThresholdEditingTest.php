@@ -777,6 +777,24 @@ describe('Feature: device actions and saves keep thresholds in step with devices
 			->and($returned)->toBe($save);
 	});
 
+	test('no threshold confirmation is drawn for a user without the thresholds realm', function ($function, $save) {
+		// Given a user without the Configure Thresholds realm
+		CactiStubs::willAlwaysReturn('api_user_realm_auth', false);
+
+		// When the confirmation hook runs for a threshold action
+		$html = bdd_editing_output(function () use ($function, $save, &$returned) {
+			$returned = $function($save);
+		});
+
+		// Then nothing is printed and the payload is returned unchanged
+		expect($html)->toBe('')
+			->and($returned)->toBe($save);
+	})->with([
+		'devices'      => ['thold_device_action_prepare', ['drp_action' => 'thold', 'host_list' => '<li>core-1</li>']],
+		'data sources' => ['thold_data_source_action_prepare', ['drp_action' => 'plugin_thold_create', 'ds_array' => [4]]],
+		'graphs'       => ['thold_graphs_action_prepare', ['drp_action' => 'plugin_thold_create', 'graph_array' => [7]]],
+	]);
+
 	test('another device action is not drawn', function () {
 		// Given a different action
 		$save = ['drp_action' => 'delete', 'host_list' => '<li>core-1</li>'];

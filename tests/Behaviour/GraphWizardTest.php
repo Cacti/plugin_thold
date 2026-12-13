@@ -48,14 +48,6 @@ if (!function_exists('draw_edit_form')) {
 	}
 }
 
-if (!function_exists('get_allowed_devices')) {
-	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0, $user_id = 0, $device_id = 0) {
-		CactiStubs::record('get_allowed_devices', (string) $sql_where);
-
-		return CactiStubs::nextReturn('get_allowed_devices', []);
-	}
-}
-
 if (!function_exists('get_allowed_graphs')) {
 	function get_allowed_graphs($sql_where = '', $sql_order = 'gtg.title_cache', $sql_limit = '', &$total_rows = 0, $user_id = 0, $graph_id = 0) {
 		CactiStubs::record('get_allowed_graphs', (string) $sql_where);
