@@ -57,6 +57,7 @@
 			<file>includes/task_lock.php</file>
 			<file>includes/templates.php</file>
 			<file>includes/threshold_api.php</file>
+			<file>includes/upgrade_legacy.php</file>
 			<file>includes/webapi.php</file>
 			<file>setup.php</file>
 			<file>includes/mcp.php</file>

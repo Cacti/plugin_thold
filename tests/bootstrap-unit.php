@@ -231,6 +231,23 @@ if (!function_exists('db_fetch_cell')) {
 	}
 }
 
+if (!function_exists('db_table_exists')) {
+	/**
+	 * Core's table check; a table exists unless a scenario says otherwise.
+	 *
+	 * @param string $table
+	 * @param bool   $log
+	 * @param mixed  $db_conn
+	 *
+	 * @return bool
+	 */
+	function db_table_exists($table, $log = true, $db_conn = false) {
+		CactiStubs::record('db_table_exists', $table);
+
+		return CactiStubs::nextReturn('db_table_exists', true, $table);
+	}
+}
+
 if (!function_exists('db_fetch_cell_prepared')) {
 	function db_fetch_cell_prepared($sql, $params = [], $col_name = '', $log = true, $db_conn = false) {
 		CactiStubs::record('db_fetch_cell_prepared', $sql, $params);

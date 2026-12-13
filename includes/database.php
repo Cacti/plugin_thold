@@ -638,7 +638,8 @@ function thold_upgrade_database(bool $force = false): ?bool {
 		'after'    => 'notes']
 	);
 
-	db_execute('ALTER TABLE thold_data MODIFY COLUMN name varchar(255) NOT NULL default ""');
+	// Widen as thold_setup_database() defines it, NULL included, so the two do not undo each other
+	db_execute('ALTER TABLE thold_data MODIFY COLUMN name varchar(255) NULL');
 
 	api_plugin_register_hook('thold', 'device_template_change', 'thold_device_template_change', 'setup.php', true);
 	api_plugin_register_hook('thold', 'settings_bottom', 'thold_settings_bottom', 'setup.php', true);
@@ -660,6 +661,93 @@ function thold_upgrade_database(bool $force = false): ?bool {
 }
 
 /**
+ * thold_template_association_tables - the tables that associate a threshold template with a device
+ * or a device template, each with its unique key and the columns it covers.
+ *
+ * @return array<string, array{0: string, 1: array<int, string>}>
+ */
+function thold_template_association_tables(): array {
+	return [
+		'plugin_thold_host'          => ['host_thold_template', ['host_id', 'thold_template_id']],
+		'plugin_thold_host_template' => ['host_template_thold_template', ['host_template_id', 'thold_template_id']],
+	];
+}
+
+/**
+ * thold_dedupe_template_associations - remove repeated device and device template associations,
+ * keeping the oldest row of each, so the unique keys on those tables can be added. REPLACE INTO
+ * added a new row each time while the tables had no unique key.
+ *
+ * @return void
+ */
+function thold_dedupe_template_associations(): void {
+	foreach (thold_template_association_tables() as $table => [, $columns]) {
+		if (!db_table_exists($table)) {
+			continue;
+		}
+
+		db_execute("DELETE newer FROM $table AS newer
+			INNER JOIN $table AS older
+			ON newer.{$columns[0]} = older.{$columns[0]}
+			AND newer.{$columns[1]} = older.{$columns[1]}
+			AND newer.id > older.id");
+	}
+}
+
+/**
+ * thold_unique_template_associations - add the unique keys of the association tables on a Cacti
+ * whose schema installer leaves an existing table as it is. Where the installer reconciles keys it
+ * has added them already from the table definition.
+ *
+ * @return void
+ */
+function thold_unique_template_associations(): void {
+	foreach (thold_template_association_tables() as $table => [$name, $columns]) {
+		if (!db_index_exists($table, $name)) {
+			db_add_index($table, 'UNIQUE INDEX', $name, $columns);
+		}
+	}
+}
+
+/**
+ * thold_upgrade_lock - take the upgrade lock without waiting, so two page loads that both find the
+ * plugin out of date do not run the upgrade at once. The lock is a task in Cacti's process registry
+ * where that admits one holder across a database cluster, and a named lock otherwise.
+ *
+ * @return bool Whether this request holds the lock.
+ */
+function thold_upgrade_lock(): bool {
+	include_once(__DIR__ . '/functions.php');
+
+	$registered = thold_task_lock('upgrade', 0, 0, 3600);
+
+	if ($registered !== null) {
+		$GLOBALS['thold_upgrade_lease'] = $registered;
+
+		return $registered;
+	}
+
+	$GLOBALS['thold_upgrade_lease'] = false;
+
+	return (int) db_fetch_cell("SELECT GET_LOCK(CONCAT(DATABASE(), ':thold_upgrade'), 0)") === 1;
+}
+
+/**
+ * thold_upgrade_unlock - release the lock taken by thold_upgrade_lock().
+ *
+ * @return void
+ */
+function thold_upgrade_unlock(): void {
+	if (!empty($GLOBALS['thold_upgrade_lease'])) {
+		thold_task_unlock('upgrade', 0);
+	} else {
+		db_fetch_cell("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':thold_upgrade'))");
+	}
+
+	unset($GLOBALS['thold_upgrade_lease']);
+}
+
+/**
  * Creates (or updates, via Cacti's schema installer) all of this
  * plugin's database tables and their columns/keys. Invoked during
  * plugin installation and as the first step of
@@ -668,6 +756,9 @@ function thold_upgrade_database(bool $force = false): ?bool {
  * @return void
  */
 function thold_setup_database(): void {
+	// The association tables gain unique keys below; an existing duplicate would fail that ALTER
+	thold_dedupe_template_associations();
+
 	$data              = [];
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(11)', 'NULL' => false, 'auto_increment' => true];
 	$data['columns'][] = ['name' => 'thread_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];
@@ -969,19 +1060,23 @@ function thold_setup_database(): void {
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'auto_increment' => true];
 	$data['columns'][] = ['name' => 'host_template_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];
 	$data['columns'][] = ['name' => 'thold_template_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];
-	$data['primary']   = 'id';
-	$data['type']      = 'InnoDB';
-	$data['comment']   = 'Table of Device Template Threshold Templates';
+	$data['primary']       = 'id';
+	$data['unique_keys'][] = ['name' => 'host_template_thold_template', 'columns' => 'host_template_id`, `thold_template_id'];
+	$data['type']          = 'InnoDB';
+	$data['comment']       = 'Table of Device Template Threshold Templates';
 	api_plugin_db_table_create('thold', 'plugin_thold_host_template', $data);
 
 	$data              = [];
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'auto_increment' => true];
 	$data['columns'][] = ['name' => 'host_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];
 	$data['columns'][] = ['name' => 'thold_template_id', 'type' => 'int(11)', 'unsigned' => true, 'NULL' => false, 'default' => '0'];
-	$data['primary']   = 'id';
-	$data['type']      = 'InnoDB';
-	$data['comment']   = 'Table of Device to Supported Threshold Templates';
+	$data['primary']       = 'id';
+	$data['unique_keys'][] = ['name' => 'host_thold_template', 'columns' => 'host_id`, `thold_template_id'];
+	$data['type']          = 'InnoDB';
+	$data['comment']       = 'Table of Device to Supported Threshold Templates';
 	api_plugin_db_table_create('thold', 'plugin_thold_host', $data);
+
+	thold_unique_template_associations();
 
 	$data              = [];
 	$data['columns'][] = ['name' => 'id', 'type' => 'bigint', 'unsigned' => true, 'NULL' => false, 'auto_increment' => true];
