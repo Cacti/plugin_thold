@@ -310,7 +310,7 @@ describe('Feature: the plugin cleans up after itself and reports its own use', f
 describe('Feature: threshold references in the Cacti log become links', function () {
 	test('each threshold id in a log line links to its edit page under its name, and an unknown id keeps its number', function () {
 		// Given a log line naming thresholds 4 and 9, of which only 4 exists
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			['id' => 4, 'name' => 'x', 'name_cache' => 'Router CPU', 'local_data_id' => 2],
 		]);
 
@@ -323,6 +323,52 @@ describe('Feature: threshold references in the Cacti log become links', function
 			. " TH[<a href='/cacti/plugins/thold/thold.php?action=edit&id=9'>9</a>]"
 		);
 	});
+});
+
+describe('Feature: a threshold reference in the log links once, under its escaped name', function () {
+	test('a threshold name is escaped once in its log link', function () {
+		// Given a threshold whose name holds an ampersand
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
+			['id' => 4, 'name' => 'x', 'name_cache' => 'R&D <CPU>', 'local_data_id' => 2],
+		]);
+
+		// When the log viewer replaces the reference
+		$html = thold_clog_regex_threshold([' TH[4]', ' TH[', '4', ']']);
+
+		// Then the name reads as written
+		expect($html)->toBe(" TH[<a href='/cacti/plugins/thold/thold.php?action=edit&id=4'>R&amp;D &lt;CPU&gt;</a>]");
+	});
+
+	test('a threshold without a cached name links under its data source name, escaped once', function () {
+		// Given a threshold with no cached name, on a data source named with an ampersand
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
+			['id' => 5, 'name' => '|data_source_description|', 'name_cache' => '', 'local_data_id' => 2],
+		]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_template_data', 'R&D Traffic');
+
+		// When the log viewer replaces the reference
+		$html = thold_clog_regex_threshold([' TH[5]', ' TH[', '5', ']']);
+
+		// Then the data source name reads as written
+		expect($html)->toBe(" TH[<a href='/cacti/plugins/thold/thold.php?action=edit&id=5'>R&amp;D Traffic</a>]");
+	});
+
+	test('an empty item in the id list is skipped instead of reaching the query', function ($ids, $bound, $links) {
+		// Given a log line whose id list has an empty item
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', []);
+
+		// When the log viewer replaces the reference
+		$html  = thold_clog_regex_threshold([' TH[' . $ids . ']', ' TH[', $ids, ']']);
+		$calls = CactiStubs::callsTo('db_fetch_assoc_prepared');
+
+		// Then only the ids are looked up, bound, and each links once
+		expect($calls)->toHaveCount($bound === [] ? 0 : 1)
+			->and($bound === [] ? [] : $calls[0]['params'])->toBe($bound)
+			->and(substr_count($html, '<a '))->toBe($links);
+	})->with([
+		'a trailing comma' => ['1,', [1], 1],
+		'only separators'  => [' , ', [], 0],
+	]);
 });
 
 describe('Feature: messages the plugin raises reach the page one by one', function () {

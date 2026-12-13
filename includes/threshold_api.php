@@ -381,7 +381,8 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 		return false;
 	}
 
-	if (!empty($data_template_rrd_id)) {
+	// A data source posted without its data_template_rrd_id is checked the same way
+	if (!empty($data_template_rrd_id) || !empty($local_data_id)) {
 		// The graphs the edit form offers: every graph that draws any item of the data source.
 		$owner_graphs = thold_data_source_graph_ids($local_data_id);
 
@@ -1176,6 +1177,143 @@ function thold_device_allowed(mixed $host_id): bool {
 	}
 
 	return (bool) is_device_allowed((int) $host_id);
+}
+
+/**
+ * thold_notify_list_device_thresholds - returns the thresholds on a device whose notification
+ * lists a notification list change may set: those not notified by their template, and only those
+ * the user may view, in one query through get_allowed_thresholds().
+ *
+ * @param int $host_id The device id.
+ *
+ * @return array<int, int> The threshold ids.
+ */
+function thold_notify_list_device_thresholds(int $host_id): array {
+	$total = 0;
+	$rows  = get_allowed_thresholds('td.host_id = ? AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)', 'td.id', '', $total, 0, 0, [$host_id]);
+
+	return array_map('intval', array_column($rows, 'id'));
+}
+
+/**
+ * thold_notify_list_set_device - associates a notification list with a device, or removes it,
+ * as the Devices tab of a notification list does. The device's own settings are always changed;
+ * its thresholds are changed only where the user may view them.
+ *
+ * @param int  $list_id        The notification list id.
+ * @param int  $host_id        The device id, already checked with thold_device_allowed().
+ * @param bool $associate      True to associate the list, false to remove it.
+ * @param int  $send_email     The device's global/list election (thold_send_email).
+ * @param int  $warning_action 0 leaves warning lists alone, 1 sets the list and clears the extra
+ *                             warning addresses, 2 sets the list only. On removal, any non-zero
+ *                             value clears thresholds that use this list.
+ * @param int  $alert_action   As $warning_action, for alert lists; 1 also removes the legacy
+ *                             threshold contacts.
+ *
+ * @return bool Whether every statement succeeded.
+ */
+function thold_notify_list_set_device(int $list_id, int $host_id, bool $associate, int $send_email, int $warning_action, int $alert_action): bool {
+	$ok = (bool) db_execute_prepared('UPDATE host
+		SET thold_host_email = ?
+		WHERE id = ?
+		AND deleted = ""',
+		[($associate ? $list_id : 0), $host_id]);
+
+	$ok = db_execute_prepared('UPDATE host
+		SET thold_send_email = ?
+		WHERE id = ?
+		AND deleted = ""',
+		[$send_email, $host_id]) && $ok;
+
+	$ids = thold_notify_list_device_thresholds($host_id);
+
+	if (!cacti_sizeof($ids)) {
+		return $ok;
+	}
+
+	$marks = implode(', ', array_fill(0, cacti_sizeof($ids), '?'));
+	$in    = "id IN ($marks)";
+
+	if ($warning_action > 0) {
+		if ($associate) {
+			$ok = db_execute_prepared("UPDATE thold_data SET notify_warning = ? WHERE $in", array_merge([$list_id], $ids)) && $ok;
+
+			if ($warning_action == 1) {
+				$ok = db_execute_prepared("UPDATE thold_data SET notify_warning_extra = '' WHERE $in", $ids) && $ok;
+			}
+		} else {
+			$ok = db_execute_prepared("UPDATE thold_data SET notify_warning = 0 WHERE $in AND notify_warning = ?", array_merge($ids, [$list_id])) && $ok;
+		}
+	}
+
+	if ($alert_action > 0) {
+		if ($associate) {
+			$ok = db_execute_prepared("UPDATE thold_data SET notify_alert = ? WHERE $in", array_merge([$list_id], $ids)) && $ok;
+
+			if ($alert_action == 1) {
+				$ok = db_execute_prepared("UPDATE thold_data SET notify_extra = '' WHERE $in", $ids) && $ok;
+
+				// remove legacy contacts
+				$ok = db_execute_prepared("DELETE FROM plugin_thold_threshold_contact WHERE thold_id IN ($marks)", $ids) && $ok;
+			}
+		} else {
+			$ok = db_execute_prepared("UPDATE thold_data SET notify_alert = 0 WHERE $in AND notify_alert = ?", array_merge($ids, [$list_id])) && $ok;
+		}
+	}
+
+	return $ok;
+}
+
+/**
+ * thold_notify_list_devices - returns one page of the devices the Devices tab of a notification
+ * list shows, through Cacti's get_allowed_devices() so that only devices the user may view are
+ * listed and counted.
+ *
+ * @param array<string, mixed> $filter     The tab's filter: rfilter, site_id, host_template_id
+ *                                         and associated, as the request validation stored them.
+ * @param int                  $list_id    The notification list id.
+ * @param string               $sql_order  The order from thold_get_order_by(), without ORDER BY,
+ *                                         over description, site_name, id, status and hostname.
+ * @param int                  $rows       Rows per page.
+ * @param int                  $page       The page number, from 1.
+ * @param int                  $total_rows Set to the number of matching devices.
+ *
+ * @return array<int, array<string, mixed>> The device rows, each with its site_name.
+ */
+function thold_notify_list_devices(array $filter, int $list_id, string $sql_order, int $rows, int $page, int &$total_rows): array {
+	$where = [];
+
+	if (strlen((string) $filter['rfilter'])) {
+		$where[] = '(h.hostname ' . thold_rlike_clause((string) $filter['rfilter']) . ' OR h.description ' . thold_rlike_clause((string) $filter['rfilter']) . ')';
+	}
+
+	foreach (['site_id', 'host_template_id'] as $column) {
+		if ($filter[$column] != '-1' && $filter[$column] != '') {
+			$where[] = 'h.' . $column . ' = ' . (int) $filter[$column];
+		}
+	}
+
+	if ($filter['associated'] != 'false') {
+		$where[] = '(h.thold_send_email > 1 AND h.thold_host_email = ' . $list_id . ')';
+	}
+
+	// get_allowed_devices() returns host rows only, so sort by the site name through a subquery
+	$sql_order = str_replace('`site_name`', '(SELECT s.name FROM sites AS s WHERE s.id = h1.site_id)', $sql_order);
+
+	$total_rows = 0;
+	$hosts      = get_allowed_devices(implode(' AND ', $where), $sql_order, ($rows * (max(1, $page) - 1)) . ',' . $rows, $total_rows);
+
+	if (!is_array($hosts) || !cacti_sizeof($hosts)) {
+		return [];
+	}
+
+	$sites = array_rekey(db_fetch_assoc('SELECT id, name FROM sites'), 'id', 'name');
+
+	foreach ($hosts as &$host) {
+		$host['site_name'] = $sites[$host['site_id']] ?? '';
+	}
+
+	return $hosts;
 }
 
 /**

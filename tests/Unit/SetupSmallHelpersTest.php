@@ -92,6 +92,31 @@ it('adds the Create Threshold from Template graph action', function () {
 	expect($actions)->toHaveKey('plugin_thold_create');
 });
 
+it('offers the threshold bulk actions only to users with the thresholds realm', function () {
+	CactiStubs::willAlwaysReturn('api_user_realm_auth', false);
+
+	expect(thold_device_action_array(['1' => 'Delete']))->toBe(['1' => 'Delete'])
+		->and(thold_data_source_action_array(['1' => 'Delete']))->toBe(['1' => 'Delete'])
+		->and(thold_graphs_action_array(['1' => 'Delete']))->toBe(['1' => 'Delete']);
+});
+
+it('creates no thresholds from a bulk action without the thresholds realm', function () {
+	CactiStubs::willAlwaysReturn('api_user_realm_auth', false);
+	$_SERVER['REQUEST_METHOD']                   = 'POST';
+	CactiStubs::$requestVars['selected_items']    = serialize([1]);
+	CactiStubs::$requestVars['thold_template_id'] = '3';
+
+	try {
+		expect(thold_device_action_execute('thold'))->toBe('thold')
+			->and(thold_data_source_action_execute('plugin_thold_create'))->toBe('plugin_thold_create')
+			->and(thold_graphs_action_execute('plugin_thold_create'))->toBe('plugin_thold_create')
+			->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([])
+			->and(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
+	} finally {
+		unset($_SERVER['REQUEST_METHOD']);
+	}
+});
+
 it('registers the TH clog regex handler without disturbing existing entries', function () {
 	$regexArray = thold_clog_regex_array([['name' => 'Other', 'regex' => '/x/', 'func' => 'other_fn']]);
 

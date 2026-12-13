@@ -166,7 +166,7 @@ function thold_add_graphs_action_execute(): void {
 
 							plugin_thold_log_changes($id, 'created', [" $tname [$name]"]);
 
-							$message .= "Created Threshold for the Graph '$tname' using the Data Source '$name'<br>";
+							$message .= "Created Threshold for the Graph '" . html_escape($tname) . "' using the Data Source '" . html_escape($name) . "'<br>";
 						}
 					}
 				}
@@ -175,7 +175,7 @@ function thold_add_graphs_action_execute(): void {
 	}
 
 	if (strlen($message)) {
-		thold_raise_message($message, MESSAGE_LEVEL_INFO);
+		thold_raise_message_html('thold_created', $message, MESSAGE_LEVEL_INFO);
 	} else {
 		thold_raise_message(__('Threshold(s) Already Exists - No Thresholds Created', 'thold'), MESSAGE_LEVEL_INFO);
 	}
