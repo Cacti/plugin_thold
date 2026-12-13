@@ -447,6 +447,23 @@ if (!function_exists('cacti_sizeof')) {
 	}
 }
 
+if (!function_exists('cacti_unserialize')) {
+	/**
+	 * Core's class-free unserialize, as lib/functions.php defines it.
+	 *
+	 * @param string|null $strobj
+	 *
+	 * @return mixed
+	 */
+	function cacti_unserialize($strobj) {
+		if ($strobj === null || $strobj === '') {
+			return false;
+		}
+
+		return @unserialize($strobj, ['allowed_classes' => false]);
+	}
+}
+
 if (!function_exists('cacti_count')) {
 	function cacti_count($array) {
 		return cacti_sizeof($array);
@@ -697,6 +714,31 @@ if (!function_exists('snmpagent_notification')) {
 if (!function_exists('debounce_run_notification')) {
 	function debounce_run_notification($id, $frequency = 60, ...$args) {
 		CactiStubs::record('debounce_run_notification', (string) $id);
+	}
+}
+
+if (!function_exists('get_allowed_devices')) {
+	/**
+	 * Cacti's permission-aware device list: records the filter, order and
+	 * limit it was given and sets the total row count to the number of rows
+	 * returned.
+	 *
+	 * @param string $sql_where  Filter clause without WHERE.
+	 * @param string $sql_order  Order without ORDER BY.
+	 * @param string $sql_limit  Offset and row count without LIMIT.
+	 * @param int    $total_rows Set to the number of rows returned.
+	 * @param int    $user_id    Unused.
+	 * @param int    $device_id  Unused.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0, $user_id = 0, $device_id = 0) {
+		CactiStubs::record('get_allowed_devices', (string) $sql_where, [$sql_order, $sql_limit]);
+
+		$rows       = CactiStubs::nextReturn('get_allowed_devices', [], (string) $sql_where);
+		$total_rows = cacti_sizeof($rows);
+
+		return $rows;
 	}
 }
 

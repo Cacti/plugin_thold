@@ -222,6 +222,7 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, bool 
 	$thold_data['thold_warning_fail_count'] = $step['count'];
 	$ra                                     = $step['ra'];
 	$notify                                 = $step['notify'];
+	$eased                                  = false;
 
 	$thold_data['thold_alert'] = ($warning_breach_up ? STAT_HI : STAT_LO);
 
@@ -270,14 +271,24 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, bool 
 			($ra ? ST_NOTIFYRAW : ST_NOTIFYWA), $subject, $maint_dev, $warning_emails, $warning_bcc_emails);
 	} elseif (($thold_data['thold_warning_fail_count'] >= $warning_trigger) && ($thold_data['thold_fail_count'] >= $trigger)) {
 		thold_hilow_alert_to_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $ra);
+
+		$eased = true;
 	}
+
+	/*
+	 * A notified alert keeps its count while the reading waits in the warning
+	 * band, so a return to normal before the warning notifies still restores
+	 * it. A warning notification, or the ALERT > WARNING change, takes over
+	 * from the alert.
+	 */
+	$alert_count = (!$notify && !$eased && $context['alertstat'] != 0 && (int) $thold_data['thold_fail_count'] >= $trigger) ? (int) $thold_data['thold_fail_count'] : 0;
 
 	db_execute_prepared('UPDATE thold_data
 		SET thold_alert = ?,
 		thold_warning_fail_count = ?,
-		thold_fail_count = 0
+		thold_fail_count = ?
 		WHERE id = ?',
-		[$thold_data['thold_alert'], $thold_data['thold_warning_fail_count'], $thold_data['id']]);
+		[$thold_data['thold_alert'], $thold_data['thold_warning_fail_count'], $alert_count, $thold_data['id']]);
 }
 
 /**

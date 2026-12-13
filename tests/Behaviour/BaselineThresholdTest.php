@@ -256,4 +256,42 @@ describe('Feature: a Baseline threshold does nothing without reference data', fu
 			->and($outcome->isSilent())->toBeTrue()
 			->and(implode("\n", CactiStubs::$log))->toContain('RRDtool was unable to return any reference values to TH[1]');
 	});
+
+	test('a reference window with no data does not restore an active baseline alert', function () {
+		// Given a notified baseline breach whose reference window holds no data, which rrdtool prints as nan
+		$outcome = ThresholdScenario::threshold(['thold_type' => 1, 'bl_type' => 1, 'bl_pct_up' => 10, 'bl_pct_down' => 10, 'bl_cf' => 'AVG', 'bl_alert' => STAT_HI, 'bl_fail_count' => 2, 'lastread' => 100])
+			->alertRecipient('ops@example.org')
+			->referenceStatistics('nan', 'nan', 'nan', 'nan')
+			->poll();
+
+		// Then it is treated as a missing reference: nothing is sent and the missing-reference state is stored
+		expect($outcome->isSilent())->toBeTrue()
+			->and((int) $outcome->persistedColumns()['bl_alert'])->toBe(-1);
+	});
+
+	test('a reference window with no data is missing even when the RRD lacks some consolidation functions', function () {
+		// Given an RRD whose archives give no minimum or last value, so those statistics are filled in as 0
+		$outcome = ThresholdScenario::threshold(['thold_type' => 1, 'bl_type' => 1, 'bl_pct_up' => 10, 'bl_pct_down' => 10, 'bl_cf' => 'AVG', 'bl_alert' => STAT_HI, 'bl_fail_count' => 2, 'lastread' => 100])
+			->alertRecipient('ops@example.org')
+			->referenceStatistics('nan', 'nan', 0, 0)
+			->poll();
+
+		// Then the nan average and maximum still make it a missing reference
+		expect($outcome->isSilent())->toBeTrue()
+			->and((int) $outcome->persistedColumns()['bl_alert'])->toBe(-1);
+	});
+});
+
+describe('Feature: a Baseline threshold in maintenance', function () {
+	test('a breach held at its trigger during maintenance does not re-arm the acknowledgment', function () {
+		// Given a baseline breach at its trigger that persists its acknowledgment, on a device in maintenance
+		$outcome = bdd_baseline(['bl_type' => 1, 'bl_fail_trigger' => 2, 'bl_fail_count' => 2, 'persist_ack' => 'on', 'lastread' => 500])
+			->inMaintenance()
+			->poll();
+
+		// Then neither the acknowledgment nor the time of the last change is touched
+		expect($outcome->acknowledged())->toBeFalse()
+			->and($outcome->touchedLastChanged())->toBeFalse()
+			->and($outcome->mailCount())->toBe(0);
+	});
 });

@@ -178,7 +178,12 @@ function thold_check_baseline(int|string $local_data_id, string $data_source_nam
 
 	$ref_values = thold_get_ref_values($thold_data['local_data_id'], $data_source_name, $current_time, $prev_time, $avg_of_cf);
 
-	if ($ref_values === false || cacti_sizeof($ref_values) == 0) {
+	/*
+	 * rrdtool prints nan for a reference window with no data. Statistics the
+	 * RRD has no archive for are filled in as 0, so a single nan already
+	 * means the window is empty.
+	 */
+	if ($ref_values === false || cacti_sizeof($ref_values) == 0 || in_array(false, array_map('is_numeric', $ref_values), true)) {
 		cacti_log(sprintf('WARNING: RRDtool was unable to return any reference values to TH[%s]', $thold_data['id']), false, 'THOLD');
 
 		return -1;

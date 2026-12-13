@@ -44,3 +44,11 @@ if (!function_exists('get_total_row_data')) {
 		return CactiStubs::nextReturn('get_total_row_data', 0);
 	}
 }
+
+if (!function_exists('exec_background_process')) {
+	function exec_background_process($filename, $args = [], $server_os = null) {
+		CactiStubs::record('exec_background_process', (string) $filename, $args);
+
+		return CactiStubs::nextReturn('exec_background_process', true);
+	}
+}

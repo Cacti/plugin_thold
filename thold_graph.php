@@ -1807,12 +1807,11 @@ function form_thold_log_filter(): void {
 						<select id='threshold_id'>
 							<option value='-1'<?php if (get_request_var('threshold_id') == '-1') {?> selected<?php }?>><?php print __('All'); ?></option>
 							<?php
-	$tholds = db_fetch_assoc('SELECT DISTINCT td.id, td.name_cache
-								FROM thold_data AS td
-								INNER JOIN plugin_thold_log AS tl
-								ON td.id = tl.threshold_id ' .
-		(get_request_var('host_id') > 0 ? 'WHERE td.host_id=' . get_request_var('host_id') : '') .
-		' ORDER by td.name_cache');
+	// Only the thresholds the user may view, as in the log rows below
+	$total_tholds = 0;
+	$tholds       = get_allowed_thresholds('EXISTS (SELECT 1 FROM plugin_thold_log AS tl WHERE tl.threshold_id = td.id)' .
+		(get_request_var('host_id') > 0 ? ' AND td.host_id = ' . (int) get_request_var('host_id') : ''),
+		'td.name_cache', '', $total_tholds);
 
 	if (cacti_sizeof($tholds)) {
 		foreach ($tholds as $thold) {

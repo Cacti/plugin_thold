@@ -156,6 +156,19 @@ try {
 	$after = $threads();
 	$check($after[1] === $after[2] && $after[2] === $after[5], 'a device keeps one thread after reassignment');
 	$check(min($after) >= 1 && max($after) <= 3, 'every threshold is on a thread within the process count');
+
+	// The daemon checks the thresholds the poller checks: 7 left a template that
+	// was disabled when it was made, 8 still follows that disabled template.
+	foreach ([7 => '', 8 => 'on'] as $id => $template_enabled) {
+		$check(db_execute_prepared('INSERT INTO thold_data
+			(id, name_cache, host_id, local_data_id, data_template_rrd_id, thread_id, thold_template_id, template_enabled, thold_enabled, thold_per_enabled, tcheck)
+			VALUES (?, ?, ?, ?, ?, 1, 5, ?, \'off\', \'on\', 1)',
+			[$id, 'Daemon check ' . $id, $hosts[0], $ldi_base + 1, $dtr_base + 1, $template_enabled]), "create templated threshold $id");
+	}
+
+	$enabled = array_map('intval', array_column(db_fetch_assoc('SELECT td.id FROM thold_data AS td WHERE td.id IN (7, 8) AND ' . thold_enabled_sql()), 'id'));
+	$check($enabled === [7], 'a threshold off its disabled template is enabled, one on it is not');
+	$check(array_map('intval', array_column(thold_daemon_queue_checks(1, [7, 8]), 'id')) === [7], 'the daemon checks the enabled templated threshold only');
 } finally {
 	db_execute('DELETE FROM plugin_thold_daemon_data');
 	db_execute('DELETE FROM thold_data');

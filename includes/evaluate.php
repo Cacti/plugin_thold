@@ -398,10 +398,11 @@ function thold_realert_suspended(bool $ra, array $thold_data): bool {
  * @return void
  */
 function thold_mark_new_breach(array $thold_data): void {
+	// The PHP clock, as the log rows of the same poll use it: thold_time_breach_alerted() compares them.
 	db_execute_prepared('UPDATE thold_data
-		SET lastchanged = NOW()
+		SET lastchanged = FROM_UNIXTIME(?)
 		WHERE id = ?',
-		[$thold_data['id']]);
+		[time(), $thold_data['id']]);
 
 	if ($thold_data['persist_ack'] == 'on' || $thold_data['reset_ack'] == 'on') {
 		db_execute_prepared('UPDATE thold_data

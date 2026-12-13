@@ -226,7 +226,7 @@ describe('Feature: installing the plugin registers it with Cacti', function () {
 	})->with([
 		'editing thresholds'          => ['thold.php', 'Configure Thresholds'],
 		'editing threshold templates' => ['thold_templates.php', 'Configure Threshold Templates'],
-		'notification management'     => ['notify_lists.php,notify_queue.php', 'Manage Notification'],
+		'notification management'     => ['notify_lists.php,notify_queue.php', 'Manage Notification Lists'],
 		'viewing thresholds'          => ['thold_graph.php', 'View Thresholds'],
 	]);
 
@@ -447,6 +447,19 @@ describe('Feature: the tables the plugin creates', function () {
 		'data sources by data query'    => ['data_local', 'snmp_query_id'],
 		'query cache by data query'     => ['host_snmp_cache', 'snmp_query_id'],
 	]);
+
+	test('an index Cacti already has on a core table is left in place', function () {
+		// Given the core tables already carry the indexes
+		CactiStubs::willAlwaysReturn('db_index_exists', true);
+
+		// When the plugin builds its schema
+		thold_setup_database();
+
+		// Then none of them is dropped and added again
+		$core = array_filter($GLOBALS['bdd_install_schema'], static fn ($call) => $call[0] === 'db_add_index' && in_array($call[1], ['data_local', 'host_snmp_cache'], true));
+
+		expect($core)->toBe([]);
+	});
 
 	test('the settings value column is widened and thresholds without a template are enabled', function ($fragment) {
 		// Given the plugin builds its schema

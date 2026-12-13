@@ -84,16 +84,21 @@ it('holds back a re-alert only when the acknowledgment is reset and cleared', fu
 });
 
 it('stamps a new breach and requires an acknowledgment when configured', function () {
+	$before = time();
 	thold_mark_new_breach(['id' => 3, 'persist_ack' => '', 'reset_ack' => '']);
 	thold_mark_new_breach(['id' => 4, 'persist_ack' => 'on', 'reset_ack' => '']);
+	$after = time();
 
-	$sql = array_map(fn($call) => preg_replace('/\s+/', ' ', $call['sql']) . ' ' . json_encode($call['params']), CactiStubs::callsTo('db_execute_prepared'));
+	$calls = CactiStubs::callsTo('db_execute_prepared');
+	$sql   = array_map(fn($call) => preg_replace('/\s+/', ' ', $call['sql']) . ' ' . json_encode(array_slice($call['params'], -1)), $calls);
 
+	// The breach is stamped with the PHP clock that also times its log row
 	expect($sql)->toBe([
-		'UPDATE thold_data SET lastchanged = NOW() WHERE id = ? [3]',
-		'UPDATE thold_data SET lastchanged = NOW() WHERE id = ? [4]',
+		'UPDATE thold_data SET lastchanged = FROM_UNIXTIME(?) WHERE id = ? [3]',
+		'UPDATE thold_data SET lastchanged = FROM_UNIXTIME(?) WHERE id = ? [4]',
 		'UPDATE thold_data SET acknowledgment = "on" WHERE id = ? [4]',
-	]);
+	])->and($calls[0]['params'][0])->toBeGreaterThanOrEqual($before)
+		->and($calls[1]['params'][0])->toBeLessThanOrEqual($after);
 });
 
 it('only logs the restoral of an alert while the device is in maintenance', function () {

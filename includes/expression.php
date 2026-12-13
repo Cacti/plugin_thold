@@ -1316,34 +1316,20 @@ function thold_calculate_lower_upper(array $thold, mixed $currentval, array $rrd
 }
 
 /**
- * thold_modify_values_by_cdef - applies a graph item's CDEF (explicitly configured on the
- * threshold, or auto-detected from its graph item) to the threshold's hi/lo (or time-based hi/lo)
- * bounds in place, so they compare consistently against an already-CDEF-transformed current value.
+ * thold_modify_values_by_cdef - applies the CDEF chosen on a CDEF threshold to its hi/lo (or
+ * time-based hi/lo) bounds in place, so they compare consistently against the current value the
+ * poller transformed with that same CDEF.
  *
  * @param array &$thold_data The threshold row, modified in place with CDEF-transformed bounds.
  *
  * @return void
  */
 function thold_modify_values_by_cdef(array &$thold_data): void {
-	$cdef = false;
-
-	if ($thold_data['data_type'] == 1) {
-		if (!empty($thold_data['cdef'])) {
-			// Use the CDEF explicitly configured on the threshold
-			$cdef = $thold_data['cdef'];
-		} else {
-			// Auto-detect a CDEF from the graph item for this data source
-			$cdef = db_fetch_cell_prepared('SELECT MAX(cdef_id)
-				FROM graph_templates_item AS gti
-				INNER JOIN data_template_rrd AS dtr
-				ON gti.task_item_id = dtr.id
-				WHERE local_graph_id = ?
-				AND dtr.id = ?
-				AND gti.graph_type_id IN (4, 5, 6, 7, 8, 20)
-				AND dtr.data_source_name = ?',
-				[$thold_data['local_graph_id'], $thold_data['data_template_rrd_id'], $thold_data['data_source_name']]);
-		}
-	}
+	/*
+	 * Only the CDEF chosen on the threshold: the poller applies no other to the
+	 * reading, so a CDEF found on the graph item would scale the limits alone.
+	 */
+	$cdef = $thold_data['data_type'] == 1 && !empty($thold_data['cdef']) ? $thold_data['cdef'] : false;
 
 	if ($cdef !== false && $cdef > 0) {
 		// Note: lastread is already CDEF-transformed by thold_poller_output before

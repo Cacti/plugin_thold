@@ -246,7 +246,7 @@ describe('Feature: a worker takes the queued samples of its own thread, in bound
 		expect($samples)->toBe([])
 			->and($call['sql'])->toContain('WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)')
 			->and($call['sql'])->toContain("AND dtr.data_source_name != ''")
-			->and($call['sql'])->toContain('ORDER BY tdd.id, tdd.time')
+			->and($call['sql'])->toContain('ORDER BY tdd.time, tdd.id')
 			->and($call['params'])->toBe([7, 12, 1700000300]);
 	});
 
@@ -264,8 +264,7 @@ describe('Feature: a worker takes the queued samples of its own thread, in bound
 		expect($due)->toHaveCount(2)
 			->and($call['sql'])->toContain('FROM thold_data AS td')
 			->and($call['sql'])->not->toContain('plugin_thold_daemon_data')
-			->and($call['sql'])->toContain("td.thold_enabled = 'on'")
-			->and($call['sql'])->toContain("td.thold_per_enabled = 'on'")
+			->and($call['sql'])->toContain(thold_enabled_sql())
 			->and($call['sql'])->toContain('td.tcheck = 1')
 			->and($call['sql'])->toContain('h.status = 3')
 			->and($call['params'])->toBe([7, 12, 4])
@@ -543,6 +542,41 @@ describe('Feature: only an rrd file that can be passed to rrdtool is queried', f
 });
 
 describe('Feature: a poller evaluates only what it owns', function () {
+	test('the poller and the daemon check the same enabled thresholds', function () {
+		// Given a dirty threshold on a device that is up
+		bdd_daemon_device();
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [bdd_daemon_threshold(7)]);
+
+		// When the poller checks its thresholds and a daemon worker asks which are due
+		thold_check_all_thresholds();
+		thold_daemon_queue_checks(1, [7]);
+
+		// Then both select by the one enabled condition: a threshold that left a
+		// disabled template is checked by either, one that follows it by neither
+		$poller = CactiStubs::callsTo('db_fetch_assoc')[0]['sql'];
+		$daemon = bdd_daemon_last('db_fetch_assoc_prepared')['sql'];
+
+		expect($poller)->toContain(thold_enabled_sql())
+			->and($daemon)->toContain(thold_enabled_sql())
+			->and(thold_enabled_sql())->toBe("td.thold_per_enabled = 'on' AND (td.thold_template_id = 0 OR (td.thold_template_id > 0 AND (td.template_enabled != 'on' OR (td.template_enabled = 'on' AND td.thold_enabled = 'on'))))");
+	});
+
+	test('with remote storage the main poller checks its own devices and those with no poller', function () {
+		// Given remote storage and the main poller
+		bdd_daemon_remote_storage();
+		bdd_daemon_device();
+		$GLOBALS['config']['poller_id'] = 1;
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', []);
+
+		// When it checks its thresholds
+		thold_check_all_thresholds();
+
+		// Then the devices of poller 1 and those without a poller are in scope
+		$query = trim(preg_replace('/\s+/', ' ', CactiStubs::callsTo('db_fetch_assoc')[0]['sql']));
+
+		expect($query)->toContain(thold_enabled_sql() . ' AND (h.poller_id = 1 OR h.poller_id IS NULL) AND td.tcheck = 1');
+	});
+
 	test('a remote poller checks the thresholds of its own devices and clears only those flags', function () {
 		// Given remote storage, poller 3, and two dirty thresholds on its devices
 		bdd_daemon_remote_storage();
@@ -560,7 +594,7 @@ describe('Feature: a poller evaluates only what it owns', function () {
 		}));
 
 		expect($checked)->toBe(2)
-			->and($query)->toContain('WHERE h.poller_id = 3')
+			->and($query)->toContain('AND h.poller_id = 3')
 			->and($query)->toContain('AND td.tcheck = 1 AND h.status = 3')
 			->and($clears)->toHaveCount(1)
 			->and($clears[0]['params'])->toBe([7, 9]);

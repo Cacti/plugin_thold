@@ -3,6 +3,7 @@
 --- 2.0 ---
 
 * issue#1005: Widen the threshold name without flipping it to NOT NULL, keep the misspelled acknowledgement column's values and the settings that followed old columns when cli/upgrade_legacy.php builds the schema, let only one page load or cli/upgrade.php run an upgrade at a time, and give the device and device template associations a unique key, removing duplicates first
+* issue#1002: Send the restoral for a notified Hi / Low alert that returns to normal by way of the warning band, alert on a Time Based breach whose window is past its trigger without an alert for it (after maintenance, or on a breach that returns while the window is still full), value daemon expressions over a counter from the same poll, check the same enabled thresholds in the daemon as in the poller, and scale CDEF limits only by the CDEF chosen on the threshold
 * feature: Add a Threshold Dashboard tab with Card API cards for threshold health, breach events, breached thresholds, breaches by threshold template, alert and restoral trends, threshold types, top devices, noisiest thresholds, acknowledgments, device status, run statistics, the notification queue and recent events, scoped by a multi-select Site filter and Cacti's graph timespan, and register every card as an Intropage panel that follows Intropage's Site filter; the Dashboard is now the Thold page's default tab, and threshold actions still return to the Thresholds tab; at the end of each run the main data collector keeps a snapshot of the threshold cards in plugin_thold_dashboard_cache, which the dashboard reads for viewers who see every graph over the last day
 * feature: Add an Emerald theme stylesheet (css/emerald.css) that matches the Emerald core theme's www.cacti.net palette
 * security: Require POST, and with it Cacti's CSRF token, for threshold, threshold template and notification list saves, template import, applying a threshold template to a graph, the threshold enable, disable and autocreate actions, acknowledgment, threshold template add and remove on device and device template pages, the notification queue's suspend, resume and purge, and every bulk action; a GET now changes nothing and returns to the page
@@ -32,6 +33,8 @@
 * security: Replace rand() with hrtime(true) for graph image cache-buster (GHSA-vhwj-hfwg-gfg3, CWE-338)
 * security: Replace eval() in RPN unary math functions with safe dispatch function (GHSA-4mmp-mv2x-m9f6, CWE-95)
 * security: Replace md5() with sha256 for email dedup cache key (GHSA-gf2h-84m3-q6m3, CWE-1240)
+* security#1000: Load a notification format file by its file name only, and clear the THOLD_* variables an earlier command set before each trigger command runs
+* security#1001: Act only on, and list only, the devices, thresholds and graphs the user may view on notification lists, the Threshold Log filter and the threshold edit page, and require the Configure Thresholds realm for the console bulk threshold actions
 * issue#686: Applying a templated threshold to a graph via the wrench icon, creates a duplicate graph
 * issue#691: Validate a new threshold's values before its first save, so one created from Console > Data Sources can no longer be saved with impossible or missing limits; only the non-templated wizard's empty first save skips validation. A rejected save now returns to the edit form with its data source instead of a blank page
 * issue#707: Excessive timeout for row caching prevents data from being updated timely
@@ -80,6 +83,10 @@
 * issue#979: Decode grouped device mail attachments once, keeping their file name and type, and show the object id in the notification queue's Object ID column
 * issue#979: Guard PHP 8 type errors on empty settings, missing device rows, empty last-check times and short RPN stacks, and fill `|host_*|` tokens from the threshold's own device
 * issue#980: Print a notice when the patch coverage check measured no lines instead of passing silently
+* issue#989: Start the Threshold processes with the configured PHP path, including Windows paths, without leaving the Threshold Daemon exited workers to reap
+* issue#997: Make a forced upgrade safe to repeat: keep removed device template links and disabled notification lists, and leave the indexes Cacti already has in place
+* issue#998: Keep a baseline alert when the reference window has no data, and leave the acknowledgment alone during maintenance
+* issue#1006: Keep the filter in the notification queue and threshold template pager links, link Cacti log threshold references without building invalid SQL from an empty id or escaping the name twice, escape the notification list name once in its page titles, and export THOLD_URL as a plain URL
 * issue: Bind the confirmation pages' Cancel buttons from the plugin, so they work on Cacti 1.3, which no longer binds the cactiReturnTo class
 * issue: Refresh the README release and source compatibility, installation guidance and source-checked behavior
 * issue: Shorten the VRULE graph drilldown button title so it reads cleanly as a label in Cacti's graph action menu, using two complete 'Toggle Threshold VRULES On'/'Off' strings (keeping the Threshold reference) so the label stays grammatical across translations

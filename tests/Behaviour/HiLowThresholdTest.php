@@ -230,9 +230,10 @@ describe('Feature: a Hi / Low threshold warns when a reading is between its warn
 			'thold_warning_fail_count' => 4,
 		])->poll();
 
-		// Then an ALERT > WARNING is logged and mailed
+		// Then an ALERT > WARNING is logged and mailed, and the alert count clears so it is sent once
 		expect($outcome->logStatuses())->toBe([ST_NOTIFYAW])
-			->and($outcome->subjects()[0])->toBe('ALERT > WARNING: CPU utilisation changed to Warning Threshold with value 85.00');
+			->and($outcome->subjects()[0])->toBe('ALERT > WARNING: CPU utilisation changed to Warning Threshold with value 85.00')
+			->and($outcome->persistedFailCounts()['alert'])->toBe(0);
 	});
 
 	test('an alert that eases into the warning band before the warning trigger stays quiet', function () {
@@ -245,13 +246,38 @@ describe('Feature: a Hi / Low threshold warns when a reading is between its warn
 			'thold_warning_fail_trigger' => 3,
 		])->poll();
 
-		// Then nothing is sent or logged and the alert count resets
+		// Then nothing is sent or logged and the notified alert keeps its count
 		expect($outcome->isSilent())->toBeTrue()
-			->and($outcome->persistedFailCounts())->toBe(['alert' => 0, 'warning' => 1]);
+			->and($outcome->persistedFailCounts())->toBe(['alert' => 4, 'warning' => 1]);
 	});
 });
 
 describe('Feature: a Hi / Low threshold restores when the reading returns inside its limits', function () {
+	test('a notified alert that eased into the warning band restores when the reading returns to normal', function () {
+		// Given a notified alert whose reading eased into the warning band before the warning trigger of three
+		$eased = bdd_hilow([
+			'lastread'                   => 85,
+			'thold_alert'                => STAT_HI,
+			'thold_fail_count'           => 4,
+			'thold_warning_fail_trigger' => 3,
+		])->poll()->persistedFailCounts();
+
+		CactiStubs::reset();
+
+		// When the next reading is inside every limit
+		$outcome = bdd_hilow([
+			'lastread'                   => 50,
+			'thold_alert'                => STAT_HI,
+			'thold_fail_count'           => $eased['alert'],
+			'thold_warning_fail_count'   => $eased['warning'],
+			'thold_warning_fail_trigger' => 3,
+		])->poll();
+
+		// Then the alert recipients get the restoral
+		expect($outcome->logStatuses())->toBe([ST_NOTIFYRS])
+			->and($outcome->mailCount())->toBe(1);
+	});
+
 	test('a notified alert or warning restores with a NORMAL notification', function (array $state) {
 		// Given a threshold that had notified
 		// When a reading inside every limit arrives

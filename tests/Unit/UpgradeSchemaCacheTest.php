@@ -58,4 +58,60 @@ final class UpgradeSchemaCacheTest extends TestCase {
 			$this->assertTrue($call[1], 'a table was reconciled while core could still answer from its column cache');
 		}
 	}
+
+	/**
+	 * The statements the upgrade ran through db_execute(), whitespace collapsed.
+	 *
+	 * @return array<int, string>
+	 */
+	private static function executedStatements(): array {
+		return array_map(static fn ($call) => preg_replace('/\s+/', ' ', $call['sql']), CactiStubs::callsTo('db_execute'));
+	}
+
+	/**
+	 * cli/upgrade.php always forces the upgrade, which re-runs the 1.8 migration. It must not
+	 * switch disabled notification lists back on or copy the device template pairs again.
+	 *
+	 * @return void
+	 */
+	public function testAForcedUpgradeDoesNotRepeatTheOneTimeDataChanges(): void {
+		self::declareSchemaHelpers();
+		self::loadPluginSource('setup.php');
+		self::loadPluginSource('includes/functions.php');
+		self::loadPluginSource('includes/database.php');
+
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '2.0');
+
+		$this->assertNotFalse(thold_upgrade_database(true));
+
+		$statements = self::executedStatements();
+		$inserts    = array_values(array_filter($statements, static fn ($sql) => str_contains($sql, 'INSERT INTO plugin_thold_host ')));
+
+		$this->assertSame([], $inserts);
+		$this->assertNotContains('UPDATE plugin_notification_lists SET enabled = "on"', $statements);
+	}
+
+	/**
+	 * The real upgrade from before 1.8 enables the existing lists and copies
+	 * the device template pairs once, skipping pairs already present.
+	 *
+	 * @return void
+	 */
+	public function testAnUpgradeFromBefore18EnablesTheExistingLists(): void {
+		self::declareSchemaHelpers();
+		self::loadPluginSource('setup.php');
+		self::loadPluginSource('includes/functions.php');
+		self::loadPluginSource('includes/database.php');
+
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.7');
+
+		$this->assertNotFalse(thold_upgrade_database());
+
+		$statements = self::executedStatements();
+		$inserts    = array_values(array_filter($statements, static fn ($sql) => str_contains($sql, 'INSERT INTO plugin_thold_host ')));
+
+		$this->assertContains('UPDATE plugin_notification_lists SET enabled = "on"', $statements);
+		$this->assertCount(1, $inserts);
+		$this->assertStringContainsString('WHERE NOT EXISTS ( SELECT 1 FROM plugin_thold_host AS pth WHERE pth.host_id = h.id AND pth.thold_template_id = ptht.thold_template_id )', $inserts[0]);
+	}
 }
