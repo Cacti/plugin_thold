@@ -370,10 +370,66 @@ describe('Feature: the graphs created by the wizard are saved with the threshold
 			->and(CactiStubs::callsTo('push_out_host'))->toBe([]);
 	});
 
+	test('the wizard\'s nested selection is read even though core only accepts a flat list', function () {
+		// Given the selection the wizard posts back: graph templates and data query rows nested by id
+		$_POST                   = [];
+		CactiStubs::$requestVars = ['selected_graphs_array' => serialize(['cg' => [5 => [5 => true]]])];
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT host_template_id', 7);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_template_graph', 1);
+		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
+
+		// When the new graphs are saved
+		$result = thold_new_graphs_save(2);
+
+		// Then the graph is created; core's flat-list sanitizer is not the one reading it
+		$created = CactiStubs::callsTo('create_complete_graph_from_template');
+
+		expect($result['local_graph_id'])->toBe(31)
+			->and($created)->toHaveCount(1)
+			->and(sanitize_unserialize_selected_graphs(serialize(['cg' => [5 => [5 => true]]])))->toBeFalse();
+
+		// And a graph template, which has no data query, is passed as an empty array: develop types that argument as array
+		expect($created[0]['params'][1])->toBe([]);
+	});
+
+	test('a selection that is not exactly the wizard\'s shape creates nothing', function ($raw) {
+		// Given a selection that is malformed, or that carries more than the wizard sends
+		$_POST                   = [];
+		CactiStubs::$requestVars = ['selected_graphs_array' => $raw];
+		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
+
+		// When the new graphs are saved
+		$result = thold_new_graphs_save(2);
+
+		// Then it is refused before the device is checked and nothing is created
+		expect($result)->toBeFalse()
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([])
+			->and(CactiStubs::callsTo('create_complete_graph_from_template'))->toBe([])
+			->and(CactiStubs::callsTo('push_out_host'))->toBe([]);
+	})->with([
+		'bytes after the array'                    => [serialize(['cg' => [5 => [5 => true]]]) . 'x'],
+		'no selection at all'                      => [serialize([])],
+		'a type with nothing under it'             => [serialize(['cg' => []])],
+		'a list instead of the two types'          => [serialize([5, 6])],
+		'a graph template id of zero'              => [serialize(['cg' => [0 => [0 => true]]])],
+		'a graph template id that is not a number' => [serialize(['cg' => ['abc' => ['abc' => true]]])],
+		'a negative data query id'                 => [serialize(['sg' => [-4 => [10 => ['1f5708cd5afeeb0e3a67f26c8bdc6db1' => true]]]])],
+		'a data query graph id of zero'            => [serialize(['sg' => [4 => [0 => ['1f5708cd5afeeb0e3a67f26c8bdc6db1' => true]]]])],
+		'a data query graph without rows'          => [serialize(['sg' => [4 => [10 => true]]])],
+		'a value that is not true'                 => [serialize(['cg' => [5 => [5 => '1']]])],
+		'a value that is false'                    => [serialize(['cg' => [5 => [5 => false]]])],
+		'a graph template given as a scalar'       => [serialize(['cg' => [5 => 5]])],
+		'a data query row that is not an index'    => [serialize(['sg' => [4 => [10 => ['1 OR 1=1' => true]]]])],
+		'a data query row nested one level more'   => [serialize(['sg' => [4 => [10 => ['1f5708cd5afeeb0e3a67f26c8bdc6db1' => [true]]]]])],
+		'an object in place of a type'             => ['a:1:{s:2:"cg";O:8:"stdClass":0:{}}'],
+		'an object for the whole selection'        => ['O:8:"stdClass":0:{}'],
+		'an empty string'                          => [''],
+	]);
+
 	test('every selected data query row becomes a graph on the device and is reported', function () {
 		// Given two rows of data query 4 chosen for graph template 10 on device 2, with a custom graph title
 		$_POST                   = ['g_4_10_title' => 'Uplink'];
-		CactiStubs::$requestVars = ['selected_graphs_array' => serialize(['sg' => [4 => [10 => ['aaa' => true, 'bbb' => true]]]])];
+		CactiStubs::$requestVars = ['selected_graphs_array' => serialize(['sg' => [4 => [10 => ['1f5708cd5afeeb0e3a67f26c8bdc6db1' => true, '916edb1c6c9d1d43d736c9999ee39c64' => true]]]])];
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_snmp_query', 1);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM snmp_query_graph', 77);
 		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
@@ -393,8 +449,8 @@ describe('Feature: the graphs created by the wizard are saved with the threshold
 			->and($created[0]['params'][2][10]['graph_template']['title'])->toBe('Uplink');
 
 		// And each row is its own snmp index, the device settings are pushed to the new data source, and the administrator is told
-		expect(array_column(array_column($created, 'params'), 1)[0]['snmp_index'])->toBe('idx-aaa')
-			->and(array_column(array_column($created, 'params'), 1)[1]['snmp_index'])->toBe('idx-bbb')
+		expect(array_column(array_column($created, 'params'), 1)[0]['snmp_index'])->toBe('idx-1f5708cd5afeeb0e3a67f26c8bdc6db1')
+			->and(array_column(array_column($created, 'params'), 1)[1]['snmp_index'])->toBe('idx-916edb1c6c9d1d43d736c9999ee39c64')
 			->and(array_column(CactiStubs::callsTo('push_out_host'), 'sql'))->toBe(['2', '2'])
 			->and(array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0))->toBe(['Created graph: Traffic - eth0', 'Created graph: Traffic - eth0'])
 			->and($result['local_graph_id'])->toBe(31);
@@ -452,10 +508,10 @@ describe('Feature: the wizard only creates graphs the user may create on the dev
 		'a graph template not on the device' => [['cg' => [5 => [5 => true]]], function () {
 			CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_graph', 0);
 		}],
-		'a data query not on the device' => [['sg' => [4 => [10 => ['aaa' => true]]]], function () {
+		'a data query not on the device' => [['sg' => [4 => [10 => ['1f5708cd5afeeb0e3a67f26c8bdc6db1' => true]]]], function () {
 			CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_snmp_query', 0);
 		}],
-		'a graph row of another data query' => [['sg' => [4 => [10 => ['aaa' => true]]]], function () {
+		'a graph row of another data query' => [['sg' => [4 => [10 => ['1f5708cd5afeeb0e3a67f26c8bdc6db1' => true]]]], function () {
 			CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM snmp_query_graph', 0);
 		}],
 	]);

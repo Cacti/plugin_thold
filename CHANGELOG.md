@@ -3,6 +3,7 @@
 --- develop ---
 
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
+* issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
 
 --- 2.0.1 ---
 

@@ -1029,14 +1029,92 @@ function thold_new_graphs_selection_allowed(int|string|null $host_id, array $sel
 }
 
 /**
+ * Reads the wizard's selected_graphs_array post variable.
+ *
+ * The wizard posts back the selection it was given: graph templates as
+ * cg[graph_template_id][graph_template_id] = true and data query rows as
+ * sg[data_query_id][data_query_graph_id][md5(index)] = true. That is nested,
+ * so Cacti's sanitize_unserialize_selected_graphs(), which accepts a flat list
+ * of numbers and refuses nested arrays, cannot read it (Cacti develop defines
+ * it; 1.2.x does not). The string is unserialized without classes, must be
+ * exactly the serialization of that array, and every id and index is checked.
+ *
+ * @param mixed $raw The posted serialized selection.
+ *
+ * @return array|false The selection, or false when it is absent or malformed.
+ */
+function thold_unserialize_selected_graphs(mixed $raw): array|false {
+	if (!is_string($raw) || $raw === '') {
+		return false;
+	}
+
+	$unstripped = stripslashes($raw);
+
+	if (!preg_match('/^a:[0-9]+:{/', $unstripped)) {
+		return false;
+	}
+
+	// A forged field is expected here: PHP 8.3 warns about bytes after the array, which the round trip below rejects
+	set_error_handler(static fn (): bool => true);
+
+	try {
+		$selection = unserialize($unstripped, ['allowed_classes' => false]);
+	} finally {
+		restore_error_handler();
+	}
+
+	// The canonical round trip refuses bytes after the array and any encoding the wizard does not produce
+	if (!is_array($selection) || $selection === [] || serialize($selection) !== $unstripped) {
+		return false;
+	}
+
+	foreach ($selection as $form_type => $form_array) {
+		if (($form_type !== 'cg' && $form_type !== 'sg') || !is_array($form_array) || $form_array === []) {
+			return false;
+		}
+
+		foreach ($form_array as $form_id1 => $form_array2) {
+			if (!is_int($form_id1) || $form_id1 <= 0 || !is_array($form_array2) || $form_array2 === []) {
+				return false;
+			}
+
+			foreach ($form_array2 as $form_id2 => $form_array3) {
+				if (!is_int($form_id2) || $form_id2 <= 0) {
+					return false;
+				}
+
+				if ($form_type === 'cg') {
+					if ($form_array3 !== true) {
+						return false;
+					}
+
+					continue;
+				}
+
+				if (!is_array($form_array3) || $form_array3 === []) {
+					return false;
+				}
+
+				foreach ($form_array3 as $index => $selected) {
+					if ($selected !== true || !preg_match('/^[a-f0-9]{32}$/', (string) $index)) {
+						return false;
+					}
+				}
+			}
+		}
+	}
+
+	return $selection;
+}
+
+/**
  * Processes the "create graphs" wizard's submitted selection of new
  * graphs/data sources for a host, creating each selected graph (and
  * its underlying data source) via Cacti's graph creation API, then
  * applying this plugin's configured auto-threshold-creation behavior
  * to the newly created graphs. The selected-graphs payload is a nested
- * (not flat) serialized structure, so it's parsed with a
- * nested-structure-aware sanitizer/unserializer rather than the
- * standard flat selected-items sanitizer.
+ * serialized structure, so it is read by thold_unserialize_selected_graphs()
+ * and not by Cacti's flat-list sanitizers.
  *
  * @param int|string|null $host_id The host id the new graphs are being
  *                                 created for.
@@ -1047,36 +1125,10 @@ function thold_new_graphs_selection_allowed(int|string|null $host_id, array $sel
 function thold_new_graphs_save(int|string|null $host_id): array|false {
 	$return_array = false;
 
-	// Nested wizard structure (cg/sg), not a flat ID list. Flat
-	// sanitize_unserialize_selected_items() rejects nested arrays and would
-	// break graph creation. Prefer the graphs-specific sanitizer when present
-	// (Cacti develop+); otherwise unserialize with allowed_classes => false.
-	$raw = get_nfilter_request_var('selected_graphs_array');
+	$selected_graphs_array = thold_unserialize_selected_graphs(get_nfilter_request_var('selected_graphs_array'));
 
-	if (function_exists('sanitize_unserialize_selected_graphs')) {
-		$selected_graphs_array = sanitize_unserialize_selected_graphs($raw);
-	} elseif (function_exists('cacti_unserialize') && is_string($raw) && $raw !== '') {
-		$selected_graphs_array = cacti_unserialize(stripslashes($raw));
-	} elseif (is_string($raw) && $raw !== '') {
-		$unstripped = stripslashes($raw);
-
-		if (preg_match('/^a:[0-9]+:{/', $unstripped) && !preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
-			$selected_graphs_array = unserialize($unstripped, ['allowed_classes' => false]);
-		} else {
-			$selected_graphs_array = false;
-		}
-	} else {
-		$selected_graphs_array = false;
-	}
-
-	if (!is_array($selected_graphs_array)) {
+	if ($selected_graphs_array === false) {
 		return false;
-	}
-
-	foreach ($selected_graphs_array as $form_type => $form_array) {
-		if (($form_type !== 'cg' && $form_type !== 'sg') || !is_array($form_array)) {
-			return false;
-		}
 	}
 
 	if (!thold_new_graphs_selection_allowed($host_id, $selected_graphs_array)) {
@@ -1183,7 +1235,7 @@ function thold_new_graphs_save(int|string|null $host_id): array|false {
 			}
 
 			if ($current_form_type == 'cg') {
-				$return_array = create_complete_graph_from_template($graph_template_id, $host_id, '', $values['cg']);
+				$return_array = create_complete_graph_from_template($graph_template_id, $host_id, [], $values['cg']);
 
 				if (cacti_sizeof($return_array)) {
 					thold_raise_message(__esc('Created graph: %s', get_graph_title($return_array['local_graph_id']), 'thold'), MESSAGE_LEVEL_INFO);

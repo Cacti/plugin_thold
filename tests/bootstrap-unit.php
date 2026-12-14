@@ -393,6 +393,33 @@ if (!function_exists('sanitize_unserialize_selected_items')) {
 	}
 }
 
+/*
+ * Mirrors Cacti develop lib/functions.php, which 1.2.x does not define. It accepts a
+ * flat list of numbers only and refuses nested arrays, so a caller that hands it the
+ * wizard's nested selection gets false. KEEP IN SYNC with core's contract.
+ */
+if (!function_exists('sanitize_unserialize_selected_graphs')) {
+	function sanitize_unserialize_selected_graphs($items) {
+		if (empty($items) || !is_string($items)) {
+			return false;
+		}
+
+		$data = @unserialize(stripslashes($items), ['allowed_classes' => false]); // nosemgrep: php.lang.security.unserialize-use.unserialize-use -- test stub mirroring Cacti core; allowed_classes:false blocks object injection
+
+		if (!is_array($data)) {
+			return false;
+		}
+
+		foreach ($data as $value) {
+			if (!is_numeric($value)) {
+				return false;
+			}
+		}
+
+		return $data;
+	}
+}
+
 if (!function_exists('read_config_option')) {
 	function read_config_option($name, $force = false) {
 		return isset(CactiStubs::$configOptions[$name]) ? CactiStubs::$configOptions[$name] : '';
