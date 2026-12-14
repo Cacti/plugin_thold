@@ -233,7 +233,7 @@ function thold_upgrade_database(bool $force = false): ?bool {
 		WHERE TABLE_SCHEMA = SCHEMA()
 		AND TABLE_NAME LIKE '%thold%'");
 
-	if (sizeof($tables)) {
+	if (cacti_sizeof($tables)) {
 		foreach ($tables as $table) {
 			$columns = db_fetch_assoc("SELECT *
 				FROM information_schema.COLUMNS

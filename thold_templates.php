@@ -509,7 +509,7 @@ function template_add(): void {
 		html_start_box('', '70%', false, '3', 'center', '');
 
 		// display the data template dropdown
-		if ($data_template_id == 0 && sizeof($data_templates) == 1) {
+		if ($data_template_id == 0 && cacti_sizeof($data_templates) == 1) {
 			// Reset template array to ensure first element
 			reset($data_templates);
 
@@ -557,7 +557,7 @@ function template_add(): void {
 				}
 			}
 
-			if ($data_source_id == 0 && sizeof($data_fields) == 1) {
+			if ($data_source_id == 0 && cacti_sizeof($data_fields) == 1) {
 				// Reset field array to ensure first element
 				reset($data_fields);
 
@@ -2699,7 +2699,7 @@ function template_import(): never {
 
 	$return_data = thold_template_import($xml_data);
 
-	if (sizeof($return_data) && isset($return_data['success'])) {
+	if (cacti_sizeof($return_data) && isset($return_data['success'])) {
 		foreach ($return_data['success'] as $message) {
 			$debug_data[] = '<span class="deviceUp">' . __('NOTE:', 'thold') . '</span> ' . $message;
 			cacti_log('NOTE: Template Import Succeeded!.  Message: ' . $message, false, 'THOLD');

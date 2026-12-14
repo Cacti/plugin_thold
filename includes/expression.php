@@ -911,7 +911,7 @@ function thold_calculate_expression(array $thold, mixed $currentval, array &$rrd
 	// cacti_log(implode(',', $expression));
 
 	// now let's process the RPN stack
-	$x = count($expression);
+	$x = cacti_count($expression);
 
 	// operation stack for RPN
 	$stack = [];

@@ -1413,7 +1413,7 @@ function thold_edit(): void {
 
 				$cur_setting = '';
 
-				if (!sizeof($td)) {
+				if (!cacti_sizeof($td)) {
 					$cur_setting .= "<span style='padding-right:4px;'>" . __('N/A', 'thold') . '</span>';
 				} else {
 					$baseu = db_fetch_cell_prepared('SELECT base_value

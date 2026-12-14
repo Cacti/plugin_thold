@@ -142,7 +142,7 @@ function thold_add_graphs_action_execute(): void {
 						AND template_enabled='on'",
 						[$local_data_id, $data_rrd_id, $template['id']]);
 
-					if (count($existing) == 0) {
+					if (cacti_count($existing) == 0) {
 						$save['id'] = 0;
 
 						$id = sql_save($save, 'thold_data');

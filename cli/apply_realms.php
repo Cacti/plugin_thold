@@ -32,7 +32,7 @@ $realm = db_fetch_cell("SELECT id FROM plugin_realms WHERE display = 'View Thres
 $realm = $realm + 100;
 
 print "Threshold Viewing Realm: $realm\n";
-print 'Found ' . count($users) . " users\n";
+print 'Found ' . cacti_count($users) . " users\n";
 
 // Loop through and update each users permissions
 print "Updating Realm Permissions\n";

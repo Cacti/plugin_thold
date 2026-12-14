@@ -512,7 +512,7 @@ function plugin_thold_log_notify_emails(array|false $thold, array $rows): array 
 	if (read_config_option('thold_disable_legacy') != 'on') {
 		$alert_emails = [];
 
-		if (count($rows)) {
+		if (cacti_count($rows)) {
 			foreach ($rows as $row) {
 				$alert_emails[] = $row['data'];
 			}

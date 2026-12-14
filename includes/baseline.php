@@ -358,7 +358,7 @@ function thold_check_baseline(int|string $local_data_id, string $data_source_nam
 
 	if ($debug) {
 		print 'Local Data Id: ' . $local_data_id . ':' . $thold_data['data_template_rrd_id'] . "\n";
-		print 'Ref. values count: ' . (isset($ref_values) ? count($ref_values) : 'N/A') . "\n";
+		print 'Ref. values count: ' . (isset($ref_values) ? cacti_count($ref_values) : 'N/A') . "\n";
 		print 'Ref. value (min): ' . (isset($ref_value_min) ? $ref_value_min : 'N/A') . "\n";
 		print 'Ref. value (max): ' . (isset($ref_value_max) ? $ref_value_max : 'N/A') . "\n";
 		print 'Cur. value: ' . $current_value . "\n";
