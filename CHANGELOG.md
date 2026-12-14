@@ -1,5 +1,9 @@
 ## ChangeLog
 
+--- develop ---
+
+* issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
+
 --- 2.0.1 ---
 
 * security#1000: Load a notification format file by its file name only, and clear the THOLD_* variables an earlier command set before each trigger command runs

@@ -1746,6 +1746,7 @@ function template_edit(): void {
 			'notify_accounts' => [
 				'friendly_name' => __('Notify accounts', 'thold'),
 				'method'        => 'drop_multi',
+				'class'         => 'multiselect',
 				'description'   => __('This is a listing of accounts that will be notified when this Threshold is breached.<br><br><br><br>', 'thold'),
 				'array'         => $send_notification_array,
 				'sql'           => $sql,

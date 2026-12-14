@@ -84,6 +84,21 @@ final class FilterFormMarkupTest extends TestCase {
 	}
 
 	/**
+	 * Core applies Select2 to drop_multi fields unless they opt into MultiSelect.
+	 * Both editors already initialize their own filterable account picker.
+	 *
+	 * @return void
+	 */
+	public function testNotifyAccountsUsesOnlyTheEditorsMultiSelect(): void {
+		$pages = $this->pageSources();
+
+		foreach (['thold.php', 'thold_templates.php'] as $page) {
+			$this->assertSame(1, preg_match("/'notify_accounts'\s*=>\s*\[([^\]]+)]/", $pages[$page], $field), $page);
+			$this->assertMatchesRegularExpression("/'class'\s*=>\s*'multiselect'/", $field[1], $page);
+		}
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testThresholdListHasNoCenterElement(): void {
