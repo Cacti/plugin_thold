@@ -710,6 +710,53 @@ function thold_unique_template_associations(): void {
 }
 
 /**
+ * Run a schema repair or legacy migration under the same lock as the standard upgrade.
+ *
+ * @param callable():?string $upgrade Return a refusal message or null on success.
+ * @param string|null $expected_version Version used to plan the legacy migration, if any.
+ *
+ * @return string|null The reason the caller must stop, or null to continue.
+ */
+function thold_run_locked_upgrade(callable $upgrade, ?string $expected_version = null): ?string {
+	if (!thold_upgrade_lock()) {
+		return __('Another Thold upgrade is running. Try again when it has finished.', 'thold');
+	}
+
+	try {
+		// Another process may have finished after the CLI listed the legacy steps.
+		if ($expected_version !== null && db_fetch_cell('SELECT version FROM plugin_config WHERE directory = "thold"') !== $expected_version) {
+			return 'The installed Thold version changed. Run the upgrade again.';
+		}
+
+		return $upgrade();
+	} finally {
+		thold_upgrade_unlock();
+	}
+}
+
+/**
+ * Repair a missing threshold column unless another request has already done so.
+ *
+ * @param string $column The column missing from thold_data.
+ *
+ * @return string|null The reason the caller must stop, or null to continue.
+ */
+function thold_repair_schema(string $column): ?string {
+	return thold_run_locked_upgrade(static function () use ($column): ?string {
+		// Bypass the poller's cached negative column check when rechecking under the lock.
+		if (!defined('IN_PLUGIN_INSTALL')) {
+			define('IN_PLUGIN_INSTALL', 1);
+		}
+
+		if (!db_column_exists('thold_data', $column) && thold_upgrade_database(true) === false) {
+			return thold_upgrade_legacy_message();
+		}
+
+		return null;
+	});
+}
+
+/**
  * thold_upgrade_lock - take the upgrade lock without waiting, so two page loads that both find the
  * plugin out of date do not run the upgrade at once. The lock is a task in Cacti's process registry
  * where that admits one holder across a database cluster, and a named lock otherwise.

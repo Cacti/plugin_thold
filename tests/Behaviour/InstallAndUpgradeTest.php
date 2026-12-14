@@ -696,6 +696,50 @@ describe('Feature: only one request runs an upgrade', function () {
 		$GLOBALS['thold_task_registry_converted'] = false;
 	});
 
+	test('repairs and the legacy CLI stop when another upgrade is running', function () {
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 0);
+
+		expect(thold_repair_schema('name_cache'))->toContain('Another Thold upgrade')
+			->and(thold_repair_schema('local_graph_id'))->toContain('Another Thold upgrade')
+			->and(thold_run_locked_upgrade(fn () => test()->fail('Unexpected migration'), '1.2.4'))->toContain('Another Thold upgrade')
+			->and(CactiStubs::callsTo('db_column_exists'))->toBe([])
+			->and(CactiStubs::callsTo('db_execute'))->toBe([])
+			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+
+		$calls = CactiStubs::callsTo('db_fetch_cell');
+		expect($calls)->toHaveCount(3);
+
+		foreach ($calls as $call) {
+			expect($call['sql'])->toContain('GET_LOCK');
+		}
+	});
+
+	test('a legacy CLI that lost the race does not replay old steps', function () {
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.8.3');
+
+		expect(thold_run_locked_upgrade(fn () => test()->fail('Unexpected migration'), '1.2.4'))->toContain('version changed')
+			->and(CactiStubs::callsTo('db_execute'))->toBe([])
+			->and(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+
+		$calls = CactiStubs::callsTo('db_fetch_cell');
+		expect($calls[0]['sql'])->toContain('GET_LOCK')
+			->and($calls[1]['sql'])->toContain('FROM plugin_config')
+			->and($calls[2]['sql'])->toContain('RELEASE_LOCK');
+	});
+
+	test('an interrupted legacy upgrade releases its lock', function () {
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.2.4');
+
+		expect(fn () => thold_run_locked_upgrade(static function () {
+			throw new RuntimeException('migration interrupted');
+		}, '1.2.4'))->toThrow(RuntimeException::class, 'migration interrupted');
+
+		$calls = CactiStubs::callsTo('db_fetch_cell');
+		expect($calls[2]['sql'])->toContain('RELEASE_LOCK');
+	});
+
 	test('on Cacti 1.2 the upgrade holds a named lock and releases it', function ($granted) {
 		// Given a Cacti without the cluster-wide process registry
 		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', $granted);

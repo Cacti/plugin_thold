@@ -60,6 +60,32 @@ final class UpgradeSchemaCacheTest extends TestCase {
 	}
 
 	/**
+	 * @return void
+	 */
+	public function testRepairRechecksTheColumnAndReleasesTheLock(): void {
+		self::declareSchemaHelpers();
+		self::loadPluginSource('setup.php');
+		self::loadPluginSource('includes/functions.php');
+		self::loadPluginSource('includes/database.php');
+
+		CactiStubs::willReturnFor('db_fetch_cell', 'GET_LOCK', 1);
+		CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '2.0');
+		CactiStubs::willReturn('db_column_exists', true);
+		$this->assertNull(thold_repair_schema('name_cache'));
+		$this->assertSame([], $GLOBALS['schema_calls']);
+		$this->assertSame(['name_cache'], CactiStubs::callsTo('db_column_exists')[0]['params']);
+
+		CactiStubs::willReturn('db_column_exists', false);
+		$this->assertNull(thold_repair_schema('local_graph_id'));
+		$this->assertNotEmpty($GLOBALS['schema_calls']);
+
+		$locks = array_values(array_filter(CactiStubs::callsTo('db_fetch_cell'), static fn ($call) => str_contains($call['sql'], '_LOCK(')));
+		$this->assertCount(4, $locks);
+		$this->assertStringContainsString('RELEASE_LOCK', $locks[1]['sql']);
+		$this->assertStringContainsString('RELEASE_LOCK', $locks[3]['sql']);
+	}
+
+	/**
 	 * The statements the upgrade ran through db_execute(), whitespace collapsed.
 	 *
 	 * @return array<int, string>

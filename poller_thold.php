@@ -157,7 +157,11 @@ function perform_thold_processes(): void {
 	if (!db_column_exists('thold_data', 'name_cache')) {
 		thold_debug('Upgrading Thold database now.');
 
-		if (thold_upgrade_database(true) === false) {
+		$error = thold_repair_schema('name_cache');
+
+		if ($error !== null) {
+			print 'ERROR: ' . $error . PHP_EOL;
+
 			return;
 		}
 	} else {
