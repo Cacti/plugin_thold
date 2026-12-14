@@ -99,12 +99,12 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 	});
 
 	test('a threshold with a second sample in the batch stores the first before valuing the next', function () {
-		// Given two polls of one counter threshold in the batch
+		// Both queue rows join the same stored state before either poll has been written.
 		$counter = bdd_batch_row(['data_source_type_id' => 2, 'oldvalue' => 100]);
 
 		$results = thold_daemon_process_samples([
 			$counter,
-			['lasttime' => 1300, 'oldvalue' => 400, 'rrd_reindexed' => json_encode(['traffic_in' => 1000]), 'rrd_time_reindexed' => 1600] + $counter,
+			['rrd_reindexed' => json_encode(['traffic_in' => 1000]), 'rrd_time_reindexed' => 1600] + $counter,
 		]);
 
 		// Then each poll is stored in turn
@@ -139,6 +139,37 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 		});
 
 		expect($reads)->not->toBe([]);
+	});
+
+	test('a failed write leaves the last successful counter baseline in place', function () {
+		$counter = bdd_batch_row(['data_source_type_id' => 2, 'oldvalue' => 100]);
+		CactiStubs::willReturn('db_execute_prepared', true);
+		CactiStubs::willReturn('db_execute_prepared', false);
+
+		$results = thold_daemon_process_samples([
+			$counter,
+			['rrd_reindexed' => json_encode(['traffic_in' => 1000]), 'rrd_time_reindexed' => 1600] + $counter,
+			['rrd_reindexed' => json_encode(['traffic_in' => 2200]), 'rrd_time_reindexed' => 1900] + $counter,
+		]);
+
+		// The third rate spans 600 seconds from 400, not 300 seconds from the rejected 1000.
+		expect(array_column($results, 'stored'))->toBe([true, false, true])
+			->and(array_column($results, 'value'))->toEqual([1, 2, 3]);
+	});
+
+	test('unavailable readings preserve the previous numeric sample for each threshold', function () {
+		$counter = bdd_batch_row(['data_source_type_id' => 2, 'oldvalue' => 100]);
+		$second  = ['id' => 2, 'thold_id' => 2, 'rrd_reindexed' => json_encode(['traffic_in' => 700])] + $counter;
+
+		$results = thold_daemon_process_samples([
+			$counter,
+			$second,
+			['rrd_reindexed' => json_encode(['traffic_in' => 'U']), 'rrd_time_reindexed' => 1600] + $counter,
+			['rrd_reindexed' => json_encode(['traffic_in' => 1600]), 'rrd_time_reindexed' => 1600] + $second,
+			['rrd_reindexed' => json_encode(['traffic_in' => 1600]), 'rrd_time_reindexed' => 1900] + $counter,
+		]);
+
+		expect(array_column($results, 'value'))->toEqual([1, 2, '', 3, 2]);
 	});
 
 	test('a sample that cannot be stored is reported as not stored', function () {

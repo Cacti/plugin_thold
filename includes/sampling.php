@@ -197,10 +197,11 @@ function thold_log_unavailable_transition(array $thold_data, mixed $currentval):
  * @param array<string,mixed>   $item
  * @param mixed                 $currentval
  * @param float|int|string|null $currenttime
+ * @param array<int, array<string, mixed>> $stored Last successfully persisted sample state by threshold id.
  *
  * @return bool
  */
-function thold_daemon_persist_sample(array $thold_data, array $item, mixed $currentval, float|int|string|null $currenttime): bool {
+function thold_daemon_persist_sample(array $thold_data, array $item, mixed $currentval, float|int|string|null $currenttime, array &$stored = []): bool {
 	$id     = (int) ($thold_data['thold_id'] ?? 0);
 	$tcheck = 1;
 
@@ -215,17 +216,23 @@ function thold_daemon_persist_sample(array $thold_data, array $item, mixed $curr
 	}
 
 	if ($sample['lasttime'] <= 0) {
-		return db_execute_prepared('UPDATE thold_data
+		$ok = db_execute_prepared('UPDATE thold_data
 			SET tcheck = ?, lastread = ?
 			WHERE id = ?',
 			[$tcheck, $currentval, $id]);
+	} else {
+		$ok = db_execute_prepared('UPDATE thold_data
+			SET tcheck = ?, lastread = ?,
+			lasttime = FROM_UNIXTIME(?), oldvalue = ?
+			WHERE id = ?',
+			[$tcheck, $currentval, $sample['lasttime'], $sample['oldvalue'], $id]);
 	}
 
-	return db_execute_prepared('UPDATE thold_data
-		SET tcheck = ?, lastread = ?,
-		lasttime = FROM_UNIXTIME(?), oldvalue = ?
-		WHERE id = ?',
-		[$tcheck, $currentval, $sample['lasttime'], $sample['oldvalue'], $id]);
+	if ($ok) {
+		$stored[$id] = $sample + ['lastread' => $currentval];
+	}
+
+	return $ok;
 }
 
 /**
@@ -236,8 +243,8 @@ function thold_daemon_persist_sample(array $thold_data, array $item, mixed $curr
  * storing a counter first would leave its expression no interval to measure.
  * The batch is read oldest first. When a threshold's next sample comes up, the
  * samples valued so far are stored first, so expressions valued after that
- * read the later poll's state; the threshold's own samples are valued against
- * the state its batch row was read with, as before.
+ * read the later poll's state. All queued rows initially share the same
+ * database snapshot for a threshold, so carry its successful writes forward.
  *
  * @param array<int, array<string, mixed>> $tholds The batch from thold_daemon_queue_samples().
  *
@@ -248,11 +255,18 @@ function thold_daemon_process_samples(array $tholds): array {
 	$rrd_time_reindexed = [];
 	$pending            = [];
 	$results            = [];
+	$stored             = [];
 
 	foreach ($tholds as $thold_data) {
-		if (isset($pending[$thold_data['thold_id']])) {
-			$results = array_merge($results, thold_daemon_store_samples($pending));
+		$id = $thold_data['thold_id'];
+
+		if (isset($pending[$id])) {
+			$results = array_merge($results, thold_daemon_store_samples($pending, $stored));
 			$pending = [];
+		}
+
+		if (isset($stored[$id])) {
+			$thold_data = $stored[$id] + $thold_data;
 		}
 
 		if (substr($thold_data['rrd_reindexed'], 0, 1) == 'a') {
@@ -294,7 +308,7 @@ function thold_daemon_process_samples(array $tholds): array {
 				break;
 		}
 
-		$pending[$thold_data['thold_id']] = [
+		$pending[$id] = [
 			'thold' => $thold_data,
 			'item'  => is_array($item) ? $item : [],
 			'value' => is_numeric($currentval) ? round($currentval, 4) : '',
@@ -302,17 +316,18 @@ function thold_daemon_process_samples(array $tholds): array {
 		];
 	}
 
-	return array_merge($results, thold_daemon_store_samples($pending));
+	return array_merge($results, thold_daemon_store_samples($pending, $stored));
 }
 
 /**
  * Store the daemon samples valued so far, in the order they were valued.
  *
  * @param array<int|string, array{thold: array<string, mixed>, item: array<string, mixed>, value: float|int|string, time: float|int|string|null}> $pending
+ * @param array<int, array<string, mixed>> $stored Last successfully persisted sample state by threshold id.
  *
  * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
  */
-function thold_daemon_store_samples(array $pending): array {
+function thold_daemon_store_samples(array $pending, array &$stored = []): array {
 	$results = [];
 
 	foreach ($pending as $sample) {
@@ -320,7 +335,7 @@ function thold_daemon_store_samples(array $pending): array {
 			'thold'  => $sample['thold'],
 			'value'  => $sample['value'],
 			'time'   => $sample['time'],
-			'stored' => (bool) thold_daemon_persist_sample($sample['thold'], $sample['item'], $sample['value'], $sample['time']),
+			'stored' => (bool) thold_daemon_persist_sample($sample['thold'], $sample['item'], $sample['value'], $sample['time'], $stored),
 		];
 	}
 
