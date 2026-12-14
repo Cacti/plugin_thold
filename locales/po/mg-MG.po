@@ -1212,6 +1212,10 @@ msgid "Template %d"
 msgstr "Mampiasa Modely"
 
 #: includes/database.php
+msgid "Another Thold upgrade is running. Try again when it has finished."
+msgstr ""
+
+#: includes/database.php
 #, php-format
 msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
