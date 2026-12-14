@@ -190,7 +190,7 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 				WHERE id = ?',
 				[get_filter_request_var('thold_template_id')]);
 
-			if (!sizeof($template)) {
+			if (!cacti_sizeof($template)) {
 				$banner = __('The Threshold Template ID was not found while trying to create Graph and Threshold', 'thold');
 				thold_raise_message($banner, MESSAGE_LEVEL_ERROR);
 				cacti_log('ERROR: The Threshold Template ID was not found', false, 'THOLD');
@@ -700,7 +700,7 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 			WHERE task_item_id = ?',
 			[$save['data_template_rrd_id']]);
 
-		if ($grapharr === false || count($grapharr) == 0) {
+		if ($grapharr === false || cacti_count($grapharr) == 0) {
 			thold_raise_message(__('Failed to find linked Graph Template Item \'%d\' on Threshold \'%d\'', $save['data_template_rrd_id'], $save['id'], 'thold'), MESSAGE_LEVEL_ERROR);
 
 			return false;

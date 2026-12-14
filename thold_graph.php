@@ -1514,7 +1514,7 @@ function thold_export_log(): void {
 
 	$logs = get_allowed_threshold_logs($sql_where, $sql_order, '100000', $total_rows);
 
-	if (sizeof($logs)) {
+	if (cacti_sizeof($logs)) {
 		$columns = array_keys($logs[0]);
 		header('Content-type: application/csv');
 		header('Content-Disposition: attachment; filename=thold_log_export.csv');

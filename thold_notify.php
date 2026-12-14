@@ -61,7 +61,7 @@ $debug  = false;
 
 global $thread;
 
-if (sizeof($parms)) {
+if (cacti_sizeof($parms)) {
 	foreach ($parms as $parameter) {
 		if (strpos($parameter, '=')) {
 			[$arg, $value] = explode('=', $parameter);

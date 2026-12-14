@@ -1350,7 +1350,7 @@ function thold_dash_parse_stats(string $stats): array {
 	foreach (preg_split('/\s+/', trim($stats)) as $pair) {
 		$parts = explode(':', $pair, 2);
 
-		if (count($parts) === 2 && is_numeric($parts[1])) {
+		if (cacti_count($parts) === 2 && is_numeric($parts[1])) {
 			$values[$parts[0]] = (float) $parts[1];
 		}
 	}

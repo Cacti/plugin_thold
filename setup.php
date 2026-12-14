@@ -547,7 +547,7 @@ function thold_rrd_graph_graph_options(mixed $g): mixed {
 					$local_data_id = $temp1;
 				} else {
 					$temp2         = explode('_', $temp1);
-					$local_data_id = $temp2[sizeof($temp2) - 1];
+					$local_data_id = $temp2[cacti_sizeof($temp2) - 1];
 				}
 				$dsname                     = trim($dsname, "'\" ");
 				$data_template_rrd[$dsname] = $local_data_id;
@@ -566,7 +566,7 @@ function thold_rrd_graph_graph_options(mixed $g): mixed {
 		if (substr_count($item, '|thold')) {
 			preg_match("/\|thold\\\:(hi|low)\\\:(.+)\|/", $item, $matches);
 
-			if (count($matches) == 3) {
+			if (cacti_count($matches) == 3) {
 				$needles[]   = $matches[0];
 				$data_source = explode('|', $matches[2]);
 
@@ -609,7 +609,7 @@ function thold_rrd_graph_graph_options(mixed $g): mixed {
 
 			preg_match("/\|thold\\\:(warning_hi|warning_low)\\\:(.+)\|/", $item, $matches);
 
-			if (count($matches) == 3) {
+			if (cacti_count($matches) == 3) {
 				$needles[]   = $matches[0];
 				$data_source = explode('|', $matches[2]);
 
@@ -2444,7 +2444,7 @@ function thold_clog_regex_threshold(array $matches): string {
 		$result     = '';
 		$thresholds = db_fetch_assoc_prepared('SELECT id, name, name_cache, local_data_id
 			FROM thold_data
-			WHERE id IN (' . implode(', ', array_fill(0, count($threshold_ids), '?')) . ')',
+			WHERE id IN (' . implode(', ', array_fill(0, cacti_count($threshold_ids), '?')) . ')',
 			$threshold_ids);
 
 		$thresholdDescriptions = [];

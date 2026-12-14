@@ -586,7 +586,7 @@ function thold_dash_columns(array $values, string $label, string $severity): str
 
 	$sev  = thold_dash_sev($severity);
 	$high = max(1.0, max($values));
-	$slot = 100 / count($values);
+	$slot = 100 / cacti_count($values);
 	$bars = '';
 
 	foreach ($values as $index => $value) {
@@ -614,7 +614,7 @@ function thold_dash_multiline(array $series, string $label): string {
 	$slots = 0;
 
 	foreach ($series as $entry) {
-		$slots = max($slots, count($entry['values']));
+		$slots = max($slots, cacti_count($entry['values']));
 		$high  = max($high, cacti_sizeof($entry['values']) ? (float) max($entry['values']) : 0.0);
 	}
 

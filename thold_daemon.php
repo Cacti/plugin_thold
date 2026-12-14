@@ -62,7 +62,7 @@ $foreground = false;
 $parms = $_SERVER['argv'];
 array_shift($parms);
 
-if (sizeof($parms)) {
+if (cacti_sizeof($parms)) {
 	foreach ($parms as $parameter) {
 		if (strpos($parameter, '=')) {
 			[$arg, $value] = explode('=', $parameter);

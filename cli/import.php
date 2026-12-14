@@ -43,7 +43,7 @@ $errors   = 0;
 $parms = $_SERVER['argv'];
 array_shift($parms);
 
-if (sizeof($parms)) {
+if (cacti_sizeof($parms)) {
 	foreach ($parms as $parameter) {
 		if (strpos($parameter, '=')) {
 			[$arg, $value] = explode('=', $parameter);
@@ -115,7 +115,7 @@ if (!is_array($xml) || !cacti_sizeof($xml)) {
 
 $return_data = thold_template_import($data);
 
-if (sizeof($return_data) && isset($return_data['success'])) {
+if (cacti_sizeof($return_data) && isset($return_data['success'])) {
 	foreach ($return_data['success'] as $message) {
 		print 'NOTE: ' . $message . PHP_EOL;
 	}

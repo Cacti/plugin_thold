@@ -377,7 +377,7 @@ function thold_daemon_queue_poller_filter(): array {
  * @return string
  */
 function thold_daemon_queue_placeholders(array $ids): string {
-	return implode(', ', array_fill(0, count($ids), '?'));
+	return implode(', ', array_fill(0, cacti_count($ids), '?'));
 }
 
 /**
