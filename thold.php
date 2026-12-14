@@ -1210,11 +1210,12 @@ function thold_edit(): void {
 		if (!isset($thold_data['local_graph_id'])) {
 			include_once($config['base_path'] . '/plugins/thold/includes/database.php');
 
-			if (thold_upgrade_database(true) === false) {
-				// Say why here instead of redirecting, so the legacy schema is explained in the page
+			$error = thold_repair_schema('local_graph_id');
+
+			if ($error !== null) {
 				top_header();
 				html_start_box('', '100%', false, '3', 'center', '');
-				print "<tr class='tableRow'><td class='textError'>" . html_escape(thold_upgrade_legacy_message()) . '</td></tr>';
+				print "<tr class='tableRow'><td class='textError'>" . html_escape($error) . '</td></tr>';
 				html_end_box();
 
 				return;

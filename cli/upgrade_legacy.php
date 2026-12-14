@@ -129,31 +129,41 @@ if ($dry_run) {
 	exit(0);
 }
 
-/*
- * Core keeps a column check's answer for the rest of the request unless this is defined, so the
- * migrations below would see the columns as they were before the preserve step and the build.
- */
-if (!defined('IN_PLUGIN_INSTALL')) {
-	define('IN_PLUGIN_INSTALL', 1);
+$error = thold_run_locked_upgrade(static function () use ($oldv): ?string {
+	/*
+	 * Core keeps a column check's answer for the rest of the request unless this is defined, so the
+	 * migrations below would see the columns as they were before the preserve step and the build.
+	 */
+	if (!defined('IN_PLUGIN_INSTALL')) {
+		define('IN_PLUGIN_INSTALL', 1);
+	}
+
+	// Before the schema build, which drops the misspelled acknowledgement column and adds the columns some settings follow
+	thold_legacy_preserve_columns($oldv);
+
+	thold_setup_database();
+
+	thold_upgrade_legacy_database($oldv);
+
+	db_execute_prepared('UPDATE plugin_config
+		SET version = ?
+		WHERE directory = "thold"',
+		[THOLD_UPGRADE_BASELINE]);
+
+	print 'Legacy steps complete. Running the standard upgrade from ' . THOLD_UPGRADE_BASELINE . '.' . PHP_EOL;
+
+	// Registers the current hooks and realms, then runs thold_upgrade_database() from the baseline
+	plugin_thold_install(true);
+	thold_prune_files();
+
+	return null;
+}, $oldv);
+
+if ($error !== null) {
+	print 'ERROR: ' . $error . PHP_EOL;
+
+	exit(1);
 }
-
-// Before the schema build, which drops the misspelled acknowledgement column and adds the columns some settings follow
-thold_legacy_preserve_columns($oldv);
-
-thold_setup_database();
-
-thold_upgrade_legacy_database($oldv);
-
-db_execute_prepared('UPDATE plugin_config
-	SET version = ?
-	WHERE directory = "thold"',
-	[THOLD_UPGRADE_BASELINE]);
-
-print 'Legacy steps complete. Running the standard upgrade from ' . THOLD_UPGRADE_BASELINE . '.' . PHP_EOL;
-
-// Registers the current hooks and realms, then runs thold_upgrade_database() from the baseline
-plugin_thold_install(true);
-thold_prune_files();
 
 $newv = db_fetch_cell('SELECT version
 	FROM plugin_config
