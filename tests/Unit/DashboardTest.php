@@ -557,6 +557,28 @@ final class DashboardTest extends TestCase {
 		$this->assertFalse(thold_dash_live());
 	}
 
+	public function testWithTheProcessRegistryTheSnapshotLockIsARegisteredTask(): void {
+		// Any defined function stands in for core's registry host name lookup
+		$GLOBALS['thold_task_registry_hostname']  = 'gethostname';
+		$GLOBALS['thold_task_registry_converted'] = true;
+		$GLOBALS['thold_task_shutdown']           = true;
+		CactiStubs::willAlwaysReturn('db_fetch_insert_id', '23');
+
+		try {
+			$this->assertTrue(thold_dash_cache_lock(true));
+			$this->assertFalse(thold_dash_cache_lock(false));
+
+			$removed = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), fn ($call) => strpos($call['sql'], 'DELETE FROM processes') !== false));
+
+			$this->assertSame([], CactiStubs::callsTo('db_fetch_cell'));
+			$this->assertSame(['thold', 'dashboard_cache', 0, getmypid(), 600], CactiStubs::callsTo('register_process')[0]['params']);
+			$this->assertSame([23, 'thold', 'dashboard_cache', 0], end($removed)['params']);
+		} finally {
+			unset($GLOBALS['thold_task_registry_hostname'], $GLOBALS['thold_task_shutdown'], $GLOBALS['thold_task_ids']);
+			$GLOBALS['thold_task_registry_converted'] = false;
+		}
+	}
+
 	public function testTheSnapshotStoreGuardsItsTable(): void {
 		CactiStubs::willReturn('db_table_exists', false);
 

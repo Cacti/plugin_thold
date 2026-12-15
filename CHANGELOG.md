@@ -7,6 +7,7 @@
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
 * issue: Use the cacti_sizeof() and cacti_count() wrappers instead of the raw sizeof() and count() builtins
+* issue: Take the dashboard snapshot lock as a task in Cacti's process registry on a host-aware Cacti, falling back to GET_LOCK() only where the registry cannot admit one holder across a cluster
 
 --- 2.0.1 ---
 
