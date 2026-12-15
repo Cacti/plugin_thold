@@ -4,19 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: Cacti\n"
-"Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
-"PO-Revision-Date: 2026-11-26 05:53+0000\n"
-"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\n"
-"Language: ka-GE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-13 18:06-0500\nPO-Revision-Date: 2026-12-15 08:18+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -222,7 +210,7 @@ msgstr "კარგი"
 
 #: includes/arrays.php includes/dashboard.php includes/display.php
 msgid "Recovered"
-msgstr ""
+msgstr "აღდგენილია"
 
 #: includes/arrays.php
 msgid "Emergency"
@@ -246,7 +234,7 @@ msgstr "არასდროს"
 
 #: includes/arrays.php
 msgid "Every Minute"
-msgstr "ყოველ წუთს"
+msgstr "ყოველ წუთში"
 
 #: includes/arrays.php includes/settings.php
 #, php-format
@@ -450,7 +438,7 @@ msgstr "შაბლონის გავრცელება"
 
 #: includes/arrays.php thold_graph.php
 msgid "Export"
-msgstr "გატანa"
+msgstr "გატანა"
 
 #: includes/arrays.php
 msgid "Threshold Mail"
@@ -534,10 +522,9 @@ msgid "Abs Val [AOT:%s]"
 msgstr "აბს. მნ. [AOT:%s]"
 
 #: includes/dashboard.php
-#, fuzzy, php-format
-#| msgid "Threshold Cmd"
+#, php-format
 msgid "Threshold %d"
-msgstr "ზღვრის ბრძანება"
+msgstr "ზღვარი %d"
 
 #: includes/dashboard.php includes/display.php thold.php thold_graph.php
 msgid "Ack Required"
@@ -545,7 +532,7 @@ msgstr "დადასტურება აუცილებელია"
 
 #: includes/dashboard.php
 msgid "OK"
-msgstr ""
+msgstr "კარგი"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -564,28 +551,20 @@ msgid "the log is kept for %d days"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Low"
 msgid "now"
-msgstr "დაბალი"
+msgstr "ახლა"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Acknowledge"
 msgid "Acknowledged"
-msgstr "დამოწმება"
+msgstr "დადასტურებულია"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Re-Alerting"
 msgid "Re-Alert"
-msgstr "განგაში თავიდან"
+msgstr "თავიდან განგაში"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Warning"
 msgid "Re-Warning"
-msgstr "გაფრთხილება"
+msgstr "თავიდან გაფრთხილება"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -594,10 +573,8 @@ msgid "Alert to Warning"
 msgstr "ყურადღება"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Restore"
 msgid "Restored"
-msgstr "აღდგენა"
+msgstr "აღდგა"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -612,10 +589,8 @@ msgid "Breach Events"
 msgstr "დარღვევების რაოდენობა"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Created Threshold: %s"
 msgid "Breached Thresholds"
-msgstr "შეიქმნა ზღვარი: %s"
+msgstr "დარღვეული ზღვრები"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -691,10 +666,9 @@ msgid "within limits"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy, php-format
-#| msgid "No Thresholds Found"
+#, php-format
 msgid "%s thresholds, %s monitored"
-msgstr "ზღვრების გარეშე"
+msgstr "%s ზღვარი. %s მონიტორინგის ქვეშაა"
 
 #: includes/dashboard.php
 msgid "the Thresholds tab filters a single Site, so the tiles list all Sites"
@@ -709,44 +683,32 @@ msgid "New alerts and warnings per interval"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Alert"
 msgid "Alerts"
-msgstr "განგაში"
+msgstr "განგაშები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Re-Alerting"
 msgid "Re-Alerts"
-msgstr "განგაში თავიდან"
+msgstr "განგაშები თავიდან"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Warning"
 msgid "Warnings"
-msgstr "გაფრთხილება"
+msgstr "გაფრთხილებები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Warning"
 msgid "Re-Warnings"
-msgstr "გაფრთხილება"
+msgstr "თავიდან გაფრთხილებები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Restoral"
 msgid "Restorals"
-msgstr "აღმდგენი"
+msgstr "აღდგენები"
 
 #: includes/dashboard.php
 msgid "No threshold events in this timespan."
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Log Threshold Breaches"
 msgid "No threshold is breached."
-msgstr "ზღვრის დარღვევების ჟურნალში ჩაწერა"
+msgstr "ზღვარი არ დარღვეულა."
 
 #: includes/dashboard.php includes/webapi.php thold_graph.php
 msgid "Device"
@@ -762,7 +724,7 @@ msgstr "მიმდინარე"
 
 #: includes/dashboard.php
 msgid "For"
-msgstr ""
+msgstr "ვისთვის"
 
 #: includes/dashboard.php notify_lists.php
 msgid "State"
@@ -789,18 +751,14 @@ msgid "Breached Now"
 msgstr "დარღვეულია"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Breached"
 msgid "Breaches"
-msgstr "დარღვეულია"
+msgstr "დარღვევები"
 
 #: includes/dashboard.php
 msgid "Alerts, warnings and restorals per interval"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Thresholds"
 msgid "thresholds"
 msgstr "ზღვრები"
 
@@ -814,10 +772,9 @@ msgid "No device has breached a threshold in this timespan."
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy, php-format
-#| msgid "Device"
+#, php-format
 msgid "Device %d"
-msgstr "მოწყობილობა"
+msgstr "მოწყობილობა %d"
 
 #: includes/dashboard.php
 msgid "No threshold breached in this timespan."
@@ -845,13 +802,12 @@ msgstr "ზღვარი დადასტურებულია."
 
 #: includes/dashboard.php
 msgid "Waiting"
-msgstr ""
+msgstr "მოლოდინი"
 
 #: includes/dashboard.php
-#, fuzzy, php-format
-#| msgid "Disable Threshold(s)"
+#, php-format
 msgid "List all %s in the Thresholds tab"
-msgstr "შეზღუდვების გამორთვა"
+msgstr "ყველა %s-ის ჩამოთვლა ზღვრების ჩანართში"
 
 #: includes/dashboard.php
 msgid "No devices in this scope."
@@ -889,7 +845,7 @@ msgstr ""
 #: includes/dashboard.php
 #, php-format
 msgid "%s queued"
-msgstr ""
+msgstr "%s რიგშია"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -903,10 +859,9 @@ msgid "housekeeping of a %s s polling interval"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy, php-format
-#| msgid "%d Polling Interval"
+#, php-format
 msgid "of a %s s polling interval"
-msgstr "%d გამოთხოვის ინტერვალი"
+msgstr "%s წმ გამოთხოვის ინტერვალიდან"
 
 #: includes/dashboard.php
 #, php-format
@@ -915,11 +870,11 @@ msgstr ""
 
 #: includes/dashboard.php
 msgid "Collector"
-msgstr ""
+msgstr "მომგროვებელი"
 
 #: includes/dashboard.php
 msgid "Housekeeping"
-msgstr ""
+msgstr "საოჯახო მეურნეობა"
 
 #: includes/dashboard.php notify_queue.php
 msgid "Run Time"
@@ -931,41 +886,36 @@ msgstr "მოწყობილობები"
 
 #: includes/dashboard.php includes/notify_queue.php
 msgid "Pending"
-msgstr "რიგშია"
+msgstr "რიგში"
 
 #: includes/dashboard.php
 msgid "Retrying"
-msgstr ""
+msgstr "თავიდან მცდელობა"
 
 #: includes/dashboard.php
 msgid "Sent"
-msgstr ""
+msgstr "გაგზავნილია"
 
 #: includes/dashboard.php
 msgid "Failed"
-msgstr ""
+msgstr "ჩავარდა"
 
 #: includes/dashboard.php
-#, fuzzy, php-format
-#| msgid "Threshold Notification Templated"
+#, php-format
 msgid "%s of notifications delivered"
-msgstr "ზღვრის გაფრთხილება დაშაბლონებულია"
+msgstr "მიღებულია %s გაფრთხილება"
 
 #: includes/dashboard.php thold_graph.php
 msgid "Time"
 msgstr "დრო"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Event Time"
 msgid "Event"
-msgstr "მოვლენის დრო"
+msgstr "მოვლენა"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Exact Value"
 msgid "Value"
-msgstr "ზუსტი მნიშვნელობა"
+msgstr "მნიშვნელობა"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -1010,10 +960,8 @@ msgid "Thresholds that breached most often"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "The Threshold has been Ascknowledged."
 msgid "Thresholds requiring an acknowledgment"
-msgstr "ზღვარი დადასტურებულია."
+msgstr "დადასტურების მოთხოვნის ზღვრები"
 
 #: includes/dashboard.php
 msgid "Devices per Device Status tab status"
@@ -1039,10 +987,8 @@ msgid "as of %s"
 msgstr ""
 
 #: includes/dashboard.php includes/dashboard_common.php
-#, fuzzy
-#| msgid "Site"
 msgid "All Sites"
-msgstr "საიტი"
+msgstr "ყველა საიტი"
 
 #: includes/dashboard.php
 #, fuzzy
@@ -1052,13 +998,11 @@ msgstr "საიტი"
 
 #: includes/dashboard.php includes/dashboard_common.php
 msgid "Invalid request. Please try again."
-msgstr ""
+msgstr "არასწორი მოთხოვნა. კიდევ სცადეთ."
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Unknown"
 msgid "Unknown card."
-msgstr "უცნობი"
+msgstr "უცნობი ბარათი."
 
 #: includes/dashboard_common.php includes/notify_queue.php includes/polling.php
 #: thold.php thold_graph.php
@@ -1066,72 +1010,64 @@ msgid "N/A"
 msgstr "N/A"
 
 #: includes/dashboard_common.php
-#, fuzzy, php-format
-#| msgid "Add"
+#, php-format
 msgid "%dd"
-msgstr "დამატება"
+msgstr "%dდ"
 
 #: includes/dashboard_common.php
 #, php-format
 msgid "%dh"
-msgstr ""
+msgstr "%dსთ"
 
 #: includes/dashboard_common.php
 #, php-format
 msgid "%dm"
-msgstr ""
+msgstr "%dწთ"
 
 #: includes/dashboard_common.php
-#, fuzzy, php-format
-#| msgid "%d Days"
+#, php-format
 msgid "%ds"
-msgstr "%d დღე"
+msgstr "%dწმ"
 
 #: includes/dashboard_common.php
 msgid "Show more"
-msgstr ""
+msgstr "მეტის ჩვენება"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "Show Units"
 msgid "Show less"
-msgstr "ერთეულების ჩვენება"
+msgstr "ნაკლების ჩვენება"
 
 #: includes/dashboard_common.php
 msgid "Open in a dialog"
-msgstr ""
+msgstr "გახსნა დიალოგურ ფანჯარაში"
 
 #: includes/dashboard_common.php thold_graph.php
 msgid "Refresh"
-msgstr ""
+msgstr "განახლება"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "Remove Threshold Template"
 msgid "Remove from page"
-msgstr "ზღვრის შაბლონის წაშლა"
+msgstr "გვერდიდან წაშლა"
 
 #: includes/dashboard_common.php
 msgid "Drag to reorder card"
-msgstr ""
+msgstr "გადაათრიეთ ბარათის მიმდევრობის შესაცვლელად"
 
 #: includes/dashboard_common.php
 msgid "Better"
-msgstr ""
+msgstr "უკეთესი"
 
 #: includes/dashboard_common.php
 msgid "Worse"
-msgstr ""
+msgstr "უარესი"
 
 #: includes/dashboard_common.php
 msgid "This dashboard has too many cards to save its layout."
-msgstr ""
+msgstr "ამ დაფაზე განლაგების შესანახად ზედმეტად ბევრი ბარათია."
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "No Thresholds"
 msgid "No Refresh"
-msgstr "შეზღუდვების გარეშე"
+msgstr "განახლების გარეშე"
 
 #: includes/dashboard_common.php includes/display.php thold_templates.php
 #, php-format
@@ -1140,59 +1076,51 @@ msgstr "%d წამი"
 
 #: includes/dashboard_common.php includes/display.php
 msgid "1 Minute"
-msgstr ""
+msgstr "1 წთ"
 
 #: includes/dashboard_common.php
 msgid "Invalid refresh interval."
-msgstr ""
+msgstr "არასწორი განახლების ინტერვალი."
 
 #: includes/dashboard_common.php notify_lists.php thold.php thold_graph.php
 msgid "Site"
 msgstr "საიტი"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "Selected Graph"
 msgid "Selected"
-msgstr "არჩეული გრაფიკი"
+msgstr "მონიშნულია"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "Users Selected"
 msgid "# Selected"
-msgstr "მონიშნული მომხმარებლები"
+msgstr "მონიშნული #"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "Graph Timespan"
 msgid "Timespan"
-msgstr "გრაფიკის ინტერვალი"
+msgstr "ხანგრძლივობა"
 
 #: includes/dashboard_common.php
 msgid "Custom"
-msgstr ""
+msgstr "მორგებული"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "From Name"
 msgid "From"
-msgstr "რა სახელისგან"
+msgstr "საიდან"
 
 #: includes/dashboard_common.php
 msgid "To"
-msgstr ""
+msgstr "სადამდე"
 
 #: includes/dashboard_common.php
 msgid "Apply"
-msgstr ""
+msgstr "გადატარება"
 
 #: includes/dashboard_common.php
 msgid "Add card"
-msgstr ""
+msgstr "ბარათის დამატება"
 
 #: includes/dashboard_common.php
 msgid "Add a card…"
-msgstr ""
+msgstr "ბარათის დამატება…"
 
 #: includes/dashboard_common.php
 #, fuzzy
@@ -1207,10 +1135,9 @@ msgid "No Template"
 msgstr "არაშაბლონური"
 
 #: includes/dashboard_data.php
-#, fuzzy, php-format
-#| msgid "Templated"
+#, php-format
 msgid "Template %d"
-msgstr "შაბლონით"
+msgstr "შაბლონი %d"
 
 #: includes/database.php
 msgid "Another Thold upgrade is running. Try again when it has finished."
@@ -1231,7 +1158,7 @@ msgstr "შექმნის შემდეგ"
 
 #: includes/display.php
 msgid "Dashboard"
-msgstr ""
+msgstr "სამუშაო დაფა"
 
 #: includes/display.php
 msgid "Log"
@@ -1239,7 +1166,7 @@ msgstr "ჟურნალი"
 
 #: includes/display.php
 msgid "1 Hour"
-msgstr ""
+msgstr "1 საათი"
 
 #: includes/display.php includes/notify.php thold_templates.php
 msgid "Default"
@@ -1347,16 +1274,12 @@ msgid "The %s card of the Threshold Dashboard."
 msgstr ""
 
 #: includes/intropage.php
-#, fuzzy
-#| msgid "Threshold Alert Message"
 msgid "This Threshold panel is no longer available."
-msgstr "ზღვრის განგაშის შეტყობინება"
+msgstr "ეს ზღვრის პანელი ხელმისაწვდომი აღარაა."
 
 #: includes/intropage.php
-#, fuzzy
-#| msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgid "You do not have permission to view this Threshold panel."
-msgstr "თქვენ არ გაქვთ უფლებამოსილება შეცვალოთ ერთი ან მეტი არჩეული ზღვარი"
+msgstr "თქვენ არ გაქვთ უფლება, ეს ზღვრის პანელი დაინახოთ."
 
 #: includes/intropage.php
 #, php-format
@@ -1501,7 +1424,7 @@ msgstr "მართვა"
 
 #: includes/settings.php notify_lists.php thold_templates.php
 msgid "Templates"
-msgstr "ნიმუშები"
+msgstr "შაბლონები"
 
 #: includes/settings.php
 msgid "A template with that Data Source already exists!"
@@ -2746,7 +2669,7 @@ msgstr "არა"
 #: notify_lists.php notify_queue.php thold.php thold_graph.php
 #: thold_templates.php
 msgid "Yes"
-msgstr "დიახ"
+msgstr "კი"
 
 #: notify_lists.php thold.php thold_graph.php
 msgid "baseline-LOW"
@@ -3297,10 +3220,8 @@ msgid "Threshold Deleted, can not Edit!"
 msgstr "ზღვარი წაშლილია, რედაქტირება შეუძლებელია!"
 
 #: thold.php
-#, fuzzy
-#| msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgid "You are not authorized to access this Threshold."
-msgstr "თქვენ არ გაქვთ უფლებამოსილება შეცვალოთ ერთი ან მეტი არჩეული ზღვარი"
+msgstr "თქვენ არ ბრძანდებით ავტორიზებული ამ ზღვართან წვდომისთვის."
 
 #: thold.php
 msgid "Graph Data"
@@ -4005,7 +3926,7 @@ msgstr "Cacti-ს ხელმისაწვდომობის შემო�
 
 #: thold_graph.php
 msgid "Availability"
-msgstr "წვდომადობა"
+msgstr "ხელმისაწვდომობა"
 
 #: thold_graph.php
 msgid "The overall Availability of this Device since the last counter reset in Cacti"
