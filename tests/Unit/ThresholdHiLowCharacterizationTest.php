@@ -55,6 +55,7 @@ final class ThresholdHiLowCharacterizationTest extends TestCase {
 		$outcome = $this->bounded(['lastread' => 50])->poll();
 
 		$this->assertTrue($outcome->isSilent());
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
 	}
 
 	/**
