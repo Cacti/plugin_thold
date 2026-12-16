@@ -507,9 +507,13 @@ final class DashboardTest extends TestCase {
 		$threshold_sql = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql'];
 
 		$this->assertStringNotContainsString('h.site_id IN', $threshold_sql);
-		// The lock is taken, then released
-		$this->assertStringContainsString('GET_LOCK', CactiStubs::callsTo('db_fetch_cell')[0]['sql']);
-		$this->assertStringContainsString('RELEASE_LOCK', CactiStubs::callsTo('db_fetch_cell')[1]['sql']);
+
+		// Both operations must use the same bounded name, even for a long database name.
+		$locks = CactiStubs::callsTo('db_fetch_cell');
+		$this->assertSame(1, preg_match('/^SELECT GET_LOCK\((.+), 0\)$/', $locks[0]['sql'], $match));
+		$this->assertStringContainsString('> 64', $match[1]);
+		$this->assertStringContainsString('SHA2(', $match[1]);
+		$this->assertSame('SELECT RELEASE_LOCK(' . $match[1] . ')', $locks[1]['sql']);
 	}
 
 	public function testWhileAnotherRequestRebuildsTheSnapshotTheScopeIsReadLive(): void {
