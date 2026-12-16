@@ -156,7 +156,7 @@ describe('replaying readings', function () {
 		'alert takes over from a warning'     => [[85, 85, 95, 95, 50], ['trigger' => 1]],
 		'later warning follows an alert'      => [[95, 85, 50], ['trigger' => 1, 'warning_trigger' => 1]],
 		'eased after the warning was counted' => [[95, 85, 85, 85], ['trigger' => 1, 'warning_trigger' => 3, 'repeat_alert' => 0]],
-		'eased with a warning count left'     => [[85, 85, 50], [], ['thold_alert' => 2, 'thold_fail_count' => 2, 'thold_warning_fail_count' => 2]],
+		'eased with a warning count left'     => [[85, 85, 50], ['repeat_alert' => 0], ['thold_alert' => 2, 'thold_fail_count' => 2, 'thold_warning_fail_count' => 2]],
 		'readings on the limits'              => [[90, 80, 20, 10], ['trigger' => 1, 'warning_trigger' => 1]],
 		'missing readings'                    => [[95, null, 95, null, 50], []],
 		'no restoral wanted'                  => [[95, 95, 50], ['notify_restoral' => false]],
