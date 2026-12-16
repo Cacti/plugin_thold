@@ -807,7 +807,7 @@ if (!function_exists('plugin_maint_check_cacti_host')) {
 }
 
 if (!function_exists('api_plugin_is_enabled')) {
-	function api_plugin_is_enabled($plugin) {
+	function api_plugin_is_enabled($plugin, bool $force = false) {
 		return CactiStubs::nextReturn('api_plugin_is_enabled', false);
 	}
 }
