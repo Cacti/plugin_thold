@@ -628,8 +628,7 @@ function bdd_restricted_add_from_template_lookups() {
 	]);
 
 	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $template);
-	CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.*', ['data_template_id' => 2, 'local_data_id' => 7]);
-	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM data_local', ['data_template_id' => 2, 'host_id' => 1]);
+	CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.local_data_id', ['data_template_id' => 2, 'local_data_id' => 7, 'host_id' => 1, 'graph_template_id' => 5]);
 	CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM data_template_rrd', [['id' => 18, 'data_input_field_id' => 0]]);
 	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT graph_template_id', 5);
 	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT name', 'Load');

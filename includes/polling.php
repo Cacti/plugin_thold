@@ -186,6 +186,10 @@ function thold_cleanup_log(): void {
 function thold_poller_output(?array &$rrd_update_array): ?array {
 	global $config, $debug;
 
+	if ($rrd_update_array === null) {
+		return null;
+	}
+
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 	include_once($config['library_path'] . '/snmp.php');
 

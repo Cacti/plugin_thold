@@ -66,50 +66,23 @@ function thold_add_graphs_action_execute(): void {
 		WHERE id = ?',
 		[$thold_template_id]);
 
-	$temp = db_fetch_row_prepared('SELECT dtr.*
-		FROM data_template_rrd AS dtr
-		LEFT JOIN graph_templates_item AS gti
-		ON gti.task_item_id=dtr.id
-		LEFT JOIN graph_local AS gl
-		ON gl.id=gti.local_graph_id
-		WHERE gl.id = ?
-		LIMIT 1' ,
-		[$local_graph_id]);
+	if (cacti_sizeof($template)) {
+		$data_source = db_fetch_row_prepared('SELECT dtr.local_data_id, dl.host_id, dl.data_template_id, gl.graph_template_id
+			FROM data_template_rrd AS dtr
+			INNER JOIN graph_templates_item AS gti ON gti.task_item_id = dtr.id
+			INNER JOIN graph_local AS gl ON gl.id = gti.local_graph_id
+			INNER JOIN data_local AS dl ON dl.id = dtr.local_data_id
+			WHERE gl.id = ?
+			AND dl.data_template_id = ?
+			AND dtr.data_source_name = ?
+			LIMIT 1',
+			[$local_graph_id, $template['data_template_id'], $template['data_source_name']]);
 
-	$data_template_id = $temp['data_template_id'];
-	$local_data_id    = $temp['local_data_id'];
-
-	$data_source = db_fetch_row_prepared('SELECT *
-		FROM data_local
-		WHERE id = ?',
-		[$local_data_id]);
-
-	$data_template_id = $data_source['data_template_id'];
-
-	// allow duplicate thresholds, but only from differing templates
-	$existing = db_fetch_assoc_prepared('SELECT id
-		FROM thold_data
-		WHERE local_data_id = ?
-		AND data_template_rrd_id = ?
-		AND thold_template_id = ?
-		AND template_enabled = "on"',
-		[$local_data_id, $data_template_id, $template['id']]);
-
-	if (!cacti_sizeof($existing) && cacti_sizeof($template)) {
-		if ($local_graph_id) {
-			$rrd_id = db_fetch_cell_prepared('SELECT id
-				FROM data_template_rrd
-				WHERE local_data_id = ?
-				ORDER BY id LIMIT 1',
-				[$local_data_id]);
-
-			$graph_template_id = db_fetch_cell_prepared('SELECT graph_template_id
-				FROM graph_templates_item
-				WHERE task_item_id = ?
-				AND local_graph_id = ?',
-				[$rrd_id, $local_graph_id]);
-
-			$data_source_name = $template['data_source_name'];
+		if (cacti_sizeof($data_source)) {
+			$local_data_id     = $data_source['local_data_id'];
+			$data_template_id  = $data_source['data_template_id'];
+			$graph_template_id = $data_source['graph_template_id'];
+			$data_source_name  = $template['data_source_name'];
 
 			$save = [];
 
