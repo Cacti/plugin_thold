@@ -431,7 +431,7 @@ function thold_check_all_thresholds(): int {
 	}
 
 	$sql_query = 'SELECT td.*, h.hostname,
-		h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
+		h.description, h.status, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
 		FROM thold_data AS td
 		LEFT JOIN host AS h
 		ON h.id = td.host_id

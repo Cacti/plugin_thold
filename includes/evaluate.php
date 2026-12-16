@@ -252,6 +252,28 @@ function thold_evaluation_device(array $thold_data): ?array {
 	$h = [];
 
 	if (isset($thold_data['host_id']) && $thold_data['host_id'] > 0) {
+		// Poller and daemon threshold queries join host status. Reuse those
+		// columns instead of looking up the same host for every threshold.
+		if (array_key_exists('status', $thold_data)) {
+			if ((int) $thold_data['status'] != 3) {
+				thold_debug('Threshold checking halted by Device Status (' . $thold_data['status'] . ')');
+
+				return null;
+			}
+
+			$h = [
+				'id'             => (int) $thold_data['host_id'],
+				'status'         => (int) $thold_data['status'],
+				'hostname'       => $thold_data['hostname'] ?? '',
+				'description'    => $thold_data['description'] ?? '',
+				'notes'          => $thold_data['dnotes'] ?? '',
+				'snmp_engine_id' => $thold_data['snmp_engine_id'] ?? '',
+				'thold_id'       => $thold_data['id'],
+			];
+
+			return $h;
+		}
+
 		// only alert if Device is in UP mode (not down, unknown, or recovering)
 		$h = db_fetch_row_prepared('SELECT *
 			FROM host
