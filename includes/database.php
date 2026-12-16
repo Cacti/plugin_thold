@@ -1178,8 +1178,4 @@ function thold_setup_database(): void {
 
 	db_execute('ALTER TABLE plugin_thold_log
 		MODIFY COLUMN current varchar(64) NOT NULL default ""');
-
-	db_execute('UPDATE thold_data
-		SET thold_enabled = "on"
-		WHERE thold_template_id = 0 OR template_enabled != "on"');
 }

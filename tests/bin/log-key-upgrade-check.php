@@ -72,9 +72,37 @@ $check($key_columns() === [], 'could not remove the key to set up the upgrade ca
 $check(thold_upgrade_database(true) !== false, 'the upgrade was refused');
 $check($key_columns() === $expected, 'the upgrade did not add threshold_status_time on (threshold_id, status, time)');
 
-// A second run finds the key and leaves it alone
-$check(thold_upgrade_database(true) !== false, 'the second upgrade was refused');
-$check($key_columns() === $expected, 'a second upgrade changed the key');
+// A second run finds the key and preserves both threshold enable flags.
+$fixtures = [];
+try {
+	foreach ([[0, 'off', 'off'], [1, 'off', 'on'], [1, 'on', 'off']] as [$template, $linked, $per_enabled]) {
+		if (!db_execute_prepared('INSERT INTO thold_data
+			(name, thold_template_id, template_enabled, thold_enabled, thold_per_enabled)
+			VALUES (?, ?, ?, ?, ?)',
+			['Upgrade enable regression', $template, $linked, 'off', $per_enabled])) {
+			$check(false, 'could not insert threshold enable fixture');
+
+			break;
+		}
+
+		$fixtures[(int) db_fetch_insert_id()] = $per_enabled;
+	}
+
+	$check(thold_upgrade_database(true) !== false, 'the second upgrade was refused');
+	$check($key_columns() === $expected, 'a second upgrade changed the key');
+
+	foreach ($fixtures as $id => $per_enabled) {
+		$row = db_fetch_row_prepared('SELECT thold_enabled, thold_per_enabled
+			FROM thold_data
+			WHERE id = ?', [$id]);
+		$check(($row['thold_enabled'] ?? null) === 'off', 'upgrade changed the editor enable flag');
+		$check(($row['thold_per_enabled'] ?? null) === $per_enabled, 'upgrade changed the per-threshold enable flag');
+	}
+} finally {
+	foreach (array_keys($fixtures) as $id) {
+		db_execute_prepared('DELETE FROM thold_data WHERE id = ?', [$id]);
+	}
+}
 
 $explain = db_fetch_assoc("EXPLAIN SELECT 1 FROM plugin_thold_log AS tl
 	WHERE tl.threshold_id = 1 AND tl.status IN (0, 5) AND tl.time >= UNIX_TIMESTAMP() - 1800");

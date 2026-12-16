@@ -461,7 +461,7 @@ describe('Feature: the tables the plugin creates', function () {
 		expect($core)->toBe([]);
 	});
 
-	test('the settings value column is widened and thresholds without a template are enabled', function ($fragment) {
+	test('schema setup widens columns without rewriting threshold enable flags', function ($fragment) {
 		// Given the plugin builds its schema
 		thold_setup_database();
 
@@ -471,11 +471,11 @@ describe('Feature: the tables the plugin creates', function () {
 		}, CactiStubs::callsTo('db_execute'));
 
 		// Then the expected statement is among them
-		expect($statements)->toContain($fragment);
+		expect($statements)->toContain($fragment)
+			->not->toContain('UPDATE thold_data SET thold_enabled = "on" WHERE thold_template_id = 0 OR template_enabled != "on"');
 	})->with([
 		'a wider settings value' => ["ALTER TABLE settings MODIFY COLUMN `value` varchar(4096) NOT NULL default ''"],
 		'a log current column'   => ['ALTER TABLE plugin_thold_log MODIFY COLUMN current varchar(64) NOT NULL default ""'],
-		'thresholds enabled'     => ['UPDATE thold_data SET thold_enabled = "on" WHERE thold_template_id = 0 OR template_enabled != "on"'],
 	]);
 
 	test('the device screen hooks are registered by the schema build as well', function () {
