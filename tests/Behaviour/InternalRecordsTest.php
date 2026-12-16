@@ -540,10 +540,12 @@ it('does not strand later bindings behind twenty unprocessable ones', function (
 });
 
 it('loads notification clocks before the rolling window for an ongoing episode', function () {
-	$id  = ($this->create)();
-	$now = time();
+	$id      = ($this->create)();
+	$now     = time();
+	// SQLite datetime('now') is UTC, while the test adapter parses in PHP's time zone.
+	$changed = gmdate('Y-m-d H:i:s', $now - 3600) . ' UTC';
 	$this->db->exec("UPDATE thold_data SET thold_type=2,thold_alert=2,thold_fail_count=2,time_hi='90',time_fail_length=3,
-		time_warning_fail_length=3,time_fail_trigger=1,time_warning_fail_trigger=2,repeat_alert=0,lastchanged=datetime('now','-1 hour');
+		time_warning_fail_length=3,time_fail_trigger=1,time_warning_fail_trigger=2,repeat_alert=0,lastchanged='$changed';
 		INSERT INTO plugin_thold_log (time,host_id,local_graph_id,threshold_id,status) VALUES
 		($now-300,42,5,1,4),($now-120,42,5,1,1),($now-60,42,5,1,1)");
 	$snapshot = TholdThresholdApi::get($this->c, $id);
