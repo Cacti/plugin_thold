@@ -187,6 +187,18 @@ final class PollerSchedulingTest extends TestCase {
 		}
 	}
 
+	public function testThePollerQueryStartsFromTheThresholdPrimaryKey(): void {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', []);
+
+		thold_check_all_thresholds();
+
+		$reads = CactiStubs::callsTo('db_fetch_assoc');
+
+		$this->assertCount(1, $reads);
+		$this->assertStringContainsString('FROM thold_data AS td FORCE INDEX (PRIMARY)', $reads[0]['sql']);
+		$this->assertStringContainsString('STRAIGHT_JOIN host AS h', $reads[0]['sql']);
+	}
+
 	/**
 	 * The daemon path batches readings before writing them, and the batch size
 	 * is what array_chunk() takes. Passing a count meant 500 readings became

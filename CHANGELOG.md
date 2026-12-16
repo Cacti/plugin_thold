@@ -1,6 +1,7 @@
 ## ChangeLog
 
 --- develop ---
+* perf: Start synchronous threshold query plans from the thold_data primary key
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades

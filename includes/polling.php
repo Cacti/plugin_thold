@@ -432,8 +432,8 @@ function thold_check_all_thresholds(): int {
 
 	$sql_query = 'SELECT td.*, h.hostname,
 		h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
-		FROM thold_data AS td
-		LEFT JOIN host AS h
+		FROM thold_data AS td FORCE INDEX (PRIMARY)
+		STRAIGHT_JOIN host AS h
 		ON h.id = td.host_id
 		LEFT JOIN data_template_rrd AS dtr
 		ON dtr.id = td.data_template_rrd_id
