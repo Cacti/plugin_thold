@@ -88,24 +88,49 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 
 		bdd_batch_stored_counter($counter);
 
-		$results = thold_daemon_process_samples([
+		$results = iterator_to_array(thold_daemon_process_samples([
 			$counter,
 			bdd_batch_row(['id' => 2, 'thold_id' => 2, 'data_type' => 3, 'expression' => '|ds:traffic_in|,2,*', 'lastread' => 1]),
-		]);
+		]));
 
 		// Then both are valued from the 300 second interval and both are stored
 		expect(array_column($results, 'value'))->toEqual([1, 2])
 			->and(array_column($results, 'stored'))->toBe([true, true]);
 	});
 
+	test('the next sample page retains the counter baseline', function () {
+		$counter = bdd_batch_row(['data_source_type_id' => 2, 'oldvalue' => 100]);
+		$next = array_replace($counter, [
+			'rrd_reindexed' => json_encode(['traffic_in' => 1000]),
+			'rrd_time_reindexed' => $counter['rrd_time_reindexed'] + 300,
+		]);
+
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'LIMIT 1 OFFSET 0', [$counter]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'LIMIT 1 OFFSET 1', [$next]);
+
+		$samples = thold_daemon_queue_sample_pages([1], 1700000600, 1);
+		$results = iterator_to_array(thold_daemon_process_samples($samples));
+
+		expect(array_column($results, 'value'))->toEqual([1, 2])
+			->and(array_column($results, 'stored'))->toBe([true, true]);
+	});
+
+	test('a failed page is distinguished from the end of the sample queue', function () {
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'LIMIT 1 OFFSET 0', [bdd_batch_row()]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'LIMIT 1 OFFSET 1', false);
+
+		expect(fn () => iterator_to_array(thold_daemon_queue_sample_pages([1], 1700000600, 1)))
+			->toThrow(RuntimeException::class, 'Could not read queued threshold samples.');
+	});
+
 	test('a threshold with a second sample in the batch stores the first before valuing the next', function () {
 		// Both queue rows join the same stored state before either poll has been written.
 		$counter = bdd_batch_row(['data_source_type_id' => 2, 'oldvalue' => 100]);
 
-		$results = thold_daemon_process_samples([
+		$results = iterator_to_array(thold_daemon_process_samples([
 			$counter,
 			['rrd_reindexed' => json_encode(['traffic_in' => 1000]), 'rrd_time_reindexed' => 1600] + $counter,
-		]);
+		]));
 
 		// Then each poll is stored in turn
 		$stored = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), function ($call) {
@@ -118,7 +143,7 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 
 	test('each data type is valued as its threshold asks', function (array $row, $expected) {
 		// Given a sample serialised as the poller stores it
-		$results = thold_daemon_process_samples([bdd_batch_row($row + ['rrd_reindexed' => serialize(['traffic_in' => 400, 'traffic_total' => 1600])])]);
+		$results = iterator_to_array(thold_daemon_process_samples([bdd_batch_row($row + ['rrd_reindexed' => serialize(['traffic_in' => 400, 'traffic_total' => 1600])])]));
 
 		// Then the stored value is the reading after its data type
 		expect($results[0]['value'])->toEqual($expected);
@@ -131,7 +156,7 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 
 	test('a CDEF threshold applies its CDEF', function () {
 		// Given a threshold with a CDEF
-		thold_daemon_process_samples([bdd_batch_row(['data_type' => 1, 'cdef' => 3])]);
+		iterator_to_array(thold_daemon_process_samples([bdd_batch_row(['data_type' => 1, 'cdef' => 3])]));
 
 		// Then the CDEF items are read
 		$reads = array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), function ($call) {
@@ -146,11 +171,11 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 		CactiStubs::willReturn('db_execute_prepared', true);
 		CactiStubs::willReturn('db_execute_prepared', false);
 
-		$results = thold_daemon_process_samples([
+		$results = iterator_to_array(thold_daemon_process_samples([
 			$counter,
 			['rrd_reindexed' => json_encode(['traffic_in' => 1000]), 'rrd_time_reindexed' => 1600] + $counter,
 			['rrd_reindexed' => json_encode(['traffic_in' => 2200]), 'rrd_time_reindexed' => 1900] + $counter,
-		]);
+		]));
 
 		// The third rate spans 600 seconds from 400, not 300 seconds from the rejected 1000.
 		expect(array_column($results, 'stored'))->toBe([true, false, true])
@@ -161,13 +186,13 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 		$counter = bdd_batch_row(['data_source_type_id' => 2, 'oldvalue' => 100]);
 		$second  = ['id' => 2, 'thold_id' => 2, 'rrd_reindexed' => json_encode(['traffic_in' => 700])] + $counter;
 
-		$results = thold_daemon_process_samples([
+		$results = iterator_to_array(thold_daemon_process_samples([
 			$counter,
 			$second,
 			['rrd_reindexed' => json_encode(['traffic_in' => 'U']), 'rrd_time_reindexed' => 1600] + $counter,
 			['rrd_reindexed' => json_encode(['traffic_in' => 1600]), 'rrd_time_reindexed' => 1600] + $second,
 			['rrd_reindexed' => json_encode(['traffic_in' => 1600]), 'rrd_time_reindexed' => 1900] + $counter,
-		]);
+		]));
 
 		expect(array_column($results, 'value'))->toEqual([1, 2, '', 3, 2]);
 	});
@@ -176,7 +201,7 @@ describe('Feature: a daemon worker values a batch of queued samples', function (
 		// Given the database refuses the write
 		CactiStubs::willAlwaysReturn('db_execute_prepared', false);
 
-		$results = thold_daemon_process_samples([bdd_batch_row()]);
+		$results = iterator_to_array(thold_daemon_process_samples([bdd_batch_row()]));
 
 		// Then the result says so
 		expect($results[0]['stored'])->toBeFalse();

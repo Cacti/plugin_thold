@@ -150,7 +150,8 @@ while (true) {
 		// Fix issues with microtime skew
 		usleep(1);
 
-		$start_time = time();
+		// Exclude the current second so newly queued rows stay beyond the cutoff.
+		$start_time = time() - 1;
 		$after_id   = 0;
 		$batches    = 0;
 
@@ -163,11 +164,7 @@ while (true) {
 			$after_id = end($ids);
 			$batches++;
 
-			$tholds = thold_daemon_queue_samples($ids, $start_time);
-
-			thold_daemon_debug(sprintf('Found %u queued samples for %u Thresholds to check for current values.', cacti_sizeof($tholds), cacti_sizeof($ids)), $thread);
-
-			thold_daemon_debug('Getting current values and normalizing multi-item Data Sources for Thresholds', $thread);
+			thold_daemon_debug(sprintf('Processing queued samples for %u thresholds.', cacti_sizeof($ids)), $thread);
 
 			/**
 			 * One transaction per batch: each sample is an UPDATE, and as an
@@ -175,17 +172,29 @@ while (true) {
 			 * dies mid-batch the samples roll back and, as the queue rows are
 			 * deleted only after the commit, the next cycle reads them again.
 			 */
-			db_execute('START TRANSACTION');
-
-			foreach (thold_daemon_process_samples($tholds) as $sample) {
-				thold_daemon_debug(sprintf('Checked Name:%s, Graph:%s, Value:%s, Time:%s', $sample['thold']['thold_name'], $sample['thold']['local_graph_id'], $sample['value'], $sample['time']), $thread);
-
-				if (!$sample['stored']) {
-					thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $sample['thold']['thold_id']), $thread);
+			try {
+				if (!db_execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ') || !db_execute('START TRANSACTION')) {
+					throw new RuntimeException('Could not start the threshold sample transaction.');
 				}
-			}
 
-			db_execute('COMMIT');
+				foreach (thold_daemon_process_samples(thold_daemon_queue_sample_pages($ids, $start_time)) as $sample) {
+					thold_daemon_debug(sprintf('Checked Name:%s, Graph:%s, Value:%s, Time:%s', $sample['thold']['thold_name'], $sample['thold']['local_graph_id'], $sample['value'], $sample['time']), $thread);
+
+					if (!$sample['stored']) {
+						thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $sample['thold']['thold_id']), $thread);
+					}
+				}
+
+				if (!db_execute('COMMIT')) {
+					throw new RuntimeException('Could not commit the threshold sample transaction.');
+				}
+			} catch (RuntimeException $error) {
+				db_execute('ROLLBACK');
+				thold_cacti_log('WARNING: ' . $error->getMessage(), $thread);
+				sleep(5);
+
+				break;
+			}
 
 			$tholds = thold_daemon_queue_checks($thread, $ids);
 
