@@ -511,6 +511,8 @@ if (!function_exists('get_nfilter_request_var')) {
 
 if (!function_exists('get_filter_request_var')) {
 	function get_filter_request_var($name, $filter = FILTER_VALIDATE_INT, $options = []) {
+		CactiStubs::$requestFilters[$name] = $filter;
+
 		return get_request_var($name);
 	}
 }

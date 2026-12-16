@@ -428,7 +428,7 @@ describe('Feature: edits to a template reach the thresholds that follow it', fun
 		expect($updates)->toHaveCount(1)
 			->and($updates[0]['params'])->toBe([5, 3])
 			->and($updates[0]['sql'])->toContain("td.template_enabled = 'on'")
-			->and($updates[0]['sql'])->toContain('WHERE td.id = ?');
+			->and($updates[0]['sql'])->toContain('WHERE td.id = ?', 'td.show_units = tt.show_units', 'td.units_suffix = tt.units_suffix', 'td.decimals = tt.decimals');
 	});
 
 	test('the contacts of the threshold are replaced by the contacts of the template', function () {
@@ -1055,9 +1055,10 @@ describe('Feature: thresholds are created automatically for a device', function 
 	});
 
 	test('several devices are searched together and their ids are forced to integers', function () {
-		// Given a data source on one of two devices, and an id carrying SQL
+		// Given one matching data source on each device, and an id carrying SQL
 		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM data_template_rrd AS dtr', [
 			['id' => 11, 'local_graph_id' => 2, 'local_data_id' => 2, 'thold_template_id' => 3, 'snmp_query_id' => 0],
+			['id' => 12, 'local_graph_id' => 3, 'local_data_id' => 3, 'thold_template_id' => 3, 'snmp_query_id' => 4],
 		]);
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT * FROM thold_template', bdd_templates_template());
 		bdd_templates_graph_lookups();
@@ -1070,7 +1071,8 @@ describe('Feature: thresholds are created automatically for a device', function 
 
 		expect($search)->toContain('gl.host_id IN(1, 2)')
 			->and($search)->not->toContain('DROP')
-			->and($created)->toBe(1);
+			->and($created)->toBe(2)
+			->and(array_column(array_column(CactiStubs::callsTo('sql_save'), 'params'), 'local_data_id'))->toBe([2, 3]);
 	});
 
 	test('a new device gets thresholds when automatic creation is enabled', function ($setting, $device_id, $expected_creations) {

@@ -311,7 +311,7 @@ describe('Feature: a worker takes the queued samples of its own thread, in bound
 
 	test('queued samples of thresholds that no longer exist are cleared by id', function () {
 		// Given queued rows for two thresholds that were deleted
-		CactiStubs::willReturn('db_fetch_assoc', [['id' => '88'], ['id' => '91']]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => '88'], ['id' => '91']]);
 		CactiStubs::willReturn('db_affected_rows', 5);
 
 		// When the daemon purges the orphans

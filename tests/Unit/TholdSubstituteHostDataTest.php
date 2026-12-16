@@ -223,4 +223,14 @@ final class TholdSubstituteHostDataTest extends TestCase {
 		$this->assertStringContainsString('3,4', str_replace(' ', '', $sql));
 		$this->assertStringNotContainsString('OR 1=1', $sql);
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testMissingHostDoesNotPoisonTheNextLookup(): void {
+		CactiStubs::willReturn('db_fetch_row_prepared', false);
+		CactiStubs::willReturn('db_fetch_row_prepared', ['hostname' => 'router']);
+		$this->assertSame('', thold_substitute_host_data('|host_management_ip|', '|', '|', 5));
+		$this->assertSame('router', thold_substitute_host_data('|host_management_ip|', '|', '|', 5));
+	}
 }

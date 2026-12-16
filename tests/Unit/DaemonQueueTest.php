@@ -206,12 +206,12 @@ final class DaemonQueueTest extends TestCase {
 	 * @return void
 	 */
 	public function testPurgeReadsOrphansThenDeletesThemById(): void {
-		CactiStubs::willReturn('db_fetch_assoc', [['id' => '99'], ['id' => '104']]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => '99'], ['id' => '104']]);
 		CactiStubs::willReturn('db_affected_rows', 4);
 
 		$this->assertSame(4, thold_daemon_queue_purge_orphans(50));
 
-		$this->assertStringContainsString('LEFT JOIN thold_data AS td ON td.id = tdd.id WHERE td.id IS NULL LIMIT 50', $this->flat($this->lastCall('db_fetch_assoc')['sql']));
+		$this->assertStringContainsString('LEFT JOIN thold_data AS td ON td.id = tdd.id WHERE td.id IS NULL LIMIT 50', $this->flat($this->lastCall('db_fetch_assoc_prepared')['sql']));
 		$this->assertSame([], CactiStubs::callsTo('db_execute'));
 
 		$delete = $this->lastCall('db_execute_prepared');
@@ -224,10 +224,10 @@ final class DaemonQueueTest extends TestCase {
 	 * @return void
 	 */
 	public function testPurgeWithoutOrphansWritesNothing(): void {
-		CactiStubs::willReturn('db_fetch_assoc', false);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
 		$this->assertSame(0, thold_daemon_queue_purge_orphans(0));
-		$this->assertStringContainsString('LIMIT 1', $this->lastCall('db_fetch_assoc')['sql']);
+		$this->assertStringContainsString('LIMIT 1', $this->lastCall('db_fetch_assoc_prepared')['sql']);
 		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
 	}
 
@@ -420,5 +420,49 @@ final class DaemonQueueTest extends TestCase {
 		$this->assertTrue(thold_daemon_worker_running(getmypid(), $only('posix_kill')));
 		$this->assertFalse(thold_daemon_worker_running(2147483646, $only('posix_kill')));
 		$this->assertTrue(thold_daemon_worker_running(2147483646, $only('none')));
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testRegistrationRejectsCentralRemotesAndLeavesBusySlotsAlone(): void {
+		$this->assertFalse(thold_daemon_register('parent', 0));
+		$this->assertFalse(thold_daemon_register('child', 1));
+		$this->assertSame([], CactiStubs::callsTo('register_process_start'));
+
+		CactiStubs::$configOptions['remote_storage_method'] = 1;
+		CactiStubs::willReturn('register_process_start', false);
+		$this->assertFalse(thold_daemon_register('parent', 0));
+		$this->assertSame(['thold', 'parent_3', 0, 99999999], $this->lastCall('register_process_start')['params']);
+		$this->assertSame([], CactiStubs::callsTo('unregister_process'));
+
+		$this->assertTrue(thold_daemon_register('child', 1));
+		$this->assertSame(['thold', 'child_3', 1, 99999999], $this->lastCall('register_process_start')['params']);
+
+		$GLOBALS['config']['poller_id'] = 1;
+		$this->assertTrue(thold_daemon_register('child', 1));
+		$this->assertSame(['thold', 'child', 1, 99999999], $this->lastCall('register_process_start')['params']);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testRemoteStartupAndOrphanRemovalStayOnOneCollector(): void {
+		CactiStubs::$configOptions['remote_storage_method'] = 1;
+		thold_daemon_reset_queue();
+		$this->assertSame([], CactiStubs::callsTo('db_execute'));
+		$this->assertStringContainsString('WHERE poller_id = ?', $this->lastCall('db_execute_prepared')['sql']);
+		$this->assertSame([3], $this->lastCall('db_execute_prepared')['params']);
+
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 5]]);
+		thold_daemon_queue_purge_orphans();
+		$this->assertSame([3], $this->lastCall('db_fetch_assoc_prepared')['params']);
+		$this->assertSame([5, 3], $this->lastCall('db_execute_prepared')['params']);
+		$this->assertStringContainsString('AND poller_id = ?', $this->lastCall('db_execute_prepared')['sql']);
+
+		CactiStubs::$configOptions['remote_storage_method'] = 0;
+		$GLOBALS['config']['poller_id'] = 1;
+		thold_daemon_reset_queue();
+		$this->assertSame('TRUNCATE TABLE plugin_thold_daemon_data', $this->lastCall('db_execute')['sql']);
 	}
 }
