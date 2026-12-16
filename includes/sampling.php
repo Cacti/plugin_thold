@@ -246,22 +246,23 @@ function thold_daemon_persist_sample(array $thold_data, array $item, mixed $curr
  * read the later poll's state. All queued rows initially share the same
  * database snapshot for a threshold, so carry its successful writes forward.
  *
- * @param array<int, array<string, mixed>> $tholds The batch from thold_daemon_queue_samples().
+ * @param iterable<array<string, mixed>> $tholds The queued samples for this batch.
  *
- * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
+ * @return Generator<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
  */
-function thold_daemon_process_samples(array $tholds): array {
+function thold_daemon_process_samples(iterable $tholds): Generator {
 	$rrd_reindexed      = [];
 	$rrd_time_reindexed = [];
 	$pending            = [];
-	$results            = [];
 	$stored             = [];
 
 	foreach ($tholds as $thold_data) {
 		$id = $thold_data['thold_id'];
 
 		if (isset($pending[$id])) {
-			$results = array_merge($results, thold_daemon_store_samples($pending, $stored));
+			foreach (thold_daemon_store_samples($pending, $stored) as $result) {
+				yield $result;
+			}
 			$pending = [];
 		}
 
@@ -316,7 +317,9 @@ function thold_daemon_process_samples(array $tholds): array {
 		];
 	}
 
-	return array_merge($results, thold_daemon_store_samples($pending, $stored));
+	foreach (thold_daemon_store_samples($pending, $stored) as $result) {
+		yield $result;
+	}
 }
 
 /**
@@ -325,13 +328,11 @@ function thold_daemon_process_samples(array $tholds): array {
  * @param array<int|string, array{thold: array<string, mixed>, item: array<string, mixed>, value: float|int|string, time: float|int|string|null}> $pending
  * @param array<int, array<string, mixed>> $stored Last successfully persisted sample state by threshold id.
  *
- * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
+ * @return Generator<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
  */
-function thold_daemon_store_samples(array $pending, array &$stored = []): array {
-	$results = [];
-
+function thold_daemon_store_samples(array $pending, array &$stored = []): Generator {
 	foreach ($pending as $sample) {
-		$results[] = [
+		yield [
 			'thold'  => $sample['thold'],
 			'value'  => $sample['value'],
 			'time'   => $sample['time'],
@@ -339,7 +340,6 @@ function thold_daemon_store_samples(array $pending, array &$stored = []): array 
 		];
 	}
 
-	return $results;
 }
 
 /**
@@ -416,10 +416,12 @@ function thold_daemon_queue_batch_ids(int|string $thread, int $cutoff, int $afte
  *
  * @param array<int,int> $ids    Threshold ids from thold_daemon_queue_batch_ids().
  * @param int            $cutoff Only rows queued at or before this Unix time.
+ * @param int            $limit  Maximum sample rows per page.
+ * @param int            $offset Number of sample rows already read.
  *
- * @return array<int,array<string,mixed>>
+ * @return array<int,array<string,mixed>>|false False if the query failed.
  */
-function thold_daemon_queue_samples(array $ids, int $cutoff): array {
+function thold_daemon_queue_samples(array $ids, int $cutoff, int $limit = 1000, int $offset = 0): array|false {
 	if (!cacti_sizeof($ids)) {
 		return [];
 	}
@@ -443,10 +445,43 @@ function thold_daemon_queue_samples(array $ids, int $cutoff): array {
 		WHERE tdd.id IN (' . thold_daemon_queue_placeholders($ids) . ')
 		AND tdd.time <= FROM_UNIXTIME(?)
 		AND dtr.data_source_name != \'\'' . $poller_sql . '
-		ORDER BY tdd.time, tdd.id',
+		ORDER BY tdd.time, tdd.id, tdd.rrd_time_reindexed, tdd.poller_id, BINARY tdd.rrd_reindexed
+		LIMIT ' . max(1, $limit) . ' OFFSET ' . max(0, $offset),
 		array_merge($ids, [(int) $cutoff], $poller_params));
 
-	return is_array($rows) ? $rows : [];
+	return is_array($rows) ? $rows : false;
+}
+
+/**
+ * Read sample pages inside a single repeatable-read transaction. Identical
+ * queue rows are interchangeable, including across a page boundary.
+ *
+ * @param array<int,int> $ids Thresholds in the current batch.
+ * @param int $cutoff Last eligible queue timestamp.
+ * @param int $limit Maximum rows per result.
+ *
+ * @return Generator<int,array<string,mixed>>
+ */
+function thold_daemon_queue_sample_pages(array $ids, int $cutoff, int $limit = 1000): Generator {
+	$limit = max(1, $limit);
+
+	for ($offset = 0; ; $offset += $limit) {
+		$rows = thold_daemon_queue_samples($ids, $cutoff, $limit, $offset);
+
+		if ($rows === false) {
+			throw new RuntimeException('Could not read queued threshold samples.');
+		}
+
+		foreach ($rows as $row) {
+			yield $row;
+		}
+
+		if (cacti_count($rows) < $limit) {
+			break;
+		}
+
+		unset($rows);
+	}
 }
 
 /**
