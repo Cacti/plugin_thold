@@ -579,6 +579,43 @@ describe('Feature: the log records what happened to a threshold', function () {
 		expect(CactiStubs::callsTo('sql_save')[0]['params']['current'])->toBe('');
 	});
 
+	test('a failed event insert leaves both change times alone', function ($result) use ($entry) {
+		CactiStubs::willReturn('sql_save', $result);
+		CactiStubs::$configOptions['time_last_change_thold_log'] = 123;
+		CactiStubs::$configOptions['time_last_change_thold']     = 124;
+
+		thold_log($entry());
+
+		expect(CactiStubs::$configOptions['time_last_change_thold_log'])->toBe(123)
+			->and(CactiStubs::$configOptions['time_last_change_thold'])->toBe(124);
+	})->with([false, '0']);
+
+	test('a missing threshold does not discard the event or require a template lookup', function () use ($entry) {
+		CactiStubs::willReturn('db_fetch_row_prepared', false);
+		$lines = bdd_logs_cacti_lines(function () use ($entry) {
+			thold_log($entry(['status' => ST_RESTORAL]));
+		}, ['thold_log_cacti' => 'on']);
+
+		expect($lines)->toBe(['Threshold ID: 5'])
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([])
+			->and(CactiStubs::callsTo('sql_save')[0]['params']['threshold_id'])->toBe(5);
+	});
+
+	test('a missing threshold or template still leaves a change log entry', function ($change, $expected) {
+		CactiStubs::willReturn('db_fetch_row_prepared', false);
+		$lines = bdd_logs_cacti_lines(function () use ($change) {
+			plugin_thold_log_changes(5, $change, ['id' => 5]);
+		});
+
+		expect($lines)->toBe([$expected])
+			->and(plugin_thold_log_notify_emails(false, []))->toBe(['', '']);
+	})->with([
+		['modified', 'Threshold Modified by User[poller] TH[5]'],
+		['modified_template', 'Template Modified by User[poller] TT[5]'],
+		['deleted_template', 'Template Deleted by User[poller] TH[5]'],
+		['disabled_threshold', 'Threshold Disabled by User[poller] TH[5]'],
+	]);
+
 	test('the views are told the log changed', function () use ($entry) {
 		// Given an entry
 		// When it is logged

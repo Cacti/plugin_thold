@@ -852,4 +852,18 @@ final class TholdGetCurrentvalTest extends TestCase {
 		$this->assertStringContainsString('local_data_id = 0', CactiStubs::$calls[0]['sql']);
 		$this->assertArrayHasKey('time_last_change_thold', CactiStubs::$configOptions);
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testGaugeWithoutATimestampRetainsItsReading(): void {
+		$thold    = $this->threshold(['data_source_type_id' => self::GAUGE]);
+		$readings = [4 => ['traffic_in' => 42]];
+		$times    = [];
+		$item     = null;
+		$time     = 1;
+
+		$this->assertSame(42, thold_get_currentval($thold, $readings, $times, $item, $time));
+		$this->assertNull($time);
+	}
 }

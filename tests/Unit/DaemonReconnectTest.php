@@ -81,6 +81,6 @@ final class DaemonReconnectTest extends TestCase {
 		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
 
 		$this->assertSame(1, preg_match('/while \(cacti_sizeof\(\$ids = thold_daemon_queue_batch_ids\(.*?\n\t\t\}\n/s', $source, $batch_loop));
-		$this->assertStringContainsString("heartbeat_process('thold', 'child', \$thread);", $batch_loop[0]);
+		$this->assertStringContainsString("heartbeat_process('thold', thold_daemon_task_name('child'), \$thread);", $batch_loop[0]);
 	}
 }

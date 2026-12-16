@@ -34,6 +34,9 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 		return [
 			'plain'                    => ['/var/lib/cacti/rra/host_1.rrd', true],
 			'space in directory only'  => ['/var/lib/cacti/my rra/host_1.rrd', true],
+			'quote in directory'       => ['/var/lib/cacti/a"b/host.rrd', false],
+			'newline in directory'     => ["/var/lib/cacti/test\nrra/host.rrd", false],
+			'windows directory space'  => ['C:\\cacti data\\host.rrd', true],
 			'space in file'            => ['/var/lib/cacti/rra/host 1.rrd', false],
 			'tab in file'              => ["/var/lib/cacti/rra/host\t1.rrd", false],
 			'newline in file'          => ["/var/lib/cacti/rra/host\n1.rrd", false],
@@ -72,6 +75,28 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 
 		$this->assertSame('', thold_rrd_last(4));
 		$this->assertSame([], CactiStubs::callsTo('rrdtool_execute'));
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testDirectorySpacesStayInsideOneRrdtoolArgument(): void {
+		$path = '/var/lib/cacti/my rra/router.rrd';
+		CactiStubs::$configOptions['storage_location'] = '1';
+		CactiStubs::willReturn('get_data_source_path', $path);
+		CactiStubs::willReturn('db_fetch_cell_prepared', $path);
+		CactiStubs::willReturn('rrdtool_execute', "1700000300\n");
+		CactiStubs::willReturn('rrdtool_execute', true);
+		CactiStubs::willReturn('rrdtool_execute', '');
+
+		$this->assertSame('1700000300', thold_rrd_last(4));
+		thold_get_rrd_statistics(4, 1700000300, 1700000000, '');
+
+		$this->assertSame([
+			'last "' . $path . '"',
+			'file_exists "' . $path . '"',
+			'info "' . $path . '"',
+		], array_column(CactiStubs::callsTo('rrdtool_execute'), 'sql'));
 	}
 
 	/**
@@ -147,15 +172,14 @@ final class OutputEscapingAndRrdPathTest extends TestCase {
 	}
 
 	/**
-	 * The duplicate address is typed by the user and shown in an HTML message.
-	 *
 	 * @return void
 	 */
-	public function testNotifyListDuplicateEmailMessageEscapesTheAddress(): void {
-		$source = (string) file_get_contents(__DIR__ . '/../../notify_lists.php');
+	public function testNotificationQueueEscapesSuspensionAndUnknownTopicLabels(): void {
+		$source = (string) file_get_contents(__DIR__ . '/../../notify_queue.php');
 
-		$this->assertSame(2, substr_count($source, "The Email below is invalid!<br><br>%s', html_escape(trim(\$email)), 'thold')"));
-		$this->assertStringNotContainsString("The Email below is invalid!<br><br>%s', \$email, 'thold')", $source);
+		$this->assertStringContainsString("html_start_box(__esc('Event Notifications [", $source);
+		$this->assertStringContainsString("form_selectable_ecell(\$thold_notification_topics[\$n['topic']] ?? \$n['topic'],", $source);
+		$this->assertStringContainsString("if (!isset(\$actions[get_request_var('drp_action')]))", $source);
 	}
 
 	/**

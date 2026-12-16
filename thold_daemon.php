@@ -46,12 +46,6 @@ include_once($config['base_path'] . '/lib/poller.php');
 include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 include_once($config['base_path'] . '/plugins/thold/includes/polling.php');
 
-// install signal handlers for Linux/UNIX only
-if (function_exists('pcntl_signal')) {
-	pcntl_signal(SIGTERM, 'sig_handler');
-	pcntl_signal(SIGINT, 'sig_handler');
-}
-
 global $config;
 global $database_default, $database_hostname, $database_password, $database_port, $database_retries, $database_ssl, $database_ssl_ca, $database_ssl_cert, $database_ssl_key, $database_type, $database_username;
 
@@ -108,28 +102,6 @@ if ($config['cacti_server_os'] == 'unix') {
 	$STDERR = fopen('null', 'wb');
 }
 
-$timeout = 99999999;
-
-// enable thold daemon in the GUI
-thold_daemon_parent_debug('Enabling Thold Daemon in Database.');
-
-set_config_option('thold_daemon_enable', 'on');
-
-// check if poller daemon is already running
-if (!register_process_start('thold', 'parent', 0, $timeout)) {
-	if ($config['cacti_server_os'] == 'unix') {
-		exec('pgrep -a php | grep thold_daemon.php', $output);
-
-		if (cacti_sizeof($output) > 0) {
-			print 'The Thold Daemon is still running' . PHP_EOL;
-			exit(1);
-		} else {
-			unregister_process('thold', 'parent', 0);
-			register_process_start('thold', 'parent', 0, $timeout);
-		}
-	}
-}
-
 // do not run the thold daemon on the remote server in central storage mode
 if (read_config_option('remote_storage_method') != 1 && $config['poller_id'] > 1) {
 	print 'In Central Storage Mode, the thold_daemon only runs on the main data collector.' . PHP_EOL;
@@ -140,6 +112,14 @@ print 'Starting Thold Daemon ... ';
 
 if (!$foreground) {
 	if (function_exists('pcntl_fork')) {
+		// Report startup only after the child owns its process slot.
+		$startup = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0);
+
+		if ($startup === false) {
+			print '[FAILED]' . PHP_EOL;
+			exit(1);
+		}
+
 		// Close the database connection
 		db_close();
 
@@ -150,10 +130,12 @@ if (!$foreground) {
 			// oha ... something went wrong :(
 			print '[FAILED]' . PHP_EOL;
 
-			return false;
+			exit(1);
 		}
 
 		if ($pid == 0) {
+			fclose($startup[0]);
+
 			/**
 			 * We are the child: reconnect on a connection of our own (#711).
 			 *
@@ -168,12 +150,12 @@ if (!$foreground) {
 
 			db_connect_real($database_hostname, $database_username, $database_password, $database_default, $database_type, $database_port, $database_retries, $database_ssl, $database_ssl_key, $database_ssl_cert, $database_ssl_ca);
 		} else {
-			cacti_log('NOTE: Thold Daemon Started on ' . gethostname(), false, 'THOLD');
+			fclose($startup[1]);
+			$started = fread($startup[0], 1) === '1';
+			fclose($startup[0]);
 
-			// We are the parent, output and exit
-			print '[OK]' . PHP_EOL;
-
-			exit;
+			print ($started ? '[OK]' : '[FAILED]') . PHP_EOL;
+			exit($started ? 0 : 1);
 		}
 	} else {
 		// Windows.... awesome! But no worries
@@ -183,11 +165,36 @@ if (!$foreground) {
 	print '[NOTE] The Thold Daemon is running in foreground mode.' . PHP_EOL;
 }
 
+// Register after the fork so the recorded PID belongs to the daemon.
+$registered = thold_daemon_register('parent', 0);
+
+if (isset($startup)) {
+	fwrite($startup[1], $registered ? '1' : '0');
+	fclose($startup[1]);
+}
+
+if (!$registered) {
+	print 'Failed to register the Thold Daemon.' . PHP_EOL;
+	exit(1);
+}
+
+// install signal handlers for Linux/UNIX only
+if (function_exists('pcntl_signal')) {
+	pcntl_signal(SIGTERM, 'sig_handler');
+	pcntl_signal(SIGINT, 'sig_handler');
+}
+
+set_config_option('thold_daemon_enable', 'on');
+cacti_log('NOTE: Thold Daemon Started on ' . gethostname(), false, 'THOLD');
+
 sleep(2);
 
 $processes = read_config_option('thold_max_concurrent_processes');
 
-thold_truncate_daemon_data();
+thold_daemon_reset_queue();
+
+[$poller_sql, $poller_params] = thold_daemon_queue_poller_filter();
+$queue_sql = 'SELECT COUNT(*) FROM plugin_thold_daemon_data AS tdd WHERE 1 = 1' . $poller_sql;
 
 thold_daemon_parent_debug(sprintf('Assigned %u Thresholds to Threads', thold_prime_distribution($processes)));
 
@@ -223,10 +230,10 @@ while (true) {
 
 			thold_daemon_parent_debug('Detected Cacti Poller Start at ' . date('Y-m-d H:i:s'));
 
-			$start_items  = db_fetch_cell('SELECT COUNT(*) FROM plugin_thold_daemon_data');
+			$start_items  = db_fetch_cell_prepared($queue_sql, $poller_params);
 			$prev_running = true;
 		} elseif (!$running && $prev_running) {
-			$end_items    = db_fetch_cell('SELECT COUNT(*) FROM plugin_thold_daemon_data');
+			$end_items    = db_fetch_cell_prepared($queue_sql, $poller_params);
 			$prev_running = false;
 
 			$tholds = db_fetch_cell('SELECT COUNT(*) FROM thold_data WHERE thold_enabled = "on"');
@@ -267,25 +274,13 @@ while (true) {
 
 			thold_daemon_parent_debug('Thold Thread Watchdog End.  Processed heartbeat.');
 
-			heartbeat_process('thold', 'parent', 0);
+			heartbeat_process('thold', thold_daemon_task_name('parent'), 0);
 		}
 	} else {
 		thold_daemon_parent_debug('WARNING: No database connection.  Sleeping for 60 seconds.');
 
 		sleep(60);
 	}
-}
-
-/**
- * Truncates the plugin_thold_daemon_data table, clearing all queued
- * per-thread threshold work items.
- *
- * @return void
- */
-function thold_truncate_daemon_data(): void {
-	thold_daemon_parent_debug('Truncating historical Threshold Daemon Data');
-
-	db_execute('TRUNCATE TABLE plugin_thold_daemon_data');
 }
 
 /**
@@ -315,7 +310,8 @@ function sig_handler(int $signo): void {
 		case SIGTERM:
 		case SIGINT:
 			// kill any child processes
-			$processes = db_fetch_assoc('SELECT * FROM processes WHERE tasktype = "thold" AND taskname = "child"');
+			$processes = db_fetch_assoc_prepared('SELECT * FROM processes WHERE tasktype = "thold" AND taskname = ?',
+				[thold_daemon_task_name('child')]);
 
 			if (cacti_sizeof($processes)) {
 				foreach ($processes as $p) {
@@ -326,7 +322,7 @@ function sig_handler(int $signo): void {
 
 			thold_cacti_log('WARNING: Thold Daemon Parent Process with PID[' . getmypid() . '] terminated by user', '0');
 
-			unregister_process('thold', 'parent', 0);
+			unregister_process('thold', thold_daemon_task_name('parent'), 0, getmypid());
 
 			exit;
 		default:
@@ -386,11 +382,12 @@ function thold_launch_worker(int|string $thread): void {
 function thold_heartbeat_processes(int|string|false|null $processes, int|string|false|null $new_processes): void {
 	global $config;
 
-	$procs = db_fetch_assoc('SELECT *
+	$procs = db_fetch_assoc_prepared('SELECT *
 		FROM processes
 		WHERE tasktype = "thold"
-		AND taskname = "child"
-		ORDER BY taskid ASC');
+		AND taskname = ?
+		ORDER BY taskid ASC',
+		[thold_daemon_task_name('child')]);
 
 	$plan = thold_daemon_worker_plan(is_array($procs) ? $procs : [], $new_processes, time(), 'thold_daemon_worker_running');
 
@@ -399,7 +396,7 @@ function thold_heartbeat_processes(int|string|false|null $processes, int|string|
 
 		cacti_log(sprintf('WARNING: Thold Daemon Child[%s] Died!', $p['pid']), false, 'THOLD');
 
-		unregister_process('thold', 'child', (int) $p['taskid'], (int) $p['pid']);
+		unregister_process('thold', thold_daemon_task_name('child'), (int) $p['taskid'], (int) $p['pid']);
 	}
 
 	foreach ($plan['hung'] as $p) {

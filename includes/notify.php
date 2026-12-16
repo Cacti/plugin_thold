@@ -722,6 +722,12 @@ function thold_command_execution(array &$thold_data, array &$h, bool $breach_up,
  * @return void
  */
 function thold_process_command_output(array &$output, int $return, string $topic = 'thold_cmd', array|string &$data = [], string $command = ''): void {
+	if (!is_array($data) || !isset($data['id']) || !is_scalar($data['id'])) {
+		cacti_log('WARNING: Missing object ID in command result for ' . $topic, false, 'THOLD');
+
+		return;
+	}
+
 	if ($topic == 'thold_cmd') {
 		if (cacti_sizeof($output)) {
 			if ($return > 0) {
@@ -1589,16 +1595,25 @@ function get_thold_notification_emails(int|string|null $id = '', string $recipie
 
 /**
  * thold_notification_list_enabled - checks whether a notification list is enabled, caching every
- * list's enabled state for the rest of the request.
+ * list's enabled state for the current request or daemon batch.
  *
- * @param int|string $list_id The notification list id to check.
+ * @param int|string $list_id The notification list id to check, or zero to skip the lookup.
+ * @param bool $refresh Discard the previous batch's list flags before the next lookup.
  *
  * @return bool True when the list is enabled, or when the list id isn't found (fails open).
  */
-function thold_notification_list_enabled(int|string $list_id): bool {
+function thold_notification_list_enabled(int|string $list_id, bool $refresh = false): bool {
 	static $lists = null;
 
-	if ($lists == null) {
+	if ($refresh) {
+		$lists = null;
+	}
+
+	if (!$list_id) {
+		return true;
+	}
+
+	if ($lists === null) {
 		$lists = array_rekey(
 			db_fetch_assoc('SELECT id, enabled
 				FROM plugin_notification_lists'),

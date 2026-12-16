@@ -41,12 +41,6 @@ require($config['base_path'] . '/plugins/thold/includes/arrays.php');
 require_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 require_once($config['library_path'] . '/snmp.php');
 
-// install signal handlers for Linux/UNIX only
-if (function_exists('pcntl_signal')) {
-	pcntl_signal(SIGTERM, 'sig_handler');
-	pcntl_signal(SIGINT, 'sig_handler');
-}
-
 // help with microtime(true)
 // ini_set('precision', 16);
 
@@ -75,9 +69,9 @@ if (cacti_sizeof($parms)) {
 
 				break;
 			case '--thread':
-				$thread = $value;
+				$thread = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
-				if (!is_numeric($thread) || $thread <= 0) {
+				if ($thread === false) {
 					print 'FATAL: The Thread ID must be numeric and greater than 0.' . PHP_EOL;
 					display_help();
 					exit(1);
@@ -110,32 +104,14 @@ if ($thread === false) {
 	exit(1);
 }
 
-$timeout = 99999999;
+if (!thold_daemon_register('child', $thread)) {
+	exit(1);
+}
 
-if (!register_process_start('thold', 'child', $thread, $timeout)) {
-	$pid = db_fetch_cell_prepared('SELECT pid
-		FROM processes
-		WHERE tasktype = "thold"
-		AND taskname = "child"
-		AND taskid = ?',
-		[$thread]);
-
-	$running = false;
-
-	if ($config['cacti_server_os'] == 'unix') {
-		if (function_exists('posix_getpgid')) {
-			$running = posix_getpgid($pid);
-		} elseif (function_exists('posix_kill')) {
-			$running = posix_kill($pid, 0);
-		}
-
-		if ($running) {
-			exit(1);
-		} else {
-			unregister_process('thold', 'child', $thread);
-			register_process_start('thold', 'child', $thread, $timeout);
-		}
-	}
+// install signal handlers for Linux/UNIX only
+if (function_exists('pcntl_signal')) {
+	pcntl_signal(SIGTERM, 'sig_handler');
+	pcntl_signal(SIGINT, 'sig_handler');
 }
 
 db_close($cnn_id);
@@ -161,6 +137,8 @@ while (true) {
 		 * threshold once, and deletes the rows it read.
 		 */
 		while (cacti_sizeof($ids = thold_daemon_queue_batch_ids($thread, $start_time, $after_id))) {
+			thold_notification_list_enabled(0, true);
+
 			$after_id = end($ids);
 			$batches++;
 
@@ -220,7 +198,7 @@ while (true) {
 
 			// The parent treats a worker without a recent heartbeat as hung, so a
 			// worker draining a long backlog reports in after every batch.
-			heartbeat_process('thold', 'child', $thread);
+			heartbeat_process('thold', thold_daemon_task_name('child'), $thread);
 
 			unset($tholds);
 		}
@@ -232,7 +210,7 @@ while (true) {
 
 			$cnn_id = thold_db_reconnect($cnn_id);
 
-			heartbeat_process('thold', 'child', $thread);
+			heartbeat_process('thold', thold_daemon_task_name('child'), $thread);
 		}
 	} else {
 		thold_daemon_debug('WARNING: Thold Database Connection Down.  Sleeping 60 Seconds', $thread);
@@ -254,7 +232,7 @@ function sig_handler(int $signo): void {
 		case SIGTERM:
 		case SIGINT:
 			thold_cacti_log('WARNING: Thold Daemon Child Process with PID[' . getmypid() . '] terminated by user', $thread);
-			unregister_process('thold', 'child', $thread);
+			unregister_process('thold', thold_daemon_task_name('child'), $thread, getmypid());
 
 			exit;
 		default:

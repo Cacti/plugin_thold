@@ -231,6 +231,14 @@ $out['warn_bcc']   = get_thold_emails($thold, 'warning', 'bcc');
 $lists[1]['enabled'] = 'on';
 $out['after_change'] = thold_notification_list_enabled(9102);
 
+// The same daemon process starts a new batch after the operator disables a different list.
+$lists[0]['enabled'] = '';
+thold_notification_list_enabled(0, true);
+$out['before_lookup'] = count(CactiStubs::callsTo('db_fetch_assoc'));
+$out['unmuted']       = get_thold_notification_emails(9102);
+$out['muted']         = get_thold_notification_emails(9101);
+$out['after_lookup']  = count(CactiStubs::callsTo('db_fetch_assoc'));
+
 echo '@@JSON@@' . json_encode($out);
 PHP);
 
@@ -337,7 +345,7 @@ describe('Feature: a notification list supplies its addresses', function () {
 
 		// When asked whether it is enabled and for its addresses
 		// Then it is enabled, so a stale reference still notifies
-		expect(thold_notification_list_enabled(8888))->toBeTrue()
+		expect(thold_notification_list_enabled(8888, true))->toBeTrue()
 			->and(get_thold_notification_emails(8888, 'to'))->toBe('ghost@example.org');
 	});
 });
@@ -394,6 +402,15 @@ describe('Feature: a disabled notification list is silent', function () {
 		// Then the extra address still gets the warning and the bcc has nobody
 		expect(bdd_recipients_split($states['warn_to']))->toBe(['wextra@example.org'])
 			->and($states['warn_bcc'])->toBe('');
+	});
+
+	test('the next daemon batch reloads all list flags once, on first use', function () {
+		$states = bdd_recipients_list_states();
+
+		expect($states['before_lookup'])->toBe(1)
+			->and($states['unmuted'])->toBe('muted@example.org')
+			->and($states['muted'])->toBe('')
+			->and($states['after_lookup'])->toBe(2);
 	});
 
 	test('enabling a list mid-request does not change what the request already learned', function () {
