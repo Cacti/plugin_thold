@@ -190,6 +190,23 @@ final class PollerSchedulingTest extends TestCase {
 		}
 	}
 
+	public function testLargeRunReadsAndClearsThresholdsInPages(): void {
+		CactiStubs::$configOptions['thold_disable_all'] = 'on';
+		$ids   = array_map(static fn ($id) => ['id' => $id], range(1, 400));
+		$first = array_map(fn ($id) => $this->threshold($id), range(1, 400));
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $ids);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $first);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 401]]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [$this->threshold(401)]);
+
+		$this->assertSame(401, thold_check_all_thresholds());
+
+		$reads  = array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400'));
+		$clears = array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0'));
+		$this->assertSame([[0], [400]], array_column($reads, 'params'));
+		$this->assertSame([range(1, 400), [401]], array_column($clears, 'params'));
+	}
+
 	public function testAFilteredPageDoesNotPreventCheckingTheNextPage(): void {
 		CactiStubs::$configOptions['thold_disable_all'] = 'on';
 		$first = array_map(static fn ($id) => ['id' => $id], range(1, 400));
