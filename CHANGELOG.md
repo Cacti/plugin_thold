@@ -2,11 +2,15 @@
 
 --- develop ---
 * perf: Skip restoral preparation for Hi/Low thresholds that remain normal
+* perf: Limit the host token cache to 1,024 devices in long-running threshold workers
+* perf: Read queued daemon samples in pages of 1,000 rows and carry counter values across pages
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
+* issue: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
+* issue: Create graphs for every selected graph type and index in the threshold wizard
 * issue: Use the cacti_sizeof() and cacti_count() wrappers instead of the raw sizeof() and count() builtins
 
 --- 2.0.1 ---
