@@ -265,138 +265,151 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 		return $rrd_update_array;
 	}
 
-	$tholds = db_fetch_assoc("SELECT td.id, td.name_cache AS thold_name,
-		td.local_graph_id, td.percent_ds, td.expression, td.upper_ds, td.data_type,
-		td.cdef, td.local_data_id, td.data_template_rrd_id, td.lastread,
-		UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
-		td.data_source_name AS name, dtr.data_source_type_id,
-		dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
-		FROM thold_data AS td
-		LEFT JOIN data_template_rrd AS dtr
-		ON dtr.id = td.data_template_rrd_id
-		LEFT JOIN data_template_data AS dtd
-		ON dtd.local_data_id = td.local_data_id
-		WHERE dtr.data_source_name != ''
-		AND td.local_data_id IN($local_data_ids)");
+	$after_id = 0;
+	$batch_size = 400;
+	$has_updates = false;
 
-	if (cacti_sizeof($tholds)) {
-		$sql        = [];
-		$status_sql = [];
+	do {
+		$tholds = db_fetch_assoc_prepared("SELECT td.id, td.name_cache AS thold_name,
+			td.local_graph_id, td.percent_ds, td.expression, td.upper_ds, td.data_type,
+			td.cdef, td.local_data_id, td.data_template_rrd_id, td.lastread,
+			UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
+			td.data_source_name AS name, dtr.data_source_type_id,
+			dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
+			FROM thold_data AS td
+			LEFT JOIN data_template_rrd AS dtr
+			ON dtr.id = td.data_template_rrd_id
+			LEFT JOIN data_template_data AS dtd
+			ON dtd.local_data_id = td.local_data_id
+			WHERE dtr.data_source_name != ''
+			AND td.local_data_id IN($local_data_ids)
+			AND td.id > ?
+			ORDER BY td.id
+			LIMIT $batch_size", [$after_id]);
+		$batch_count = cacti_sizeof($tholds);
 
-		foreach ($tholds as $thold_data) {
-			thold_debug("Checking Threshold: Name: '" . $thold_data['thold_name'] . "', Graph: '" . $thold_data['local_graph_id'] . "'");
+		if (cacti_sizeof($tholds)) {
+			$sql        = [];
+			$status_sql = [];
 
-			$item        = [];
-			$currenttime = 0;
-			$postvalue   = thold_get_currentval($thold_data, $rrd_reindexed, $rrd_time_reindexed, $item, $currenttime);
-			$currentval  = $postvalue;
+			foreach ($tholds as $thold_data) {
+				$after_id = (int) $thold_data['id'];
+				thold_debug("Checking Threshold: Name: '" . $thold_data['thold_name'] . "', Graph: '" . $thold_data['local_graph_id'] . "'");
 
-			switch ($thold_data['data_type']) {
-				case 0:
-					break;
-				case 1:
-					if ($thold_data['cdef'] != 0) {
-						$currentval = thold_build_cdef($thold_data['cdef'], $postvalue, $thold_data['local_data_id'], $thold_data['data_template_rrd_id']);
-					}
+				$item        = [];
+				$currenttime = 0;
+				$postvalue   = thold_get_currentval($thold_data, $rrd_reindexed, $rrd_time_reindexed, $item, $currenttime);
+				$currentval  = $postvalue;
 
-					break;
-				case 2:
-					if ($thold_data['percent_ds'] != '') {
-						$currentval = thold_calculate_percent($thold_data, $postvalue, $rrd_reindexed);
-					}
+				switch ($thold_data['data_type']) {
+					case 0:
+						break;
+					case 1:
+						if ($thold_data['cdef'] != 0) {
+							$currentval = thold_build_cdef($thold_data['cdef'], $postvalue, $thold_data['local_data_id'], $thold_data['data_template_rrd_id']);
+						}
 
-					break;
-				case 3:
-					if ($thold_data['expression'] != '') {
-						$currentval = thold_calculate_expression($thold_data, $postvalue, $rrd_reindexed, $rrd_time_reindexed);
-					}
+						break;
+					case 2:
+						if ($thold_data['percent_ds'] != '') {
+							$currentval = thold_calculate_percent($thold_data, $postvalue, $rrd_reindexed);
+						}
 
-					break;
-				case 4:
-					if ($thold_data['upper_ds'] != '') {
-						$currentval = thold_calculate_lower_upper($thold_data, $postvalue, $rrd_reindexed);
-					}
+						break;
+					case 3:
+						if ($thold_data['expression'] != '') {
+							$currentval = thold_calculate_expression($thold_data, $postvalue, $rrd_reindexed, $rrd_time_reindexed);
+						}
 
-					break;
-			}
+						break;
+					case 4:
+						if ($thold_data['upper_ds'] != '') {
+							$currentval = thold_calculate_lower_upper($thold_data, $postvalue, $rrd_reindexed);
+						}
 
-			if (!is_numeric($currentval)) {
-				if (read_config_option('thold_consider_unknown_zero') == 'on') {
-					$normalized = strtolower($currentval);
+						break;
+				}
 
-					if ($normalized == 'u' || $normalized == 'nan' || $normalized == '') {
-						// Fail closed: an unavailable sample must not be persisted as a
-						// manufactured zero, or thold_check_threshold()'s unavailable-sample
-						// guard never sees it and can alert/recover on the fabricated value.
-						thold_debug('Threshold: ' . $thold_data['thold_name'] . ' unknown value would have been treated as zero; preserving unavailable state instead', 'thold');
+				if (!is_numeric($currentval)) {
+					if (read_config_option('thold_consider_unknown_zero') == 'on') {
+						$normalized = strtolower($currentval);
 
-						if (read_config_option('thold_log_unknown_to_zero') == 'on') {
-							cacti_log('NOTE: Threshold \'' . $thold_data['thold_name'] . '\' unknown value would have been treated as zero; preserving unavailable state instead', true, 'THOLD');
+						if ($normalized == 'u' || $normalized == 'nan' || $normalized == '') {
+							// Fail closed: an unavailable sample must not be persisted as a
+							// manufactured zero, or thold_check_threshold()'s unavailable-sample
+							// guard never sees it and can alert/recover on the fabricated value.
+							thold_debug('Threshold: ' . $thold_data['thold_name'] . ' unknown value would have been treated as zero; preserving unavailable state instead', 'thold');
+
+							if (read_config_option('thold_log_unknown_to_zero') == 'on') {
+								cacti_log('NOTE: Threshold \'' . $thold_data['thold_name'] . '\' unknown value would have been treated as zero; preserving unavailable state instead', true, 'THOLD');
+							}
 						}
 					}
+
+					$currentval = '';
 				}
 
-				$currentval = '';
+				$sample_rows = thold_polling_sample_row($thold_data, $item, $currentval, $currenttime);
+
+				if ($sample_rows['sample_row'] !== null) {
+					$sql[] = $sample_rows['sample_row'];
+				} elseif ($sample_rows['status_row'] !== null) {
+					$status_sql[] = $sample_rows['status_row'];
+				}
 			}
 
-			$sample_rows = thold_polling_sample_row($thold_data, $item, $currentval, $currenttime);
+			if (cacti_sizeof($sql)) {
+				foreach (array_chunk($sql, 400) as $chunk) {
+					$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?, FROM_UNIXTIME(?), ?)'));
+					$params       = [];
 
-			if ($sample_rows['sample_row'] !== null) {
-				$sql[] = $sample_rows['sample_row'];
-			} elseif ($sample_rows['status_row'] !== null) {
-				$status_sql[] = $sample_rows['status_row'];
-			}
-		}
+					foreach ($chunk as $row) {
+						$params[] = $row['id'];
+						$params[] = $row['tcheck'];
+						$params[] = $row['lastread'];
+						$params[] = $row['lasttime'];
+						$params[] = $row['oldvalue'];
+					}
 
-		if (cacti_sizeof($sql)) {
-			foreach (array_chunk($sql, 400) as $chunk) {
-				$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?, FROM_UNIXTIME(?), ?)'));
-				$params       = [];
-
-				foreach ($chunk as $row) {
-					$params[] = $row['id'];
-					$params[] = $row['tcheck'];
-					$params[] = $row['lastread'];
-					$params[] = $row['lasttime'];
-					$params[] = $row['oldvalue'];
+					db_execute_prepared('INSERT INTO thold_data
+						(id, tcheck, lastread, lasttime, oldvalue)
+						VALUES ' . $placeholders . '
+						ON DUPLICATE KEY UPDATE
+							tcheck = VALUES(tcheck),
+							lastread = VALUES(lastread),
+							lasttime = VALUES(lasttime),
+							oldvalue = VALUES(oldvalue)',
+						$params);
 				}
 
-				db_execute_prepared('INSERT INTO thold_data
-					(id, tcheck, lastread, lasttime, oldvalue)
-					VALUES ' . $placeholders . '
-					ON DUPLICATE KEY UPDATE
-						tcheck = VALUES(tcheck),
-						lastread = VALUES(lastread),
-						lasttime = VALUES(lasttime),
-						oldvalue = VALUES(oldvalue)',
-					$params);
 			}
 
-		}
+			if (cacti_sizeof($status_sql)) {
+				foreach (array_chunk($status_sql, 400) as $chunk) {
+					$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?)'));
+					$params       = [];
 
-		if (cacti_sizeof($status_sql)) {
-			foreach (array_chunk($status_sql, 400) as $chunk) {
-				$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?)'));
-				$params       = [];
+					foreach ($chunk as $row) {
+						$params[] = $row['id'];
+						$params[] = $row['tcheck'];
+						$params[] = $row['lastread'];
+					}
 
-				foreach ($chunk as $row) {
-					$params[] = $row['id'];
-					$params[] = $row['tcheck'];
-					$params[] = $row['lastread'];
+					db_execute_prepared('INSERT INTO thold_data
+						(id, tcheck, lastread)
+						VALUES ' . $placeholders . '
+						ON DUPLICATE KEY UPDATE
+							tcheck = VALUES(tcheck),
+							lastread = VALUES(lastread)',
+						$params);
 				}
-
-				db_execute_prepared('INSERT INTO thold_data
-					(id, tcheck, lastread)
-					VALUES ' . $placeholders . '
-					ON DUPLICATE KEY UPDATE
-						tcheck = VALUES(tcheck),
-						lastread = VALUES(lastread)',
-					$params);
 			}
-		}
 
-		thold_polling_cleanup(cacti_sizeof($sql) || cacti_sizeof($status_sql));
-	}
+			$has_updates = $has_updates || cacti_sizeof($sql) || cacti_sizeof($status_sql);
+		}
+	} while ($batch_count === $batch_size);
+
+	thold_polling_cleanup($has_updates);
 
 	return $rrd_update_array;
 }
@@ -440,36 +453,47 @@ function thold_check_all_thresholds(): int {
 		WHERE ' . thold_enabled_sql() . "
 		$sql_where
 		AND td.tcheck = 1
-		AND h.status = 3";
+		AND h.status = 3
+		AND td.id > ?
+		ORDER BY td.id
+		LIMIT 400";
 
-	$tholds = api_plugin_hook_function('thold_get_live_hosts', db_fetch_assoc($sql_query));
-	$tholds = is_array($tholds) ? $tholds : [];
+	$after_id = 0;
+	$total_tholds = 0;
 
-	$total_tholds = cacti_sizeof($tholds);
+	do {
+		$rows = db_fetch_assoc_prepared($sql_query, [$after_id]);
+		$batch_count = cacti_sizeof($rows);
 
-	$checked = [];
+		if (!$batch_count) {
+			break;
+		}
 
-	foreach ($tholds as $thold) {
-		thold_check_threshold($thold);
+		// Advance using the database page, even when the hook filters it out.
+		$after_id = (int) $rows[$batch_count - 1]['id'];
+		$tholds = api_plugin_hook_function('thold_get_live_hosts', $rows);
+		$checked = [];
 
-		$checked[] = (int) $thold['id'];
-	}
+		foreach (is_array($tholds) ? $tholds : [] as $thold) {
+			thold_check_threshold($thold);
 
-	/*
-	 * Clear the dirty flag on what was evaluated, and nothing else. Clearing
-	 * by poller, or across the whole table, also cleared the thresholds whose
-	 * data arrived after the select above, so those readings were dropped
-	 * without ever being checked. The select already scopes to this poller,
-	 * so the identifiers carry that scoping with them.
-	 */
-	if (cacti_sizeof($checked)) {
-		$placeholders = implode(', ', array_fill(0, cacti_sizeof($checked), '?'));
+			$checked[] = (int) $thold['id'];
+		}
 
-		db_execute_prepared('UPDATE thold_data
-			SET tcheck = 0
-			WHERE id IN (' . $placeholders . ')',
-			$checked);
-	}
+		// Clear only thresholds evaluated in this page.
+		if (cacti_sizeof($checked)) {
+			$placeholders = implode(', ', array_fill(0, cacti_sizeof($checked), '?'));
+
+			db_execute_prepared('UPDATE thold_data
+				SET tcheck = 0
+				WHERE id IN (' . $placeholders . ')',
+				$checked);
+
+			$total_tholds += cacti_sizeof($checked);
+		}
+
+		unset($rows, $tholds);
+	} while ($batch_count === 400);
 
 	return $total_tholds;
 }

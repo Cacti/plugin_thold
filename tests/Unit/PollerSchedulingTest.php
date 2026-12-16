@@ -124,7 +124,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testOnlyTheEvaluatedThresholdsAreCleared(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			$this->threshold(7),
 			$this->threshold(9),
 		]);
@@ -140,11 +140,30 @@ final class PollerSchedulingTest extends TestCase {
 		$this->assertStringContainsString('WHERE id IN (?, ?)', $clears[0]['sql']);
 	}
 
+	public function testLargeRunReadsAndClearsThresholdsInPages(): void {
+		CactiStubs::$configOptions['thold_disable_all'] = 'on';
+		$first = [];
+
+		for ($id = 1; $id <= 400; $id++) {
+			$first[] = $this->threshold($id);
+		}
+
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $first);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [$this->threshold(401)]);
+
+		$this->assertSame(401, thold_check_all_thresholds());
+
+		$reads = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400')));
+		$clears = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0')));
+		$this->assertSame([[0], [400]], array_column($reads, 'params'));
+		$this->assertSame([range(1, 400), [401]], array_column($clears, 'params'));
+	}
+
 	/**
 	 * @return void
 	 */
 	public function testNothingIsClearedWhenNothingWasEvaluated(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', []);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', []);
 
 		thold_check_all_thresholds();
 
@@ -159,7 +178,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheRunReportsHowManyThresholdsItEvaluated(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			$this->threshold(1),
 			$this->threshold(2),
 			$this->threshold(3),
@@ -174,7 +193,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheDirtyFlagIsNeverClearedTableWide(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			$this->threshold(7),
 		]);
 
@@ -301,7 +320,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathPersistsANumericSampleRow(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 
@@ -333,7 +352,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathPersistsAStatusOnlyRowForAnUnavailableReading(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 
@@ -365,7 +384,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathLogsAndStillPreservesUnavailableStateWhenConsiderUnknownZeroIsOn(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 		CactiStubs::$configOptions['thold_consider_unknown_zero'] = 'on';
@@ -398,7 +417,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathRunsCleanupAfterWriting(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 
