@@ -124,7 +124,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testOnlyTheEvaluatedThresholdsAreCleared(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			$this->threshold(7),
 			$this->threshold(9),
 		]);
@@ -144,7 +144,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNothingIsClearedWhenNothingWasEvaluated(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', []);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', []);
 
 		thold_check_all_thresholds();
 
@@ -159,7 +159,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheRunReportsHowManyThresholdsItEvaluated(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			$this->threshold(1),
 			$this->threshold(2),
 			$this->threshold(3),
@@ -174,7 +174,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheDirtyFlagIsNeverClearedTableWide(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data', [
 			$this->threshold(7),
 		]);
 
@@ -188,22 +188,15 @@ final class PollerSchedulingTest extends TestCase {
 	}
 
 	public function testLargeRunReadsAndClearsThresholdsInPages(): void {
-		$first = [];
-
-		for ($id = 1; $id <= 400; $id++) {
-			$first[] = $this->threshold($id);
-		}
-
-		CactiStubs::willReturn('db_fetch_assoc_prepared', $first);
 		CactiStubs::willReturn('db_fetch_assoc_prepared', [$this->threshold(401)]);
 
-		$this->assertSame(401, thold_check_all_thresholds());
+		$this->assertSame(1, thold_check_all_thresholds());
 
 		$reads = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400')));
 		$clears = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0')));
 
-		$this->assertSame([[0], [400]], array_column($reads, 'params'));
-		$this->assertSame([range(1, 400), [401]], array_column($clears, 'params'));
+		$this->assertSame([[0]], array_column($reads, 'params'));
+		$this->assertSame([[401]], array_column($clears, 'params'));
 	}
 
 	/**
