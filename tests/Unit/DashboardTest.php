@@ -507,9 +507,13 @@ final class DashboardTest extends TestCase {
 		$threshold_sql = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql'];
 
 		$this->assertStringNotContainsString('h.site_id IN', $threshold_sql);
-		// The lock is taken, then released
-		$this->assertStringContainsString('GET_LOCK', CactiStubs::callsTo('db_fetch_cell')[0]['sql']);
-		$this->assertStringContainsString('RELEASE_LOCK', CactiStubs::callsTo('db_fetch_cell')[1]['sql']);
+
+		// Both operations must use the same bounded name, even for a long database name.
+		$locks = CactiStubs::callsTo('db_fetch_cell');
+		$this->assertSame(1, preg_match('/^SELECT GET_LOCK\((.+), 0\)$/', $locks[0]['sql'], $match));
+		$this->assertStringContainsString('> 64', $match[1]);
+		$this->assertStringContainsString('SHA2(', $match[1]);
+		$this->assertSame('SELECT RELEASE_LOCK(' . $match[1] . ')', $locks[1]['sql']);
 	}
 
 	public function testWhileAnotherRequestRebuildsTheSnapshotTheScopeIsReadLive(): void {
@@ -555,6 +559,28 @@ final class DashboardTest extends TestCase {
 		thold_dash_card_ajax();
 
 		$this->assertFalse(thold_dash_live());
+	}
+
+	public function testWithTheProcessRegistryTheSnapshotLockIsARegisteredTask(): void {
+		// Any defined function stands in for core's registry host name lookup
+		$GLOBALS['thold_task_registry_hostname']  = 'gethostname';
+		$GLOBALS['thold_task_registry_converted'] = true;
+		$GLOBALS['thold_task_shutdown']           = true;
+		CactiStubs::willAlwaysReturn('db_fetch_insert_id', '23');
+
+		try {
+			$this->assertTrue(thold_dash_cache_lock(true));
+			$this->assertFalse(thold_dash_cache_lock(false));
+
+			$removed = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), fn ($call) => strpos($call['sql'], 'DELETE FROM processes') !== false));
+
+			$this->assertSame([], CactiStubs::callsTo('db_fetch_cell'));
+			$this->assertSame(['thold', 'dashboard_cache', 0, getmypid(), 600], CactiStubs::callsTo('register_process')[0]['params']);
+			$this->assertSame([23, 'thold', 'dashboard_cache', 0], end($removed)['params']);
+		} finally {
+			unset($GLOBALS['thold_task_registry_hostname'], $GLOBALS['thold_task_shutdown'], $GLOBALS['thold_task_ids']);
+			$GLOBALS['thold_task_registry_converted'] = false;
+		}
 	}
 
 	public function testTheSnapshotStoreGuardsItsTable(): void {

@@ -683,11 +683,13 @@ function thold_notification_register_process(int|string $thread, int|string $tim
  * Claim all currently unowned queue rows for one registered worker.
  *
  * @param int|string $pid
+ * @param int $limit Maximum number of ready queue rows to claim.
  *
  * @return int|false The number of claimed rows, or false when the row count is unavailable.
  */
-function thold_notification_claim(int|string $pid): int|false {
+function thold_notification_claim(int|string $pid, int $limit = 500): int|false {
 	$pid = (int) $pid;
+	$limit = max(1, $limit);
 
 	if ($pid <= 0) {
 		return 0;
@@ -725,7 +727,8 @@ function thold_notification_claim(int|string $pid): int|false {
 		SET process_id = ?
 		WHERE event_processed = 0
 		AND (next_attempt IS NULL OR next_attempt <= NOW())
-		AND process_id = 0',
+		AND process_id = 0
+		LIMIT ' . $limit,
 		[$pid]);
 
 	return db_affected_rows();
