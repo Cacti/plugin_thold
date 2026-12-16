@@ -37,6 +37,7 @@
 	-->
 	<source>
 		<include>
+			<file>includes/api.php</file>
 			<file>includes/arrays.php</file>
 			<file>includes/baseline.php</file>
 			<file>includes/constants.php</file>

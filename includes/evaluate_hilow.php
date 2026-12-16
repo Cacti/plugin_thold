@@ -40,16 +40,58 @@
  * @return void
  */
 function thold_check_threshold_hilow(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite): void {
-	$breach = thold_hilow_classify($thold_data);
+	$step = thold_hilow_decision($thold_data, $context['trigger'], $context['warning_trigger'], $maint_dev);
+	$context['decision'] = $step;
 
-	// is in alert status
-	if ($breach['breach_up'] || $breach['breach_down']) {
-		thold_hilow_alert($thold_data, $context, $h, $maint_dev, $overwrite, $breach);
-	} elseif ($breach['warning_breach_up'] || $breach['warning_breach_down']) {
-		thold_hilow_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach);
+	if ($step['level'] === 'alert') {
+		thold_hilow_alert($thold_data, $context, $h, $maint_dev, $overwrite, $step['breach']);
+	} elseif ($step['level'] === 'warning') {
+		thold_hilow_warning($thold_data, $context, $h, $maint_dev, $overwrite, $step['breach']);
 	} else {
-		thold_hilow_normal($thold_data, $context, $h, $maint_dev, $overwrite, $breach);
+		thold_hilow_normal($thold_data, $context, $h, $maint_dev, $overwrite, $step['breach']);
 	}
+}
+
+/**
+ * Compute the counters the poller will persist, without modifying the prior
+ * row. The notification handlers still need the old counts during recovery.
+ *
+ * @param array<string, mixed> $row Effective limits, numeric reading and prior counters.
+ * @return array<string, mixed>
+ */
+function thold_hilow_decision(array $row, mixed $trigger, mixed $warning_trigger, bool $maintenance): array {
+	$breach = thold_hilow_classify($row);
+	$state = ['thold_alert' => STAT_NORMAL, 'thold_fail_count' => 0, 'thold_warning_fail_count' => 0];
+	$eased = false;
+
+	if ($breach['breach_up'] || $breach['breach_down']) {
+		$level = 'alert';
+		$step = thold_breach_count_step($row['thold_fail_count'], $trigger, $row['repeat_alert'], $maintenance);
+		$state['thold_alert'] = $breach['breach_up'] ? STAT_HI : STAT_LO;
+		$state['thold_fail_count'] = $step['count'];
+	} elseif ($breach['warning_breach_up'] || $breach['warning_breach_down']) {
+		$level = 'warning';
+		$step = thold_breach_count_step($row['thold_warning_fail_count'], $warning_trigger, $row['repeat_alert'], $maintenance);
+		$state['thold_alert'] = $breach['warning_breach_up'] ? STAT_HI : STAT_LO;
+		$state['thold_warning_fail_count'] = $step['count'];
+		$eased = !$step['notify'] && $step['count'] >= $warning_trigger && $row['thold_fail_count'] >= $trigger;
+
+		// Preserve the notified alert until the warning takes over. A return
+		// to normal before then must still restore the original alert.
+		if (!$step['notify'] && !$eased && $row['thold_alert'] != 0 && (int) $row['thold_fail_count'] >= $trigger) {
+			$state['thold_fail_count'] = (int) $row['thold_fail_count'];
+		}
+	} else {
+		$level = $row['thold_alert'] != 0 ? 'recovery' : 'normal';
+		$step = ['notify' => false, 'ra' => false];
+
+		if ($level === 'normal') {
+			$state['thold_fail_count'] = (int) $row['thold_fail_count'];
+			$state['thold_warning_fail_count'] = (int) $row['thold_warning_fail_count'];
+		}
+	}
+
+	return $step + ['level' => $level, 'breach' => $breach, 'state' => $state, 'eased' => $eased];
 }
 
 /**
@@ -107,13 +149,11 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, bool $m
 
 	thold_debug('Threshold HI / Low check breached HI:' . $thold_data['thold_hi'] . '  LOW:' . $thold_data['thold_low'] . ' VALUE:' . $thold_data['lastread']);
 
-	$step = thold_breach_count_step($thold_data['thold_fail_count'], $trigger, $thold_data['repeat_alert'], $maint_dev);
-
-	$thold_data['thold_fail_count'] = $step['count'];
-	$ra                             = $step['ra'];
-	$notify                         = $step['notify'];
-
-	$thold_data['thold_alert'] = ($breach_up ? STAT_HI : STAT_LO);
+	$step = $context['decision'];
+	$ra = $step['ra'];
+	$notify = $step['notify'];
+	$thold_data['thold_fail_count'] = $step['state']['thold_fail_count'];
+	$thold_data['thold_alert'] = $step['state']['thold_alert'];
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
@@ -217,14 +257,11 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, bool 
 		' TRIGGER:' . $trigger .
 		' WRNCNT:' . $thold_data['thold_warning_fail_count']);
 
-	$step = thold_breach_count_step($thold_data['thold_warning_fail_count'], $warning_trigger, $thold_data['repeat_alert'], $maint_dev);
-
-	$thold_data['thold_warning_fail_count'] = $step['count'];
-	$ra                                     = $step['ra'];
-	$notify                                 = $step['notify'];
-	$eased                                  = false;
-
-	$thold_data['thold_alert'] = ($warning_breach_up ? STAT_HI : STAT_LO);
+	$step = $context['decision'];
+	$ra = $step['ra'];
+	$notify = $step['notify'];
+	$thold_data['thold_warning_fail_count'] = $step['state']['thold_warning_fail_count'];
+	$thold_data['thold_alert'] = $step['state']['thold_alert'];
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
@@ -269,26 +306,16 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, bool 
 
 		thold_record_transition($thold_data, 0, ($warning_breach_up ? $thold_data['thold_warning_hi'] : $thold_data['thold_warning_low']),
 			($ra ? ST_NOTIFYRAW : ST_NOTIFYWA), $subject, $maint_dev, $warning_emails, $warning_bcc_emails);
-	} elseif (($thold_data['thold_warning_fail_count'] >= $warning_trigger) && ($thold_data['thold_fail_count'] >= $trigger)) {
+	} elseif ($step['eased']) {
 		thold_hilow_alert_to_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $ra);
-
-		$eased = true;
 	}
-
-	/*
-	 * A notified alert keeps its count while the reading waits in the warning
-	 * band, so a return to normal before the warning notifies still restores
-	 * it. A warning notification, or the ALERT > WARNING change, takes over
-	 * from the alert.
-	 */
-	$alert_count = (!$notify && !$eased && $context['alertstat'] != 0 && (int) $thold_data['thold_fail_count'] >= $trigger) ? (int) $thold_data['thold_fail_count'] : 0;
 
 	db_execute_prepared('UPDATE thold_data
 		SET thold_alert = ?,
 		thold_warning_fail_count = ?,
 		thold_fail_count = ?
 		WHERE id = ?',
-		[$thold_data['thold_alert'], $thold_data['thold_warning_fail_count'], $alert_count, $thold_data['id']]);
+		[$thold_data['thold_alert'], $thold_data['thold_warning_fail_count'], $step['state']['thold_fail_count'], $thold_data['id']]);
 }
 
 /**
