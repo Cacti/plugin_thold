@@ -674,13 +674,10 @@ describe('Feature: the legacy CLI migrates each threshold and template independe
 	});
 
 	test('only empty bodies inherit the matching global alert or warning', function () {
-		$db     = new PDO('sqlite::memory:');
-		$tables = ['thold_data', 'thold_template'];
-
-		foreach ($tables as $table) {
-			$db->exec("CREATE TABLE $table (email_body TEXT, email_body_warn TEXT)");
-			$db->exec("INSERT INTO $table VALUES ('', 'Local warning'), ('Local alert', '')");
-		}
+		$db = new PDO('sqlite::memory:');
+		$db->exec('CREATE TABLE thold_data (email_body TEXT, email_body_warn TEXT)');
+		$db->exec("INSERT INTO thold_data VALUES ('', 'Local warning'), ('Local alert', '')");
+		$db->exec('CREATE TABLE thold_template AS SELECT * FROM thold_data');
 
 		CactiStubs::$configOptions['thold_alert_text']   = 'Global alert';
 		CactiStubs::$configOptions['thold_warning_text'] = 'Global warning';
@@ -692,12 +689,13 @@ describe('Feature: the legacy CLI migrates each threshold and template independe
 			}
 		}
 
-		foreach ($tables as $table) {
-			expect($db->query("SELECT * FROM $table ORDER BY rowid")->fetchAll(PDO::FETCH_NUM))->toBe([
-				['Global alert', 'Local warning'],
-				['Local alert', 'Global warning'],
-			]);
-		}
+		$expected = [
+			['Global alert', 'Local warning'],
+			['Local alert', 'Global warning'],
+		];
+
+		expect($db->query('SELECT * FROM thold_data ORDER BY rowid')->fetchAll(PDO::FETCH_NUM))->toBe($expected)
+			->and($db->query('SELECT * FROM thold_template ORDER BY rowid')->fetchAll(PDO::FETCH_NUM))->toBe($expected);
 	});
 
 	test('the last change comes from the most recent qualifying log entry for each threshold', function () {
@@ -709,8 +707,12 @@ describe('Feature: the legacy CLI migrates each threshold and template independe
 
 		// The outer joined UPDATE is MySQL-specific. Run its log selection against the fixture.
 		$sql = implode("\n", array_column(CactiStubs::callsTo('db_execute'), 'sql'));
-		expect(preg_match('/LEFT JOIN \((.*?)\) AS ptl/s', $sql, $matches))->toBe(1)
-			->and($db->query($matches[1] . ' ORDER BY threshold_id')->fetchAll(PDO::FETCH_NUM))->toBe([[7, 120], [8, 200]]);
+		expect(preg_match('/LEFT JOIN \((.*?)\) AS ptl/s', $sql, $matches))->toBe(1);
+
+		$rows = $db->query($matches[1])->fetchAll(PDO::FETCH_NUM);
+		sort($rows);
+
+		expect($rows)->toBe([[7, 120], [8, 200]]);
 	});
 });
 
