@@ -378,4 +378,8 @@ it('keeps live baseline diagnostics consistent with the simulated bound', functi
 	expect($decision['state']['thold_alert'])->toBe($direction)
 		->and($poll->thold['bl_alert'])->toBe($direction)
 		->and($message)->toContain($description);
-})->with([[89, STAT_LO, 'Below baseline threshold'], [111, STAT_HI, 'Above baseline threshold']]);
+})->with([
+	[89, STAT_LO, 'Below baseline threshold'],
+	[100, STAT_NORMAL, 'Check against baseline: OK'],
+	[111, STAT_HI, 'Above baseline threshold']
+]);
