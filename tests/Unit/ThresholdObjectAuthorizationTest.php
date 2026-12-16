@@ -680,8 +680,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	public function testSingleGraphTemplateAddProceedsForAPermittedGraph(): void {
 		CactiStubs::$allowedGraphs = [2];
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $this->thresholdTemplate());
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.*', ['data_template_id' => 2, 'local_data_id' => 7]);
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM data_local', ['data_template_id' => 2, 'host_id' => 1]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.local_data_id', ['data_template_id' => 2, 'local_data_id' => 7, 'host_id' => 1, 'graph_template_id' => 5]);
 
 		$this->addFromTemplateForGraph(2);
 
@@ -698,8 +697,7 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 	public function testTheCreatedMessageEscapesTheTemplateNames(): void {
 		CactiStubs::$allowedGraphs = [2];
 		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $this->thresholdTemplate());
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.*', ['data_template_id' => 2, 'local_data_id' => 7]);
-		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM data_local', ['data_template_id' => 2, 'host_id' => 1]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.local_data_id', ['data_template_id' => 2, 'local_data_id' => 7, 'host_id' => 1, 'graph_template_id' => 5]);
 		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT id, data_input_field_id', [['id' => 18, 'data_input_field_id' => 4]]);
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_template WHERE', 'Load <b>');
 		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM data_input_fields', 'in & out');
@@ -1072,5 +1070,22 @@ final class ThresholdObjectAuthorizationTest extends TestCase {
 
 		$this->assertSame([5 => 'Threshold 5'], $tholds);
 		$this->assertSame(['5'], array_map('strval', $tholds_list));
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testMissingTemplateOrSourceDoesNotCreateAThreshold(): void {
+		CactiStubs::$allowedGraphs = [2];
+		CactiStubs::willReturn('db_fetch_row_prepared', false);
+		$this->addFromTemplateForGraph(2);
+		$this->assertSame([], CactiStubs::callsTo('sql_save'));
+
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', $this->thresholdTemplate());
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.local_data_id', false);
+		$this->addFromTemplateForGraph(2);
+		$this->assertSame([], CactiStubs::callsTo('sql_save'));
+		$reads = CactiStubs::callsTo('db_fetch_row_prepared');
+		$this->assertSame(['2', 2, 'load_1min'], end($reads)['params']);
 	}
 }

@@ -552,7 +552,7 @@ function thold_upgrade_legacy_database(string $oldv): void {
 
 		// Move email notification settings to thresholds and templates
 		$warning_text = read_config_option('thold_warning_text');
-		$alert_text   = read_config_option('thold_warning_text');
+		$alert_text   = read_config_option('thold_alert_text');
 
 		db_execute_prepared('UPDATE thold_data
 			SET email_body = ?
@@ -729,6 +729,7 @@ function thold_upgrade_legacy_database(string $oldv): void {
 				SELECT threshold_id, MAX(time) AS time
 				FROM plugin_thold_log AS ptl
 				WHERE ptl.status IN (4,3,5,0,1,6)
+				GROUP BY threshold_id
 			) AS ptl
 			ON td.id = ptl.threshold_id
 			SET td.lastchanged = IF(IFNULL(ptl.time, "") = "", "0000-00-00", FROM_UNIXTIME(ptl.time))');

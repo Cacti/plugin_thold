@@ -683,11 +683,13 @@ function thold_notification_register_process(int|string $thread, int|string $tim
  * Claim all currently unowned queue rows for one registered worker.
  *
  * @param int|string $pid
+ * @param int $limit Maximum number of ready queue rows to claim.
  *
  * @return int|false The number of claimed rows, or false when the row count is unavailable.
  */
-function thold_notification_claim(int|string $pid): int|false {
+function thold_notification_claim(int|string $pid, int $limit = 500): int|false {
 	$pid = (int) $pid;
+	$limit = max(1, $limit);
 
 	if ($pid <= 0) {
 		return 0;
@@ -725,7 +727,8 @@ function thold_notification_claim(int|string $pid): int|false {
 		SET process_id = ?
 		WHERE event_processed = 0
 		AND (next_attempt IS NULL OR next_attempt <= NOW())
-		AND process_id = 0',
+		AND process_id = 0
+		LIMIT ' . $limit,
 		[$pid]);
 
 	return db_affected_rows();
@@ -1228,24 +1231,43 @@ function thold_notification_record_deliveries(array $records, int|string $pid, m
  * @return void
  */
 function thold_notification_run_command(array $r, int|string $pid, string $topic, float $nstart): void {
-	$data = json_decode($r['event_data'], true);
+	$event = json_decode($r['event_data'] ?? '', true);
 
-	['environment' => $environment, 'command' => $command, 'data' => $data] = thold_notification_fields($data, ['environment', 'command', 'data']);
-
-	$output = [];
-	$return = 0;
+	['command' => $command, 'data' => $data] = thold_notification_fields($event, ['command', 'data']);
+	$environment = $event['environment'] ?? [];
 
 	thold_clear_environ();
 
-	if (cacti_sizeof($environment)) {
+	// A malformed command is terminal. Complete its claim so the next row can run.
+	$valid = is_string($command) && trim($command) !== '' && !str_contains($command, "\0")
+		&& is_array($data) && isset($data['id']) && is_numeric($data['id'])
+		&& is_array($environment);
+
+	if ($valid) {
 		foreach ($environment as $e) {
-			putenv($e);
+			if (!is_string($e) || !preg_match('/^THOLD_[A-Z0-9_]+=/', $e) || str_contains($e, "\0")) {
+				$valid = false;
+
+				break;
+			}
 		}
 	}
 
-	exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+	if ($valid) {
+		foreach ($environment as $e) {
+			putenv($e);
+		}
 
-	thold_process_command_output($output, $return, $topic, $data, $command);
+		$output = [];
+		$return = 0;
+
+		exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+
+		thold_process_command_output($output, $return, $topic, $data, $command);
+	} else {
+		$output = ['Invalid command notification data'];
+		$return = 1;
+	}
 
 	$nend = microtime(true);
 

@@ -132,6 +132,7 @@ final class NotificationQueueClaimTest extends TestCase {
 		$this->assertSame(['thold_notify', 'child'], $calls[0]['params']);
 		$this->assertStringContainsString('(next_attempt IS NULL OR next_attempt <= NOW())', $calls[1]['sql']);
 		$this->assertStringContainsString('AND process_id = 0', $calls[1]['sql']);
+		$this->assertStringContainsString('LIMIT 500', $calls[1]['sql']);
 		$this->assertSame([4242], $calls[1]['params']);
 	}
 

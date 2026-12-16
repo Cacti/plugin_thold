@@ -1,13 +1,22 @@
 ## ChangeLog
 
 --- develop ---
+* bug: Bound notification queue claims so one worker cannot take an entire ready backlog
+* perf: Reuse joined host status and metadata during threshold evaluation
+
+* issue: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 * perf: Skip restoral preparation for Hi/Low thresholds that remain normal
+* perf: Limit the host token cache to 1,024 devices in long-running threshold workers
+* perf: Read queued daemon samples in pages of 1,000 rows and carry counter values across pages
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
+* issue: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
+* issue: Create graphs for every selected graph type and index in the threshold wizard
 * issue: Use the cacti_sizeof() and cacti_count() wrappers instead of the raw sizeof() and count() builtins
+* issue: Take the dashboard snapshot lock as a task in Cacti's process registry on a host-aware Cacti, falling back to GET_LOCK() only where the registry cannot admit one holder across a cluster. Keep the fallback name within MySQL’s 64-character limit
 * feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
 
 --- 2.0.1 ---

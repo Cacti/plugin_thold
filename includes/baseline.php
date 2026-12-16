@@ -446,7 +446,7 @@ function thold_get_rrd_statistics(int|string $local_data_id, int $current_time, 
 	}
 
 	if ($use_proxy) {
-		$file_exists = rrdtool_execute("file_exists $rrdfile", true, RRDTOOL_OUTPUT_BOOLEAN, false, 'THOLD');
+		$file_exists = rrdtool_execute('file_exists ' . thold_rrd_path_argument($rrdfile), true, RRDTOOL_OUTPUT_BOOLEAN, false, 'THOLD');
 	} else {
 		clearstatcache();
 		$file_exists = file_exists($rrdfile);
@@ -454,7 +454,7 @@ function thold_get_rrd_statistics(int|string $local_data_id, int $current_time, 
 
 	// don't attempt to get information if the file does not exist
 	if ($file_exists) {
-		$info = rrdtool_execute("info $rrdfile", false, RRDTOOL_OUTPUT_STDOUT, false, 'THOLD');
+		$info = rrdtool_execute('info ' . thold_rrd_path_argument($rrdfile), false, RRDTOOL_OUTPUT_STDOUT, false, 'THOLD');
 
 		// don't do anything if RRDfile did not return data
 		if ($info != '') {
