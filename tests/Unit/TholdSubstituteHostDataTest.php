@@ -54,6 +54,25 @@ final class TholdSubstituteHostDataTest extends TestCase {
 		$this->assertCount(1, CactiStubs::callsTo('db_fetch_row_prepared'));
 	}
 
+	public function testHostCacheEvictsTheOldestDeviceWithoutRenumberingIds(): void {
+		CactiStubs::willAlwaysReturn('db_fetch_row_prepared', ['hostname' => 'router']);
+
+		for ($id = 1; $id <= 1025; $id++) {
+			thold_substitute_host_data('|host_hostname|', '|', '|', $id);
+		}
+
+		$this->assertCount(1024, $_SESSION['sess_host_cache_array']);
+		$this->assertArrayNotHasKey(1, $_SESSION['sess_host_cache_array']);
+		$this->assertArrayHasKey(2, $_SESSION['sess_host_cache_array']);
+		$this->assertArrayHasKey(1025, $_SESSION['sess_host_cache_array']);
+
+		thold_substitute_host_data('|host_hostname|', '|', '|', 2);
+		$this->assertCount(1025, CactiStubs::callsTo('db_fetch_row_prepared'));
+		thold_substitute_host_data('|host_hostname|', '|', '|', 1);
+		$this->assertCount(1026, CactiStubs::callsTo('db_fetch_row_prepared'));
+		$this->assertArrayNotHasKey(2, $_SESSION['sess_host_cache_array']);
+	}
+
 	/**
 	 * @return void
 	 */
