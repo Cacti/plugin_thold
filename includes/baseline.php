@@ -233,11 +233,77 @@ function thold_check_baseline(int|string $local_data_id, string $data_source_nam
 		WHERE id = ?',
 		[$ref_value_min, $ref_value_max, $ref_value_avg, $ref_value_last, $thold_data['id']]);
 
+	[$blt_low, $blt_high] = thold_baseline_bounds($thold_data, [
+		'MIN' => $ref_value_min, 'MAX' => $ref_value_max, 'AVG' => $ref_value_avg, 'LAST' => $ref_value_last,
+		'CFA' => isset($ref_values['CFA']) ? $ref_value_cfa : $ref_value_avg
+	]);
+
+	// Cache the calculated or empty values
+	$thold_data['thold_low']      = $blt_low;
+	$thold_data['thold_hi']       = $blt_high;
+	$thold_data['bl_thold_valid'] = 0;
+
+	$failed = 0;
+
+	// Check low boundary
+	if ($blt_low != '' && $current_value < $blt_low) {
+		$failed = 1;
+	}
+
+	// Check up boundary
+	if ($failed == 0 && $blt_high != '' && $current_value > $blt_high) {
+		$failed = 2;
+	}
+
+	if ($debug) {
+		print 'Local Data Id: ' . $local_data_id . ':' . $thold_data['data_template_rrd_id'] . "\n";
+		print 'Ref. values count: ' . (isset($ref_values) ? cacti_count($ref_values) : 'N/A') . "\n";
+		print 'Ref. value (min): ' . (isset($ref_value_min) ? $ref_value_min : 'N/A') . "\n";
+		print 'Ref. value (max): ' . (isset($ref_value_max) ? $ref_value_max : 'N/A') . "\n";
+		print 'Cur. value: ' . $current_value . "\n";
+		print 'Low bl thresh: ' . $blt_low . "\n";
+		print 'High bl thresh: ' . $blt_high . "\n";
+		print 'Check against baseline: ';
+
+		switch($failed) {
+			case 0:
+				print 'OK';
+
+				break;
+			case 1:
+				print 'FAIL: Below baseline threshold!';
+
+				break;
+			case 2:
+				print 'FAIL: Above baseline threshold!';
+
+				break;
+		}
+		print "\n";
+		print "------------------\n";
+	}
+
+	return $failed;
+}
+
+/**
+ * Resolve effective baseline bounds from an already converted reference window.
+ *
+ * @param array $thold_data Effective baseline definition.
+ * @param array $reference  Reference statistics in the same units as the reading.
+ *
+ * @return array{0:mixed,1:mixed} Low and high bound, or an empty string for an unset bound.
+ */
+function thold_baseline_bounds(array $thold_data, array $reference): array {
+	$ref_value_min  = $reference['MIN'];
+	$ref_value_max  = $reference['MAX'];
+	$ref_value_avg  = $reference['AVG'];
+	$ref_value_last = $reference['LAST'];
 	$blt_low  = '';
 	$blt_high = '';
 
 	// Types 5 and 7 band the CF average, or the plain average when no CF is chosen or the RRD holds none for it
-	$ref_value_of_cf = isset($ref_values['CFA']) ? $ref_value_cfa : $ref_value_avg;
+	$ref_value_of_cf = $reference['CFA'] ?? $ref_value_avg;
 
 	// setup for CF based deviations; an unset CF leaves no reference value
 	$ref_value = '';
@@ -339,52 +405,7 @@ function thold_check_baseline(int|string $local_data_id, string $data_source_nam
 		}
 	}
 
-	// Cache the calculated or empty values
-	$thold_data['thold_low']      = $blt_low;
-	$thold_data['thold_hi']       = $blt_high;
-	$thold_data['bl_thold_valid'] = 0;
-
-	$failed = 0;
-
-	// Check low boundary
-	if ($blt_low != '' && $current_value < $blt_low) {
-		$failed = 1;
-	}
-
-	// Check up boundary
-	if ($failed == 0 && $blt_high != '' && $current_value > $blt_high) {
-		$failed = 2;
-	}
-
-	if ($debug) {
-		print 'Local Data Id: ' . $local_data_id . ':' . $thold_data['data_template_rrd_id'] . "\n";
-		print 'Ref. values count: ' . (isset($ref_values) ? cacti_count($ref_values) : 'N/A') . "\n";
-		print 'Ref. value (min): ' . (isset($ref_value_min) ? $ref_value_min : 'N/A') . "\n";
-		print 'Ref. value (max): ' . (isset($ref_value_max) ? $ref_value_max : 'N/A') . "\n";
-		print 'Cur. value: ' . $current_value . "\n";
-		print 'Low bl thresh: ' . $blt_low . "\n";
-		print 'High bl thresh: ' . $blt_high . "\n";
-		print 'Check against baseline: ';
-
-		switch($failed) {
-			case 0:
-				print 'OK';
-
-				break;
-			case 1:
-				print 'FAIL: Below baseline threshold!';
-
-				break;
-			case 2:
-				print 'FAIL: Above baseline threshold!';
-
-				break;
-		}
-		print "\n";
-		print "------------------\n";
-	}
-
-	return $failed;
+	return [$blt_low, $blt_high];
 }
 
 /**

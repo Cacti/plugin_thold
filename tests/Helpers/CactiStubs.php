@@ -212,7 +212,9 @@ final class CactiStubs {
 		}
 
 		if (array_key_exists($fn, self::$stickyReturns)) {
-			return self::$stickyReturns[$fn];
+			$answer = self::$stickyReturns[$fn];
+
+			return $answer instanceof Closure ? $answer($sql) : $answer;
 		}
 
 		return $default;

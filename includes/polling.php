@@ -59,6 +59,11 @@ function thold_poller_bottom(): void {
 	global $config, $database_type, $database_default, $database_hostname;
 	global $database_username, $database_password, $database_port, $database_ssl;
 
+	if (!empty($config['thold_metric_bindings'])) {
+		require_once __DIR__ . '/api.php';
+		TholdSampleApi::poll((int) ($config['poller_id'] ?? 1));
+	}
+
 	$file_path = $config['base_path'] . '/plugins/thold/poller_thold.php';
 
 	if (file_exists($file_path)) {

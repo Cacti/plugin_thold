@@ -154,6 +154,22 @@ function thold_time_realert_due(mixed $failures, mixed $trigger, mixed $repeat_a
 }
 
 /**
+ * Decide whether to notify after counting the current time-based reading.
+ * A maintenance breach can pass its trigger before the first alert is sent.
+ *
+ * @param int $failures Breaches in the window.
+ * @param mixed $trigger Configured threshold, possibly a database string.
+ * @param bool $repeat Whether the repeat clock is due.
+ * @param bool $maintenance Device is in maintenance.
+ * @param bool $firstAlert Still waiting for this episode's first alert.
+ *
+ * @return bool Whether this reading calls for notification.
+ */
+function thold_time_should_notify(int $failures, mixed $trigger, bool $repeat, bool $maintenance, bool $firstAlert): bool {
+	return !$maintenance && ($failures == $trigger || $repeat || ($failures > $trigger && $firstAlert));
+}
+
+/**
  * thold_time_alert - Time Based evaluation when the reading breaches an alert limit: logs the
  * breach and, when the breaches in the alert window reach the trigger or a re-alert is due, marks
  * the alert and sends the alert notification.
@@ -214,7 +230,8 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 
 	thold_debug("Alert Time:'$time', Alert Trigger:'$trigger', Alert Failures:'$failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
-	$notify = ($failures == $trigger || $ra || ($failures > $trigger && !$maint_dev && !thold_time_breach_alerted($thold_data))) && !$maint_dev;
+	$firstAlert = !$maint_dev && !$ra && $failures > $trigger && !thold_time_breach_alerted($thold_data);
+	$notify     = thold_time_should_notify($failures, $trigger, $ra, $maint_dev, $firstAlert);
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
@@ -363,7 +380,7 @@ function thold_time_warning(array &$thold_data, array $context, array $h, bool $
 
 	thold_debug("Warn Time:'$warning_time', Warn Trigger:'$warning_trigger', Warn Failures:'$warning_failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
-	$notify = ($warning_failures == $warning_trigger || $ra) && !$maint_dev;
+	$notify = thold_time_should_notify($warning_failures, $warning_trigger, $ra, $maint_dev, false);
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
