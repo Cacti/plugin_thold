@@ -1209,54 +1209,49 @@ function thold_new_graphs_save(int|string|null $host_id): array|false {
 
 	debug_log_clear('new_graphs');
 
-	$snmp_query_array = [];
-	$snmp_index_array = [];
+	foreach ($selected_graphs_array as $form_type => $selection) {
+		if ($form_type == 'cg') {
+			$values['cg'] ??= [];
 
-	foreach ($selected_graphs_array as $form_type => $form_array) {
-		$current_form_type = $form_type;
-
-		foreach ($form_array as $form_id1 => $form_array2) {
-			// enumerate information from the arrays stored in post variables
-			if ($form_type == 'cg') {
-				$graph_template_id = $form_id1;
-			} elseif ($form_type == 'sg') {
-				foreach ($form_array2 as $form_id2 => $form_array3) {
-					$snmp_index_array = $form_array3;
-
-					$snmp_query_array['snmp_query_id']       = $form_id1;
-					$snmp_query_array['snmp_index_on']       = get_best_data_query_index_type($host_id, $form_id1);
-					$snmp_query_array['snmp_query_graph_id'] = $form_id2;
-				}
-
-				$graph_template_id = db_fetch_cell_prepared('SELECT graph_template_id
-					FROM snmp_query_graph
-					WHERE id = ?',
-					[$snmp_query_array['snmp_query_graph_id']]);
-			}
-
-			if ($current_form_type == 'cg') {
+			foreach ($selection as $graph_template_id => $selected) {
 				$return_array = create_complete_graph_from_template($graph_template_id, $host_id, [], $values['cg']);
 
 				if (cacti_sizeof($return_array)) {
 					thold_raise_message(__esc('Created graph: %s', get_graph_title($return_array['local_graph_id']), 'thold'), MESSAGE_LEVEL_INFO);
 
-					// lastly push host-specific information to our data sources
 					foreach ($return_array['local_data_id'] as $item) {
 						push_out_host($host_id, $item);
 					}
 				}
-			} elseif ($current_form_type == 'sg') {
-				foreach ($snmp_index_array as $snmp_index => $true) {
-					$snmp_query_array['snmp_index'] = decode_data_query_index($snmp_index, $snmp_query_array['snmp_query_id'], $host_id);
+			}
+		} else {
+			foreach ($selection as $query_id => $graph_types) {
+				$values['sg'][$query_id] ??= [];
+				$index_type = get_best_data_query_index_type($host_id, $query_id);
 
-					$return_array = create_complete_graph_from_template($graph_template_id, $host_id, $snmp_query_array, $values['sg'][$snmp_query_array['snmp_query_id']]);
+				foreach ($graph_types as $query_graph_id => $indexes) {
+					$graph_template_id = db_fetch_cell_prepared('SELECT graph_template_id
+						FROM snmp_query_graph
+						WHERE id = ?',
+						[$query_graph_id]);
 
-					if (cacti_sizeof($return_array)) {
-						thold_raise_message(__esc('Created graph: %s', get_graph_title($return_array['local_graph_id']), 'thold'), MESSAGE_LEVEL_INFO);
+					$snmp_query_array = [
+						'snmp_query_id'       => $query_id,
+						'snmp_index_on'       => $index_type,
+						'snmp_query_graph_id' => $query_graph_id,
+					];
 
-						// lastly push host-specific information to our data sources
-						foreach ($return_array['local_data_id'] as $item) {
-							push_out_host($host_id, $item);
+					foreach ($indexes as $snmp_index => $selected) {
+						$snmp_query_array['snmp_index'] = decode_data_query_index($snmp_index, $query_id, $host_id);
+
+						$return_array = create_complete_graph_from_template($graph_template_id, $host_id, $snmp_query_array, $values['sg'][$query_id]);
+
+						if (cacti_sizeof($return_array)) {
+							thold_raise_message(__esc('Created graph: %s', get_graph_title($return_array['local_graph_id']), 'thold'), MESSAGE_LEVEL_INFO);
+
+							foreach ($return_array['local_data_id'] as $item) {
+								push_out_host($host_id, $item);
+							}
 						}
 					}
 				}

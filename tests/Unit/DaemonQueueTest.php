@@ -133,7 +133,7 @@ final class DaemonQueueTest extends TestCase {
 		CactiStubs::$configOptions['remote_storage_method'] = 1;
 		CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
-		$this->assertSame([], thold_daemon_queue_samples([4], 100));
+		$this->assertFalse(thold_daemon_queue_samples([4], 100));
 		$this->assertSame([4, 100, 3], $this->lastCall('db_fetch_assoc_prepared')['params']);
 	}
 

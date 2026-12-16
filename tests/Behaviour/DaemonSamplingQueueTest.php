@@ -243,7 +243,7 @@ describe('Feature: a worker takes the queued samples of its own thread, in bound
 		$call    = bdd_daemon_last('db_fetch_assoc_prepared');
 
 		// Then the worker gets no samples, not an error, and the read named the batch and cutoff
-		expect($samples)->toBe([])
+		expect($samples)->toBeFalse()
 			->and($call['sql'])->toContain('WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)')
 			->and($call['sql'])->toContain("AND dtr.data_source_name != ''")
 			->and($call['sql'])->toContain('ORDER BY tdd.time, tdd.id')

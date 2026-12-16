@@ -2,6 +2,7 @@
 
 --- develop ---
 * bug: Page synchronous threshold evaluation in 400-row batches
+* perf: Skip restoral preparation for Hi/Low thresholds that remain normal
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades

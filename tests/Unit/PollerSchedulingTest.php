@@ -188,15 +188,37 @@ final class PollerSchedulingTest extends TestCase {
 	}
 
 	public function testLargeRunReadsAndClearsThresholdsInPages(): void {
-		CactiStubs::willReturn('db_fetch_assoc_prepared', [$this->threshold(401)]);
+		$this->assertThresholdPages([$this->threshold(401)], [range(1, 400), [401]]);
+	}
 
-		$this->assertSame(1, thold_check_all_thresholds());
+	public function testFilteredFirstPageStillAdvancesToTheLastThreshold(): void {
+		CactiStubs::willReturn('api_plugin_hook_function', []);
+
+		$this->assertThresholdPages([$this->threshold(401)], [[401]]);
+	}
+
+	public function testExactPageStopsAfterTheEmptyRead(): void {
+		$this->assertThresholdPages([], [range(1, 400)]);
+	}
+
+	private function assertThresholdPages(array $second, array $expected): void {
+		CactiStubs::$configOptions['thold_disable_all'] = 'on';
+		$first = [];
+
+		for ($id = 1; $id <= 400; $id++) {
+			$first[] = $this->threshold($id);
+		}
+
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $first);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $second);
+
+		$this->assertSame(array_sum(array_map('count', $expected)), thold_check_all_thresholds());
 
 		$reads = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400')));
 		$clears = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0')));
 
-		$this->assertSame([[0]], array_column($reads, 'params'));
-		$this->assertSame([[401]], array_column($clears, 'params'));
+		$this->assertSame([[0], [400]], array_column($reads, 'params'));
+		$this->assertSame($expected, array_column($clears, 'params'));
 	}
 
 	/**
