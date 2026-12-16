@@ -1,22 +1,22 @@
 ## ChangeLog
 
---- develop ---
-* bug: Bound notification queue claims so one worker cannot take an entire ready backlog
-* perf: Reuse joined host status and metadata during threshold evaluation
-
-* issue: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
-* perf: Skip restoral preparation for Hi/Low thresholds that remain normal
-* perf: Limit the host token cache to 1,024 devices in long-running threshold workers
-* perf: Read queued daemon samples in pages of 1,000 rows and carry counter values across pages
+--- 2.1 ---
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
-* issue: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
-* issue: Create graphs for every selected graph type and index in the threshold wizard
-* issue: Use the cacti_sizeof() and cacti_count() wrappers instead of the raw sizeof() and count() builtins
-* issue: Take the dashboard snapshot lock as a task in Cacti's process registry on a host-aware Cacti, falling back to GET_LOCK() only where the registry cannot admit one holder across a cluster. Keep the fallback name within MySQL’s 64-character limit
+* issue#1020: Count values with Cacti's cacti_sizeof() and cacti_count() wrappers so a value that is not countable no longer raises a TypeError on PHP 8
+* issue#1021: Take the dashboard snapshot lock as a task in Cacti's process registry on a host-aware Cacti, falling back to GET_LOCK() only where the registry cannot admit one holder across a cluster, and keep the fallback name within MySQL's 64-character limit
+* issue#1022: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
+* issue#1023: Limit the host token cache to 1,024 devices in long-running threshold workers
+* issue#1024: Create graphs for every selected graph type and index in the threshold wizard
+* issue#1025: Read queued daemon samples in pages of 1,000 rows and carry counter values across pages
+* issue#1027: Bound notification queue claims so one worker cannot take an entire ready backlog
+* issue#1028: Skip restoral preparation for Hi/Low thresholds that remain normal
+* issue#1033: Reuse joined host status and metadata during threshold evaluation
+* issue#1035: Preserve threshold and notification settings on saves and upgrades, isolate Threshold Daemon work by collector, and keep processing after an invalid notification
+* issue#1039: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 
 --- 2.0.1 ---
 
