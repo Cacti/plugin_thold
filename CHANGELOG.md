@@ -8,6 +8,7 @@
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
 * issue: Use the cacti_sizeof() and cacti_count() wrappers instead of the raw sizeof() and count() builtins
+* feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
 
 --- 2.0.1 ---
 

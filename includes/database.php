@@ -1160,9 +1160,6 @@ function thold_setup_database(): void {
 	$data['comment']   = 'Holds Transactions to be processed by Thold';
 	api_plugin_db_table_create('thold', 'notification_queue', $data);
 
-	require_once __DIR__ . '/api/schema.php';
-	thold_metric_schema();
-
 	// The Threshold Dashboard's snapshot, kept by the thold run
 	include_once(__DIR__ . '/dashboard_data.php');
 	thold_dash_cache_create();

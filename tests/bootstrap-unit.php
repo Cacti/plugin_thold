@@ -543,7 +543,7 @@ if (!function_exists('api_plugin_hook_function')) {
 	function api_plugin_hook_function($name, $data = '') {
 		CactiStubs::record('api_plugin_hook_function', $name, is_array($data) ? $data : []);
 
-		return CactiStubs::nextReturn('api_plugin_hook_function', $data, $name);
+		return $data;
 	}
 }
 
@@ -807,7 +807,7 @@ if (!function_exists('plugin_maint_check_cacti_host')) {
 }
 
 if (!function_exists('api_plugin_is_enabled')) {
-	function api_plugin_is_enabled($plugin, bool $force = false) {
+	function api_plugin_is_enabled($plugin) {
 		return CactiStubs::nextReturn('api_plugin_is_enabled', false);
 	}
 }
