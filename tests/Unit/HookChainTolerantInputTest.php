@@ -102,3 +102,16 @@ it('does not look up a graph for a create graph payload without an id', function
 	expect(thold_create_graph_thold([]))->toBe([]);
 	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBeEmpty();
 });
+
+it('passes an absent action or poller payload through the hook chain', function () {
+	require_once dirname(__DIR__, 2) . '/includes/polling.php';
+
+	$readings = null;
+
+	expect(thold_poller_output($readings))->toBeNull()
+		->and(thold_graphs_action_prepare(null))->toBeNull()
+		->and(thold_data_source_action_prepare(null))->toBeNull()
+		->and(thold_graphs_action_prepare([]))->toBe([])
+		->and(thold_data_source_action_prepare([]))->toBe([])
+		->and(CactiStubs::$calls)->toBeEmpty();
+});

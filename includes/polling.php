@@ -75,6 +75,26 @@ function thold_poller_bottom(): void {
 }
 
 /**
+ * Classify the elapsed time of one Thold poller invocation.
+ *
+ * @param float $elapsed Elapsed seconds.
+ * @param int $interval Configured polling interval in seconds.
+ *
+ * @return string Threshold level for the poller log.
+ */
+function thold_poller_runtime_level(float $elapsed, int $interval): string {
+	if ($interval <= 0) {
+		return 'normal';
+	}
+
+	if ($elapsed >= $interval) {
+		return 'overrun';
+	}
+
+	return $elapsed >= $interval * 0.75 ? 'warning' : 'normal';
+}
+
+/**
  * Starts a Thold PHP script in the background with the configured PHP
  * binary.
  *
@@ -186,24 +206,26 @@ function thold_cleanup_log(): void {
 function thold_poller_output(?array &$rrd_update_array): ?array {
 	global $config, $debug;
 
+	if ($rrd_update_array === null) {
+		return null;
+	}
+
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 	include_once($config['library_path'] . '/snmp.php');
 
 	$rrd_reindexed      = [];
 	$rrd_time_reindexed = [];
-	$local_data_ids     = '';
 
 	foreach ($rrd_update_array as $item) {
 		if (isset($item['times'][key($item['times'])])) {
 			$local_data_id = (int) $item['local_data_id'];
 
-			$local_data_ids .= ($local_data_ids != '' ? ', ' : '') . $local_data_id;
 			$rrd_reindexed[$local_data_id]      = $item['times'][key($item['times'])];
 			$rrd_time_reindexed[$local_data_id] = key($item['times']);
 		}
 	}
 
-	if ($local_data_ids != '') {
+	if (cacti_sizeof($rrd_reindexed)) {
 		if (read_config_option('thold_daemon_enable') == 'on') {
 			// array_chunk() takes the size of each chunk, not how many to make.
 			$rrd_update_array_chunks = array_chunk($rrd_update_array, 50, true);
@@ -265,35 +287,48 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 		return $rrd_update_array;
 	}
 
-	$after_id = 0;
-	$batch_size = 400;
 	$has_updates = false;
 
-	do {
-		$tholds = db_fetch_assoc_prepared("SELECT td.id, td.name_cache AS thold_name,
-			td.local_graph_id, td.percent_ds, td.expression, td.upper_ds, td.data_type,
-			td.cdef, td.local_data_id, td.data_template_rrd_id, td.lastread,
-			UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
-			td.data_source_name AS name, dtr.data_source_type_id,
-			dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
-			FROM thold_data AS td
-			LEFT JOIN data_template_rrd AS dtr
-			ON dtr.id = td.data_template_rrd_id
-			LEFT JOIN data_template_data AS dtd
-			ON dtd.local_data_id = td.local_data_id
-			WHERE dtr.data_source_name != ''
-			AND td.local_data_id IN($local_data_ids)
-			AND td.id > ?
-			ORDER BY td.id
-			LIMIT $batch_size", [$after_id]);
-		$batch_count = cacti_sizeof($tholds);
+	// All thresholds on one data source use its previous stored sample.
+	// Finish valuing a source batch before writing any of its samples.
+	foreach (array_chunk(array_keys($rrd_reindexed), 400) as $source_ids) {
+		$placeholders = implode(', ', array_fill(0, cacti_count($source_ids), '?'));
+		$after_id     = 0;
+		$sql          = [];
+		$status_sql   = [];
 
-		if (cacti_sizeof($tholds)) {
-			$sql        = [];
-			$status_sql = [];
+		do {
+			$tholds = db_fetch_assoc_prepared("SELECT td.id, td.name_cache AS thold_name,
+				td.local_graph_id, td.percent_ds, td.expression, td.upper_ds, td.data_type,
+				td.cdef, td.local_data_id, td.data_template_rrd_id, td.lastread,
+				UNIX_TIMESTAMP(td.lasttime) AS lasttime, td.oldvalue,
+				td.data_source_name AS name, dtr.data_source_type_id,
+				dtd.rrd_step, dtr.rrd_maximum, dtr.rrd_heartbeat
+				FROM thold_data AS td
+				LEFT JOIN data_template_rrd AS dtr
+				ON dtr.id = td.data_template_rrd_id
+				LEFT JOIN data_template_data AS dtd
+				ON dtd.local_data_id = td.local_data_id
+				WHERE dtr.data_source_name != ''
+				AND td.local_data_id IN ($placeholders)
+				AND td.id > ?
+				ORDER BY td.id
+				LIMIT 400", array_merge($source_ids, [$after_id]));
+
+			if ($tholds === false) {
+				// A failed page could leave related thresholds on different samples.
+				continue 2;
+			}
+
+			$read_count = cacti_sizeof($tholds);
+
+			if (!$read_count) {
+				break;
+			}
+
+			$after_id = (int) $tholds[$read_count - 1]['id'];
 
 			foreach ($tholds as $thold_data) {
-				$after_id = (int) $thold_data['id'];
 				thold_debug("Checking Threshold: Name: '" . $thold_data['thold_name'] . "', Graph: '" . $thold_data['local_graph_id'] . "'");
 
 				$item        = [];
@@ -357,57 +392,58 @@ function thold_poller_output(?array &$rrd_update_array): ?array {
 					$status_sql[] = $sample_rows['status_row'];
 				}
 			}
+		} while ($read_count === 400);
 
-			if (cacti_sizeof($sql)) {
-				foreach (array_chunk($sql, 400) as $chunk) {
-					$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?, FROM_UNIXTIME(?), ?)'));
-					$params       = [];
+		if (cacti_sizeof($sql)) {
+			foreach (array_chunk($sql, 400) as $chunk) {
+				$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?, FROM_UNIXTIME(?), ?)'));
+				$params       = [];
 
-					foreach ($chunk as $row) {
-						$params[] = $row['id'];
-						$params[] = $row['tcheck'];
-						$params[] = $row['lastread'];
-						$params[] = $row['lasttime'];
-						$params[] = $row['oldvalue'];
-					}
-
-					db_execute_prepared('INSERT INTO thold_data
-						(id, tcheck, lastread, lasttime, oldvalue)
-						VALUES ' . $placeholders . '
-						ON DUPLICATE KEY UPDATE
-							tcheck = VALUES(tcheck),
-							lastread = VALUES(lastread),
-							lasttime = VALUES(lasttime),
-							oldvalue = VALUES(oldvalue)',
-						$params);
+				foreach ($chunk as $row) {
+					$params[] = $row['id'];
+					$params[] = $row['tcheck'];
+					$params[] = $row['lastread'];
+					$params[] = $row['lasttime'];
+					$params[] = $row['oldvalue'];
 				}
 
+				db_execute_prepared('INSERT INTO thold_data
+					(id, tcheck, lastread, lasttime, oldvalue)
+					VALUES ' . $placeholders . '
+					ON DUPLICATE KEY UPDATE
+						tcheck = VALUES(tcheck),
+						lastread = VALUES(lastread),
+						lasttime = VALUES(lasttime),
+						oldvalue = VALUES(oldvalue)',
+					$params);
 			}
 
-			if (cacti_sizeof($status_sql)) {
-				foreach (array_chunk($status_sql, 400) as $chunk) {
-					$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?)'));
-					$params       = [];
-
-					foreach ($chunk as $row) {
-						$params[] = $row['id'];
-						$params[] = $row['tcheck'];
-						$params[] = $row['lastread'];
-					}
-
-					db_execute_prepared('INSERT INTO thold_data
-						(id, tcheck, lastread)
-						VALUES ' . $placeholders . '
-						ON DUPLICATE KEY UPDATE
-							tcheck = VALUES(tcheck),
-							lastread = VALUES(lastread)',
-						$params);
-				}
-			}
-
-			$has_updates = $has_updates || cacti_sizeof($sql) || cacti_sizeof($status_sql);
 		}
-	} while ($batch_count === $batch_size);
+
+		if (cacti_sizeof($status_sql)) {
+			foreach (array_chunk($status_sql, 400) as $chunk) {
+				$placeholders = implode(', ', array_fill(0, cacti_sizeof($chunk), '(?, ?, ?)'));
+				$params       = [];
+
+				foreach ($chunk as $row) {
+					$params[] = $row['id'];
+					$params[] = $row['tcheck'];
+					$params[] = $row['lastread'];
+				}
+
+				db_execute_prepared('INSERT INTO thold_data
+					(id, tcheck, lastread)
+					VALUES ' . $placeholders . '
+					ON DUPLICATE KEY UPDATE
+						tcheck = VALUES(tcheck),
+						lastread = VALUES(lastread)',
+					$params);
+			}
+		}
+
+
+		$has_updates = $has_updates || cacti_sizeof($sql) || cacti_sizeof($status_sql);
+	}
 
 	thold_polling_cleanup($has_updates);
 
@@ -443,35 +479,42 @@ function thold_check_all_thresholds(): int {
 		}
 	}
 
-	$sql_query = 'SELECT td.*, h.hostname,
-		h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
-		FROM thold_data AS td
-		LEFT JOIN host AS h
-		ON h.id = td.host_id
-		LEFT JOIN data_template_rrd AS dtr
-		ON dtr.id = td.data_template_rrd_id
-		WHERE ' . thold_enabled_sql() . "
-		$sql_where
-		AND td.tcheck = 1
-		AND h.status = 3
-		AND td.id > ?
-		ORDER BY td.id
-		LIMIT 400";
-
-	$after_id = 0;
 	$total_tholds = 0;
+	$after_id     = 0;
 
 	do {
-		$rows = db_fetch_assoc_prepared($sql_query, [$after_id]);
-		$batch_count = cacti_sizeof($rows);
+		// Bound the candidates before joining host metadata or invoking hooks.
+		$page = db_fetch_assoc_prepared('SELECT id FROM thold_data
+			WHERE id > ? AND tcheck = 1
+			ORDER BY id
+			LIMIT 400', [$after_id]);
+		$page_count = cacti_sizeof($page);
 
-		if (!$batch_count) {
+		if (!$page_count) {
 			break;
 		}
 
-		// Advance using the database page, even when the hook filters it out.
-		$after_id = (int) $rows[$batch_count - 1]['id'];
-		$tholds = api_plugin_hook_function('thold_get_live_hosts', $rows);
+		$ids          = array_map('intval', array_column($page, 'id'));
+		$after_id     = $ids[$page_count - 1];
+		$placeholders = implode(', ', array_fill(0, $page_count, '?'));
+
+		$rows = db_fetch_assoc_prepared('SELECT td.*, h.hostname,
+			h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
+			FROM thold_data AS td
+			INNER JOIN host AS h
+			ON h.id = td.host_id
+			WHERE td.id IN (' . $placeholders . ')
+			AND ' . thold_enabled_sql() . "
+			$sql_where
+			AND td.tcheck = 1
+			AND h.status = 3
+			ORDER BY td.id", $ids);
+
+		if ($rows === false) {
+			break;
+		}
+
+		$tholds  = api_plugin_hook_function('thold_get_live_hosts', $rows);
 		$checked = [];
 
 		foreach (is_array($tholds) ? $tholds : [] as $thold) {
@@ -480,20 +523,16 @@ function thold_check_all_thresholds(): int {
 			$checked[] = (int) $thold['id'];
 		}
 
-		// Clear only thresholds evaluated in this page.
 		if (cacti_sizeof($checked)) {
-			$placeholders = implode(', ', array_fill(0, cacti_sizeof($checked), '?'));
+			$placeholders = implode(', ', array_fill(0, cacti_count($checked), '?'));
 
 			db_execute_prepared('UPDATE thold_data
 				SET tcheck = 0
-				WHERE id IN (' . $placeholders . ')',
-				$checked);
+				WHERE id IN (' . $placeholders . ')', $checked);
 
-			$total_tholds += cacti_sizeof($checked);
+			$total_tholds += cacti_count($checked);
 		}
-
-		unset($rows, $tholds);
-	} while ($batch_count === 400);
+	} while ($page_count === 400);
 
 	return $total_tholds;
 }

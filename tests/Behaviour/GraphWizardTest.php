@@ -426,6 +426,24 @@ describe('Feature: the graphs created by the wizard are saved with the threshold
 		'an empty string'                          => [''],
 	]);
 
+	test('saves each selected graph type under the same data query', function () {
+		$_POST = ['g_4_10_title' => 'Uplink', 'g_4_11_title' => 'Errors'];
+		$first = '1f5708cd5afeeb0e3a67f26c8bdc6db1';
+		$second = '916edb1c6c9d1d43d736c9999ee39c64';
+		CactiStubs::$requestVars = ['selected_graphs_array' => serialize(['sg' => [4 => [10 => [$first => true], 11 => [$second => true]]]])];
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM host_snmp_query', 1);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM snmp_query_graph', 77);
+		CactiStubs::willAlwaysReturn('create_complete_graph_from_template', ['local_graph_id' => 31, 'local_data_id' => [501]]);
+
+		thold_new_graphs_save(2);
+
+		$calls = CactiStubs::callsTo('create_complete_graph_from_template');
+		$queries = array_column(array_column($calls, 'params'), 1);
+
+		expect(array_column($queries, 'snmp_query_graph_id'))->toBe([10, 11])
+			->and(array_column($queries, 'snmp_index'))->toBe(['idx-' . $first, 'idx-' . $second]);
+	});
+
 	test('every selected data query row becomes a graph on the device and is reported', function () {
 		// Given two rows of data query 4 chosen for graph template 10 on device 2, with a custom graph title
 		$_POST                   = ['g_4_10_title' => 'Uplink'];

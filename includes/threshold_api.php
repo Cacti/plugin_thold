@@ -420,13 +420,6 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 			return false;
 		}
 
-		if (get_request_var('id') > 0) {
-			db_execute_prepared('UPDATE thold_data
-				SET template_enabled = "on", thold_per_enabled = ?
-				WHERE id = ?',
-				[$thold_per_enabled, get_request_var('id')]);
-		}
-
 		// Another threshold may watch the same data source, so an edited threshold is found by its id
 		$data = db_fetch_row_prepared('SELECT id, thold_template_id
 			FROM thold_data
@@ -434,6 +427,19 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 			AND data_template_rrd_id = ?' . ($posted_id > 0 ? '
 			AND id = ?' : ''),
 			$posted_id > 0 ? [$local_data_id, $data_template_rrd_id, $posted_id] : [$local_data_id, $data_template_rrd_id]);
+
+		if (empty($data['id']) || empty($data['thold_template_id'])) {
+			thold_raise_message(__('The Threshold could not be saved', 'thold'), MESSAGE_LEVEL_ERROR);
+
+			return false;
+		}
+
+		if ($posted_id > 0) {
+			db_execute_prepared('UPDATE thold_data
+				SET template_enabled = "on", thold_per_enabled = ?
+				WHERE id = ?',
+				[$thold_per_enabled, $posted_id]);
+		}
 
 		thold_template_update_threshold($data['id'], $data['thold_template_id']);
 
@@ -683,7 +689,7 @@ function save_thold(?string &$return_url = null): int|string|false|null {
 	$save = thold_apply_command_columns($save, 'thold_data');
 
 	// SNMP Information
-	$save['snmp_event_category']         = get_filter_request_var('snmp_event_category');
+	$save['snmp_event_category']         = get_nfilter_request_var('snmp_event_category');
 	$save['snmp_event_description']      = get_nfilter_request_var('snmp_event_description');
 	$save['snmp_event_severity']         = isset_request_var('snmp_event_severity') ? get_nfilter_request_var('snmp_event_severity') : 4;
 	$save['snmp_event_warning_severity'] = isset_request_var('snmp_event_warning_severity') ? get_nfilter_request_var('snmp_event_warning_severity') : 3;

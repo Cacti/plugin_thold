@@ -946,3 +946,55 @@ describe('Feature: a poll queues an alert and a worker mails it', function () {
 			->and(CactiStubs::$mail[0]['subject'])->toBe('ALERT: CPU utilisation went above Threshold of 90.00 with 95.00');
 	});
 });
+
+describe('Feature: malformed command notifications do not stop delivery', function () {
+	test('a bad threshold command fails once and the next mail is delivered', function ($event) {
+		bdd_queue_serve([
+			['id' => 31, 'topic' => 'thold_cmd', 'event_data' => $event],
+			bdd_queue_mail_row(32),
+		]);
+
+		process_non_device_notifications(77, 'all', 0);
+
+		$updates = bdd_queue_completions();
+		expect($updates)->toHaveCount(2)
+			->and($updates[0]['sql'])->toContain('event_processed = 1')->toContain('AND process_id = ?')
+			->and($updates[0]['params'][0])->toBe(1)
+			->and($updates[0]['params'][1])->toBe('Invalid command notification data')
+			->and(array_slice($updates[0]['params'], -2))->toBe([31, 77])
+			->and(array_slice($updates[1]['params'], -2))->toBe([32, 77])
+			->and(CactiStubs::$mail)->toHaveCount(1);
+	})->with([
+		'empty payload'              => [''],
+		'invalid JSON'               => ['{'],
+		'blank command'              => ['{"command":"  ","data":{"id":1},"environment":[]}'],
+		'command with a null byte'   => ['{"command":"true\u0000","data":{"id":1},"environment":[]}'],
+		'missing row'                => ['{"command":"true","environment":[]}'],
+		'missing ID'                 => ['{"command":"true","data":{},"environment":[]}'],
+		'malformed environment'      => ['{"command":"true","data":{"id":1},"environment":[[]]}'],
+	]);
+
+	test('an invalid device command is completed only by the worker that claimed it', function () {
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [
+			['id' => 41, 'topic' => 'thold_dhost_cmd', 'event_data' => 'null'],
+			['id' => 42, 'topic' => 'thold_uhost_cmd', 'event_data' => '{"command":"true","data":{"id":"7"}}'],
+		]);
+
+		process_device_notifications(88, 'all', 0);
+
+		$updates = bdd_queue_completions();
+		expect($updates)->toHaveCount(2)
+			->and($updates[0]['params'][0])->toBe(1)
+			->and(array_slice($updates[0]['params'], -2))->toBe([41, 88])
+			->and($updates[1]['params'][0])->toBe(0)
+			->and(array_slice($updates[1]['params'], -2))->toBe([42, 88]);
+	});
+
+	test('logging command output tolerates a missing source row', function ($data) {
+		$output = [];
+
+		thold_process_command_output($output, 1, 'thold_cmd', $data);
+
+		expect(CactiStubs::$log[0])->toContain('Missing object ID');
+	})->with([[''], [[]]]);
+});

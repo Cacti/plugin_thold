@@ -330,22 +330,20 @@ function autocreate(array|int|string|null $device_ids, array|string $graph_ids =
 					[$data_source['thold_template_id']]);
 
 				if (cacti_sizeof($template)) {
-					foreach ($data_sources as $inner_data_source) {
-						// Don't create a second threshold for a data source that already has a threshold
-						if ($inner_data_source['snmp_query_id'] > 0) {
-							$exists = db_fetch_cell_prepared('SELECT id
-								FROM thold_data
-								WHERE local_data_id = ?
-								AND thold_template_id = ?
-								AND data_template_rrd_id = ?',
-								[$local_data_id, $template['id'], $data_template_rrd_id]);
-						} else {
-							$exists = false;
-						}
+					// Don't create a second threshold for a data source that already has a threshold
+					if ($data_source['snmp_query_id'] > 0) {
+						$exists = db_fetch_cell_prepared('SELECT id
+							FROM thold_data
+							WHERE local_data_id = ?
+							AND thold_template_id = ?
+							AND data_template_rrd_id = ?',
+							[$local_data_id, $template['id'], $data_template_rrd_id]);
+					} else {
+						$exists = false;
+					}
 
-						if (!$exists && thold_create_from_template($local_data_id, $local_graph_id, $data_template_rrd_id, $template, $message)) {
-							$created++;
-						}
+					if (!$exists && thold_create_from_template($local_data_id, $local_graph_id, $data_template_rrd_id, $template, $message)) {
+						$created++;
 					}
 				}
 			}
@@ -497,6 +495,7 @@ function thold_template_update_threshold(int|string|null $id, int|string|null $t
 		td.bl_fail_trigger = tt.bl_fail_trigger, td.bl_alert = tt.bl_alert, td.bl_thold_valid = 0,
 		td.repeat_alert = tt.repeat_alert, td.data_type = tt.data_type, td.cdef = tt.cdef,
 		td.percent_ds = tt.percent_ds, td.expression = tt.expression, td.upper_ds = tt.upper_ds,
+		td.show_units = tt.show_units, td.units_suffix = tt.units_suffix, td.decimals = tt.decimals,
 		td.exempt = tt.exempt, td.reset_ack = tt.reset_ack, td.persist_ack = tt.persist_ack,
 		td.thold_hrule_alert = tt.thold_hrule_alert, td.thold_hrule_warning = tt.thold_hrule_warning,
 		td.skipscale = tt.skipscale, td.restored_alert = tt.restored_alert,

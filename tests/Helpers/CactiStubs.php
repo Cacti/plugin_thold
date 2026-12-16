@@ -65,6 +65,9 @@ final class CactiStubs {
 	 */
 	public static $requestVars = [];
 
+	/** @var array<string, int> Filters applied to request fields. */
+	public static $requestFilters = [];
+
 	/**
 	 * Values handed back by read_config_option(), keyed by option name.
 	 *
@@ -106,6 +109,7 @@ final class CactiStubs {
 		self::$matchedReturns = [];
 		self::$stickyReturns  = [];
 		self::$requestVars    = [];
+		self::$requestFilters = [];
 		self::$configOptions  = [];
 		self::$log            = [];
 		self::$mail           = [];

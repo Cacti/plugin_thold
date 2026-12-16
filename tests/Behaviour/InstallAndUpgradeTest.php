@@ -69,6 +69,14 @@ if (!function_exists('db_add_index')) {
 	}
 }
 
+if (!function_exists('db_remove_column')) {
+	function db_remove_column($table, $column, $log = true, $db_conn = false) {
+		CactiStubs::record('db_remove_column', $table, [$column]);
+
+		return true;
+	}
+}
+
 // The Cacti version the bootstrap detected, restored after the scenarios that pretend otherwise.
 $GLOBALS['bdd_install_cacti_version'] = $GLOBALS['config']['cacti_version'];
 
@@ -461,7 +469,7 @@ describe('Feature: the tables the plugin creates', function () {
 		expect($core)->toBe([]);
 	});
 
-	test('the settings value column is widened and thresholds without a template are enabled', function ($fragment) {
+	test('schema setup widens columns without rewriting threshold enable flags', function ($fragment) {
 		// Given the plugin builds its schema
 		thold_setup_database();
 
@@ -471,11 +479,11 @@ describe('Feature: the tables the plugin creates', function () {
 		}, CactiStubs::callsTo('db_execute'));
 
 		// Then the expected statement is among them
-		expect($statements)->toContain($fragment);
+		expect($statements)->toContain($fragment)
+			->not->toContain('UPDATE thold_data SET thold_enabled = "on" WHERE thold_template_id = 0 OR template_enabled != "on"');
 	})->with([
 		'a wider settings value' => ["ALTER TABLE settings MODIFY COLUMN `value` varchar(4096) NOT NULL default ''"],
 		'a log current column'   => ['ALTER TABLE plugin_thold_log MODIFY COLUMN current varchar(64) NOT NULL default ""'],
-		'thresholds enabled'     => ['UPDATE thold_data SET thold_enabled = "on" WHERE thold_template_id = 0 OR template_enabled != "on"'],
 	]);
 
 	test('the device screen hooks are registered by the schema build as well', function () {
@@ -648,6 +656,63 @@ describe('Feature: an upgrade keeps the schema it builds and runs once', functio
 		expect(array_filter($GLOBALS['bdd_install_schema'], fn($call) => $call[0] === 'db_add_index' && strpos($call[1], 'plugin_thold_host') === 0))->toBe([])
 			->and(array_values(array_map(fn($call) => preg_replace('/\s+/', ' ', $call['sql']), $deduped)))->toHaveCount(1)
 			->and(array_values($deduped)[0]['sql'])->toContain('DELETE newer FROM plugin_thold_host AS newer');
+	});
+});
+
+describe('Feature: the legacy CLI migrates each threshold and template independently', function () {
+	beforeEach(function () {
+		require_once dirname(__DIR__) . '/Fixtures/upgrade-schema-helpers.php';
+
+		// Load the real version gates and migrations without running the CLI dispatcher.
+		if (!function_exists('thold_upgrade_legacy_database')) {
+			$source = file_get_contents(dirname(__DIR__, 2) . '/cli/upgrade_legacy.php');
+			$start  = strpos($source, 'function thold_legacy_steps(');
+			$end    = strpos($source, 'function display_version(');
+
+			$this::requireExtractedCode(substr($source, $start, $end - $start));
+		}
+	});
+
+	test('only empty bodies inherit the matching global alert or warning', function () {
+		$db = new PDO('sqlite::memory:');
+		$db->exec('CREATE TABLE thold_data (email_body TEXT, email_body_warn TEXT)');
+		$db->exec("INSERT INTO thold_data VALUES ('', 'Local warning'), ('Local alert', '')");
+		$db->exec('CREATE TABLE thold_template AS SELECT * FROM thold_data');
+
+		CactiStubs::$configOptions['thold_alert_text']   = 'Global alert';
+		CactiStubs::$configOptions['thold_warning_text'] = 'Global warning';
+		thold_upgrade_legacy_database('1.0.5');
+
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			if (str_contains($call['sql'], 'SET email_body')) {
+				$db->prepare($call['sql'])->execute($call['params']);
+			}
+		}
+
+		$expected = [
+			['Global alert', 'Local warning'],
+			['Local alert', 'Global warning'],
+		];
+
+		expect($db->query('SELECT * FROM thold_data ORDER BY rowid')->fetchAll(PDO::FETCH_NUM))->toBe($expected)
+			->and($db->query('SELECT * FROM thold_template ORDER BY rowid')->fetchAll(PDO::FETCH_NUM))->toBe($expected);
+	});
+
+	test('the last change comes from the most recent qualifying log entry for each threshold', function () {
+		$db = new PDO('sqlite::memory:');
+		$db->exec('CREATE TABLE plugin_thold_log (threshold_id INTEGER, time INTEGER, status INTEGER)');
+		$db->exec('INSERT INTO plugin_thold_log VALUES (7, 100, 0), (7, 120, 4), (8, 200, 1), (8, 250, 99), (9, 300, 99)');
+
+		thold_upgrade_legacy_database('1.2.3');
+
+		// The outer joined UPDATE is MySQL-specific. Run its log selection against the fixture.
+		$sql = implode("\n", array_column(CactiStubs::callsTo('db_execute'), 'sql'));
+		expect(preg_match('/LEFT JOIN \((.*?)\) AS ptl/s', $sql, $matches))->toBe(1);
+
+		$rows = $db->query($matches[1])->fetchAll(PDO::FETCH_NUM);
+		sort($rows);
+
+		expect($rows)->toBe([[7, 120], [8, 200]]);
 	});
 });
 

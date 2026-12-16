@@ -120,6 +120,11 @@ try {
 	// Samples come oldest first and stop at the cutoff.
 	$samples = thold_daemon_queue_samples([1], $now);
 	$check(array_map('intval', array_column($samples, 'rrd_time_reindexed')) === [$now - 300, $now - 200, $now - 100], 'threshold 1 samples, oldest first, before the cutoff');
+	db_execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+	db_execute('START TRANSACTION');
+	$paged = iterator_to_array(thold_daemon_queue_sample_pages([1], $now, 2));
+	db_execute('COMMIT');
+	$check($paged === $samples, 'sample pages return exactly the same rows in chronological order');
 	$check(cacti_sizeof($samples) && $samples[0]['name'] === 'traffic_in' && (int) $samples[0]['thold_id'] === 1, 'samples carry the threshold and data source columns');
 
 	// Checks: one row per threshold, not one per queued sample.

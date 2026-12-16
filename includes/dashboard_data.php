@@ -634,20 +634,45 @@ function thold_dash_cache_set(array $buckets, int $taken): bool {
 
 /**
  * Take or release the lock that lets one request rebuild the snapshot while
- * concurrent ones, such as two viewers refreshing at once, read live.
+ * concurrent ones, such as two viewers refreshing at once, read live. The
+ * lock is a task in Cacti's process registry where that admits one holder
+ * across a database cluster, and a named lock otherwise.
  *
  * @param bool $take Take the lock (true) or release it (false).
  *
  * @return bool Whether the lock was taken.
  */
 function thold_dash_cache_lock(bool $take): bool {
+	include_once(__DIR__ . '/functions.php');
+
+	// Preserve existing lock names that fit. MySQL rejects
+	// names longer than 64 characters, including the database prefix.
+	$name = "CONCAT(DATABASE(), ':thold_dashboard_cache')";
+	$lock = "IF(CHAR_LENGTH($name) > 64, SHA2($name, 256), $name)";
+
 	if (!$take) {
-		db_fetch_cell("SELECT RELEASE_LOCK('thold_dashboard_cache')");
+		if (!empty($GLOBALS['thold_dash_cache_lease'])) {
+			thold_task_unlock('dashboard_cache', 0);
+		} else {
+			db_fetch_cell("SELECT RELEASE_LOCK($lock)");
+		}
+
+		unset($GLOBALS['thold_dash_cache_lease']);
 
 		return false;
 	}
 
-	return (int) db_fetch_cell("SELECT GET_LOCK('thold_dashboard_cache', 0)") === 1;
+	$registered = thold_task_lock('dashboard_cache', 0, 0, 600);
+
+	if ($registered !== null) {
+		$GLOBALS['thold_dash_cache_lease'] = $registered;
+
+		return $registered;
+	}
+
+	$GLOBALS['thold_dash_cache_lease'] = false;
+
+	return (int) db_fetch_cell("SELECT GET_LOCK($lock, 0)") === 1;
 }
 
 /**
