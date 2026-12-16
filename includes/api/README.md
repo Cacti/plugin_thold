@@ -47,6 +47,8 @@ An invalid input throws `InvalidArgumentException` with message `INVALID_ARGUMEN
 
 ## In-memory inputs and results
 
+Both evaluation and replay accept a full threshold snapshot as the definition and a state snapshot as the initial state. You can also pass the individual `definition` and `state` arrays. Replay carries the decision state forward after every sample.
+
 For a proposed threshold or plugin metric, supply a definition and state directly. This needs no RRD or live threshold. Both calculations use only their arguments.
 
 ```php

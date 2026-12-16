@@ -70,6 +70,13 @@ it('discovers the PHP operations and reads the allowed graph as the explicit use
 		->and(CactiStubs::callsTo('is_graph_allowed')[0]['params'])->toBe([41, 25])
 		->and(CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['params'])->toBe([127, 3]);
 
+	$samples  = [['timestamp'=>1, 'value'=>91], ['timestamp'=>2, 'value'=>91], ['timestamp'=>3, 'value'=>65]];
+	$expected = TholdSimulationApi::replay($this->caller,$this->definition,$this->prior,$samples);
+	expect(TholdSimulationApi::replay($this->caller,$snapshot,$snapshot,$samples))->toBe($expected)
+		->and(TholdSimulationApi::replay($this->caller,$snapshot,$this->prior,$samples))->toBe($expected)
+		->and(TholdSimulationApi::replay($this->caller,$this->definition,$snapshot,$samples))->toBe($expected)
+		->and($expected[1]['triggered'])->toBeTrue();
+
 	foreach ([['local_graph_id' => 12], ['data_type' => 1, 'cdef' => 7], ['thold_type' => 2]] as $change) {
 		CactiStubs::willReturn('db_fetch_assoc_prepared', [$change + $row]);
 		expect(fn () => TholdThresholdApi::get($this->caller, 127))->toThrow(RuntimeException::class,

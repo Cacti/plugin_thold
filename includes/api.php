@@ -224,16 +224,19 @@ final class TholdEvaluationApi {
 	 *
 	 * @param  array<string, mixed> $context
 	 * @param  array<string, mixed> $definition
-	 * @param  array<string, int>   $state
+	 * @param  array<string, mixed> $state
 	 * @param  array<string, mixed> $sample
 	 * @return array<string, mixed>
 	 */
 	public static function evaluate(array $context, array $definition, array $state, array $sample): array {
 		thold_api_user($context);
 
-		if (isset($definition['definition'],$state['state'])) {
+		if (is_array($definition['definition'] ?? null)) {
 			$definition = $definition['definition'];
-			$state      = $state['state'];
+		}
+
+		if (is_array($state['state'] ?? null)) {
+			$state = $state['state'];
 		}
 
 		if (($definition['mode'] ?? '') === 'time') {
@@ -300,7 +303,7 @@ final class TholdSimulationApi {
 	/**
 	 * @param  array<string, mixed>       $context
 	 * @param  array<string, mixed>       $definition
-	 * @param  array<string, int>         $state
+	 * @param  array<string, mixed>       $state
 	 * @param  list<array<string, mixed>> $samples
 	 * @return list<array<string, mixed>>
 	 */
