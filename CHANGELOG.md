@@ -14,6 +14,7 @@
 * issue: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
 * issue: Create graphs for every selected graph type and index in the threshold wizard
 * issue: Use the cacti_sizeof() and cacti_count() wrappers instead of the raw sizeof() and count() builtins
+* issue: Take the dashboard snapshot lock as a task in Cacti's process registry on a host-aware Cacti, falling back to GET_LOCK() only where the registry cannot admit one holder across a cluster. Keep the fallback name within MySQL’s 64-character limit
 
 --- 2.0.1 ---
 
