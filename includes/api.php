@@ -77,7 +77,7 @@ final class TholdThresholdApi {
 			throw new InvalidArgumentException('INVALID_ARGUMENT');
 		}
 
-		if (!thold_mcp_can_view($user)) {
+		if (!thold_mcp_can_view($user) || !thold_api_enabled($user)) {
 			throw new RuntimeException('FORBIDDEN');
 		}
 

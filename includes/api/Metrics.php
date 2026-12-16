@@ -39,7 +39,13 @@ final class TholdSampleApi {
 		$results = [];
 
 		foreach ($keys as $key) {
-			$results[$key] = self::process($context,$key);
+			try {
+				$results[$key] = self::process($context,$key);
+			} catch (RuntimeException $error) {
+				// The samples stay pending. The oldest binding comes first on every run,
+				// so its failure must not keep the others from being evaluated.
+				$results[$key] = ['error'=>$error->getMessage()];
+			}
 		}
 
 		return $results;
@@ -108,6 +114,10 @@ final class TholdSampleApi {
 
 		if ($listId) {
 			thold_api_realm($context,'notify_lists.php');
+
+			if (!thold_api_statement('SELECT id FROM plugin_notification_lists WHERE id=?',[$listId])->fetchColumn()) {
+				throw new RuntimeException('NOT_FOUND');
+			}
 		}
 
 		TholdEvaluationApi::evaluate($context,$definition,self::EMPTY_STATE,['value'=>null, 'timestamp'=>0]);
@@ -263,14 +273,15 @@ final class TholdSampleApi {
 		$list  = (int)$binding['list_id'];
 		$route = thold_api_statement("SELECT emails, bcc_emails FROM plugin_notification_lists WHERE id=? AND enabled='on'",[$list])->fetch(PDO::FETCH_ASSOC);
 		$to    = trim((string)($route['emails'] ?? ''));
+		$bcc   = trim((string)($route['bcc_emails'] ?? ''));
 
-		if ($to === '') {
+		if ($to === '' && $bcc === '') {
 			throw new RuntimeException('UNAVAILABLE');
 		}
 
 		$subject = $binding['name'] . ' ' . $transition;
 		$mail    = ['from'=> [read_config_option('settings_from_email'), read_config_option('settings_from_name')],
-			'to'             => $to, 'cc'=>'', 'bcc'=>$route['bcc_emails'] ?? '', 'replyto'=>'', 'subject'=>$subject,
+			'to'             => $to, 'cc'=>'', 'bcc'=>$bcc, 'replyto'=>'', 'subject'=>$subject,
 			'body'           => $subject, 'body_text'=>$subject, 'attachments'=>[], 'headers'=>[], 'html'=>false];
 		thold_api_statement("INSERT INTO notification_queue (topic,notification_list_id,host_id,object_name,event_data)
 			VALUES ('thold_mail',?,?,?,?)",[$list, $binding['device_id'], $binding['name'], json_encode($mail,JSON_THROW_ON_ERROR)]);

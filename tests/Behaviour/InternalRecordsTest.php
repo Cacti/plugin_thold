@@ -179,7 +179,7 @@ it('evaluates ordered plugin samples once and queues both live transitions',func
 it('rolls back an unrouteable delivery and validates metric ownership and payloads',function () {
 	$c        = $this->c;
 	$m        = $this->m;
-	$register = fn ($extra) =>TholdSampleApi::register($c,$extra + $m,$this->def,99);
+	$register = fn ($extra,$list = 8) =>TholdSampleApi::register($c,$extra + $m,$this->def,$list);
 
 	foreach ([['provider'=>'bad name'], ['dimensions'=>[1]], ['device_id'=>-1], ['units'=>''], ['interval'=>0]] as $bad) {
 		expect(fn () =>$register($bad))->toThrow(InvalidArgumentException::class);
@@ -188,7 +188,9 @@ it('rolls back an unrouteable delivery and validates metric ownership and payloa
 	expect(fn () =>$register(['graph_id'=>7]))->toThrow(RuntimeException::class,'NOT_FOUND')
 		->and(fn () =>$register(['graph_id'=>6]))->toThrow(RuntimeException::class,'NOT_FOUND')
 		->and(fn () =>TholdSampleApi::batch($c,[]))->toThrow(InvalidArgumentException::class);
+	expect(fn () =>$register(['graph_id'=>5],99))->toThrow(RuntimeException::class,'NOT_FOUND');
 	$key    = $register(['graph_id'=>5]);
+	$this->db->exec("UPDATE plugin_notification_lists SET enabled='' WHERE id=8");
 	$record = $m + ['timestamp'=>time() - 2, 'sample_id'=>'s1', 'value'=>95];
 	expect(fn () =>TholdSampleApi::batch($c,[$record, $m]))->toThrow(InvalidArgumentException::class)
 		->and($this->db->query('SELECT COUNT(*) FROM plugin_thold_api_samples')->fetchColumn())->toBe(0);
@@ -196,6 +198,33 @@ it('rolls back an unrouteable delivery and validates metric ownership and payloa
 	expect(fn () =>TholdSampleApi::process($c,$key))->toThrow(RuntimeException::class,'UNAVAILABLE')
 		->and(fn () =>TholdSampleApi::process($c,$key,0))->toThrow(InvalidArgumentException::class)
 		->and($this->db->query("SELECT COUNT(*) FROM plugin_thold_api_samples WHERE status='pending'")->fetchColumn())->toBe(2);
+});
+
+it('drains the other bindings when the oldest one cannot be delivered',function () {
+	$c = $this->c;
+	$m = $this->m;
+	$this->db->exec("INSERT INTO plugin_notification_lists VALUES (9,'on','',''),(10,'on','','bcc@example.org')");
+	$keys = [];
+
+	foreach ([9, 10] as $list) {
+		$metric        = ['metric'=>"list_$list"] + $m;
+		$keys[$list]   = TholdSampleApi::register($c,$metric,$this->def,$list);
+		$record        = $metric + ['value'=>95];
+		TholdSampleApi::batch($c,[$record + ['timestamp'=>time() - 2, 'sample_id'=>'s1'], $record + ['timestamp'=>time() - 1, 'sample_id'=>'s2']]);
+		$this->db->exec('UPDATE plugin_thold_api_samples SET received=received-10');
+	}
+
+	$results = TholdSampleApi::drain($c);
+	expect(array_keys($results))->toBe([$keys[9], $keys[10]])
+		->and($results[$keys[9]])->toBe(['error'=>'UNAVAILABLE'])
+		->and(array_column($results[$keys[10]],'transition'))->toBe(['breached'])
+		->and(json_decode($this->db->query('SELECT event_data FROM notification_queue')->fetchColumn(),true)['bcc'])->toBe('bcc@example.org');
+});
+
+it('refuses an account that is disabled in Cacti',function () {
+	CactiStubs::willReturnFor('db_fetch_cell_prepared','user_auth','');
+	expect(fn () =>TholdSampleApi::drain($this->c))->toThrow(RuntimeException::class,'FORBIDDEN')
+		->and(fn () =>TholdThresholdApi::get($this->c,1))->toThrow(RuntimeException::class,'FORBIDDEN');
 });
 
 it('normalizes connection failures and refuses nested transactions',function () {

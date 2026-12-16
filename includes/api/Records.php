@@ -77,11 +77,16 @@ function thold_api_realm(array $context, string $file = 'thold_graph.php'): int 
 	$user = thold_api_user($context);
 	$id   = (int) db_fetch_cell_prepared('SELECT id FROM plugin_realms WHERE plugin = ? AND FIND_IN_SET(?, file)', ['thold', $file]);
 
-	if (!$id || !(int) read_config_option('auth_method') || !is_realm_allowed($id + 100, $user)) {
+	if (!$id || !(int) read_config_option('auth_method') || !is_realm_allowed($id + 100, $user) || !thold_api_enabled($user)) {
 		throw new RuntimeException('FORBIDDEN');
 	}
 
 	return $user;
+}
+
+/** Cacti keeps a disabled account's realms, so is_realm_allowed() alone still accepts it. */
+function thold_api_enabled(int $user): bool {
+	return (bool) db_fetch_cell_prepared("SELECT id FROM user_auth WHERE id = ? AND enabled = 'on'", [$user]);
 }
 
 /**
