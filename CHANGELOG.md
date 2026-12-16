@@ -2,6 +2,7 @@
 
 --- develop ---
 * bug: Bound notification queue claims so one worker cannot take an entire ready backlog
+* perf: Reuse joined host status and metadata during threshold evaluation
 
 * issue: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 * perf: Skip restoral preparation for Hi/Low thresholds that remain normal

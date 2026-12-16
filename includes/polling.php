@@ -499,7 +499,7 @@ function thold_check_all_thresholds(): int {
 		$placeholders = implode(', ', array_fill(0, $page_count, '?'));
 
 		$rows = db_fetch_assoc_prepared('SELECT td.*, h.hostname,
-			h.description, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
+			h.description, h.status, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id
 			FROM thold_data AS td
 			INNER JOIN host AS h
 			ON h.id = td.host_id

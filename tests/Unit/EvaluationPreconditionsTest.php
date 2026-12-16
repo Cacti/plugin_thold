@@ -54,6 +54,33 @@ it('builds a stand-in device during polling and refuses a device that is not up'
 	expect(thold_evaluation_device(['id' => 5, 'host_id' => 2]))->toBeNull();
 });
 
+it('reuses joined host status and metadata without a host lookup', function () {
+	$host = thold_evaluation_device([
+		'id'             => 5,
+		'host_id'        => 2,
+		'status'         => 3,
+		'hostname'       => 'router.example',
+		'description'    => 'Core router',
+		'dnotes'         => 'Rack 4',
+		'snmp_engine_id' => 'engine',
+	]);
+
+	expect($host)->toBe([
+		'id'             => 2,
+		'status'         => 3,
+		'hostname'       => 'router.example',
+		'description'    => 'Core router',
+		'notes'          => 'Rack 4',
+		'snmp_engine_id' => 'engine',
+		'thold_id'       => 5,
+	])->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
+});
+
+it('refuses a joined host that is not up without a host lookup', function () {
+	expect(thold_evaluation_device(['id' => 5, 'host_id' => 2, 'status' => 1]))->toBeNull()
+		->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
+});
+
 it('does not evaluate a threshold whose device no longer exists (#979)', function () {
 	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM host', false);
 
