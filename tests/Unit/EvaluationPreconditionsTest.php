@@ -76,6 +76,11 @@ it('reuses joined host status and metadata without a host lookup', function () {
 	])->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
 });
 
+it('refuses a joined host that is not up without a host lookup', function () {
+	expect(thold_evaluation_device(['id' => 5, 'host_id' => 2, 'status' => 1]))->toBeNull()
+		->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
+});
+
 it('does not evaluate a threshold whose device no longer exists (#979)', function () {
 	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM host', false);
 
