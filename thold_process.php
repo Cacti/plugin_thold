@@ -147,20 +147,29 @@ while (true) {
 		usleep(1);
 
 		$start_time = time();
+		$after_id = 0;
+		$batches = 0;
 
-		$tholds = thold_get_thresholds_precheck($thread, $start_time);
+		while (true) {
+			$tholds = thold_get_thresholds_precheck($thread, $start_time, $after_id, 400);
 
-		$total_tholds = cacti_sizeof($tholds);
+			if (!cacti_sizeof($tholds)) {
+				break;
+			}
 
-		thold_daemon_debug(sprintf('Found %u Thresholds to check for current values.', $total_tholds), $thread);
+			$batches++;
+			$batch_start_id = $after_id;
+			thold_daemon_debug(sprintf('Found %u Thresholds to check for current values in batch %u.', cacti_sizeof($tholds), $batches), $thread);
 
-		if (cacti_sizeof($tholds)) {
 			$rrd_reindexed      = [];
 			$rrd_time_reindexed = [];
+			$threshold_ids = [];
 
 			thold_daemon_debug('Getting current values and normalizing multi-item Data Sources for Thresholds', $thread);
 
 			foreach ($tholds as $thold_data) {
+				$threshold_ids[] = (int) $thold_data['thold_id'];
+				$after_id = max($after_id, (int) $thold_data['thold_id']);
 				$item = [];
 
 				if (substr($thold_data['rrd_reindexed'], 0, 1) == 'a') {
@@ -216,7 +225,9 @@ while (true) {
 				}
 			}
 
-			$tholds = thold_get_thresholds_tholdcheck($thread, $start_time);
+			heartbeat_process('thold', 'child', $thread);
+
+			$tholds = thold_get_thresholds_tholdcheck($thread, $start_time, $batch_start_id, 400);
 
 			$total_tholds = cacti_sizeof($tholds);
 
@@ -236,25 +247,33 @@ while (true) {
 
 			$end = microtime(true);
 
-			if (read_config_option('remote_storage_method') == 1) {
-				db_execute_prepared('DELETE ptdd
-					FROM plugin_thold_daemon_data AS ptdd
-					INNER JOIN thold_data AS td
-					ON ptdd.id = td.id
-					WHERE ptdd.poller_id = ?
-					AND td.thread_id = ?
-					AND ptdd.time <= FROM_UNIXTIME(?)',
-					[$config['poller_id'], $thread, $start_time]);
-			} else {
-				db_execute_prepared('DELETE ptdd
-					FROM plugin_thold_daemon_data AS ptdd
-					INNER JOIN thold_data AS td
-					ON ptdd.id = td.id
-					WHERE td.thread_id = ?
-					AND ptdd.time <= FROM_UNIXTIME(?)',
-					[$thread, $start_time]);
+			$threshold_ids = array_values(array_unique($threshold_ids));
+
+			if (cacti_sizeof($threshold_ids)) {
+				$placeholders = implode(', ', array_fill(0, cacti_sizeof($threshold_ids), '?'));
+
+				if (read_config_option('remote_storage_method') == 1) {
+					db_execute_prepared('DELETE FROM plugin_thold_daemon_data
+						WHERE poller_id = ?
+						AND id IN (' . $placeholders . ')
+						AND time <= FROM_UNIXTIME(?)',
+						array_merge([$config['poller_id']], $threshold_ids, [$start_time]));
+				} else {
+					db_execute_prepared('DELETE FROM plugin_thold_daemon_data
+						WHERE id IN (' . $placeholders . ')
+						AND time <= FROM_UNIXTIME(?)',
+						array_merge($threshold_ids, [$start_time]));
+				}
 			}
-		} else {
+
+			heartbeat_process('thold', 'child', $thread);
+
+			if (cacti_sizeof($tholds) < 400) {
+				break;
+			}
+		}
+
+		if (!$batches) {
 			sleep(5);
 
 			$cnn_id = thold_db_reconnect($cnn_id);
@@ -332,7 +351,7 @@ function thold_daemon_debug($message, $thread) {
  * @global array $config Cacti global configuration array; used when
  *                       remote storage is configured.
  */
-function thold_get_thresholds_tholdcheck($thread, $start_time) {
+function thold_get_thresholds_tholdcheck($thread, $start_time, $after_id = 0, $limit = 400) {
 	global $config;
 
 	// check all thresholds
@@ -352,10 +371,13 @@ function thold_get_thresholds_tholdcheck($thread, $start_time) {
 			AND td.thold_enabled = 'on'
 			AND td.thold_per_enabled = 'on'
 			AND td.tcheck = 1
-			AND h.status = 3";
+			AND td.id > ?
+			AND h.status = 3
+			ORDER BY td.id
+			LIMIT " . max(1, (int) $limit);
 
 		$tholds = api_plugin_hook_function('thold_get_live_hosts',
-			db_fetch_assoc_prepared($sql_query, [$thread, $config['poller_id'], $start_time])
+			db_fetch_assoc_prepared($sql_query, [$thread, $config['poller_id'], $start_time, $after_id])
 		);
 	} else {
 		$sql_query = "SELECT td.*, h.hostname,
@@ -372,10 +394,13 @@ function thold_get_thresholds_tholdcheck($thread, $start_time) {
 			AND td.thold_enabled = 'on'
 			AND td.thold_per_enabled = 'on'
 			AND td.tcheck = 1
-			AND h.status = 3";
+			AND td.id > ?
+			AND h.status = 3
+			ORDER BY td.id
+			LIMIT " . max(1, (int) $limit);
 
 		$tholds = api_plugin_hook_function('thold_get_live_hosts',
-			db_fetch_assoc_prepared($sql_query, [$thread, $start_time])
+			db_fetch_assoc_prepared($sql_query, [$thread, $start_time, $after_id])
 		);
 	}
 
@@ -400,7 +425,7 @@ function thold_get_thresholds_tholdcheck($thread, $start_time) {
  * @global array $config Cacti global configuration array; used when
  *                       remote storage is configured.
  */
-function thold_get_thresholds_precheck($thread, $start_time) {
+function thold_get_thresholds_precheck($thread, $start_time, $after_id = 0, $limit = 400) {
 	global $config;
 
 	if (read_config_option('remote_storage_method') == 1) {
@@ -421,9 +446,12 @@ function thold_get_thresholds_precheck($thread, $start_time) {
 			WHERE td.thread_id = ?
 			AND tdd.poller_id = ?
 			AND tdd.time <= FROM_UNIXTIME(?)
-			AND dtr.data_source_name != ''";
+			AND dtr.data_source_name != ''
+			AND td.id > ?
+			ORDER BY td.id
+			LIMIT " . max(1, (int) $limit);
 
-		$tholds = db_fetch_assoc_prepared($sql_query, [$thread, $config['poller_id'], $start_time]);
+		$tholds = db_fetch_assoc_prepared($sql_query, [$thread, $config['poller_id'], $start_time, $after_id]);
 	} else {
 		$sql_query = "SELECT tdd.id, tdd.rrd_reindexed, tdd.rrd_time_reindexed,
 			td.id AS thold_id, td.name_cache AS thold_name, td.local_graph_id,
@@ -441,9 +469,12 @@ function thold_get_thresholds_precheck($thread, $start_time) {
 			ON dtd.local_data_id = td.local_data_id
 			WHERE td.thread_id = ?
 			AND tdd.time <= FROM_UNIXTIME(?)
-			AND dtr.data_source_name != ''";
+			AND dtr.data_source_name != ''
+			AND td.id > ?
+			ORDER BY td.id
+			LIMIT " . max(1, (int) $limit);
 
-		$tholds = db_fetch_assoc_prepared($sql_query, [$thread, $start_time]);
+		$tholds = db_fetch_assoc_prepared($sql_query, [$thread, $start_time, $after_id]);
 	}
 
 	return $tholds;
