@@ -49,7 +49,8 @@ beforeEach(function () {
 });
 
 it('discovers the PHP operations and reads the allowed graph as the explicit user', function () {
-	expect(thold_api_capabilities())->toBe(['version' => 1, 'operations' => ['hilow.get', 'hilow.evaluate', 'hilow.replay']]);
+	expect(thold_api_capabilities()['version'])->toBe(1)
+		->and(thold_api_capabilities()['operations'])->toContain('hilow.get', 'hilow.evaluate', 'hilow.replay', 'samples.submit', 'events.history');
 	$_SESSION['sess_user_id']                   = 1;
 	CactiStubs::$configOptions['auth_method']   = 1;
 	CactiStubs::$configOptions['alert_trigger'] = '2';

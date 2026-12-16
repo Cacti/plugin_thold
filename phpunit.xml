@@ -38,6 +38,7 @@
 	<source>
 		<include>
 			<file>includes/api.php</file>
+			<directory>includes/api</directory>
 			<file>includes/arrays.php</file>
 			<file>includes/baseline.php</file>
 			<file>includes/constants.php</file>

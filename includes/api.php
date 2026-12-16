@@ -25,13 +25,20 @@
 require_once __DIR__ . '/constants.php';
 require_once __DIR__ . '/evaluate.php';
 require_once __DIR__ . '/evaluate_hilow.php';
+require_once __DIR__ . '/evaluate_time.php';
 require_once __DIR__ . '/mcp.php';
+require_once __DIR__ . '/api/Records.php';
+require_once __DIR__ . '/api/Thresholds.php';
+require_once __DIR__ . '/api/Metrics.php';
 
 /** @return array{version: int, operations: list<string>} */
 function thold_api_capabilities(): array {
 	return [
 		'version'    => 1,
-		'operations' => ['hilow.get', 'hilow.evaluate', 'hilow.replay']
+		'operations' => ['hilow.get', 'hilow.evaluate', 'hilow.replay', 'thresholds.find', 'thresholds.validate', 'thresholds.create',
+			'thresholds.update', 'thresholds.setEnabled', 'state.get', 'events.history', 'acknowledgment.change',
+			'samples.register', 'samples.submit', 'samples.batch', 'samples.process', 'samples.drain', 'notifications.publishFailures', 'events.byDevice', 'samples.prune',
+			'templates.preview', 'templates.apply', 'notifications.attempts', 'notifications.counts', 'baseline.calculate', 'time.evaluate', 'dependencies.describe']
 	];
 }
 
@@ -55,6 +62,10 @@ function thold_api_user(array $context): int {
 
 /** Read one authorized snapshot, keeping the definition and counters together. */
 final class TholdThresholdApi {
+	use TholdThresholdOperations;
+
+	public const EDITABLE = ['thold_hi', 'thold_low', 'thold_warning_hi', 'thold_warning_low', 'thold_fail_trigger', 'thold_warning_fail_trigger', 'repeat_alert'];
+
 	/**
 	 * @param  array<string, mixed> $context
 	 * @return array<string, mixed>
@@ -75,7 +86,7 @@ final class TholdThresholdApi {
 			td.thold_hi, td.thold_low, td.thold_warning_hi, td.thold_warning_low,
 			td.thold_fail_trigger, td.thold_warning_fail_trigger, td.repeat_alert,
 			td.thold_alert, td.thold_fail_count, td.thold_warning_fail_count,
-			td.lastread, td.lastchanged, td.thold_enabled, td.template_enabled
+			td.lastread, td.lastchanged, td.thold_enabled, td.thold_per_enabled, td.template_enabled, td.thold_template_id
 			FROM thold_data AS td
 			INNER JOIN graph_local AS gl ON gl.id = td.local_graph_id
 			INNER JOIN host AS h ON h.id = gl.host_id
@@ -109,7 +120,8 @@ final class TholdThresholdApi {
 		return [
 			'id'               => $id,
 			'graph_id'         => (int) $row['local_graph_id'],
-			'enabled'          => $row['thold_enabled']    === 'on',
+			'enabled'          => $row['thold_enabled'] === 'on' && ($row['thold_per_enabled'] ?? 'on') === 'on',
+			'template_id'      => (int) ($row['thold_template_id'] ?? 0),
 			'template_enabled' => $row['template_enabled'] === 'on',
 			'lastread'         => $row['lastread'],
 			'lastchanged'      => $row['lastchanged'],
@@ -133,6 +145,81 @@ final class TholdThresholdApi {
 
 final class TholdEvaluationApi {
 	/**
+	 * Evaluate a rolling time threshold using the live classifier and repeat rule.
+	 *
+	 * @param  array<string,mixed> $definition
+	 * @param  array<string,mixed> $state
+	 * @param  array<string,mixed> $sample
+	 * @return array<string,mixed>
+	 */
+	private static function window(array $definition, array $state, array $sample): array {
+		$now   = $sample['timestamp'] ?? null;
+		$value = $sample['value'] ?? null;
+
+		if (!is_int($now) || $now < 0 || !array_key_exists('value', $sample)
+			|| !is_bool($sample['maintenance'] ?? false)
+			|| ($value !== null && $value !== 'U' && (!is_numeric($value) || !is_finite((float) $value)))) {
+			throw new InvalidArgumentException('INVALID_ARGUMENT');
+		}
+
+		foreach (['step', 'time_fail_length', 'time_fail_trigger', 'time_warning_fail_length', 'time_warning_fail_trigger', 'repeat_alert'] as $key) {
+			if (!is_int($definition[$key] ?? null) || $definition[$key] < ($key === 'repeat_alert' ? 0 : 1) || $definition[$key] > 86400) {
+				throw new InvalidArgumentException('INVALID_ARGUMENT');
+			}
+		}
+
+		$limits = [];
+
+		foreach (['time_hi', 'time_low', 'time_warning_hi', 'time_warning_low'] as $key) {
+			$bound = $definition[$key] ?? '';
+
+			if ($bound !== '' && (!is_numeric($bound) || !is_finite((float) $bound))) {
+				throw new InvalidArgumentException('INVALID_ARGUMENT');
+			}
+
+			$limits[$key] = $bound;
+		}
+
+		$base = ['timestamp' => $now, 'limits' => $limits, 'eased' => false];
+
+		if ($value === null || $value === 'U') {
+			return $base + ['level'=>'missing', 'reason'=>'missing_value', 'state'=>$state, 'triggered'=>false, 'repeat'=>false];
+		}
+
+		$flags = thold_time_classify($limits + ['lastread'=>$value]);
+		$level = $flags['breach_up'] || $flags['breach_down'] ? 'alert' :
+			($flags['warning_breach_up'] || $flags['warning_breach_down'] ? 'warning' : (!empty($state['thold_alert']) ? 'recovery' : 'normal'));
+		$maintenance = $sample['maintenance'] ?? false;
+		$notify      = $repeat = false;
+
+		foreach (['alert'=>'time_', 'warning'=>'time_warning_'] as $severity=>$prefix) {
+			$start = $now - $definition[$prefix . 'fail_length'] * $definition['step'];
+			$times = array_values(array_filter($state[$severity] ?? [], static fn ($t) => is_int($t) && $t > $start && $t < $now));
+
+			if ($level === $severity && !$maintenance) {
+				$trigger = $definition[$prefix . 'fail_trigger'];
+				$repeat  = thold_time_realert_due(count($times),$trigger,$definition['repeat_alert'],$state['last_' . $severity] ?? null,
+					($definition['repeat_alert'] - 1) * $definition['step'],$now);
+				$times[] = $now;
+				$notify  = $repeat || count($times) === $trigger;
+
+				if ($notify) {
+					$state['last_' . $severity] = $now;
+				}
+			}
+
+			$state[$severity] = $times;
+		}
+
+		if (!$maintenance) {
+			$state['thold_alert'] = $flags['breach_up'] || $flags['warning_breach_up'] ? STAT_HI :
+				($flags['breach_down'] || $flags['warning_breach_down'] ? STAT_LO : STAT_NORMAL);
+		}
+
+		return $base + ['level'=>$level, 'reason'=>$maintenance ? 'maintenance' : $level, 'state'=>$state, 'triggered'=>$notify, 'repeat'=>$repeat];
+	}
+
+	/**
 	 * Decide one already converted reading. No queries or notifications.
 	 *
 	 * @param  array<string, mixed> $context
@@ -143,6 +230,15 @@ final class TholdEvaluationApi {
 	 */
 	public static function evaluate(array $context, array $definition, array $state, array $sample): array {
 		thold_api_user($context);
+
+		if (isset($definition['definition'],$state['state'])) {
+			$definition = $definition['definition'];
+			$state      = $state['state'];
+		}
+
+		if (($definition['mode'] ?? '') === 'time') {
+			return self::window($definition, $state, $sample);
+		}
 
 		$limits = ['thold_hi', 'thold_low', 'thold_warning_hi', 'thold_warning_low'];
 		$keys   = array_merge($limits, ['trigger', 'warning_trigger', 'repeat_alert']);
@@ -179,7 +275,7 @@ final class TholdEvaluationApi {
 		$result = ['timestamp' => $sample['timestamp'], 'limits' => array_intersect_key($definition, array_flip($limits))];
 
 		if ($value === null || $value === 'U') {
-			return $result + ['level' => 'missing', 'state' => $state, 'triggered' => false, 'repeat' => false, 'eased' => false];
+			return $result + ['level' => 'missing', 'reason' => 'missing_value', 'state' => $state, 'triggered' => false, 'repeat' => false, 'eased' => false];
 		}
 
 		if (!is_numeric($value) || !is_finite((float) $value)) {
@@ -191,6 +287,7 @@ final class TholdEvaluationApi {
 
 		return $result + [
 			'level'     => $step['level'],
+			'reason'    => !empty($sample['maintenance']) ? 'maintenance' : ($step['notify'] ? 'trigger' : $step['level']),
 			'triggered' => $step['notify'],
 			'repeat'    => $step['notify'] && $step['ra'],
 			'eased'     => $step['eased'],
