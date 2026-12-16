@@ -440,36 +440,46 @@ function thold_check_all_thresholds(): int {
 		WHERE ' . thold_enabled_sql() . "
 		$sql_where
 		AND td.tcheck = 1
-		AND h.status = 3";
+		AND h.status = 3
+		AND td.id > ?
+		ORDER BY td.id
+		LIMIT 400";
 
-	$tholds = api_plugin_hook_function('thold_get_live_hosts', db_fetch_assoc($sql_query));
-	$tholds = is_array($tholds) ? $tholds : [];
+	$total_tholds = 0;
+	$after_id = 0;
 
-	$total_tholds = cacti_sizeof($tholds);
+	do {
+		$rows = db_fetch_assoc_prepared($sql_query, [$after_id]);
+		$batch_count = cacti_sizeof($rows);
 
-	$checked = [];
+		if (!$batch_count) {
+			break;
+		}
 
-	foreach ($tholds as $thold) {
-		thold_check_threshold($thold);
+		$after_id = (int) $rows[$batch_count - 1]['id'];
+		$tholds = api_plugin_hook_function('thold_get_live_hosts', $rows);
+		$tholds = is_array($tholds) ? $tholds : [];
+		$checked = [];
 
-		$checked[] = (int) $thold['id'];
-	}
+		foreach ($tholds as $thold) {
+			thold_check_threshold($thold);
 
-	/*
-	 * Clear the dirty flag on what was evaluated, and nothing else. Clearing
-	 * by poller, or across the whole table, also cleared the thresholds whose
-	 * data arrived after the select above, so those readings were dropped
-	 * without ever being checked. The select already scopes to this poller,
-	 * so the identifiers carry that scoping with them.
-	 */
-	if (cacti_sizeof($checked)) {
-		$placeholders = implode(', ', array_fill(0, cacti_sizeof($checked), '?'));
+			$checked[] = (int) $thold['id'];
+		}
 
-		db_execute_prepared('UPDATE thold_data
-			SET tcheck = 0
-			WHERE id IN (' . $placeholders . ')',
-			$checked);
-	}
+		if (cacti_sizeof($checked)) {
+			$placeholders = implode(', ', array_fill(0, cacti_sizeof($checked), '?'));
+
+			db_execute_prepared('UPDATE thold_data
+				SET tcheck = 0
+				WHERE id IN (' . $placeholders . ')',
+				$checked);
+
+			$total_tholds += cacti_sizeof($checked);
+		}
+
+		unset($rows, $tholds);
+	} while ($batch_count === 400);
 
 	return $total_tholds;
 }

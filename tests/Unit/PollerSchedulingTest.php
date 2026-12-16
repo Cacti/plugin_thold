@@ -187,6 +187,25 @@ final class PollerSchedulingTest extends TestCase {
 		}
 	}
 
+	public function testLargeRunReadsAndClearsThresholdsInPages(): void {
+		$first = [];
+
+		for ($id = 1; $id <= 400; $id++) {
+			$first[] = $this->threshold($id);
+		}
+
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $first);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [$this->threshold(401)]);
+
+		$this->assertSame(401, thold_check_all_thresholds());
+
+		$reads = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400')));
+		$clears = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0')));
+
+		$this->assertSame([[0], [400]], array_column($reads, 'params'));
+		$this->assertSame([range(1, 400), [401]], array_column($clears, 'params'));
+	}
+
 	/**
 	 * The daemon path batches readings before writing them, and the batch size
 	 * is what array_chunk() takes. Passing a count meant 500 readings became
