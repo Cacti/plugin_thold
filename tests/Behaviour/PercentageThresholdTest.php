@@ -45,7 +45,7 @@ beforeAll(function () {
  * @return mixed
  */
 function bdd_percent_poll(array $sample, array $overrides = [], $time = 1700000300) {
-	CactiStubs::willReturn('db_fetch_assoc', [$overrides + [
+	CactiStubs::willReturn('db_fetch_assoc_prepared', [$overrides + [
 		'id'                   => 9,
 		'thold_name'           => 'Disk used',
 		'local_graph_id'       => 7,

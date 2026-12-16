@@ -124,7 +124,8 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testOnlyTheEvaluatedThresholdsAreCleared(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7], ['id' => 9]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', [
 			$this->threshold(7),
 			$this->threshold(9),
 		]);
@@ -144,7 +145,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNothingIsClearedWhenNothingWasEvaluated(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', []);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', []);
 
 		thold_check_all_thresholds();
 
@@ -159,7 +160,8 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheRunReportsHowManyThresholdsItEvaluated(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 1], ['id' => 2], ['id' => 3]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', [
 			$this->threshold(1),
 			$this->threshold(2),
 			$this->threshold(3),
@@ -174,7 +176,8 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheDirtyFlagIsNeverClearedTableWide(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', [
 			$this->threshold(7),
 		]);
 
@@ -185,6 +188,70 @@ final class PollerSchedulingTest extends TestCase {
 				$this->assertStringContainsString('WHERE id IN', $call['sql']);
 			}
 		}
+	}
+
+	public function testAFilteredPageDoesNotPreventCheckingTheNextPage(): void {
+		CactiStubs::$configOptions['thold_disable_all'] = 'on';
+		$first = array_map(static fn ($id) => ['id' => $id], range(1, 400));
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $first);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', []);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 401]]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [$this->threshold(401)]);
+
+		$this->assertSame(1, thold_check_all_thresholds());
+
+		$reads = array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400'));
+		$clears = array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0'));
+		$this->assertSame([[0], [400]], array_column($reads, 'params'));
+		$this->assertSame([[401]], array_column($clears, 'params'));
+	}
+
+	public function testFailedHostJoinLeavesDirtyThresholdsForRetry(): void {
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7]]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', false);
+
+		$this->assertSame(0, thold_check_all_thresholds());
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	}
+
+	public function testSynchronousSamplePagesBindAtMost400SourceIds(): void {
+		$readings = [];
+
+		for ($id = 1; $id <= 401; $id++) {
+			$readings[] = ['local_data_id' => $id, 'times' => [1700000300 => ['traffic_in' => 55]]];
+		}
+
+		thold_poller_output($readings);
+
+		$reads = CactiStubs::callsTo('db_fetch_assoc_prepared');
+		$this->assertCount(2, $reads);
+		$this->assertSame(array_merge(range(1, 400), [0]), $reads[0]['params']);
+		$this->assertSame([401, 0], $reads[1]['params']);
+		$this->assertStringContainsString('LIMIT 400', $reads[0]['sql']);
+	}
+
+	public function testFailedSamplePageDoesNotPersistPartialSourceBatch(): void {
+		$page = [];
+		for ($id = 1; $id <= 400; $id++) {
+			$page[] = ['id' => $id] + $this->pollerThreshold();
+		}
+		CactiStubs::willReturn('db_fetch_assoc_prepared', $page);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', false);
+		$readings = [['local_data_id' => 4, 'times' => [1700000300 => ['traffic_in' => 55]]]];
+
+		thold_poller_output($readings);
+
+		$reads = CactiStubs::callsTo('db_fetch_assoc_prepared');
+		$this->assertSame([[4, 0], [4, 400]], array_column($reads, 'params'));
+		$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	}
+
+	public function testPollerRuntimeUsesTheConfiguredInterval(): void {
+		$this->assertSame('normal', thold_poller_runtime_level(100, 0));
+		$this->assertSame('normal', thold_poller_runtime_level(44.99, 60));
+		$this->assertSame('warning', thold_poller_runtime_level(45, 60));
+		$this->assertSame('overrun', thold_poller_runtime_level(60, 60));
+		$this->assertSame('normal', thold_poller_runtime_level(60, 300));
 	}
 
 	/**
@@ -301,7 +368,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathPersistsANumericSampleRow(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 
@@ -333,7 +400,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathPersistsAStatusOnlyRowForAnUnavailableReading(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 
@@ -365,7 +432,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathLogsAndStillPreservesUnavailableStateWhenConsiderUnknownZeroIsOn(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 		CactiStubs::$configOptions['thold_consider_unknown_zero'] = 'on';
@@ -398,7 +465,7 @@ final class PollerSchedulingTest extends TestCase {
 	 * @return void
 	 */
 	public function testNonDaemonPathRunsCleanupAfterWriting(): void {
-		CactiStubs::willReturnFor('db_fetch_assoc', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'dtr.rrd_maximum, dtr.rrd_heartbeat', [
 			$this->pollerThreshold(),
 		]);
 

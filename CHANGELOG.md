@@ -1,6 +1,8 @@
 ## ChangeLog
 
 --- develop ---
+
+* issue: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 * perf: Skip restoral preparation for Hi/Low thresholds that remain normal
 * perf: Limit the host token cache to 1,024 devices in long-running threshold workers
 * perf: Read queued daemon samples in pages of 1,000 rows and carry counter values across pages
