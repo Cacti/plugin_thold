@@ -105,42 +105,7 @@ function form_save(): void {
 		$save['bcc_emails']  = form_input_validate(get_nfilter_request_var('bcc_emails'), 'bcc_emails', '', true, 3);
 		$save['format_file'] = form_input_validate(get_nfilter_request_var('format_file'), 'format_file', '', true, 3);
 
-		$bccs   = explode(',', $save['bcc_emails']);
-		$emails = explode(',', $save['emails']);
-
-		$bad = false;
-
-		foreach ($bccs as $email) {
-			if (array_search(trim($email), $emails, true) !== false) {
-				thold_raise_message_html(
-					'duplicate_email',
-					__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape(trim($email)), 'thold'),
-					MESSAGE_LEVEL_WARN
-				);
-
-				$_SESSION['sess_error_fields']['bcc_emails'] = 'bcc_emails';
-				$bad                                         = true;
-
-				break;
-			}
-		}
-
-		if (!$bad) {
-			foreach ($emails as $email) {
-				if (array_search(trim($email), $bccs, true) !== false) {
-					thold_raise_message_html(
-						'duplicate_email',
-						__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape(trim($email)), 'thold'),
-						MESSAGE_LEVEL_WARN
-					);
-
-					$_SESSION['sess_error_fields']['bcc_emails'] = 'bcc_emails';
-					$bad                                         = true;
-
-					break;
-				}
-			}
-		}
+		thold_notify_list_check_addresses($save['emails'], $save['bcc_emails']);
 
 		if (!is_error_message()) {
 			$id = sql_save($save, 'plugin_notification_lists');
@@ -154,6 +119,67 @@ function form_save(): void {
 	}
 
 	header('Location: notify_lists.php?header=false&action=edit&id=' . (empty($id) ? get_request_var('id') : $id));
+}
+
+/**
+ * Flag the first nonempty address shared by both recipient lists.
+ *
+ * @param string $emails To addresses.
+ * @param string $bcc_emails Blind copy addresses.
+ *
+ * @return void
+ */
+function thold_notify_list_check_addresses(string $emails, string $bcc_emails): void {
+	$to = array_map('trim', explode(',', $emails));
+
+	foreach (array_map('trim', explode(',', $bcc_emails)) as $email) {
+		if ($email !== '' && in_array($email, $to, true)) {
+			thold_raise_message_html(
+				'duplicate_email',
+				__('ERROR: You can not have your Email in both the To and BCC lines. The Email below is invalid!<br><br>%s', html_escape($email), 'thold'),
+				MESSAGE_LEVEL_WARN
+			);
+
+			$_SESSION['sess_error_fields']['bcc_emails'] = 'bcc_emails';
+
+			break;
+		}
+	}
+}
+
+/**
+ * Duplicate one notification list under the first available name.
+ *
+ * @param int|string $id Source list ID.
+ * @param string $name Requested name for the copy.
+ * @param int &$next Next suffix to try when copying multiple lists at once.
+ *
+ * @return bool Whether the copy was saved.
+ */
+function thold_notify_list_duplicate(int|string $id, string $name, int &$next = 0): bool {
+	$list = db_fetch_row_prepared('SELECT enabled, description, emails, bcc_emails, format_file
+		FROM plugin_notification_lists
+		WHERE id = ?',
+		[$id]);
+
+	if (!cacti_sizeof($list)) {
+		return false;
+	}
+
+	$list['id'] = 0;
+
+	do {
+		$suffix       = $next ? ' (' . $next . ')' : '';
+		$list['name'] = mb_substr($name, 0, 128 - strlen($suffix)) . $suffix;
+		$next++;
+
+		$exists = db_fetch_cell_prepared('SELECT COUNT(*)
+			FROM plugin_notification_lists
+			WHERE name = ?',
+			[$list['name']]);
+	} while ($exists > 0);
+
+	return $exists !== false && (bool) sql_save($list, 'plugin_notification_lists');
 }
 
 /* ------------------------
@@ -251,40 +277,12 @@ function form_actions(): void {
 						db_execute('ROLLBACK');
 					}
 				} elseif (get_request_var('drp_action') == '2') { // duplicate
-					$i = 1;
+					$name = form_input_validate(get_nfilter_request_var('name'), 'name', '', false, 3);
+					$next = 0;
 
-					foreach ($selected_items as $item) {
-						// get list to be duplicated
-						$list = db_fetch_row_prepared('SELECT *
-							FROM plugin_notification_lists
-							WHERE id = ?',
-							[$item]);
-
-						// see if there is already a list with the new name
-						$exists = db_fetch_cell_prepared('SELECT COUNT(*)
-							FROM plugin_notification_lists
-							WHERE name = ?',
-							[get_nfilter_request_var('name')]);
-
-						if ($exists > 0) {
-							$name = get_nfilter_request_var('name') . ' (' . $i . ')';
-							$i ++;
-						} else {
-							$name = get_nfilter_request_var('name');
-						}
-
-						$save['id']          = 0;
-						$save['name']        = $name;
-						$save['description'] = $list['description'];
-						$save['emails']      = $list['emails'];
-						$save['bcc_emails']  = $list['bcc_emails'];
-
-						$id = sql_save($save, 'plugin_notification_lists');
-
-						if ($id) {
-							raise_message(1);
-						} else {
-							raise_message(2);
+					if (!is_error_message()) {
+						foreach ($selected_items as $item) {
+							raise_message(thold_notify_list_duplicate($item, $name, $next) ? 1 : 2);
 						}
 					}
 				}
@@ -637,7 +635,7 @@ function form_actions(): void {
 						<p>" . __('Click \'Continue\' to Duplicate the following Notification List(s).', 'thold') . "</p>
 						<div class='itemlist'><ul>$list</ul></div>
 					<p>" . __('New List Name', 'thold') . '<br>';
-				form_text_box('name', __('New Notification List', 'thold'), '', '255', '40', 'text');
+				form_text_box('name', __('New Notification List', 'thold'), '', '128', '40', 'text');
 
 				print '</p></td>
 				</tr>';

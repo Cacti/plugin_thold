@@ -94,26 +94,48 @@ if (cacti_sizeof($parms)) {
 
 print "Starting the Thold Poller Process\n";
 
-// silently end if the registered process is still running, or process table missing
-if (!register_process_start('thold', 'master', $config['poller_id'], read_config_option('poller_interval'))) {
+$thold_poller_interval = (int) read_config_option('poller_interval');
+$thold_poller_id       = (int) $config['poller_id'];
+$thold_poller_started  = hrtime(true);
+
+if (!register_process_start('thold', 'master', $thold_poller_id, $thold_poller_interval)) {
+	$thold_poller_owner = db_fetch_row_prepared('SELECT pid, UNIX_TIMESTAMP() - UNIX_TIMESTAMP(started) AS age
+		FROM processes
+		WHERE tasktype = ? AND taskname = ? AND taskid = ?',
+		['thold', 'master', $thold_poller_id]);
+
+	if (cacti_sizeof($thold_poller_owner)) {
+		cacti_log(sprintf('WARNING: Thold poller %d skipped a launch. PID %d still owns the slot (age: %d s, interval: %d s).',
+			$thold_poller_id, $thold_poller_owner['pid'], $thold_poller_owner['age'], $thold_poller_interval), false, 'THOLD');
+	}
+
 	exit(0);
 }
 
-// perform all key thold functions
-perform_thold_processes();
+try {
+	perform_thold_processes();
 
-// Keep the Threshold Dashboard's snapshot on the main data collector; skipped while nobody opens the dashboard
-if ($config['poller_id'] == 1) {
-	include_once($config['base_path'] . '/plugins/thold/includes/dashboard.php');
+	// Refresh the recently viewed dashboard on the main collector.
+	if ($thold_poller_id === 1) {
+		include_once($config['base_path'] . '/plugins/thold/includes/dashboard.php');
 
-	try {
-		thold_dash_cache_refresh();
-	} catch (Throwable $e) {
-		cacti_log('WARNING: Unable to refresh the Threshold Dashboard snapshot: ' . $e->getMessage(), false, 'THOLD');
+		try {
+			thold_dash_cache_refresh();
+		} catch (Throwable $error) {
+			cacti_log('WARNING: Unable to refresh the Threshold Dashboard snapshot: ' . $error->getMessage(), false, 'THOLD');
+		}
+	}
+} finally {
+	unregister_process('thold', 'master', $thold_poller_id, getmypid());
+
+	$thold_poller_elapsed = (hrtime(true) - $thold_poller_started) / 1e9;
+	$thold_poller_level   = thold_poller_runtime_level($thold_poller_elapsed, $thold_poller_interval);
+
+	if ($thold_poller_level !== 'normal') {
+		cacti_log(sprintf('WARNING: Thold poller %d %s (runtime: %.2f s, interval: %d s).',
+			$thold_poller_id, $thold_poller_level, $thold_poller_elapsed, $thold_poller_interval), false, 'THOLD');
 	}
 }
-
-unregister_process('thold', 'master', $config['poller_id']);
 
 /**
  * Main Thold poller routine: ensures a sane empty-interface-speed

@@ -540,7 +540,8 @@ describe('Feature: the edit form is saved as a threshold', function () {
 
 		// Then the stored text carries none of them
 		expect($row['snmp_event_category'])->toBe('its corex')
-			->and($row['snmp_event_description'])->toBe('abcd');
+			->and($row['snmp_event_description'])->toBe('abcd')
+			->and(CactiStubs::$requestFilters)->not->toHaveKey('snmp_event_category');
 	});
 
 	test('SNMP event severities default when the form does not carry them', function ($overrides, $alert, $warning) {
@@ -628,6 +629,18 @@ describe('Feature: the edit form is saved as a threshold', function () {
 		'new'      => ['', true],
 		'existing' => ['5', false],
 	]);
+
+	test('a missing template target leaves the posted threshold untouched', function () {
+		bdd_editing_post(['id' => '5', 'template_enabled' => 'on']);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT local_graph_id, local_data_id', ['local_graph_id' => 7, 'local_data_id' => 4]);
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT id, thold_template_id', false);
+
+		$return_url = null;
+
+		expect(save_thold($return_url))->toBeFalse()
+			->and(bdd_editing_writes('UPDATE thold_data'))->toBeEmpty()
+			->and(array_column(bdd_editing_messages(), 0))->toContain('The Threshold could not be saved');
+	});
 
 	test('a save the database refuses is not reported as a success', function () {
 		// Given a database that refuses the row
@@ -845,6 +858,15 @@ describe('Feature: device actions and saves keep thresholds in step with devices
 		'an unchanged device' => [9, ''],
 		'a new device'        => [0, 'on'],
 	]);
+
+	test('partial device saves preserve omitted notification settings and accept zero', function () {
+		$device = ['id' => 9, 'thold_host_email' => 4, 'thold_send_email' => 2];
+
+		expect(thold_api_device_save($device))->toBe($device);
+		CactiStubs::$requestVars = ['thold_send_email' => '0'];
+
+		expect(thold_api_device_save($device))->toBe(array_replace($device, ['thold_send_email' => '0']));
+	});
 
 	test('the notification settings of the device form are carried into the saved device', function () {
 		// Given the device form with the plugin's three settings

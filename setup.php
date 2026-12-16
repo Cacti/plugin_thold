@@ -1066,7 +1066,7 @@ function thold_api_device_save(mixed $save): mixed {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	if ($save['id'] > 0) {
+	if ($save['id'] > 0 && isset($save['disabled'], $result['disabled'])) {
 		if ($save['disabled'] != $result['disabled']) {
 			if ($save['disabled'] == '') {
 				plugin_thold_log_changes($save['id'], 'enabled_host');
@@ -1088,20 +1088,14 @@ function thold_api_device_save(mixed $save): mixed {
 
 	if (isset_request_var('thold_send_email')) {
 		$save['thold_send_email'] = form_input_validate(get_nfilter_request_var('thold_send_email'), 'thold_send_email', '', true, 3);
-	} else {
-		$save['thold_send_email'] = form_input_validate('', 'thold_send_email', '', true, 3);
 	}
 
 	if (isset_request_var('thold_host_email')) {
 		$save['thold_host_email'] = form_input_validate(get_nfilter_request_var('thold_host_email'), 'thold_host_email', '', true, 3);
-	} else {
-		$save['thold_host_email'] = form_input_validate('', 'thold_host_email', '', true, 3);
 	}
 
 	if (isset_request_var('thold_failure_count')) {
 		$save['thold_failure_count'] = form_input_validate(get_nfilter_request_var('thold_failure_count'), 'thold_failure_count', '', true, 3);
-	} else {
-		$save['thold_failure_count'] = form_input_validate('', 'thold_failure_count', '', true, 3);
 	}
 
 	return $save;
@@ -1355,7 +1349,7 @@ function thold_data_source_action_execute(?string $action): ?string {
 function thold_data_source_action_prepare(?array $save): ?array {
 	global $config;
 
-	if ($save['drp_action'] == 'plugin_thold_create' && api_user_realm_auth('thold.php')) {
+	if (($save['drp_action'] ?? '') == 'plugin_thold_create' && api_user_realm_auth('thold.php')) {
 		/* get the valid thold templates
 		 * remove those hosts that do not have any valid templates
 		 */
@@ -1568,7 +1562,7 @@ function thold_graphs_action_execute(?string $action): ?string {
 function thold_graphs_action_prepare(?array $save): ?array {
 	global $config;
 
-	if ($save['drp_action'] == 'plugin_thold_create' && api_user_realm_auth('thold.php')) {
+	if (($save['drp_action'] ?? '') == 'plugin_thold_create' && api_user_realm_auth('thold.php')) {
 		/* get the valid thold templates
 		 * remove those hosts that do not have any valid templates
 		 */

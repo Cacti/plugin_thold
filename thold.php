@@ -48,7 +48,7 @@ if (isset($_SERVER['HTTP_REFERER'])) {
 	if (preg_match('/(data_sources.php|graph_view.php|thold_graph.php|graph.php|thold.php)/', $_SERVER['HTTP_REFERER'])) {
 		if (!preg_match('/thold.php/', $_SERVER['HTTP_REFERER'])
 			|| !preg_match('/action=edit/', $_SERVER['HTTP_REFERER'])) {
-			$_SESSION['data_return'] = $_SERVER['HTTP_REFERER'];
+			$_SESSION['data_return'] = thold_safe_redirect_target($_SERVER['HTTP_REFERER'], $config['url_path'] . 'plugins/thold/thold.php');
 		}
 	} else {
 		kill_session_var('data_return');
@@ -515,11 +515,7 @@ function do_actions(): never {
 			print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all' style='width:70%;height:50px;' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
 		}
 
-		if (isset($_SESSION['data_return'])) {
-			$returnTo = sanitize_uri($_SESSION['data_return']);
-		} else {
-			$returnTo = $config['url_path'] . 'plugins/thold/thold.php';
-		}
+		$returnTo = html_escape(thold_safe_redirect_target($_SESSION['data_return'] ?? '', $config['url_path'] . 'plugins/thold/thold.php'));
 
 		$save_html = "<input type='button' class='ui-button ui-corner-all ui-widget tholdReturnTo' value='" . __esc('Cancel', 'thold') . "' data-url='$returnTo'>";
 		$save_html .= thold_return_to_script();

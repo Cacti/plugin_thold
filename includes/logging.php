@@ -140,17 +140,19 @@ function thold_log(array $save): void {
 			WHERE id = ?',
 			[$save['threshold_id']]);
 
-		$dt = db_fetch_cell_prepared('SELECT data_template_id
-			FROM data_template_data
-			WHERE local_data_id = ?',
-			[$thold['local_data_id']]);
+		if ($save['type'] != 99 && !cacti_sizeof($thold)) {
+			$desc = 'Threshold ID: ' . $save['threshold_id'];
+		} elseif ($save['type'] != 99) {
+			$dt = db_fetch_cell_prepared('SELECT data_template_id
+				FROM data_template_data
+				WHERE local_data_id = ?',
+				[$thold['local_data_id']]);
 
-		$tname = db_fetch_cell_prepared('SELECT name
-			FROM data_template
-			WHERE id = ?',
-			[$dt]);
+			$tname = db_fetch_cell_prepared('SELECT name
+				FROM data_template
+				WHERE id = ?',
+				[$dt]);
 
-		if ($save['type'] != 99) {
 			if ($save['status'] == ST_RESTORAL || $save['status'] == ST_NOTIFYRS) {
 				$desc = 'Threshold Restored  ID: ' . $save['threshold_id'];
 			} else {
@@ -211,7 +213,9 @@ function thold_log(array $save): void {
 	unset($save['emails']);
 	unset($save['bcc_emails']);
 
-	$id = sql_save($save, 'plugin_thold_log');
+	if (!sql_save($save, 'plugin_thold_log')) {
+		return;
+	}
 
 	set_config_option('time_last_change_thold_log', time());
 	set_config_option('time_last_change_thold', time());
@@ -304,7 +308,12 @@ function plugin_thold_log_changes(int|string $id, string $changed, array|string 
 				WHERE id = ?',
 				[$id]);
 
-			$desc  = "Template Deleted by User[$user] TH[$id]";
+			$desc = "Template Deleted by User[$user] TH[$id]";
+
+			if (!cacti_sizeof($thold)) {
+				break;
+			}
+
 			$desc .= ' DataTemplate[' . $thold['data_template_name'] . ']';
 			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
 
@@ -315,6 +324,16 @@ function plugin_thold_log_changes(int|string $id, string $changed, array|string 
 				WHERE id = ?',
 				[$id]);
 
+			if ($message['id'] > 0) {
+				$desc = "Threshold Modified by User[$user] TH[$id]";
+			} else {
+				$desc = "Threshold Created by User[$user] TH[$id]";
+			}
+
+			if (!cacti_sizeof($thold)) {
+				break;
+			}
+
 			$rows  = db_fetch_assoc_prepared('SELECT ptc.data
 				FROM plugin_thold_contacts AS ptc
 				INNER JOIN plugin_thold_threshold_contact AS pttc
@@ -323,12 +342,6 @@ function plugin_thold_log_changes(int|string $id, string $changed, array|string 
 				[$id]);
 
 			[$alert_emails, $warning_emails] = plugin_thold_log_notify_emails($thold, $rows);
-
-			if ($message['id'] > 0) {
-				$desc = "Threshold Modified by User[$user] TH[$id]";
-			} else {
-				$desc = "Threshold Created by User[$user] TH[$id]";
-			}
 
 			$tname = db_fetch_cell_prepared('SELECT name
 				FROM data_template
@@ -396,6 +409,16 @@ function plugin_thold_log_changes(int|string $id, string $changed, array|string 
 				WHERE id = ?',
 				[$id]);
 
+			if ($message['id'] > 0) {
+				$desc = "Template Modified by User[$user] TT[$id]";
+			} else {
+				$desc = "Template Created by User[$user] TT[$id]";
+			}
+
+			if (!cacti_sizeof($thold)) {
+				break;
+			}
+
 			$rows = db_fetch_assoc_prepared('SELECT ptc.data
 				FROM plugin_thold_contacts AS ptc
 				INNER JOIN plugin_thold_template_contact AS pttc
@@ -404,12 +427,6 @@ function plugin_thold_log_changes(int|string $id, string $changed, array|string 
 				[$id]);
 
 			[$alert_emails, $warning_emails] = plugin_thold_log_notify_emails($thold, $rows);
-
-			if ($message['id'] > 0) {
-				$desc = "Template Modified by User[$user] TT[$id]";
-			} else {
-				$desc = "Template Created by User[$user] TT[$id]";
-			}
 
 			$desc .= ' DataTemplate[' . $thold['data_template_name'] . ']';
 			$desc .= ' DataSource[' . $thold['data_source_name'] . ']';
@@ -484,6 +501,10 @@ function plugin_thold_log_threshold_desc(int|string $id, string $prefix): string
 		WHERE id = ?',
 		[$id]);
 
+	if (!cacti_sizeof($thold)) {
+		return $prefix;
+	}
+
 	$tname = db_fetch_cell_prepared('SELECT name
 		FROM data_template
 		WHERE id = ?',
@@ -507,6 +528,10 @@ function plugin_thold_log_threshold_desc(int|string $id, string $prefix): string
  * @return array The comma separated alert and warning recipients.
  */
 function plugin_thold_log_notify_emails(array|false $thold, array $rows): array {
+	if (!cacti_sizeof($thold)) {
+		return ['', ''];
+	}
+
 	$alert_emails = '';
 
 	if (read_config_option('thold_disable_legacy') != 'on') {
@@ -769,7 +794,8 @@ function thold_error_handler(int $errno, string $errmsg, string $filename, int $
 			E_COMPILE_WARNING   => 'Compile Warning',
 			E_USER_ERROR        => 'User Error',
 			E_USER_WARNING      => 'User Warning',
-			E_USER_NOTICE       => 'User Notice'
+			E_USER_NOTICE       => 'User Notice',
+			E_USER_DEPRECATED   => 'User Deprecated Warning'
 		];
 
 		if (defined('E_RECOVERABLE_ERROR')) {
@@ -781,7 +807,7 @@ function thold_error_handler(int $errno, string $errmsg, string $filename, int $
 		}
 
 		// create an error string for the log
-		$err = "ERRNO:'" . $errno . "' TYPE:'" . $errortype[$errno] .
+		$err = "ERRNO:'" . $errno . "' TYPE:'" . ($errortype[$errno] ?? 'Unknown') .
 			"' MESSAGE:'" . $errmsg . "' IN FILE:'" . $filename .
 			"' LINE NO:'" . $linenum . "'";
 

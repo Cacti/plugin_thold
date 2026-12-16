@@ -100,4 +100,17 @@ final class SafeRedirectTargetTest extends TestCase {
 			);
 		}
 	}
+
+	/**
+	 * @return void
+	 */
+	public function testCancelReturnsToALocalPageAndEscapesTheQueryString(): void {
+		$_SERVER['HTTP_HOST'] = 'cacti.example.com';
+		$url = 'https://cacti.example.com/graph.php?id=1&view=2';
+
+		$this->assertSame('https://cacti.example.com/graph.php?id=1&amp;view=2', html_escape(thold_safe_redirect_target($url, 'thold.php')));
+		$this->assertSame('thold.php', thold_safe_redirect_target('https://other.example.org/thold.php', 'thold.php'));
+		$source = file_get_contents(dirname(__DIR__, 2) . '/thold.php');
+		$this->assertStringContainsString("\$returnTo = html_escape(thold_safe_redirect_target(\$_SESSION['data_return']", $source);
+	}
 }

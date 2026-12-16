@@ -246,22 +246,23 @@ function thold_daemon_persist_sample(array $thold_data, array $item, mixed $curr
  * read the later poll's state. All queued rows initially share the same
  * database snapshot for a threshold, so carry its successful writes forward.
  *
- * @param array<int, array<string, mixed>> $tholds The batch from thold_daemon_queue_samples().
+ * @param iterable<array<string, mixed>> $tholds The queued samples for this batch.
  *
- * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
+ * @return Generator<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
  */
-function thold_daemon_process_samples(array $tholds): array {
+function thold_daemon_process_samples(iterable $tholds): Generator {
 	$rrd_reindexed      = [];
 	$rrd_time_reindexed = [];
 	$pending            = [];
-	$results            = [];
 	$stored             = [];
 
 	foreach ($tholds as $thold_data) {
 		$id = $thold_data['thold_id'];
 
 		if (isset($pending[$id])) {
-			$results = array_merge($results, thold_daemon_store_samples($pending, $stored));
+			foreach (thold_daemon_store_samples($pending, $stored) as $result) {
+				yield $result;
+			}
 			$pending = [];
 		}
 
@@ -316,7 +317,9 @@ function thold_daemon_process_samples(array $tholds): array {
 		];
 	}
 
-	return array_merge($results, thold_daemon_store_samples($pending, $stored));
+	foreach (thold_daemon_store_samples($pending, $stored) as $result) {
+		yield $result;
+	}
 }
 
 /**
@@ -325,13 +328,11 @@ function thold_daemon_process_samples(array $tholds): array {
  * @param array<int|string, array{thold: array<string, mixed>, item: array<string, mixed>, value: float|int|string, time: float|int|string|null}> $pending
  * @param array<int, array<string, mixed>> $stored Last successfully persisted sample state by threshold id.
  *
- * @return array<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
+ * @return Generator<int, array{thold: array<string, mixed>, value: float|int|string, time: float|int|string|null, stored: bool}>
  */
-function thold_daemon_store_samples(array $pending, array &$stored = []): array {
-	$results = [];
-
+function thold_daemon_store_samples(array $pending, array &$stored = []): Generator {
 	foreach ($pending as $sample) {
-		$results[] = [
+		yield [
 			'thold'  => $sample['thold'],
 			'value'  => $sample['value'],
 			'time'   => $sample['time'],
@@ -339,7 +340,6 @@ function thold_daemon_store_samples(array $pending, array &$stored = []): array 
 		];
 	}
 
-	return $results;
 }
 
 /**
@@ -352,6 +352,54 @@ function thold_daemon_store_samples(array $pending, array &$stored = []): array 
 function thold_enabled_sql(): string {
 	return "td.thold_per_enabled = 'on' AND (td.thold_template_id = 0"
 		. " OR (td.thold_template_id > 0 AND (td.template_enabled != 'on' OR (td.template_enabled = 'on' AND td.thold_enabled = 'on'))))";
+}
+
+/**
+ * Keep the main collector's process names and give each remote collector its own slots.
+ *
+ * @param string $role Parent or child.
+ *
+ * @return string The process registry task name.
+ */
+function thold_daemon_task_name(string $role): string {
+	global $config;
+
+	$poller_id = (int) $config['poller_id'];
+
+	return $poller_id > 1 ? $role . '_' . $poller_id : $role;
+}
+
+/**
+ * Register the long-lived process. Cacti handles stale registrations and concurrent starts.
+ *
+ * @param string $role Parent or child.
+ * @param int $thread Worker number, zero for the parent.
+ *
+ * @return bool Whether this process owns the slot.
+ */
+function thold_daemon_register(string $role, int $thread): bool {
+	global $config;
+
+	if ($config['poller_id'] > 1 && read_config_option('remote_storage_method') != 1) {
+		return false;
+	}
+
+	return register_process_start('thold', thold_daemon_task_name($role), $thread, 99999999);
+}
+
+/**
+ * Clear historical samples only for the queue this daemon processes.
+ *
+ * @return void
+ */
+function thold_daemon_reset_queue(): void {
+	global $config;
+
+	if (read_config_option('remote_storage_method') == 1) {
+		db_execute_prepared('DELETE FROM plugin_thold_daemon_data WHERE poller_id = ?', [$config['poller_id']]);
+	} else {
+		db_execute('TRUNCATE TABLE plugin_thold_daemon_data');
+	}
 }
 
 /**
@@ -416,10 +464,12 @@ function thold_daemon_queue_batch_ids(int|string $thread, int $cutoff, int $afte
  *
  * @param array<int,int> $ids    Threshold ids from thold_daemon_queue_batch_ids().
  * @param int            $cutoff Only rows queued at or before this Unix time.
+ * @param int            $limit  Maximum sample rows per page.
+ * @param int            $offset Number of sample rows already read.
  *
- * @return array<int,array<string,mixed>>
+ * @return array<int,array<string,mixed>>|false False if the query failed.
  */
-function thold_daemon_queue_samples(array $ids, int $cutoff): array {
+function thold_daemon_queue_samples(array $ids, int $cutoff, int $limit = 1000, int $offset = 0): array|false {
 	if (!cacti_sizeof($ids)) {
 		return [];
 	}
@@ -443,10 +493,43 @@ function thold_daemon_queue_samples(array $ids, int $cutoff): array {
 		WHERE tdd.id IN (' . thold_daemon_queue_placeholders($ids) . ')
 		AND tdd.time <= FROM_UNIXTIME(?)
 		AND dtr.data_source_name != \'\'' . $poller_sql . '
-		ORDER BY tdd.time, tdd.id',
+		ORDER BY tdd.time, tdd.id, tdd.rrd_time_reindexed, tdd.poller_id, BINARY tdd.rrd_reindexed
+		LIMIT ' . max(1, $limit) . ' OFFSET ' . max(0, $offset),
 		array_merge($ids, [(int) $cutoff], $poller_params));
 
-	return is_array($rows) ? $rows : [];
+	return is_array($rows) ? $rows : false;
+}
+
+/**
+ * Read sample pages inside a single repeatable-read transaction. Identical
+ * queue rows are interchangeable, including across a page boundary.
+ *
+ * @param array<int,int> $ids Thresholds in the current batch.
+ * @param int $cutoff Last eligible queue timestamp.
+ * @param int $limit Maximum rows per result.
+ *
+ * @return Generator<int,array<string,mixed>>
+ */
+function thold_daemon_queue_sample_pages(array $ids, int $cutoff, int $limit = 1000): Generator {
+	$limit = max(1, $limit);
+
+	for ($offset = 0; ; $offset += $limit) {
+		$rows = thold_daemon_queue_samples($ids, $cutoff, $limit, $offset);
+
+		if ($rows === false) {
+			throw new RuntimeException('Could not read queued threshold samples.');
+		}
+
+		foreach ($rows as $row) {
+			yield $row;
+		}
+
+		if (cacti_count($rows) < $limit) {
+			break;
+		}
+
+		unset($rows);
+	}
 }
 
 /**
@@ -522,12 +605,14 @@ function thold_daemon_queue_delete(array $ids, int $cutoff): bool {
  * @return int The number of rows removed.
  */
 function thold_daemon_queue_purge_orphans(int $limit = 1000): int {
-	$rows = db_fetch_assoc('SELECT DISTINCT tdd.id
+	[$poller_sql, $poller_params] = thold_daemon_queue_poller_filter();
+
+	$rows = db_fetch_assoc_prepared('SELECT DISTINCT tdd.id
 		FROM plugin_thold_daemon_data AS tdd
 		LEFT JOIN thold_data AS td
 		ON td.id = tdd.id
-		WHERE td.id IS NULL
-		LIMIT ' . max(1, (int) $limit));
+		WHERE td.id IS NULL' . $poller_sql . '
+		LIMIT ' . max(1, (int) $limit), $poller_params);
 
 	$ids = array_map('intval', array_column(is_array($rows) ? $rows : [], 'id'));
 
@@ -536,8 +621,8 @@ function thold_daemon_queue_purge_orphans(int $limit = 1000): int {
 	}
 
 	db_execute_prepared('DELETE FROM plugin_thold_daemon_data
-		WHERE id IN (' . thold_daemon_queue_placeholders($ids) . ')',
-		$ids);
+		WHERE id IN (' . thold_daemon_queue_placeholders($ids) . ')' . ($poller_params ? ' AND poller_id = ?' : ''),
+		array_merge($ids, $poller_params));
 
 	return (int) db_affected_rows();
 }
@@ -785,7 +870,7 @@ function thold_polling_cleanup(bool $has_updates): void {
  */
 function thold_get_currentval(array &$thold_data, array &$rrd_reindexed, array &$rrd_time_reindexed, ?array &$item, float|int|string|null &$currenttime): float|int|string {
 	// adjust the polling interval by the last read, if applicable
-	$currenttime = $rrd_time_reindexed[$thold_data['local_data_id']];
+	$currenttime = $rrd_time_reindexed[$thold_data['local_data_id']] ?? null;
 	$poller_interval = read_config_option('poller_interval');
 
 	if (!is_numeric($poller_interval) || $poller_interval <= 0) {
@@ -918,17 +1003,28 @@ function thold_get_currentval(array &$thold_data, array &$rrd_reindexed, array &
 /**
  * thold_rrd_path_is_safe - checks that a data source RRD path can be passed to rrdtool as a single argument.
  *
- * The RRD file name may contain whitespace or quote characters, which split or terminate the argument
- * when the path is placed in an rrdtool command line, so such files are skipped rather than passed on.
+ * Directory spaces can be quoted. Quotes and control characters cannot be
+ * passed through the line-based protocol, even in directory names.
  *
  * @param string $path The RRD file path, as stored for the data source.
  *
- * @return bool True when the file part of the path has no whitespace or quote characters.
+ * @return bool Whether the path is usable by the threshold RRD commands.
  */
 function thold_rrd_path_is_safe(string $path): bool {
-	$file = basename(str_replace('\\', '/', (string) $path));
+	$file = basename(str_replace('\\', '/', $path));
 
-	return $file !== '' && preg_match('/[\s\'"`]/', $file) !== 1;
+	return $file !== '' && !str_contains($file, ' ') && preg_match('/[\x00-\x1f\x7f\'"\x60]/', $path) !== 1;
+}
+
+/**
+ * Quote a validated RRD path when a directory contains a space.
+ *
+ * @param string $path A path accepted by thold_rrd_path_is_safe().
+ *
+ * @return string The path as one RRDtool argument.
+ */
+function thold_rrd_path_argument(string $path): string {
+	return str_contains($path, ' ') ? '"' . $path . '"' : $path;
 }
 
 /**
@@ -942,11 +1038,11 @@ function thold_rrd_last(int|string $local_data_id): string {
 	$rrdfile = trim(get_data_source_path($local_data_id, true));
 
 	// An unusable path yields no timestamp, which callers already treat as 'not polled yet'.
-	if ($rrdfile !== '' && !thold_rrd_path_is_safe($rrdfile)) {
+	if (!thold_rrd_path_is_safe($rrdfile)) {
 		return '';
 	}
 
-	$last_time_entry = @rrdtool_execute('last ' . $rrdfile, false, RRDTOOL_OUTPUT_STDOUT);
+	$last_time_entry = @rrdtool_execute('last ' . thold_rrd_path_argument($rrdfile), false, RRDTOOL_OUTPUT_STDOUT);
 
 	return trim($last_time_entry);
 }

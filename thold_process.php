@@ -41,12 +41,6 @@ require($config['base_path'] . '/plugins/thold/includes/arrays.php');
 require_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 require_once($config['library_path'] . '/snmp.php');
 
-// install signal handlers for Linux/UNIX only
-if (function_exists('pcntl_signal')) {
-	pcntl_signal(SIGTERM, 'sig_handler');
-	pcntl_signal(SIGINT, 'sig_handler');
-}
-
 // help with microtime(true)
 // ini_set('precision', 16);
 
@@ -75,9 +69,9 @@ if (cacti_sizeof($parms)) {
 
 				break;
 			case '--thread':
-				$thread = $value;
+				$thread = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
-				if (!is_numeric($thread) || $thread <= 0) {
+				if ($thread === false) {
 					print 'FATAL: The Thread ID must be numeric and greater than 0.' . PHP_EOL;
 					display_help();
 					exit(1);
@@ -110,32 +104,14 @@ if ($thread === false) {
 	exit(1);
 }
 
-$timeout = 99999999;
+if (!thold_daemon_register('child', $thread)) {
+	exit(1);
+}
 
-if (!register_process_start('thold', 'child', $thread, $timeout)) {
-	$pid = db_fetch_cell_prepared('SELECT pid
-		FROM processes
-		WHERE tasktype = "thold"
-		AND taskname = "child"
-		AND taskid = ?',
-		[$thread]);
-
-	$running = false;
-
-	if ($config['cacti_server_os'] == 'unix') {
-		if (function_exists('posix_getpgid')) {
-			$running = posix_getpgid($pid);
-		} elseif (function_exists('posix_kill')) {
-			$running = posix_kill($pid, 0);
-		}
-
-		if ($running) {
-			exit(1);
-		} else {
-			unregister_process('thold', 'child', $thread);
-			register_process_start('thold', 'child', $thread, $timeout);
-		}
-	}
+// install signal handlers for Linux/UNIX only
+if (function_exists('pcntl_signal')) {
+	pcntl_signal(SIGTERM, 'sig_handler');
+	pcntl_signal(SIGINT, 'sig_handler');
 }
 
 db_close($cnn_id);
@@ -150,7 +126,8 @@ while (true) {
 		// Fix issues with microtime skew
 		usleep(1);
 
-		$start_time = time();
+		// Exclude the current second so newly queued rows stay beyond the cutoff.
+		$start_time = time() - 1;
 		$after_id   = 0;
 		$batches    = 0;
 
@@ -160,14 +137,12 @@ while (true) {
 		 * threshold once, and deletes the rows it read.
 		 */
 		while (cacti_sizeof($ids = thold_daemon_queue_batch_ids($thread, $start_time, $after_id))) {
+			thold_notification_list_enabled(0, true);
+
 			$after_id = end($ids);
 			$batches++;
 
-			$tholds = thold_daemon_queue_samples($ids, $start_time);
-
-			thold_daemon_debug(sprintf('Found %u queued samples for %u Thresholds to check for current values.', cacti_sizeof($tholds), cacti_sizeof($ids)), $thread);
-
-			thold_daemon_debug('Getting current values and normalizing multi-item Data Sources for Thresholds', $thread);
+			thold_daemon_debug(sprintf('Processing queued samples for %u thresholds.', cacti_sizeof($ids)), $thread);
 
 			/**
 			 * One transaction per batch: each sample is an UPDATE, and as an
@@ -175,17 +150,29 @@ while (true) {
 			 * dies mid-batch the samples roll back and, as the queue rows are
 			 * deleted only after the commit, the next cycle reads them again.
 			 */
-			db_execute('START TRANSACTION');
-
-			foreach (thold_daemon_process_samples($tholds) as $sample) {
-				thold_daemon_debug(sprintf('Checked Name:%s, Graph:%s, Value:%s, Time:%s', $sample['thold']['thold_name'], $sample['thold']['local_graph_id'], $sample['value'], $sample['time']), $thread);
-
-				if (!$sample['stored']) {
-					thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $sample['thold']['thold_id']), $thread);
+			try {
+				if (!db_execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ') || !db_execute('START TRANSACTION')) {
+					throw new RuntimeException('Could not start the threshold sample transaction.');
 				}
-			}
 
-			db_execute('COMMIT');
+				foreach (thold_daemon_process_samples(thold_daemon_queue_sample_pages($ids, $start_time)) as $sample) {
+					thold_daemon_debug(sprintf('Checked Name:%s, Graph:%s, Value:%s, Time:%s', $sample['thold']['thold_name'], $sample['thold']['local_graph_id'], $sample['value'], $sample['time']), $thread);
+
+					if (!$sample['stored']) {
+						thold_cacti_log(sprintf('WARNING: Failed to persist threshold sample for ID %s.', $sample['thold']['thold_id']), $thread);
+					}
+				}
+
+				if (!db_execute('COMMIT')) {
+					throw new RuntimeException('Could not commit the threshold sample transaction.');
+				}
+			} catch (RuntimeException $error) {
+				db_execute('ROLLBACK');
+				thold_cacti_log('WARNING: ' . $error->getMessage(), $thread);
+				sleep(5);
+
+				break;
+			}
 
 			$tholds = thold_daemon_queue_checks($thread, $ids);
 
@@ -211,7 +198,7 @@ while (true) {
 
 			// The parent treats a worker without a recent heartbeat as hung, so a
 			// worker draining a long backlog reports in after every batch.
-			heartbeat_process('thold', 'child', $thread);
+			heartbeat_process('thold', thold_daemon_task_name('child'), $thread);
 
 			unset($tholds);
 		}
@@ -223,7 +210,7 @@ while (true) {
 
 			$cnn_id = thold_db_reconnect($cnn_id);
 
-			heartbeat_process('thold', 'child', $thread);
+			heartbeat_process('thold', thold_daemon_task_name('child'), $thread);
 		}
 	} else {
 		thold_daemon_debug('WARNING: Thold Database Connection Down.  Sleeping 60 Seconds', $thread);
@@ -245,7 +232,7 @@ function sig_handler(int $signo): void {
 		case SIGTERM:
 		case SIGINT:
 			thold_cacti_log('WARNING: Thold Daemon Child Process with PID[' . getmypid() . '] terminated by user', $thread);
-			unregister_process('thold', 'child', $thread);
+			unregister_process('thold', thold_daemon_task_name('child'), $thread, getmypid());
 
 			exit;
 		default:

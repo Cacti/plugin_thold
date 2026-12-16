@@ -110,7 +110,7 @@ function bdd_exprcdef_rrd(array $values) {
  * @return mixed
  */
 function bdd_exprcdef_poll(array $sample, array $overrides = []) {
-	CactiStubs::willReturn('db_fetch_assoc', [$overrides + [
+	CactiStubs::willReturn('db_fetch_assoc_prepared', [$overrides + [
 		'id'                   => 9,
 		'thold_name'           => 'Throughput',
 		'local_graph_id'       => 7,

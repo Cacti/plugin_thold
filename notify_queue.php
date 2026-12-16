@@ -117,7 +117,13 @@ function form_actions(): void {
 	global $actions;
 
 	// ================= input validation =================
-	get_filter_request_var('drp_action', FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => '/^([a-zA-Z0-9_]+)$/']]);
+	get_filter_request_var('drp_action');
+
+	if (!isset($actions[get_request_var('drp_action')])) {
+		raise_message(40);
+		header('Location: notify_queue.php?header=false');
+		exit;
+	}
 	// ====================================================
 
 	// if we are to save this form, instead of display it
@@ -125,7 +131,7 @@ function form_actions(): void {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {
-			if (get_nfilter_request_var('drp_action') == '1') { // delete
+			if (get_request_var('drp_action') == '1') { // delete
 				$placeholders = implode(', ', array_fill(0, cacti_sizeof($selected_items), '?'));
 				$params       = array_map('intval', array_values($selected_items));
 
@@ -171,10 +177,10 @@ function form_actions(): void {
 
 	form_start('notify_queue.php');
 
-	html_start_box($actions[get_nfilter_request_var('drp_action')], '60%', '', '3', 'center', '');
+	html_start_box($actions[get_request_var('drp_action')], '60%', '', '3', 'center', '');
 
 	if (cacti_sizeof($notify_array)) {
-		if (get_nfilter_request_var('drp_action') == '1') { // delete
+		if (get_request_var('drp_action') == '1') { // delete
 			print "<tr>
 				<td class='textArea'>
 					<p>" . __n('Click \'Continue\' to delete the following Notification.', 'Click \'Continue\' to delete all following Notifications.', cacti_sizeof($notify_array), 'thold') . "</p>
@@ -191,7 +197,7 @@ function form_actions(): void {
 		<td class='saveRow'>
 			<input type='hidden' name='action' value='actions'>
 			<input type='hidden' name='selected_items' value='" . serialize($notify_array) . "'>
-			<input type='hidden' name='drp_action' value='" . html_escape(get_nfilter_request_var('drp_action')) . "'>
+			<input type='hidden' name='drp_action' value='" . html_escape_request_var('drp_action') . "'>
 			$save_html
 		</td>
 	</tr>";
@@ -284,7 +290,7 @@ function notify_queue(): void {
 			$ago = get_daysfromtime(time() - $sdate, true, ' ', DAYS_FORMAT_LONG);
 		}
 
-		html_start_box(__('Event Notifications [ Notifications Suspended by User: %s, %s ago ]', $suser, $ago, 'thold'), '100%', '', '3', 'center', '');
+		html_start_box(__esc('Event Notifications [ Notifications Suspended by User: %s, %s ago ]', $suser, $ago, 'thold'), '100%', '', '3', 'center', '');
 	} else {
 		html_start_box(__('Event Notifications', 'thold'), '100%', '', '3', 'center', '');
 	}
@@ -519,7 +525,7 @@ function notify_queue(): void {
 
 			form_alternate_row('line' . $n['id'], false);
 
-			form_selectable_cell($thold_notification_topics[$n['topic']], $n['id']);
+			form_selectable_ecell($thold_notification_topics[$n['topic']] ?? $n['topic'], $n['id']);
 			form_selectable_ecell($n['object_name'], $n['id']);
 			form_selectable_ecell($n['hostname'], $n['id']);
 

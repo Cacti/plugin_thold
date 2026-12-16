@@ -1100,7 +1100,18 @@ function thold_substitute_host_data(string $string, string $l_escape_string, str
 			FROM host WHERE id = ?',
 			[$device_id]);
 
-		$_SESSION['sess_host_cache_array'][$device_id] = $host;
+		// CLI threshold workers keep this cache across poll cycles.
+		// Evict in insertion order without renumbering numeric host IDs.
+		$cache = &$_SESSION['sess_host_cache_array'];
+		$cache ??= [];
+
+		if (cacti_count($cache) >= 1024) {
+			unset($cache[array_key_first($cache)]);
+		}
+
+		if (cacti_sizeof($host)) {
+			$cache[$device_id] = $host;
+		}
 	}
 
 	if (isset($_SESSION['sess_host_cache_array'][$device_id][$field_name])) {
@@ -1116,7 +1127,7 @@ function thold_substitute_host_data(string $string, string $l_escape_string, str
 		return $defer_internally ? $deferred[$placeholder] : $placeholder;
 	}
 
-	$hostname = $_SESSION['sess_host_cache_array'][$device_id]['hostname'];
+	$hostname = $_SESSION['sess_host_cache_array'][$device_id]['hostname'] ?? '';
 
 	if ($shell) {
 		$placeholder             = thold_defer_placeholder();

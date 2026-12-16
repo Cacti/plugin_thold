@@ -59,9 +59,13 @@ final class ErrorHandlerTest extends TestCase {
 
 		thold_error_handler(E_DEPRECATED, 'old call', 'a.php', 1);
 		thold_error_handler(E_RECOVERABLE_ERROR, 'bad type', 'a.php', 2);
+		thold_error_handler(E_USER_DEPRECATED, 'old hook', 'a.php', 3);
+		thold_error_handler(99999, 'unrecognized', 'a.php', 4);
 
 		$this->assertStringContainsString("TYPE:'Deprecated Warning'", CactiStubs::$log[0]);
 		$this->assertStringContainsString("TYPE:'Catchable Fatal Error'", CactiStubs::$log[1]);
+		$this->assertStringContainsString("TYPE:'User Deprecated Warning'", CactiStubs::$log[2]);
+		$this->assertStringContainsString("TYPE:'Unknown'", CactiStubs::$log[3]);
 	}
 
 	/**

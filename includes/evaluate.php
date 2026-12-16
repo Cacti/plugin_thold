@@ -338,6 +338,14 @@ function thold_check_threshold(array &$thold_data): void {
 		return;
 	}
 
+	// A normal Hi / Low threshold has no state or restoral work to prepare.
+	if ($thold_data['thold_type'] == 0 && $thold_data['thold_alert'] == 0
+		&& !in_array(true, thold_hilow_classify($thold_data), true)) {
+		thold_debug('Threshold HI / Low check remains normal');
+
+		return;
+	}
+
 	$maint_dev = thold_evaluation_in_maintenance($thold_data);
 
 	$h = thold_evaluation_device($thold_data);
