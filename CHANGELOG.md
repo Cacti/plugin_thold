@@ -1,6 +1,8 @@
 ## ChangeLog
 
 --- develop ---
+
+* issue: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 * perf: Skip restoral preparation for Hi/Low thresholds that remain normal
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold

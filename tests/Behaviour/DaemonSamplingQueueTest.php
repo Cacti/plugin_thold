@@ -545,7 +545,8 @@ describe('Feature: a poller evaluates only what it owns', function () {
 	test('the poller and the daemon check the same enabled thresholds', function () {
 		// Given a dirty threshold on a device that is up
 		bdd_daemon_device();
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [bdd_daemon_threshold(7)]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', [bdd_daemon_threshold(7)]);
 
 		// When the poller checks its thresholds and a daemon worker asks which are due
 		thold_check_all_thresholds();
@@ -553,7 +554,7 @@ describe('Feature: a poller evaluates only what it owns', function () {
 
 		// Then both select by the one enabled condition: a threshold that left a
 		// disabled template is checked by either, one that follows it by neither
-		$poller = CactiStubs::callsTo('db_fetch_assoc')[0]['sql'];
+		$poller = CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['sql'];
 		$daemon = bdd_daemon_last('db_fetch_assoc_prepared')['sql'];
 
 		expect($poller)->toContain(thold_enabled_sql())
@@ -566,13 +567,14 @@ describe('Feature: a poller evaluates only what it owns', function () {
 		bdd_daemon_remote_storage();
 		bdd_daemon_device();
 		$GLOBALS['config']['poller_id'] = 1;
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', []);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', []);
 
 		// When it checks its thresholds
 		thold_check_all_thresholds();
 
 		// Then the devices of poller 1 and those without a poller are in scope
-		$query = trim(preg_replace('/\s+/', ' ', CactiStubs::callsTo('db_fetch_assoc')[0]['sql']));
+		$query = trim(preg_replace('/\s+/', ' ', CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['sql']));
 
 		expect($query)->toContain(thold_enabled_sql() . ' AND (h.poller_id = 1 OR h.poller_id IS NULL) AND td.tcheck = 1');
 	});
@@ -581,14 +583,15 @@ describe('Feature: a poller evaluates only what it owns', function () {
 		// Given remote storage, poller 3, and two dirty thresholds on its devices
 		bdd_daemon_remote_storage();
 		bdd_daemon_device();
-		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [bdd_daemon_threshold(7), bdd_daemon_threshold(9)]);
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7], ['id' => 9]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', [bdd_daemon_threshold(7), bdd_daemon_threshold(9)]);
 
 		// When the poller checks its thresholds
 		$checked = thold_check_all_thresholds();
 
 		// Then the query is for devices of poller 3 that are up and dirty, both are counted,
 		// and the dirty flag is cleared by id for those two only
-		$query  = trim(preg_replace('/\s+/', ' ', CactiStubs::callsTo('db_fetch_assoc')[0]['sql']));
+		$query  = trim(preg_replace('/\s+/', ' ', CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['sql']));
 		$clears = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), function ($call) {
 			return strpos($call['sql'], 'SET tcheck = 0') !== false;
 		}));

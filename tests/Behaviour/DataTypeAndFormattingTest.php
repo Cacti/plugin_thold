@@ -45,7 +45,7 @@ beforeAll(function () {
  * @return mixed
  */
 function bdd_datatype_poll(array $sample, array $overrides = []) {
-	CactiStubs::willReturn('db_fetch_assoc', [$overrides + [
+	CactiStubs::willReturn('db_fetch_assoc_prepared', [$overrides + [
 		'id'                   => 9,
 		'thold_name'           => 'Throughput',
 		'local_graph_id'       => 7,
