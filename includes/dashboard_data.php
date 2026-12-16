@@ -645,11 +645,16 @@ function thold_dash_cache_set(array $buckets, int $taken): bool {
 function thold_dash_cache_lock(bool $take): bool {
 	include_once(__DIR__ . '/functions.php');
 
+	// Preserve existing lock names that fit. MySQL rejects
+	// names longer than 64 characters, including the database prefix.
+	$name = "CONCAT(DATABASE(), ':thold_dashboard_cache')";
+	$lock = "IF(CHAR_LENGTH($name) > 64, SHA2($name, 256), $name)";
+
 	if (!$take) {
 		if (!empty($GLOBALS['thold_dash_cache_lease'])) {
 			thold_task_unlock('dashboard_cache', 0);
 		} else {
-			db_fetch_cell("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':thold_dashboard_cache'))");
+			db_fetch_cell("SELECT RELEASE_LOCK($lock)");
 		}
 
 		unset($GLOBALS['thold_dash_cache_lease']);
@@ -667,7 +672,7 @@ function thold_dash_cache_lock(bool $take): bool {
 
 	$GLOBALS['thold_dash_cache_lease'] = false;
 
-	return (int) db_fetch_cell("SELECT GET_LOCK(CONCAT(DATABASE(), ':thold_dashboard_cache'), 0)") === 1;
+	return (int) db_fetch_cell("SELECT GET_LOCK($lock, 0)") === 1;
 }
 
 /**
