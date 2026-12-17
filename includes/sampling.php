@@ -549,7 +549,9 @@ function thold_daemon_queue_checks(int|string $thread, array $ids): array {
 	}
 
 	$rows = db_fetch_assoc_prepared('SELECT td.*, h.hostname,
-		h.description, h.status, h.notes AS dnotes, h.snmp_engine_id
+		h.description, h.status, h.site_id, h.location, h.notes AS dnotes, h.snmp_engine_id,
+		h.availability_method, h.status_event_count, h.status_fail_date, h.status_rec_date,
+		h.status_last_error, h.total_polls, h.snmp_sysUpTimeInstance
 		FROM thold_data AS td
 		LEFT JOIN host AS h
 		ON td.host_id = h.id

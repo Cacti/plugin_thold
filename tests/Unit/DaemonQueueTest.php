@@ -158,6 +158,24 @@ final class DaemonQueueTest extends TestCase {
 	}
 
 	/**
+	 * Every device column that the evaluator takes from the row is selected.
+	 *
+	 * @return void
+	 */
+	public function testTheDeviceColumnsThatTheEvaluatorReusesAreSelected(): void {
+		CactiStubs::willReturn('db_fetch_assoc_prepared', []);
+
+		thold_daemon_queue_checks(2, [7]);
+
+		$selected = explode(' FROM ', $this->flat($this->lastCall('db_fetch_assoc_prepared')['sql']))[0];
+		$reused   = thold_evaluation_device(['id' => 7, 'host_id' => 2, 'status' => 3]);
+
+		foreach (array_diff(array_keys($reused), ['id', 'thold_id']) as $column) {
+			$this->assertMatchesRegularExpression('/\\bh\\.' . $column . '\\b/', $selected);
+		}
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testChecksSkipEmptyBatchesAndSurviveAFailedQuery(): void {
