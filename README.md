@@ -16,7 +16,8 @@ This README describes the `develop` source branch.
 
 | Code | Plugin version | Minimum Cacti declared in `INFO` |
 | --- | --- | --- |
-| [Source branch](https://github.com/Cacti/plugin_thold/blob/develop/INFO) | 2.0.1 | 1.2.29 |
+| [Source branch](https://github.com/Cacti/plugin_thold/blob/develop/INFO) | 2.1 | 1.2.29 |
+| [Published v2.1](https://github.com/Cacti/plugin_thold/releases/tag/v2.1) | 2.1 | 1.2.29 |
 | [Published v2.0.1](https://github.com/Cacti/plugin_thold/releases/tag/v2.0.1) | 2.0.1 | 1.2.29 |
 | [Published v2.0](https://github.com/Cacti/plugin_thold/releases/tag/v2.0) | 2.0 | 1.2.29 |
 | [Published v1.8.2](https://github.com/Cacti/plugin_thold/releases/tag/v1.8.2) | 1.8.2 | 1.2.25 |
