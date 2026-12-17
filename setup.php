@@ -1210,7 +1210,14 @@ function thold_user_admin_setup_sql_save(mixed $save): mixed {
 		$email = form_input_validate(get_nfilter_request_var('email_address'), 'email_address', '', true, 3);
 
 		if ($save['id'] == 0) {
-			$save['id'] = sql_save($save, 'user_auth');
+			$user_id = sql_save($save, 'user_auth');
+
+			// The user row was not saved: there is no user to attach a contact to
+			if (!$user_id) {
+				return $save;
+			}
+
+			$save['id'] = $user_id;
 		}
 
 		$cid = db_fetch_cell_prepared('SELECT id

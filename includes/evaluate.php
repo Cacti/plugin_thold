@@ -261,14 +261,24 @@ function thold_evaluation_device(array $thold_data): ?array {
 				return null;
 			}
 
+			// Every host column that notifications, trigger commands and Cacti's get_timeinstate() read.
 			$h = [
-				'id'             => (int) $thold_data['host_id'],
-				'status'         => (int) $thold_data['status'],
-				'hostname'       => $thold_data['hostname'] ?? '',
-				'description'    => $thold_data['description'] ?? '',
-				'notes'          => $thold_data['dnotes'] ?? '',
-				'snmp_engine_id' => $thold_data['snmp_engine_id'] ?? '',
-				'thold_id'       => $thold_data['id'],
+				'id'                     => (int) $thold_data['host_id'],
+				'status'                 => (int) $thold_data['status'],
+				'hostname'               => $thold_data['hostname'] ?? '',
+				'description'            => $thold_data['description'] ?? '',
+				'site_id'                => (int) ($thold_data['site_id'] ?? 0),
+				'location'               => $thold_data['location'] ?? '',
+				'notes'                  => $thold_data['dnotes'] ?? '',
+				'snmp_engine_id'         => $thold_data['snmp_engine_id'] ?? '',
+				'availability_method'    => (int) ($thold_data['availability_method'] ?? 0),
+				'status_event_count'     => (int) ($thold_data['status_event_count'] ?? 0),
+				'status_fail_date'       => $thold_data['status_fail_date'] ?? '',
+				'status_rec_date'        => $thold_data['status_rec_date'] ?? '',
+				'status_last_error'      => $thold_data['status_last_error'] ?? '',
+				'total_polls'            => (int) ($thold_data['total_polls'] ?? 0),
+				'snmp_sysUpTimeInstance' => (int) ($thold_data['snmp_sysUpTimeInstance'] ?? 0),
+				'thold_id'               => $thold_data['id'],
 			];
 
 			return $h;

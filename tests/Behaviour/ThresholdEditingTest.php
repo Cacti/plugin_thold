@@ -657,7 +657,8 @@ describe('Feature: the edit form is saved as a threshold', function () {
 		expect($result)->toBeFalsy()
 			->and($texts)->not->toContain('Created Threshold')
 			->and($texts)->not->toContain('Record Updated')
-			->and($texts)->toContain('The Threshold could not be saved');
+			->and($texts)->toContain('The Threshold could not be saved')
+			->and(bdd_editing_writes('plugin_thold_threshold_contact'))->toBeEmpty();
 	});
 });
 
@@ -1014,6 +1015,20 @@ describe('Feature: a user\'s email address is kept as a threshold contact', func
 		expect($save['id'])->toBe(11)
 			->and(CactiStubs::callsTo('sql_save')[0]['sql'])->toBe('user_auth')
 			->and($writes[0]['params'])->toBe([11, 'ops@example.org']);
+	});
+
+	test('a new user the database refuses gets no contact', function () {
+		// Given a new user whose row the database refuses
+		CactiStubs::$requestVars['email_address'] = 'ops@example.org';
+		CactiStubs::willReturn('sql_save', false);
+
+		// When the user is saved
+		$save = thold_user_admin_setup_sql_save(['id' => 0]);
+
+		// Then no contact is looked up or written and the save is handed back unchanged
+		expect($save)->toBe(['id' => 0])
+			->and(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([])
+			->and(bdd_editing_writes())->toBe([]);
 	});
 
 	test('a user form with no email field leaves the contacts alone', function () {
