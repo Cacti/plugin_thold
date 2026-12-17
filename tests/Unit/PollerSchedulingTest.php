@@ -142,6 +142,31 @@ final class PollerSchedulingTest extends TestCase {
 	}
 
 	/**
+	 * Every device column that the evaluator takes from the row is selected.
+	 *
+	 * @return void
+	 */
+	public function testTheDeviceColumnsThatTheEvaluatorReusesAreSelected(): void {
+		CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7]]);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td INNER JOIN host', []);
+
+		thold_check_all_thresholds();
+
+		$queries = array_filter(array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql'), static function ($sql) {
+			return strpos($sql, 'SELECT td.*') !== false;
+		});
+
+		$this->assertCount(1, $queries);
+
+		$selected = explode(' FROM ', preg_replace('/\s+/', ' ', reset($queries)))[0];
+		$reused   = thold_evaluation_device(['id' => 7, 'host_id' => 2, 'status' => 3]);
+
+		foreach (array_diff(array_keys($reused), ['id', 'thold_id']) as $column) {
+			$this->assertMatchesRegularExpression('/\\bh\\.' . $column . '\\b/', $selected);
+		}
+	}
+
+	/**
 	 * @return void
 	 */
 	public function testNothingIsClearedWhenNothingWasEvaluated(): void {

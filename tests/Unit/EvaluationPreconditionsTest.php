@@ -55,25 +55,31 @@ it('builds a stand-in device during polling and refuses a device that is not up'
 });
 
 it('reuses joined host status and metadata without a host lookup', function () {
-	$host = thold_evaluation_device([
-		'id'             => 5,
-		'host_id'        => 2,
-		'status'         => 3,
-		'hostname'       => 'router.example',
-		'description'    => 'Core router',
-		'dnotes'         => 'Rack 4',
-		'snmp_engine_id' => 'engine',
-	]);
+	$columns = [
+		'status'                 => 3,
+		'hostname'               => 'router.example',
+		'description'            => 'Core router',
+		'site_id'                => 7,
+		'location'               => 'Exchange',
+		'snmp_engine_id'         => 'engine',
+		'availability_method'    => 2,
+		'status_event_count'     => 1,
+		'status_fail_date'       => '2026-01-02 03:04:05',
+		'status_rec_date'        => '2026-01-02 04:05:06',
+		'status_last_error'      => 'Timeout',
+		'total_polls'            => 900,
+		'snmp_sysUpTimeInstance' => 123456,
+	];
 
-	expect($host)->toBe([
-		'id'             => 2,
-		'status'         => 3,
-		'hostname'       => 'router.example',
-		'description'    => 'Core router',
-		'notes'          => 'Rack 4',
-		'snmp_engine_id' => 'engine',
-		'thold_id'       => 5,
-	])->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
+	$host = thold_evaluation_device(['id' => 5, 'host_id' => 2, 'dnotes' => 'Rack 4'] + $columns);
+
+	$expected = $columns + ['id' => 2, 'notes' => 'Rack 4', 'thold_id' => 5];
+
+	ksort($host);
+	ksort($expected);
+
+	expect($host)->toBe($expected)
+		->and(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
 });
 
 it('refuses a joined host that is not up without a host lookup', function () {
