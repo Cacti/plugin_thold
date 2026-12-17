@@ -1,2 +1,15 @@
 # Normalize all text files to LF line endings, regardless of platform.
 * text=auto eol=lf
+
+# Binary files must never be normalized or diffed as text.
+*.png binary
+*.gif binary
+*.mo binary
+
+# Development-only paths stay out of `git archive` and release tarballs.
+/.gitattributes  export-ignore
+/.github/        export-ignore
+/.gitignore      export-ignore
+/AGENTS.md       export-ignore
+/phpunit.xml     export-ignore
+/tests/          export-ignore
