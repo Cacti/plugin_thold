@@ -19,9 +19,6 @@
 # | http://www.cacti.net/                                                   |
 # +-------------------------------------------------------------------------+
 
-locales/po/*.mo
-locales/LC_MESSAGES/*.mo
-
 /.phpunit.cache/
 /coverage/
 /.phpunit.result.cache
