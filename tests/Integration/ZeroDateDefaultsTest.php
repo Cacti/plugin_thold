@@ -16,14 +16,15 @@
 
 /*
  * Several thold timestamp columns default to a zero date. A strict sql_mode
- * (STRICT_*, TRADITIONAL, NO_ZERO_DATE, NO_ZERO_IN_DATE) refuses that default,
- * which MySQL 8 and MariaDB enable out of the box. The schema installs because
+ * (STRICT_*, TRADITIONAL, NO_ZERO_DATE, NO_ZERO_IN_DATE) refuses that default;
+ * MySQL 8 enables these modes by default. The schema installs because
  * Cacti's db_connect_real() removes those modes from every session it opens.
  *
  * The live check runs tests/bin/zero-date-defaults-probe.php in its own PHP
  * process, so that it loads the real Cacti include/ and lib/ files instead of
  * this suite's stubs. It needs an installed Cacti and runs only when
- * CACTI_E2E_DB_HOST is set, as it is in the plugin CI workflow.
+ * CACTI_E2E_DB_HOST is set, as it is in the plugin CI workflow, and the Cacti
+ * config file is readable.
  */
 
 $plugin_root = dirname(__DIR__, 2);
@@ -61,5 +62,5 @@ describe('zero-date timestamp defaults', function () use ($plugin_root) {
 			->and($result['inserted'])->toBeTrue()
 			->and($result['row'])->toBe(['lasttime' => '0000-00-00 00:00:00', 'delay_start' => '0000-00-00 00:00:00'])
 			->and($result['strict_created'])->toBeFalse();
-	})->skip(fn () => getenv('CACTI_E2E_DB_HOST') === false, 'needs an installed Cacti (CACTI_E2E_DB_HOST)');
+	})->skip(fn () => getenv('CACTI_E2E_DB_HOST') === false || !is_readable(dirname($plugin_root, 2) . '/include/config.php'), 'needs an installed Cacti (CACTI_E2E_DB_HOST)');
 });

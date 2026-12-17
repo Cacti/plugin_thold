@@ -25,7 +25,7 @@
  * functions, which this suite stubs, so it runs
  * tests/bin/user-email-contact-probe.php in its own PHP process. It needs an
  * installed Cacti with thold and runs only when CACTI_E2E_DB_HOST is set, as
- * it is in the plugin CI workflow.
+ * it is in the plugin CI workflow, and the Cacti config file is readable.
  */
 
 $plugin_root = dirname(__DIR__, 2);
@@ -50,5 +50,5 @@ describe('a user\'s email address on a live Cacti', function () use ($plugin_roo
 		'an address'       => ['ops@example.org'],
 		'not an address'   => ['not an address'],
 		'an empty address' => [''],
-	])->skip(fn () => getenv('CACTI_E2E_DB_HOST') === false, 'needs an installed Cacti with thold (CACTI_E2E_DB_HOST)');
+	])->skip(fn () => getenv('CACTI_E2E_DB_HOST') === false || !is_readable(dirname($plugin_root, 2) . '/include/config.php'), 'needs an installed Cacti with thold (CACTI_E2E_DB_HOST)');
 });
