@@ -1073,5 +1073,5 @@ function thold_render_state_pill(string $bgcolor, array $thold_states): string {
 	$class      = $thold_states[$bgcolor]['class'] ?? 'tholdDisabled';
 	$display    = $thold_states[$bgcolor]['display'] ?? $bgcolor;
 
-	return "<span class='thold-pill " . $class . "' data-state='" . $state_code . "' tabindex='0' role='button'>" . html_escape($display) . '</span>';
+	return "<span class='thold-pill " . html_escape($class) . "' data-state='" . $state_code . "' tabindex='0' role='button'>" . html_escape($display) . '</span>';
 }

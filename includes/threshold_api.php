@@ -1502,9 +1502,9 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 			[$id]);
 
 		if (cacti_sizeof($row)) {
-			$label = $row['name_cache'] !== '' ? $row['name_cache'] : $row['name'];
+			$label = ($row['name_cache'] ?? '') !== '' ? $row['name_cache'] : ($row['name'] ?? '');
 
-			if ($row['description'] !== null && $row['description'] !== '') {
+			if (($row['description'] ?? '') !== '') {
 				$label = $row['description'] . ' - ' . $label;
 			}
 
