@@ -495,6 +495,7 @@ function tholds(): void {
 
 	print $nav;
 
+	print '<div class="tholdGraphList">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -841,6 +842,7 @@ function tholds(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($tholds)) {
 		print $nav;
@@ -1086,6 +1088,7 @@ function hosts(): void {
 
 	print $nav;
 
+	print '<div class="tholdGraphList">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -1242,6 +1245,7 @@ function hosts(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($hosts)) {
 		print $nav;
@@ -1645,6 +1649,7 @@ function thold_show_log(): void {
 
 	print $nav;
 
+	print '<div class="tholdGraphList">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -1733,6 +1738,7 @@ function thold_show_log(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($logs)) {
 		print $nav;
