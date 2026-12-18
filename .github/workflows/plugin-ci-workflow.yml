@@ -100,6 +100,7 @@ jobs:
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-graph-alert-check.php
         if [ -f plugins/thold/tests/bin/device-row-cache-check.php ]; then sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/device-row-cache-check.php; fi
         if [ -f plugins/thold/tests/bin/cli-smoke-check.php ]; then sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/cli-smoke-check.php; fi
+        if [ -f plugins/thold/tests/bin/ack-prompt-db-check.php ]; then sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/ack-prompt-db-check.php; fi
 
         cd plugins/thold
         find . -name '*.php' -not -path './tests/*' -print0 | xargs -0 -n1 php -l > /dev/null
