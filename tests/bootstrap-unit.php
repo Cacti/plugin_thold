@@ -303,7 +303,7 @@ if (!function_exists('html_header')) {
 
 if (!function_exists('html_start_box')) {
 	function html_start_box(...$args) {
-		CactiStubs::record('html_start_box');
+		CactiStubs::record('html_start_box', '', $args);
 	}
 }
 

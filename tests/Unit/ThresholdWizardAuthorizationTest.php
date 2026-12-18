@@ -357,6 +357,28 @@ final class ThresholdWizardAuthorizationTest extends TestCase {
 	}
 
 	/**
+	 * The final non-templated step renders a plain title and explains both creation paths.
+	 *
+	 * @return void
+	 */
+	public function testReadyNonTemplatedWizardRendersAPlainTitle(): void {
+		CactiStubs::$allowedGraphs = [9];
+		CactiStubs::$requestVars = [
+			'type_id' => 'thold',
+			'my_host_id' => '3',
+			'local_graph_id' => '9',
+			'data_template_rrd_id' => '41'
+		];
+		$this->graphNineOnDeviceThree();
+
+		$output = $this->drawWizard();
+		$boxes = CactiStubs::callsTo('html_start_box');
+
+		$this->assertSame("Threshold Creation Wizard [ Press 'Create' to Create your Threshold ]", $boxes[0]['params'][0]);
+		$this->assertStringNotContainsString('<font', $output);
+	}
+
+	/**
 	 * Choosing a device the user may not view in the templated path for a
 	 * data query lists none of its data query rows and does not read its
 	 * device template.
