@@ -836,6 +836,7 @@ function list_tholds(): void {
 
 	print $nav;
 
+	print '<div class="tholdListScroll">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -1137,6 +1138,7 @@ function list_tholds(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($tholds)) {
 		print $nav;

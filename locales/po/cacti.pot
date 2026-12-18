@@ -2326,7 +2326,7 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr ""
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
 msgstr ""
 
 #: includes/webapi.php

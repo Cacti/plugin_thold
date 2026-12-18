@@ -36,6 +36,15 @@ span.thold-pill {
 	cursor: pointer;
 }
 
+.tholdListScroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.tholdTemplateWizard {
+	margin-inline: auto;
+}
+
 /* Recovered within the Recent Time window (#709); theme independent */
 .tholdRecovered,
 .tholdLegend .tholdRecovered {
