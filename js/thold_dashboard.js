@@ -330,6 +330,8 @@ function initTholdDashboard() {
 					add.append($('<option>').val(key).text(title));
 				}
 			});
+
+			add.prop('disabled', add.find('option').length === 1);
 		}
 
 		// Every card request goes through fetchCard(), which tags it with the

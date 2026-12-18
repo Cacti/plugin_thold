@@ -601,8 +601,7 @@ function thold_dash_columns(array $values, string $label, string $severity): str
 }
 
 /**
- * Render several count series on one zero-based scale as the .ccSpark markup,
- * with a chip legend naming each series.
+ * Render labeled count series in separate rows using a shared zero-based scale.
  *
  * @param array  $series Each: 'values' (counts, oldest first) and 'label'.
  * @param string $label  Accessible name of the chart.
@@ -622,18 +621,20 @@ function thold_dash_multiline(array $series, string $label): string {
 		return '<div class="ccSpark ccSpark--empty" role="img" aria-label="' . html_escape($label) . '"></div>';
 	}
 
-	$svg   = '<svg class="ccSparkSvg" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="' . html_escape($label) . '">';
-	$chips = '';
+	$rows = '';
 
 	foreach (array_values($series) as $tone => $entry) {
 		$class  = 's' . (($tone % 6) + 1);
 		$points = array_map('floatval', array_values($entry['values']));
+		$name   = html_escape((string) $entry['label']);
 
-		$svg .= '<polyline class="ccSparkLine ccSparkLine--' . $class . '" points="' . thold_dash_polyline($points, 0.0, max(1.0, $high), $slots) . '" fill="none" vector-effect="non-scaling-stroke" />';
-		$chips .= '<span><span class="ccStackChip ccStackChip--' . $class . '"></span>' . html_escape((string) $entry['label']) . '</span>';
+		$rows .= '<div class="tholdTrendRow"><span><span class="ccStackChip ccStackChip--' . $class . '"></span>' . $name . '</span>'
+			. '<div class="ccSpark"><svg class="ccSparkSvg" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">'
+			. '<polyline class="ccSparkLine ccSparkLine--' . $class . '" points="' . thold_dash_polyline($points, 0.0, max(1.0, $high), $slots) . '" fill="none" vector-effect="non-scaling-stroke" />'
+			. '</svg></div></div>';
 	}
 
-	return '<div class="ccSpark">' . $svg . '</svg></div><div class="ccStackLegend">' . $chips . '</div>';
+	return '<div class="tholdTrend" role="group" aria-label="' . html_escape($label) . '">' . $rows . '</div>';
 }
 
 /**
@@ -1002,7 +1003,7 @@ function thold_dash_toolbar(array $site, array $window, array $absent, array $me
 	print '</span>';
 
 	print '<label class="ccToolbarLabel" for="thold_dashboard_add">' . __esc('Add card', 'thold') . '</label>';
-	print '<select id="thold_dashboard_add" class="ccAdd"><option value="">' . __esc('Add a card…', 'thold') . '</option>';
+	print '<select id="thold_dashboard_add" class="ccAdd"' . ($absent === [] ? ' disabled' : '') . '><option value="">' . __esc('Add a card…', 'thold') . '</option>';
 
 	foreach ($absent as $key) {
 		print '<option value="' . html_escape($key) . '">' . html_escape($meta[$key]['title']) . '</option>';
