@@ -71,6 +71,33 @@ describe('theme stylesheets and contrast', function (): void {
 			->toMatch('/div\.cactiTable:has\(\.thold-pill\)\s*\{[^}]*overflow-x:\s*auto;/s');
 	})->group('ui');
 
+	test('shared pills stylesheet defines ack textarea and distinct legend colors', function (): void {
+		$css    = (string) file_get_contents(dirname(__DIR__, 2) . '/css/pills.css');
+		$colors = [];
+
+		expect($css)->toContain('.tholdAckMessage');
+
+		if (preg_match_all('/([^\{\}]+)\{\s*background-color:\s*(#[0-9a-fA-F]{6})\s*;/m', $css, $matches, PREG_SET_ORDER)) {
+			foreach ($matches as $match) {
+				foreach (explode(',', $match[1]) as $selector) {
+					if (preg_match('/\.tholdLegend\s+\.([A-Za-z0-9_-]+)/', trim($selector), $sel)) {
+						$colors[$sel[1]] = strtolower($match[2]);
+					}
+				}
+			}
+		}
+
+		$host_classes = ['deviceDownFull', 'deviceErrorFull', 'deviceRecoveringFull', 'deviceUpFull', 'deviceUnknownFull', 'deviceDisabledFull', 'deviceNotMonFull'];
+		$host_colors  = array_intersect_key($colors, array_flip($host_classes));
+		expect(array_unique(array_values($host_colors)))->toHaveCount(7)
+			->each->toMatch('/^#[0-9a-f]{6}$/');
+
+		$log_classes = ['tholdAlertNotify', 'tholdAlert2Warn', 'tholdWarningNotify', 'tholdReTriggerEvent', 'tholdRestoralNotify', 'tholdTriggerEvent', 'tholdWarnTrigger', 'tholdRestoralEvent', 'tholdAcknowledgment'];
+		$log_colors  = array_intersect_key($colors, array_flip($log_classes));
+		expect(array_unique(array_values($log_colors)))->toHaveCount(9)
+			->each->toMatch('/^#[0-9a-f]{6}$/');
+	})->group('ui');
+
 	test('legend classes have distinct colors per legend', function (string $theme): void {
 		$css    = (string) file_get_contents(dirname(__DIR__, 2) . '/css/' . $theme . '.css');
 		$colors = [];

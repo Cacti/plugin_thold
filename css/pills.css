@@ -42,3 +42,70 @@ span.thold-pill {
 	background-color: #176d6d;
 	color: #ffffff;
 }
+
+.tholdAckMessage {
+	width: 70%;
+	min-height: 50px;
+}
+
+/* Shared legend chip palette (loaded after per-theme CSS). */
+.tholdLegend .tholdAlert,
+.tholdLegend .tholdAlertNotify,
+.tholdLegend .deviceDownFull {
+	background-color: #a12820;
+}
+
+.tholdLegend .tholdBaseAlert,
+.tholdLegend .tholdAlert2Warn {
+	background-color: #93302a;
+}
+
+.tholdLegend .tholdWarning,
+.tholdLegend .tholdWarningNotify {
+	background-color: #a85712;
+}
+
+.tholdLegend .tholdReTriggerEvent {
+	background-color: #9a4416;
+}
+
+.tholdLegend .deviceRecoveringFull {
+	background-color: #8c5e14;
+}
+
+.tholdLegend .tholdNotice,
+.tholdLegend .tholdTriggerEvent {
+	background-color: #7d6f18;
+}
+
+.tholdLegend .tholdWarnTrigger,
+.tholdLegend .deviceNotMonFull {
+	background-color: #5a6816;
+}
+
+.tholdLegend .tholdOk,
+.tholdLegend .deviceUpFull,
+.tholdLegend .tholdRestoralNotify {
+	background-color: #2f7d32;
+}
+
+.tholdLegend .tholdRestoralEvent {
+	background-color: #266b4e;
+}
+
+.tholdLegend .tholdAcknowledgment {
+	background-color: #6a4a9c;
+}
+
+.tholdLegend .deviceErrorFull {
+	background-color: #86407a;
+}
+
+.tholdLegend .deviceUnknownFull {
+	background-color: #1d5bbf;
+}
+
+.tholdLegend .tholdDisabled,
+.tholdLegend .deviceDisabledFull {
+	background-color: #5f5f57;
+}
