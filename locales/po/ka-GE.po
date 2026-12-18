@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
 "POT-Creation-Date: 2026-12-16 14:55-0500\n"
-"PO-Revision-Date: 2026-12-15 08:18+0000\n"
+"PO-Revision-Date: 2026-12-18 10:52+0000\n"
 "Last-Translator: Ekaterine papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\n"
 "Language: ka-GE\n"
@@ -799,7 +799,7 @@ msgstr "ბოლო"
 #: includes/dashboard.php
 #, php-format
 msgid "%s ago"
-msgstr ""
+msgstr "%s-ის წინ"
 
 #: includes/dashboard.php
 #, php-format
@@ -1253,7 +1253,9 @@ msgid "Acknowledgment Options"
 msgstr "დადასტურების პარამეტრები"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "არსებობს დადასტურების სამი დონე, რომლებიც აკონტროლებს, როგორ უნდა უპასუხოთ ზღვრის დარღვევის მდგომარეობას. ესენია:<br><br><ul><li><i>არ არის საჭირო</i> - ამ პარამეტრის არჩევისას ზღვრის დარღვევისთვის დადასტურება საჭირო არ არის.</li><li><i>შეჩერებადი შეტყობინება</i> - ამ პარამეტრით, მას შემდეგ რაც დაადასტურებთ ან შეაჩერებთ ზღვრის შეტყობინებებს, დარღვევის პერიოდში შეტყობინებებს აღარ მიიღებთ. შემდგომში შეგიძლიათ განაახლოთ შეტყობინებები დარღვევის განმავლობაში.</li><li><i>მუდმივი დადასტურება</i> - ამ პარამეტრით, ზღვრის ნორმალურ მდგომარეობაში დაბრუნების შემდეგაც კი უნდა დაადასტუროთ ზღვარი და მიუთითოთ არასავალდებულო ოპერატორის შეტყობინება.</li></ul>"
 
 #: includes/display.php
@@ -1261,7 +1263,9 @@ msgid "None Required"
 msgstr "აუცილებელი არცერთია"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "გაჩერებადი გაფრთხილება"
 
 #: includes/display.php
@@ -1296,7 +1300,7 @@ msgstr "თქვენ არ გაქვთ უფლება, ეს ზღ
 #: includes/intropage.php
 #, php-format
 msgid "+%s more"
-msgstr ""
+msgstr "კიდევ +%s"
 
 #: includes/intropage.php
 msgid "This card holds too much data to show here."
@@ -1727,8 +1731,10 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "ზღვრების ჟურნალების შენახვა მითითებული დღეების განმავლობაში."
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
-msgstr "ქმედების „უცნობი მონაცემების ნულად მიჩნევა“ ჟურნალში ჩაწერა"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
+msgstr "უცნობი მონაცემების ნულად მიჩნევა"
 
 #: includes/settings.php
 msgid "When 'Consider Unknown Data as Zero' is enabled, log when it occurs"
@@ -1767,8 +1773,10 @@ msgid "Alert Presets"
 msgstr "განგაშის პრესეტები"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
-msgstr "შაბათკვირის გამონაკლისები"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
+msgstr "შაბათკვირის ამოღება"
 
 #: includes/settings.php
 msgid "If this is checked, Thold will not run on weekends."
@@ -1903,7 +1911,9 @@ msgid "Single Email Notification"
 msgstr "ერთიანი ელფოსტით შეტყობინება"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "მხარდაჭერილია მხოლოდ შეტყობინებების სიებისა და შეტყობინებების რიგისთვის. თუ დამუშავების ერთ ციკლში არის გათიშული მოწყობილობების შეტყობინებები, შეტყობინებების სიის მიმღებებს გაუგზავნეთ მხოლოდ ერთი ელფოსტა ყველა მოწყობილობისთვის."
 
 #: includes/settings.php
@@ -2210,12 +2220,24 @@ msgid "Acknowledge Threshold"
 msgstr "ზღვრის მიღება"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "ზღვრის ელფოსტა"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "დააწკაპუნეთ „გაგრძელება“-ზე შემდეგი ზღვრ(ებ)ის დასადასტურებლად."
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "ზღვრების დადასტურება"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "ოპერატორის შენიშვნები"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2380,8 +2402,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "ეს ზღვარი <b>არ</b> იქნება შაბლონური და იმუშავებს მხოლოდ არსებულ გრაფიკებზე. თუ გსურთ გრაფიკისა და ზღვრის ერთდროულად შექმნა, ჩამოსაშლელი სიიდან აირჩიეთ 'ზღვრის შაბლონი' და გააგრძელეთ, სანამ 'შექმნა' ღილაკი არ გამოჩნდება."
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "ეს ზღვარი <b>არ</b> იქნება შაბლონური. შეგიძლიათ აირჩიოთ 'გრაფიკის მიხედვით', სადაც ზღვრის შექმნამდე აირჩევთ არსებულ მოწყობილობას, გრაფიკსა და მონაცემთა წყაროს, ან შეგიძლიათ აირჩიოთ 'ზღვრის შაბლონი', რაც საშუალებას მოგცემთ ერთდროულად შექმნათ არაშაბლონური ზღვარი და შესაბამისი გრაფიკი"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3067,8 +3089,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "თქვენ არ გაქვთ უფლებამოსილება შეცვალოთ ერთი ან მეტი არჩეული ზღვარი"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "შემდეგი ზღვრის(ების) წასაშლელად დააწკაპუნეთ „წაშლა“-ზე."
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "შემდეგი ზღვრის(ების) ჩასართავად დააწკაპუნეთ „გაგრძელება“-ზე."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3099,7 +3123,9 @@ msgid "Apply Suggestion"
 msgstr "მინიშნების გადატარება"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "შემდეგი ზღვრის(ების) დაკავშირებული შაბლონის დეტალებით განსაახლებლად დააწკაპუნეთ „გაგრძელება“-ზე."
 
 #: thold.php
@@ -3107,11 +3133,15 @@ msgid "Reapply Template"
 msgstr "შაბლონის თავიდან გადატარება"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "შემდეგი ზღვრის(ების) დასადასტურებლად დააწკაპუნეთ „გაგრძელება“-ზე. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "შემდეგი ზღვრის(ების)თვის შეტყობინებების განსაახლებლად დააწკაპუნეთ „გაგრძელება“-ზე. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
 
 #: thold.php
@@ -3119,7 +3149,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "შეტყობინებების განახლება ზღვრის(ების)თვის"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "შემდეგი ზღვრის(ების)თვის შეტყობინებების შესაჩერებლად დააწკაპუნეთ „გაგრძელება“-ზე. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
 
 #: thold.php
@@ -3278,6 +3310,12 @@ msgstr "BL Up:"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL Down:"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "ზღვრების ნახვა"
 
 #: thold.php
 #, php-format
@@ -3519,19 +3557,17 @@ msgstr "განსაზღვრავს წერტილს წარს�
 msgid "Deviation UP"
 msgstr "ჩართულობის აცდენა"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "განსაზღვრავს დასაშვებ გადახრას ზედა ზღვრისთვის. თუ არ არის დაყენებული, ზედა ზღვარი საერთოდ არ შემოწმდება. საზომი ერთეული არის აბსოლუტური მნიშვნელობა ტიპისთვის „აბსოლუტური მნიშვნელობა“, ხოლო პროცენტი ორივესთვის: „%% გადახრა“ და „%% მცურავი საშუალო“"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "გადახრა ქვემოთ"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "განსაზღვრავს დასაშვებ გადახრას ქვედა ზღვრისთვის. თუ არ არის დაყენებული, ქვედა ზღვარი საერთოდ არ შემოწმდება. საზომი ერთეული არის აბსოლუტური მნიშვნელობა ტიპისთვის „აბსოლუტური მნიშვნელობა“, ხოლო პროცენტი ორივესთვის: „%% გადახრა“ და „%% მცურავი საშუალო“"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3808,7 +3844,9 @@ msgid "All Users Selected"
 msgstr "ყველა მონიშნული მომხმარებელი"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "ზღვარი დადასტურებულია."
 
 #: thold_graph.php
@@ -4116,16 +4154,6 @@ msgstr "საბაზისო მონიტორინგი"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "განსაზღვრავს დასაშვებ გადახრას ზედა ზღვრისთვის. თუ არ არის მითითებული, ზედა ზღვარი საერთოდ არ შემოწმდება. გაზომვის ერთეულია აბსოლუტური მნიშვნელობა 'აბსოლუტური მნიშვნელობა' ტიპისთვის და პროცენტი როგორც '%% გადახრა', ისე '%% მცურავი საშუალო' ტიპებისთვის"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "განსაზღვრავს დასაშვებ გადახრას ქვედა ზღვრისთვის. თუ არ არის მითითებული, ქვედა ზღვარი საერთოდ არ შემოწმდება. გაზომვის ერთეულია აბსოლუტური მნიშვნელობა 'აბსოლუტური მნიშვნელობა' ტიპისთვის და პროცენტი როგორც '%% გადახრა', ისე '%% მცურავი საშუალო' ტიპებისთვის"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "მიყოლებით ჯერადობა, რამდენჯერაც მონაცემთა წყარო უნდა იმყოფებოდეს დარღვევის მდგომარეობაში განგაშის ასამოქმედებლად.<br>დატოვეთ ცარიელი ნაგულისხმევი მნიშვნელობის გამოსაყენებლად (ნაგულისხმევი: %s ციკლი"
 
@@ -4330,6 +4358,34 @@ msgstr "შენიშვნა:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "შეცდომა:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "ქმედების „უცნობი მონაცემების ნულად მიჩნევა“ ჟურნალში ჩაწერა"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "შაბათკვირის გამონაკლისები"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "შემდეგი ზღვრის(ების) წასაშლელად დააწკაპუნეთ „წაშლა“-ზე."
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "განსაზღვრავს დასაშვებ გადახრას ზედა ზღვრისთვის. თუ არ არის დაყენებული, ზედა ზღვარი საერთოდ არ შემოწმდება. საზომი ერთეული არის აბსოლუტური მნიშვნელობა ტიპისთვის „აბსოლუტური მნიშვნელობა“, ხოლო პროცენტი ორივესთვის: „%% გადახრა“ და „%% მცურავი საშუალო“"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "განსაზღვრავს დასაშვებ გადახრას ქვედა ზღვრისთვის. თუ არ არის დაყენებული, ქვედა ზღვარი საერთოდ არ შემოწმდება. საზომი ერთეული არის აბსოლუტური მნიშვნელობა ტიპისთვის „აბსოლუტური მნიშვნელობა“, ხოლო პროცენტი ორივესთვის: „%% გადახრა“ და „%% მცურავი საშუალო“"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "განსაზღვრავს დასაშვებ გადახრას ზედა ზღვრისთვის. თუ არ არის მითითებული, ზედა ზღვარი საერთოდ არ შემოწმდება. გაზომვის ერთეულია აბსოლუტური მნიშვნელობა 'აბსოლუტური მნიშვნელობა' ტიპისთვის და პროცენტი როგორც '%% გადახრა', ისე '%% მცურავი საშუალო' ტიპებისთვის"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "განსაზღვრავს დასაშვებ გადახრას ქვედა ზღვრისთვის. თუ არ არის მითითებული, ქვედა ზღვარი საერთოდ არ შემოწმდება. გაზომვის ერთეულია აბსოლუტური მნიშვნელობა 'აბსოლუტური მნიშვნელობა' ტიპისთვის და პროცენტი როგორც '%% გადახრა', ისე '%% მცურავი საშუალო' ტიპებისთვის"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "ეს ზღვარი <b>არ</b> იქნება შაბლონური. შეგიძლიათ აირჩიოთ 'გრაფიკის მიხედვით', სადაც ზღვრის შექმნამდე აირჩევთ არსებულ მოწყობილობას, გრაფიკსა და მონაცემთა წყაროს, ან შეგიძლიათ აირჩიოთ 'ზღვრის შაბლონი', რაც საშუალებას მოგცემთ ერთდროულად შექმნათ არაშაბლონური ზღვარი და შესაბამისი გრაფიკი"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "ზღვრები - ნორმალური"
