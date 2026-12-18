@@ -96,7 +96,7 @@ switch(get_request_var('action')) {
 		break;
 	case 'ack_confirm':
 		thold_threshold_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold has been Ascknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
+		raise_message('reset_ack', __('The Threshold has been Acknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
 
 		header('Location: thold_graph.php?action=thold');
 
@@ -795,7 +795,7 @@ function tholds(): void {
 					$low     = thold_format_number($thold_data['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 					$low_var = thold_format_number($thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 
-					if ($thold_data['bl_type'] == 0 || $thold_data['bl_type'] == 2) {
+					if (thold_baseline_uses_percent($thold_data['bl_type'])) {
 						$suffix = ' %';
 					} else {
 						$suffix = '';

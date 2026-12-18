@@ -432,10 +432,15 @@ final class StateChangeRequiresPostTest extends TestCase {
 	 * @return void
 	 */
 	public function testAcknowledgmentPromptBindsCancelWithoutAnInlineHandler(): void {
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT local_graph_id, local_data_id', ['local_graph_id' => 3, 'local_data_id' => 1]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT name_cache', 'CPU <load>');
+
 		ob_start();
 		thold_threshold_ack_prompt(5);
 		$html = (string) ob_get_clean();
 
+		$this->assertStringContainsString('CPU &lt;load&gt;', $html);
+		$this->assertCount(1, CactiStubs::callsTo('general_header'));
 		$this->assertStringContainsString("id='thold_ack_cancel'", $html);
 		$this->assertStringContainsString("\$('#thold_ack_cancel').on('click', function() {", $html);
 		$this->assertStringContainsString("name='action' value='ack_confirm'", $html);

@@ -180,7 +180,7 @@ function thold_tabs(): void {
 	get_filter_request_var('tab', FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => '/^([a-zA-Z]+)$/']]);
 
 	load_current_session_value('tab', 'sess_thold_graph_tab', 'general');
-	$current_tab = get_request_var('action');
+	$current_tab = get_request_var('action') == 'ack' ? 'thold' : get_request_var('action');
 
 	// draw the tabs
 	print "<div class='tabs'><nav><ul>\n";
@@ -1017,7 +1017,7 @@ function thold_graph_timespan_form_field(array $graph_timespans, int|string|null
 function thold_acknowledgment_form_field(string $acknowledgment): array {
 	return [
 		'friendly_name' => __('Acknowledgment Options', 'thold'),
-		'description'   => __('There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>', 'thold'),
+		'description'   => __('There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>', 'thold'),
 		'method'        => 'radio',
 		'value'         => $acknowledgment,
 		'default'       => 'none',
@@ -1028,7 +1028,7 @@ function thold_acknowledgment_form_field(string $acknowledgment): array {
 			],
 			1 => [
 				'radio_value'   => 'reset_ack',
-				'radio_caption' => __('Suspendible Notification', 'thold'),
+				'radio_caption' => __('Suspendable Notification', 'thold'),
 			],
 			2 => [
 				'radio_value'   => 'persist_ack',

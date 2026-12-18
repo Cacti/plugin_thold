@@ -891,11 +891,8 @@ function thold_get_allowed_devices(string $sql_where = '', string $order_by = 'd
 			) AS rower";
 	}
 
-	if (function_exists('get_total_row_data') && $device_id == 0) {
-		$total_rows = get_total_row_data($user_id, $sql, [], 'thold_device', 10);
-	} else {
-		$total_rows = db_fetch_cell($sql);
-	}
+	// Device state can change between poll cycles without a Thold notification.
+	$total_rows = db_fetch_cell($sql);
 
 	return $host_list;
 }

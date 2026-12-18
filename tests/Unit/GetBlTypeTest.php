@@ -21,3 +21,11 @@ beforeAll(function () {
 it('renders an empty baseline label for an unknown baseline type', function () {
 	expect(get_bl_type('9', 'AVG'))->toBe('');
 });
+
+it('classifies percentage baseline types consistently for numeric and database values', function () {
+	foreach ([0, 1, 2, 3, 4, 5, 6, 7, 9] as $type) {
+		$expected = in_array($type, [0, 1, 4, 5], true);
+		expect(thold_baseline_uses_percent($type))->toBe($expected)
+			->and(thold_baseline_uses_percent((string) $type))->toBe($expected);
+	}
+});

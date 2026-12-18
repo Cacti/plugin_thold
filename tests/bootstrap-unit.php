@@ -319,6 +319,17 @@ if (!function_exists('top_header')) {
 	}
 }
 
+if (!function_exists('general_header')) {
+	function general_header(...$args) {
+		CactiStubs::record('general_header');
+	}
+}
+
+if (!function_exists('load_current_session_value')) {
+	function load_current_session_value($request_var_name, $session_var_name, $default_value) {
+	}
+}
+
 if (!function_exists('bottom_footer')) {
 	function bottom_footer(...$args) {
 		CactiStubs::record('bottom_footer');

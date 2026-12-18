@@ -1481,7 +1481,23 @@ function thold_threshold_disable(int|string|null $id): void {
 function thold_threshold_ack_prompt(int|string|null $id): void {
 	global $config;
 
-	top_header();
+	$name = null;
+
+	if (api_user_realm_auth('thold.php') && is_thold_allowed($id)) {
+		$name = db_fetch_cell_prepared('SELECT name_cache FROM thold_data WHERE id = ?', [$id]);
+	}
+
+	general_header();
+	thold_tabs();
+
+	if ($name === false || $name === null) {
+		html_start_box(__('Acknowledge Threshold', 'thold'), '60%', '', '3', 'center', '');
+		print '<tr><td>' . __esc('Threshold unavailable.', 'thold') . '</td></tr>';
+		html_end_box();
+		bottom_footer();
+
+		return;
+	}
 
 	form_start($config['url_path'] . 'plugins/thold/thold_graph.php');
 
@@ -1493,10 +1509,11 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 	print "<tr>
 		<td colspan='2'>
 			<p>$message</p>
+			<ul><li>" . html_escape($name) . "</li></ul>
 		</td>
 	</tr>";
 
-	print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all' style='width:70%;height:50px;' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
+	print "<tr><td colspan='2'><p><label for='message'>" . __esc('Operator Message:', 'thold') . "</label><br><textarea class='tholdOperatorMessage ui-state-default ui-corner-all' aria-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
 
 	$save_html = "<input type='button' id='thold_ack_cancel' class='ui-button ui-corner-all ui-widget' value='" . __esc('Cancel', 'thold') . "'>";
 
