@@ -25,9 +25,11 @@ uses(TestCase::class);
 beforeAll(function (): void {
 	TestCase::loadPluginSource('includes/functions.php');
 	TestCase::loadPluginSource('includes/baseline.php');
+	TestCase::loadPluginSource('includes/display.php');
 	TestCase::loadPluginSource('includes/queries.php');
 	TestCase::loadPluginSource('includes/threshold_api.php');
 	TestCase::loadPluginSource('tests/Fixtures/optional-core-functions.php');
+	TestCase::loadPluginSourceAlways('includes/arrays.php');
 
 	foreach (['get_simple_device_perms', 'get_policies', 'get_policy_where', 'general_header', 'thold_tabs', 'top_header', 'form_start', 'form_end', 'plugin_thold_csp_nonce', 'load_current_session_value'] as $fn) {
 		if (!function_exists($fn)) {
@@ -93,6 +95,40 @@ describe('device count cache and acknowledge prompt', function (): void {
 
 		expect($hosts)->toHaveCount(1)
 			->and($total_rows)->toBe(1);
+	})->group('ui');
+
+	test('thold get allowed devices joins graph counts when host lacks graphs column', function (): void {
+		$_SESSION['sess_user_id'] = 1;
+
+		CactiStubs::willReturn('read_config_option', 0);
+		CactiStubs::willReturn('get_simple_device_perms', true);
+		CactiStubs::willReturn('read_user_setting', '');
+		CactiStubs::willReturn('read_config_option', 1);
+		CactiStubs::willReturn('read_config_option', 300);
+		CactiStubs::willReturn('get_policies', []);
+		CactiStubs::willReturn('db_column_exists', false);
+		CactiStubs::willReturn('db_fetch_assoc', []);
+		CactiStubs::willReturn('get_total_row_data', 0);
+
+		$total_rows = 0;
+		thold_get_allowed_devices('', 'description', '0,30', $total_rows, 1, 0);
+
+		$queries = CactiStubs::callsTo('db_fetch_assoc');
+		expect($queries)->toHaveCount(1)
+			->and($queries[0]['sql'])->toContain('COUNT(*) AS graphs FROM graph_local')
+			->and($queries[0]['sql'])->toContain('COUNT(*) AS data_sources FROM data_local');
+	})->group('ui');
+
+	test('thold render state pill maps state codes and escapes display text', function (): void {
+		$states = [
+			'red'     => ['class' => 'tholdAlert', 'display' => 'Alert'],
+			'warning' => ['class' => 'tholdWarning', 'display' => '<Warn>'],
+		];
+
+		expect(thold_render_state_pill('red', $states))
+			->toBe("<span class='thold-pill tholdAlert' data-state='101' tabindex='0' role='button'>Alert</span>")
+			->and(thold_render_state_pill('warning', $states))
+			->toBe("<span class='thold-pill tholdWarning' data-state='103' tabindex='0' role='button'>&lt;Warn&gt;</span>");
 	})->group('ui');
 
 	test('ack prompt uses graph header and lists escaped threshold', function (): void {

@@ -1519,7 +1519,7 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 		</td>
 	</tr>";
 
-	print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all' style='width:70%;height:50px;' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
+	print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all tholdAckMessage' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
 
 	$save_html = "<input type='button' id='thold_ack_cancel' class='ui-button ui-corner-all ui-widget' value='" . __esc('Cancel', 'thold') . "'>";
 

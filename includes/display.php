@@ -1048,3 +1048,30 @@ function thold_cdef_form_field(array $thold_data): array {
 		'array'         => thold_cdef_select_usable_names(),
 	];
 }
+
+/**
+ * Render an interactive status pill for a threshold state color key.
+ *
+ * @param string $bgcolor      Key into $thold_states ('red', 'orange', 'warning', ...).
+ * @param array  $thold_states State definition map from includes/arrays.php.
+ *
+ * @return string HTML span markup for the status pill.
+ */
+function thold_render_state_pill(string $bgcolor, array $thold_states): string {
+	$state_codes = [
+		'red'       => 101,
+		'orange'    => 102,
+		'warning'   => 103,
+		'yellow'    => 104,
+		'green'     => 105,
+		'purple'    => 106,
+		'grey'      => 107,
+		'recovered' => 108,
+	];
+
+	$state_code = $state_codes[$bgcolor] ?? 107;
+	$class      = $thold_states[$bgcolor]['class'] ?? 'tholdDisabled';
+	$display    = $thold_states[$bgcolor]['display'] ?? $bgcolor;
+
+	return "<span class='thold-pill " . $class . "' data-state='" . $state_code . "' tabindex='0' role='button'>" . html_escape($display) . '</span>';
+}
