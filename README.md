@@ -218,8 +218,10 @@ Threshold Templates or Graphs with `--host-ids`, `--graph-template`,
 `--thold-template` and `--graph-ids`) to create Thresholds from Threshold
 Templates, `cli/import.php --filename=N` to import a Threshold Template
 exported from the plugin, `cli/apply_realms.php` to grant the Thold realms,
-`cli/upgrade.php` to force a database upgrade, and `cli/upgrade_legacy.php`
-to upgrade an install older than 1.5 (see below).  These scripts were
+`cli/upgrade.php` to force a database upgrade, `cli/upgrade_legacy.php`
+to upgrade an install older than 1.5 (see below), and
+`cli/replay_threshold.php` to see what a Hi / Low Threshold would do with past
+readings (see [Replaying readings](docs/REPLAY.md)).  These scripts were
 previously `cli_thresholds.php`, `cli_import.php` and `extras/`; an upgrade
 removes the old copies.
 
