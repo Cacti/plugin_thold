@@ -1,4 +1,5 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import type { Page } from '@playwright/test';
 
 const THEMES = [
 	'classic',
@@ -77,7 +78,7 @@ async function assertContrastOnPage(page: Page, selector: string, minRatio: numb
 
 test.describe('thold theme and layout regression checks', () => {
 	for (const theme of THEMES) {
-		test(`renders key pages cleanly in ${theme}`, async ({ page }) => {
+		test(`renders key pages cleanly in ${theme}`, async ({ authenticatedPage: page }) => {
 			const errors: string[] = [];
 
 			page.on('pageerror', (err) => errors.push(err.message));
@@ -139,7 +140,7 @@ test.describe('thold theme and layout regression checks', () => {
 		});
 	}
 
-	test('edit page Graph Data labels are legible in paper-plane and sunrise', async ({ page }) => {
+	test('edit page Graph Data labels are legible in paper-plane and sunrise', async ({ authenticatedPage: page }) => {
 		for (const theme of ['paper-plane', 'sunrise']) {
 			await page.goto(`/plugins/thold/thold.php?selectedTheme=${theme}`, {
 				waitUntil: 'networkidle',
@@ -151,6 +152,20 @@ test.describe('thold theme and layout regression checks', () => {
 				await page.waitForLoadState('networkidle');
 				await assertContrastOnPage(page, 'td.textArea:has(#local_graph_id) b, td.textArea:has(#local_graph_id) label', 4.5);
 			}
+		}
+	});
+
+	test('graph-side acknowledge prompt keeps graph tabs and lists the threshold', async ({ authenticatedPage: page }) => {
+		await page.goto('/plugins/thold/thold_graph.php?action=thold', {
+			waitUntil: 'networkidle',
+		});
+
+		const ackLink = page.locator('a[href*="thold_graph.php?action=ack&threshold_id="]').first();
+		if (await ackLink.count()) {
+			await ackLink.click();
+			await page.waitForLoadState('networkidle');
+			await expect(page.locator('.tabs')).toBeVisible();
+			await expect(page.locator('ul li').first()).toBeVisible();
 		}
 	});
 });
