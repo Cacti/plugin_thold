@@ -100,12 +100,14 @@ test('legend classes have distinct colors per legend', function (string $theme):
 	}
 
 	$host_colors = array_intersect_key($colors, array_flip($host_classes));
-	expect(array_unique(array_values($host_colors)))->toHaveCount(7);
+	expect(array_unique(array_values($host_colors)))->toHaveCount(7)
+		->each->toMatch('/^#[0-9a-f]{6}$/');
 
 	$log_classes = ['tholdAlertNotify', 'tholdAlert2Warn', 'tholdWarningNotify', 'tholdReTriggerEvent', 'tholdRestoralNotify', 'tholdTriggerEvent', 'tholdWarnTrigger', 'tholdRestoralEvent', 'tholdAcknowledgment'];
 	$log_colors  = array_intersect_key($colors, array_flip($log_classes));
-	expect(array_unique(array_values($log_colors)))->toHaveCount(9);
-})->with('cacti_themes');
+	expect(array_unique(array_values($log_colors)))->toHaveCount(9)
+		->each->toMatch('/^#[0-9a-f]{6}$/');
+})->with('cacti_themes')->group('ui');
 
 test('dashboard multiline uses trend chart class', function (): void {
 	$html = thold_dash_multiline([
