@@ -100,6 +100,7 @@ jobs:
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-graph-alert-check.php
 
         cd plugins/thold
+        find . -name '*.php' -not -path './tests/*' -print0 | xargs -0 -n1 php -l > /dev/null
         if [ -n "$BASE_REF" ]; then php tests/bin/check-i18n-pot.php "$BASE_REF"; fi
 
         # The unit tests expect this Cacti version.
