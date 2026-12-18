@@ -96,7 +96,7 @@ switch(get_request_var('action')) {
 		break;
 	case 'ack_confirm':
 		thold_threshold_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold has been Ascknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
+		raise_message('reset_ack', __('The Threshold has been Acknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
 
 		header('Location: thold_graph.php?action=thold');
 
@@ -790,19 +790,8 @@ function tholds(): void {
 
 					break;
 				case 1:
-					$hi      = thold_format_number($thold_data['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$hi_var  = thold_format_number($thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$low     = thold_format_number($thold_data['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$low_var = thold_format_number($thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-
-					if ($thold_data['bl_type'] == 0 || $thold_data['bl_type'] == 2) {
-						$suffix = ' %';
-					} else {
-						$suffix = '';
-					}
-
-					form_selectable_cell($hi != '' ? $hi . ' [ ' . $hi_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
-					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_format_baseline_bound($thold_data['bl_type'], $thold_data['thold_hi'], $thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_format_baseline_bound($thold_data['bl_type'], $thold_data['thold_low'], $thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
 
 					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
 					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');

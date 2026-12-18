@@ -1481,7 +1481,8 @@ function thold_threshold_disable(int|string|null $id): void {
 function thold_threshold_ack_prompt(int|string|null $id): void {
 	global $config;
 
-	top_header();
+	general_header();
+	thold_tabs();
 
 	form_start($config['url_path'] . 'plugins/thold/thold_graph.php');
 
@@ -1490,9 +1491,31 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 	$message = __('Click \'Continue\' to Acknowledge the following Threshold(s).', 'thold');
 	$button  = __esc('Acknowledge Threshold(s)', 'thold');
 
+	$thold_list = '';
+
+	if ($id !== null && $id !== '' && is_thold_allowed($id)) {
+		$row = db_fetch_row_prepared('SELECT td.id, td.name_cache, td.name, h.description
+			FROM thold_data AS td
+			LEFT JOIN host AS h
+			ON h.id = td.host_id
+			WHERE td.id = ?',
+			[$id]);
+
+		if (cacti_sizeof($row)) {
+			$label = $row['name_cache'] !== '' ? $row['name_cache'] : $row['name'];
+
+			if ($row['description'] !== null && $row['description'] !== '') {
+				$label = $row['description'] . ' - ' . $label;
+			}
+
+			$thold_list = '<ul><li>' . html_escape($label) . '</li></ul>';
+		}
+	}
+
 	print "<tr>
 		<td colspan='2'>
 			<p>$message</p>
+			$thold_list
 		</td>
 	</tr>";
 
@@ -1504,10 +1527,12 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
 		$save_html .= "&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue', 'thold') . "' title='$button'>";
 	}
 
+	$escaped_id = html_escape((string) $id);
+
 	print "<tr>
 		<td colspan='2' class='saveRow'>
 			<input type='hidden' name='action' value='ack_confirm'>
-			<input type='hidden' name='threshold_id' value='$id'>
+			<input type='hidden' name='threshold_id' value='$escaped_id'>
 			$save_html
 		</td>
 	</tr>";

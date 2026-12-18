@@ -421,6 +421,52 @@ function get_bl_type(int|string $type, string $cf): string {
 }
 
 /**
+ * Determine whether a baseline type expresses its deviation as a percentage.
+ *
+ * Percentage baseline types are 0, 1 (TIP) and 4, 5 (AOT); types 2, 3, 6, 7
+ * are absolute value deviations.
+ *
+ * @param int|string $type Baseline type code.
+ *
+ * @return bool True when the baseline deviation is a percentage.
+ */
+function thold_baseline_is_percent(int|string $type): bool {
+	return in_array((int) $type, [0, 1, 4, 5], true);
+}
+
+/**
+ * Format a baseline threshold bound and its deviation suffix consistently.
+ *
+ * @param int|string   $bl_type      Baseline type code.
+ * @param mixed        $bound        Calculated baseline bound value.
+ * @param mixed        $deviation    Configured baseline deviation value.
+ * @param int|string|null $decimals     Decimal precision.
+ * @param int|string      $baseu        RRD base value (1000 or 1024).
+ * @param bool|string     $suffix       Unit suffix flag for the bound.
+ * @param bool            $show_units   Whether to include unit suffix on the bound.
+ * @param string          $units_suffix Explicit unit suffix string.
+ * @param string          $empty_label  Fallback text when the bound/deviation is empty.
+ *
+ * @return string Formatted bound and deviation string.
+ */
+function thold_format_baseline_bound(int|string $bl_type, mixed $bound, mixed $deviation, int|string|null $decimals, int|string $baseu, bool|string $suffix, bool $show_units, string $units_suffix, string $empty_label = '-'): string {
+	if ($bound === '' || $bound === null) {
+		return $empty_label;
+	}
+
+	$formatted_bound = thold_format_number($bound, $decimals, $baseu, $suffix, $show_units, $units_suffix);
+
+	if ($formatted_bound === '' || $formatted_bound === '-') {
+		return $empty_label;
+	}
+
+	$is_pct        = thold_baseline_is_percent($bl_type);
+	$formatted_dev = thold_format_number($deviation, $decimals, $baseu, false, $is_pct ? false : $show_units, $is_pct ? '' : $units_suffix);
+
+	return $formatted_bound . ' [ ' . $formatted_dev . ($is_pct ? ' %' : '') . ' ]';
+}
+
+/**
  * thold_get_rrd_statistics - given the local_data_id, the data source name, the interval and
  *   consolidation function.  Return some statistics to the caller.
  *

@@ -1513,7 +1513,7 @@ function template_edit(): void {
 			'method'        => 'textbox',
 			'max_length'    => 12,
 			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
+			'description'   => __('Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute value for \'Absolute Value\' Type, and a Percentage for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
 			'value'         => isset($thold_data['bl_pct_up']) ? $thold_data['bl_pct_up'] : read_config_option('alert_bl_percent_def')
 		],
 		'bl_pct_down' => [
@@ -1521,7 +1521,7 @@ function template_edit(): void {
 			'method'        => 'textbox',
 			'max_length'    => 12,
 			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
+			'description'   => __('Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute value for \'Absolute Value\' Type, and a Percentage for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
 			'value'         => isset($thold_data['bl_pct_down']) ? $thold_data['bl_pct_down'] : read_config_option('alert_bl_percent_def')
 		],
 		'bl_fail_trigger' => [

@@ -1082,19 +1082,8 @@ function list_tholds(): void {
 
 					break;
 				case 1:
-					$hi      = thold_format_number($thold_data['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$hi_var  = thold_format_number($thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$low     = thold_format_number($thold_data['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$low_var = thold_format_number($thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-
-					if ($thold_data['bl_type'] == 0) {
-						$suffix = ' %';
-					} else {
-						$suffix = '';
-					}
-
-					form_selectable_cell($hi != '' ? $hi . ' [ ' . $hi_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
-					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_format_baseline_bound($thold_data['bl_type'], $thold_data['thold_hi'], $thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
+					form_selectable_cell(thold_format_baseline_bound($thold_data['bl_type'], $thold_data['thold_low'], $thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix), $thold_data['id'], '', 'right');
 
 					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
 					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
@@ -1437,54 +1426,54 @@ function thold_edit(): void {
 
 					$severity = get_thold_severity($td);
 
-					$color = '';
+					$state_class = '';
 
 					switch($severity) {
 						case THOLD_SEVERITY_DISABLED:
-							$color = 'grey';
+							$state_class = 'deviceDisabled';
 
 							break;
 						case THOLD_SEVERITY_NORMAL:
-							$color = 'green';
+							$state_class = 'deviceUp';
 
 							break;
 						case THOLD_SEVERITY_ALERT:
-							$color = 'red';
+							$state_class = 'deviceDown';
 
 							break;
 						case THOLD_SEVERITY_WARNING:
-							$color = 'warning';
+							$state_class = 'deviceRecovering';
 
 							break;
 						case THOLD_SEVERITY_BASELINE:
-							$color = 'darkorange';
+							$state_class = 'deviceRecovering';
 
 							break;
 						case THOLD_SEVERITY_NOTICE:
-							$color = 'yellow';
+							$state_class = 'deviceRecovering';
 
 							break;
 						case THOLD_SEVERITY_ACKREQ:
-							$color = 'purple';
+							$state_class = 'deviceUnknown';
 
 							break;
 					}
 
 					$cur_setting = '<span style="padding-right:4px;">' . __('Last:', 'thold') . '</span>' .
-						($td['lastread'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:$color'>" .
+						($td['lastread'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span class='$state_class'>" .
 						thold_format_number($td['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
 
 					if ($td['thold_type'] != 1) {
 						if ($td['thold_warning_fail_trigger'] != 0) {
 							if ($td['thold_warning_hi'] != '') {
 								$cur_setting .= '<span style="padding:4px">' . __('WHi:', 'thold') . '</span>' .
-									($td['thold_warning_hi'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:darkorange'>" .
+									($td['thold_warning_hi'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span class='deviceRecovering'>" .
 									thold_format_number($td['thold_warning_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
 							}
 
 							if ($td['thold_warning_low'] != '') {
 								$cur_setting .= '<span style="padding:4px">' . __('WLo:', 'thold') . '</span>' .
-									($td['thold_warning_low'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:darkorange'>" .
+									($td['thold_warning_low'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span class='deviceRecovering'>" .
 									thold_format_number($td['thold_warning_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
 							}
 						}
@@ -1492,32 +1481,21 @@ function thold_edit(): void {
 						if ($td['thold_fail_trigger'] != 0) {
 							if ($td['thold_hi'] != '') {
 								$cur_setting .= '<span style="padding:4px">' . __('AHi:', 'thold') . '</span>' .
-									($td['thold_hi'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:red'>" .
+									($td['thold_hi'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span class='deviceDown'>" .
 									thold_format_number($td['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
 							}
 
 							if ($td['thold_low'] != '') {
 								$cur_setting .= '<span style="padding:4px">' . __('ALo:', 'thold') . '</span>' .
-									($td['thold_low'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:red'>" .
+									($td['thold_low'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span class='deviceDown'>" .
 									thold_format_number($td['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
 							}
 						}
 					} else {
-						$hi      = thold_format_number($td['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-						$hi_var  = thold_format_number($td['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-						$low     = thold_format_number($td['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-						$low_var = thold_format_number($td['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-
-						if ($td['bl_type'] == 0 || $td['bl_type'] == 2) {
-							$suffix = ' %';
-						} else {
-							$suffix = '';
-						}
-
 						$cur_setting .= '<span style="padding:4px">' . __('BL Up:', 'thold') . '</span>' .
-							'<span>' . ($td['bl_pct_up'] != '' ? $hi . ' [ ' . $hi_var . " $suffix ]" : __('N/A', 'thold')) . '</span>';
+							'<span>' . ($td['bl_pct_up'] != '' ? thold_format_baseline_bound($td['bl_type'], $td['thold_hi'], $td['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix, __('N/A', 'thold')) : __('N/A', 'thold')) . '</span>';
 						$cur_setting .= '<span style="padding:4px">' . __('BL Down:', 'thold') . '</span>' .
-							'<span>' . ($td['bl_pct_down'] != '' ? $low . ' [ ' . $low_var . " $suffix ]" : __('N/A', 'thold')) . '</span>';
+							'<span>' . ($td['bl_pct_down'] != '' ? thold_format_baseline_bound($td['bl_type'], $td['thold_low'], $td['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix, __('N/A', 'thold')) : __('N/A', 'thold')) . '</span>';
 					}
 				}
 
@@ -1981,7 +1959,7 @@ function thold_edit(): void {
 			'method'        => 'textbox',
 			'max_length'    => 12,
 			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
+			'description'   => __('Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute value for \'Absolute Value\' Type, and a Percentage for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
 			'value'         => isset($thold_data['bl_pct_up']) ? $thold_data['bl_pct_up'] : ''
 		],
 		'bl_pct_down' => [
@@ -1989,7 +1967,7 @@ function thold_edit(): void {
 			'method'        => 'textbox',
 			'max_length'    => 12,
 			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
+			'description'   => __('Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute value for \'Absolute Value\' Type, and a Percentage for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
 			'value'         => isset($thold_data['bl_pct_down']) ? $thold_data['bl_pct_down'] : ''
 		],
 		'bl_fail_trigger' => [

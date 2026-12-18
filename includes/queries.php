@@ -893,6 +893,10 @@ function thold_get_allowed_devices(string $sql_where = '', string $order_by = 'd
 
 	if (function_exists('get_total_row_data') && $device_id == 0) {
 		$total_rows = get_total_row_data($user_id, $sql, [], 'thold_device', 10);
+
+		if (cacti_sizeof($host_list) > 0 && (int) $total_rows < cacti_sizeof($host_list)) {
+			$total_rows = (int) db_fetch_cell($sql);
+		}
 	} else {
 		$total_rows = db_fetch_cell($sql);
 	}
