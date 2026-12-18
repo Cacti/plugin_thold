@@ -1343,7 +1343,7 @@ function thold_edit(): void {
 
 	?>
 	<tr>
-		<td class='textArea' style='vertical-align:text-top;padding:5px;'>
+		<td class='textArea tholdGraphDataLabel' style='vertical-align:text-top;padding:5px;'>
 			<?php print $template_edit; ?>
 			<br>
 			<br>
