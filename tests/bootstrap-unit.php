@@ -27,7 +27,7 @@
  * a future integration suite loads real Cacti first.
  */
 
-$cacti_root = dirname(__DIR__, 3);
+$cacti_root = getenv('CACTI_ROOT') ?: dirname(__DIR__, 3);
 $autoload   = $cacti_root . '/include/vendor/autoload.php';
 $version    = $cacti_root . '/include/cacti_version';
 $expected   = __DIR__ . '/.cacti-version';
