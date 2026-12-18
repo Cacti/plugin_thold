@@ -874,6 +874,12 @@ if (!function_exists('api_user_realm_auth')) {
 	}
 }
 
+if (!function_exists('get_simple_device_perms')) {
+	function get_simple_device_perms($user_id) {
+		return CactiStubs::nextReturn('get_simple_device_perms', true);
+	}
+}
+
 if (!function_exists('is_graph_allowed')) {
 	function is_graph_allowed($local_graph_id, $user = 0) {
 		CactiStubs::record('is_graph_allowed', '', [$local_graph_id, $user]);

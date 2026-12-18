@@ -139,29 +139,6 @@ final class DashboardTest extends TestCase {
 	}
 
 	/**
-	 * Verify that the device pager reads a fresh count after a state change.
-	 *
-	 * @return void
-	 */
-	public function testDeviceStatusCountTracksChangesBetweenRequests(): void {
-		$count = 0;
-		$where = 'h.status = 1';
-
-		CactiStubs::willReturn('db_fetch_cell', '0');
-		CactiStubs::willReturn('db_fetch_cell', '1');
-
-		thold_get_allowed_devices($where, 'h.description', 10, $count, -1);
-		$this->assertSame('0', $count);
-
-		thold_get_allowed_devices($where, 'h.description', 10, $count, -1);
-		$this->assertSame('1', $count);
-
-		foreach (CactiStubs::callsTo('db_fetch_cell') as $call) {
-			$this->assertStringContainsString($where, $call['sql']);
-		}
-	}
-
-	/**
 	 * A threshold row as thold_dash_thresholds() selects it.
 	 *
 	 * @param array $overrides Columns to change.

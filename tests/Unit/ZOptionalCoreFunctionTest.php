@@ -107,6 +107,31 @@ final class OptionalCoreFunctionTest extends TestCase {
 	}
 
 	/**
+	 * Verify that the device pager reads a fresh count after a state change.
+	 *
+	 * @return void
+	 */
+	public function testDeviceStatusCountTracksChangesBetweenRequests(): void {
+		$count = 0;
+		$where = 'h.status = 1';
+
+		CactiStubs::willAlwaysReturn('get_total_row_data', '0');
+		CactiStubs::willReturn('db_fetch_cell', '0');
+		CactiStubs::willReturn('db_fetch_cell', '1');
+
+		thold_get_allowed_devices($where, 'h.description', 10, $count, -1);
+		$this->assertSame('0', $count);
+
+		thold_get_allowed_devices($where, 'h.description', 10, $count, -1);
+		$this->assertSame('1', $count);
+		$this->assertSame([], CactiStubs::callsTo('get_total_row_data'));
+
+		foreach (CactiStubs::callsTo('db_fetch_cell') as $call) {
+			$this->assertStringContainsString($where, $call['sql']);
+		}
+	}
+
+	/**
 	 * On Windows, where Cacti provides exec_background_process(), the binary
 	 * starts without a shell, so the configured path and every argument reach
 	 * it unchanged (#989).
