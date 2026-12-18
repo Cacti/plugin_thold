@@ -83,19 +83,19 @@ CactiStubs::$configOptions['thold_notification_queue'] = 'on';
 test('threshold and device context is exported', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(), thold_set_environ_device());
 
-	$this->assertSame('3', $env['THOLD_ID']);
-	$this->assertSame('router1', $env['THOLD_DESCRIPTION']);
-	$this->assertSame('10.0.0.1', $env['THOLD_HOSTNAME']);
-	$this->assertSame('42', $env['THOLD_CURRENTVALUE']);
-	$this->assertSame('traffic_in', $env['THOLD_DSNAME']);
-	$this->assertSame('device note', $env['THOLD_DEVICENOTE']);
+	expect($env['THOLD_ID'])->toBe('3');
+	expect($env['THOLD_DESCRIPTION'])->toBe('router1');
+	expect($env['THOLD_HOSTNAME'])->toBe('10.0.0.1');
+	expect($env['THOLD_CURRENTVALUE'])->toBe('42');
+	expect($env['THOLD_DSNAME'])->toBe('traffic_in');
+	expect($env['THOLD_DEVICENOTE'])->toBe('device note');
 });
 
 test('each call starts from an empty environment', function (): void {
 	thold_set_environ_environment(thold_set_environ_threshold(), thold_set_environ_device());
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['id' => 9]), thold_set_environ_device());
 
-	$this->assertSame('9', $env['THOLD_ID']);
+	expect($env['THOLD_ID'])->toBe('9');
 	$this->assertCount(1, array_keys(array_filter(array_keys($env), function ($name) {
 		return $name === 'THOLD_ID';
 	})));
@@ -104,48 +104,48 @@ test('each call starts from an empty environment', function (): void {
 test('static threshold exports its bounds and no duration', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(), thold_set_environ_device());
 
-	$this->assertSame('90', $env['THOLD_HI']);
-	$this->assertSame('10', $env['THOLD_LOW']);
-	$this->assertSame('3', $env['THOLD_TRIGGER']);
-	$this->assertSame('', $env['THOLD_DURATION']);
+	expect($env['THOLD_HI'])->toBe('90');
+	expect($env['THOLD_LOW'])->toBe('10');
+	expect($env['THOLD_TRIGGER'])->toBe('3');
+	expect($env['THOLD_DURATION'])->toBe('');
 });
 
 test('time based threshold exports the time bounds and aduration', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['thold_type' => 2]), thold_set_environ_device());
 
-	$this->assertSame('80', $env['THOLD_HI']);
-	$this->assertSame('20', $env['THOLD_LOW']);
-	$this->assertSame('2', $env['THOLD_TRIGGER']);
+	expect($env['THOLD_HI'])->toBe('80');
+	expect($env['THOLD_LOW'])->toBe('20');
+	expect($env['THOLD_TRIGGER'])->toBe('2');
 	$this->assertNotSame('', $env['THOLD_DURATION']);
 });
 
 test('baseline threshold exports empty bounds', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['thold_type' => 1]), thold_set_environ_device());
 
-	$this->assertSame('', $env['THOLD_HI']);
-	$this->assertSame('', $env['THOLD_LOW']);
-	$this->assertSame('', $env['THOLD_TRIGGER']);
-	$this->assertSame('', $env['THOLD_DURATION']);
+	expect($env['THOLD_HI'])->toBe('');
+	expect($env['THOLD_LOW'])->toBe('');
+	expect($env['THOLD_TRIGGER'])->toBe('');
+	expect($env['THOLD_DURATION'])->toBe('');
 });
 
 test('notes are tag expanded when present', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['notes' => 'see <HOSTNAME>']), thold_set_environ_device());
 
-	$this->assertSame('see 10.0.0.1', $env['THOLD_NOTES']);
+	expect($env['THOLD_NOTES'])->toBe('see 10.0.0.1');
 });
 
 test('notes are empty when the threshold has none', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(), thold_set_environ_device());
 
-	$this->assertSame('', $env['THOLD_NOTES']);
+	expect($env['THOLD_NOTES'])->toBe('');
 });
 
 test('external id is always exported so an earlier value cannot linger', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(), thold_set_environ_device());
-	$this->assertSame('', $env['THOLD_EXTERNAL_ID']);
+	expect($env['THOLD_EXTERNAL_ID'])->toBe('');
 
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['external_id' => 'INC-42']), thold_set_environ_device());
-	$this->assertSame('INC-42', $env['THOLD_EXTERNAL_ID']);
+	expect($env['THOLD_EXTERNAL_ID'])->toBe('INC-42');
 });
 
 test('exporting directly clears variables an earlier command set', function (): void {
@@ -165,11 +165,11 @@ test('exporting directly clears variables an earlier command set', function (): 
 test('unknown threshold type exports an empty type name', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['thold_type' => 99]), thold_set_environ_device());
 
-	$this->assertSame('', $env['THOLD_THOLDTYPE']);
+	expect($env['THOLD_THOLDTYPE'])->toBe('');
 });
 
 test('graph url is exported', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(), thold_set_environ_device());
 
-	$this->assertSame('http://cacti.example.org/graph.php?local_graph_id=7', $env['THOLD_URL']);
+	expect($env['THOLD_URL'])->toBe('http://cacti.example.org/graph.php?local_graph_id=7');
 });

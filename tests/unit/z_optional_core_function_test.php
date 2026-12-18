@@ -50,8 +50,8 @@ test('rlike clause delegates to the core helper', function (): void {
 test('rlike clause inherits the core operand restrictions', function (): void {
 	$clause = thold_rlike_clause('(a|a){9,}');
 
-	$this->assertStringNotContainsString('|', $clause);
-	$this->assertStringNotContainsString('{', $clause);
+	expect($clause)->not->toContain('|');
+	expect($clause)->not->toContain('{');
 });
 
 test('row count uses the core cache when not filtered by graph', function ($function, $class): void {
@@ -60,7 +60,7 @@ test('row count uses the core cache when not filtered by graph', function ($func
 	$total = 0;
 	$function('', 'td.name', '', $total, -1, 0);
 
-	$this->assertSame(12, $total);
+	expect($total)->toBe(12);
 	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
 })->with(z_optional_core_function_accessorProvider());
 

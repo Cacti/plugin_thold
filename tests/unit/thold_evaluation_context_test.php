@@ -62,8 +62,8 @@ beforeAll(function (): void {
 test('threshold triggers are used when set', function (): void {
 	$context = thold_evaluation_context_context();
 
-	$this->assertSame(3, $context['trigger']);
-	$this->assertSame(2, $context['warning_trigger']);
+	expect($context['trigger'])->toBe(3);
+	expect($context['warning_trigger'])->toBe(2);
 });
 
 test('unset triggers fall back to the global default', function (): void {
@@ -74,8 +74,8 @@ test('unset triggers fall back to the global default', function (): void {
 		'thold_warning_fail_trigger' => '',
 	]);
 
-	$this->assertSame(5, $context['trigger']);
-	$this->assertSame(5, $context['warning_trigger']);
+	expect($context['trigger'])->toBe(5);
+	expect($context['warning_trigger'])->toBe(5);
 });
 
 test('syslog is off unless the threshold enables it', function (): void {
@@ -106,8 +106,8 @@ test('warning recipients are not added when the option is off', function (): voi
 test('agraph is attached by default', function (): void {
 	$file_array = thold_evaluation_context_context()['file_array'];
 
-	$this->assertSame(7, $file_array['local_graph_id']);
-	$this->assertSame('image/png', $file_array['mimetype']);
+	expect($file_array['local_graph_id'])->toBe(7);
+	expect($file_array['mimetype'])->toBe('image/png');
 });
 
 test('text only notifications attach no graph', function (): void {
@@ -134,7 +134,7 @@ test('recipients are resolved for both classes', function (): void {
 
 	$context = thold_evaluation_context_context();
 
-	$this->assertStringContainsString('ops@example.org', $context['alert_emails']);
+	expect($context['alert_emails'])->toContain('ops@example.org');
 	$this->assertArrayHasKey('warning_emails', $context);
 	$this->assertArrayHasKey('alert_bcc_emails', $context);
 	$this->assertArrayHasKey('warning_bcc_emails', $context);

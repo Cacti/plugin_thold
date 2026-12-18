@@ -65,9 +65,9 @@ test('an explicit user is used even when asession user exists', function ($funct
 
 	$scope = z_allowed_user_resolution_cacheScope();
 
-	$this->assertSame(5, $scope['user']);
-	$this->assertSame($class, $scope['class']);
-	$this->assertSame([3], $scope['params']);
+	expect($scope['user'])->toBe(5);
+	expect($scope['class'])->toBe($class);
+	expect($scope['params'])->toBe([3]);
 })->with(z_allowed_user_resolution_accessorProvider());
 
 test('the session user is used when no user is passed', function ($function, $class): void {

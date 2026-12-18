@@ -83,5 +83,5 @@ test('nullable subject is normalized at the boundary', function (): void {
 		restore_error_handler();
 	}
 
-	$this->assertSame([], $deprecations);
+	expect($deprecations)->toBe([]);
 });

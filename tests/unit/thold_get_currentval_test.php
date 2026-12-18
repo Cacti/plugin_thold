@@ -200,7 +200,7 @@ test('cdef and nested expression preserve unknown values', function (): void {
 	$time_reindexed = [4 => 1900];
 
 	$this->assertSame('', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
-	$this->assertSame([], CactiStubs::$log);
+	expect(CactiStubs::$log)->toBe([]);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $nested);
@@ -217,7 +217,7 @@ test('cdef and nested expression preserve unknown values', function (): void {
 		'values'            => [['1700000000' => 2.0]],
 	]);
 	$this->assertEqualsWithDelta(2.0, thold_calculate_expression($outer, '', $reindexed, $time_reindexed), 1.0e-9);
-	$this->assertSame([], CactiStubs::$log);
+	expect(CactiStubs::$log)->toBe([]);
 
 	CactiStubs::reset();
 	CactiStubs::$configOptions['dsstats_enable'] = 'on';
@@ -255,10 +255,10 @@ test('cdef and nested expression preserve unknown values', function (): void {
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
 	$reindexed = [];
 	$this->assertSame('', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
-	$this->assertStringContainsString('expression source traffic_in is unavailable', CactiStubs::$log[0]);
+	expect(CactiStubs::$log[0])->toContain('expression source traffic_in is unavailable');
 	$log_call = CactiStubs::callsTo('cacti_log')[0];
-	$this->assertSame('THOLD', $log_call['params'][2]);
-	$this->assertSame(POLLER_VERBOSITY_MEDIUM, $log_call['params'][3]);
+	expect($log_call['params'][2])->toBe('THOLD');
+	expect($log_call['params'][3])->toBe(POLLER_VERBOSITY_MEDIUM);
 });
 
 test('missed sample carries the value and timestamp together', function (): void {
@@ -358,8 +358,8 @@ test('stale gap reanchor logs only once on the transition into unavailable', fun
 
 	thold_sample_persistence($thold, ['traffic_in' => 700], 1601);
 
-	$this->assertCount(1, CactiStubs::$log);
-	$this->assertStringContainsString('sample gap exceeded', CactiStubs::$log[0]);
+	expect(CactiStubs::$log)->toHaveCount(1);
+	expect(CactiStubs::$log[0])->toContain('sample gap exceeded');
 
 	CactiStubs::reset();
 
@@ -369,7 +369,7 @@ test('stale gap reanchor logs only once on the transition into unavailable', fun
 
 	thold_sample_persistence($stillStale, ['traffic_in' => 900], 2500);
 
-	$this->assertSame([], CactiStubs::$log);
+	expect(CactiStubs::$log)->toBe([]);
 });
 
 test('eligibility honors aconfigured heartbeat and falls back for an invalid rrd step', function (): void {
@@ -539,13 +539,13 @@ test('out of order counter and derive samples are unknown', function (): void {
 		'sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '', 'lasttime' => 1700000300, 'oldvalue' => 700],
 		'status_row' => null,
 	], thold_polling_sample_row($thold, ['traffic_in' => 700], '', 1700000300));
-	$this->assertCount(1, CactiStubs::$log);
-	$this->assertStringContainsString('clock moved backwards', CactiStubs::$log[0]);
+	expect(CactiStubs::$log)->toHaveCount(1);
+	expect(CactiStubs::$log[0])->toContain('clock moved backwards');
 
 	CactiStubs::reset();
 	$this->assertTrue(thold_daemon_persist_sample($thold, ['traffic_in' => 700], '', 1700000300));
-	$this->assertCount(1, CactiStubs::$log);
-	$this->assertStringContainsString('clock moved backwards', CactiStubs::$log[0]);
+	expect(CactiStubs::$log)->toHaveCount(1);
+	expect(CactiStubs::$log[0])->toContain('clock moved backwards');
 	$call = end(CactiStubs::$calls);
 	$this->assertSame([1, '', 1700000300, 700, 9], $call['params']);
 
@@ -612,8 +612,8 @@ test('never sampled threshold leaves the timestamp pair untouched', function ():
 	);
 	$this->assertTrue(thold_daemon_persist_sample($thold, ['traffic_in' => 'U'], '', 1300));
 	$call = end(CactiStubs::$calls);
-	$this->assertStringNotContainsString('FROM_UNIXTIME', $call['sql']);
-	$this->assertStringNotContainsString('oldvalue', $call['sql']);
+	expect($call['sql'])->not->toContain('FROM_UNIXTIME');
+	expect($call['sql'])->not->toContain('oldvalue');
 	$this->assertSame([1, '', 9], $call['params']);
 
 	CactiStubs::reset();
@@ -621,7 +621,7 @@ test('never sampled threshold leaves the timestamp pair untouched', function ():
 		['sample_row' => null, 'status_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '']],
 		thold_polling_sample_row($thold, ['traffic_in' => 'U'], '', 1300)
 	);
-	$this->assertSame([], CactiStubs::$calls);
+	expect(CactiStubs::$calls)->toBe([]);
 });
 
 test('poller builds the same persisted pair', function (): void {
@@ -660,24 +660,24 @@ test('unavailable sample logs only on the state transition', function (): void {
 	]);
 
 	thold_polling_sample_row($thold, [], '', 1700000300);
-	$this->assertCount(1, CactiStubs::$log);
+	expect(CactiStubs::$log)->toHaveCount(1);
 	$log_call = CactiStubs::callsTo('cacti_log')[0];
-	$this->assertSame('THOLD', $log_call['params'][2]);
-	$this->assertSame(POLLER_VERBOSITY_MEDIUM, $log_call['params'][3]);
+	expect($log_call['params'][2])->toBe('THOLD');
+	expect($log_call['params'][3])->toBe(POLLER_VERBOSITY_MEDIUM);
 
 	$thold['lastread'] = '';
 	thold_polling_sample_row($thold, [], '', 1700000600);
-	$this->assertCount(1, CactiStubs::$log);
+	expect(CactiStubs::$log)->toHaveCount(1);
 });
 
 test('poller cleanup runs for either batch type', function (): void {
 	thold_polling_cleanup(false);
-	$this->assertSame([], CactiStubs::$calls);
+	expect(CactiStubs::$calls)->toBe([]);
 
 	CactiStubs::willReturn('db_affected_rows', 1);
 	thold_polling_cleanup(true);
-	$this->assertSame('db_execute_prepared', CactiStubs::$calls[0]['fn']);
-	$this->assertStringContainsString('local_data_id = 0', CactiStubs::$calls[0]['sql']);
+	expect(CactiStubs::$calls[0]['fn'])->toBe('db_execute_prepared');
+	expect(CactiStubs::$calls[0]['sql'])->toContain('local_data_id = 0');
 	$this->assertArrayHasKey('time_last_change_thold', CactiStubs::$configOptions);
 });
 
@@ -689,5 +689,5 @@ test('gauge without atimestamp retains its reading', function (): void {
 	$time     = 1;
 
 	$this->assertSame(42, thold_get_currentval($thold, $readings, $times, $item, $time));
-	$this->assertNull($time);
+	expect($time)->toBeNull();
 });

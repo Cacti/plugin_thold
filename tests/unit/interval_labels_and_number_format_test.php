@@ -62,16 +62,16 @@ beforeAll(function (): void {
 test('option eight on afive minute step is forty minutes', function (): void {
 	$labels = interval_labels_and_number_format_labels(300);
 
-	$this->assertSame('Every 40 Minutes', $labels['repeatarray'][8]);
-	$this->assertSame('40 Minutes', $labels['alertarray'][8]);
-	$this->assertSame('40 Minutes', $labels['timearray'][8]);
+	expect($labels['repeatarray'][8])->toBe('Every 40 Minutes');
+	expect($labels['alertarray'][8])->toBe('40 Minutes');
+	expect($labels['timearray'][8])->toBe('40 Minutes');
 });
 
 test('polling labels name their own count', function (): void {
 	$labels = interval_labels_and_number_format_labels(120);
 
-	$this->assertSame('Every 2 Pollings', $labels['repeatarray'][2]);
-	$this->assertSame('48 Pollings', $labels['alertarray'][48]);
+	expect($labels['repeatarray'][2])->toBe('Every 2 Pollings');
+	expect($labels['alertarray'][48])->toBe('48 Pollings');
 });
 
 test('an unscaled binary value has no bare i', function (): void {

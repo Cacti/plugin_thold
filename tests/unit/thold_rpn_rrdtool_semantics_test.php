@@ -97,7 +97,7 @@ test('ltime is the sample time in local time', function (): void {
 
 test('time without asample time is unavailable', function (): void {
 	$this->assertSame('', thold_rpn_rrdtool_semantics_evaluate('5,TIME', []));
-	$this->assertTrue($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeTrue();
 	$this->assertCount(1, array_filter(CactiStubs::$log, function ($line) {
 		return strpos($line, '"TIME" needs the sample time') !== false;
 	}));

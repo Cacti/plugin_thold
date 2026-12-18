@@ -21,7 +21,7 @@ uses(TestCase::class);
 test('each import error uses its own message', function (): void {
 	$source = file_get_contents(dirname(__DIR__, 2) . '/thold_templates.php');
 	preg_match('/foreach \(\$return_data\[\'errors\'\] as \$error\) \{(.*?)\n\t\t\}/s', $source, $loop);
-	$this->assertNotEmpty($loop);
+	expect($loop)->not->toBeEmpty();
 	$return_data = ['errors' => ['missing field', 'invalid template']];
 	$message = 'previous success';
 	$debug_data = [];

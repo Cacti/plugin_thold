@@ -35,7 +35,7 @@ test('fallback emits the operator and aquoted operand', function (): void {
 test('quotes in the filter are escaped', function (): void {
 	$clause = thold_rlike_clause("' OR 1=1 -- ");
 
-	$this->assertSame("RLIKE ''' OR 1=1 -- '", $clause);
+	expect($clause)->toBe("RLIKE ''' OR 1=1 -- '");
 });
 
 test('empty filter still produces avalid clause', function (): void {

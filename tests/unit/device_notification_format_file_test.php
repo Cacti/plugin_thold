@@ -90,36 +90,36 @@ beforeAll(function (): void {
 test('adown notice to adevice list uses the list format', function (): void {
 	$bodies = device_notification_format_file_queuedMailBodies([device_notification_format_file_device(['status' => HOST_DOWN])]);
 
-	$this->assertCount(1, $bodies);
-	$this->assertStringContainsString('data-format="noc.format"', $bodies[0]);
+	expect($bodies)->toHaveCount(1);
+	expect($bodies[0])->toContain('data-format="noc.format"');
 });
 
 test('an up notice to adevice list uses the list format', function (): void {
 	$bodies = device_notification_format_file_queuedMailBodies([], [['id' => 5, 'poller_id' => 1, 'host_id' => 42]], device_notification_format_file_device(['status' => HOST_UP]));
 
-	$this->assertCount(1, $bodies);
-	$this->assertStringContainsString('data-format="noc.format"', $bodies[0]);
+	expect($bodies)->toHaveCount(1);
+	expect($bodies[0])->toContain('data-format="noc.format"');
 });
 
 test('aformat outside the formats directory is reduced to its file name', function (): void {
 	$bodies = device_notification_format_file_queuedMailBodies([device_notification_format_file_device(['status' => HOST_DOWN])], [], [], '../include/config.php');
 
-	$this->assertCount(1, $bodies);
-	$this->assertStringContainsString('data-format="config.php"', $bodies[0]);
+	expect($bodies)->toHaveCount(1);
+	expect($bodies[0])->toContain('data-format="config.php"');
 });
 
 test('aformat name that is adirectory loads no format', function (): void {
 	$bodies = device_notification_format_file_queuedMailBodies([device_notification_format_file_device(['status' => HOST_DOWN])], [], [], 'formats/..');
 
-	$this->assertCount(1, $bodies);
-	$this->assertStringNotContainsString('data-format=', $bodies[0]);
+	expect($bodies)->toHaveCount(1);
+	expect($bodies[0])->not->toContain('data-format=');
 });
 
 test('anotice to the global list uses no format', function (): void {
 	$bodies = device_notification_format_file_queuedMailBodies([device_notification_format_file_device(['status' => HOST_DOWN, 'thold_send_email' => '1'])]);
 
-	$this->assertCount(1, $bodies);
-	$this->assertStringNotContainsString('data-format=', $bodies[0]);
+	expect($bodies)->toHaveCount(1);
+	expect($bodies[0])->not->toContain('data-format=');
 });
 
 test('adown notice escapes the device values', function (): void {
@@ -130,12 +130,12 @@ test('adown notice escapes the device values', function (): void {
 		'status_last_error' => '<b>timeout</b>',
 	])]);
 
-	$this->assertCount(1, $bodies);
+	expect($bodies)->toHaveCount(1);
 	$this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $bodies[0]);
 	$this->assertStringContainsString('&lt;img src=x onerror=alert(2)&gt;', $bodies[0]);
 	$this->assertStringContainsString('&lt;b&gt;timeout&lt;/b&gt;', $bodies[0]);
-	$this->assertStringNotContainsString('<script>', $bodies[0]);
-	$this->assertStringNotContainsString('<img', $bodies[0]);
+	expect($bodies[0])->not->toContain('<script>');
+	expect($bodies[0])->not->toContain('<img');
 });
 
 test('an up notice escapes the device values', function (): void {
@@ -145,8 +145,8 @@ test('an up notice escapes the device values', function (): void {
 		'location'    => '<i>rack</i>',
 	]));
 
-	$this->assertCount(1, $bodies);
+	expect($bodies)->toHaveCount(1);
 	$this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $bodies[0]);
 	$this->assertStringContainsString('&lt;i&gt;rack&lt;/i&gt;', $bodies[0]);
-	$this->assertStringNotContainsString('<script>', $bodies[0]);
+	expect($bodies[0])->not->toContain('<script>');
 });

@@ -90,25 +90,25 @@ beforeAll(function (): void {
 test('recipients receive the notification', function (): void {
 	thold_mail_notification_deliver('ops@example.org');
 
-	$this->assertCount(1, CactiStubs::$mail);
-	$this->assertSame('ops@example.org', CactiStubs::$mail[0]['to']);
-	$this->assertSame('bcc@example.org', CactiStubs::$mail[0]['bcc']);
-	$this->assertSame('ALERT: CPU', CactiStubs::$mail[0]['subject']);
+	expect(CactiStubs::$mail)->toHaveCount(1);
+	expect(CactiStubs::$mail[0]['to'])->toBe('ops@example.org');
+	expect(CactiStubs::$mail[0]['bcc'])->toBe('bcc@example.org');
+	expect(CactiStubs::$mail[0]['subject'])->toBe('ALERT: CPU');
 });
 
 test('nothing is sent without recipients', function ($recipients): void {
 	$this->assertSame('', thold_mail_notification_deliver($recipients));
-	$this->assertSame([], CactiStubs::$mail);
+	expect(CactiStubs::$mail)->toBe([]);
 })->with(thold_mail_notification_emptyRecipientProvider());
 
 test('alert awaiting acknowledgment is mailed', function (): void {
 	$this->assertNotSame('', thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on']));
-	$this->assertCount(1, CactiStubs::$mail);
+	expect(CactiStubs::$mail)->toHaveCount(1);
 });
 
 test('restoral awaiting acknowledgment is mailed', function (): void {
 	$this->assertNotSame('', thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on'], 'restoral'));
-	$this->assertCount(1, CactiStubs::$mail);
+	expect(CactiStubs::$mail)->toHaveCount(1);
 });
 
 test('no message is built when there is no one to mail', function (): void {
@@ -141,7 +141,7 @@ test('the list format is resolved even when nothing is sent', function (): void 
 		return strpos($call['sql'], 'format_file') !== false;
 	});
 
-	$this->assertNotEmpty($format_lookups);
+	expect($format_lookups)->not->toBeEmpty();
 });
 
 test('the html body escapes device and threshold values', function ($type, $option): void {
@@ -154,8 +154,8 @@ test('the html body escapes device and threshold values', function ($type, $opti
 	$body = thold_mail_notification('ops@example.org', '', 'ALERT', $type, 4, [], $thold, $device);
 
 	$this->assertStringStartsWith('<p>&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(1)&gt; on 10.0.0.1 <a href=', $body);
-	$this->assertStringNotContainsString('<script>', $body);
-	$this->assertStringNotContainsString('<img', $body);
+	expect($body)->not->toContain('<script>');
+	expect($body)->not->toContain('<img');
 })->with(thold_mail_notification_bodyOptionProvider());
 
 test('tags in the notes still expand in the html body', function (): void {
@@ -169,7 +169,7 @@ test('tags in the notes still expand in the html body', function (): void {
 
 	$this->assertStringStartsWith('<p>a &lt; b <a href=', $body);
 	$this->assertStringNotContainsString('&lt;a href', $body);
-	$this->assertStringContainsString('<GRAPH>', $body);
+	expect($body)->toContain('<GRAPH>');
 });
 
 test('uppercase html in the notes is escaped', function (): void {
@@ -198,7 +198,7 @@ test('the subject is escaped only where it is placed in the html body', function
 		}
 	}
 
-	$this->assertSame('Down: <b>sw1</b>', $data['subject']);
+	expect($data['subject'])->toBe('Down: <b>sw1</b>');
 	$this->assertStringContainsString('<p>Down: &lt;b&gt;sw1&lt;/b&gt;</p>', $data['body']);
-	$this->assertStringContainsString('Down: <b>sw1</b>', $data['body_text']);
+	expect($data['body_text'])->toContain('Down: <b>sw1</b>');
 });

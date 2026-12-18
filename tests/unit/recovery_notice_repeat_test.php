@@ -110,7 +110,7 @@ test('ahandled recovery is cleared before the next device', function (): void {
 		$this->assertSame('poller run cut short', $e->getMessage());
 	}
 
-	$this->assertCount(1, CactiStubs::$mail);
+	expect(CactiStubs::$mail)->toHaveCount(1);
 	$this->assertSame([5], recovery_notice_repeat_rowsDeleted());
 });
 
@@ -145,6 +145,6 @@ test('arun that dies in the up command does not repeat the notice', function ():
 test('every handled recovery is cleared', function (): void {
 	recovery_notice_repeat_runHostStatus([recovery_notice_repeat_recoveredDevice(42), recovery_notice_repeat_recoveredDevice(43)]);
 
-	$this->assertCount(2, CactiStubs::$mail);
+	expect(CactiStubs::$mail)->toHaveCount(2);
 	$this->assertSame([5, 6], recovery_notice_repeat_rowsDeleted());
 });

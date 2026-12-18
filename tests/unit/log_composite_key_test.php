@@ -40,7 +40,7 @@ test('anew install creates the key', function (): void {
 	);
 
 	$this->assertSame(1, $found, 'thold_setup_database() does not define the key');
-	$this->assertSame('plugin_thold_log', $match[2]);
+	expect($match[2])->toBe('plugin_thold_log');
 	$this->assertSame(LOG_COMPOSITE_KEY_COLUMNS, array_map('trim', explode('`,', str_replace('`, `', '`,', $match[1]))));
 });
 
@@ -78,6 +78,6 @@ test('the restoral lookup filters on the key columns', function (): void {
 	$sql = thold_recent_restoral_sql();
 
 	foreach (LOG_COMPOSITE_KEY_COLUMNS as $column) {
-		$this->assertStringContainsString('tl.' . $column, $sql);
+		expect($sql)->toContain('tl.' . $column);
 	}
 });

@@ -50,10 +50,10 @@ test('names deprecations and recoverable errors', function (): void {
 	thold_error_handler(E_USER_DEPRECATED, 'old hook', 'a.php', 3);
 	thold_error_handler(99999, 'unrecognized', 'a.php', 4);
 
-	$this->assertStringContainsString("TYPE:'Deprecated Warning'", CactiStubs::$log[0]);
-	$this->assertStringContainsString("TYPE:'Catchable Fatal Error'", CactiStubs::$log[1]);
-	$this->assertStringContainsString("TYPE:'User Deprecated Warning'", CactiStubs::$log[2]);
-	$this->assertStringContainsString("TYPE:'Unknown'", CactiStubs::$log[3]);
+	expect(CactiStubs::$log[0])->toContain("TYPE:'Deprecated Warning'");
+	expect(CactiStubs::$log[1])->toContain("TYPE:'Catchable Fatal Error'");
+	expect(CactiStubs::$log[2])->toContain("TYPE:'User Deprecated Warning'");
+	expect(CactiStubs::$log[3])->toContain("TYPE:'Unknown'");
 });
 
 test('skips the two known benign messages', function (): void {
@@ -62,7 +62,7 @@ test('skips the two known benign messages', function (): void {
 	thold_error_handler(E_WARNING, 'date_default_timezone_get(): not set', 'a.php', 1);
 	thold_error_handler(E_NOTICE, 'Only variables should be passed by reference', 'a.php', 2);
 
-	$this->assertSame([], CactiStubs::$log);
+	expect(CactiStubs::$log)->toBe([]);
 });
 
 test('logs nothing below debug verbosity', function (): void {
@@ -70,5 +70,5 @@ test('logs nothing below debug verbosity', function (): void {
 
 	thold_error_handler(E_WARNING, 'a warning', 'a.php', 1);
 
-	$this->assertSame([], CactiStubs::$log);
+	expect(CactiStubs::$log)->toBe([]);
 });

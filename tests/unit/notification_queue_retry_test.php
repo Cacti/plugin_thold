@@ -86,14 +86,14 @@ test('successful delivery is terminal', function (): void {
 	$call = notification_queue_retry_lastPreparedCall();
 	$sql  = preg_replace('/\s+/', ' ', $call['sql']);
 
-	$this->assertSame(0, $call['params'][0]);
-	$this->assertSame('', $call['params'][1]);
-	$this->assertStringContainsString('next_attempt = CASE id', $sql);
-	$this->assertStringContainsString('THEN NULL', $sql);
+	expect($call['params'][0])->toBe(0);
+	expect($call['params'][1])->toBe('');
+	expect($sql)->toContain('next_attempt = CASE id');
+	expect($sql)->toContain('THEN NULL');
 	$this->assertSame([42, 3], array_slice($call['params'], 2, 2));
-	$this->assertSame(1, $call['params'][7]);
+	expect($call['params'][7])->toBe(1);
 	$this->assertSame([42, 0.25, 42, 77], array_slice($call['params'], -4));
-	$this->assertStringContainsString('AND process_id = ?', $sql);
+	expect($sql)->toContain('AND process_id = ?');
 });
 
 test('transient failure releases the claim and schedules retry', function (): void {
@@ -102,11 +102,11 @@ test('transient failure releases the claim and schedules retry', function (): vo
 	$call = notification_queue_retry_lastPreparedCall();
 	$sql  = preg_replace('/\s+/', ' ', $call['sql']);
 
-	$this->assertStringContainsString('THEN FROM_UNIXTIME', $sql);
-	$this->assertStringContainsString('process_id = CASE id', $sql);
-	$this->assertStringContainsString('THEN 0', $sql);
+	expect($sql)->toContain('THEN FROM_UNIXTIME');
+	expect($sql)->toContain('process_id = CASE id');
+	expect($sql)->toContain('THEN 0');
 	$this->assertSame([1, 'smtp down', 42, 1, 42, 60], array_slice($call['params'], 0, 6));
-	$this->assertSame(0, $call['params'][8]);
+	expect($call['params'][8])->toBe(0);
 	$this->assertSame([42, 0.5, 42, 77], array_slice($call['params'], -4));
 });
 
@@ -116,9 +116,9 @@ test('fifth failure is terminal', function (): void {
 	$call = notification_queue_retry_lastPreparedCall();
 	$sql  = preg_replace('/\s+/', ' ', $call['sql']);
 
-	$this->assertStringContainsString('THEN NULL', $sql);
+	expect($sql)->toContain('THEN NULL');
 	$this->assertSame([1, 'permanent failure', 42, 5], array_slice($call['params'], 0, 4));
-	$this->assertSame(1, $call['params'][7]);
+	expect($call['params'][7])->toBe(1);
 	$this->assertSame([42, 0.5, 42, 77], array_slice($call['params'], -4));
 });
 
@@ -138,7 +138,7 @@ test('claim and both drains ignore retries that are not ready', function (): voi
 			strpos($call['sql'], 'SET process_id = ?') !== false;
 	});
 
-	$this->assertCount(1, $claims);
+	expect($claims)->toHaveCount(1);
 	$claim = reset($claims);
 	$this->assertStringContainsString('(next_attempt IS NULL OR next_attempt <= NOW())', $claim['sql']);
 
@@ -149,7 +149,7 @@ test('claim and both drains ignore retries that are not ready', function (): voi
 			strpos($call['sql'], 'notification_queue') !== false;
 	});
 
-	$this->assertCount(2, $queries);
+	expect($queries)->toHaveCount(2);
 
 	foreach ($queries as $call) {
 		$this->assertStringContainsString('(next_attempt IS NULL OR next_attempt <= NOW())', $call['sql']);
@@ -169,8 +169,8 @@ test('individual device mail failure uses the retry recorder', function (): void
 
 	$this->assertSame([1, 'temporary SMTP failure', 51, 3, 51, 240], array_slice($call['params'], 0, 6));
 	$this->assertSame([51, $call['params'][10], 51, 77], array_slice($call['params'], -4));
-	$this->assertSame(0, $call['params'][8]);
-	$this->assertStringContainsString('process_id = CASE id', $call['sql']);
+	expect($call['params'][8])->toBe(0);
+	expect($call['sql'])->toContain('process_id = CASE id');
 });
 
 test('grouped device mail records every attempt', function (): void {
@@ -191,22 +191,22 @@ test('grouped device mail records every attempt', function (): void {
 		return $call['fn'] === 'db_execute_prepared' && strpos($call['sql'], 'attempt_count') !== false;
 	}));
 
-	$this->assertCount(1, $calls);
-	$this->assertStringContainsString('attempt_count = CASE id', $calls[0]['sql']);
-	$this->assertStringContainsString('event_processed = CASE id', $calls[0]['sql']);
+	expect($calls)->toHaveCount(1);
+	expect($calls[0]['sql'])->toContain('attempt_count = CASE id');
+	expect($calls[0]['sql'])->toContain('event_processed = CASE id');
 	$this->assertSame([61, 1, 63, 1, 62, 4, 64, 5], array_slice($calls[0]['params'], 2, 8));
 	$this->assertSame([61, 60, 63, 60, 62, 480, 64], array_slice($calls[0]['params'], 10, 7));
 	$this->assertSame([61, 63, 62, 64], array_slice($calls[0]['params'], 17, 4));
 	$this->assertSame([61, 0, 63, 0, 62, 0, 64, 1], array_slice($calls[0]['params'], 21, 8));
 	$this->assertSame([61, 63, 62, 64], array_slice($calls[0]['params'], 29, 4));
 	$this->assertSame([61, 63, 62, 64, 77], array_slice($calls[0]['params'], -5));
-	$this->assertSame('temporary SMTP failure', $calls[0]['params'][1]);
+	expect($calls[0]['params'][1])->toBe('temporary SMTP failure');
 });
 
 test('grouped delivery handles empty invalid and successful batches', function (): void {
 	$this->assertTrue(thold_notification_record_deliveries([], 77, '', 0.25));
 	$this->assertTrue(thold_notification_record_deliveries([-1 => 0], 77, '', 0.25));
-	$this->assertSame([], CactiStubs::$calls);
+	expect(CactiStubs::$calls)->toBe([]);
 
 	CactiStubs::willReturn('db_affected_rows', 2);
 	$this->assertTrue(thold_notification_record_deliveries([81 => 0, 82 => 4], 77, '', 0.25));
@@ -215,13 +215,13 @@ test('grouped delivery handles empty invalid and successful batches', function (
 		return $call['fn'] === 'db_execute_prepared' && strpos($call['sql'], 'attempt_count = CASE id') !== false;
 	}));
 
-	$this->assertCount(1, $calls);
-	$this->assertSame(0, $calls[0]['params'][0]);
-	$this->assertSame('', $calls[0]['params'][1]);
+	expect($calls)->toHaveCount(1);
+	expect($calls[0]['params'][0])->toBe(0);
+	expect($calls[0]['params'][1])->toBe('');
 	$this->assertSame([81, 82, 77], array_slice($calls[0]['params'], -3));
-	$this->assertStringNotContainsString('FROM_UNIXTIME', $calls[0]['sql']);
-	$this->assertStringContainsString('process_id = CASE id', $calls[0]['sql']);
-	$this->assertStringContainsString('THEN process_id', $calls[0]['sql']);
+	expect($calls[0]['sql'])->not->toContain('FROM_UNIXTIME');
+	expect($calls[0]['sql'])->toContain('process_id = CASE id');
+	expect($calls[0]['sql'])->toContain('THEN process_id');
 	$this->assertStringContainsString('THEN NOW()', $calls[0]['sql']);
 	$this->assertSame([81, 1, 82, 1], array_slice($calls[0]['params'], 10, 4));
 });
@@ -234,8 +234,8 @@ test('grouped terminal failures stay claimed and complete', function (): void {
 
 	$this->assertSame([91, 5, 92, 6], array_slice($call['params'], 2, 4));
 	$this->assertSame([91, 1, 92, 1], array_slice($call['params'], 10, 4));
-	$this->assertStringNotContainsString('FROM_UNIXTIME', $call['sql']);
-	$this->assertStringContainsString('THEN process_id', $call['sql']);
+	expect($call['sql'])->not->toContain('FROM_UNIXTIME');
+	expect($call['sql'])->toContain('THEN process_id');
 	$this->assertStringContainsString('THEN NOW()', $call['sql']);
 });
 
@@ -251,6 +251,6 @@ test('non device mail failure uses the retry recorder', function (): void {
 
 	$this->assertSame([1, 'temporary SMTP failure', 71, 2, 71, 120], array_slice($call['params'], 0, 6));
 	$this->assertSame([71, $call['params'][10], 71, 77], array_slice($call['params'], -4));
-	$this->assertSame(0, $call['params'][8]);
-	$this->assertStringContainsString('process_id = CASE id', $call['sql']);
+	expect($call['params'][8])->toBe(0);
+	expect($call['sql'])->toContain('process_id = CASE id');
 });

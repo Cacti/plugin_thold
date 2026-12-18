@@ -38,5 +38,5 @@ test('the graph url is exported without html entities', function (): void {
 		}
 	}
 
-	$this->assertSame('http://cacti.example.org/r&d/graph.php?local_graph_id=7', $url);
+	expect($url)->toBe('http://cacti.example.org/r&d/graph.php?local_graph_id=7');
 });

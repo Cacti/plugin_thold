@@ -77,7 +77,7 @@ test('modulo by zero returns the invalid sentinel instead of throwing', function
 
 test('non numeric operands return the invalid sentinel', function ($x, $y): void {
 	$this->assertSame('', thold_rpn($x, $y, THOLD_RPN_CDEF_ADD));
-	$this->assertNotEmpty(CactiStubs::$log);
+	expect(CactiStubs::$log)->not->toBeEmpty();
 })->with(thold_rpn_cdef_nonNumericProvider());
 
 test('unknown operands are treated as zero', function (): void {

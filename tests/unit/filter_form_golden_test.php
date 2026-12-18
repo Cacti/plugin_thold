@@ -185,5 +185,5 @@ test('form markup is unchanged', function (string $file, string $function, strin
 
 	$this->assertFileExists($golden);
 	$this->assertSame((string) file_get_contents($golden), $actual);
-	$this->assertStringContainsString('<form', $actual);
+	expect($actual)->toContain('<form');
 })->with(filter_form_golden_formsAndStates());

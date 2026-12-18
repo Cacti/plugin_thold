@@ -102,8 +102,8 @@ test('queued mail keeps the object id it was built with', function ($host, $expe
 
 	$calls = CactiStubs::callsTo('db_execute_prepared');
 
-	$this->assertCount(1, $calls);
-	$this->assertSame($expected, $calls[0]['params'][2]);
+	expect($calls)->toHaveCount(1);
+	expect($calls[0]['params'][2])->toBe($expected);
 })->with(notification_tokens_queue_and_bcc_queuedObjects());
 
 test('queued payload without an id is stored with object id zero', function (): void {
@@ -137,7 +137,7 @@ test('separately sent mail keeps its bcc recipients', function (): void {
 test('time based trap reports the alert limits', function (): void {
 	$data = get_thold_snmp_data('traffic_in', notification_tokens_queue_and_bcc_timeBasedThreshold(), ['hostname' => 'core-1'], 95);
 
-	$this->assertSame(70, $data['eventHigh']);
-	$this->assertSame(30, $data['eventLow']);
-	$this->assertSame('70/30', $data['eventDescription']);
+	expect($data['eventHigh'])->toBe(70);
+	expect($data['eventLow'])->toBe(30);
+	expect($data['eventDescription'])->toBe('70/30');
 });

@@ -42,9 +42,9 @@ test('graph id is bound rather than interpolated', function ($function): void {
 
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
-	$this->assertStringContainsString('gl.id = ?', $call['sql']);
-	$this->assertStringNotContainsString('42', $call['sql']);
-	$this->assertSame([42], $call['params']);
+	expect($call['sql'])->toContain('gl.id = ?');
+	expect($call['sql'])->not->toContain('42');
+	expect($call['params'])->toBe([42]);
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('malicious graph id never reaches query text', function ($function): void {
@@ -53,7 +53,7 @@ test('malicious graph id never reaches query text', function ($function): void {
 	$function('', 'td.name', '', $total, -1, $payload);
 
 	foreach (CactiStubs::$calls as $call) {
-		$this->assertStringNotContainsString('UNION', $call['sql']);
+		expect($call['sql'])->not->toContain('UNION');
 	}
 })->with(get_allowed_thresholds_accessorProvider());
 
@@ -64,7 +64,7 @@ test('caller parameters are bound before the graph id parameter', function ($fun
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
 	$this->assertSame([3, 7], $call['params']);
-	$this->assertStringContainsString('td.thold_type = ? AND  gl.id = ?', $call['sql']);
+	expect($call['sql'])->toContain('td.thold_type = ? AND  gl.id = ?');
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('no where clause is emitted when nothing filters the query', function ($function): void {
@@ -73,8 +73,8 @@ test('no where clause is emitted when nothing filters the query', function ($fun
 
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
-	$this->assertStringNotContainsString('WHERE', $call['sql']);
-	$this->assertSame([], $call['params']);
+	expect($call['sql'])->not->toContain('WHERE');
+	expect($call['params'])->toBe([]);
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('row count query binds the same parameters', function ($function): void {
@@ -92,7 +92,7 @@ test('order by and limit are applied to the query', function ($function): void {
 
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
-	$this->assertStringContainsString('ORDER BY td.id DESC', $call['sql']);
+	expect($call['sql'])->toContain('ORDER BY td.id DESC');
 	$this->assertStringContainsString('LIMIT 0,30', $call['sql']);
 })->with(get_allowed_thresholds_accessorProvider());
 
@@ -109,7 +109,7 @@ test('result rows are returned to the caller', function ($function): void {
 	$total = 0;
 	$rows  = $function('', 'td.name', '', $total, -1, 0);
 
-	$this->assertSame([['id' => 5]], $rows);
+	expect($rows)->toBe([['id' => 5]]);
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('total rows is set by reference', function ($function): void {
@@ -118,7 +118,7 @@ test('total rows is set by reference', function ($function): void {
 	$total = 0;
 	$function('', 'td.name', '', $total, -1, 3);
 
-	$this->assertSame(17, $total);
+	expect($total)->toBe(17);
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('no query runs when authentication is on and no user is resolved', function ($function): void {
@@ -128,7 +128,7 @@ test('no query runs when authentication is on and no user is resolved', function
 	$total = 0;
 	$rows  = $function('', 'td.name', '', $total, 0, 0);
 
-	$this->assertSame([], $rows);
+	expect($rows)->toBe([]);
 	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
 })->with(get_allowed_thresholds_accessorProvider());
 
@@ -145,5 +145,5 @@ test('policy where is applied when permissions are not simple', function ($funct
 
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
-	$this->assertStringContainsString('policy_applied = 1', $call['sql']);
+	expect($call['sql'])->toContain('policy_applied = 1');
 })->with(get_allowed_thresholds_accessorProvider());

@@ -21,19 +21,19 @@ require_once dirname(__DIR__, 2) . '/includes/functions.php';
 
 test('form field helpers return translated definitions', function (): void {
 	$timespan = thold_graph_timespan_form_field([7 => 'Last Day'], '|arg1:graph_timespan|');
-	$this->assertSame('Graph Timespan', $timespan['friendly_name']);
-	$this->assertStringContainsString('Graph Timespan', $timespan['description']);
-	$this->assertSame('|arg1:graph_timespan|', $timespan['value']);
+	expect($timespan['friendly_name'])->toBe('Graph Timespan');
+	expect($timespan['description'])->toContain('Graph Timespan');
+	expect($timespan['value'])->toBe('|arg1:graph_timespan|');
 
 	$ack = thold_acknowledgment_form_field('persist_ack');
-	$this->assertSame('Acknowledgment Options', $ack['friendly_name']);
-	$this->assertStringContainsString('Persistent Acknowledgment', $ack['description']);
-	$this->assertSame('persist_ack', $ack['value']);
-	$this->assertCount(3, $ack['items']);
+	expect($ack['friendly_name'])->toBe('Acknowledgment Options');
+	expect($ack['description'])->toContain('Persistent Acknowledgment');
+	expect($ack['value'])->toBe('persist_ack');
+	expect($ack['items'])->toHaveCount(3);
 
 	$cdef = thold_cdef_form_field(['cdef' => 4]);
-	$this->assertSame('Threshold CDEF', $cdef['friendly_name']);
-	$this->assertSame(4, $cdef['value']);
+	expect($cdef['friendly_name'])->toBe('Threshold CDEF');
+	expect($cdef['value'])->toBe(4);
 	$this->assertArrayHasKey(0, $cdef['array']);
 });
 

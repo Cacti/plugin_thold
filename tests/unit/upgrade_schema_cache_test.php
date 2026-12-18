@@ -49,7 +49,7 @@ test('every table pass runs with cores schema cache bypassed', function (): void
 
 	$creates = array_values(array_filter($GLOBALS['schema_calls'], static fn ($call) => $call[0] === 'api_plugin_db_table_create'));
 
-	$this->assertNotEmpty($creates);
+	expect($creates)->not->toBeEmpty();
 
 	foreach ($creates as $call) {
 		$this->assertTrue($call[1], 'a table was reconciled while core could still answer from its column cache');
@@ -66,17 +66,17 @@ test('repair rechecks the column and releases the lock', function (): void {
 	CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '2.0');
 	CactiStubs::willReturn('db_column_exists', true);
 	$this->assertNull(thold_repair_schema('name_cache'));
-	$this->assertSame([], $GLOBALS['schema_calls']);
+	expect($GLOBALS['schema_calls'])->toBe([]);
 	$this->assertSame(['name_cache'], CactiStubs::callsTo('db_column_exists')[0]['params']);
 
 	CactiStubs::willReturn('db_column_exists', false);
 	$this->assertNull(thold_repair_schema('local_graph_id'));
-	$this->assertNotEmpty($GLOBALS['schema_calls']);
+	expect($GLOBALS['schema_calls'])->not->toBeEmpty();
 
 	$locks = array_values(array_filter(CactiStubs::callsTo('db_fetch_cell'), static fn ($call) => str_contains($call['sql'], '_LOCK(')));
-	$this->assertCount(4, $locks);
-	$this->assertStringContainsString('RELEASE_LOCK', $locks[1]['sql']);
-	$this->assertStringContainsString('RELEASE_LOCK', $locks[3]['sql']);
+	expect($locks)->toHaveCount(4);
+	expect($locks[1]['sql'])->toContain('RELEASE_LOCK');
+	expect($locks[3]['sql'])->toContain('RELEASE_LOCK');
 });
 
 test('aforced upgrade does not repeat the one time data changes', function (): void {
@@ -92,7 +92,7 @@ test('aforced upgrade does not repeat the one time data changes', function (): v
 	$statements = upgrade_schema_cache_executedStatements();
 	$inserts    = array_values(array_filter($statements, static fn ($sql) => str_contains($sql, 'INSERT INTO plugin_thold_host ')));
 
-	$this->assertSame([], $inserts);
+	expect($inserts)->toBe([]);
 	$this->assertNotContains('UPDATE plugin_notification_lists SET enabled = "on"', $statements);
 });
 
@@ -110,6 +110,6 @@ test('an upgrade from before18 enables the existing lists', function (): void {
 	$inserts    = array_values(array_filter($statements, static fn ($sql) => str_contains($sql, 'INSERT INTO plugin_thold_host ')));
 
 	$this->assertContains('UPDATE plugin_notification_lists SET enabled = "on"', $statements);
-	$this->assertCount(1, $inserts);
+	expect($inserts)->toHaveCount(1);
 	$this->assertStringContainsString('WHERE NOT EXISTS ( SELECT 1 FROM plugin_thold_host AS pth WHERE pth.host_id = h.id AND pth.thold_template_id = ptht.thold_template_id )', $inserts[0]);
 });

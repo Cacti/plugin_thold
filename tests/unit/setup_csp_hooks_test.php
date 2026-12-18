@@ -30,8 +30,8 @@ test('host edit bottom emits a nonced inline script', function (): void {
 	thold_host_edit_bottom();
 	$output = ob_get_clean();
 
-	$this->assertStringContainsString("<script type='text/javascript'", $output);
-	$this->assertStringContainsString('changeNotify', $output);
+	expect($output)->toContain("<script type='text/javascript'");
+	expect($output)->toContain('changeNotify');
 });
 
 test('settings bottom emits a nonced inline script', function (): void {
@@ -39,8 +39,8 @@ test('settings bottom emits a nonced inline script', function (): void {
 	thold_settings_bottom();
 	$output = ob_get_clean();
 
-	$this->assertStringContainsString("<script type='text/javascript'", $output);
-	$this->assertStringContainsString('multiselect', $output);
+	expect($output)->toContain("<script type='text/javascript'");
+	expect($output)->toContain('multiselect');
 });
 
 test('page head emits theme css and a nonced inline script', function (): void {
@@ -52,8 +52,8 @@ test('page head emits theme css and a nonced inline script', function (): void {
 	thold_page_head();
 	$output = ob_get_clean();
 
-	$this->assertStringContainsString('css/modern.css', $output);
-	$this->assertStringContainsString("<script type='text/javascript'", $output);
+	expect($output)->toContain('css/modern.css');
+	expect($output)->toContain("<script type='text/javascript'");
 });
 
 test('device edit pre bottom emits a nonced inline script', function (): void {
@@ -66,7 +66,7 @@ test('device edit pre bottom emits a nonced inline script', function (): void {
 	thold_device_edit_pre_bottom();
 	$output = ob_get_clean();
 
-	$this->assertStringContainsString("<script type='text/javascript'", $output);
+	expect($output)->toContain("<script type='text/javascript'");
 	$this->assertStringContainsString("$('#add_tt').off('click').on('click', addThresholdTemplate);", $output);
 	$this->assertStringNotContainsStringIgnoringCase('onclick', $output);
 });
@@ -79,7 +79,7 @@ test('device template edit emits a nonced inline script', function (): void {
 	thold_device_template_edit();
 	$output = ob_get_clean();
 
-	$this->assertStringContainsString("<script type='text/javascript'", $output);
+	expect($output)->toContain("<script type='text/javascript'");
 	$this->assertStringContainsString("$('#add_tt').off('click').on('click', addThresholdTemplate);", $output);
 	$this->assertStringNotContainsStringIgnoringCase('onclick', $output);
 });
@@ -111,7 +111,7 @@ test('every inline script carries the csp nonce', function (): void {
 		}
 	}
 
-	$this->assertSame([], $missing);
+	expect($missing)->toBe([]);
 });
 
 test('remove template dialogs bind cancel without an inline handler', function (): void {
@@ -136,7 +136,7 @@ test('no inline event handlers are printed', function (): void {
 		}
 	}
 
-	$this->assertSame([], $found);
+	expect($found)->toBe([]);
 });
 
 test('cancel buttons use the plugin bound return class', function (): void {
@@ -153,7 +153,7 @@ test('cancel buttons use the plugin bound return class', function (): void {
 		$this->assertSame(substr_count($source, 'tholdReturnTo'), substr_count($source, 'thold_return_to_script()'), $file);
 	}
 
-	$this->assertSame([], $found);
+	expect($found)->toBe([]);
 
 	$script = thold_return_to_script();
 

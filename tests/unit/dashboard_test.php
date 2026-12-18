@@ -414,15 +414,15 @@ test('cards read arecent snapshot and say when it was taken', function (): void 
 
 	$data = thold_dash_data([4]);
 
-	$this->assertSame('cache', $data['source']);
-	$this->assertSame(2, $data['states']['alert']);
-	$this->assertSame(0, $data['states']['ok']);
+	expect($data['source'])->toBe('cache');
+	expect($data['states']['alert'])->toBe(2);
+	expect($data['states']['ok'])->toBe(0);
 
 	// All Sites adds the Sites together
 	$all = thold_dash_data([]);
 
 	$this->assertSame(['name' => 'CPU', 'total' => 7, 'breached' => 2, 'alerting' => 2, 'events' => 4], $all['templates'][7]);
-	$this->assertSame(1, $all['totals']['alerts']);
+	expect($all['totals']['alerts'])->toBe(1);
 	$this->assertSame([], array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false));
 
 	$html = thold_dash_render_card('health', [4]);
@@ -440,25 +440,25 @@ test('astale snapshot is rebuilt for every threshold and kept', function (): voi
 
 	$data = thold_dash_data([4]);
 
-	$this->assertSame('live', $data['source']);
-	$this->assertSame(1, $data['states']['nodevice']);
+	expect($data['source'])->toBe('live');
+	expect($data['states']['nodevice'])->toBe(1);
 
 	$store = CactiStubs::callsTo('db_execute_prepared');
 
-	$this->assertCount(1, $store);
-	$this->assertStringContainsString('REPLACE INTO plugin_thold_dashboard_cache', $store[0]['sql']);
-	$this->assertSame('snapshot', $store[0]['params'][0]);
+	expect($store)->toHaveCount(1);
+	expect($store[0]['sql'])->toContain('REPLACE INTO plugin_thold_dashboard_cache');
+	expect($store[0]['params'][0])->toBe('snapshot');
 	$this->assertSame([0, 4], array_keys(json_decode($store[0]['params'][1], true)['buckets']));
 
 	// The snapshot ignores graph permissions and the Site scope
 	$threshold_sql = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql'];
 
-	$this->assertStringNotContainsString('h.site_id IN', $threshold_sql);
+	expect($threshold_sql)->not->toContain('h.site_id IN');
 
 	// Both operations must use the same bounded name, even for a long database name.
 	$locks = CactiStubs::callsTo('db_fetch_cell');
 	$this->assertSame(1, preg_match('/^SELECT GET_LOCK\((.+), 0\)$/', $locks[0]['sql'], $match));
-	$this->assertStringContainsString('> 64', $match[1]);
+	expect($match[1])->toContain('> 64');
 	$this->assertStringContainsString('SHA2(', $match[1]);
 	$this->assertSame('SELECT RELEASE_LOCK(' . $match[1] . ')', $locks[1]['sql']);
 });
@@ -471,7 +471,7 @@ test('while another request rebuilds the snapshot the scope is read live', funct
 
 	$data = thold_dash_data([4]);
 
-	$this->assertSame('live', $data['source']);
+	expect($data['source'])->toBe('live');
 	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
 	$this->assertStringContainsString('h.site_id IN (?)', array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false))[0]['sql']);
 });
@@ -548,7 +548,7 @@ test('the snapshot store guards its table', function (): void {
 	CactiStubs::willReturn('db_table_exists', false);
 
 	$this->assertTrue(thold_dash_cache_set([], 5));
-	$this->assertSame('api_plugin_db_table_create', $GLOBALS['schema_calls'][0][0]);
+	expect($GLOBALS['schema_calls'][0][0])->toBe('api_plugin_db_table_create');
 	$this->assertSame(900, thold_dash_cache_max_age());
 
 	CactiStubs::$configOptions['poller_interval'] = '600';
@@ -615,7 +615,7 @@ test('sites add up and amissing previous period stays missing', function (): voi
 
 	$merged = thold_dash_merge([1 => $a, 2 => $b], [], 2, true);
 
-	$this->assertSame(3, $merged['previous']['breaches']);
+	expect($merged['previous']['breaches'])->toBe(3);
 	$this->assertSame([1, 2], array_keys($merged['devices']));
 	$this->assertSame([1, 2], $merged['series']['alerts']);
 	$this->assertNull(thold_dash_merge([1 => $a], [], 2, false)['previous']);
@@ -634,7 +634,7 @@ test('the breached list keeps the longest and counts the rest', function (): voi
 	$html = thold_dash_body_breached([]);
 
 	$this->assertSame(100, substr_count($html, '<tr><td class="tholdDashName"'));
-	$this->assertStringContainsString('The 100 longest breached of 120 are shown.', $html);
+	expect($html)->toContain('The 100 longest breached of 120 are shown.');
 
 	thold_dash_body_breached([], 5);
 
@@ -681,16 +681,16 @@ test('chart markup', function (): void {
 
 	$gauge = thold_dash_gauge(50, '1 s', 'of 300 s', 'up', [80]);
 
-	$this->assertStringContainsString('stroke-dasharray="50.00 100"', $gauge);
-	$this->assertStringContainsString('ccGaugeTick', $gauge);
+	expect($gauge)->toContain('stroke-dasharray="50.00 100"');
+	expect($gauge)->toContain('ccGaugeTick');
 	$this->assertStringNotContainsString('ccGaugeValue ', thold_dash_gauge(0, '0', '', 'up'));
 	$this->assertStringContainsString('width:100.00%', thold_dash_distribution([['label' => 'a', 'value' => 0], ['label' => 'b', 'value' => 4, 'severity' => 'down']]));
 	$this->assertStringContainsString('ccSpark--empty', thold_dash_multiline([['values' => [1], 'label' => 'a']], 'x'));
 
 	$multi = thold_dash_multiline([['values' => [0, 2, 1], 'label' => 'Alerts'], ['values' => [], 'label' => 'None']], 'x');
 
-	$this->assertStringContainsString('ccSparkLine--s1', $multi);
-	$this->assertStringContainsString('ccStackChip--s2', $multi);
+	expect($multi)->toContain('ccSparkLine--s1');
+	expect($multi)->toContain('ccStackChip--s2');
 	$this->assertSame('0.00,14.00 100.00,14.00', thold_dash_polyline([0 => 1.0, 1 => 1.0], 1.0, 0.0, 2));
 	$this->assertStringContainsString('<th class="tholdDashSortable tholdDashNum" data-sort="num">', thold_dash_th('n', true));
 	$this->assertStringContainsString('data-sort-value=""', thold_dash_num_td('x', 'x'));
@@ -715,16 +715,16 @@ test('donut and columns fall back without the core helpers', function (): void {
 test('card chrome carries the hint and tools', function (): void {
 	$html = thold_dash_card_chrome('k', 'Title <b>', 12, true, true, 'down', 'hint', 'BODY');
 
-	$this->assertStringContainsString('class="ccCard ccW8 ccCardExpandable ccCardExpanded" data-card="k" data-severity="down" data-expandable="1" data-expanded="1"', $html);
-	$this->assertStringContainsString('data-tool="expand"', $html);
-	$this->assertStringContainsString('<p class="tholdDashHint">hint</p>BODY', $html);
+	expect($html)->toContain('class="ccCard ccW8 ccCardExpandable ccCardExpanded" data-card="k" data-severity="down" data-expandable="1" data-expanded="1"');
+	expect($html)->toContain('data-tool="expand"');
+	expect($html)->toContain('<p class="tholdDashHint">hint</p>BODY');
 	$this->assertStringContainsString('Title &lt;b&gt;', $html);
 
 	$plain = thold_dash_card_chrome('k', 'T', 0, false, false, '', '', 'B');
 
-	$this->assertStringContainsString('ccCard ccW1"', $plain);
-	$this->assertStringNotContainsString('data-tool="expand"', $plain);
-	$this->assertStringNotContainsString('tholdDashHint', $plain);
+	expect($plain)->toContain('ccCard ccW1"');
+	expect($plain)->not->toContain('data-tool="expand"');
+	expect($plain)->not->toContain('tholdDashHint');
 });
 
 test('layout normalize keeps known cards and appends new ones', function (): void {
@@ -828,11 +828,11 @@ test('toolbar offers the site filter timespan and catalogue', function (): void 
 
 	$this->assertMatchesRegularExpression('/<select id="site" class="tholdSiteFilter (select2-multi-count|multiselect)" multiple/', $html);
 	$this->assertStringContainsString('<option value="4" selected>Edge &amp; Co</option>', $html);
-	$this->assertStringContainsString('<option value="-1">All Sites</option>', $html);
-	$this->assertStringContainsString('<option value="0" selected>Custom</option>', $html);
-	$this->assertStringContainsString('<option value="7">Last Day</option>', $html);
-	$this->assertStringContainsString('<option value="ack">Awaiting</option>', $html);
-	$this->assertStringContainsString('<option value="60" selected>1 Minute</option>', $html);
+	expect($html)->toContain('<option value="-1">All Sites</option>');
+	expect($html)->toContain('<option value="0" selected>Custom</option>');
+	expect($html)->toContain('<option value="7">Last Day</option>');
+	expect($html)->toContain('<option value="ack">Awaiting</option>');
+	expect($html)->toContain('<option value="60" selected>1 Minute</option>');
 	$this->assertSame(file_exists($GLOBALS['config']['base_path'] . '/include/js/select2.js'), thold_dash_select2_multi());
 });
 
@@ -841,11 +841,11 @@ test('health card', function (): void {
 
 	$html = thold_dash_body_health([]);
 
-	$this->assertStringContainsString('within limits', $html);
-	$this->assertStringContainsString('--cc-pct:33.33', $html);
+	expect($html)->toContain('within limits');
+	expect($html)->toContain('--cc-pct:33.33');
 	$this->assertStringContainsString('10 thresholds, 6 monitored</p>', $html);
 	$this->assertStringContainsString('<a class="ccTile ccTile--down tholdDashTileLink" href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;state=101&amp;site_id=-1&amp;host_id=-1&amp;thold_template_id=-1&amp;data_template_id=-1&amp;rfilter=&amp;page=1" title="List these thresholds"><span class="ccTileValue">1</span><span class="ccTileLabel">Alert</span>', $html);
-	$this->assertStringContainsString('state=108', $html);
+	expect($html)->toContain('state=108');
 	$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=hoststat&amp;host_status=-4&amp;site_id=-1&amp;host_template_id=-1&amp;rfilter=&amp;page=1" title="Thresholds on devices that are not up', $html);
 	$this->assertSame('down', thold_dash_card_state('health', []));
 });
@@ -889,9 +889,9 @@ test('breached card lists alerts first within the row budget', function (): void
 	$html = thold_dash_body_breached([]);
 
 	$this->assertLessThan(strpos($html, 'switch'), strpos($html, 'router - cpu'));
-	$this->assertStringContainsString('1d 1h', $html);
+	expect($html)->toContain('1d 1h');
 	// A Notice has not reached its trigger, so how long it has breached is not known
-	$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="">n/a</td><td class="tholdDashNum" data-sort-value="">N/A</td>', $html);
+	expect($html)->toContain('<td class="tholdDashNum" data-sort-value="">n/a</td><td class="tholdDashNum" data-sort-value="">N/A</td>');
 	$this->assertStringContainsString('href="/cacti/graph.php?action=view&amp;local_graph_id=10&amp;rra_id=all"', $html);
 	$this->assertSame(4, substr_count($html, '<tr><td class="tholdDashName"'));
 
@@ -908,9 +908,9 @@ test('templates card ranks templates by breaches', function (): void {
 
 	$html = thold_dash_body_templates([]);
 
-	$this->assertStringContainsString('ccDistRow', $html);
+	expect($html)->toContain('ccDistRow');
 	$this->assertLessThan(strpos($html, 'Template 9'), strpos($html, '>CPU<'));
-	$this->assertStringContainsString('No Template', $html);
+	expect($html)->toContain('No Template');
 	$this->assertSame('down', thold_dash_card_state('templates', []));
 
 	$panel = thold_dash_body_templates([], 4);
@@ -933,8 +933,8 @@ test('events and trend cards', function (): void {
 
 	$html = thold_dash_body_events([]);
 
-	$this->assertStringContainsString('<span class="ccStatValue">7</span>', $html);
-	$this->assertStringContainsString('ccStatDelta--none', $html);
+	expect($html)->toContain('<span class="ccStatValue">7</span>');
+	expect($html)->toContain('ccStatDelta--none');
 	$this->assertStringContainsString('Re-Alerts (1)', $html);
 	$this->assertStringContainsString('Warnings (4)', $html);
 	$this->assertStringContainsString('Re-Warnings (2)', $html);
@@ -944,12 +944,12 @@ test('events and trend cards', function (): void {
 	$series = thold_dash_data([])['series'];
 
 	$this->assertSame(24, count($series['alerts']));
-	$this->assertSame(3, $series['alerts'][0]);
-	$this->assertSame(5, $series['warnings'][23]);
+	expect($series['alerts'][0])->toBe(3);
+	expect($series['warnings'][23])->toBe(5);
 
 	// The columns count only what the headline counts: new alerts and warnings
-	$this->assertSame(3, $series['breaches'][0]);
-	$this->assertSame(4, $series['breaches'][23]);
+	expect($series['breaches'][0])->toBe(3);
+	expect($series['breaches'][23])->toBe(4);
 	$this->assertSame(7, array_sum($series['breaches']));
 });
 
@@ -982,8 +982,8 @@ test('types card', function (): void {
 
 	$html = thold_dash_body_types([]);
 
-	$this->assertStringContainsString('Baseline Deviation', $html);
-	$this->assertStringContainsString('<td>High / Low</td><td class="tholdDashNum" data-sort-value="9">9</td><td class="tholdDashNum" data-sort-value="3">3</td>', $html);
+	expect($html)->toContain('Baseline Deviation');
+	expect($html)->toContain('<td>High / Low</td><td class="tholdDashNum" data-sort-value="9">9</td><td class="tholdDashNum" data-sort-value="3">3</td>');
 });
 
 test('devices card', function (): void {
@@ -993,8 +993,8 @@ test('devices card', function (): void {
 	$html = thold_dash_body_devices([]);
 
 	$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=thold&amp;state=-1&amp;site_id=-1&amp;host_id=1&amp;thold_template_id=-1&amp;data_template_id=-1&amp;rfilter=&amp;page=1"', $html);
-	$this->assertStringContainsString('switch', $html);
-	$this->assertStringNotContainsString('host_id=4', $html);
+	expect($html)->toContain('switch');
+	expect($html)->not->toContain('host_id=4');
 
 	dashboard_seed([dashboard_row(['host_id' => 3, 'hdescription' => '', 'severity' => 1])]);
 	thold_dash_user(dashboard_next_user());
@@ -1012,7 +1012,7 @@ test('offenders card skips thresholds out of scope', function (): void {
 	$this->assertLessThan(strpos($html, '>router<'), strpos($html, '>switch<'));
 	$this->assertStringContainsString('tl.status IN (3, 4)', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
 	$this->assertSame(3, substr_count($html, '<tr><td class="tholdDashName"'));
-	$this->assertStringNotContainsString('Threshold 99', $html);
+	expect($html)->not->toContain('Threshold 99');
 });
 
 test('offenders card counts the thresholds past its list', function (): void {
@@ -1046,16 +1046,16 @@ test('ack card lists oldest first', function (): void {
 	$html = thold_dash_body_ack([]);
 
 	$this->assertLessThan(strpos($html, 'router - cpu'), strpos($html, 'raw name'));
-	$this->assertStringContainsString('data-sort-value="7200">2h</td>', $html);
+	expect($html)->toContain('data-sort-value="7200">2h</td>');
 	$sql = implode(' ', array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql'));
 
 	$this->assertStringContainsString('tl.time > IFNULL(ak.acked, 0)', $sql);
 
 	// With reset acknowledgment a restoral clears the flag without logging an acknowledgment
 	$this->assertStringContainsString('WHERE a.type = 99 OR (ad.reset_ack = "on" AND a.status IN (0, 5))', preg_replace('/\s+/', ' ', $sql));
-	$this->assertStringContainsString('Ack Required', $html);
+	expect($html)->toContain('Ack Required');
 	$this->assertStringContainsString('state=4&amp;site_id=-1&amp;', $html);
-	$this->assertStringContainsString('List all 2 in the Thresholds tab', $html);
+	expect($html)->toContain('List all 2 in the Thresholds tab');
 	$this->assertStringNotContainsString('Thresholds tab', thold_dash_body_ack([], 10));
 	$this->assertSame('warn', thold_dash_card_state('ack', []));
 });
@@ -1079,7 +1079,7 @@ test('device status card classifies devices as the device status tab does', func
 
 	$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=hoststat&amp;host_status=3&amp;site_id=-1&amp;host_template_id=-1&amp;rfilter=&amp;page=1"', $html);
 	$this->assertStringContainsString('host_status=-5&amp;', $html);
-	$this->assertStringContainsString('<span class="ccTileValue">1</span><span class="ccTileLabel">Error</span>', $html);
+	expect($html)->toContain('<span class="ccTileValue">1</span><span class="ccTileLabel">Error</span>');
 	$this->assertSame('down', thold_dash_card_state('device_status', []));
 });
 
@@ -1091,9 +1091,9 @@ test('device status card follows the site scope', function (): void {
 
 	$html = thold_dash_body_device_status([0, 4]);
 
-	$this->assertStringNotContainsString('>Error<', $html);
+	expect($html)->not->toContain('>Error<');
 	$this->assertStringContainsString('(h.site_id IN (4) OR (h.id IS NULL OR NOT EXISTS (SELECT 1 FROM sites AS ns WHERE ns.id = h.site_id)))', CactiStubs::callsTo('db_fetch_assoc')[1]['sql']);
-	$this->assertStringContainsString('so the tiles list all Sites', $html);
+	expect($html)->toContain('so the tiles list all Sites');
 	$this->assertStringContainsString('host_status=2&amp;site_id=4&amp;', thold_dash_body_device_status([4]));
 	// The tab's No Site leaves out devices whose Site was deleted, so No Site lists all Sites
 	$this->assertSame('/cacti/plugins/thold/thold_graph.php?action=hoststat&host_status=2&site_id=-1&host_template_id=-1&rfilter=&page=1', thold_dash_hoststat_url([0], 2));
@@ -1118,9 +1118,9 @@ test('recent card labels every event', function (): void {
 
 	$html = thold_dash_body_recent([], 5);
 
-	$this->assertStringContainsString('ccPill--down">Alert<', $html);
-	$this->assertStringContainsString('Acknowledged', $html);
-	$this->assertStringContainsString('<td class="tholdDashName" title="m">m</td>', $html);
+	expect($html)->toContain('ccPill--down">Alert<');
+	expect($html)->toContain('Acknowledged');
+	expect($html)->toContain('<td class="tholdDashName" title="m">m</td>');
 
 	// The per-poll Baseline and Time Based breach samples are not events
 	$this->assertStringContainsString('WHERE tl.status NOT IN (1, 6) AND tl.time BETWEEN ? AND ?', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
@@ -1140,15 +1140,15 @@ test('run statistics from the poller hook', function (): void {
 
 	$run = thold_dash_run_stats();
 
-	$this->assertFalse($run['daemon']);
-	$this->assertSame(12.0, $run['runs'][0]['stats']['Tholds']);
+	expect($run['daemon'])->toBeFalse();
+	expect($run['runs'][0]['stats']['Tholds'])->toBe(12.0);
 	$this->assertSame('warn', thold_dash_run_severity($run));
 
 	$html = thold_dash_body_run_stats();
 
-	$this->assertStringContainsString('stroke-dasharray="80.00 100"', $html);
-	$this->assertStringContainsString('Main Poller', $html);
-	$this->assertStringNotContainsString('Threshold Daemon', $html);
+	expect($html)->toContain('stroke-dasharray="80.00 100"');
+	expect($html)->toContain('Main Poller');
+	expect($html)->not->toContain('Threshold Daemon');
 
 	CactiStubs::$configOptions['stats_thold'] = 'Time:1.00';
 
@@ -1164,31 +1164,31 @@ test('run statistics from the daemon', function (): void {
 
 	$run = thold_dash_run_stats();
 
-	$this->assertTrue($run['daemon']);
-	$this->assertSame(300, $run['interval']);
-	$this->assertCount(1, $run['runs']);
-	$this->assertSame(3, $run['queued']);
+	expect($run['daemon'])->toBeTrue();
+	expect($run['interval'])->toBe(300);
+	expect($run['runs'])->toHaveCount(1);
+	expect($run['queued'])->toBe(3);
 	$this->assertSame('up', thold_dash_run_severity($run));
 
 	CactiStubs::willReturn('db_fetch_assoc', [['id' => 1, 'name' => 'Main']]);
 
 	$html = thold_dash_body_run_stats();
 
-	$this->assertStringContainsString('Heartbeat', $html);
-	$this->assertStringContainsString('<td class="tholdDashNum" data-sort-value="30">30</td>', $html);
+	expect($html)->toContain('Heartbeat');
+	expect($html)->toContain('<td class="tholdDashNum" data-sort-value="30">30</td>');
 
 	// The daemon evaluates on its own, so the poller's run time is its housekeeping
-	$this->assertStringContainsString('housekeeping of a 300 s polling interval', $html);
-	$this->assertStringContainsString('>Housekeeping<', $html);
-	$this->assertStringNotContainsString('Run Time', $html);
+	expect($html)->toContain('housekeeping of a 300 s polling interval');
+	expect($html)->toContain('>Housekeeping<');
+	expect($html)->not->toContain('Run Time');
 
 	CactiStubs::$configOptions['thold_daemon_heartbeat'] = '';
 	CactiStubs::willReturn('db_fetch_assoc', []);
 
 	$html = thold_dash_body_run_stats();
 
-	$this->assertStringContainsString('Not Running', $html);
-	$this->assertStringContainsString('No threshold run', $html);
+	expect($html)->toContain('Not Running');
+	expect($html)->toContain('No threshold run');
 	$this->assertSame('down', thold_dash_run_severity(['daemon' => true, 'heartbeat' => 0.0, 'interval' => 300, 'runs' => []]));
 	$this->assertSame('', thold_dash_run_severity(['daemon' => false, 'heartbeat' => 0.0, 'interval' => 300, 'runs' => []]));
 });
@@ -1216,8 +1216,8 @@ test('notification queue card', function (): void {
 
 	$html = thold_dash_body_notify([4]);
 
-	$this->assertStringContainsString('75% of notifications delivered', $html);
-	$this->assertStringContainsString('href="/cacti/plugins/thold/notify_queue.php"', $html);
+	expect($html)->toContain('75% of notifications delivered');
+	expect($html)->toContain('href="/cacti/plugins/thold/notify_queue.php"');
 	$this->assertSame('down', thold_dash_card_state('notify', [4]));
 	$this->assertStringContainsString('WHERE (h.site_id IN (?))', CactiStubs::callsTo('db_fetch_row_prepared')[0]['sql']);
 
@@ -1296,8 +1296,8 @@ test('render card wraps the body in chrome', function (): void {
 
 	$html = thold_dash_render_card('ack', [], true);
 
-	$this->assertStringContainsString('data-card="ack" data-severity="warn"', $html);
-	$this->assertStringContainsString('ccCardExpanded', $html);
+	expect($html)->toContain('data-card="ack" data-severity="warn"');
+	expect($html)->toContain('ccCardExpanded');
 });
 
 test('site options list sites holding thresholds', function (): void {
@@ -1331,8 +1331,8 @@ test('card endpoint renders known cards for avalid post', function (): void {
 
 	$response = json_decode(thold_dash_card_ajax(), true);
 
-	$this->assertSame('ack', $response['card']);
-	$this->assertStringContainsString('ccCardExpanded', $response['html']);
+	expect($response['card'])->toBe('ack');
+	expect($response['html'])->toContain('ccCardExpanded');
 
 	CactiStubs::$requestVars['layout'] = json_encode(['order' => ['ack']]);
 
@@ -1351,9 +1351,9 @@ test('card requests use the timespan the page shows', function (): void {
 
 	$window = thold_dash_posted_window();
 
-	$this->assertSame(86400, $window['end'] - $window['begin']);
+	expect($window['end'] - $window['begin'])->toBe(86400);
 	$this->assertGreaterThanOrEqual(time() - 5, $window['end']);
-	$this->assertFalse($window['custom']);
+	expect($window['custom'])->toBeFalse();
 
 	// Anchored to the last poll, as the page is
 	$anchor = time() - 120;
@@ -1424,8 +1424,8 @@ test('refresh all renders the cards live from one dataset', function (): void {
 	$response = json_decode(thold_dash_cards_ajax(), true);
 
 	$this->assertSame(['ack', 'breached'], array_keys($response['cards']));
-	$this->assertStringContainsString('ccCardExpanded', $response['cards']['ack']);
-	$this->assertStringNotContainsString('ccCardExpanded', $response['cards']['breached']);
+	expect($response['cards']['ack'])->toContain('ccCardExpanded');
+	expect($response['cards']['breached'])->not->toContain('ccCardExpanded');
 	$this->assertTrue(thold_dash_live());
 	$this->assertCount(1, array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'td.lastread') !== false));
 
@@ -1441,7 +1441,7 @@ test('dashboard is the first threshold tab', function (): void {
 
 	$html = dashboard_capture('thold_tabs');
 
-	$this->assertStringContainsString("<li><a class='tab selected' href='/cacti/plugins/thold/thold_graph.php?action=dashboard'>Dashboard</a></li>", $html);
+	expect($html)->toContain("<li><a class='tab selected' href='/cacti/plugins/thold/thold_graph.php?action=dashboard'>Dashboard</a></li>");
 	$this->assertLessThan(strpos($html, 'action=thold'), strpos($html, 'action=dashboard'));
 });
 
@@ -1451,11 +1451,11 @@ test('page prints the toolbar grid and adapter', function (): void {
 
 	$html = dashboard_capture('thold_dash_page');
 
-	$this->assertStringContainsString('plugins/thold/css/dashboard.css', $html);
-	$this->assertStringContainsString('plugins/thold/js/thold_dashboard.js?v=', $html);
-	$this->assertStringContainsString('<div id="thold_dashboard" class="ccGrid" data-scope="-1"', $html);
+	expect($html)->toContain('plugins/thold/css/dashboard.css');
+	expect($html)->toContain('plugins/thold/js/thold_dashboard.js?v=');
+	expect($html)->toContain('<div id="thold_dashboard" class="ccGrid" data-scope="-1"');
 	$this->assertStringContainsString('data-reload="thold_graph.php?action=dashboard&amp;site=-1"', $html);
 	$this->assertSame(13, substr_count($html, '<section class="ccCard'));
 	$this->assertStringContainsString('initTholdDashboard();', $html);
-	$this->assertStringContainsString('"health":"Threshold Health"', $html);
+	expect($html)->toContain('"health":"Threshold Health"');
 });

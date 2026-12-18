@@ -34,7 +34,7 @@ test('indefinite retention deletes nothing', function (): void {
 	thold_cleanup_log();
 
 	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
-	$this->assertSame('-1', CactiStubs::$configOptions['thold_log_storage']);
+	expect(CactiStubs::$configOptions['thold_log_storage'])->toBe('-1');
 });
 
 test('indefinite is an offered retention', function (): void {
@@ -52,8 +52,8 @@ test('apositive retention deletes only older entries', function (): void {
 
 	$deletes = CactiStubs::callsTo('db_execute_prepared');
 
-	$this->assertCount(1, $deletes);
-	$this->assertStringContainsString('DELETE FROM plugin_thold_log', $deletes[0]['sql']);
+	expect($deletes)->toHaveCount(1);
+	expect($deletes[0]['sql'])->toContain('DELETE FROM plugin_thold_log');
 	$this->assertGreaterThanOrEqual($before - 31 * 86400, $deletes[0]['params'][0]);
 	$this->assertLessThanOrEqual($after - 31 * 86400, $deletes[0]['params'][0]);
 });
@@ -63,6 +63,6 @@ test('an unset retention falls back to amonth', function (): void {
 
 	thold_cleanup_log();
 
-	$this->assertSame('31', CactiStubs::$configOptions['thold_log_storage']);
+	expect(CactiStubs::$configOptions['thold_log_storage'])->toBe('31');
 	$this->assertCount(1, CactiStubs::callsTo('db_execute_prepared'));
 });

@@ -62,7 +62,7 @@ test('batch ids walk the thread queue in bounded steps', function (): void {
 	$sql  = daemon_queue_flat($call['sql']);
 
 	$this->assertStringContainsString('WHERE td.thread_id = ? AND tdd.time <= FROM_UNIXTIME(?) AND tdd.id > ?', $sql);
-	$this->assertStringContainsString('ORDER BY tdd.id LIMIT 250', $sql);
+	expect($sql)->toContain('ORDER BY tdd.id LIMIT 250');
 	$this->assertSame([2, 1700000000, 5], $call['params']);
 });
 
@@ -95,7 +95,7 @@ test('samples are read for the batch oldest first', function (): void {
 
 	$this->assertStringContainsString('WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)', $sql);
 	$this->assertStringContainsString("AND dtr.data_source_name != '' ORDER BY tdd.time, tdd.id", $sql);
-	$this->assertStringNotContainsString('thread_id', $sql);
+	expect($sql)->not->toContain('thread_id');
 	$this->assertSame([7, 12, 1700000000], $call['params']);
 });
 
@@ -120,8 +120,8 @@ test('checks return one row per threshold', function (): void {
 	$sql  = daemon_queue_flat($call['sql']);
 
 	$this->assertStringContainsString('FROM thold_data AS td LEFT JOIN host AS h ON td.host_id = h.id WHERE td.id IN (?, ?) AND td.thread_id = ?', $sql);
-	$this->assertStringContainsString("td.tcheck = 1 AND h.status = 3 ORDER BY td.id", $sql);
-	$this->assertStringNotContainsString('plugin_thold_daemon_data', $sql);
+	expect($sql)->toContain("td.tcheck = 1 AND h.status = 3 ORDER BY td.id");
+	expect($sql)->not->toContain('plugin_thold_daemon_data');
 	$this->assertSame([7, 12, 2], $call['params']);
 });
 
@@ -247,7 +247,7 @@ test('unassigned thresholds join their device or the least loaded thread', funct
 	$updates = CactiStubs::callsTo('db_execute_prepared');
 
 	$this->assertStringContainsString('SET thread_id = 0 WHERE thread_id > ?', daemon_queue_flat($updates[0]['sql']));
-	$this->assertSame([3], $updates[0]['params']);
+	expect($updates[0]['params'])->toBe([3]);
 
 	$assignments = array_map(static function ($call) {
 		return $call['params'];
@@ -290,7 +290,7 @@ test('the heartbeat plan checks every worker and relaunches only free slots', fu
 
 	$this->assertSame([102], array_column($plan['dead'], 'pid'));
 	$this->assertSame([103], array_column($plan['hung'], 'pid'));
-	$this->assertSame([], $plan['surplus']);
+	expect($plan['surplus'])->toBe([]);
 	$this->assertSame([2, 3], $plan['launch']);
 });
 
@@ -303,10 +303,10 @@ test('the heartbeat plan follows the configured thread count', function (): void
 
 	$shrink = thold_daemon_worker_plan($procs, 2, $now, $running);
 	$this->assertSame([103], array_column($shrink['surplus'], 'pid'));
-	$this->assertSame([], $shrink['launch']);
+	expect($shrink['launch'])->toBe([]);
 
 	$grow = thold_daemon_worker_plan($procs, '5', $now, $running);
-	$this->assertSame([], $grow['surplus']);
+	expect($grow['surplus'])->toBe([]);
 	$this->assertSame([4, 5], $grow['launch']);
 });
 

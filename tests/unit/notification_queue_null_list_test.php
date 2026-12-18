@@ -33,8 +33,8 @@ test('null list id is queued as no list', function (): void {
 
 	$calls = CactiStubs::callsTo('db_execute_prepared');
 
-	$this->assertCount(1, $calls);
-	$this->assertStringContainsString('INSERT INTO notification_queue', $calls[0]['sql']);
-	$this->assertSame(0, $calls[0]['params'][1]);
-	$this->assertSame(7, $calls[0]['params'][2]);
+	expect($calls)->toHaveCount(1);
+	expect($calls[0]['sql'])->toContain('INSERT INTO notification_queue');
+	expect($calls[0]['params'][1])->toBe(0);
+	expect($calls[0]['params'][2])->toBe(7);
 });

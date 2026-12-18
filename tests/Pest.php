@@ -31,3 +31,27 @@ expect()->extend('toBeEscapedHtml', function (): void {
 		->not->toContain('<script')
 		->not->toContain('onerror=');
 });
+
+dataset('cacti_themes', [
+	'classic',
+	'dark',
+	'deepness',
+	'emerald',
+	'linklight',
+	'midwinter',
+	'modern',
+	'paper-plane',
+	'paw',
+	'sunrise',
+]);
+
+dataset('baseline_types', [
+	'TIP % min/max'   => [0, true],
+	'TIP % CF'        => [1, true],
+	'TIP abs min/max' => [2, false],
+	'TIP abs CF'      => [3, false],
+	'AOT % avg'       => [4, true],
+	'AOT % avg CF'    => [5, true],
+	'AOT abs avg'     => [6, false],
+	'AOT abs avg CF'  => [7, false],
+]);

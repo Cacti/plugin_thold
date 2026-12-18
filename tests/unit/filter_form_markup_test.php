@@ -85,7 +85,7 @@ test('notify accounts uses only the editors multi select', function (): void {
 test('threshold list has no center element', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
 
-	$this->assertStringNotContainsString('<center>', $source);
+	expect($source)->not->toContain('<center>');
 });
 
 test('empty threshold list cell is centred by class and spans all columns', function (): void {

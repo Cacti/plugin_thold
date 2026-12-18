@@ -56,7 +56,7 @@ test('associating changes only the thresholds the user may view', function (): v
 
 	$lookup = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 	$this->assertStringContainsString('WHERE td.host_id = ? AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)', preg_replace('/\s+/', ' ', $lookup['sql']));
-	$this->assertSame([4], $lookup['params']);
+	expect($lookup['params'])->toBe([4]);
 
 	$hosts = array_column(CactiStubs::callsTo('db_execute_prepared'), 'params');
 	$this->assertSame([3, 4], $hosts[0], 'The device itself is set to the list.');
@@ -114,7 +114,7 @@ test('the tab lists only devices the user may view', function (): void {
 
 	$this->assertSame('(h.hostname ' . thold_rlike_clause('core') . ' OR h.description ' . thold_rlike_clause('core') . ') AND h.site_id = 1 AND h.host_template_id = 7 AND (h.thold_send_email > 1 AND h.thold_host_email = 3)', $call['sql']);
 	$this->assertSame(['(SELECT s.name FROM sites AS s WHERE s.id = h1.site_id) DESC', '30,30'], $call['params']);
-	$this->assertSame(2, $total);
+	expect($total)->toBe(2);
 	$this->assertSame(['HQ', ''], array_column($hosts, 'site_name'));
 });
 
@@ -129,8 +129,8 @@ test('an unfiltered tab passes no filter', function (): void {
 
 	$call = CactiStubs::callsTo('get_allowed_devices')[0];
 
-	$this->assertSame('', $call['sql']);
+	expect($call['sql'])->toBe('');
 	$this->assertSame(['`description` ASC', '0,30'], $call['params']);
-	$this->assertSame([], $hosts);
-	$this->assertSame(0, $total);
+	expect($hosts)->toBe([]);
+	expect($total)->toBe(0);
 });

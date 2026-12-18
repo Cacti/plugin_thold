@@ -34,7 +34,7 @@ test('operator comment is escaped', function (): void {
 	]);
 
 	$this->assertStringContainsString('<td>&lt;img src=x onerror=alert(1)&gt; &amp; co</td>', $html);
-	$this->assertStringNotContainsString('<img', $html);
+	expect($html)->not->toContain('<img');
 	$this->assertStringContainsString('<td>' . date('Y-m-d H:i:s', 1700000000) . '</td>', $html);
 });
 
@@ -46,5 +46,5 @@ test('row without comment shows the fallback', function (): void {
 		],
 	]);
 
-	$this->assertStringContainsString('<td>Comment Not Found</td>', $html);
+	expect($html)->toContain('<td>Comment Not Found</td>');
 });

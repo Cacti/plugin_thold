@@ -55,13 +55,13 @@ test('reading inside the band emits nothing', function (): void {
 	$outcome = threshold_baseline_characterization_baseline(['lastread' => 100])->poll();
 
 	$this->assertTrue($outcome->isSilent());
-	$this->assertSame(0, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(0);
 });
 
 test('reading above the band alerts', function (): void {
 	$outcome = threshold_baseline_characterization_baseline(['lastread' => 500])->poll();
 
-	$this->assertSame(STAT_HI, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(STAT_HI);
 	$this->assertSame([ST_NOTIFYAL], $outcome->logStatuses());
 	$this->assertSame(1, $outcome->mailCount());
 });
@@ -69,7 +69,7 @@ test('reading above the band alerts', function (): void {
 test('reading below the band alerts', function (): void {
 	$outcome = threshold_baseline_characterization_baseline(['lastread' => 1])->poll();
 
-	$this->assertSame(STAT_LO, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(STAT_LO);
 	$this->assertSame([ST_NOTIFYAL], $outcome->logStatuses());
 	$this->assertSame(1, $outcome->mailCount());
 });
@@ -81,7 +81,7 @@ test('returning to the band notifies the restoral', function (): void {
 		'bl_fail_count' => 3,
 	])->poll();
 
-	$this->assertSame(0, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(0);
 	$this->assertSame([ST_RESTORAL], $outcome->logStatuses());
 	$this->assertSame(1, $outcome->mailCount());
 });
@@ -95,7 +95,7 @@ test('missing reference statistics emits nothing', function (): void {
 		'lastread'    => 50,
 	])->alertRecipient('ops@example.org')->poll();
 
-	$this->assertSame(-1, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(-1);
 	$this->assertTrue($outcome->isSilent());
 });
 
@@ -106,7 +106,7 @@ test('cf deviation without aconsolidation function emits nothing', function (): 
 		'lastread' => 500,
 	])->poll();
 
-	$this->assertSame(0, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(0);
 	$this->assertTrue($outcome->isSilent());
 });
 
@@ -143,7 +143,7 @@ test('absolute deviation uses the band as an amount', function (): void {
 		'bl_pct_down' => 10,
 	])->poll();
 
-	$this->assertSame(0, $inside->thold['bl_alert']);
+	expect($inside->thold['bl_alert'])->toBe(0);
 });
 
 test('absolute deviation alerts outside the amount', function (): void {
@@ -154,7 +154,7 @@ test('absolute deviation alerts outside the amount', function (): void {
 		'bl_pct_down' => 10,
 	])->poll();
 
-	$this->assertSame(STAT_HI, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(STAT_HI);
 });
 
 test('percentage deviation of cf average bands the cf average', function (): void {
@@ -175,7 +175,7 @@ test('percentage deviation of cf average bands the cf average', function (): voi
 
 	$this->assertEqualsWithDelta(117, (float) $outcome->thold['thold_low'], 0.0001);
 	$this->assertEqualsWithDelta(143, (float) $outcome->thold['thold_hi'], 0.0001);
-	$this->assertSame(STAT_HI, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(STAT_HI);
 });
 
 test('cf average types without acf average band the plain average', function (int $bl_type): void {
@@ -195,5 +195,5 @@ test('cf average types without acf average band the plain average', function (in
 
 	$this->assertEqualsWithDelta(90, (float) $outcome->thold['thold_low'], 0.0001);
 	$this->assertEqualsWithDelta(110, (float) $outcome->thold['thold_hi'], 0.0001);
-	$this->assertSame(STAT_NORMAL, $outcome->thold['bl_alert']);
+	expect($outcome->thold['bl_alert'])->toBe(STAT_NORMAL);
 })->with(threshold_baseline_characterization_cfAverageBaselineTypeProvider());

@@ -49,7 +49,7 @@ test('host cache evicts the oldest device without renumbering ids', function ():
 		thold_substitute_host_data('|host_hostname|', '|', '|', $id);
 	}
 
-	$this->assertCount(1024, $_SESSION['sess_host_cache_array']);
+	expect($_SESSION['sess_host_cache_array'])->toHaveCount(1024);
 	$this->assertArrayNotHasKey(1, $_SESSION['sess_host_cache_array']);
 	$this->assertArrayHasKey(2, $_SESSION['sess_host_cache_array']);
 	$this->assertArrayHasKey(1025, $_SESSION['sess_host_cache_array']);
@@ -106,7 +106,7 @@ test('custom data value is unescaped outside shell mode', function (): void {
 
 	$result = thold_substitute_custom_data('alert |custom_snmp_community|', '|', '|', 4, false);
 
-	$this->assertSame('alert public', $result);
+	expect($result)->toBe('alert public');
 });
 
 test('shell mode does not re substitute atoken literal inside another value', function (): void {
@@ -139,11 +139,11 @@ test('unterminated custom token is left alone', function (): void {
 
 	$result = thold_substitute_custom_data('cmd |custom_snmp_community| then |custom_open', '|', '|', 4, false);
 
-	$this->assertSame('cmd public then |custom_open', $result);
+	expect($result)->toBe('cmd public then |custom_open');
 
 	$lookups = CactiStubs::callsTo('db_fetch_assoc_prepared');
-	$this->assertCount(1, $lookups);
-	$this->assertSame(['snmp_community'], $lookups[0]['params']);
+	expect($lookups)->toHaveCount(1);
+	expect($lookups[0]['params'])->toBe(['snmp_community']);
 });
 
 test('custom data is left alone without adata source', function (): void {
@@ -157,7 +157,7 @@ test('custom data reads alist of data sources as integers', function (): void {
 	$sql = implode("\n", array_column(array_merge(CactiStubs::callsTo('db_fetch_assoc'), CactiStubs::callsTo('db_fetch_assoc_prepared')), 'sql'));
 
 	$this->assertStringContainsString('3,4', str_replace(' ', '', $sql));
-	$this->assertStringNotContainsString('OR 1=1', $sql);
+	expect($sql)->not->toContain('OR 1=1');
 });
 
 test('missing host does not poison the next lookup', function (): void {

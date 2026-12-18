@@ -92,9 +92,9 @@ test('hi low alert gives warning recipients the alert text', function (): void {
 
 	$mail = warning_and_restoral_routing_queuedMail();
 
-	$this->assertCount(1, $mail);
-	$this->assertSame('warn@example.org', $mail[0]['to']);
-	$this->assertStringContainsString('An alert has been issued', $mail[0]['body_text']);
+	expect($mail)->toHaveCount(1);
+	expect($mail[0]['to'])->toBe('warn@example.org');
+	expect($mail[0]['body_text'])->toContain('An alert has been issued');
 });
 
 test('hi low restoral gives warning recipients the restoral text', function (): void {
@@ -110,9 +110,9 @@ test('hi low restoral gives warning recipients the restoral text', function (): 
 
 	$mail = warning_and_restoral_routing_queuedMail();
 
-	$this->assertCount(1, $mail);
-	$this->assertSame('warn@example.org', $mail[0]['to']);
-	$this->assertStringContainsString('returned to normal', $mail[0]['body_text']);
+	expect($mail)->toHaveCount(1);
+	expect($mail[0]['to'])->toBe('warn@example.org');
+	expect($mail[0]['body_text'])->toContain('returned to normal');
 });
 
 test('time based restoral gives warning recipients the restoral text', function (): void {
@@ -128,9 +128,9 @@ test('time based restoral gives warning recipients the restoral text', function 
 
 	$mail = warning_and_restoral_routing_queuedMail();
 
-	$this->assertCount(1, $mail);
-	$this->assertSame('warn@example.org', $mail[0]['to']);
-	$this->assertStringContainsString('returned to normal', $mail[0]['body_text']);
+	expect($mail)->toHaveCount(1);
+	expect($mail[0]['to'])->toBe('warn@example.org');
+	expect($mail[0]['body_text'])->toContain('returned to normal');
 });
 
 test('time based alert easing to warning is logged as alert to warning', function (): void {

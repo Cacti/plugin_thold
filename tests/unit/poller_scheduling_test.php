@@ -135,7 +135,7 @@ test('only the evaluated thresholds are cleared', function (): void {
 		return strpos($call['sql'], 'SET tcheck = 0') !== false;
 	}));
 
-	$this->assertCount(1, $clears);
+	expect($clears)->toHaveCount(1);
 	$this->assertSame([7, 9], $clears[0]['params']);
 	$this->assertStringContainsString('WHERE id IN (?, ?)', $clears[0]['sql']);
 });
@@ -150,7 +150,7 @@ test('the device columns that the evaluator reuses are selected', function (): v
 		return strpos($sql, 'SELECT td.*') !== false;
 	});
 
-	$this->assertCount(1, $queries);
+	expect($queries)->toHaveCount(1);
 
 	$selected = explode(' FROM ', preg_replace('/\s+/', ' ', reset($queries)))[0];
 	$reused   = thold_evaluation_device(['id' => 7, 'host_id' => 2, 'status' => 3]);
@@ -193,7 +193,7 @@ test('the dirty flag is never cleared table wide', function (): void {
 
 	foreach (CactiStubs::$calls as $call) {
 		if (strpos($call['sql'], 'tcheck = 0') !== false) {
-			$this->assertStringContainsString('WHERE id IN', $call['sql']);
+			expect($call['sql'])->toContain('WHERE id IN');
 		}
 	}
 });
@@ -249,10 +249,10 @@ test('synchronous sample pages bind at most400 source ids', function (): void {
 	thold_poller_output($readings);
 
 	$reads = CactiStubs::callsTo('db_fetch_assoc_prepared');
-	$this->assertCount(2, $reads);
+	expect($reads)->toHaveCount(2);
 	$this->assertSame(array_merge(range(1, 400), [0]), $reads[0]['params']);
 	$this->assertSame([401, 0], $reads[1]['params']);
-	$this->assertStringContainsString('LIMIT 400', $reads[0]['sql']);
+	expect($reads[0]['sql'])->toContain('LIMIT 400');
 });
 
 test('failed sample page does not persist partial source batch', function (): void {
@@ -307,7 +307,7 @@ test('the daemon writes readings in batches of fifty', function (): void {
 	}));
 
 	// 120 readings at 50 to a batch is three writes, not one per reading.
-	$this->assertCount(3, $inserts);
+	expect($inserts)->toHaveCount(3);
 });
 
 test('the daemon path does not interpolate raw identifiers', function (): void {
@@ -329,15 +329,15 @@ test('the daemon path does not interpolate raw identifiers', function (): void {
 		return strpos($call['sql'], 'SELECT id, local_data_id, thread_id') !== false;
 	}));
 
-	$this->assertCount(1, $select);
+	expect($select)->toHaveCount(1);
 	$this->assertMatchesRegularExpression('/IN \(7\)/', $select[0]['sql']);
 
 	$inserts = array_values(array_filter(CactiStubs::$calls, static function ($call) {
 		return strpos($call['sql'], 'plugin_thold_daemon_data') !== false;
 	}));
 
-	$this->assertCount(1, $inserts);
-	$this->assertStringNotContainsString('DROP TABLE', $inserts[0]['sql']);
+	expect($inserts)->toHaveCount(1);
+	expect($inserts[0]['sql'])->not->toContain('DROP TABLE');
 	$this->assertStringContainsString('(?, ?, ?, ?, ?)', $inserts[0]['sql']);
 });
 
@@ -357,7 +357,7 @@ test('non daemon path persists anumeric sample row', function (): void {
 			&& in_array(1700000300, $call['params'], true);
 	}));
 
-	$this->assertCount(1, $upserts);
+	expect($upserts)->toHaveCount(1);
 
 	$status_inserts = array_filter(CactiStubs::callsTo('db_execute_prepared'), static function ($call) {
 		return strpos($call['sql'], 'INSERT INTO thold_data') !== false && strpos($call['sql'], 'lasttime') === false;
@@ -381,7 +381,7 @@ test('non daemon path persists astatus only row for an unavailable reading', fun
 		return strpos($call['sql'], 'INSERT INTO thold_data') !== false && strpos($call['sql'], 'lasttime') === false;
 	}));
 
-	$this->assertCount(1, $status_inserts);
+	expect($status_inserts)->toHaveCount(1);
 	$this->assertSame([9, 1, ''], $status_inserts[0]['params']);
 
 	$sample_upserts = array_filter(CactiStubs::$calls, static function ($call) {
@@ -408,13 +408,13 @@ test('non daemon path logs and still preserves unavailable state when consider u
 		return strpos($message, 'would have been treated as zero') !== false;
 	}));
 
-	$this->assertNotEmpty($notes);
+	expect($notes)->not->toBeEmpty();
 
 	$status_inserts = array_values(array_filter(CactiStubs::callsTo('db_execute_prepared'), static function ($call) {
 		return strpos($call['sql'], 'INSERT INTO thold_data') !== false && strpos($call['sql'], 'lasttime') === false;
 	}));
 
-	$this->assertCount(1, $status_inserts);
+	expect($status_inserts)->toHaveCount(1);
 	$this->assertSame([9, 1, ''], $status_inserts[0]['params']);
 });
 
@@ -433,14 +433,14 @@ test('non daemon path runs cleanup after writing', function (): void {
 		return strpos($call['sql'], 'DELETE FROM thold_data WHERE local_data_id = 0') !== false;
 	});
 
-	$this->assertCount(1, $cleanup);
+	expect($cleanup)->toHaveCount(1);
 });
 
 test('the poller alternation is parenthesised', function (): void {
 	$src = file_get_contents(dirname(__DIR__, 2) . '/includes/polling.php');
 
 	$this->assertStringContainsString('AND (h.poller_id = 1 OR h.poller_id IS NULL)', $src);
-	$this->assertStringNotContainsString("AND h.poller_id = 1 OR h.poller_id IS NULL\n", $src);
+	expect($src)->not->toContain("AND h.poller_id = 1 OR h.poller_id IS NULL\n");
 });
 
 test('the daemon batches readings fifty at atime', function (): void {

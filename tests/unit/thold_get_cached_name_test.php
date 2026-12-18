@@ -38,7 +38,7 @@ test('empty cache is filled from the data source description', function (): void
 	$thold = ['name' => '|data_source_description|', 'name_cache' => '', 'local_data_id' => 4];
 
 	$this->assertSame('Router - Traffic', thold_get_cached_name($thold));
-	$this->assertSame('Router - Traffic', $thold['name_cache']);
+	expect($thold['name_cache'])->toBe('Router - Traffic');
 });
 
 test('name is kept when the data source has no description', function (): void {

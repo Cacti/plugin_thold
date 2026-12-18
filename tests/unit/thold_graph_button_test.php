@@ -60,12 +60,12 @@ test('it prints the vrule button with the shortened title', function (): void {
 	thold_graph_button([1 => ['local_graph_id' => 10, 'rra' => 5]]);
 	$html = ob_get_clean();
 
-	$this->assertStringContainsString('iconLink tholdVRule', $html);
-	$this->assertStringContainsString('tholdVRules far fa-chart-bar', $html);
+	expect($html)->toContain('iconLink tholdVRule');
+	expect($html)->toContain('tholdVRules far fa-chart-bar');
 	// Default state (no session/request var) resolves to the 'On' action and
 	// keeps the Thold-specific 'Threshold' reference.
-	$this->assertStringContainsString('Toggle Threshold VRULES On', $html);
-	$this->assertStringNotContainsString('Toggle VRULES', $html);
+	expect($html)->toContain('Toggle Threshold VRULES On');
+	expect($html)->not->toContain('Toggle VRULES');
 });
 
 test('it shows the off title when vrules are enabled', function (): void {
@@ -80,7 +80,7 @@ test('it shows the off title when vrules are enabled', function (): void {
 	thold_graph_button([1 => ['local_graph_id' => 10, 'rra' => 5]]);
 	$html = ob_get_clean();
 
-	$this->assertStringContainsString('Toggle Threshold VRULES Off', $html);
+	expect($html)->toContain('Toggle Threshold VRULES Off');
 });
 
 test('the toggle link is a path on the serving host', function (string $request_uri, string $expected_href): void {
@@ -94,7 +94,7 @@ test('the toggle link is a path on the serving host', function (string $request_
 	thold_graph_button([1 => ['local_graph_id' => 10, 'rra' => 5]]);
 	$html = ob_get_clean();
 
-	$this->assertStringContainsString('<a class="iconLink tholdVRule" href="' . $expected_href . '" title=', $html);
+	expect($html)->toContain('<a class="iconLink tholdVRule" href="' . $expected_href . '" title=');
 })->with(thold_graph_button_toggleLinkProvider());
 
 test('the create link carries the graph id as an integer', function (): void {
@@ -109,5 +109,5 @@ test('the create link carries the graph id as an integer', function (): void {
 	$html = ob_get_clean();
 
 	$this->assertStringContainsString('thold.php?action=add&amp;usetemplate=1&amp;local_graph_id=10" title=', $html);
-	$this->assertStringNotContainsString('<b>', $html);
+	expect($html)->not->toContain('<b>');
 });

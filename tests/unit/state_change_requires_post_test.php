@@ -212,8 +212,8 @@ test('triggers do not use get links', function (): void {
 test('post action script sends the csrf token', function (): void {
 	$script = thold_post_action_script();
 
-	$this->assertStringContainsString("method: 'post'", $script);
-	$this->assertStringContainsString('csrfMagicToken', $script);
+	expect($script)->toContain("method: 'post'");
+	expect($script)->toContain('csrfMagicToken');
 });
 
 test('bulk action is blocked unless posted', function (): void {
@@ -278,7 +278,7 @@ test('remove confirm dialog posts the removal', function (string $fn, string $pa
 	$this->assertStringContainsString("\$.post('$page?action=item_remove_tt', {", $html);
 	$this->assertStringContainsString('__csrf_magic: csrfMagicToken,', $html);
 	$this->assertStringContainsString("loadPageNoHeader('$page?action=edit&header=false&id=5')", $html);
-	$this->assertStringContainsString("id='{$prefix}_cancel'", $html);
+	expect($html)->toContain("id='{$prefix}_cancel'");
 	$this->assertStringContainsString("\$('#{$prefix}_cancel').on('click', function() {", $html);
 	$this->assertStringContainsString("\$('#{$prefix}_continue').click(function(data) {", $html);
 })->with(state_change_requires_post_removeConfirmDialogs());

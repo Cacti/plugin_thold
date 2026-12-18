@@ -50,7 +50,7 @@ test('thold legend renders one chip per threshold state', function (): void {
 	$this->assertSame(count($states), substr_count($output, 'tholdLegendItem'));
 
 	foreach ($states as $state) {
-		$this->assertStringContainsString('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display'] . '</div>', $output);
+		expect($output)->toContain('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display'] . '</div>');
 	}
 });
 
@@ -70,7 +70,7 @@ test('host legend renders one chip per device state', function (): void {
 	$this->assertSame(count($states), substr_count($output, 'tholdLegendItem'));
 
 	foreach ($states as $state) {
-		$this->assertStringContainsString('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display'] . '</div>', $output);
+		expect($output)->toContain('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display'] . '</div>');
 	}
 });
 
@@ -90,6 +90,6 @@ test('log legend renders one chip per log state using short labels', function ()
 	$this->assertSame(count($states), substr_count($output, 'tholdLegendItem'));
 
 	foreach ($states as $state) {
-		$this->assertStringContainsString('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display_short'] . '</div>', $output);
+		expect($output)->toContain('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display_short'] . '</div>');
 	}
 });

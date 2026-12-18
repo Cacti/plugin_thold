@@ -351,7 +351,7 @@ test('host id is derived from the data source not the request', function (): voi
 
 	$saves = CactiStubs::callsTo('sql_save');
 
-	$this->assertCount(1, $saves);
+	expect($saves)->toHaveCount(1);
 	$this->assertSame(1, (int) $saves[0]['params']['host_id'],
 		'host_id must come from the data source (device 1), not the request value.');
 });
@@ -502,7 +502,7 @@ test('the created message escapes the template names', function (): void {
 
 	$messages = array_values(array_filter(CactiStubs::callsTo('raise_message'), static fn ($call) => $call['sql'] === 'thold_created'));
 
-	$this->assertCount(1, $messages);
+	expect($messages)->toHaveCount(1);
 	$this->assertSame("Created Threshold for the Graph 'Load &lt;b&gt;' using the Data Source 'in &amp; out'<br>", $messages[0]['params'][0]);
 });
 
@@ -529,7 +529,7 @@ test('template create is refused for agraph the user may not view', function ():
 
 	$this->assertFalse(thold_create_from_template(7, 6, 18, threshold_object_authorization_thresholdTemplate(), $message));
 	$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a graph the user may not view.');
-	$this->assertSame('', $message);
+	expect($message)->toBe('');
 	$this->assertSame(['thold_denied'], array_column(CactiStubs::callsTo('raise_message'), 'sql'));
 });
 
@@ -627,7 +627,7 @@ test('save accepts agraph that shows another item of the data source', function 
 	$lookups = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'),
 		fn($call) => strpos($call['sql'], 'FROM graph_templates_item') !== false));
 
-	$this->assertSame([7], $lookups[0]['params']);
+	expect($lookups[0]['params'])->toBe([7]);
 });
 
 test('save refuses aposted graph the user may not view', function (): void {
@@ -683,7 +683,7 @@ test('bulk action confirmation lists only permitted thresholds', function (): vo
 		$_POST = $saved_post;
 	}
 
-	$this->assertSame([5 => 'Threshold 5'], $tholds);
+	expect($tholds)->toBe([5 => 'Threshold 5']);
 	$this->assertSame(['5'], array_map('strval', $tholds_list));
 });
 

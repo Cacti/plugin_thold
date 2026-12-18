@@ -62,7 +62,7 @@ test('aforced repair is refused for apre baseline install', function (): void {
 
 test('acurrent install is not blocked', function (): void {
 	$this->assertFalse(thold_upgrade_blocked_by_legacy('1.8.3'));
-	$this->assertSame([], CactiStubs::$log);
+	expect(CactiStubs::$log)->toBe([]);
 });
 
 test('database php no longer carries pre baseline migrations', function (): void {
@@ -70,7 +70,7 @@ test('database php no longer carries pre baseline migrations', function (): void
 
 	preg_match_all("/cacti_version_compare\\(\\\$oldv, '([0-9.]+)', '<'\\)/", $source, $matches);
 
-	$this->assertNotEmpty($matches[1]);
+	expect($matches[1])->not->toBeEmpty();
 
 	foreach ($matches[1] as $gate) {
 		$this->assertTrue(version_compare($gate, '1.5', '>'), "includes/database.php still migrates to $gate, which is below the 1.5 baseline");
@@ -91,8 +91,8 @@ test('legacy cli carries the retired migrations', function (): void {
 test('the web notice names the legacy cli and the baseline', function (): void {
 	$message = thold_upgrade_legacy_message();
 
-	$this->assertStringContainsString('cli/upgrade_legacy.php', $message);
-	$this->assertStringContainsString('older than 1.5', $message);
+	expect($message)->toContain('cli/upgrade_legacy.php');
+	expect($message)->toContain('older than 1.5');
 });
 
 test('callers stop when the upgrade is refused', function (): void {

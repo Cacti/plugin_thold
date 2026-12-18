@@ -96,7 +96,7 @@ test('notify list template option escapes the name', function (): void {
 	$source = file_get_contents(__DIR__ . '/../../notify_lists.php');
 
 	$this->assertStringContainsString("'>' . html_escape(\$row['name']) . '</option>'", $source);
-	$this->assertStringNotContainsString("'>' . \$row['name'] . '</option>'", $source);
+	expect($source)->not->toContain("'>' . \$row['name'] . '</option>'");
 });
 
 test('notify list id is an integer in java script', function (): void {
@@ -109,7 +109,7 @@ test('notify list id is an integer in java script', function (): void {
 test('stored strings are escaped in list cells', function (string $file, string $needle): void {
 	$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
 
-	$this->assertStringContainsString($needle, $source);
+	expect($source)->toContain($needle);
 	$this->assertDoesNotMatchRegularExpression('/form_selectable_cell\((\$thold_data\[\'external_id\'\]|\$data_source,|\$l\[\'hdescription\'\]|\$template\[\'(external_id|data_source_name)\'\])/', $source);
 })->with(output_escaping_and_rrd_path_escapedCellProvider());
 
@@ -138,6 +138,6 @@ test('raise message html passes the markup through', function (): void {
 
 	$calls = CactiStubs::callsTo('raise_message');
 
-	$this->assertCount(1, $calls);
+	expect($calls)->toHaveCount(1);
 	$this->assertSame('invalid<br>&lt;b&gt;', $calls[0]['params'][0]);
 });

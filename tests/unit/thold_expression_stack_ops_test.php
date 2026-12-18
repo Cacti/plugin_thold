@@ -65,17 +65,17 @@ test('exc leaves deeper elements alone', function (): void {
 test('exc on ashort stack flags an error', function (): void {
 	thold_expression_stack_ops_stackOp([1], 'EXC');
 
-	$this->assertTrue($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('dup on an empty stack flags an error', function (): void {
 	$this->assertSame([], thold_expression_stack_ops_stackOp([], 'DUP'));
-	$this->assertTrue($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('unrecognised set operator leaves the stack untouched', function (): void {
 	$this->assertSame([1, 2], thold_expression_stack_ops_setOp([1, 2], 'NOSUCHOP'));
-	$this->assertFalse($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeFalse();
 });
 
 test('rev reverses the requested number of elements', function (): void {
@@ -92,7 +92,7 @@ test('rev of zero elements leaves the stack unchanged', function (): void {
 
 test('fractional set count is rejected', function (): void {
 	$this->assertSame([1, 2, 3], thold_expression_stack_ops_setOp([1, 2, 3, 2.5], 'REV'));
-	$this->assertTrue($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('sort orders the requested elements ascending', function (): void {
@@ -133,10 +133,10 @@ test('avg propagates infinity', function (): void {
 
 test('underflow flags an error and pushes nothing', function ($operator): void {
 	$this->assertSame([], thold_expression_stack_ops_setOp([1, 5], $operator));
-	$this->assertTrue($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeTrue();
 })->with(thold_expression_stack_ops_setOperatorProvider());
 
 test('missing count flags an error and pushes nothing', function ($operator): void {
 	$this->assertSame([], thold_expression_stack_ops_setOp([], $operator));
-	$this->assertTrue($GLOBALS['rpn_error']);
+	expect($GLOBALS['rpn_error'])->toBeTrue();
 })->with(thold_expression_stack_ops_setOperatorProvider());

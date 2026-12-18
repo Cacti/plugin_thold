@@ -154,7 +154,7 @@ test('suspending and resuming acknowledgment are change logged', function ($chan
 		plugin_thold_log_changes(5, $changed, ['id' => 5]);
 	});
 
-	$this->assertCount(1, $lines);
+	expect($lines)->toHaveCount(1);
 	$this->assertStringStartsWith($expected, $lines[0]);
 })->with(threshold_log_and_save_messages_acknowledgmentActions());
 
@@ -172,9 +172,9 @@ test('cacti log summary names restorals as restorals', function ($status, $expec
 
 	// Only a restoral is mirrored to the Cacti log, so a breach status writes nothing
 	if ($status === 4) {
-		$this->assertSame([], $lines);
+		expect($lines)->toBe([]);
 	} else {
-		$this->assertCount(1, $lines);
+		expect($lines)->toHaveCount(1);
 		$this->assertStringStartsWith($expected, $lines[0]);
 	}
 })->with(threshold_log_and_save_messages_summarisedStatuses());
@@ -189,8 +189,8 @@ test('arefused save is reported as an error not asuccess', function ($id): void 
 
 	$messages = threshold_log_and_save_messages_messages();
 
-	$this->assertCount(1, $messages);
-	$this->assertSame(MESSAGE_LEVEL_ERROR, $messages[0][1]);
+	expect($messages)->toHaveCount(1);
+	expect($messages[0][1])->toBe(MESSAGE_LEVEL_ERROR);
 
 	$contactWrites = array_filter(CactiStubs::callsTo('db_execute_prepared'), function ($call) {
 		return strpos($call['sql'], 'plugin_thold_threshold_contact') !== false;

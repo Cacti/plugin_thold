@@ -70,7 +70,7 @@ beforeAll(function (): void {
 
 test('new threshold with impossible limits is rejected', function (): void {
 	$this->assertFalse(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '10', 'thold_low' => '50']), 'thold'));
-	$this->assertSame('thold_hi', $_SESSION['sess_error_fields']['thold_hi']);
+	expect($_SESSION['sess_error_fields']['thold_hi'])->toBe('thold_hi');
 	$this->assertCount(1, CactiStubs::callsTo('raise_message'));
 });
 
@@ -108,8 +108,8 @@ test('new threshold reopens from its data source', function (): void {
 		'data_template_rrd_id' => 5,
 	]);
 
-	$this->assertSame('thold.php?action=edit&header=false&local_data_id=4&local_graph_id=7&host_id=3'
-		. '&data_template_id=9&data_template_rrd_id=5&thold_template_id=0', $url);
+	expect($url)->toBe('thold.php?action=edit&header=false&local_data_id=4&local_graph_id=7&host_id=3'
+		. '&data_template_id=9&data_template_rrd_id=5&thold_template_id=0');
 });
 
 test('save thold rejects an impossible new threshold', function (): void {
@@ -119,8 +119,8 @@ test('save thold rejects an impossible new threshold', function (): void {
 
 	$this->assertFalse(save_thold($return_url));
 	$this->assertSame([], CactiStubs::callsTo('sql_save'));
-	$this->assertSame('thold.php?action=edit&header=false&local_data_id=4&local_graph_id=7&host_id=3'
-		. '&data_template_id=9&data_template_rrd_id=5&thold_template_id=0', $return_url);
+	expect($return_url)->toBe('thold.php?action=edit&header=false&local_data_id=4&local_graph_id=7&host_id=3'
+		. '&data_template_id=9&data_template_rrd_id=5&thold_template_id=0');
 });
 
 test('save thold still saves the wizards empty threshold', function (): void {
@@ -130,7 +130,7 @@ test('save thold still saves the wizards empty threshold', function (): void {
 	$return_url = null;
 
 	$this->assertSame(1, save_thold($return_url));
-	$this->assertNull($return_url);
+	expect($return_url)->toBeNull();
 	$this->assertCount(1, CactiStubs::callsTo('sql_save'));
 });
 
@@ -142,7 +142,7 @@ test('save thold rejects limits posted without atype', function (): void {
 
 	$this->assertFalse(save_thold($return_url));
 	$this->assertSame([], CactiStubs::callsTo('sql_save'));
-	$this->assertNotNull($return_url);
+	expect($return_url)->not->toBeNull();
 });
 
 test('missing type is rejected when validated', function (): void {
