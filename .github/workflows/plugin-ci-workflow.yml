@@ -99,9 +99,11 @@ jobs:
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/log-key-upgrade-check.php
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-graph-alert-check.php
         if [ -f plugins/thold/tests/bin/device-row-cache-check.php ]; then sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/device-row-cache-check.php; fi
+        if [ -f plugins/thold/tests/bin/cli-smoke-check.php ]; then sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/cli-smoke-check.php; fi
 
         cd plugins/thold
         find . -name '*.php' -not -path './tests/*' -print0 | xargs -0 -n1 php -l > /dev/null
+        if [ -x ../../include/vendor/bin/phpstan ]; then ../../include/vendor/bin/phpstan analyse --configuration=tests/phpstan.neon --no-progress || true; fi
         if php -m | grep -qiE '^(pcov|xdebug)$' && [ -x ../../include/vendor/bin/pest ]; then ../../include/vendor/bin/pest --mutate --covered-only --parallel --testsuite Unit; fi
         if command -v infection >/dev/null 2>&1; then infection --configuration=tests/infection.json5 --git-diff-lines --git-diff-base="origin/${BASE_REF:-develop}" --min-msi=70 --show-mutations; fi
         if [ -n "$BASE_REF" ]; then php tests/bin/check-i18n-pot.php "$BASE_REF"; fi
