@@ -349,29 +349,36 @@
 }
 
 .tholdLegend .tholdWarning,
-.tholdLegend .tholdWarningNotify,
-.tholdLegend .tholdReTriggerEvent {
+.tholdLegend .tholdWarningNotify {
 	background-color: #a85712;
 }
 
+.tholdLegend .tholdReTriggerEvent {
+	background-color: #9a4416;
+}
+
 .tholdLegend .deviceRecoveringFull {
-	background-color: #9a6a1a;
+	background-color: #8c5e14;
 }
 
 .tholdLegend .tholdNotice,
-.tholdLegend .tholdWarnTrigger,
 .tholdLegend .tholdTriggerEvent {
 	background-color: #7d6f18;
+}
+
+.tholdLegend .tholdWarnTrigger,
+.tholdLegend .deviceNotMonFull {
+	background-color: #5a6816;
 }
 
 .tholdLegend .tholdOk,
 .tholdLegend .deviceUpFull,
 .tholdLegend .tholdRestoralNotify {
-	background-color: #2f8f3a;
+	background-color: #2f7d32;
 }
 
 .tholdLegend .tholdRestoralEvent {
-	background-color: #3f7a4a;
+	background-color: #266b4e;
 }
 
 .tholdLegend .tholdAcknowledgment {
@@ -382,9 +389,90 @@
 	background-color: #86407a;
 }
 
+.tholdLegend .deviceUnknownFull {
+	background-color: #1d5bbf;
+}
+
 .tholdLegend .tholdDisabled,
-.tholdLegend .deviceDisabledFull,
-.tholdLegend .deviceUnknownFull,
-.tholdLegend .deviceNotMonFull {
+.tholdLegend .deviceDisabledFull {
 	background-color: #5f5f57;
+}
+
+/* Status pills in midwinter: solid high-contrast backgrounds so labels stay legible. */
+.thold-pill.tholdAlert,
+.thold-pill.deviceDownFull {
+	background-color: #a12820;
+	color: #ffffff;
+}
+
+.thold-pill.tholdBaseAlert,
+.thold-pill.tholdAlert2Warn {
+	background-color: #93302a;
+	color: #ffffff;
+}
+
+.thold-pill.tholdWarning,
+.thold-pill.tholdWarningNotify {
+	background-color: #a85712;
+	color: #ffffff;
+}
+
+.thold-pill.tholdReTriggerEvent {
+	background-color: #9a4416;
+	color: #ffffff;
+}
+
+.thold-pill.deviceRecoveringFull {
+	background-color: #8c5e14;
+	color: #ffffff;
+}
+
+.thold-pill.tholdNotice,
+.thold-pill.tholdTriggerEvent {
+	background-color: #7d6f18;
+	color: #ffffff;
+}
+
+.thold-pill.tholdWarnTrigger,
+.thold-pill.deviceNotMonFull {
+	background-color: #5a6816;
+	color: #ffffff;
+}
+
+.thold-pill.tholdOk,
+.thold-pill.deviceUpFull,
+.thold-pill.tholdRestoralNotify {
+	background-color: #2f7d32;
+	color: #ffffff;
+}
+
+.thold-pill.tholdRestoralEvent {
+	background-color: #266b4e;
+	color: #ffffff;
+}
+
+.thold-pill.tholdAcknowledgment {
+	background-color: #6a4a9c;
+	color: #ffffff;
+}
+
+.thold-pill.deviceErrorFull {
+	background-color: #86407a;
+	color: #ffffff;
+}
+
+.thold-pill.deviceUnknownFull {
+	background-color: #1d5bbf;
+	color: #ffffff;
+}
+
+.thold-pill.tholdDisabled,
+.thold-pill.deviceDisabledFull {
+	background-color: #5f5f57;
+	color: #ffffff;
+}
+
+/* Allow wide threshold tables to scroll horizontally inside midwinter's clipped content area. */
+div.cactiTable:has(.thold-pill) {
+	overflow-x: auto;
 }

@@ -349,29 +349,36 @@
 }
 
 .tholdLegend .tholdWarning,
-.tholdLegend .tholdWarningNotify,
-.tholdLegend .tholdReTriggerEvent {
+.tholdLegend .tholdWarningNotify {
 	background-color: #a85712;
 }
 
+.tholdLegend .tholdReTriggerEvent {
+	background-color: #9a4416;
+}
+
 .tholdLegend .deviceRecoveringFull {
-	background-color: #9a6a1a;
+	background-color: #8c5e14;
 }
 
 .tholdLegend .tholdNotice,
-.tholdLegend .tholdWarnTrigger,
 .tholdLegend .tholdTriggerEvent {
 	background-color: #7d6f18;
+}
+
+.tholdLegend .tholdWarnTrigger,
+.tholdLegend .deviceNotMonFull {
+	background-color: #5a6816;
 }
 
 .tholdLegend .tholdOk,
 .tholdLegend .deviceUpFull,
 .tholdLegend .tholdRestoralNotify {
-	background-color: #2f8f3a;
+	background-color: #2f7d32;
 }
 
 .tholdLegend .tholdRestoralEvent {
-	background-color: #3f7a4a;
+	background-color: #266b4e;
 }
 
 .tholdLegend .tholdAcknowledgment {
@@ -382,9 +389,11 @@
 	background-color: #86407a;
 }
 
+.tholdLegend .deviceUnknownFull {
+	background-color: #1d5bbf;
+}
+
 .tholdLegend .tholdDisabled,
-.tholdLegend .deviceDisabledFull,
-.tholdLegend .deviceUnknownFull,
-.tholdLegend .deviceNotMonFull {
+.tholdLegend .deviceDisabledFull {
 	background-color: #5f5f57;
 }

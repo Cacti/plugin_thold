@@ -323,29 +323,36 @@
 }
 
 .tholdLegend .tholdWarning,
-.tholdLegend .tholdWarningNotify,
-.tholdLegend .tholdReTriggerEvent {
+.tholdLegend .tholdWarningNotify {
 	background-color: #a85712;
 }
 
+.tholdLegend .tholdReTriggerEvent {
+	background-color: #9a4416;
+}
+
 .tholdLegend .deviceRecoveringFull {
-	background-color: #9a6a1a;
+	background-color: #8c5e14;
 }
 
 .tholdLegend .tholdNotice,
-.tholdLegend .tholdWarnTrigger,
 .tholdLegend .tholdTriggerEvent {
 	background-color: #7d6f18;
+}
+
+.tholdLegend .tholdWarnTrigger,
+.tholdLegend .deviceNotMonFull {
+	background-color: #5a6816;
 }
 
 .tholdLegend .tholdOk,
 .tholdLegend .deviceUpFull,
 .tholdLegend .tholdRestoralNotify {
-	background-color: #2f8f3a;
+	background-color: #2f7d32;
 }
 
 .tholdLegend .tholdRestoralEvent {
-	background-color: #3f7a4a;
+	background-color: #266b4e;
 }
 
 .tholdLegend .tholdAcknowledgment {
@@ -356,9 +363,31 @@
 	background-color: #86407a;
 }
 
+.tholdLegend .deviceUnknownFull {
+	background-color: #1d5bbf;
+}
+
 .tholdLegend .tholdDisabled,
-.tholdLegend .deviceDisabledFull,
-.tholdLegend .deviceUnknownFull,
-.tholdLegend .deviceNotMonFull {
+.tholdLegend .deviceDisabledFull {
 	background-color: #5f5f57;
+}
+
+/* Keep graph-side table rows and edit-page Graph Data labels legible on dark backgrounds. */
+table.cactiTable tr.tableRow:has(.thold-pill):not(.even):not(.odd),
+table.cactiTable tr.tableRow:has(.thold-pill):not(.even):not(.odd) td {
+	color: #e5e5e5;
+}
+
+table.cactiTable tr.tableRow:has(.thold-pill):not(.even):not(.odd) a {
+	color: #93ceff;
+}
+
+td.textArea:has(#local_graph_id) {
+	background-color: #222222;
+}
+
+td.textArea:has(#local_graph_id),
+td.textArea:has(#local_graph_id) b,
+td.textArea:has(#local_graph_id) label {
+	color: #f0f0f0;
 }

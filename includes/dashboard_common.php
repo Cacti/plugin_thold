@@ -633,7 +633,7 @@ function thold_dash_multiline(array $series, string $label): string {
 		$chips .= '<span><span class="ccStackChip ccStackChip--' . $class . '"></span>' . html_escape((string) $entry['label']) . '</span>';
 	}
 
-	return '<div class="ccSpark">' . $svg . '</svg></div><div class="ccStackLegend">' . $chips . '</div>';
+	return '<div class="ccSpark tholdDashTrendChart">' . $svg . '</svg></div><div class="ccStackLegend">' . $chips . '</div>';
 }
 
 /**
