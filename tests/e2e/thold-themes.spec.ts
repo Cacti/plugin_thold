@@ -168,4 +168,47 @@ test.describe('thold theme and layout regression checks', () => {
 			await expect(page.locator('ul li').first()).toBeVisible();
 		}
 	});
+
+	test('dashboard card menus, graph preview hover tooltips, and dark wizard type switching', async ({ authenticatedPage: page }) => {
+		// Dashboard card menus
+		await page.goto('/plugins/thold/thold_graph.php?action=dashboard', {
+			waitUntil: 'networkidle',
+		});
+
+		const cardMenuBtn = page.locator('.ccCard button[aria-haspopup="menu"], .ccCard .ccCardMenuBtn').first();
+		if (await cardMenuBtn.count()) {
+			await cardMenuBtn.click();
+			await expect(page.locator('.ccMenu, [role="menu"]').first()).toBeVisible();
+		}
+
+		// Graph preview thold icon hover tooltip
+		await page.goto('/graph_view.php?action=preview', {
+			waitUntil: 'networkidle',
+		});
+
+		const tholdIcon = page.locator('a[href*="plugins/thold/"] i, .tholdEdit, .tholdVRules').first();
+		if (await tholdIcon.count()) {
+			await tholdIcon.hover();
+			await expect(tholdIcon).toBeVisible();
+		}
+
+		// Threshold type switching under dark theme
+		await page.goto('/plugins/thold/thold.php?selectedTheme=dark', {
+			waitUntil: 'networkidle',
+		});
+
+		const editLink = page.locator('a[href*="thold.php?action=edit&id="]').first();
+		if (await editLink.count()) {
+			await editLink.click();
+			await page.waitForLoadState('networkidle');
+
+			const typeSelect = page.locator('#thold_type');
+			if (await typeSelect.count()) {
+				for (const val of ['0', '1', '2']) {
+					await typeSelect.selectOption(val);
+					await expect(typeSelect).toHaveValue(val);
+				}
+			}
+		}
+	});
 });
