@@ -327,12 +327,19 @@ if (!function_exists('general_header')) {
 
 if (!function_exists('load_current_session_value')) {
 	function load_current_session_value($request_var_name, $session_var_name, $default_value) {
+		CactiStubs::record('load_current_session_value', $request_var_name);
 	}
 }
 
 if (!function_exists('bottom_footer')) {
 	function bottom_footer(...$args) {
 		CactiStubs::record('bottom_footer');
+	}
+}
+
+if (!function_exists('form_selectable_cell')) {
+	function form_selectable_cell($value, ...$args) {
+		CactiStubs::record('form_selectable_cell', '', [$value, ...$args]);
 	}
 }
 

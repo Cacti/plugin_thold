@@ -446,4 +446,21 @@ final class StateChangeRequiresPostTest extends TestCase {
 		$this->assertStringContainsString("name='action' value='ack_confirm'", $html);
 		$this->assertStringNotContainsString('onClick', $html);
 	}
+	/**
+	 * A viewer who cannot acknowledge a threshold receives a read-only message.
+	 *
+	 * @return void
+	 */
+	public function testAcknowledgmentPromptWithoutAnAuthorizedThreshold(): void {
+		CactiStubs::willAlwaysReturn('api_user_realm_auth', false);
+
+		ob_start();
+		thold_threshold_ack_prompt(5);
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString('Threshold unavailable.', $html);
+		$this->assertStringNotContainsString('ack_confirm', $html);
+		$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
+	}
+
 }

@@ -29,3 +29,34 @@ it('classifies percentage baseline types consistently for numeric and database v
 			->and(thold_baseline_uses_percent((string) $type))->toBe($expected);
 	}
 });
+
+it('prints baseline limits and deviations with the configured unit', function () {
+	$row = [
+		'id' => 8,
+		'thold_hi' => '376',
+		'thold_low' => '308',
+		'bl_pct_up' => '10',
+		'bl_pct_down' => '10',
+		'local_data_id' => 9,
+		'bl_fail_trigger' => '',
+		'bl_ref_time_range' => 600,
+		'rrd_step' => 300,
+		'bl_type' => '4'
+	];
+
+	CactiStubs::reset();
+
+	thold_baseline_list_cells($row, 0, 1000, false, false, '', [2 => '10 Minutes']);
+
+	$cells = array_column(CactiStubs::callsTo('form_selectable_cell'), 'params');
+	expect($cells[0][0])->toContain('10', '%')
+		->and($cells[1][0])->toContain('308', '10', '%')
+		->and($cells[3][0])->toBe('10 Minutes');
+});
+
+it('keeps saved baseline deviations and uses the supplied fallback for missing fields', function () {
+	$fields = thold_baseline_deviation_fields(['bl_pct_up' => '12'], '5');
+
+	expect($fields['bl_pct_up']['value'])->toBe('12')
+		->and($fields['bl_pct_down']['value'])->toBe('5');
+});
