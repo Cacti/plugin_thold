@@ -13,7 +13,7 @@ When generating code for this repository:
 ## Technology Stack
 
 ### Core Technologies
-- **PHP**: 8.2+ (CI matrix tests 8.2-8.6)
+- **PHP**: 8.1+ (CI matrix tests 8.1-8.4)
 - **Platform**: Cacti Plugin Architecture (Cacti 1.2.29+)
 - **Database**: MySQL/MariaDB with InnoDB engine
 - **Alerting**: Email, Syslog, and SNMP Traps/Informs notification channels
