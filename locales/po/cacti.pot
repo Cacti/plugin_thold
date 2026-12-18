@@ -3477,18 +3477,16 @@ msgstr ""
 msgid "Deviation UP"
 msgstr ""
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute value for 'Absolute Value' Type, and a percentage for both '%% Deviation' and '%% Floating Average'"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
 msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr ""
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute value for 'Absolute Value' Type, and a percentage for both '%% Deviation' and '%% Floating Average'"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
 msgstr ""
 
 #: thold.php thold_templates.php
@@ -4070,16 +4068,6 @@ msgstr ""
 
 #: thold_templates.php
 msgid "Baseline Monitoring"
-msgstr ""
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute value for 'Absolute Value' Type, and a percentage for both '%% Deviation' and '%% Floating Average'"
-msgstr ""
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute value for 'Absolute Value' Type, and a percentage for both '%% Deviation' and '%% Floating Average'"
 msgstr ""
 
 #: thold_templates.php
