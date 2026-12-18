@@ -259,6 +259,11 @@
 	color: #CACACA;
 }
 
+#main:has(.tholdListScroll) {
+	box-sizing: border-box;
+	table-layout: fixed;
+}
+
 #thold > .filterTable {
 	max-width: 100%;
 }
