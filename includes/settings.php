@@ -403,7 +403,7 @@ function thold_config_settings(): void {
 			'default'       => '31',
 			'array'         => $thold_log_retention
 		],
-		'thold_log_unknown_to_zero' => thold_settings_checkbox(__('Log action Consider Unknown Data as Zero', 'thold'), __('When \'Consider Unknown Data as Zero\' is enabled, log when it occurs', 'thold')),
+		'thold_log_unknown_to_zero' => thold_settings_checkbox(__('Log When Unknown Data Is Treated as Zero', 'thold'), __('When \'Consider Unknown Data as Zero\' is enabled, log when it occurs', 'thold')),
 		'syslog_header'             => thold_settings_spacer(__('Syslog Settings', 'thold')),
 		'alert_syslog'              => [
 			'friendly_name' => __('Syslog Enabled', 'thold'),
@@ -426,7 +426,7 @@ function thold_config_settings(): void {
 		],
 		'thold_alerting_header' => thold_settings_spacer(__('Alert Presets', 'thold')),
 		'alert_exempt'          => [
-			'friendly_name' => __('Weekend exemptions', 'thold'),
+			'friendly_name' => __('Weekend Exemptions', 'thold'),
 			'description'   => __('If this is checked, Thold will not run on weekends.', 'thold'),
 			'method'        => 'checkbox',
 		],
@@ -476,7 +476,7 @@ function thold_config_settings(): void {
 		],
 		'thold_device_header'       => thold_settings_spacer(__('Device Notification Options', 'thold')),
 		'alert_deadnotify'          => thold_settings_checkbox(__('Enable Notifications', 'thold'), __('Enable Dead/Recovering host notification', 'thold'), 'on'),
-		'alert_deadnotify_one_mail' => thold_settings_checkbox(__('Single Email Notification', 'thold'), __('Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices.', 'thold'), 'on'),
+		'alert_deadnotify_one_mail' => thold_settings_checkbox(__('Single Email Notification', 'thold'), __('Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices.', 'thold'), 'on'),
 		'alert_deadnotify_subject'  => [
 			'friendly_name' => __('Single Email Notification Subject', 'thold'),
 			'description'   => __('This is the Email Subject to be used for all Single Email Notification Emails for both Up and Down Devices.', 'thold'),

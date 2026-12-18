@@ -180,7 +180,7 @@ function thold_tabs(): void {
 	get_filter_request_var('tab', FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => '/^([a-zA-Z]+)$/']]);
 
 	load_current_session_value('tab', 'sess_thold_graph_tab', 'general');
-	$current_tab = get_request_var('action');
+	$current_tab = get_request_var('action') == 'ack' ? 'thold' : get_request_var('action');
 
 	// draw the tabs
 	print "<div class='tabs'><nav><ul>\n";
@@ -1017,7 +1017,7 @@ function thold_graph_timespan_form_field(array $graph_timespans, int|string|null
 function thold_acknowledgment_form_field(string $acknowledgment): array {
 	return [
 		'friendly_name' => __('Acknowledgment Options', 'thold'),
-		'description'   => __('There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>', 'thold'),
+		'description'   => __('There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>', 'thold'),
 		'method'        => 'radio',
 		'value'         => $acknowledgment,
 		'default'       => 'none',
@@ -1028,7 +1028,7 @@ function thold_acknowledgment_form_field(string $acknowledgment): array {
 			],
 			1 => [
 				'radio_value'   => 'reset_ack',
-				'radio_caption' => __('Suspendible Notification', 'thold'),
+				'radio_caption' => __('Suspendable Notification', 'thold'),
 			],
 			2 => [
 				'radio_value'   => 'persist_ack',
@@ -1046,5 +1046,58 @@ function thold_cdef_form_field(array $thold_data): array {
 		'description'   => __('Apply this CDEF before returning the data.', 'thold'),
 		'value'         => isset($thold_data['cdef']) ? $thold_data['cdef'] : 0,
 		'array'         => thold_cdef_select_usable_names(),
+	];
+}
+
+/**
+ * Render the baseline limits, trigger count and reference window in threshold lists.
+ *
+ * @param array $thold_data Threshold row.
+ * @param int|string|null $decimals Decimal places.
+ * @param int|float|string|false|null $baseu Number formatting base.
+ * @param bool|string $suffix Whether to show the magnitude suffix.
+ * @param bool $show_units Whether to display the configured units.
+ * @param string|false|null $units_suffix Configured units.
+ * @param array $timearray Baseline reference windows.
+ *
+ * @return void
+ */
+function thold_baseline_list_cells(array $thold_data, int|string|null $decimals, int|float|string|false|null $baseu, bool|string $suffix, bool $show_units, string|false|null $units_suffix, array $timearray): void {
+	$hi      = thold_format_number($thold_data['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+	$hi_var  = thold_format_number($thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+	$low     = thold_format_number($thold_data['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+	$low_var = thold_format_number($thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+
+	$deviation_suffix = thold_baseline_uses_percent($thold_data['bl_type']) ? ' %' : '';
+
+	form_selectable_cell($hi != '' ? $hi . ' [ ' . $hi_var . " $deviation_suffix ]" : '-', $thold_data['id'], '', 'right');
+	form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $deviation_suffix ]" : '-', $thold_data['id'], '', 'right');
+
+	form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
+	form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
+}
+
+/**
+ * Build the baseline deviation fields shared by thresholds and templates.
+ *
+ * @param array $thold_data Threshold or template values.
+ * @param mixed $default Default deviation for a new field.
+ *
+ * @return array
+ */
+function thold_baseline_deviation_fields(array $thold_data, mixed $default): array {
+	$field = ['method' => 'textbox', 'max_length' => 12, 'size' => 15];
+
+	return [
+		'bl_pct_up' => $field + [
+			'friendly_name' => __('Deviation UP', 'thold'),
+			'description'   => __('Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type.', 'thold'),
+			'value'         => $thold_data['bl_pct_up'] ?? $default
+		],
+		'bl_pct_down' => $field + [
+			'friendly_name' => __('Deviation DOWN', 'thold'),
+			'description'   => __('Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type.', 'thold'),
+			'value'         => $thold_data['bl_pct_down'] ?? $default
+		]
 	];
 }

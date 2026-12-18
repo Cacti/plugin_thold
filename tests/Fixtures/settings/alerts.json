@@ -190,7 +190,7 @@
         }
     },
     "thold_log_unknown_to_zero": {
-        "friendly_name": "Log action Consider Unknown Data as Zero",
+        "friendly_name": "Log When Unknown Data Is Treated as Zero",
         "description": "When 'Consider Unknown Data as Zero' is enabled, log when it occurs",
         "method": "checkbox",
         "default": ""
@@ -248,7 +248,7 @@
         "method": "spacer"
     },
     "alert_exempt": {
-        "friendly_name": "Weekend exemptions",
+        "friendly_name": "Weekend Exemptions",
         "description": "If this is checked, Thold will not run on weekends.",
         "method": "checkbox"
     },
@@ -365,7 +365,7 @@
     },
     "alert_deadnotify_one_mail": {
         "friendly_name": "Single Email Notification",
-        "description": "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices.",
+        "description": "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices.",
         "method": "checkbox",
         "default": "on"
     },

@@ -13,6 +13,7 @@
 * issue#1022: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
 * issue#1023: Limit the host token cache to 1,024 devices in long-running threshold workers
 * issue#1024: Create graphs for every selected graph type and index in the threshold wizard
+* Refresh Device Status counts, use consistent baseline deviation units, and improve threshold status and acknowledgment text
 * issue#1025: Read queued daemon samples in pages of 1,000 rows and carry counter values across pages
 * issue#1027: Bound notification queue claims so one worker cannot take an entire ready backlog
 * issue#1028: Skip restoral preparation for Hi/Low thresholds that remain normal

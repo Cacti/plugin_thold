@@ -319,9 +319,27 @@ if (!function_exists('top_header')) {
 	}
 }
 
+if (!function_exists('general_header')) {
+	function general_header(...$args) {
+		CactiStubs::record('general_header');
+	}
+}
+
+if (!function_exists('load_current_session_value')) {
+	function load_current_session_value($request_var_name, $session_var_name, $default_value) {
+		CactiStubs::record('load_current_session_value', $request_var_name);
+	}
+}
+
 if (!function_exists('bottom_footer')) {
 	function bottom_footer(...$args) {
 		CactiStubs::record('bottom_footer');
+	}
+}
+
+if (!function_exists('form_selectable_cell')) {
+	function form_selectable_cell($value, ...$args) {
+		CactiStubs::record('form_selectable_cell', '', [$value, ...$args]);
 	}
 }
 
@@ -853,6 +871,12 @@ if (!function_exists('get_current_page')) {
 if (!function_exists('api_user_realm_auth')) {
 	function api_user_realm_auth($filename = '') {
 		return CactiStubs::nextReturn('api_user_realm_auth', true, (string) $filename);
+	}
+}
+
+if (!function_exists('get_simple_device_perms')) {
+	function get_simple_device_perms($user_id) {
+		return CactiStubs::nextReturn('get_simple_device_perms', true);
 	}
 }
 

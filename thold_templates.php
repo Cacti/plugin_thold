@@ -1504,22 +1504,7 @@ function template_edit(): void {
 			'description'   => __('Specifies the point in the past (based on rrd resolution) that will be used as a reference or the duration to use for the Floating Average when using the Floating Average type Threshold', 'thold'),
 			'value'         => isset($thold_data['bl_ref_time_range']) ? $thold_data['bl_ref_time_range'] : read_config_option('alert_bl_timerange_def')
 		],
-		'bl_pct_up' => [
-			'friendly_name' => __('Deviation UP', 'thold'),
-			'method'        => 'textbox',
-			'max_length'    => 12,
-			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
-			'value'         => isset($thold_data['bl_pct_up']) ? $thold_data['bl_pct_up'] : read_config_option('alert_bl_percent_def')
-		],
-		'bl_pct_down' => [
-			'friendly_name' => __('Deviation DOWN', 'thold'),
-			'method'        => 'textbox',
-			'max_length'    => 12,
-			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
-			'value'         => isset($thold_data['bl_pct_down']) ? $thold_data['bl_pct_down'] : read_config_option('alert_bl_percent_def')
-		],
+		...thold_baseline_deviation_fields($thold_data, read_config_option('alert_bl_percent_def')),
 		'bl_fail_trigger' => [
 			'friendly_name' => __('Trigger Count', 'thold'),
 			'method'        => 'textbox',

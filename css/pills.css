@@ -21,6 +21,20 @@
  +-------------------------------------------------------------------------+
 */
 
+.tholdTabValue {
+	display: inline-block;
+	width: auto;
+	padding: 1px 4px;
+	border-radius: 4px;
+}
+
+.tholdOperatorMessage {
+	box-sizing: border-box;
+	width: 70%;
+	min-height: 50px;
+	border: 1px solid currentColor;
+}
+
 /* Threshold status pills - shape only; per-theme .thold<State> rules supply the colours */
 /* Element-qualified to outrank single-class theme rules (e.g. .deviceUpFull width:14%) so the pill hugs its label. */
 span.thold-pill {

@@ -456,53 +456,17 @@ function do_actions(): never {
 	$message = '';
 
 	if (cacti_sizeof($tholds)) {
-		switch ($drp_action) {
-			case 1: // Delete thresholds
-				$message = __('Click \'Delete\' to delete the following Threshold(s).', 'thold');
-				$button  = __esc('Delete Threshold(s)', 'thold');
-
-				break;
-			case 2:
-				$message = __('Click \'Continue\' to enable the following Threshold(s).', 'thold');
-				$button  = __esc('Enable Threshold(s)', 'thold');
-
-				break;
-			case 3:
-				$message = __('Click \'Continue\' to disable the following Threshold(s).', 'thold');
-				$button  = __esc('Disable Threshold(s)', 'thold');
-
-				break;
-			case 4:
-				$message = __('Click \'Continue\' to reapply Suggested Name(s) to the following Threshold(s).', 'thold');
-				$button  = __esc('Apply Suggestion', 'thold');
-
-				break;
-			case 5:
-				$message = __('Click \'Continue\' to update the following Threshold(s) with their associate Template\'s details.', 'thold');
-				$button  = __esc('Reapply Template', 'thold');
-
-				break;
-			case 6:
-				$message = __('Click \'Continue\' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored.', 'thold');
-				$button  = __esc('Acknowledge Threshold(s)', 'thold');
-
-				break;
-			case 7:
-				$message = __('Click \'Continue\' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored.', 'thold');
-				$button  = __esc('Resume Notifications for Threshold(s)', 'thold');
-
-				break;
-			case 8:
-				$message = __('Click \'Continue\' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored.', 'thold');
-				$button  = __esc('Suspend Notification for Threshold(s)', 'thold');
-
-				break;
-			default:
-				$message = __('Invalid action detected, can not proceed', 'thold');
-				$button  = '';
-
-				break;
-		}
+		[$message, $button] = match ((int) $drp_action) {
+			1 => [__('Click \'Continue\' to delete the following Threshold(s).', 'thold'), __esc('Delete Threshold(s)', 'thold')],
+			2 => [__('Click \'Continue\' to enable the following Threshold(s).', 'thold'), __esc('Enable Threshold(s)', 'thold')],
+			3 => [__('Click \'Continue\' to disable the following Threshold(s).', 'thold'), __esc('Disable Threshold(s)', 'thold')],
+			4 => [__('Click \'Continue\' to reapply Suggested Name(s) to the following Threshold(s).', 'thold'), __esc('Apply Suggestion', 'thold')],
+			5 => [__('Click \'Continue\' to update the following Threshold(s) with the settings from their associated templates.', 'thold'), __esc('Reapply Template', 'thold')],
+			6 => [__('Click \'Continue\' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored.', 'thold'), __esc('Acknowledge Threshold(s)', 'thold')],
+			7 => [__('Click \'Continue\' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored.', 'thold'), __esc('Resume Notifications for Threshold(s)', 'thold')],
+			8 => [__('Click \'Continue\' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored.', 'thold'), __esc('Suspend Notification for Threshold(s)', 'thold')],
+			default => [__('Invalid action detected, can not proceed', 'thold'), '']
+		};
 
 		print "<tr>
 			<td colspan='2'>
@@ -512,7 +476,7 @@ function do_actions(): never {
 		</tr>";
 
 		if ($drp_action == 6) {
-			print "<tr><td colspan='2'><p><i>Operator Message:</i><br><textarea class='ui-state-default ui-corner-all' style='width:70%;height:50px;' area-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
+			print "<tr><td colspan='2'><p><label for='message'>" . __esc('Operator Message:', 'thold') . "</label><br><textarea class='tholdOperatorMessage ui-state-default ui-corner-all' aria-multiline='true' rows='2' id='message' name='message'></textarea></p></td></tr>";
 		}
 
 		$returnTo = html_escape(thold_safe_redirect_target($_SESSION['data_return'] ?? '', $config['url_path'] . 'plugins/thold/thold.php'));
@@ -1083,22 +1047,7 @@ function list_tholds(): void {
 
 					break;
 				case 1:
-					$hi      = thold_format_number($thold_data['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$hi_var  = thold_format_number($thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$low     = thold_format_number($thold_data['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-					$low_var = thold_format_number($thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-
-					if ($thold_data['bl_type'] == 0) {
-						$suffix = ' %';
-					} else {
-						$suffix = '';
-					}
-
-					form_selectable_cell($hi != '' ? $hi . ' [ ' . $hi_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
-					form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $suffix ]" : '-', $thold_data['id'], '', 'right');
-
-					form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
-					form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
+					thold_baseline_list_cells($thold_data, $decimals, $baseu, $suffix, $show_units, $units_suffix, $timearray);
 
 					break;
 				case 2:
@@ -1439,69 +1388,33 @@ function thold_edit(): void {
 
 					$severity = get_thold_severity($td);
 
-					$color = '';
-
-					switch($severity) {
-						case THOLD_SEVERITY_DISABLED:
-							$color = 'grey';
-
-							break;
-						case THOLD_SEVERITY_NORMAL:
-							$color = 'green';
-
-							break;
-						case THOLD_SEVERITY_ALERT:
-							$color = 'red';
-
-							break;
-						case THOLD_SEVERITY_WARNING:
-							$color = 'warning';
-
-							break;
-						case THOLD_SEVERITY_BASELINE:
-							$color = 'darkorange';
-
-							break;
-						case THOLD_SEVERITY_NOTICE:
-							$color = 'yellow';
-
-							break;
-						case THOLD_SEVERITY_ACKREQ:
-							$color = 'purple';
-
-							break;
-					}
+					$state_class = match ($severity) {
+						THOLD_SEVERITY_DISABLED => 'tholdDisabled',
+						THOLD_SEVERITY_ALERT    => 'tholdAlert',
+						THOLD_SEVERITY_WARNING  => 'tholdWarning',
+						THOLD_SEVERITY_BASELINE => 'tholdBaseAlert',
+						THOLD_SEVERITY_NOTICE   => 'tholdNotice',
+						THOLD_SEVERITY_ACKREQ   => 'tholdAcknowledgment',
+						default                 => 'tholdOk'
+					};
 
 					$cur_setting = '<span style="padding-right:4px;">' . __('Last:', 'thold') . '</span>' .
-						($td['lastread'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:$color'>" .
+						($td['lastread'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span class='tholdTabValue $state_class'>" .
 						thold_format_number($td['lastread'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
 
 					if ($td['thold_type'] != 1) {
-						if ($td['thold_warning_fail_trigger'] != 0) {
-							if ($td['thold_warning_hi'] != '') {
-								$cur_setting .= '<span style="padding:4px">' . __('WHi:', 'thold') . '</span>' .
-									($td['thold_warning_hi'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:darkorange'>" .
-									thold_format_number($td['thold_warning_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
-							}
+						$limits = [
+							['thold_warning_fail_trigger', 'thold_warning_hi', __('WHi:', 'thold'), 'tholdWarning'],
+							['thold_warning_fail_trigger', 'thold_warning_low', __('WLo:', 'thold'), 'tholdWarning'],
+							['thold_fail_trigger', 'thold_hi', __('AHi:', 'thold'), 'tholdAlert'],
+							['thold_fail_trigger', 'thold_low', __('ALo:', 'thold'), 'tholdAlert']
+						];
 
-							if ($td['thold_warning_low'] != '') {
-								$cur_setting .= '<span style="padding:4px">' . __('WLo:', 'thold') . '</span>' .
-									($td['thold_warning_low'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:darkorange'>" .
-									thold_format_number($td['thold_warning_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
-							}
-						}
-
-						if ($td['thold_fail_trigger'] != 0) {
-							if ($td['thold_hi'] != '') {
-								$cur_setting .= '<span style="padding:4px">' . __('AHi:', 'thold') . '</span>' .
-									($td['thold_hi'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:red'>" .
-									thold_format_number($td['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
-							}
-
-							if ($td['thold_low'] != '') {
-								$cur_setting .= '<span style="padding:4px">' . __('ALo:', 'thold') . '</span>' .
-									($td['thold_low'] == '' ? '<span>' . __('N/A', 'thold') . '</span>' : "<span style='color:red'>" .
-									thold_format_number($td['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>');
+						foreach ($limits as [$trigger, $field, $label, $class]) {
+							if ($td[$trigger] != 0 && $td[$field] != '') {
+								$cur_setting .= '<span style="padding:4px">' . $label . '</span>'
+									. '<span class="tholdTabValue ' . $class . '">'
+									. thold_format_number($td[$field], $decimals, $baseu, $suffix, $show_units, $units_suffix) . '</span>';
 							}
 						}
 					} else {
@@ -1510,7 +1423,7 @@ function thold_edit(): void {
 						$low     = thold_format_number($td['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 						$low_var = thold_format_number($td['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 
-						if ($td['bl_type'] == 0 || $td['bl_type'] == 2) {
+						if (thold_baseline_uses_percent($td['bl_type'])) {
 							$suffix = ' %';
 						} else {
 							$suffix = '';
@@ -1538,7 +1451,7 @@ function thold_edit(): void {
 				}
 			}
 
-			print "<li class=''><a class='hyperLink' href='" . html_escape('thold.php?action=add' . '&local_graph_id=' . $thold_data['local_graph_id'] . '&my_host_id=' . $thold_data['host_id'] . '&type_id=thold') . "'>new thold<br>n/a</a></li>";
+			print "<li class=''><a class='hyperLink' href='" . html_escape('thold.php?action=add' . '&local_graph_id=' . $thold_data['local_graph_id'] . '&my_host_id=' . $thold_data['host_id'] . '&type_id=thold') . "'>" . __esc('New Threshold', 'thold') . '<br>' . __esc('N/A', 'thold') . '</a></li>';
 
 			print '</ul></nav></div>';
 		}
@@ -1978,22 +1891,7 @@ function thold_edit(): void {
 			'description'   => __('Specifies the point in the past (based on rrd resolution) that will be used as a reference or the duration to use for the Floating Average when using the Floating Average type Threshold', 'thold'),
 			'value'         => isset($thold_data['bl_ref_time_range']) ? $thold_data['bl_ref_time_range'] : read_config_option('alert_bl_timerange_def')
 		],
-		'bl_pct_up' => [
-			'friendly_name' => __('Deviation UP', 'thold'),
-			'method'        => 'textbox',
-			'max_length'    => 12,
-			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
-			'value'         => isset($thold_data['bl_pct_up']) ? $thold_data['bl_pct_up'] : ''
-		],
-		'bl_pct_down' => [
-			'friendly_name' => __('Deviation DOWN', 'thold'),
-			'method'        => 'textbox',
-			'max_length'    => 12,
-			'size'          => 15,
-			'description'   => __('Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for \'Absolute Value\' Type, and a Percentable for both \'%% Deviation\' and \'%% Floating Average\'', 'thold'),
-			'value'         => isset($thold_data['bl_pct_down']) ? $thold_data['bl_pct_down'] : ''
-		],
+		...thold_baseline_deviation_fields($thold_data, ''),
 		'bl_fail_trigger' => [
 			'friendly_name' => __('Trigger Count', 'thold'),
 			'method'        => 'textbox',
