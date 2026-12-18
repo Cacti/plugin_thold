@@ -25,3 +25,9 @@ beforeEach(function (): void {
 afterEach(function (): void {
 	$GLOBALS['config']['base_path'] = $GLOBALS['__test_original_base_path'];
 });
+
+expect()->extend('toBeEscapedHtml', function (): void {
+	expect($this->value)
+		->not->toContain('<script')
+		->not->toContain('onerror=');
+});
