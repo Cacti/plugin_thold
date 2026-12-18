@@ -15,8 +15,8 @@
 */
 
 /**
- * Verifies theme stylesheet coverage, legend colour uniqueness, contrast
- * rules, and dashboard trend chart rendering.
+ * Verifies CSS custom-property theme tokens, shared pills/legend colours,
+ * theme-specific overrides, and dashboard trend chart rendering.
  */
 
 uses(TestCase::class);
@@ -40,21 +40,21 @@ dataset('cacti_themes', [
 	'sunrise',
 ]);
 
-describe('theme stylesheets and contrast', function (): void {
-	test('every cacti theme has a stylesheet', function (string $theme): void {
+describe('theme stylesheets and custom properties', function (): void {
+	test('every cacti theme has a stylesheet defining --thold-* tokens', function (string $theme): void {
 		$path = dirname(__DIR__, 2) . '/css/' . $theme . '.css';
 
 		expect(is_file($path))->toBeTrue();
+		expect((string) file_get_contents($path))
+			->toContain('--thold-row-alpha:')
+			->toContain('--thold-row-text:')
+			->toContain('--thold-pill-text:');
 	})->with('cacti_themes')->group('ui');
 
-	test('midwinter defines high contrast pills and table scroll', function (): void {
+	test('midwinter defines table scroll override', function (): void {
 		$css = (string) file_get_contents(dirname(__DIR__, 2) . '/css/midwinter.css');
 
-		expect($css)
-			->toContain('.thold-pill.tholdAlert')
-			->toContain('.thold-pill.deviceDownFull')
-			->toContain('color: #ffffff;')
-			->toMatch('/div\.cactiTable:has\(\.thold-pill\)\s*\{[^}]*overflow-x:\s*auto;/s');
+		expect($css)->toMatch('/div\.cactiTable:has\(\.thold-pill\)\s*\{[^}]*overflow-x:\s*auto;/s');
 	})->group('ui');
 
 	test('paper plane and sunrise style graph data and rows', function (): void {
@@ -71,11 +71,15 @@ describe('theme stylesheets and contrast', function (): void {
 			->toMatch('/div\.cactiTable:has\(\.thold-pill\)\s*\{[^}]*overflow-x:\s*auto;/s');
 	})->group('ui');
 
-	test('shared pills stylesheet defines ack textarea and distinct legend colors', function (): void {
+	test('shared pills stylesheet defines ack textarea, pills, and distinct legend colors', function (): void {
 		$css    = (string) file_get_contents(dirname(__DIR__, 2) . '/css/pills.css');
 		$colors = [];
 
-		expect($css)->toContain('.tholdAckMessage');
+		expect($css)
+			->toContain('.tholdAckMessage')
+			->toContain('var(--thold-row-alpha)')
+			->toContain('var(--thold-pill-text)')
+			->toContain('.thold-pill.tholdAlert');
 
 		if (preg_match_all('/([^\{\}]+)\{\s*background-color:\s*(#[0-9a-fA-F]{6})\s*;/m', $css, $matches, PREG_SET_ORDER)) {
 			foreach ($matches as $match) {
@@ -97,36 +101,6 @@ describe('theme stylesheets and contrast', function (): void {
 		expect(array_unique(array_values($log_colors)))->toHaveCount(9)
 			->each->toMatch('/^#[0-9a-f]{6}$/');
 	})->group('ui');
-
-	test('legend classes have distinct colors per legend', function (string $theme): void {
-		$css    = (string) file_get_contents(dirname(__DIR__, 2) . '/css/' . $theme . '.css');
-		$colors = [];
-
-		if (preg_match_all('/([^\{\}]+)\{\s*background-color:\s*(#[0-9a-fA-F]{6})\s*;/m', $css, $matches, PREG_SET_ORDER)) {
-			foreach ($matches as $match) {
-				foreach (explode(',', $match[1]) as $selector) {
-					if (preg_match('/\.tholdLegend\s+\.([A-Za-z0-9_-]+)/', trim($selector), $sel)) {
-						$colors[$sel[1]] = strtolower($match[2]);
-					}
-				}
-			}
-		}
-
-		$host_classes = ['deviceDownFull', 'deviceErrorFull', 'deviceRecoveringFull', 'deviceUpFull', 'deviceUnknownFull', 'deviceDisabledFull', 'deviceNotMonFull'];
-
-		foreach ($host_classes as $cls) {
-			expect($colors)->toHaveKey($cls);
-		}
-
-		$host_colors = array_intersect_key($colors, array_flip($host_classes));
-		expect(array_unique(array_values($host_colors)))->toHaveCount(7)
-			->each->toMatch('/^#[0-9a-f]{6}$/');
-
-		$log_classes = ['tholdAlertNotify', 'tholdAlert2Warn', 'tholdWarningNotify', 'tholdReTriggerEvent', 'tholdRestoralNotify', 'tholdTriggerEvent', 'tholdWarnTrigger', 'tholdRestoralEvent', 'tholdAcknowledgment'];
-		$log_colors  = array_intersect_key($colors, array_flip($log_classes));
-		expect(array_unique(array_values($log_colors)))->toHaveCount(9)
-			->each->toMatch('/^#[0-9a-f]{6}$/');
-	})->with('cacti_themes')->group('ui');
 });
 
 describe('dashboard toolbar and trend chart', function (): void {

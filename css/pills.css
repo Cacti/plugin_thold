@@ -1,6 +1,6 @@
 /*
  +-------------------------------------------------------------------------+
- | Copyright (C) 2004-2025 The Cacti Group                                 |
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
  |                                                                         |
  | This program is free software; you can redistribute it and/or           |
  | modify it under the terms of the GNU General Public License             |
@@ -21,8 +21,112 @@
  +-------------------------------------------------------------------------+
 */
 
-/* Threshold status pills - shape only; per-theme .thold<State> rules supply the colours */
-/* Element-qualified to outrank single-class theme rules (e.g. .deviceUpFull width:14%) so the pill hugs its label. */
+/*
+ * Shared Thold state, glyph, pill, and legend rules driven by CSS custom
+ * properties (--thold-*). Per-theme stylesheets may override tokens on :root;
+ * defaults ensure any Cacti theme without a dedicated file renders legibly.
+ */
+
+:root {
+	--thold-row-alpha: 0.25;
+	--thold-row-text: inherit;
+	--thold-pill-text: #ffffff;
+	--thold-glyph-edit: currentColor;
+	--thold-glyph-disable: #c62828;
+	--thold-glyph-enable: #2e7d32;
+	--thold-glyph-chart: #b26a00;
+	--thold-glyph-log: #8c7a00;
+	--thold-glyph-ack: #33691e;
+	--thold-vrules: #1b6ca8;
+}
+
+.deviceUpFull,
+.deviceDownFull,
+.deviceUnknownFull,
+.deviceDisabledFull,
+.deviceRecoveringFull,
+.deviceErrorFull,
+.deviceNotMonFull,
+.tholdRestore,
+.tholdAlertTrigger,
+.tholdReTrigger,
+.tholdWarning,
+.tholdAlert,
+.tholdAcknowledgment,
+.tholdBaseAlert,
+.tholdNotice,
+.tholdOk,
+.tholdDisabled {
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 4px 3px;
+	color: var(--thold-row-text);
+}
+
+.tholdAlertNotify,
+.tholdAlert2Warn,
+.tholdWarningNotify,
+.tholdReTriggerNotify,
+.tholdReTriggerEvent,
+.tholdTriggerEvent,
+.tholdWarnTrigger,
+.tholdRestoralNotify,
+.tholdRestoralEvent {
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 4px 3px;
+	color: var(--thold-row-text);
+}
+
+.deviceUpFull         { background-color: rgba(25, 142, 50, var(--thold-row-alpha)); }
+.deviceDownFull       { background-color: rgba(255, 0, 0, var(--thold-row-alpha)); }
+.deviceUnknownFull    { background-color: rgba(0, 0, 255, var(--thold-row-alpha)); }
+.deviceDisabledFull   { background-color: rgba(161, 161, 161, var(--thold-row-alpha)); }
+.deviceRecoveringFull { background-color: rgba(255, 143, 30, var(--thold-row-alpha)); }
+.deviceErrorFull      { background-color: rgba(117, 15, 125, var(--thold-row-alpha)); }
+.deviceNotMonFull     { background-color: rgba(250, 253, 158, var(--thold-row-alpha)); }
+
+.tholdAlertNotify     { background-color: rgba(242, 25, 36, var(--thold-row-alpha)); }
+.tholdAlert2Warn      { background-color: rgba(200, 25, 36, var(--thold-row-alpha)); }
+.tholdWarningNotify   { background-color: rgba(251, 74, 20, var(--thold-row-alpha)); }
+.tholdReTriggerNotify { background-color: rgba(200, 125, 88, var(--thold-row-alpha)); }
+.tholdReTriggerEvent  { background-color: rgba(255, 122, 48, var(--thold-row-alpha)); }
+.tholdTriggerEvent    { background-color: rgba(250, 253, 158, var(--thold-row-alpha)); }
+.tholdWarnTrigger     { background-color: rgba(210, 223, 128, var(--thold-row-alpha)); }
+.tholdRestoralNotify  { background-color: rgba(204, 255, 204, var(--thold-row-alpha)); }
+.tholdRestoralEvent   { background-color: rgba(205, 207, 196, var(--thold-row-alpha)); }
+.tholdRestore         { background-color: rgba(204, 255, 204, var(--thold-row-alpha)); }
+.tholdAlertTrigger    { background-color: rgba(242, 23, 33, var(--thold-row-alpha)); }
+.tholdReTrigger       { background-color: rgba(250, 116, 32, var(--thold-row-alpha)); }
+.tholdWarning         { background-color: rgba(255, 122, 48, var(--thold-row-alpha)); }
+.tholdAlert           { background-color: rgba(242, 25, 36, var(--thold-row-alpha)); }
+.tholdAckCol          { background-color: rgba(138, 43, 226, var(--thold-row-alpha)); }
+.tholdAcknowledgment  { background-color: rgba(138, 43, 226, var(--thold-row-alpha)); }
+.tholdBaseAlert       { background-color: rgba(251, 74, 20, var(--thold-row-alpha)); }
+.tholdNotice          { background-color: rgba(250, 253, 158, var(--thold-row-alpha)); }
+.tholdOk              { background-color: rgba(204, 255, 204, var(--thold-row-alpha)); }
+.tholdDisabled        { background-color: rgba(205, 207, 196, var(--thold-row-alpha)); }
+
+.tholdGlyphEdit               { color: var(--thold-glyph-edit); }
+.tholdGlyphDisable            { color: var(--thold-glyph-disable); }
+.tholdGlyphEnable             { color: var(--thold-glyph-enable); }
+.tholdGlyphChart              { color: var(--thold-glyph-chart); }
+.tholdGlyphLog                { color: var(--thold-glyph-log); }
+.tholdGlyphAcknowledge        { color: var(--thold-glyph-ack); }
+.tholdGlyphAcknowledgeResume  { color: var(--thold-glyph-ack); }
+.tholdGlyphAcknowledgeSuspend { color: var(--thold-glyph-ack); }
+.tholdVRules                  { color: var(--thold-vrules); }
+.tholdEdit                    { color: var(--thold-glyph-edit); }
+.tholdLog                     { white-space: pre-wrap !important; }
+
+.tholdAckMessage {
+	width: 70%;
+	min-height: 50px;
+}
+
+/* Threshold status pills - shape and solid high-contrast default palette. */
 span.thold-pill {
 	display: inline-block;
 	width: auto;
@@ -34,78 +138,125 @@ span.thold-pill {
 	text-align: center;
 	white-space: nowrap;
 	cursor: pointer;
+	color: var(--thold-pill-text);
 }
 
-/* Recovered within the Recent Time window (#709); theme independent */
-.tholdRecovered,
-.tholdLegend .tholdRecovered {
-	background-color: #176d6d;
+/*
+ * Status legend. Laid out as a wrapping CSS grid whose columns share one
+ * width (seeded from the longest label via --thold-chip-min).
+ */
+.tholdLegend {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--thold-chip-min, 8ch), 1fr));
+	gap: 4px;
+	width: 100%;
+}
+
+.tholdLegendFooter {
+	display: table;
+	width: 100%;
+	margin: 8px auto 0;
+}
+
+.tholdLegend .tholdLegendItem {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	text-align: center;
+	white-space: nowrap;
+	padding: 4px 6px;
+	border-radius: 3px;
 	color: #ffffff;
 }
 
-.tholdAckMessage {
-	width: 70%;
-	min-height: 50px;
-}
-
-/* Shared legend chip palette (loaded after per-theme CSS). */
+/* Shared accessible state palette for both legend chips and status pills. */
 .tholdLegend .tholdAlert,
 .tholdLegend .tholdAlertNotify,
-.tholdLegend .deviceDownFull {
+.tholdLegend .deviceDownFull,
+.thold-pill.tholdAlert,
+.thold-pill.tholdAlertNotify,
+.thold-pill.deviceDownFull {
 	background-color: #a12820;
 }
 
 .tholdLegend .tholdBaseAlert,
-.tholdLegend .tholdAlert2Warn {
+.tholdLegend .tholdAlert2Warn,
+.thold-pill.tholdBaseAlert,
+.thold-pill.tholdAlert2Warn {
 	background-color: #93302a;
 }
 
 .tholdLegend .tholdWarning,
-.tholdLegend .tholdWarningNotify {
+.tholdLegend .tholdWarningNotify,
+.thold-pill.tholdWarning,
+.thold-pill.tholdWarningNotify {
 	background-color: #a85712;
 }
 
-.tholdLegend .tholdReTriggerEvent {
+.tholdLegend .tholdReTriggerEvent,
+.thold-pill.tholdReTriggerEvent {
 	background-color: #9a4416;
 }
 
-.tholdLegend .deviceRecoveringFull {
+.tholdLegend .deviceRecoveringFull,
+.thold-pill.deviceRecoveringFull {
 	background-color: #8c5e14;
 }
 
 .tholdLegend .tholdNotice,
-.tholdLegend .tholdTriggerEvent {
+.tholdLegend .tholdTriggerEvent,
+.thold-pill.tholdNotice,
+.thold-pill.tholdTriggerEvent {
 	background-color: #7d6f18;
 }
 
 .tholdLegend .tholdWarnTrigger,
-.tholdLegend .deviceNotMonFull {
+.tholdLegend .deviceNotMonFull,
+.thold-pill.tholdWarnTrigger,
+.thold-pill.deviceNotMonFull {
 	background-color: #5a6816;
 }
 
 .tholdLegend .tholdOk,
 .tholdLegend .deviceUpFull,
-.tholdLegend .tholdRestoralNotify {
+.tholdLegend .tholdRestoralNotify,
+.thold-pill.tholdOk,
+.thold-pill.deviceUpFull,
+.thold-pill.tholdRestoralNotify {
 	background-color: #2f7d32;
 }
 
-.tholdLegend .tholdRestoralEvent {
+.tholdLegend .tholdRestoralEvent,
+.thold-pill.tholdRestoralEvent {
 	background-color: #266b4e;
 }
 
-.tholdLegend .tholdAcknowledgment {
+.tholdLegend .tholdAcknowledgment,
+.thold-pill.tholdAcknowledgment {
 	background-color: #6a4a9c;
 }
 
-.tholdLegend .deviceErrorFull {
+.tholdLegend .deviceErrorFull,
+.thold-pill.deviceErrorFull {
 	background-color: #86407a;
 }
 
-.tholdLegend .deviceUnknownFull {
+.tholdLegend .deviceUnknownFull,
+.thold-pill.deviceUnknownFull {
 	background-color: #1d5bbf;
 }
 
 .tholdLegend .tholdDisabled,
-.tholdLegend .deviceDisabledFull {
+.tholdLegend .deviceDisabledFull,
+.thold-pill.tholdDisabled,
+.thold-pill.deviceDisabledFull {
 	background-color: #5f5f57;
+}
+
+/* Recovered within the Recent Time window (#709); theme independent */
+.tholdRecovered,
+.tholdLegend .tholdRecovered,
+.thold-pill.tholdRecovered {
+	background-color: #176d6d;
+	color: #ffffff;
 }
