@@ -19,133 +19,123 @@
  * graph-side acknowledge prompt rendering, and removal of invalid inline styles
  * and typos.
  */
-final class UiFormattingAndAckTest extends TestCase {
-	/**
-	 * @return void
-	 */
-	public static function setUpBeforeClass(): void {
-		self::loadPluginSource('includes/functions.php');
-		self::loadPluginSource('includes/baseline.php');
-		self::loadPluginSource('includes/queries.php');
-		self::loadPluginSource('includes/threshold_api.php');
-		self::loadPluginSource('tests/Fixtures/optional-core-functions.php');
 
-		foreach (['get_simple_device_perms', 'get_policies', 'get_policy_where', 'general_header', 'thold_tabs', 'top_header', 'form_start', 'form_end', 'plugin_thold_csp_nonce', 'load_current_session_value'] as $fn) {
-			if (!function_exists($fn)) {
-				eval('function ' . $fn . '(...$args) { CactiStubs::record(' . var_export($fn, true) . ', "", $args); return CactiStubs::nextReturn(' . var_export($fn, true) . ', true); }');
-			}
+uses(TestCase::class);
+
+beforeAll(function (): void {
+	TestCase::loadPluginSource('includes/functions.php');
+	TestCase::loadPluginSource('includes/baseline.php');
+	TestCase::loadPluginSource('includes/queries.php');
+	TestCase::loadPluginSource('includes/threshold_api.php');
+	TestCase::loadPluginSource('tests/Fixtures/optional-core-functions.php');
+
+	foreach (['get_simple_device_perms', 'get_policies', 'get_policy_where', 'general_header', 'thold_tabs', 'top_header', 'form_start', 'form_end', 'plugin_thold_csp_nonce', 'load_current_session_value'] as $fn) {
+		if (!function_exists($fn)) {
+			eval('function ' . $fn . '(...$args) { CactiStubs::record(' . var_export($fn, true) . ', "", $args); return CactiStubs::nextReturn(' . var_export($fn, true) . ', true); }');
 		}
 	}
+});
 
-	/**
-	 * @return void
-	 */
-	public function test_baseline_is_percent_matches_percentage_types_only(): void {
-		foreach ([0, 1, 4, 5] as $pct_type) {
-			$this->assertTrue(thold_baseline_is_percent($pct_type), "bl_type $pct_type should be percent");
-		}
+test('baseline is percent matches percentage types only', function (int $bl_type, bool $expected): void {
+	expect(thold_baseline_is_percent($bl_type))->toBe($expected);
+})->with([
+	'TIP % min/max'  => [0, true],
+	'TIP % CF'       => [1, true],
+	'TIP abs min/max'=> [2, false],
+	'TIP abs CF'     => [3, false],
+	'AOT % avg'      => [4, true],
+	'AOT % avg CF'   => [5, true],
+	'AOT abs avg'    => [6, false],
+	'AOT abs avg CF' => [7, false],
+]);
 
-		foreach ([2, 3, 6, 7] as $abs_type) {
-			$this->assertFalse(thold_baseline_is_percent($abs_type), "bl_type $abs_type should be absolute");
-		}
-	}
+test('format baseline bound adds percent for percentage types only', function (int $bl_type, string $expected): void {
+	$out = thold_format_baseline_bound($bl_type, 100, 20, 2, 1024, true, false, '');
 
-	/**
-	 * @return void
-	 */
-	public function test_format_baseline_bound_adds_percent_for_percentage_types_only(): void {
-		foreach ([0, 1, 4, 5] as $pct_type) {
-			$out = thold_format_baseline_bound($pct_type, 100, 20, 2, 1024, true, false, '');
-			$this->assertSame('100.00 [ 20.00 % ]', $out);
-		}
+	expect($out)->toBe($expected);
+})->with([
+	'TIP % min/max'  => [0, '100.00 [ 20.00 % ]'],
+	'TIP % CF'       => [1, '100.00 [ 20.00 % ]'],
+	'TIP abs min/max'=> [2, '100.00 [ 20.00 ]'],
+	'TIP abs CF'     => [3, '100.00 [ 20.00 ]'],
+	'AOT % avg'      => [4, '100.00 [ 20.00 % ]'],
+	'AOT % avg CF'   => [5, '100.00 [ 20.00 % ]'],
+	'AOT abs avg'    => [6, '100.00 [ 20.00 ]'],
+	'AOT abs avg CF' => [7, '100.00 [ 20.00 ]'],
+]);
 
-		foreach ([2, 3, 6, 7] as $abs_type) {
-			$out = thold_format_baseline_bound($abs_type, 100, 20, 2, 1024, true, false, '');
-			$this->assertSame('100.00 [ 20.00 ]', $out);
-		}
+test('format baseline bound returns empty fallback when bound is missing', function (): void {
+	expect(thold_format_baseline_bound(0, '', 20, 2, 1024, true, false, ''))->toBe('-')
+		->and(thold_format_baseline_bound(0, '', 20, 2, 1024, true, false, '', 'N/A'))->toBe('N/A');
+});
 
-		$this->assertSame('-', thold_format_baseline_bound(0, '', 20, 2, 1024, true, false, ''));
-		$this->assertSame('N/A', thold_format_baseline_bound(0, '', 20, 2, 1024, true, false, '', 'N/A'));
-	}
+test('thold get allowed devices refetches count when cache is stale zero', function (): void {
+	$_SESSION['sess_user_id'] = 1;
 
-	/**
-	 * @return void
-	 */
-	public function test_thold_get_allowed_devices_refetches_count_when_cache_is_stale_zero(): void {
-		CactiStubs::reset();
-		$_SESSION['sess_user_id'] = 1;
+	CactiStubs::willReturn('read_config_option', 0);
+	CactiStubs::willReturn('get_simple_device_perms', true);
+	CactiStubs::willReturn('read_user_setting', '');
+	CactiStubs::willReturn('read_config_option', 1);
+	CactiStubs::willReturn('read_config_option', 300);
+	CactiStubs::willReturn('get_policies', []);
+	CactiStubs::willReturn('db_column_exists', true);
+	CactiStubs::willReturn('db_fetch_assoc', [
+		['id' => 42, 'description' => 'Down Host'],
+	]);
+	CactiStubs::willReturn('get_total_row_data', 0);
+	CactiStubs::willReturn('db_fetch_cell', 1);
 
-		CactiStubs::willReturn('read_config_option', 0);
-		CactiStubs::willReturn('get_simple_device_perms', true);
-		CactiStubs::willReturn('read_user_setting', '');
-		CactiStubs::willReturn('read_config_option', 1);
-		CactiStubs::willReturn('read_config_option', 300);
-		CactiStubs::willReturn('get_policies', []);
-		CactiStubs::willReturn('db_column_exists', true);
-		CactiStubs::willReturn('db_fetch_assoc', [
-			['id' => 42, 'description' => 'Down Host'],
-		]);
-		CactiStubs::willReturn('get_total_row_data', 0);
-		CactiStubs::willReturn('db_fetch_cell', 1);
+	$total_rows = 0;
+	$hosts      = thold_get_allowed_devices('', 'description', '0,30', $total_rows, 1, 0);
 
-		$total_rows = 0;
-		$hosts      = thold_get_allowed_devices('', 'description', '0,30', $total_rows, 1, 0);
+	expect($hosts)->toHaveCount(1)
+		->and($total_rows)->toBe(1);
+});
 
-		$this->assertCount(1, $hosts);
-		$this->assertSame(1, $total_rows);
-	}
+test('ack prompt uses graph header and lists escaped threshold', function (): void {
+	CactiStubs::willReturn('api_user_realm_auth', true);
+	CactiStubs::willReturn('db_fetch_row_prepared', [
+		'id'             => 7,
+		'host_id'        => 3,
+		'local_graph_id' => 9,
+		'local_data_id'  => 5,
+	]);
+	CactiStubs::willReturn('is_graph_allowed', true);
+	CactiStubs::willReturn('db_fetch_row_prepared', [
+		'id'          => 7,
+		'name_cache'  => 'CPU <script>alert(1)</script>',
+		'name'        => 'CPU',
+		'description' => 'core-router',
+	]);
 
-	/**
-	 * @return void
-	 */
-	public function test_ack_prompt_uses_graph_header_and_lists_escaped_threshold(): void {
-		CactiStubs::reset();
-		CactiStubs::willReturn('api_user_realm_auth', true);
-		CactiStubs::willReturn('db_fetch_row_prepared', [
-			'id'             => 7,
-			'host_id'        => 3,
-			'local_graph_id' => 9,
-			'local_data_id'  => 5,
-		]);
-		CactiStubs::willReturn('is_graph_allowed', true);
-		CactiStubs::willReturn('db_fetch_row_prepared', [
-			'id'          => 7,
-			'name_cache'  => 'CPU <script>alert(1)</script>',
-			'name'        => 'CPU',
-			'description' => 'core-router',
-		]);
+	ob_start();
+	thold_threshold_ack_prompt(7);
+	$html = (string) ob_get_clean();
 
-		ob_start();
-		thold_threshold_ack_prompt(7);
-		$html = (string) ob_get_clean();
+	expect(CactiStubs::callsTo('general_header'))->not->toBeEmpty()
+		->and(CactiStubs::callsTo('top_header'))->toBeEmpty()
+		->and($html)
+		->toContain("<div class='tabs'>")
+		->toContain('<ul><li>core-router - CPU &lt;script&gt;alert(1)&lt;/script&gt;</li></ul>')
+		->not->toContain('<script>alert(1)</script>');
+});
 
-		$this->assertNotEmpty(CactiStubs::callsTo('general_header'));
-		$this->assertStringContainsString("<div class='tabs'>", $html);
-		$this->assertSame([], CactiStubs::callsTo('top_header'));
-		$this->assertStringContainsString('<ul><li>core-router - CPU &lt;script&gt;alert(1)&lt;/script&gt;</li></ul>', $html);
-		$this->assertStringNotContainsString('<script>alert(1)</script>', $html);
-	}
+test('no invalid warning color font tags or known typos remain', function (): void {
+	$root = dirname(__DIR__, 2);
 
-	/**
-	 * @return void
-	 */
-	public function test_no_invalid_warning_color_font_tags_or_known_typos_remain(): void {
-		$root = dirname(__DIR__, 2);
+	expect((string) file_get_contents($root . '/thold.php'))
+		->not->toContain("case THOLD_SEVERITY_WARNING:\n\t\t\t\t\t\t\t\$color = 'warning';")
+		->not->toContain('Percentable');
 
-		$thold_php = (string) file_get_contents($root . '/thold.php');
-		$this->assertStringNotContainsString("case THOLD_SEVERITY_WARNING:\n\t\t\t\t\t\t\t\$color = 'warning';", $thold_php);
-		$this->assertStringNotContainsString('Percentable', $thold_php);
+	expect((string) file_get_contents($root . '/thold_graph.php'))
+		->not->toContain('Ascknowledged');
 
-		$thold_graph = (string) file_get_contents($root . '/thold_graph.php');
-		$this->assertStringNotContainsString('Ascknowledged', $thold_graph);
+	expect((string) file_get_contents($root . '/thold_templates.php'))
+		->not->toContain('Percentable');
 
-		$thold_templates = (string) file_get_contents($root . '/thold_templates.php');
-		$this->assertStringNotContainsString('Percentable', $thold_templates);
+	expect((string) file_get_contents($root . '/includes/settings.php'))
+		->not->toContain('repipients');
 
-		$settings = (string) file_get_contents($root . '/includes/settings.php');
-		$this->assertStringNotContainsString('repipients', $settings);
-
-		$webapi = (string) file_get_contents($root . '/includes/webapi.php');
-		$this->assertStringNotContainsString('<font color=', $webapi);
-	}
-}
+	expect((string) file_get_contents($root . '/includes/webapi.php'))
+		->not->toContain('<font color=');
+});
