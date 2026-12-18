@@ -16,7 +16,6 @@
 		<testsuite name="Unit">
 			<directory suffix="_test.php">./tests/security</directory>
 			<directory suffix="_test.php">./tests/unit</directory>
-			<directory>./tests/Unit</directory>
 			<directory suffix="_test.php">./tests/integration</directory>
 		</testsuite>
 		<!-- Behaviour scenarios: one file per feature, run by the release gate's bdd tier. -->

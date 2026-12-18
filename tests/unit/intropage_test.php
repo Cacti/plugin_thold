@@ -44,7 +44,10 @@ if (!function_exists('cacti_escapeshellcmd')) {
  */
 
 if (!defined('INTROPAGE_WITHOUT_API')) {
-	define('INTROPAGE_WITHOUT_API', ['testSyncIsANoOpWithoutIntropage', 'testSyncLoadsIntropageAndRegistersEveryCard']);
+	define('INTROPAGE_WITHOUT_API', [
+		'__pest_evaluable_sync_is_a_no_op_without_intropage',
+		'__pest_evaluable_sync_loads_intropage_and_registers_every_card',
+	]);
 }
 
 function intropage_root() : string {
@@ -87,8 +90,9 @@ afterAll(function (): void {
 	@rmdir($root);
 });
 
+describe('intropage', function (): void {
 beforeEach(function (): void {
-TestCase::loadPluginSource('includes/functions.php');
+	TestCase::loadPluginSource('includes/functions.php');
 
 	if (!defined('ST_RESTORAL')) {
 		TestCase::loadPluginConstants();
@@ -97,7 +101,7 @@ TestCase::loadPluginSource('includes/functions.php');
 	TestCase::loadPluginSource('includes/intropage.php');
 	TestCase::loadPluginSource('includes/polling.php');
 
-	if (!in_array($this->name(), INTROPAGE_WITHOUT_API, true)) {
+	if (!str_contains($this->name(), 'sync_is_a_no_op_without_intropage') && !str_contains($this->name(), 'sync_loads_intropage_and_registers_every_card')) {
 		require_once intropage_root() . '/plugins/intropage/includes/registration.php';
 	}
 
@@ -107,7 +111,7 @@ TestCase::loadPluginSource('includes/functions.php');
 	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_config', '2.0');
 });
 
-test('sync is ano op without intropage', function (): void {
+test('sync is a no-op without intropage', function (): void {
 	if (function_exists('intropage_register_panel')) {
 		$this->markTestSkipped('Intropage\'s registration API was loaded by an earlier test in this process.');
 	}
@@ -328,4 +332,5 @@ test('update scopes each panel user by their own graph permissions', function ()
 
 	expect($_SESSION)->toBe($before);
 	$this->assertSame(0, thold_dash_user());
+});
 });
