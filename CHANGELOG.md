@@ -6,6 +6,7 @@
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
+* Keep the dashboard toolbar visible beside theme tabs, separate the alert and restoral trends, and disable Add card when every card is shown
 * issue#1020: Count values with Cacti's cacti_sizeof() and cacti_count() wrappers so a value that is not countable no longer raises a TypeError on PHP 8
 * issue#1021: Take the dashboard snapshot lock as a task in Cacti's process registry on a host-aware Cacti, falling back to GET_LOCK() only where the registry cannot admit one holder across a cluster, and keep the fallback name within MySQL's 64-character limit
 * issue#1022: Preserve the enabled or disabled state of standalone and customized thresholds during upgrades
