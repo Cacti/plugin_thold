@@ -1314,7 +1314,9 @@ msgid "Acknowledgment Options"
 msgstr "确认选项"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "有三个确认级别可控制您必须如何响应阈值违规条件。他们是： <br><br><ul><li> <i>无必需</i> - 选择此选项时，阈值违规不需要确认。 </li><li> <i>重置确认</i> - 使用此选项，一旦您确认阈值，您将不再收到违反通知的通知。 </li><li> <i>持久确认</i> - 使用此选项，即使阈值恢复正常，您也必须确认阈值并提供可选的操作员消息。 </li></ul>"
 
 #: includes/display.php
@@ -1322,7 +1324,9 @@ msgid "None Required"
 msgstr "无需确认"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "可暂停的通知"
 
 #: includes/display.php
@@ -1792,7 +1796,9 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "保持这个天数的阈值日志。"
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
 msgstr "将未知数据视为零"
 
 #: includes/settings.php
@@ -1832,7 +1838,9 @@ msgid "Alert Presets"
 msgstr "警报预设"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
 msgstr "周末免除"
 
 #: includes/settings.php
@@ -1968,7 +1976,9 @@ msgid "Single Email Notification"
 msgstr "单封电子邮件通知"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "仅支持通知列表和通知队列。如果在单个处理周期中存在设备故障通知。仅向所有设备的通知列表代表发送一封电子邮件。"
 
 #: includes/settings.php
@@ -2275,12 +2285,24 @@ msgid "Acknowledge Threshold"
 msgstr "确认阈值"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "阈值"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "点击“继续”以确认以下阈值。"
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "确认阈值"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "操作员备注"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2445,8 +2467,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "此阈值<b>不会</b>被模板化，仅适用于现有图形。如果您希望同时创建图表和阈值，请从下拉列表中选择阈值模板并继续，直到出现“创建”按钮。"
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "此阈值<b>不会</b>被模板化。您可以选择按图表，然后在创建阈值之前选择现有的设备，图表和数据源，或者您可以选择阈值模板，这将允许您同时创建非模板化阈值和相应的图形"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3130,8 +3152,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "您无权修改所选的一个或多个阈值"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "点击 \"删除\" 以删除以下阈值。"
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "点击 \"继续\" 启用以下阈值。"
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3162,7 +3186,9 @@ msgid "Apply Suggestion"
 msgstr "重新应用建议的名称"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "点击 \"继续\" 使用其关联模板的详细信息更新以下阈值。"
 
 #: thold.php
@@ -3170,11 +3196,15 @@ msgid "Reapply Template"
 msgstr "重新应用模板"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "单击“继续”以确认以下阈值。不允许或未触发的阈值将被忽略。"
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "单击“继续”以恢复以下阈值的通知。不允许这样做或未触发的阈值将被忽略。"
 
 #: thold.php
@@ -3182,7 +3212,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "恢复阈值通知"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "单击“继续”以挂起以下阈值的通知。不允许这样做或未触发的阈值将被忽略。"
 
 #: thold.php
@@ -3343,6 +3375,12 @@ msgstr "BL Up:"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL Down:"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "查看阈值"
 
 #: thold.php
 #, php-format
@@ -3584,19 +3622,17 @@ msgstr "指定将用作参考的过去点（基于rrd分辨率）"
 msgid "Deviation UP"
 msgstr "偏差UP"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "指定上限阈值的允许偏差。如果未设置，则完全不检查上限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "偏差下降"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "指定下限阈值的允许偏差。如果未设置，则完全不检查下限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3873,7 +3909,9 @@ msgid "All Users Selected"
 msgstr "所有用户选择"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "该阈值已被确认。"
 
 #: thold_graph.php
@@ -4181,16 +4219,6 @@ msgstr "基线监测"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "指定上限阈值的允许偏差。如果未设置，则完全不检查上限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "指定下限阈值的允许偏差。如果未设置，则完全不检查下限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "数据源必须处于违反条件才能产生警报的连续次数。<br>保留为空以使用默认值（默认值： %s 循环"
 
@@ -4395,6 +4423,34 @@ msgstr "注意:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ERROR:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "将未知数据视为零"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "周末免除"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "点击 \"删除\" 以删除以下阈值。"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "指定上限阈值的允许偏差。如果未设置，则完全不检查上限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "指定下限阈值的允许偏差。如果未设置，则完全不检查下限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "指定上限阈值的允许偏差。如果未设置，则完全不检查上限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "指定下限阈值的允许偏差。如果未设置，则完全不检查下限阈值。对于“绝对值”类型，度量单位为绝对值；对于“%% 偏差”和“%% 滑动平均值”类型，度量单位为百分比"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "此阈值<b>不会</b>被模板化。您可以选择按图表，然后在创建阈值之前选择现有的设备，图表和数据源，或者您可以选择阈值模板，这将允许您同时创建非模板化阈值和相应的图形"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "阈值 - 正常"
