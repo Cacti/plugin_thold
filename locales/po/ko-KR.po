@@ -1314,7 +1314,9 @@ msgid "Acknowledgment Options"
 msgstr "수신 확인 옵션"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "임계 값 위반 조건에 응답해야하는 방법을 제어하는 세 가지 승인 수준이 있습니다. 그들은: <br><br><ul><li> <i>없음 필수</i> -이 옵션을 선택하면 임계 값 위반에 대해 확인 응답이 필요하지 않습니다. </li><li> <i>Reset Acknowledgement (수신 확인 재설정)</i> -이 옵션을 사용하면 임계 값을 확인하면 더 이상 알림이 수신되지 않습니다. </li><li> <i>Persistent Acknowledgement</i> -이 옵션을 사용하면 Threshold가 정상으로 돌아온 후에도 Threshold를 확인하고 선택적 Operator Message를 제공해야합니다. </li></ul>"
 
 #: includes/display.php
@@ -1322,7 +1324,9 @@ msgid "None Required"
 msgstr "필요 없음"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "일시 중지 가능한 알림"
 
 #: includes/display.php
@@ -1792,7 +1796,9 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "이 기간 동안 임계 값 로그를 유지하십시오."
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
 msgstr "알 수없는 데이터를 0으로 간주"
 
 #: includes/settings.php
@@ -1832,7 +1838,9 @@ msgid "Alert Presets"
 msgstr "경고 사전 설정"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
 msgstr "주말 면제"
 
 #: includes/settings.php
@@ -1968,7 +1976,9 @@ msgid "Single Email Notification"
 msgstr "단일 이메일 알림"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "알림 목록 및 알림 대기열에서만 지원됩니다. 단일 처리 주기에 다운된 장치 알림이 있는 경우, 모든 장치에 대해 알림 목록 수신자에게 이메일을 한 번만 발송합니다."
 
 #: includes/settings.php
@@ -2275,12 +2285,24 @@ msgid "Acknowledge Threshold"
 msgstr "임계값 수신 확인"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "임계값"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "다음 임계 값을 확인하려면 '계속'을 클릭하십시오."
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "임계값(들) 수신 확인"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "운영자 노트"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2445,8 +2467,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "이 임계 값은 템플리트 <b>되지</b> 않으며 기존 그래프에서만 작동합니다. 그래프와 임계 값을 동시에 생성하려면 드롭 다운에서 임계 값 템플릿을 선택하고 '생성'버튼이 나타날 때까지 계속하십시오."
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "이 임계 값은 템플리트 <b>되지 않습니다</b> . 임계 값을 만들기 전에 기존 장치, 그래프 및 데이터 소스를 선택할 그래프로 선택하거나 임계 값 템플릿을 선택하면 템플릿이없는 임계 값과 해당 그래프를 동시에 만들 수 있습니다"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3130,8 +3152,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "선택한 임계 값 중 하나 이상을 수정할 수있는 권한이 없습니다"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "다음 임계 값을 삭제하려면 '삭제'를 클릭하십시오."
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "다음 임계 값을 사용하려면 '계속'을 클릭하십시오."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3162,7 +3186,9 @@ msgid "Apply Suggestion"
 msgstr "제안 신청"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "'계속'을 클릭하여 다음 임계 값을 연관 템플릿의 세부 정보로 업데이트하십시오."
 
 #: thold.php
@@ -3170,11 +3196,15 @@ msgid "Reapply Template"
 msgstr "템플릿 다시 적용"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "다음 임계 값을 확인하려면 '계속'을 클릭하십시오. 이를 허용하지 않거나 트리거되지 않는 임계 값은 무시됩니다."
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "다음 임계 값에 대한 알림을 재개하려면 '계속'을 클릭하십시오. 이를 허용하지 않거나 트리거되지 않는 임계 값은 무시됩니다."
 
 #: thold.php
@@ -3182,7 +3212,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "임계값에 대한 알림 재개"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "다음 임계 값에 대한 알림을 일시 중지하려면 '계속'을 클릭하십시오. 이를 허용하지 않거나 트리거되지 않는 임계 값은 무시됩니다."
 
 #: thold.php
@@ -3343,6 +3375,12 @@ msgstr "BL 위로 :"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL 다운 :"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "임계 값보기"
 
 #: thold.php
 #, php-format
@@ -3584,19 +3622,17 @@ msgstr "참조로 사용할 과거 (rrd 해상도 기준) 지점을 지정합니
 msgid "Deviation UP"
 msgstr "편차 UP"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "상한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 상한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "편차 감소"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "하한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 하한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3873,7 +3909,9 @@ msgid "All Users Selected"
 msgstr "모든 사용자 선택됨"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "임계값이 확인되었습니다."
 
 #: thold_graph.php
@@ -4181,16 +4219,6 @@ msgstr "기준선 모니터링"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "상한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 상한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "하한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 하한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "경고를 발생시키기 위해 데이터 소스가 위반 조건에 있어야하는 연속 횟수. <br> 기본값을 사용하려면 비워 둡니다 (기본값 : %s cycles"
 
@@ -4395,6 +4423,34 @@ msgstr "노트:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "오류:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "알 수없는 데이터를 0으로 간주"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "주말 면제"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "다음 임계 값을 삭제하려면 '삭제'를 클릭하십시오."
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "상한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 상한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "하한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 하한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "상한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 상한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "하한 임계값에 대해 허용되는 편차를 지정합니다. 설정하지 않으면 하한 임계값은 전혀 확인되지 않습니다. 측정 단위는 '절대값' 유형의 경우 절대값이며, '%% 편차' 및 '%% 이동 평균'의 경우 백분율입니다"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "이 임계 값은 템플리트 <b>되지 않습니다</b> . 임계 값을 만들기 전에 기존 장치, 그래프 및 데이터 소스를 선택할 그래프로 선택하거나 임계 값 템플릿을 선택하면 템플릿이없는 임계 값과 해당 그래프를 동시에 만들 수 있습니다"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "임계 값 - 보통"
