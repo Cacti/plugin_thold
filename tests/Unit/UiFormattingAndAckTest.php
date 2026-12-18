@@ -47,7 +47,7 @@ test('baseline is percent matches percentage types only', function (int $bl_type
 	'AOT % avg CF'   => [5, true],
 	'AOT abs avg'    => [6, false],
 	'AOT abs avg CF' => [7, false],
-]);
+])->group('ui', 'baseline');
 
 test('format baseline bound adds percent for percentage types only', function (int $bl_type, string $expected): void {
 	$out = thold_format_baseline_bound($bl_type, 100, 20, 2, 1024, true, false, '');
@@ -62,7 +62,7 @@ test('format baseline bound adds percent for percentage types only', function (i
 	'AOT % avg CF'   => [5, '100.00 [ 20.00 % ]'],
 	'AOT abs avg'    => [6, '100.00 [ 20.00 ]'],
 	'AOT abs avg CF' => [7, '100.00 [ 20.00 ]'],
-]);
+])->group('ui', 'baseline');
 
 test('format baseline bound returns empty fallback when bound is missing', function (): void {
 	expect(thold_format_baseline_bound(0, '', 20, 2, 1024, true, false, ''))->toBe('-')
