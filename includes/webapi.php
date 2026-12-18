@@ -355,7 +355,7 @@ function thold_wizard(): void {
 	} elseif ($type_id == 'template') {
 		if ($thold_template_id != '' && $graph_template_id != '' && $host_id != '' && $snmp_index != '') {
 			$show_go = true;
-			$message = '<tr><td class="center">' . __('Threshold Creation Wizard [ Enter Custom Data and press \'Create\' to Create your Threshold and Graph ]', 'thold');
+			$message = __('Threshold Creation Wizard [ Enter Custom Data and press \'Create\' to Create your Threshold and Graph ]', 'thold');
 		} elseif ($thold_template_id != '' && $graph_template_id != '' && $host_id != '') {
 			$message = __('Threshold Creation Wizard [ Select Available Data Query Rows ]', 'thold');
 		} elseif ($thold_template_id != '' && $graph_template_id != '') {
@@ -368,13 +368,13 @@ function thold_wizard(): void {
 	} else {
 		if ($host_id != '' && $local_graph_id != '' && $data_template_rrd_id != '') {
 			$show_go = true;
-			$message = __('Threshold Creation Wizard [ Press \'Create\' to Create your Threshold ]', 'thold') . '</td></tr>';
+			$message = __('Threshold Creation Wizard [ Press \'Create\' to Create your Threshold ]', 'thold');
 		} elseif ($host_id != '' && $local_graph_id != '') {
-			$message = __('Threshold Creation Wizard [ Select a Data Source ]', 'thold') . '</td></tr>';
+			$message = __('Threshold Creation Wizard [ Select a Data Source ]', 'thold');
 		} elseif ($host_id != '') {
-			$message = __('Threshold Creation Wizard [ Select a Graph ]', 'thold') . '</td></tr>';
+			$message = __('Threshold Creation Wizard [ Select a Graph ]', 'thold');
 		} else {
-			$message = __('Threshold Creation Wizard [ Select a Device ]', 'thold') . '</td></tr>';
+			$message = __('Threshold Creation Wizard [ Select a Device ]', 'thold');
 		}
 	}
 
@@ -663,7 +663,7 @@ function thold_wizard(): void {
 		html_end_box(false);
 
 		html_start_box(__('Creation Notes', 'thold'), '100%', false, '3', 'center', '');
-		print '<tr><td><p style="padding:0px 5px"><b><font color=\'red\'>' . __('Important Note:', 'thold') . '&nbsp;&nbsp;</font></b>';
+		print '<tr><td><p style="padding:0px 5px"><strong>' . __('Important Note:', 'thold') . '</strong> ';
 		print __('This Threshold will be Templated.  When using the Threshold Template option, you will be prompted for a Threshold Template, Graph Template, Device and possibly Data Query Item information before receiving the \'Create\' prompt at which time, if any overridable Graph or Data Source information is allowed at the Graph and Data Source Template level, you will be prompted for it.  Then, by pressing the \'Create\' button, both the Graph and Threshold will be created simultaneously.', 'thold') . '</p></td></tr>';
 		html_end_box(false);
 
@@ -820,7 +820,7 @@ function thold_wizard(): void {
 		html_end_box(false);
 
 		html_start_box(__('Creation Notes', 'thold'), '100%', false, '3', 'center', '');
-		print '<tr><td><p style="padding:0px 5px"><b><font color=\'red\'>' . __('Important Note:', 'thold') . '&nbsp;&nbsp;</font></b>';
+		print '<tr><td><p style="padding:0px 5px"><strong>' . __('Important Note:', 'thold') . '</strong> ';
 		print __('This Threshold will <b>NOT</b> be Templated and will only work on existing Graphs.  If you wish to both Create the Graph and the Threshold simultaneously, select Threshold Template from the drop down and continue until the \'Create\' button appears.', 'thold') . '</p></td></tr>';
 		html_end_box(false);
 	} else {
@@ -840,8 +840,8 @@ function thold_wizard(): void {
 		html_end_box(false);
 
 		html_start_box(__('Creation Notes', 'thold'), '100%', false, '3', 'center', '');
-		print '<tr><td><p style="padding:0px 5px"><b><font color=\'red\'>' . __('Important Note:', 'thold') . '&nbsp;&nbsp;</font></b>';
-		print __('This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously', 'thold') . '</p></td></tr>';
+		print '<tr><td><p style="padding:0px 5px"><strong>' . __('Important Note:', 'thold') . '</strong> ';
+		print __('Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together.', 'thold') . '</p></td></tr>';
 		html_end_box(false);
 	}
 

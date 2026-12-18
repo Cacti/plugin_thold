@@ -4,6 +4,7 @@
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
+* Keep the Thresholds list controls reachable and repair the threshold and template creation wizard layout and notes
 * issue#1016: Show one Notify Accounts picker when editing a threshold or threshold template
 * issue#1018: Create the graph and threshold from the Create Threshold wizard on Cacti develop, and refuse a malformed graph selection
 * Keep the dashboard toolbar visible beside theme tabs, separate the alert and restoral trends, and disable Add card when every card is shown

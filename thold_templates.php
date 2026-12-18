@@ -504,10 +504,6 @@ function template_add(): void {
 			$data_source_id = 0;
 		}
 
-		html_end_box();
-
-		html_start_box('', '70%', false, '3', 'center', '');
-
 		// display the data template dropdown
 		if ($data_template_id == 0 && cacti_sizeof($data_templates) == 1) {
 			// Reset template array to ensure first element
@@ -518,7 +514,7 @@ function template_add(): void {
 		}
 
 		?>
-		<tr><td><table role='presentation' class='filterTable' align='center'>
+		<tr><td><table role='presentation' class='tholdTemplateWizard'>
 			<tr>
 				<td>
 					<label for='data_template_id'><?php print __('Data Template', 'thold'); ?></label>
@@ -596,7 +592,7 @@ function template_add(): void {
 		}
 
 		if ($data_source_id != 0) {
-			print "<tr><td colspan='2'><input type='hidden' name='action' value='add'><input id='save' type='hidden' name='save' value='save'><br><center><input id='go' type='button' value='" . __esc('Create', 'thold') . "'></center></td></tr>";
+			print "<tr><td class='center' colspan='2'><input type='hidden' name='action' value='add'><input id='save' type='hidden' name='save' value='save'><br><input id='go' type='button' value='" . __esc('Create', 'thold') . "'></td></tr>";
 		} else {
 			print "<tr><td colspan=2><input type=hidden name=action value='add'><br><br><br></td></tr>";
 		}
