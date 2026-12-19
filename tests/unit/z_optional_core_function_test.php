@@ -39,7 +39,7 @@ function z_optional_core_function_accessorProvider() {
 }
 
 beforeEach(function (): void {
-require_once dirname(__DIR__) . '/Fixtures/optional-core-functions.php';
+require_once dirname(__DIR__) . '/fixtures/optional-core-functions.php';
 	require_once dirname(__DIR__, 2) . '/includes/functions.php';
 });
 

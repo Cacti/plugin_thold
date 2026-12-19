@@ -155,7 +155,7 @@ describe('Feature: a device in a maintenance window is evaluated but only logged
 		// Given the maintenance plugin installed in this layout
 		// When the threshold is checked
 		$in_maintenance = (function () use ($root) {
-			bdd_pre_breaching()->inMaintenance(dirname(__DIR__) . '/Fixtures/' . $root);
+			bdd_pre_breaching()->inMaintenance(dirname(__DIR__) . '/fixtures/' . $root);
 
 			return thold_evaluation_in_maintenance(['host_id' => 2]);
 		})();
@@ -170,7 +170,7 @@ describe('Feature: a device in a maintenance window is evaluated but only logged
 
 	test('a missing maintenance plugin is reported in the Cacti log', function () {
 		// Given the maintenance plugin reported enabled but not installed
-		bdd_pre_breaching()->inMaintenance(dirname(__DIR__) . '/Fixtures/cacti-root-no-maint');
+		bdd_pre_breaching()->inMaintenance(dirname(__DIR__) . '/fixtures/cacti-root-no-maint');
 
 		// When the threshold is checked
 		thold_evaluation_in_maintenance(['host_id' => 2]);

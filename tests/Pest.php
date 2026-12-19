@@ -14,7 +14,7 @@
  +-------------------------------------------------------------------------+
 */
 
-uses(TestCase::class)->in(__DIR__ . '/unit', __DIR__ . '/security', __DIR__ . '/integration', __DIR__ . '/behaviour');
+uses(TestCase::class)->in('unit', 'security', 'integration', 'behaviour');
 
 beforeEach(function (): void {
 	CactiStubs::reset();

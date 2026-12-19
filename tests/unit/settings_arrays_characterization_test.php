@@ -27,14 +27,14 @@ uses(TestCase::class);
 require_once dirname(__DIR__, 2) . '/includes/settings.php';
 
 /**
- * Load an expected array captured as JSON under tests/Fixtures/settings.
+ * Load an expected array captured as JSON under tests/fixtures/settings.
  *
  * @param string $name Fixture file name without extension.
  *
  * @return array
  */
 function thold_settings_fixture($name) {
-	return json_decode(file_get_contents(dirname(__DIR__) . '/Fixtures/settings/' . $name . '.json'), true);
+	return json_decode(file_get_contents(dirname(__DIR__) . '/fixtures/settings/' . $name . '.json'), true);
 }
 
 beforeEach(function () {

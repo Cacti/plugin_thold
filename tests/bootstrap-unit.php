@@ -61,10 +61,10 @@ if (!in_array($expected_version, ['1.2.x', 'develop'], true) && $cacti_version !
 }
 
 require_once $autoload;
-require_once __DIR__ . '/Helpers/CactiStubs.php';
+require_once __DIR__ . '/helpers/CactiStubs.php';
 require_once __DIR__ . '/TestCase.php';
-require_once __DIR__ . '/Helpers/ThresholdOutcome.php';
-require_once __DIR__ . '/Helpers/ThresholdScenario.php';
+require_once __DIR__ . '/helpers/ThresholdOutcome.php';
+require_once __DIR__ . '/helpers/ThresholdScenario.php';
 
 if (!defined('POLLER_VERBOSITY_MEDIUM')) {
 	define('POLLER_VERBOSITY_MEDIUM', 3);
@@ -102,7 +102,7 @@ $GLOBALS['config'] = [
 $GLOBALS['__test_original_base_path'] = $cacti_root;
 
 // thold_expand_string() include_once()s library_path/variables.php at call time.
-$GLOBALS['config']['library_path'] = __DIR__ . '/Fixtures/cacti-lib';
+$GLOBALS['config']['library_path'] = __DIR__ . '/fixtures/cacti-lib';
 
 // thold reads and writes this on every RPN evaluation.
 $GLOBALS['rpn_error'] = false;

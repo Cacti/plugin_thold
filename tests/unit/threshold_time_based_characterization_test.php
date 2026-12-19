@@ -101,7 +101,7 @@ test('restoral clears acknowledgment when reset ack enabled', function (): void 
 test('maintenance window suppresses notification', function (): void {
 	$scenario = threshold_time_based_characterization_bounded(['lastread' => 95, 'time_fail_trigger' => 1])
 		->inMaintenance();
-		$fixture_root = realpath(dirname(__DIR__) . '/Fixtures');
+		$fixture_root = realpath(dirname(__DIR__) . '/fixtures');
 	$base_path    = realpath($GLOBALS['config']['base_path']);
 
 	expect($fixture_root)->not->toBeFalse();

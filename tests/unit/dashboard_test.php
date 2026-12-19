@@ -16,7 +16,7 @@
 
 uses(TestCase::class);
 
-require_once dirname(__DIR__) . '/Helpers/dashboard_helpers.php';
+require_once dirname(__DIR__) . '/helpers/dashboard_helpers.php';
 
 /**
  * The Threshold Dashboard: Site scope, threshold states, the card bodies and

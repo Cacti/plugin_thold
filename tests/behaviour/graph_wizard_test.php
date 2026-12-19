@@ -56,7 +56,7 @@ if (!function_exists('get_allowed_graphs')) {
 	}
 }
 
-// Matches the stand-in in tests/Unit/ThresholdWizardAuthorizationTest.php, so whichever file loads first serves both.
+// Matches the stand-in in tests/unit/threshold_wizard_authorization_test.php, so whichever file loads first serves both.
 if (!function_exists('is_device_allowed')) {
 	function is_device_allowed($device_id, $user_id = 0) {
 		CactiStubs::record('is_device_allowed', (string) $device_id);

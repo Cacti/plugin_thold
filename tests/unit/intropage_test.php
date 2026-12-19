@@ -16,7 +16,7 @@
 
 uses(TestCase::class);
 
-require_once dirname(__DIR__) . '/Helpers/dashboard_helpers.php';
+require_once dirname(__DIR__) . '/helpers/dashboard_helpers.php';
 
 if (!function_exists('exec_background')) {
 	function exec_background($filename, $args = '', $redirect_args = '') {

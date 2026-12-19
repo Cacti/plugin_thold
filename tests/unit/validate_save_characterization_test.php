@@ -19,7 +19,7 @@ uses(TestCase::class);
 /*
  * Pins every message and highlighted field thold_validate_save() produces for
  * each threshold type. The expected results in
- * tests/Fixtures/validate/outcomes.json were captured from the code before its
+ * tests/fixtures/validate/outcomes.json were captured from the code before its
  * repeated message-and-field blocks were folded into a helper.
  */
 
@@ -85,7 +85,7 @@ it('reports the same messages and fields for every threshold type', function () 
 		$outcomes[$name] = thold_validate_outcome($save);
 	}
 
-	$expected = json_decode(file_get_contents(dirname(__DIR__) . '/Fixtures/validate/outcomes.json'), true);
+	$expected = json_decode(file_get_contents(dirname(__DIR__) . '/fixtures/validate/outcomes.json'), true);
 
 	expect($outcomes)->toBe($expected);
 });

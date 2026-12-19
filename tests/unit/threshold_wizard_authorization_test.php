@@ -52,7 +52,7 @@ if (!function_exists('is_device_allowed')) {
 }
 
 // Cacti core helpers the wizard's graph creation step draws with. These match the stand-ins in
-// tests/Behaviour/GraphWizardTest.php, so whichever file loads first serves both.
+// tests/behaviour/graph_wizard_test.php, so whichever file loads first serves both.
 if (!function_exists('html_graph_custom_data')) {
 	function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $form_type, $form_id1, $form_array2) {
 		CactiStubs::record('html_graph_custom_data', (string) $form_type, [$host_id, $host_template_id, $form_id1, $form_array2]);

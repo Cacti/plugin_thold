@@ -46,7 +46,7 @@ test('settings bottom emits a nonced inline script', function (): void {
 test('page head emits theme css and a nonced inline script', function (): void {
 	// Point base_path at the fixture tree so the theme-css file_exists()
 	// branch (get_selected_theme() is 'modern' in the bootstrap) is taken.
-	$GLOBALS['config']['base_path'] = dirname(__DIR__) . '/Fixtures/cacti-root';
+	$GLOBALS['config']['base_path'] = dirname(__DIR__) . '/fixtures/cacti-root';
 
 	ob_start();
 	thold_page_head();

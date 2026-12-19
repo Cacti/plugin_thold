@@ -19,7 +19,7 @@
  * email address given as the first argument, using the real Cacti request and
  * form validation functions, and prints as JSON whether a form error was
  * raised and which contact was stored. Run by
- * tests/Integration/UserEmailContactTest.php; it needs an installed Cacti with
+ * tests/integration/user_email_contact_test.php; it needs an installed Cacti with
  * thold, and rolls back everything it writes.
  */
 

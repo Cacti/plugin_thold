@@ -26,7 +26,7 @@ uses(TestCase::class);
  */
 
 function maint_check_guard_maintIncludesRoot() {
-	return dirname(__DIR__) . '/Fixtures/cacti-root-maint-includes';
+	return dirname(__DIR__) . '/fixtures/cacti-root-maint-includes';
 }
 
 function maint_check_guard_runHostStatus() {

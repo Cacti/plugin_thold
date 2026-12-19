@@ -47,7 +47,7 @@ function z_allowed_user_resolution_cacheScope() {
 }
 
 beforeEach(function (): void {
-require_once dirname(__DIR__) . '/Fixtures/optional-core-functions.php';
+require_once dirname(__DIR__) . '/fixtures/optional-core-functions.php';
 	require_once dirname(__DIR__, 2) . '/includes/functions.php';
 });
 

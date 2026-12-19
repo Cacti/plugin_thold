@@ -54,7 +54,7 @@ test('discovery declares the read only graph operation', function (): void {
 });
 
 test('viewer realm checks the token owner', function (): void {
-	require_once dirname(__DIR__) . '/Fixtures/mcp-contract.php';
+	require_once dirname(__DIR__) . '/fixtures/mcp-contract.php';
 	TestCase::loadPluginSource('includes/mcp.php');
 	$_SESSION['sess_user_id'] = 1;
 	CactiStubs::$configOptions['auth_method'] = 0;
@@ -75,7 +75,7 @@ test('viewer realm checks the token owner', function (): void {
 });
 
 test('hidden graphs and failed queries return distinct errors', function (): void {
-	require_once dirname(__DIR__) . '/Fixtures/mcp-contract.php';
+	require_once dirname(__DIR__) . '/fixtures/mcp-contract.php';
 	TestCase::loadPluginSource('includes/mcp.php');
 	$_SESSION['sess_user_id'] = 1;
 	CactiStubs::$allowedGraphs = [41];

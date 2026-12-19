@@ -38,7 +38,7 @@ function maint_include_resolution_baseline(array $overrides = []) {
 }
 
 function maint_include_resolution_fixtureRoot($name) {
-	return dirname(__DIR__) . '/Fixtures/' . $name;
+	return dirname(__DIR__) . '/fixtures/' . $name;
 }
 
 function maint_include_resolution_runHostStatus($cactiRoot) {

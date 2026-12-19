@@ -28,7 +28,7 @@ uses(TestCase::class);
 function upgrade_schema_cache_declareSchemaHelpers() : void {
 	$GLOBALS['schema_calls'] = [];
 
-	require_once dirname(__DIR__) . '/Fixtures/upgrade-schema-helpers.php';
+	require_once dirname(__DIR__) . '/fixtures/upgrade-schema-helpers.php';
 }
 
 function upgrade_schema_cache_executedStatements() : array {

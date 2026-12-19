@@ -39,7 +39,7 @@ thold_test_load(dirname(__DIR__, 2) . '/includes/upgrade_legacy.php');
 
 /*
  * The schema installer functions of Cacti core. Each call is kept in full for the
- * scenarios, and also in the shape tests/Fixtures/upgrade-schema-helpers.php uses, so
+ * scenarios, and also in the shape tests/fixtures/upgrade-schema-helpers.php uses, so
  * the schema cache test still sees every table call when this definition comes first.
  */
 if (!function_exists('api_plugin_db_table_create')) {
@@ -661,7 +661,7 @@ describe('Feature: an upgrade keeps the schema it builds and runs once', functio
 
 describe('Feature: the legacy CLI migrates each threshold and template independently', function () {
 	beforeEach(function () {
-		require_once dirname(__DIR__) . '/Fixtures/upgrade-schema-helpers.php';
+		require_once dirname(__DIR__) . '/fixtures/upgrade-schema-helpers.php';
 
 		// Load the real version gates and migrations without running the CLI dispatcher.
 		if (!function_exists('thold_upgrade_legacy_database')) {

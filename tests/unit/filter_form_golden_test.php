@@ -176,7 +176,7 @@ test('form markup is unchanged', function (string $file, string $function, strin
 	$actual = filter_form_golden_render($file, $function, $state);
 
 	$name   = preg_replace('/[^a-z0-9]+/', '-', strtolower("$file-$function-$state"));
-	$golden = dirname(__DIR__) . "/Fixtures/filter-markup/$name.golden";
+	$golden = dirname(__DIR__) . "/fixtures/filter-markup/$name.golden";
 
 	if (THOLD_TEST_RECORD_GOLDEN) {
 		@mkdir(dirname($golden), 0777, true);
