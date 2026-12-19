@@ -1,0 +1,215 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * Delivery of one notification to one recipient list.
+ *
+ * This was the block repeated at every send site in thold_check_threshold(),
+ * so the rules it carries -- when a mail is skipped, which body is built --
+ * could only be reached by driving a whole poll.
+ */
+
+function thold_test_thold_mail_notification_threshold(array $overrides = []) {
+		return $overrides + [
+			'id'                 => 1,
+			'name_cache'         => 'CPU',
+			'data_source_name'   => 'traffic_in',
+			'lastread'           => 95,
+			'local_graph_id'     => 7,
+			'acknowledgment'     => '',
+			'notes'              => '',
+			'dnotes'             => '',
+			'external_id'        => '',
+			'thold_type'         => 0,
+			'thold_hi'           => 90,
+			'thold_low'          => 10,
+			'thold_fail_trigger' => 3,
+			'email_body'         => '',
+		];
+
+}
+
+function thold_test_thold_mail_notification_device() {
+		return [
+			'id'          => 2,
+			'description' => 'core-switch-1',
+			'hostname'    => '10.0.0.1',
+			'location'    => 'rack 4',
+			'site_id'     => 1,
+		];
+
+}
+
+function thold_test_thold_mail_notification_deliver($recipients, array $overrides = [], $type = 'alert') {
+		$thold  = thold_test_thold_mail_notification_threshold($overrides);
+		$device = thold_test_thold_mail_notification_device();
+	
+		return thold_mail_notification($recipients, 'bcc@example.org', 'ALERT: CPU', $type, 4, [], $thold, $device);
+
+}
+
+beforeAll(function () {
+		thold_load_source('includes/functions.php');
+	
+});
+
+it('recipients receive the notification', function () {
+		thold_test_thold_mail_notification_deliver('ops@example.org');
+
+		expect(CactiStubs::$mail)->toHaveCount(1);
+		expect(CactiStubs::$mail[0]['to'])->toBe('ops@example.org');
+		expect(CactiStubs::$mail[0]['bcc'])->toBe('bcc@example.org');
+		expect(CactiStubs::$mail[0]['subject'])->toBe('ALERT: CPU');
+	
+});
+
+it('nothing is sent without recipients', function ($recipients) {
+		expect(thold_test_thold_mail_notification_deliver($recipients))->toBe('');
+		expect(CactiStubs::$mail)->toBe([]);
+	
+})->with(function () {
+		return [
+			'empty string' => [''],
+			'whitespace'   => ['   '],
+		];
+	
+});
+
+it('alert awaiting acknowledgment is mailed', function () {
+		expect(thold_test_thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on']))->not->toBe('');
+		expect(CactiStubs::$mail)->toHaveCount(1);
+	
+});
+
+it('restoral awaiting acknowledgment is mailed', function () {
+		expect(thold_test_thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on'], 'restoral'))->not->toBe('');
+		expect(CactiStubs::$mail)->toHaveCount(1);
+	
+});
+
+it('no message is built when there is no one to mail', function () {
+		thold_test_thold_mail_notification_deliver('');
+
+		// Composing a body resolves the device's site; skipping it must not.
+		$site_lookups = array_filter(CactiStubs::$calls, static function ($call) {
+			return strpos($call['sql'], 'FROM sites') !== false;
+		});
+
+		expect(array_values($site_lookups))->toBe([]);
+	
+});
+
+it('each notification class uses its own body', function ($type, $option) {
+		CactiStubs::$configOptions[$option] = 'body for ' . $type;
+
+		expect(thold_test_thold_mail_notification_deliver('ops@example.org', [], $type))->toBe('body for ' . $type);
+	
+})->with(function () {
+		return [
+			'alert'    => ['alert', 'thold_alert_text'],
+			'warning'  => ['warning', 'thold_warning_text'],
+			'restoral' => ['restoral', 'thold_restoral_text'],
+		];
+	
+});
+
+it('the sent message is returned for reuse', function () {
+		CactiStubs::$configOptions['thold_alert_text'] = 'the body';
+
+		expect(thold_test_thold_mail_notification_deliver('ops@example.org'))->toBe('the body');
+	
+});
+
+it('the list format is resolved even when nothing is sent', function () {
+		thold_test_thold_mail_notification_deliver('');
+
+		$format_lookups = array_filter(CactiStubs::$calls, static function ($call) {
+			return strpos($call['sql'], 'format_file') !== false;
+		});
+
+		expect($format_lookups)->not->toBeEmpty();
+	
+});
+
+it('the html body escapes device and threshold values', function ($type, $option) {
+		CactiStubs::$configOptions['base_url'] = 'http://cacti.example.org';
+		CactiStubs::$configOptions[$option]    = '<p><DESCRIPTION> <NOTES> <URL></p>';
+
+		$thold  = thold_test_thold_mail_notification_threshold(['notes' => '<img src=x onerror=alert(1)> on <HOSTNAME>']);
+		$device = ['description' => '<script>alert(1)</script>'] + thold_test_thold_mail_notification_device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', $type, 4, [], $thold, $device);
+
+		expect($body)->toStartWith('<p>&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(1)&gt; on 10.0.0.1 <a href=');
+		expect($body)->not->toContain('<script>');
+		expect($body)->not->toContain('<img');
+	
+})->with(function () {
+		return [
+			'alert'    => ['alert', 'thold_alert_text'],
+			'warning'  => ['warning', 'thold_warning_text'],
+			'restoral' => ['restoral', 'thold_restoral_text'],
+		];
+	
+});
+
+it('tags in the notes still expand in the html body', function () {
+		CactiStubs::$configOptions['base_url']          = 'http://cacti.example.org';
+		CactiStubs::$configOptions['thold_alert_text'] = '<p><NOTES></p>';
+
+		$thold  = thold_test_thold_mail_notification_threshold(['notes' => 'a < b <URL> <GRAPH>']);
+		$device = thold_test_thold_mail_notification_device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
+
+		expect($body)->toStartWith('<p>a &lt; b <a href=');
+		expect($body)->not->toContain('&lt;a href');
+		expect($body)->toContain('<GRAPH>');
+	
+});
+
+it('uppercase html in the notes is escaped', function () {
+		CactiStubs::$configOptions['thold_alert_text'] = '<p><NOTES></p>';
+
+		$thold  = thold_test_thold_mail_notification_threshold(['notes' => '<SCRIPT>alert(1)</SCRIPT> <B>forged</B> <HOSTNAME>']);
+		$device = thold_test_thold_mail_notification_device();
+
+		$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
+
+		expect($body)->toBe('<p>&lt;SCRIPT&gt;alert(1)&lt;/SCRIPT&gt; &lt;B&gt;forged&lt;/B&gt; 10.0.0.1</p>');
+	
+});
+
+it('the subject is escaped only where it is placed in the html body', function () {
+		CactiStubs::$configOptions['thold_notification_queue'] = 'on';
+
+		$host = ['id' => 2];
+
+		thold_mail('ops@example.org', '', 'cacti@example.org', 'Down: <b>sw1</b>', '<p><SUBJECT></p>', '', [], 0, $host);
+
+		$data = [];
+
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			if (strpos($call['sql'], 'INSERT INTO notification_queue') !== false) {
+				$data = json_decode($call['params'][7], true);
+			}
+		}
+
+		expect($data['subject'])->toBe('Down: <b>sw1</b>');
+		expect($data['body'])->toContain('<p>Down: &lt;b&gt;sw1&lt;/b&gt;</p>');
+		expect($data['body_text'])->toContain('Down: <b>sw1</b>');
+	
+});
