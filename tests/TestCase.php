@@ -55,7 +55,7 @@ abstract class TestCase extends PHPUnit\Framework\TestCase {
 	 *
 	 * @return void
 	 */
-	protected static function loadPluginSource($file) {
+	public static function loadPluginSource($file) {
 		thold_test_load(dirname(__DIR__) . '/' . $file);
 	}
 
@@ -74,7 +74,7 @@ abstract class TestCase extends PHPUnit\Framework\TestCase {
 	 *
 	 * @return void
 	 */
-	protected static function loadPluginSourceAlways($file) {
+	public static function loadPluginSourceAlways($file) {
 		thold_test_load_always(dirname(__DIR__) . '/' . $file);
 	}
 
@@ -88,7 +88,7 @@ abstract class TestCase extends PHPUnit\Framework\TestCase {
 	 *
 	 * @return void
 	 */
-	protected static function loadPluginConstants() {
+	public static function loadPluginConstants() {
 		self::loadPluginSource('includes/settings.php');
 
 		thold_config_insert();
@@ -102,7 +102,7 @@ abstract class TestCase extends PHPUnit\Framework\TestCase {
 	 *
 	 * @return mixed What the code returns.
 	 */
-	protected static function requireExtractedCode(string $code): mixed {
+	public static function requireExtractedCode(string $code): mixed {
 		$file = tempnam(sys_get_temp_dir(), 'thold-extract-');
 
 		file_put_contents($file, "<?php\n" . $code . "\n");

@@ -1,0 +1,111 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+uses(TestCase::class);
+
+/**
+ * thold_upgrade_database() migrates only from the 1.5 baseline; older installs
+ * are refused until cli/upgrade_legacy.php has run (#839).
+ */
+
+function upgrade_baseline_versionProvider() : array {
+	return [
+		'fresh install' => ['', false],
+		'1.0'           => ['1.0', true],
+		'1.2.4'         => ['1.2.4', true],
+		'1.4.9'         => ['1.4.9', true],
+		'baseline'      => ['1.5', false],
+		'1.8.3'         => ['1.8.3', false],
+	];
+}
+
+beforeAll(function (): void {
+	TestCase::loadPluginSource('setup.php');
+	TestCase::loadPluginSource('includes/functions.php');
+	TestCase::loadPluginSource('includes/database.php');
+});
+
+test('only installs below the baseline need the legacy upgrade', function (string $version, bool $expected): void {
+	expect(thold_upgrade_needs_legacy($version))->toBe($expected);
+})->with(upgrade_baseline_versionProvider());
+
+test('apre baseline install is refused without changes', function (): void {
+	CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.2.4');
+
+	expect(thold_upgrade_database())->toBeFalse();
+
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+	expect(implode("\n", CactiStubs::$log))->toContain('cli/upgrade_legacy.php');
+});
+
+test('aforced repair is refused for apre baseline install', function (): void {
+	CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.1');
+
+	expect(thold_upgrade_database(true))->toBeFalse();
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+});
+
+test('acurrent install is not blocked', function (): void {
+	expect(thold_upgrade_blocked_by_legacy('1.8.3'))->toBeFalse();
+	expect(CactiStubs::$log)->toBe([]);
+});
+
+test('database php no longer carries pre baseline migrations', function (): void {
+	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/includes/database.php');
+
+	preg_match_all("/cacti_version_compare\\(\\\$oldv, '([0-9.]+)', '<'\\)/", $source, $matches);
+
+	expect($matches[1])->not->toBeEmpty();
+
+	foreach ($matches[1] as $gate) {
+		expect(version_compare($gate, '1.5', '>'))->toBeTrue("includes/database.php still migrates to $gate, which is below the 1.5 baseline");
+	}
+});
+
+test('legacy cli carries the retired migrations', function (): void {
+	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/cli/upgrade_legacy.php');
+
+	foreach (['1.0.1', '1.0.2', '1.0.3', '1.0.4', '1.0.5', '1.2', '1.2.1', '1.2.3', '1.2.4'] as $gate) {
+		expect($source)->toContain("cacti_version_compare(\$oldv, '$gate', '<')");
+	}
+
+	expect($source)->not->toContain("cacti_version_compare(\$oldv, '1.0', '<')");
+	expect($source)->not->toContain("cacti_version_compare(\$oldv, '0.");
+});
+
+test('the web notice names the legacy cli and the baseline', function (): void {
+	$message = thold_upgrade_legacy_message();
+
+	expect($message)->toContain('cli/upgrade_legacy.php');
+	expect($message)->toContain('older than 1.5');
+});
+
+test('callers stop when the upgrade is refused', function (): void {
+	$root = dirname(__DIR__, 2);
+
+	foreach (['cli/upgrade.php', 'poller_thold.php', 'thold.php'] as $file) {
+		$source = (string) file_get_contents($root . '/' . $file);
+
+		expect(substr_count($source, 'thold_upgrade_database(true) === false'))->toBe(substr_count($source, 'thold_upgrade_database(true)'), "$file calls thold_upgrade_database() without checking for a refusal");
+	}
+
+	$poller = (string) file_get_contents($root . '/poller_thold.php');
+
+	// The poller must leave before it reads thresholds from a schema older than the baseline
+	expect(strpos($poller, 'thold_upgrade_blocked_by_legacy($installed)'))->toBeLessThan(strpos($poller, "db_column_exists('thold_data', 'name_cache')"));
+});
