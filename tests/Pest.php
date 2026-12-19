@@ -29,6 +29,25 @@ if (function_exists('uses')) {
 	);
 }
 
+if (function_exists('expect')) {
+	expect()->extend('toHaveRecordedDbCall', function (string $fn, string $sqlFragment = '') {
+		$calls = array_values(array_filter(
+			$this->value,
+			static function ($call) use ($fn, $sqlFragment): bool {
+				if (($call['fn'] ?? '') !== $fn) {
+					return false;
+				}
+
+				return $sqlFragment === '' || strpos((string) ($call['sql'] ?? ''), $sqlFragment) !== false;
+			}
+		));
+
+		expect($calls)->not->toBeEmpty("Expected at least one {$fn} call" . ($sqlFragment !== '' ? " matching '{$sqlFragment}'" : '') . '.');
+
+		return $this;
+	});
+}
+
 if (!function_exists('thold_load_source')) {
 	/**
 	 * Load a plugin source file once per process.
