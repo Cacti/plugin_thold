@@ -1197,6 +1197,43 @@ function thold_html_to_text(string $html): string {
  * @return string An empty string on success (or successful queuing), or the mailer/validation
  *   error message on failure.
  */
+/**
+ * Dispatch threshold alert mail through Cacti's notification API when available,
+ * falling back to legacy mailer() on older Cacti cores.
+ *
+ * @param array{0: string, 1: string}|string $from
+ * @param array<int|string, mixed>|string    $headers
+ */
+function thold_dispatch_mail(array|string $from, string $to, string $cc, string $bcc, string $replyto,
+	string $subject, string $html, string $text, mixed $attachments, array|string $headers, bool $is_html): string {
+	if (function_exists('api_notification_send')
+		&& function_exists('api_notification_email_supports_multiple_to')
+		&& api_notification_email_supports_multiple_to()) {
+		$recipients = array_values(array_filter(array_map('trim', explode(',', $to)), static fn (string $addr): bool => $addr !== ''));
+		$primary    = $recipients[0] ?? $to;
+
+		$options = [
+			'email' => [
+				'from'        => $from,
+				'to'          => $to,
+				'cc'          => $cc !== '' ? $cc : null,
+				'bcc'         => $bcc !== '' ? $bcc : null,
+				'reply_to'    => $replyto !== '' ? $replyto : null,
+				'text'        => $text,
+				'attachments' => is_array($attachments) ? $attachments : [],
+				'headers'     => is_array($headers) ? $headers : [],
+				'html'        => $is_html,
+			],
+		];
+
+		$ok = api_notification_send($subject, $html, $primary, ['email'], $options);
+
+		return $ok ? '' : 'Notification delivery failed via api_notification_send.';
+	}
+
+	return (string) mailer($from, $to, $cc, $bcc, $replyto, $subject, $html, $text, $attachments, $headers, $is_html);
+}
+
 function thold_mail(string $to_email, string $bcc_email, string $from_email, string $subject, string $message, array|string $filename, array|string $headers = [], int|string|null $notify_list_id = 0, array &$host = [], string $format_file = '', int|string $graph_timespan = 7, string $topic = 'thold_mail'): string {
 	thold_debug('Preparing to send email');
 	global $config;
@@ -1367,7 +1404,7 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 
 			thold_notification_add($topic, $data, 'id', $notify_list_id, $host);
 		} else {
-			$any_error = mailer(
+			$any_error = thold_dispatch_mail(
 				[$from_email, $from_name],
 				$to_email,
 				'',
@@ -1415,7 +1452,7 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 
 					thold_notification_add($topic, $data, 'id', $notify_list_id, $host);
 				} else {
-					$error = mailer(
+					$error = thold_dispatch_mail(
 						[$from_email, $from_name],
 						$to,
 						'',

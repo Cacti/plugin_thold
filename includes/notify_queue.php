@@ -1376,7 +1376,7 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 					}
 
 					if (!$one_email) {
-						$error = mailer($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
+						$error = thold_dispatch_mail($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
 
 						if ($error != '') {
 							cacti_log("ERROR: Sending Email Failed To:$to Subject:$subject.  Error was:'$error'", true, 'THOLD');
@@ -1459,7 +1459,7 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 
 				cacti_log("NOTE: Sending One Email Device Notification to:$to, bcc:$bcc, from:{$from[0]}, subject: $subject", false, 'THOLD');
 
-				$error = mailer($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
+				$error = thold_dispatch_mail($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
 
 				if ($error != '') {
 					cacti_log("ERROR: Sending Email Failed To:$to Subject:$subject.  Error was:'$error'", true, 'THOLD');
@@ -1552,7 +1552,7 @@ function process_non_device_notifications(int|string $pid, int|string $max_recor
 						}
 					}
 
-					$error = mailer($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
+					$error = thold_dispatch_mail($from, $to, $cc, $bcc, $replyto, $subject, $body, $body_text, $attachments, $headers, $html);
 
 					if ($error != '') {
 						cacti_log("ERROR: Sending Email Failed To:$to Subject:$subject.  Error was:'$error'", true, 'THOLD');
