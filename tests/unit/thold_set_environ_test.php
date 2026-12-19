@@ -96,9 +96,9 @@ test('each call starts from an empty environment', function (): void {
 	$env = thold_set_environ_environment(thold_set_environ_threshold(['id' => 9]), thold_set_environ_device());
 
 	expect($env['THOLD_ID'])->toBe('9');
-	$this->assertCount(1, array_keys(array_filter(array_keys($env), function ($name) {
+	expect(array_keys(array_filter(array_keys($env), function ($name) {
 		return $name === 'THOLD_ID';
-	})));
+	})))->toHaveCount(1);
 });
 
 test('static threshold exports its bounds and no duration', function (): void {
@@ -116,7 +116,7 @@ test('time based threshold exports the time bounds and aduration', function (): 
 	expect($env['THOLD_HI'])->toBe('80');
 	expect($env['THOLD_LOW'])->toBe('20');
 	expect($env['THOLD_TRIGGER'])->toBe('2');
-	$this->assertNotSame('', $env['THOLD_DURATION']);
+	expect($env['THOLD_DURATION'])->not->toBe('');
 });
 
 test('baseline threshold exports empty bounds', function (): void {
@@ -155,8 +155,8 @@ test('exporting directly clears variables an earlier command set', function (): 
 	try {
 		thold_set_environ_environment(thold_set_environ_threshold(['external_id' => 'INC-42']), thold_set_environ_device());
 
-		$this->assertFalse(getenv('THOLD_SUBJECT'));
-		$this->assertSame('INC-42', getenv('THOLD_EXTERNAL_ID'));
+		expect(getenv('THOLD_SUBJECT'))->toBeFalse();
+		expect(getenv('THOLD_EXTERNAL_ID'))->toBe('INC-42');
 	} finally {
 		thold_clear_environ();
 	}

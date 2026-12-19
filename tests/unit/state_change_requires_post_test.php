@@ -108,59 +108,59 @@ test('state change is blocked unless posted', function (): void {
 	$actions = ['disable', 'enable'];
 
 	unset($_SERVER['REQUEST_METHOD']);
-	$this->assertTrue(thold_state_change_blocked('disable', $actions));
+	expect(thold_state_change_blocked('disable', $actions))->toBeTrue();
 
 	$_SERVER['REQUEST_METHOD'] = 'GET';
-	$this->assertTrue(thold_state_change_blocked('enable', $actions));
-	$this->assertFalse(thold_state_change_blocked('edit', $actions));
-	$this->assertFalse(thold_state_change_blocked(['disable'], $actions));
+	expect(thold_state_change_blocked('enable', $actions))->toBeTrue();
+	expect(thold_state_change_blocked('edit', $actions))->toBeFalse();
+	expect(thold_state_change_blocked(['disable'], $actions))->toBeFalse();
 
 	$_SERVER['REQUEST_METHOD'] = 'post';
-	$this->assertFalse(thold_state_change_blocked('disable', $actions));
+	expect(thold_state_change_blocked('disable', $actions))->toBeFalse();
 });
 
 test('device association is not changed on get', function (string $fn): void {
 	$_SERVER['REQUEST_METHOD'] = 'GET';
 
-	$this->assertFalse($fn(5, 7));
-	$this->assertSame(0, state_change_requires_post_writes());
+	expect($fn(5, 7))->toBeFalse();
+	expect(state_change_requires_post_writes())->toBe(0);
 })->with(state_change_requires_post_deviceAssociationActions());
 
 test('device association is changed on post for an allowed device', function (string $fn): void {
 	$_SERVER['REQUEST_METHOD'] = 'POST';
 
-	$this->assertTrue($fn(5, 7));
-	$this->assertSame(1, state_change_requires_post_writes());
-	$this->assertStringContainsString('plugin_thold_host', CactiStubs::callsTo('db_execute_prepared')[0]['sql']);
-	$this->assertSame(['5'], array_column(CactiStubs::callsTo('is_device_allowed'), 'sql'));
+	expect($fn(5, 7))->toBeTrue();
+	expect(state_change_requires_post_writes())->toBe(1);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['sql'])->toContain('plugin_thold_host');
+	expect(array_column(CactiStubs::callsTo('is_device_allowed'), 'sql'))->toBe(['5']);
 })->with(state_change_requires_post_deviceAssociationActions());
 
 test('device association is refused for adenied device', function (string $fn): void {
 	$_SERVER['REQUEST_METHOD'] = 'POST';
 	CactiStubs::willAlwaysReturn('is_device_allowed', false);
 
-	$this->assertFalse($fn(5, 7));
-	$this->assertSame(0, state_change_requires_post_writes());
+	expect($fn(5, 7))->toBeFalse();
+	expect(state_change_requires_post_writes())->toBe(0);
 })->with(state_change_requires_post_deviceAssociationActions());
 
 test('device association is refused without adevice id', function (): void {
 	$_SERVER['REQUEST_METHOD'] = 'POST';
 
-	$this->assertFalse(thold_template_host_add('', 7));
-	$this->assertSame(0, state_change_requires_post_writes());
+	expect(thold_template_host_add('', 7))->toBeFalse();
+	expect(state_change_requires_post_writes())->toBe(0);
 });
 
 test('device template association changes only on post', function (string $fn): void {
 	$_SERVER['REQUEST_METHOD'] = 'GET';
 
-	$this->assertFalse($fn(3, 7));
-	$this->assertSame(0, state_change_requires_post_writes());
+	expect($fn(3, 7))->toBeFalse();
+	expect(state_change_requires_post_writes())->toBe(0);
 
 	$_SERVER['REQUEST_METHOD'] = 'POST';
 
-	$this->assertTrue($fn(3, 7));
-	$this->assertSame(1, state_change_requires_post_writes());
-	$this->assertStringContainsString('plugin_thold_host_template', CactiStubs::callsTo('db_execute_prepared')[0]['sql']);
+	expect($fn(3, 7))->toBeTrue();
+	expect(state_change_requires_post_writes())->toBe(1);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['sql'])->toContain('plugin_thold_host_template');
 })->with(state_change_requires_post_deviceTemplateAssociationActions());
 
 test('edit page hook ignores get', function (string $hook, string $action, string $parent): void {
@@ -174,24 +174,24 @@ test('edit page hook ignores get', function (string $hook, string $action, strin
 
 	$hook();
 
-	$this->assertSame(0, state_change_requires_post_writes());
-	$this->assertSame('edit', get_request_var('action'));
-	$this->assertSame('5', get_request_var('id'));
+	expect(state_change_requires_post_writes())->toBe(0);
+	expect(get_request_var('action'))->toBe('edit');
+	expect(get_request_var('id'))->toBe('5');
 })->with(state_change_requires_post_editPageHooks());
 
 test('page refuses state changing get', function (string $file, array $actions): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/' . $file);
 
-	$this->assertMatchesRegularExpression('/thold_state_change_blocked\([^,]+,\s*\[([^\]]*)\]\)/', $source);
+	expect($source)->toMatch('/thold_state_change_blocked\([^,]+,\s*\[([^\]]*)\]\)/');
 	preg_match('/thold_state_change_blocked\([^,]+,\s*\[([^\]]*)\]\)/', $source, $guard);
 
 	$guard_at  = strpos($source, 'thold_state_change_blocked(');
 	$switch_at = (int) preg_match('/\nswitch\s*\(/', $source, $match, PREG_OFFSET_CAPTURE) ? $match[0][1] : -1;
 
-	$this->assertGreaterThan($guard_at, $switch_at, "$file dispatches before it checks the request method");
+	expect($switch_at)->toBeGreaterThan($guard_at);
 
 	foreach ($actions as $action) {
-		$this->assertStringContainsString("'$action'", $guard[1], "$file runs $action on GET");
+		expect($guard[1])->toContain("'$action'");
 	}
 })->with(state_change_requires_post_pageStateActions());
 
@@ -199,14 +199,14 @@ test('triggers do not use get links', function (): void {
 	$plugin = dirname(__DIR__, 2);
 
 	$graph = (string) file_get_contents($plugin . '/thold_graph.php');
-	$this->assertDoesNotMatchRegularExpression('/href=.{0,8}html_escape\([^)]*action=(disable|enable|reset_ack|resume_ack)&/', $graph);
+	expect($graph)->not->toMatch('/href=.{0,8}html_escape\([^)]*action=(disable|enable|reset_ack|resume_ack)&/');
 
 	$queue = (string) file_get_contents($plugin . '/notify_queue.php');
-	$this->assertDoesNotMatchRegularExpression('/loadPage\w*\([^)]*action=(suspend|resume|purge)/', $queue);
-	$this->assertDoesNotMatchRegularExpression("/strURL = 'notify_queue\\.php\\?action=(suspend|resume|purge)/", $queue);
+	expect($queue)->not->toMatch('/loadPage\w*\([^)]*action=(suspend|resume|purge)/');
+	expect($queue)->not->toMatch("/strURL = 'notify_queue\\.php\\?action=(suspend|resume|purge)/");
 
 	$setup = (string) file_get_contents($plugin . '/setup.php');
-	$this->assertDoesNotMatchRegularExpression('/href=.{0,8}html_escape\([^)]*action=autocreate/', $setup);
+	expect($setup)->not->toMatch('/href=.{0,8}html_escape\([^)]*action=autocreate/');
 });
 
 test('post action script sends the csrf token', function (): void {
@@ -218,16 +218,16 @@ test('post action script sends the csrf token', function (): void {
 
 test('bulk action is blocked unless posted', function (): void {
 	$_SERVER['REQUEST_METHOD'] = 'GET';
-	$this->assertFalse(thold_bulk_action_blocked());
+	expect(thold_bulk_action_blocked())->toBeFalse();
 
 	CactiStubs::$requestVars = ['drp_action' => '1'];
-	$this->assertTrue(thold_bulk_action_blocked());
+	expect(thold_bulk_action_blocked())->toBeTrue();
 
 	unset($_SERVER['REQUEST_METHOD']);
-	$this->assertTrue(thold_bulk_action_blocked());
+	expect(thold_bulk_action_blocked())->toBeTrue();
 
 	$_SERVER['REQUEST_METHOD'] = 'POST';
-	$this->assertFalse(thold_bulk_action_blocked());
+	expect(thold_bulk_action_blocked())->toBeFalse();
 });
 
 test('page refuses bulk action on get', function (string $file): void {
@@ -236,19 +236,19 @@ test('page refuses bulk action on get', function (string $file): void {
 	$guard_at   = strpos($source, "\nif (thold_bulk_action_blocked()) {");
 	$actions_at = strpos($source, "\n\tdo_actions();");
 
-	$this->assertNotFalse($guard_at, "$file runs its bulk actions on GET");
-	$this->assertNotFalse($actions_at);
-	$this->assertLessThan($actions_at, $guard_at, "$file runs its bulk actions before it checks the request method");
+	expect($guard_at)->not->toBeFalse("$file runs its bulk actions on GET");
+	expect($actions_at)->not->toBeFalse();
+	expect($guard_at)->toBeLessThan($actions_at);
 })->with(state_change_requires_post_bulkActionPages());
 
 test('core list bulk action does nothing on get', function (string $hook, string $action): void {
 	$_SERVER['REQUEST_METHOD'] = 'GET';
 	CactiStubs::$requestVars   = ['selected_items' => serialize([2]), 'thold_template_id' => '3'];
 
-	$this->assertSame($action, $hook($action));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
-	$this->assertSame(0, state_change_requires_post_writes());
+	expect($hook($action))->toBe($action);
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
+	expect(state_change_requires_post_writes())->toBe(0);
 })->with(state_change_requires_post_bulkActionHooks());
 
 test('edit page change runs on post', function (string $fn, string $action, string $parent, string $table): void {
@@ -263,8 +263,8 @@ test('edit page change runs on post', function (string $fn, string $action, stri
 		ob_end_clean();
 	}
 
-	$this->assertSame(1, state_change_requires_post_writes());
-	$this->assertStringContainsString(trim($table), CactiStubs::callsTo('db_execute_prepared')[0]['sql']);
+	expect(state_change_requires_post_writes())->toBe(1);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['sql'])->toContain(trim($table));
 })->with(state_change_requires_post_editPageChanges());
 
 test('remove confirm dialog posts the removal', function (string $fn, string $parent, string $page, string $prefix): void {
@@ -275,12 +275,12 @@ test('remove confirm dialog posts the removal', function (string $fn, string $pa
 	$fn();
 	$html = (string) ob_get_clean();
 
-	$this->assertStringContainsString("\$.post('$page?action=item_remove_tt', {", $html);
-	$this->assertStringContainsString('__csrf_magic: csrfMagicToken,', $html);
-	$this->assertStringContainsString("loadPageNoHeader('$page?action=edit&header=false&id=5')", $html);
+	expect($html)->toContain("\$.post('$page?action=item_remove_tt', {");
+	expect($html)->toContain('__csrf_magic: csrfMagicToken,');
+	expect($html)->toContain("loadPageNoHeader('$page?action=edit&header=false&id=5')");
 	expect($html)->toContain("id='{$prefix}_cancel'");
-	$this->assertStringContainsString("\$('#{$prefix}_cancel').on('click', function() {", $html);
-	$this->assertStringContainsString("\$('#{$prefix}_continue').click(function(data) {", $html);
+	expect($html)->toContain("\$('#{$prefix}_cancel').on('click', function() {");
+	expect($html)->toContain("\$('#{$prefix}_continue').click(function(data) {");
 })->with(state_change_requires_post_removeConfirmDialogs());
 
 test('acknowledgment prompt binds cancel without an inline handler', function (): void {

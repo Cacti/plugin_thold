@@ -155,7 +155,7 @@ test('suspending and resuming acknowledgment are change logged', function ($chan
 	});
 
 	expect($lines)->toHaveCount(1);
-	$this->assertStringStartsWith($expected, $lines[0]);
+	expect($lines[0])->toStartWith($expected);
 })->with(threshold_log_and_save_messages_acknowledgmentActions());
 
 test('cacti log summary names restorals as restorals', function ($status, $expected): void {
@@ -175,7 +175,7 @@ test('cacti log summary names restorals as restorals', function ($status, $expec
 		expect($lines)->toBe([]);
 	} else {
 		expect($lines)->toHaveCount(1);
-		$this->assertStringStartsWith($expected, $lines[0]);
+		expect($lines[0])->toStartWith($expected);
 	}
 })->with(threshold_log_and_save_messages_summarisedStatuses());
 
@@ -185,7 +185,7 @@ test('arefused save is reported as an error not asuccess', function ($id): void 
 
 	$return_url = null;
 
-	$this->assertFalse(save_thold($return_url));
+	expect(save_thold($return_url))->toBeFalse();
 
 	$messages = threshold_log_and_save_messages_messages();
 
@@ -196,7 +196,7 @@ test('arefused save is reported as an error not asuccess', function ($id): void 
 		return strpos($call['sql'], 'plugin_thold_threshold_contact') !== false;
 	});
 
-	$this->assertSame([], array_values($contactWrites), 'A refused save must not rewrite any threshold contacts.');
+	expect(array_values($contactWrites))->toBe([], 'A refused save must not rewrite any threshold contacts.');
 })->with(threshold_log_and_save_messages_newAndExisting());
 
 test('template linked save updates the threshold being edited', function (): void {
@@ -209,7 +209,7 @@ test('template linked save updates the threshold being edited', function (): voi
 
 	$return_url = null;
 
-	$this->assertEquals(5, save_thold($return_url));
+	expect(save_thold($return_url))->toEqual(5);
 
 	$applied = [];
 
@@ -219,5 +219,5 @@ test('template linked save updates the threshold being edited', function (): voi
 		}
 	}
 
-	$this->assertSame([[5, 2]], $applied);
+	expect($applied)->toBe([[5, 2]]);
 });

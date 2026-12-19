@@ -40,12 +40,12 @@ test('recent seconds uses only offered windows', function ($setting, int $expect
 		CactiStubs::$configOptions['thold_recent_time'] = $setting;
 	}
 
-	$this->assertSame($expected, thold_recent_seconds());
+	expect(thold_recent_seconds())->toBe($expected);
 })->with(thold_recent_recovery_recentTimeProvider());
 
 test('offered windows and refresh intervals', function (): void {
-	$this->assertSame([600, 1200, 1800, 3600, 7200, 14400, 28800], array_keys(thold_recent_times()));
-	$this->assertSame([0, 30, 60, 120, 300, 600], array_keys(thold_refresh_intervals()));
+	expect(array_keys(thold_recent_times()))->toBe([600, 1200, 1800, 3600, 7200, 14400, 28800]);
+	expect(array_keys(thold_refresh_intervals()))->toBe([0, 30, 60, 120, 300, 600]);
 });
 
 test('recovered filters use the recent window', function (): void {
@@ -55,27 +55,27 @@ test('recovered filters use the recent window', function (): void {
 	$recovered = thold_get_state_filter('108');
 
 	// Recovered is exactly the Ok status plus a recent restoral, so the pill and the filter agree
-	$this->assertSame('(' . thold_severity_sql() . ' = 5 AND ' . thold_recent_restoral_sql() . ')', $recovered);
-	$this->assertStringContainsString('tl.status IN (0, 5)', $recovered);
-	$this->assertStringContainsString('UNIX_TIMESTAMP() - 7200', $recovered);
+	expect($recovered)->toBe('(' . thold_severity_sql() . ' = 5 AND ' . thold_recent_restoral_sql() . ')');
+	expect($recovered)->toContain('tl.status IN (0, 5)');
+	expect($recovered)->toContain('UNIX_TIMESTAMP() - 7200');
 
 	CactiStubs::$requestVars['state'] = '105';
-	$this->assertSame('(' . thold_severity_sql() . ' = 5 AND NOT ' . thold_recent_restoral_sql() . ')', thold_get_state_filter('105'));
+	expect(thold_get_state_filter('105'))->toBe('(' . thold_severity_sql() . ' = 5 AND NOT ' . thold_recent_restoral_sql() . ')');
 
 	CactiStubs::$requestVars['state'] = '0';
 	$breached = thold_get_state_filter('0');
 
 	CactiStubs::$requestVars['state'] = '8';
-	$this->assertSame('(' . $breached . ' OR ' . $recovered . ')', thold_get_state_filter('8'));
+	expect(thold_get_state_filter('8'))->toBe('(' . $breached . ' OR ' . $recovered . ')');
 });
 
 test('status sort ranks recovered between notice and ok', function (): void {
-	$this->assertSame('(CASE WHEN ' . thold_recently_recovered_sql() . ' THEN 4.5 ELSE ' . thold_severity_sql() . ' END)', thold_status_rank_sql());
+	expect(thold_status_rank_sql())->toBe('(CASE WHEN ' . thold_recently_recovered_sql() . ' THEN 4.5 ELSE ' . thold_severity_sql() . ' END)');
 });
 
 test('event times skip the query without ids', function (): void {
-	$this->assertSame([], thold_get_event_times([0, '']));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	expect(thold_get_event_times([0, '']))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
 });
 
 test('event times return last breach and recent restoral', function (): void {
@@ -88,30 +88,30 @@ test('event times return last breach and recent restoral', function (): void {
 	$before = time();
 	$times  = thold_get_event_times([3, '9']);
 
-	$this->assertSame([
+	expect($times)->toBe([
 		3 => ['breach' => 1700000000, 'restoral' => 1700000600],
 		9 => ['breach' => null, 'restoral' => null],
-	], $times);
+	]);
 
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
-	$this->assertStringContainsString('status IN (1, 2, 3, 4, 6, 7, 8)', $call['sql']);
-	$this->assertStringContainsString('WHERE threshold_id IN (?, ?)', $call['sql']);
-	$this->assertSame([3, 9], array_slice($call['params'], 1));
-	$this->assertGreaterThanOrEqual($before - 600, $call['params'][0]);
-	$this->assertLessThanOrEqual(time() - 600, $call['params'][0]);
+	expect($call['sql'])->toContain('status IN (1, 2, 3, 4, 6, 7, 8)');
+	expect($call['sql'])->toContain('WHERE threshold_id IN (?, ?)');
+	expect(array_slice($call['params'], 1))->toBe([3, 9]);
+	expect($call['params'][0])->toBeGreaterThanOrEqual($before - 600);
+	expect($call['params'][0])->toBeLessThanOrEqual(time() - 600);
 });
 
 test('auto refresh script is scoped to its form', function (): void {
 	$script = thold_auto_refresh_script('form_devices');
 
-	$this->assertStringContainsString('function tholdScheduleRefresh()', $script);
-	$this->assertSame(2, substr_count($script, '$("#form_devices #auto_refresh")'));
-	$this->assertStringContainsString('applyFilter();', $script);
+	expect($script)->toContain('function tholdScheduleRefresh()');
+	expect(substr_count($script, '$("#form_devices #auto_refresh")'))->toBe(2);
+	expect($script)->toContain('applyFilter();');
 });
 
 test('auto refresh waits while the search text is being edited', function (): void {
 	$script = thold_auto_refresh_script('thold');
 
-	$this->assertStringContainsString('$("#thold #rfilter").val() !== $("#thold #rfilter").prop(\'defaultValue\')', $script);
+	expect($script)->toContain('$("#thold #rfilter").val() !== $("#thold #rfilter").prop(\'defaultValue\')');
 });

@@ -64,27 +64,27 @@ beforeAll(function (): void {
 });
 
 test('arithmetic operations', function ($x, $y, $op, $expected): void {
-	$this->assertEqualsWithDelta($expected, thold_rpn($x, $y, $op), 1.0e-9);
+	expect(thold_rpn($x, $y, $op))->toEqualWithDelta($expected, 1.0e-9);
 })->with(thold_rpn_cdef_arithmeticProvider());
 
 test('division by zero returns the invalid sentinel', function (): void {
-	$this->assertSame('', thold_rpn(8, 0, THOLD_RPN_CDEF_DIV));
+	expect(thold_rpn(8, 0, THOLD_RPN_CDEF_DIV))->toBe('');
 });
 
 test('modulo by zero returns the invalid sentinel instead of throwing', function (): void {
-	$this->assertSame('', thold_rpn(8, 0, THOLD_RPN_CDEF_MOD));
+	expect(thold_rpn(8, 0, THOLD_RPN_CDEF_MOD))->toBe('');
 });
 
 test('non numeric operands return the invalid sentinel', function ($x, $y): void {
-	$this->assertSame('', thold_rpn($x, $y, THOLD_RPN_CDEF_ADD));
+	expect(thold_rpn($x, $y, THOLD_RPN_CDEF_ADD))->toBe('');
 	expect(CactiStubs::$log)->not->toBeEmpty();
 })->with(thold_rpn_cdef_nonNumericProvider());
 
 test('unknown operands are treated as zero', function (): void {
-	$this->assertSame(2, thold_rpn('U', 2, THOLD_RPN_CDEF_ADD));
-	$this->assertSame(2, thold_rpn(2, 'U', THOLD_RPN_CDEF_ADD));
+	expect(thold_rpn('U', 2, THOLD_RPN_CDEF_ADD))->toBe(2);
+	expect(thold_rpn(2, 'U', THOLD_RPN_CDEF_ADD))->toBe(2);
 });
 
 test('unrecognised operation returns the invalid sentinel', function (): void {
-	$this->assertSame('', thold_rpn(8, 2, 99));
+	expect(thold_rpn(8, 2, 99))->toBe('');
 });

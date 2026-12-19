@@ -141,8 +141,8 @@ test('time based alert easing to warning is logged as alert to warning', functio
 		'time_warning_fail_trigger' => 3,
 	], 0, 0)->poll();
 
-	$this->assertSame([ST_NOTIFYAW], $outcome->logStatuses());
-	$this->assertStringStartsWith('ALERT > WARNING:', warning_and_restoral_routing_loggedDescriptions()[0]);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAW]);
+	expect(warning_and_restoral_routing_loggedDescriptions()[0])->toStartWith('ALERT > WARNING:');
 });
 
 test('time based alert restoral goes to the alert recipients', function (): void {
@@ -154,7 +154,7 @@ test('time based alert restoral goes to the alert recipients', function (): void
 		'notify_warning_extra'      => 'warn@example.org',
 	], 2, 0)->alertRecipient('ops@example.org')->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertStringStartsWith('ops@example.org', $outcome->recipients()[0]);
-	$this->assertSame([ST_NOTIFYRS], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->recipients()[0])->toStartWith('ops@example.org');
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRS]);
 });

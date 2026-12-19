@@ -108,6 +108,6 @@ test('the create link carries the graph id as an integer', function (): void {
 	thold_graph_button([1 => ['local_graph_id' => '10"><b>', 'rra' => 5]]);
 	$html = ob_get_clean();
 
-	$this->assertStringContainsString('thold.php?action=add&amp;usetemplate=1&amp;local_graph_id=10" title=', $html);
+	expect($html)->toContain('thold.php?action=add&amp;usetemplate=1&amp;local_graph_id=10" title=');
 	expect($html)->not->toContain('<b>');
 });

@@ -67,7 +67,7 @@ test('adrain with an identifier only takes that processes rows', function (): vo
 test('adrain without an identifier fails closed', function (): void {
 	thold_notification_execute();
 
-	$this->assertSame([], notification_queue_claim_queueQueries());
+	expect(notification_queue_claim_queueQueries())->toBe([]);
 	expect(CactiStubs::$log)->not->toBeEmpty();
 });
 
@@ -95,11 +95,11 @@ test('the drain respects arecord limit', function (): void {
 });
 
 test('aclaim recovers orphans then takes only unheld rows', function (): void {
-	$this->assertSame(0, thold_notification_claim(0));
+	expect(thold_notification_claim(0))->toBe(0);
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 	CactiStubs::willReturn('db_affected_rows', 3);
 
-	$this->assertSame(3, thold_notification_claim(4242));
+	expect(thold_notification_claim(4242))->toBe(3);
 
 	$calls = array_values(array_filter(CactiStubs::$calls, static function ($call) {
 		return $call['fn'] === 'db_execute_prepared';
@@ -108,8 +108,8 @@ test('aclaim recovers orphans then takes only unheld rows', function (): void {
 	expect($calls)->toHaveCount(2);
 	expect($calls[0]['sql'])->toContain('LEFT JOIN processes');
 	expect($calls[0]['sql'])->toContain('p.pid IS NULL');
-	$this->assertSame(['thold_notify', 'child'], $calls[0]['params']);
-	$this->assertStringContainsString('(next_attempt IS NULL OR next_attempt <= NOW())', $calls[1]['sql']);
+	expect($calls[0]['params'])->toBe(['thold_notify', 'child']);
+	expect($calls[1]['sql'])->toContain('(next_attempt IS NULL OR next_attempt <= NOW())');
 	expect($calls[1]['sql'])->toContain('AND process_id = 0');
 	expect($calls[1]['sql'])->toContain('LIMIT 500');
 	expect($calls[1]['params'])->toBe([4242]);
@@ -124,8 +124,8 @@ test('aclaim skips the recovery update when no orphan exists', function (): void
 });
 
 test('arelease returns only the workers unfinished rows', function (): void {
-	$this->assertTrue(thold_notification_release_claim(0));
-	$this->assertTrue(thold_notification_release_claim(4242));
+	expect(thold_notification_release_claim(0))->toBeTrue();
+	expect(thold_notification_release_claim(4242))->toBeTrue();
 
 	$calls = CactiStubs::$calls;
 	$call  = end($calls);
@@ -141,19 +141,16 @@ test('database lease operations are connection scoped', function (): void {
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 
-	$this->assertSame('thold_notify_child_2', thold_notification_lock_name(2));
-	$this->assertTrue(thold_notification_acquire_lock(2));
-	$this->assertTrue(thold_notification_owns_lock(2));
-	$this->assertTrue(thold_notification_release_lock(2));
+	expect(thold_notification_lock_name(2))->toBe('thold_notify_child_2');
+	expect(thold_notification_acquire_lock(2))->toBeTrue();
+	expect(thold_notification_owns_lock(2))->toBeTrue();
+	expect(thold_notification_release_lock(2))->toBeTrue();
 
-	$this->assertSame(
-		[
+	expect(array_column(CactiStubs::$calls, 'sql'))->toBe([
 			"SELECT GET_LOCK(CONCAT(DATABASE(), ':', ?), 0)",
 			"SELECT IS_USED_LOCK(CONCAT(DATABASE(), ':', ?)) = CONNECTION_ID()",
 			"SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':', ?))",
-		],
-		array_column(CactiStubs::$calls, 'sql')
-	);
+		]);
 
 	foreach (CactiStubs::$calls as $call) {
 		expect($call['params'])->toBe(['thold_notify_child_2']);
@@ -161,40 +158,34 @@ test('database lease operations are connection scoped', function (): void {
 });
 
 test('registration requires the lease and handles query failures', function (): void {
-	$this->assertFalse(thold_notification_register_process(2, 300, static function () {
+	expect(thold_notification_register_process(2, 300, static function () {
 		return false;
-	}));
-	$this->assertSame(['cacti_log'], array_column(CactiStubs::$calls, 'fn'));
+	}))->toBeFalse();
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['cacti_log']);
 	expect(CactiStubs::$log)->not->toBeEmpty();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', false);
 
-	$this->assertFalse(thold_notification_register_process(2, 300, static function () {
+	expect(thold_notification_register_process(2, 300, static function () {
 		return true;
-	}));
-	$this->assertSame(
-		['db_fetch_row_prepared', 'db_fetch_cell_prepared'],
-		array_column(CactiStubs::$calls, 'fn')
-	);
+	}))->toBeFalse();
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['db_fetch_row_prepared', 'db_fetch_cell_prepared']);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
-	$this->assertTrue(thold_notification_register_process(2, 300, static function () {
+	expect(thold_notification_register_process(2, 300, static function () {
 		return true;
-	}));
-	$this->assertSame(
-		['db_fetch_row_prepared', 'register_process_start'],
-		array_column(CactiStubs::$calls, 'fn')
-	);
+	}))->toBeTrue();
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['db_fetch_row_prepared', 'register_process_start']);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
 	CactiStubs::willReturn('register_process_start', false);
 
-	$this->assertFalse(thold_notification_register_process(2, 300, static function () {
+	expect(thold_notification_register_process(2, 300, static function () {
 		return true;
-	}));
+	}))->toBeFalse();
 	$last = end(CactiStubs::$calls);
 	expect($last['fn'])->toBe('db_fetch_cell_prepared');
 	expect($last['sql'])->toContain('RELEASE_LOCK');
@@ -215,67 +206,64 @@ test('registration uses liveness and bounded heartbeat fallbacks', function (): 
 	};
 
 	CactiStubs::willReturn('db_fetch_row_prepared', $process);
-	$this->assertFalse(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return true;
-	}, $same_process));
+	}, $same_process))->toBeFalse();
 
 	CactiStubs::reset();
 	$fresh                 = $process;
 	$fresh['heartbeat_at'] = 900;
 	CactiStubs::willReturn('db_fetch_row_prepared', $fresh);
-	$this->assertFalse(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return null;
-	}));
+	}))->toBeFalse();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $fresh);
-	$this->assertTrue(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return false;
-	}));
+	}))->toBeTrue();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $process);
-	$this->assertTrue(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return null;
-	}));
+	}))->toBeTrue();
 
 	CactiStubs::reset();
 	$expired                      = $process;
 	$expired['heartbeat_at']      = 100;
 	$expired['current_timestamp'] = 2000;
 	CactiStubs::willReturn('db_fetch_row_prepared', $expired);
-	$this->assertFalse(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return true;
 	}, static function () {
 		return 1600;
-	}));
+	}))->toBeFalse();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $expired);
-	$this->assertTrue(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return true;
 	}, static function () {
 		return 700;
-	}));
+	}))->toBeTrue();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $expired);
-	$this->assertFalse(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return true;
 	}, static function () {
 		return false;
-	}));
+	}))->toBeFalse();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $process);
-	$this->assertTrue(thold_notification_register_process(2, 300, $lock, static function () {
+	expect(thold_notification_register_process(2, 300, $lock, static function () {
 		return false;
-	}));
-	$this->assertSame(
-		['db_fetch_row_prepared', 'db_execute_prepared', 'unregister_process', 'register_process_start'],
-		array_column(CactiStubs::$calls, 'fn')
-	);
-	$this->assertSame(['thold_notify', 'child', 2, 42], CactiStubs::$calls[2]['params']);
+	}))->toBeTrue();
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['db_fetch_row_prepared', 'db_execute_prepared', 'unregister_process', 'register_process_start']);
+	expect(CactiStubs::$calls[2]['params'])->toBe(['thold_notify', 'child', 2, 42]);
 });
 
 test('process probe distinguishes death from permission errors', function (): void {
@@ -283,54 +271,54 @@ test('process probe distinguishes death from permission errors', function (): vo
 		return false;
 	};
 
-	$this->assertTrue(thold_notification_probe_process(42, static function () {
+	expect(thold_notification_probe_process(42, static function () {
 		return 42;
-	}));
-	$this->assertTrue(thold_notification_probe_process(42, $missing, static function () {
+	}))->toBeTrue();
+	expect(thold_notification_probe_process(42, $missing, static function () {
 		return true;
-	}));
-	$this->assertTrue(thold_notification_probe_process(42, $missing, $missing, static function () {
+	}))->toBeTrue();
+	expect(thold_notification_probe_process(42, $missing, $missing, static function () {
 		return 1;
-	}));
-	$this->assertFalse(thold_notification_probe_process(42, $missing, $missing, static function () {
+	}))->toBeTrue();
+	expect(thold_notification_probe_process(42, $missing, $missing, static function () {
 		return 3;
-	}));
-	$this->assertNull(thold_notification_probe_process(42, $missing, false, false));
-	$this->assertNull(thold_notification_probe_process(42, $missing, $missing, false));
-	$this->assertNull(thold_notification_probe_process(42, $missing, $missing, static function () {
+	}))->toBeFalse();
+	expect(thold_notification_probe_process(42, $missing, false, false))->toBeNull();
+	expect(thold_notification_probe_process(42, $missing, $missing, false))->toBeNull();
+	expect(thold_notification_probe_process(42, $missing, $missing, static function () {
 		return 99;
-	}));
-	$this->assertTrue(thold_notification_probe_process(getmypid()));
-	$this->assertTrue(thold_notification_probe_process(getmypid(), $missing));
-	$this->assertContains(thold_notification_probe_process(2147483647, $missing, $missing), [false, null], true);
-	$this->assertFalse(thold_notification_probe_process(0));
+	}))->toBeNull();
+	expect(thold_notification_probe_process(getmypid()))->toBeTrue();
+	expect(thold_notification_probe_process(getmypid(), $missing))->toBeTrue();
+	expect([false, null])->toContain(thold_notification_probe_process(2147483647, $missing, $missing));
+	expect(thold_notification_probe_process(0))->toBeFalse();
 });
 
 test('process identity detects pid reuse', function (): void {
-	$this->assertNull(thold_notification_process_matches(0, 500, 1000));
-	$this->assertTrue(thold_notification_process_matches(42, 500, 1000, static function () {
+	expect(thold_notification_process_matches(0, 500, 1000))->toBeNull();
+	expect(thold_notification_process_matches(42, 500, 1000, static function () {
 		return 600;
-	}));
-	$this->assertTrue(thold_notification_process_matches(42, 500, 1000, static function () {
+	}))->toBeTrue();
+	expect(thold_notification_process_matches(42, 500, 1000, static function () {
 		return 495;
-	}));
-	$this->assertFalse(thold_notification_process_matches(42, 500, 1000, static function () {
+	}))->toBeTrue();
+	expect(thold_notification_process_matches(42, 500, 1000, static function () {
 		return 494;
-	}));
-	$this->assertNull(thold_notification_process_matches(42, 500, 1000, static function () {
+	}))->toBeFalse();
+	expect(thold_notification_process_matches(42, 500, 1000, static function () {
 		return false;
-	}));
-	$this->assertNull(thold_notification_process_matches(42, 500, 1000, static function () {
+	}))->toBeNull();
+	expect(thold_notification_process_matches(42, 500, 1000, static function () {
 		throw new RuntimeException('process probe failed');
-	}));
+	}))->toBeNull();
 });
 
 test('elapsed process time accepts linux and portable formats', function (): void {
-	$this->assertSame(83, thold_notification_elapsed_seconds('83'));
-	$this->assertSame(83, thold_notification_elapsed_seconds('01:23'));
-	$this->assertSame(3723, thold_notification_elapsed_seconds('01:02:03'));
-	$this->assertSame(90123, thold_notification_elapsed_seconds('1-01:02:03'));
-	$this->assertFalse(thold_notification_elapsed_seconds('unknown'));
+	expect(thold_notification_elapsed_seconds('83'))->toBe(83);
+	expect(thold_notification_elapsed_seconds('01:23'))->toBe(83);
+	expect(thold_notification_elapsed_seconds('01:02:03'))->toBe(3723);
+	expect(thold_notification_elapsed_seconds('1-01:02:03'))->toBe(90123);
+	expect(thold_notification_elapsed_seconds('unknown'))->toBeFalse();
 });
 
 test('process age probe falls back to portable ps output', function (): void {
@@ -341,15 +329,15 @@ test('process age probe falls back to portable ps output', function (): void {
 		return $field === 'etimes' ? [1, []] : [0, ['01:23']];
 	};
 
-	$this->assertSame(83, thold_notification_probe_elapsed(42, $runner));
-	$this->assertSame([['etimes', 42], ['etime', 42]], $fields);
-	$this->assertFalse(thold_notification_probe_elapsed(42, false));
-	$this->assertFalse(thold_notification_probe_elapsed(42, static function () {
+	expect(thold_notification_probe_elapsed(42, $runner))->toBe(83);
+	expect($fields)->toBe([['etimes', 42], ['etime', 42]]);
+	expect(thold_notification_probe_elapsed(42, false))->toBeFalse();
+	expect(thold_notification_probe_elapsed(42, static function () {
 		return [0, ['unknown']];
-	}));
-	$this->assertFalse(thold_notification_probe_elapsed(42, static function () {
+	}))->toBeFalse();
+	expect(thold_notification_probe_elapsed(42, static function () {
 		throw new RuntimeException('ps failed');
-	}));
+	}))->toBeFalse();
 });
 
 test('default process identity probe is timezone independent', function (): void {
@@ -359,7 +347,7 @@ test('default process identity probe is timezone independent', function (): void
 	try {
 		foreach (['UTC', 'America/Los_Angeles'] as $candidate) {
 			date_default_timezone_set($candidate);
-			$this->assertTrue(thold_notification_process_matches(getmypid(), $now, $now));
+			expect(thold_notification_process_matches(getmypid(), $now, $now))->toBeTrue();
 		}
 	} finally {
 		date_default_timezone_set($timezone);
@@ -375,13 +363,10 @@ test('default unix probe keeps alive worker registered', function (): void {
 		'current_timestamp' => $now,
 	]);
 
-	$this->assertFalse(thold_notification_register_process(2, 300, static function () {
+	expect(thold_notification_register_process(2, 300, static function () {
 		return true;
-	}));
-	$this->assertSame(
-		['db_fetch_row_prepared', 'db_fetch_cell_prepared', 'cacti_log'],
-		array_column(CactiStubs::$calls, 'fn')
-	);
+	}))->toBeFalse();
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['db_fetch_row_prepared', 'db_fetch_cell_prepared', 'cacti_log']);
 });
 
 test('registration failure after reclaim releases the lease', function (): void {
@@ -393,11 +378,11 @@ test('registration failure after reclaim releases the lease', function (): void 
 	]);
 	CactiStubs::willReturn('register_process_start', false);
 
-	$this->assertFalse(thold_notification_register_process(2, 300, static function () {
+	expect(thold_notification_register_process(2, 300, static function () {
 		return true;
 	}, static function () {
 		return false;
-	}));
+	}))->toBeFalse();
 	$last = end(CactiStubs::$calls);
 	expect($last['fn'])->toBe('db_fetch_cell_prepared');
 	expect($last['sql'])->toContain('RELEASE_LOCK');
@@ -408,9 +393,9 @@ test('asuspended run releases its claim and remains scoped', function (): void {
 	CactiStubs::willReturn('db_affected_rows', 2);
 	$heartbeats = 0;
 
-	$this->assertSame(2, thold_notification_run(77, 'all', static function () use (&$heartbeats) {
+	expect(thold_notification_run(77, 'all', static function () use (&$heartbeats) {
 		$heartbeats++;
-	}));
+	}))->toBe(2);
 	expect($heartbeats)->toBe(5);
 
 	foreach (notification_queue_claim_queueQueries() as $sql) {
@@ -439,9 +424,9 @@ test('aheartbeat failure cannot skip claim release', function (): void {
 			}
 		});
 
-		$this->fail('Expected the heartbeat failure to propagate.');
+		test()->fail('Expected the heartbeat failure to propagate.');
 	} catch (RuntimeException $error) {
-		$this->assertSame('heartbeat failed', $error->getMessage());
+		expect($error->getMessage())->toBe('heartbeat failed');
 	}
 
 	$calls   = CactiStubs::$calls;
@@ -481,45 +466,45 @@ test('queue loops heartbeat for every record', function (): void {
 });
 
 test('unknown topic message is bound and truncated', function (): void {
-	$this->assertTrue(thold_notification_reject_unknown_topic(91, 77, str_repeat('é', 200)));
+	expect(thold_notification_reject_unknown_topic(91, 77, str_repeat('é', 200)))->toBeTrue();
 	$call = end(CactiStubs::$calls);
 
 	expect($call['fn'])->toBe('db_execute_prepared');
-	$this->assertSame(128, mb_strlen($call['params'][0], 'UTF-8'));
-	$this->assertSame([91, 77], array_slice($call['params'], 1));
+	expect(mb_strlen($call['params'][0], 'UTF-8'))->toBe(128);
+	expect(array_slice($call['params'], 1))->toBe([91, 77]);
 	expect($call['sql'])->toContain('AND process_id = ?');
 });
 
 test('completion database failure uses asafe terminal fallback', function (): void {
 	CactiStubs::willReturn('db_execute_prepared', false);
 
-	$this->assertTrue(thold_notification_complete('UPDATE notification_queue SET event_processed = 1', [77], [91], 77));
+	expect(thold_notification_complete('UPDATE notification_queue SET event_processed = 1', [77], [91], 77))->toBeTrue();
 	$calls = CactiStubs::callsTo('db_execute_prepared');
 	expect($calls)->toHaveCount(2);
 	expect($calls[1]['sql'])->toContain('Completion update failed');
-	$this->assertSame([91, 77], $calls[1]['params']);
+	expect($calls[1]['params'])->toBe([91, 77]);
 });
 
 test('completion aborts when both database updates fail', function (): void {
 	CactiStubs::willReturn('db_execute_prepared', false);
 	CactiStubs::willReturn('db_execute_prepared', false);
 
-	$this->expectException(UnexpectedValueException::class);
-	$this->expectExceptionMessage('database update failed');
-	thold_notification_complete('UPDATE notification_queue SET event_processed = 1', [77], [91], 77);
+	expect(static function (): void {
+		thold_notification_complete('UPDATE notification_queue SET event_processed = 1', [77], [91], 77);
+	})->toThrow(UnexpectedValueException::class, 'database update failed');
 });
 
 test('notification errors normalize invalid utf8', function (): void {
 	$message = thold_notification_error_message("\xff\xfe" . str_repeat('a', 200));
 
-	$this->assertTrue(mb_check_encoding($message, 'UTF-8'));
-	$this->assertLessThanOrEqual(128, mb_strlen($message, 'UTF-8'));
+	expect(mb_check_encoding($message, 'UTF-8'))->toBeTrue();
+	expect(mb_strlen($message, 'UTF-8'))->toBeLessThanOrEqual(128);
 });
 
 test('completion rejects an empty claim', function (): void {
-	$this->expectException(RuntimeException::class);
-	$this->expectExceptionMessage('queue row(s)');
-	thold_notification_complete('UPDATE notification_queue SET event_processed = 1', [77], [], 77);
+	expect(static function (): void {
+		thold_notification_complete('UPDATE notification_queue SET event_processed = 1', [77], [], 77);
+	})->toThrow(RuntimeException::class, 'queue row(s)');
 });
 
 test('revoked single row claim is logged and aborts the drain', function (): void {
@@ -532,25 +517,25 @@ test('revoked single row claim is logged and aborts the drain', function (): voi
 			[91],
 			77
 		);
-		$this->fail('Expected revoked ownership to stop the drain.');
+		test()->fail('Expected revoked ownership to stop the drain.');
 	} catch (RuntimeException $error) {
-		$this->assertStringContainsString('queue row(s) 91', $error->getMessage());
+		expect($error->getMessage())->toContain('queue row(s) 91');
 	}
 
-	$this->assertStringContainsString('process 77', end(CactiStubs::$log));
+	expect(end(CactiStubs::$log))->toContain('process 77');
 });
 
 test('partially revoked grouped claim is logged and aborts the drain', function (): void {
 	CactiStubs::willReturn('db_affected_rows', 1);
 
-	$this->expectException(RuntimeException::class);
-	$this->expectExceptionMessage('queue row(s) 91, 92');
-	thold_notification_complete(
-		'UPDATE notification_queue SET event_processed = 1 WHERE id IN (91, 92) AND process_id = ?',
-		[77],
-		[91, 92],
-		77
-	);
+	expect(static function (): void {
+		thold_notification_complete(
+			'UPDATE notification_queue SET event_processed = 1 WHERE id IN (91, 92) AND process_id = ?',
+			[77],
+			[91, 92],
+			77
+		);
+	})->toThrow(RuntimeException::class, 'queue row(s) 91, 92');
 });
 
 test('device command and grouped mail complete', function (): void {
@@ -601,10 +586,10 @@ test('device command and grouped mail complete', function (): void {
 	expect($updates)->toHaveCount(2);
 	expect($updates[0]['params'][3])->toBe(101);
 	expect($updates[0]['params'][4])->toBe(77);
-	$this->assertSame(128, strlen($updates[0]['params'][1]));
+	expect(strlen($updates[0]['params'][1]))->toBe(128);
 	expect($updates[1]['params'][0])->toBe(1);
-	$this->assertSame(128, mb_strlen($updates[1]['params'][1], 'UTF-8'));
-	$this->assertSame([102, 77], array_slice($updates[1]['params'], -2));
+	expect(mb_strlen($updates[1]['params'][1], 'UTF-8'))->toBe(128);
+	expect(array_slice($updates[1]['params'], -2))->toBe([102, 77]);
 	expect($updates[0]['sql'])->toContain('AND process_id = ?');
 	expect($updates[1]['sql'])->toContain('AND process_id = ?');
 	expect($heartbeats)->toBe(3);
@@ -627,8 +612,8 @@ test('queued commands start from acleared environment', function (): void {
 		try {
 			$process(77, 'all', 0);
 
-			$this->assertFalse(getenv('THOLD_STALE'), $topic);
-			$this->assertSame('INC-7', getenv('THOLD_EXTERNAL_ID'), $topic);
+			expect(getenv('THOLD_STALE'))->toBeFalse($topic);
+			expect(getenv('THOLD_EXTERNAL_ID'))->toBe('INC-7', $topic);
 		} finally {
 			thold_clear_environ();
 		}
@@ -658,8 +643,8 @@ test('individual device mail completion requires its owner', function (): void {
 	$call = end(CactiStubs::$calls);
 
 	expect($call['sql'])->toContain('AND process_id = ?');
-	$this->assertSame(128, mb_strlen($call['params'][1], 'UTF-8'));
-	$this->assertSame([104, 77], array_slice($call['params'], -2));
+	expect(mb_strlen($call['params'][1], 'UTF-8'))->toBe(128);
+	expect(array_slice($call['params'], -2))->toBe([104, 77]);
 });
 
 test('grouped device mail decodes each attachment once', function (): void {
@@ -693,10 +678,10 @@ test('grouped device mail decodes each attachment once', function (): void {
 	process_device_notifications(77, 'all', 0);
 
 	expect(CactiStubs::$mail)->toHaveCount(1);
-	$this->assertSame([
+	expect(CactiStubs::$mail[0]['attachments'])->toBe([
 		['attachment' => "\x89PNG first", 'filename' => 'first.png'],
 		['attachment' => "\x89PNG second", 'filename' => 'second.png'],
-	], CactiStubs::$mail[0]['attachments']);
+	]);
 });
 
 test('non device command completes with its environment', function (): void {
@@ -716,7 +701,7 @@ test('non device command completes with its environment', function (): void {
 	$call = end(CactiStubs::$calls);
 	expect($call['fn'])->toBe('db_execute_prepared');
 	expect($call['sql'])->toContain('event_processed = 1');
-	$this->assertSame(128, strlen($call['params'][1]));
+	expect(strlen($call['params'][1]))->toBe(128);
 	expect($call['params'][3])->toBe(103);
 	expect($call['params'][4])->toBe(77);
 	expect($call['sql'])->toContain('AND process_id = ?');
@@ -745,22 +730,19 @@ test('non device mail completion requires its owner', function (): void {
 	$call = end(CactiStubs::$calls);
 
 	expect($call['sql'])->toContain('AND process_id = ?');
-	$this->assertSame(128, mb_strlen($call['params'][1], 'UTF-8'));
-	$this->assertSame([105, 77], array_slice($call['params'], -2));
+	expect(mb_strlen($call['params'][1], 'UTF-8'))->toBe(128);
+	expect(array_slice($call['params'], -2))->toBe([105, 77]);
 });
 
 test('cleanup releases and unregisters only once', function (): void {
 	$registered = true;
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 
-	$this->assertTrue(thold_notification_cleanup(77, 2, $registered));
+	expect(thold_notification_cleanup(77, 2, $registered))->toBeTrue();
 	expect($registered)->toBeFalse();
-	$this->assertSame(
-		['db_execute_prepared', 'unregister_process', 'db_fetch_cell_prepared'],
-		array_column(CactiStubs::$calls, 'fn')
-	);
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['db_execute_prepared', 'unregister_process', 'db_fetch_cell_prepared']);
 
-	$this->assertTrue(thold_notification_cleanup(77, 2, $registered));
+	expect(thold_notification_cleanup(77, 2, $registered))->toBeTrue();
 	expect(CactiStubs::$calls)->toHaveCount(3);
 });
 
@@ -768,7 +750,7 @@ test('cleanup reports aclaim release failure', function (): void {
 	$registered = true;
 	CactiStubs::willReturn('db_execute_prepared', false);
 
-	$this->assertFalse(thold_notification_cleanup(77, 2, $registered));
+	expect(thold_notification_cleanup(77, 2, $registered))->toBeFalse();
 	expect($registered)->toBeFalse();
 	expect(CactiStubs::$log)->not->toBeEmpty();
 });
@@ -789,7 +771,7 @@ test('named shutdown is idempotent', function (): void {
 test('main installs shutdown before registration and fails closed', function (): void {
 	$events = [];
 
-	$this->assertFalse(thold_notification_main(
+	expect(thold_notification_main(
 		2,
 		300,
 		77,
@@ -806,15 +788,15 @@ test('main installs shutdown before registration and fails closed', function ():
 
 			return 0;
 		}
-	));
-	$this->assertSame(['shutdown:thold_notification_shutdown', 'register:2:300'], $events);
+	))->toBeFalse();
+	expect($events)->toBe(['shutdown:thold_notification_shutdown', 'register:2:300']);
 	expect($GLOBALS['notification_registered'])->toBeFalse();
 });
 
 test('main logs and cleans up aregistration exception', function (): void {
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 
-	$this->assertFalse(thold_notification_main(
+	expect(thold_notification_main(
 		2,
 		300,
 		77,
@@ -826,14 +808,11 @@ test('main logs and cleans up aregistration exception', function (): void {
 		static function () {
 			throw new RuntimeException('drain must not run');
 		}
-	));
+	))->toBeFalse();
 
-	$this->assertStringContainsString('registration failed', end(CactiStubs::$log));
+	expect(end(CactiStubs::$log))->toContain('registration failed');
 	expect($GLOBALS['notification_registered'])->toBeFalse();
-	$this->assertSame(
-		['cacti_log', 'db_execute_prepared', 'unregister_process', 'db_fetch_cell_prepared'],
-		array_column(CactiStubs::$calls, 'fn')
-	);
+	expect(array_column(CactiStubs::$calls, 'fn'))->toBe(['cacti_log', 'db_execute_prepared', 'unregister_process', 'db_fetch_cell_prepared']);
 });
 
 test('main runs the lease heartbeat and always cleans up', function (): void {
@@ -841,7 +820,7 @@ test('main runs the lease heartbeat and always cleans up', function (): void {
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 
-	$this->assertTrue(thold_notification_main(
+	expect(thold_notification_main(
 		2,
 		300,
 		77,
@@ -859,29 +838,26 @@ test('main runs the lease heartbeat and always cleans up', function (): void {
 
 			return 4;
 		}
-	));
-	$this->assertSame(
-		['shutdown:thold_notification_shutdown', 'register:2:300', 'run:77:all'],
-		$events
-	);
+	))->toBeTrue();
+	expect($events)->toBe(['shutdown:thold_notification_shutdown', 'register:2:300', 'run:77:all']);
 	expect($GLOBALS['notification_registered'])->toBeFalse();
 	expect($GLOBALS['thread'])->toBe(2);
-	$this->assertContains('heartbeat_process', array_column(CactiStubs::$calls, 'fn'));
-	$this->assertStringContainsString('Notifications:4', end(CactiStubs::$log));
+	expect(array_column(CactiStubs::$calls, 'fn'))->toContain('heartbeat_process');
+	expect(end(CactiStubs::$log))->toContain('Notifications:4');
 });
 
 test('heartbeat throws as soon as the lease is lost', function (): void {
 	CactiStubs::willReturn('db_fetch_cell_prepared', 0);
 
-	$this->expectException(RuntimeException::class);
-	$this->expectExceptionMessage('Notification worker lease was lost.');
-	thold_notification_heartbeat(2);
+	expect(static function (): void {
+		thold_notification_heartbeat(2);
+	})->toThrow(RuntimeException::class, 'Notification worker lease was lost.');
 });
 
 test('main logs lease loss and returns failure after cleanup', function (): void {
 	CactiStubs::willReturn('db_fetch_cell_prepared', 1);
 
-	$this->assertFalse(thold_notification_main(
+	expect(thold_notification_main(
 		2,
 		300,
 		77,
@@ -893,7 +869,7 @@ test('main logs lease loss and returns failure after cleanup', function (): void
 		static function () {
 			throw new RuntimeException('lease lost');
 		}
-	));
+	))->toBeFalse();
 	expect($GLOBALS['notification_registered'])->toBeFalse();
-	$this->assertStringContainsString('lease lost', end(CactiStubs::$log));
+	expect(end(CactiStubs::$log))->toContain('lease lost');
 });

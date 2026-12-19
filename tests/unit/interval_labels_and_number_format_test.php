@@ -75,37 +75,37 @@ test('polling labels name their own count', function (): void {
 });
 
 test('an unscaled binary value has no bare i', function (): void {
-	$this->assertSame('900.00', thold_format_number(900, 2, 1024, true, true));
+	expect(thold_format_number(900, 2, 1024, true, true))->toBe('900.00');
 });
 
 test('ascaled binary value keeps its prefix i', function (): void {
-	$this->assertSame('1.50 Ki', thold_format_number(1536, 2, 1024, true, true));
-	$this->assertSame('1.50 K', thold_format_number(1536, 2, 1024, false, true));
+	expect(thold_format_number(1536, 2, 1024, true, true))->toBe('1.50 Ki');
+	expect(thold_format_number(1536, 2, 1024, false, true))->toBe('1.50 K');
 });
 
 test('each prefix tier is formatted', function ($value, $base, $expected): void {
-	$this->assertSame($expected, thold_format_number($value, 2, $base, true, true));
+	expect(thold_format_number($value, 2, $base, true, true))->toBe($expected);
 })->with(interval_labels_and_number_format_prefixTiers());
 
 test('afixed units suffix still replaces the binary prefix', function (): void {
-	$this->assertSame('900.00 bps', thold_format_number(900, 2, 1024, true, false, 'bps'));
-	$this->assertSame('1.50 K bps', thold_format_number(1536, 2, 1024, true, true, 'bps'));
+	expect(thold_format_number(900, 2, 1024, true, false, 'bps'))->toBe('900.00 bps');
+	expect(thold_format_number(1536, 2, 1024, true, true, 'bps'))->toBe('1.50 K bps');
 });
 
 test('abaseline range is labelled in steps of its data source', function (): void {
 	$timearray = interval_labels_and_number_format_labels(300)['timearray'];
 
-	$this->assertSame('40 Minutes', thold_baseline_range_label($timearray, 2400, 300));
-	$this->assertSame('40 Minutes', thold_baseline_range_label($timearray, '2400', '300'));
+	expect(thold_baseline_range_label($timearray, 2400, 300))->toBe('40 Minutes');
+	expect(thold_baseline_range_label($timearray, '2400', '300'))->toBe('40 Minutes');
 });
 
 test('abaseline range without astep or label is adash', function (): void {
 	$timearray = interval_labels_and_number_format_labels(300)['timearray'];
 
-	$this->assertSame('-', thold_baseline_range_label($timearray, 2400, 0));
-	$this->assertSame('-', thold_baseline_range_label($timearray, 2400, null));
-	$this->assertSame('-', thold_baseline_range_label($timearray, 2400, ''));
-	$this->assertSame('-', thold_baseline_range_label($timearray, 300 * 99999, 300));
+	expect(thold_baseline_range_label($timearray, 2400, 0))->toBe('-');
+	expect(thold_baseline_range_label($timearray, 2400, null))->toBe('-');
+	expect(thold_baseline_range_label($timearray, 2400, ''))->toBe('-');
+	expect(thold_baseline_range_label($timearray, 300 * 99999, 300))->toBe('-');
 });
 
 test('reference types survive amissing poller interval', function (): void {
@@ -114,5 +114,5 @@ test('reference types survive amissing poller interval', function (): void {
 
 	unset($GLOBALS['step']);
 
-	$this->assertSame([2400 => '8 Pollings'], get_reference_types());
+	expect(get_reference_types())->toBe([2400 => '8 Pollings']);
 });

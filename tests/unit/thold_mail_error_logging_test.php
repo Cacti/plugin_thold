@@ -49,14 +49,11 @@ CactiStubs::$configOptions['thold_from_email'] = 'cacti@example.org';
 test('afailed send is logged', function (): void {
 	CactiStubs::willReturn('mailer', 'SMTP Error: Could not connect to SMTP host.');
 
-	$this->assertSame('SMTP Error: Could not connect to SMTP host.', thold_mail_error_logging_send());
-	$this->assertSame(
-		["ERROR: Sending Email Failed To:ops@example.org,noc@example.org Subject:ALERT: CPU.  Error was:'SMTP Error: Could not connect to SMTP host.'"],
-		thold_mail_error_logging_failureLog()
-	);
+	expect(thold_mail_error_logging_send())->toBe('SMTP Error: Could not connect to SMTP host.');
+	expect(thold_mail_error_logging_failureLog())->toBe(["ERROR: Sending Email Failed To:ops@example.org,noc@example.org Subject:ALERT: CPU.  Error was:'SMTP Error: Could not connect to SMTP host.'"]);
 });
 
 test('asuccessful send logs no failure', function (): void {
-	$this->assertSame('', thold_mail_error_logging_send());
-	$this->assertSame([], thold_mail_error_logging_failureLog());
+	expect(thold_mail_error_logging_send())->toBe('');
+	expect(thold_mail_error_logging_failureLog())->toBe([]);
 });

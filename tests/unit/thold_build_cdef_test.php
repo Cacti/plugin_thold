@@ -29,7 +29,7 @@ beforeAll(function (): void {
 });
 
 test('fails closed when the current value is not numeric', function (): void {
-	$this->assertSame('', thold_build_cdef(1, '', 4, 5));
+	expect(thold_build_cdef(1, '', 4, 5))->toBe('');
 });
 
 test('evaluates aliteral addition cdef', function (): void {
@@ -39,7 +39,7 @@ test('evaluates aliteral addition cdef', function (): void {
 		['id' => 3, 'type' => 2, 'value' => 1],
 	]);
 
-	$this->assertSame(15, thold_build_cdef(1, 100, 4, 5));
+	expect(thold_build_cdef(1, 100, 4, 5))->toBe(15);
 });
 
 test('fails closed when aquery operand does not resolve', function (): void {
@@ -50,7 +50,7 @@ test('fails closed when aquery operand does not resolve', function (): void {
 	]);
 	CactiStubs::willReturn('db_fetch_cell_prepared', '');
 
-	$this->assertSame('', thold_build_cdef(1, 100, 4, 5));
+	expect(thold_build_cdef(1, 100, 4, 5))->toBe('');
 });
 
 test('evaluates when aquery operand resolves', function (): void {
@@ -61,7 +61,7 @@ test('evaluates when aquery operand resolves', function (): void {
 	]);
 	CactiStubs::willReturn('db_fetch_cell_prepared', 5);
 
-	$this->assertSame(15, thold_build_cdef(1, 100, 4, 5));
+	expect(thold_build_cdef(1, 100, 4, 5))->toBe(15);
 });
 
 test('keeps the original value when an operator lacks operands', function (): void {
@@ -70,5 +70,5 @@ test('keeps the original value when an operator lacks operands', function (): vo
 		['id' => 2, 'type' => 2, 'value' => 1],
 	]);
 
-	$this->assertSame(100, thold_build_cdef(1, 100, 4, 5));
+	expect(thold_build_cdef(1, 100, 4, 5))->toBe(100);
 });

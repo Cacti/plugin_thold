@@ -55,8 +55,8 @@ test('alert restoral is mailed while awaiting acknowledgment', function (): void
 		'notify_warning' => 2,
 	]))->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
-	$this->assertSame(STAT_NORMAL, $outcome->persistedAlertState());
+	expect($outcome->mailCount())->toBe(2);
+	expect($outcome->persistedAlertState())->toBe(STAT_NORMAL);
 });
 
 test('suspendible alert restoral is mailed while awaiting acknowledgment', function (): void {
@@ -65,7 +65,7 @@ test('suspendible alert restoral is mailed while awaiting acknowledgment', funct
 		'reset_ack'   => 'on',
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(1);
 });
 
 test('warning restoral is mailed while awaiting acknowledgment', function (): void {
@@ -77,14 +77,14 @@ test('warning restoral is mailed while awaiting acknowledgment', function (): vo
 		'notify_warning_extra'     => 'warn@example.org',
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertStringStartsWith('warn@example.org', $outcome->recipients()[0]);
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->recipients()[0])->toStartWith('warn@example.org');
 });
 
 test('restoral is not mailed when restoration email is disabled', function (): void {
 	$outcome = restoral_notification_acknowledgment_restored(['restored_alert' => 'on'])->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(0);
 });
 
 test('baseline restoral is mailed while awaiting acknowledgment', function (): void {
@@ -97,7 +97,7 @@ test('baseline restoral is mailed while awaiting acknowledgment', function (): v
 		'notify_warning' => 2,
 	]))->referenceStatistics(50, 50, 50, 50)->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(2);
 });
 
 test('time based alert restoral is mailed while awaiting acknowledgment', function (): void {
@@ -114,7 +114,7 @@ test('time based alert restoral is mailed while awaiting acknowledgment', functi
 
 	$outcome = $scenario->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(2);
 });
 
 test('time based restoral resets state when restoration email is disabled', function (): void {
@@ -130,7 +130,7 @@ test('time based restoral resets state when restoration email is disabled', func
 
 	$outcome = $scenario->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertSame([], $outcome->logStatuses());
-	$this->assertSame(STAT_NORMAL, $outcome->persistedAlertState());
+	expect($outcome->mailCount())->toBe(0);
+	expect($outcome->logStatuses())->toBe([]);
+	expect($outcome->persistedAlertState())->toBe(STAT_NORMAL);
 });

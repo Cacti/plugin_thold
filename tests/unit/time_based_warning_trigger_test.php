@@ -55,8 +55,8 @@ test('alert falling back to warning is logged as alert to warning', function ():
 		'thold_alert'               => STAT_HI,
 	], 1)->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYAW], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(0);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAW]);
 });
 
 test('warning below its trigger is logged as atrigger', function (): void {
@@ -65,14 +65,14 @@ test('warning below its trigger is logged as atrigger', function (): void {
 		'time_warning_fail_trigger' => 5,
 	], 0)->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertSame([ST_TRIGGERW], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(0);
+	expect($outcome->logStatuses())->toBe([ST_TRIGGERW]);
 });
 
 test('warning at its trigger is mailed', function (): void {
 	$outcome = time_based_warning_trigger_warning([], 0)->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertStringStartsWith('WARNING:', $outcome->subjects()[0]);
-	$this->assertSame([ST_NOTIFYWA], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->subjects()[0])->toStartWith('WARNING:');
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYWA]);
 });

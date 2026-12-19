@@ -30,7 +30,7 @@ class_exists('AbilitiesError', false), function_exists('thold_abilities_register
 PHP;
 	$process = new Process([PHP_BINARY, '-r', $script, dirname(__DIR__, 2)]);
 	$process->mustRun();
-	PHPUnit\Framework\Assert::assertSame(['thold', true, false, false], json_decode($process->getOutput(), true, 8, JSON_THROW_ON_ERROR));
+	expect(json_decode($process->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['thold', true, false, false]);
 });
 
 test('discovery declares the read only graph operation', function (): void {
@@ -43,14 +43,14 @@ test('discovery declares the read only graph operation', function (): void {
 	};
 	thold_abilities_register($registrar);
 
-	PHPUnit\Framework\Assert::assertSame(['thold-get-graph-threshold-status'], array_keys($registrar->tools));
+	expect(array_keys($registrar->tools))->toBe(['thold-get-graph-threshold-status']);
 	$tool = $registrar->tools['thold-get-graph-threshold-status'];
-	PHPUnit\Framework\Assert::assertSame(['graphId'], $tool['input_schema']['required']);
-	PHPUnit\Framework\Assert::assertSame(['type' => 'integer', 'minimum' => 1], $tool['input_schema']['properties']['graphId']);
-	PHPUnit\Framework\Assert::assertFalse($tool['input_schema']['additionalProperties']);
-	PHPUnit\Framework\Assert::assertSame(['readOnly' => true, 'destructive' => false, 'idempotent' => true], $tool['annotations']);
-	PHPUnit\Framework\Assert::assertSame('thold_mcp_can_view', $tool['permission']);
-	PHPUnit\Framework\Assert::assertSame('thold_mcp_graph_threshold_status', $tool['execute']);
+	expect($tool['input_schema']['required'])->toBe(['graphId']);
+	expect($tool['input_schema']['properties']['graphId'])->toBe(['type' => 'integer', 'minimum' => 1]);
+	expect($tool['input_schema']['additionalProperties'])->toBeFalse();
+	expect($tool['annotations'])->toBe(['readOnly' => true, 'destructive' => false, 'idempotent' => true]);
+	expect($tool['permission'])->toBe('thold_mcp_can_view');
+	expect($tool['execute'])->toBe('thold_mcp_graph_threshold_status');
 });
 
 test('viewer realm checks the token owner', function (): void {
@@ -58,20 +58,20 @@ test('viewer realm checks the token owner', function (): void {
 	TestCase::loadPluginSource('includes/mcp.php');
 	$_SESSION['sess_user_id'] = 1;
 	CactiStubs::$configOptions['auth_method'] = 0;
-	PHPUnit\Framework\Assert::assertFalse(thold_mcp_can_view(25));
+	expect(thold_mcp_can_view(25))->toBeFalse();
 	CactiStubs::$configOptions['auth_method'] = 1;
-	PHPUnit\Framework\Assert::assertFalse(thold_mcp_can_view(0));
-	PHPUnit\Framework\Assert::assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
+	expect(thold_mcp_can_view(0))->toBeFalse();
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([]);
 
-	PHPUnit\Framework\Assert::assertFalse(thold_mcp_can_view(25));
-	PHPUnit\Framework\Assert::assertSame([], CactiStubs::callsTo('is_realm_allowed'));
+	expect(thold_mcp_can_view(25))->toBeFalse();
+	expect(CactiStubs::callsTo('is_realm_allowed'))->toBe([]);
 	CactiStubs::willAlwaysReturn('db_fetch_cell_prepared', 13);
 	CactiStubs::willReturn('is_realm_allowed', false);
 	CactiStubs::willReturn('is_realm_allowed', true);
-	PHPUnit\Framework\Assert::assertFalse(thold_mcp_can_view(25));
-	PHPUnit\Framework\Assert::assertTrue(thold_mcp_can_view(25));
-	PHPUnit\Framework\Assert::assertSame(['thold', 'thold_graph.php'], CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params']);
-	PHPUnit\Framework\Assert::assertSame([[113, 25], [113, 25]], array_column(CactiStubs::callsTo('is_realm_allowed'), 'params'));
+	expect(thold_mcp_can_view(25))->toBeFalse();
+	expect(thold_mcp_can_view(25))->toBeTrue();
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared')[0]['params'])->toBe(['thold', 'thold_graph.php']);
+	expect(array_column(CactiStubs::callsTo('is_realm_allowed'), 'params'))->toBe([[113, 25], [113, 25]]);
 });
 
 test('hidden graphs and failed queries return distinct errors', function (): void {
@@ -85,12 +85,12 @@ test('hidden graphs and failed queries return distinct errors', function (): voi
 		[25, 41, 'UNAVAILABLE', 'THRESHOLD_DATA_UNAVAILABLE']] as [$actor, $graph, $status, $reason]) {
 		try {
 			thold_mcp_graph_threshold_status($actor, (object) ['graphId' => $graph]);
-			PHPUnit\Framework\Assert::fail('Expected a protocol error.');
+			test()->fail('Expected a protocol error.');
 		} catch (AbilitiesError $error) {
-			PHPUnit\Framework\Assert::assertSame([$status, $reason], [$error->status, $error->reason]);
+			expect([$error->status, $error->reason])->toBe([$status, $reason]);
 		}
 	}
 
-	PHPUnit\Framework\Assert::assertSame([[42, 25], [41, 25]], array_column(CactiStubs::callsTo('is_graph_allowed'), 'params'));
-	PHPUnit\Framework\Assert::assertSame([[41]], array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'params'));
+	expect(array_column(CactiStubs::callsTo('is_graph_allowed'), 'params'))->toBe([[42, 25], [41, 25]]);
+	expect(array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'params'))->toBe([[41]]);
 });

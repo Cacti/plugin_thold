@@ -115,7 +115,7 @@ test('sql rank matches get thold severity', function (array $overrides): void {
 
 	$expected = thold_severity_sql_rankBySeverity()[get_thold_severity($td)];
 
-	$this->assertSame($expected, thold_severity_sql_sqlRank($td));
+	expect(thold_severity_sql_sqlRank($td))->toBe($expected);
 })->with(thold_severity_sql_scenarioProvider());
 
 test('state filter maps the alert severity to rank one', function (): void {
@@ -123,8 +123,8 @@ test('state filter maps the alert severity to rank one', function (): void {
 
 	$filter = thold_get_state_filter(101);
 
-	$this->assertStringContainsString(thold_severity_sql(), $filter);
-	$this->assertStringContainsString('= 1)', $filter);
+	expect($filter)->toContain(thold_severity_sql());
+	expect($filter)->toContain('= 1)');
 });
 
 test('state filter maps the disabled severity to rank seven', function (): void {
@@ -132,5 +132,5 @@ test('state filter maps the disabled severity to rank seven', function (): void 
 
 	$filter = thold_get_state_filter(107);
 
-	$this->assertStringContainsString('= 7)', $filter);
+	expect($filter)->toContain('= 7)');
 });

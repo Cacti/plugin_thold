@@ -79,13 +79,13 @@ function filter_form_golden_render(string $file, string $function, string $state
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/' . $file);
 	$start  = strpos($source, "function $function(");
 
-	PHPUnit\Framework\Assert::assertNotFalse($start, "$file: function $function");
+	expect($start)->not->toBeFalse("$file: function $function");
 
 	$open = strpos($source, '<form', $start);
 	$end  = strpos($source, '</form>', (int) $open);
 
-	PHPUnit\Framework\Assert::assertNotFalse($open, "$file: $function has a form");
-	PHPUnit\Framework\Assert::assertNotFalse($end, "$file: $function closes its form");
+	expect($open)->not->toBeFalse("$file: $function has a form");
+	expect($end)->not->toBeFalse("$file: $function closes its form");
 
 	$template = substr($source, (int) $open, (int) $end + 7 - (int) $open);
 
@@ -183,7 +183,7 @@ test('form markup is unchanged', function (string $file, string $function, strin
 		file_put_contents($golden, $actual);
 	}
 
-	$this->assertFileExists($golden);
-	$this->assertSame((string) file_get_contents($golden), $actual);
+	expect($golden)->toBeFile();
+	expect($actual)->toBe((string) file_get_contents($golden));
 	expect($actual)->toContain('<form');
 })->with(filter_form_golden_formsAndStates());

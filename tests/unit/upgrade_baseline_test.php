@@ -39,29 +39,29 @@ beforeAll(function (): void {
 });
 
 test('only installs below the baseline need the legacy upgrade', function (string $version, bool $expected): void {
-	$this->assertSame($expected, thold_upgrade_needs_legacy($version));
+	expect(thold_upgrade_needs_legacy($version))->toBe($expected);
 })->with(upgrade_baseline_versionProvider());
 
 test('apre baseline install is refused without changes', function (): void {
 	CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.2.4');
 
-	$this->assertFalse(thold_upgrade_database());
+	expect(thold_upgrade_database())->toBeFalse();
 
-	$this->assertSame([], CactiStubs::callsTo('db_execute'));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
-	$this->assertStringContainsString('cli/upgrade_legacy.php', implode("\n", CactiStubs::$log));
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
+	expect(implode("\n", CactiStubs::$log))->toContain('cli/upgrade_legacy.php');
 });
 
 test('aforced repair is refused for apre baseline install', function (): void {
 	CactiStubs::willReturnFor('db_fetch_cell', 'FROM plugin_config', '1.1');
 
-	$this->assertFalse(thold_upgrade_database(true));
-	$this->assertSame([], CactiStubs::callsTo('db_execute'));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(thold_upgrade_database(true))->toBeFalse();
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('acurrent install is not blocked', function (): void {
-	$this->assertFalse(thold_upgrade_blocked_by_legacy('1.8.3'));
+	expect(thold_upgrade_blocked_by_legacy('1.8.3'))->toBeFalse();
 	expect(CactiStubs::$log)->toBe([]);
 });
 
@@ -73,7 +73,7 @@ test('database php no longer carries pre baseline migrations', function (): void
 	expect($matches[1])->not->toBeEmpty();
 
 	foreach ($matches[1] as $gate) {
-		$this->assertTrue(version_compare($gate, '1.5', '>'), "includes/database.php still migrates to $gate, which is below the 1.5 baseline");
+		expect(version_compare($gate, '1.5', '>'))->toBeTrue("includes/database.php still migrates to $gate, which is below the 1.5 baseline");
 	}
 });
 
@@ -81,11 +81,11 @@ test('legacy cli carries the retired migrations', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/cli/upgrade_legacy.php');
 
 	foreach (['1.0.1', '1.0.2', '1.0.3', '1.0.4', '1.0.5', '1.2', '1.2.1', '1.2.3', '1.2.4'] as $gate) {
-		$this->assertStringContainsString("cacti_version_compare(\$oldv, '$gate', '<')", $source);
+		expect($source)->toContain("cacti_version_compare(\$oldv, '$gate', '<')");
 	}
 
-	$this->assertStringNotContainsString("cacti_version_compare(\$oldv, '1.0', '<')", $source);
-	$this->assertStringNotContainsString("cacti_version_compare(\$oldv, '0.", $source);
+	expect($source)->not->toContain("cacti_version_compare(\$oldv, '1.0', '<')");
+	expect($source)->not->toContain("cacti_version_compare(\$oldv, '0.");
 });
 
 test('the web notice names the legacy cli and the baseline', function (): void {
@@ -101,18 +101,11 @@ test('callers stop when the upgrade is refused', function (): void {
 	foreach (['cli/upgrade.php', 'poller_thold.php', 'thold.php'] as $file) {
 		$source = (string) file_get_contents($root . '/' . $file);
 
-		$this->assertSame(
-			substr_count($source, 'thold_upgrade_database(true)'),
-			substr_count($source, 'thold_upgrade_database(true) === false'),
-			"$file calls thold_upgrade_database() without checking for a refusal"
-		);
+		expect(substr_count($source, 'thold_upgrade_database(true) === false'))->toBe(substr_count($source, 'thold_upgrade_database(true)'), "$file calls thold_upgrade_database() without checking for a refusal");
 	}
 
 	$poller = (string) file_get_contents($root . '/poller_thold.php');
 
 	// The poller must leave before it reads thresholds from a schema older than the baseline
-	$this->assertLessThan(
-		strpos($poller, "db_column_exists('thold_data', 'name_cache')"),
-		strpos($poller, 'thold_upgrade_blocked_by_legacy($installed)')
-	);
+	expect(strpos($poller, 'thold_upgrade_blocked_by_legacy($installed)'))->toBeLessThan(strpos($poller, "db_column_exists('thold_data', 'name_cache')"));
 });

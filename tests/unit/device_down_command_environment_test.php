@@ -76,7 +76,7 @@ test('down command environment carries the previous state duration', function ()
 		return strpos($pair, 'THOLD_DOWNTIME=') === 0;
 	}));
 
-	$this->assertSame('THOLD_DOWNTIME=1d 2h 3m', end($downtime));
+	expect(end($downtime))->toBe('THOLD_DOWNTIME=1d 2h 3m');
 });
 
 test('each queued down command holds only its own device', function (): void {
@@ -134,5 +134,5 @@ test('each queued down command holds only its own device', function (): void {
 		}
 	}
 
-	$this->assertSame([['THOLD_HOSTNAME=dev77'], ['THOLD_HOSTNAME=dev78']], $hostnames);
+	expect($hostnames)->toBe([['THOLD_HOSTNAME=dev77'], ['THOLD_HOSTNAME=dev78']]);
 });

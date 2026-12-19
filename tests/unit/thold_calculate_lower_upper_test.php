@@ -30,39 +30,39 @@ test('high word is shifted and combined with the low word', function (): void {
 	$thold = ['upper_ds' => 'octets_hi', 'local_data_id' => 4];
 	$rrd   = [4 => ['octets_hi' => 2]];
 
-	$this->assertSame((float) ((2 << 32) + 100), thold_calculate_lower_upper($thold, 100, $rrd));
+	expect(thold_calculate_lower_upper($thold, 100, $rrd))->toBe((float) ((2 << 32) + 100));
 });
 
 test('fails closed when the high word is absent', function (): void {
 	$thold = ['upper_ds' => 'octets_hi', 'local_data_id' => 4];
 	$rrd   = [4 => ['octets_lo' => 5]];
 
-	$this->assertSame('', thold_calculate_lower_upper($thold, 100, $rrd));
+	expect(thold_calculate_lower_upper($thold, 100, $rrd))->toBe('');
 });
 
 test('fails closed when the data source has no readings', function (): void {
 	$thold = ['upper_ds' => 'octets_hi', 'local_data_id' => 4];
 
-	$this->assertSame('', thold_calculate_lower_upper($thold, 100, []));
+	expect(thold_calculate_lower_upper($thold, 100, []))->toBe('');
 });
 
 test('high word of zero leaves the value unchanged', function (): void {
 	$thold = ['upper_ds' => 'octets_hi', 'local_data_id' => 4];
 	$rrd   = [4 => ['octets_hi' => 0]];
 
-	$this->assertSame(100.0, thold_calculate_lower_upper($thold, 100, $rrd));
+	expect(thold_calculate_lower_upper($thold, 100, $rrd))->toBe(100.0);
 });
 
 test('fails closed when the current value is not numeric', function (): void {
 	$thold = ['upper_ds' => 'octets_hi', 'local_data_id' => 4];
 	$rrd   = [4 => ['octets_hi' => 2]];
 
-	$this->assertSame('', thold_calculate_lower_upper($thold, '', $rrd));
+	expect(thold_calculate_lower_upper($thold, '', $rrd))->toBe('');
 });
 
 test('fails closed when the high word is out of range', function (): void {
 	$thold = ['upper_ds' => 'octets_hi', 'local_data_id' => 4];
 	$rrd   = [4 => ['octets_hi' => 4294967296]];
 
-	$this->assertSame('', thold_calculate_lower_upper($thold, 100, $rrd));
+	expect(thold_calculate_lower_upper($thold, 100, $rrd))->toBe('');
 });

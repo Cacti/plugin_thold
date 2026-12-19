@@ -33,12 +33,9 @@ test('every redirect target exists', function (): void {
 		foreach ($matches[1] as $target) {
 			$found++;
 
-			$this->assertTrue(
-				is_file($plugin . '/' . $target) || is_file($cacti . '/' . $target),
-				basename($file) . " redirects to $target, which does not exist"
-			);
+			expect(is_file($plugin . '/' . $target) || is_file($cacti . '/' . $target))->toBeTrue(basename($file) . " redirects to $target, which does not exist");
 		}
 	}
 
-	$this->assertGreaterThan(0, $found);
+	expect($found)->toBeGreaterThan(0);
 });

@@ -71,7 +71,7 @@ test('check threshold resolves maint from includes layout', function (): void {
 		->inMaintenance(maint_include_resolution_fixtureRoot('cacti-root-maint-includes'))
 		->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(0);
 });
 
 test('check threshold logs when maint functions missing', function (): void {
@@ -79,23 +79,23 @@ test('check threshold logs when maint functions missing', function (): void {
 		->inMaintenance(maint_include_resolution_fixtureRoot('cacti-root-no-maint'))
 		->poll();
 
-	$this->assertContains('ERROR: cannot include maint functions', CactiStubs::$log);
+	expect(CactiStubs::$log)->toContain('ERROR: cannot include maint functions');
 });
 
 test('host status resolves maint from plugin root', function (): void {
 	maint_include_resolution_runHostStatus(maint_include_resolution_fixtureRoot('cacti-root'));
 
-	$this->assertNotContains('ERROR: cannot include maint functions', CactiStubs::$log);
+	expect(CactiStubs::$log)->not->toContain('ERROR: cannot include maint functions');
 });
 
 test('host status resolves maint from includes layout', function (): void {
 	maint_include_resolution_runHostStatus(maint_include_resolution_fixtureRoot('cacti-root-maint-includes'));
 
-	$this->assertNotContains('ERROR: cannot include maint functions', CactiStubs::$log);
+	expect(CactiStubs::$log)->not->toContain('ERROR: cannot include maint functions');
 });
 
 test('host status logs when maint functions missing', function (): void {
 	maint_include_resolution_runHostStatus(maint_include_resolution_fixtureRoot('cacti-root-no-maint'));
 
-	$this->assertContains('ERROR: cannot include maint functions', CactiStubs::$log);
+	expect(CactiStubs::$log)->toContain('ERROR: cannot include maint functions');
 });

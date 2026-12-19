@@ -56,21 +56,21 @@ beforeAll(function (): void {
 });
 
 test('path safety', function (string $path, bool $expected): void {
-	$this->assertSame($expected, thold_rrd_path_is_safe($path));
+	expect(thold_rrd_path_is_safe($path))->toBe($expected);
 })->with(output_escaping_and_rrd_path_pathProvider());
 
 test('statistics skips an unsafe path without calling rrdtool', function (): void {
 	CactiStubs::willReturn('db_fetch_cell_prepared', "/var/lib/cacti/rra/a 'b.rrd");
 
-	$this->assertFalse(thold_get_rrd_statistics(4, 1700000300, 1700000000, 'AVERAGE'));
-	$this->assertSame([], CactiStubs::callsTo('rrdtool_execute'));
+	expect(thold_get_rrd_statistics(4, 1700000300, 1700000000, 'AVERAGE'))->toBeFalse();
+	expect(CactiStubs::callsTo('rrdtool_execute'))->toBe([]);
 });
 
 test('last update skips afile name with spaces', function (): void {
 	CactiStubs::willReturn('get_data_source_path', '/var/lib/cacti/rra/router 4.rrd');
 
-	$this->assertSame('', thold_rrd_last(4));
-	$this->assertSame([], CactiStubs::callsTo('rrdtool_execute'));
+	expect(thold_rrd_last(4))->toBe('');
+	expect(CactiStubs::callsTo('rrdtool_execute'))->toBe([]);
 });
 
 test('directory spaces stay inside one rrdtool argument', function (): void {
@@ -82,51 +82,51 @@ test('directory spaces stay inside one rrdtool argument', function (): void {
 	CactiStubs::willReturn('rrdtool_execute', true);
 	CactiStubs::willReturn('rrdtool_execute', '');
 
-	$this->assertSame('1700000300', thold_rrd_last(4));
+	expect(thold_rrd_last(4))->toBe('1700000300');
 	thold_get_rrd_statistics(4, 1700000300, 1700000000, '');
 
-	$this->assertSame([
+	expect(array_column(CactiStubs::callsTo('rrdtool_execute'), 'sql'))->toBe([
 		'last "' . $path . '"',
 		'file_exists "' . $path . '"',
 		'info "' . $path . '"',
-	], array_column(CactiStubs::callsTo('rrdtool_execute'), 'sql'));
+	]);
 });
 
 test('notify list template option escapes the name', function (): void {
 	$source = file_get_contents(__DIR__ . '/../../notify_lists.php');
 
-	$this->assertStringContainsString("'>' . html_escape(\$row['name']) . '</option>'", $source);
+	expect($source)->toContain("'>' . html_escape(\$row['name']) . '</option>'");
 	expect($source)->not->toContain("'>' . \$row['name'] . '</option>'");
 });
 
 test('notify list id is an integer in java script', function (): void {
 	$source = (string) file_get_contents(__DIR__ . '/../../notify_lists.php');
 
-	$this->assertStringNotContainsString("<?php print get_request_var('id'); ?>", $source);
-	$this->assertSame(6, substr_count($source, "<?php print intval(get_request_var('id')); ?>"));
+	expect($source)->not->toContain("<?php print get_request_var('id'); ?>");
+	expect(substr_count($source, "<?php print intval(get_request_var('id')); ?>"))->toBe(6);
 });
 
 test('stored strings are escaped in list cells', function (string $file, string $needle): void {
 	$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
 
 	expect($source)->toContain($needle);
-	$this->assertDoesNotMatchRegularExpression('/form_selectable_cell\((\$thold_data\[\'external_id\'\]|\$data_source,|\$l\[\'hdescription\'\]|\$template\[\'(external_id|data_source_name)\'\])/', $source);
+	expect($source)->not->toMatch('/form_selectable_cell\((\$thold_data\[\'external_id\'\]|\$data_source,|\$l\[\'hdescription\'\]|\$template\[\'(external_id|data_source_name)\'\])/');
 })->with(output_escaping_and_rrd_path_escapedCellProvider());
 
 test('the units suffix is escaped on the pages', function (): void {
 	foreach (['thold.php', 'thold_graph.php'] as $file) {
 		$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
 
-		$this->assertSame(2, substr_count($source, '$units_suffix = html_escape('), $file);
+		expect(substr_count($source, '$units_suffix = html_escape('))->toBe(2, $file);
 	}
 });
 
 test('notification queue escapes suspension and unknown topic labels', function (): void {
 	$source = (string) file_get_contents(__DIR__ . '/../../notify_queue.php');
 
-	$this->assertStringContainsString("html_start_box(__esc('Event Notifications [", $source);
-	$this->assertStringContainsString("form_selectable_ecell(\$thold_notification_topics[\$n['topic']] ?? \$n['topic'],", $source);
-	$this->assertStringContainsString("if (!isset(\$actions[get_request_var('drp_action')]))", $source);
+	expect($source)->toContain("html_start_box(__esc('Event Notifications [");
+	expect($source)->toContain("form_selectable_ecell(\$thold_notification_topics[\$n['topic']] ?? \$n['topic'],");
+	expect($source)->toContain("if (!isset(\$actions[get_request_var('drp_action')]))");
 });
 
 test('raise message html passes the markup through', function (): void {
@@ -139,5 +139,5 @@ test('raise message html passes the markup through', function (): void {
 	$calls = CactiStubs::callsTo('raise_message');
 
 	expect($calls)->toHaveCount(1);
-	$this->assertSame('invalid<br>&lt;b&gt;', $calls[0]['params'][0]);
+	expect($calls[0]['params'][0])->toBe('invalid<br>&lt;b&gt;');
 });

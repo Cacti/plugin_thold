@@ -36,10 +36,10 @@ test('logs the error type by name at debug verbosity', function (): void {
 	thold_error_handler(E_USER_NOTICE, 'something odd', '/srv/thold.php', 12);
 	thold_error_handler(E_WARNING, 'a warning', '/srv/thold.php', 13);
 
-	$this->assertSame([
+	expect(CactiStubs::$log)->toBe([
 		"PROGERR: ERRNO:'" . E_USER_NOTICE . "' TYPE:'User Notice' MESSAGE:'something odd' IN FILE:'/srv/thold.php' LINE NO:'12'",
 		"PROGERR: ERRNO:'" . E_WARNING . "' TYPE:'Warning' MESSAGE:'a warning' IN FILE:'/srv/thold.php' LINE NO:'13'",
-	], CactiStubs::$log);
+	]);
 });
 
 test('names deprecations and recoverable errors', function (): void {

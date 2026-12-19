@@ -63,18 +63,18 @@ afterEach(function (): void {
 });
 
 test('allowed column and direction are quoted', function (): void {
-	$this->assertSame('`name_cache` DESC', thold_sanitize_order_by('name_cache', 'desc', THOLD_ORDER_BY_ALLOWED, 'id'));
-	$this->assertSame('`h`.`hostname` ASC', thold_sanitize_order_by('h.hostname', 'ASC', THOLD_ORDER_BY_ALLOWED, 'id'));
+	expect(thold_sanitize_order_by('name_cache', 'desc', THOLD_ORDER_BY_ALLOWED, 'id'))->toBe('`name_cache` DESC');
+	expect(thold_sanitize_order_by('h.hostname', 'ASC', THOLD_ORDER_BY_ALLOWED, 'id'))->toBe('`h`.`hostname` ASC');
 });
 
 test('injected sort input falls back to the defaults', function (mixed $column, mixed $direction, string $expected): void {
-	$this->assertSame($expected, thold_sanitize_order_by($column, $direction, THOLD_ORDER_BY_ALLOWED, 'id'));
+	expect(thold_sanitize_order_by($column, $direction, THOLD_ORDER_BY_ALLOWED, 'id'))->toBe($expected);
 })->with(thold_order_by_injectionProvider());
 
 test('multi column session sort is rebuilt from the allowlist', function (): void {
 	$GLOBALS['__thold_test_order_string'] = 'ORDER BY `name_cache` DESC, `h`.`hostname` ASC, INET_ATON(h.hostname) DESC';
 
-	$this->assertSame('`name_cache` DESC, `h`.`hostname` ASC, INET_ATON(`h`.`hostname`) DESC', thold_get_order_by(THOLD_ORDER_BY_ALLOWED, 'id'));
+	expect(thold_get_order_by(THOLD_ORDER_BY_ALLOWED, 'id'))->toBe('`name_cache` DESC, `h`.`hostname` ASC, INET_ATON(`h`.`hostname`) DESC');
 });
 
 test('unsafe order string falls back to the validated request', function (string $order): void {
@@ -83,14 +83,14 @@ test('unsafe order string falls back to the validated request', function (string
 	set_request_var('sort_column', '(SELECT SLEEP(5))');
 	set_request_var('sort_direction', 'DESC');
 
-	$this->assertSame('`id` DESC', thold_get_order_by(THOLD_ORDER_BY_ALLOWED, 'id'));
+	expect(thold_get_order_by(THOLD_ORDER_BY_ALLOWED, 'id'))->toBe('`id` DESC');
 })->with(thold_order_by_unsafeOrderStringProvider());
 
 test('empty order string uses the requested sort', function (): void {
 	set_request_var('sort_column', 'name_cache');
 	set_request_var('sort_direction', 'sideways');
 
-	$this->assertSame('`name_cache` DESC', thold_get_order_by(THOLD_ORDER_BY_ALLOWED, 'id', 'DESC'));
+	expect(thold_get_order_by(THOLD_ORDER_BY_ALLOWED, 'id', 'DESC'))->toBe('`name_cache` DESC');
 });
 
 test('list pages use the allowlisted order by', function (): void {
@@ -99,11 +99,7 @@ test('list pages use the allowlisted order by', function (): void {
 	foreach (['thold.php', 'thold_graph.php', 'thold_templates.php', 'notify_lists.php', 'notify_queue.php'] as $file) {
 		$source = (string) file_get_contents($plugin . '/' . $file);
 
-		$this->assertStringNotContainsString('get_order_string()', $source, "$file builds ORDER BY from get_order_string()");
-		$this->assertDoesNotMatchRegularExpression(
-			"/=\s*get_request_var\('sort_column'\)\s*\./",
-			$source,
-			"$file concatenates sort_column into SQL"
-		);
+		expect($source)->not->toContain('get_order_string()');
+		expect($source)->not->toMatch("/=\s*get_request_var\('sort_column'\)\s*\./");
 	}
 });

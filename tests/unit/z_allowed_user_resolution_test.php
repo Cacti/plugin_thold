@@ -37,7 +37,7 @@ function z_allowed_user_resolution_accessorProvider() {
 function z_allowed_user_resolution_cacheScope() {
 	$calls = CactiStubs::callsTo('get_total_row_data_scope');
 
-	PHPUnit\Framework\Assert::assertCount(1, $calls);
+	expect($calls)->toHaveCount(1);
 
 	return [
 		'user'   => $calls[0]['params'][0],
@@ -77,7 +77,7 @@ test('the session user is used when no user is passed', function ($function, $cl
 	$total = 0;
 	$function('', 'td.name', '', $total, 0, 0);
 
-	$this->assertSame(9, z_allowed_user_resolution_cacheScope()['user']);
+	expect(z_allowed_user_resolution_cacheScope()['user'])->toBe(9);
 })->with(z_allowed_user_resolution_accessorProvider());
 
 test('minus one skips authentication and ignores the session', function ($function, $class): void {
@@ -87,7 +87,7 @@ test('minus one skips authentication and ignores the session', function ($functi
 	$total = 0;
 	$function('', 'td.name', '', $total, -1, 0);
 
-	$this->assertSame(-1, z_allowed_user_resolution_cacheScope()['user']);
+	expect(z_allowed_user_resolution_cacheScope()['user'])->toBe(-1);
 })->with(z_allowed_user_resolution_accessorProvider());
 
 test('zero stays zero when authentication is off', function ($function, $class): void {
@@ -97,7 +97,7 @@ test('zero stays zero when authentication is off', function ($function, $class):
 	$total = 0;
 	$function('', 'td.name', '', $total, 0, 0);
 
-	$this->assertSame(0, z_allowed_user_resolution_cacheScope()['user']);
+	expect(z_allowed_user_resolution_cacheScope()['user'])->toBe(0);
 })->with(z_allowed_user_resolution_accessorProvider());
 
 test('no cache lookup happens when no user can be resolved', function ($function, $class): void {
@@ -106,5 +106,5 @@ test('no cache lookup happens when no user can be resolved', function ($function
 	$total = 0;
 	$function('', 'td.name', '', $total, 0, 0);
 
-	$this->assertSame([], CactiStubs::callsTo('get_total_row_data'));
+	expect(CactiStubs::callsTo('get_total_row_data'))->toBe([]);
 })->with(z_allowed_user_resolution_accessorProvider());

@@ -63,7 +63,7 @@ test('caller parameters are bound before the graph id parameter', function ($fun
 
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
-	$this->assertSame([3, 7], $call['params']);
+	expect($call['params'])->toBe([3, 7]);
 	expect($call['sql'])->toContain('td.thold_type = ? AND  gl.id = ?');
 })->with(get_allowed_thresholds_accessorProvider());
 
@@ -83,7 +83,7 @@ test('row count query binds the same parameters', function ($function): void {
 
 	$count = CactiStubs::callsTo('db_fetch_cell_prepared')[0];
 
-	$this->assertSame([3, 7], $count['params']);
+	expect($count['params'])->toBe([3, 7]);
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('order by and limit are applied to the query', function ($function): void {
@@ -93,14 +93,14 @@ test('order by and limit are applied to the query', function ($function): void {
 	$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
 	expect($call['sql'])->toContain('ORDER BY td.id DESC');
-	$this->assertStringContainsString('LIMIT 0,30', $call['sql']);
+	expect($call['sql'])->toContain('LIMIT 0,30');
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('order by comes before limit', function ($function): void {
 	$total = 0;
 	$function('', 'td.id DESC', '0,30', $total, -1, 0);
 
-	$this->assertMatchesRegularExpression('/ORDER BY td\.id DESC\s+LIMIT 0,30/', CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql']);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql'])->toMatch('/ORDER BY td\.id DESC\s+LIMIT 0,30/');
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('result rows are returned to the caller', function ($function): void {
@@ -129,7 +129,7 @@ test('no query runs when authentication is on and no user is resolved', function
 	$rows  = $function('', 'td.name', '', $total, 0, 0);
 
 	expect($rows)->toBe([]);
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
 })->with(get_allowed_thresholds_accessorProvider());
 
 test('policy where is applied when permissions are not simple', function ($function): void {

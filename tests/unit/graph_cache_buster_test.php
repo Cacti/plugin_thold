@@ -27,8 +27,8 @@ test('mt rand does not throw and produces integer', function (): void {
 	// mt_rand() must not throw under any circumstance
 	$value = mt_rand();
 
-	$this->assertIsInt($value);
-	$this->assertGreaterThan(0, $value);
+	expect($value)->toBeInt();
+	expect($value)->toBeGreaterThan(0);
 });
 
 test('mt rand produces varying values across calls', function (): void {
@@ -39,7 +39,7 @@ test('mt rand produces varying values across calls', function (): void {
 	}
 
 	// At least two distinct values in 100 calls — cache-busting requires variation
-	$this->assertGreaterThan(1, count(array_unique($values)));
+	expect(count(array_unique($values)))->toBeGreaterThan(1);
 });
 
 test('cache buster value is html safe', function (): void {
@@ -47,5 +47,5 @@ test('cache buster value is html safe', function (): void {
 
 	$escaped = html_escape((string) $value);
 
-	$this->assertSame((string) $value, $escaped);
+	expect($escaped)->toBe((string) $value);
 });

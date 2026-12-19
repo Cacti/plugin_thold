@@ -213,11 +213,11 @@ test('wizard for one graph is refused for aforbidden graph', function (): void {
 
 	$output = threshold_wizard_authorization_drawWizard();
 
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'), 'The graph is checked before it is read.');
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'), 'The data sources of the graph are not read.');
-	$this->assertSame([], CactiStubs::callsTo('draw_edit_form'));
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([], 'The graph is checked before it is read.');
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([], 'The data sources of the graph are not read.');
+	expect(CactiStubs::callsTo('draw_edit_form'))->toBe([]);
 	expect($output)->not->toContain('local_graph_id=9');
-	$this->assertSame(['Permission Denied'], threshold_wizard_authorization_messages());
+	expect(threshold_wizard_authorization_messages())->toBe(['Permission Denied']);
 });
 
 test('wizard for one graph proceeds for apermitted graph', function (): void {
@@ -227,9 +227,9 @@ test('wizard for one graph proceeds for apermitted graph', function (): void {
 
 	threshold_wizard_authorization_drawWizard();
 
-	$this->assertStringContainsString('FROM graph_local', threshold_wizard_authorization_queries('db_fetch_row_prepared'));
-	$this->assertStringContainsString('FROM data_local', threshold_wizard_authorization_queries('db_fetch_cell_prepared'));
-	$this->assertNotContains('Permission Denied', threshold_wizard_authorization_messages());
+	expect(threshold_wizard_authorization_queries('db_fetch_row_prepared'))->toContain('FROM graph_local');
+	expect(threshold_wizard_authorization_queries('db_fetch_cell_prepared'))->toContain('FROM data_local');
+	expect(threshold_wizard_authorization_messages())->not->toContain('Permission Denied');
 });
 
 test('chosen graph is refused for aforbidden graph', function (): void {
@@ -239,14 +239,14 @@ test('chosen graph is refused for aforbidden graph', function (): void {
 
 	$output = threshold_wizard_authorization_drawWizard();
 
-	$this->assertStringNotContainsString('data_template_rrd', threshold_wizard_authorization_queries('db_fetch_cell') . threshold_wizard_authorization_queries('db_fetch_assoc'));
+	expect(threshold_wizard_authorization_queries('db_fetch_cell') . threshold_wizard_authorization_queries('db_fetch_assoc'))->not->toContain('data_template_rrd');
 	expect($output)->not->toContain('local_graph_id=9');
 
 	$calls  = CactiStubs::callsTo('draw_edit_form');
 	$fields = $calls[count($calls) - 1]['params'];
 
-	$this->assertArrayNotHasKey('data_template_rrd_id', $fields);
-	$this->assertSame(['Permission Denied'], threshold_wizard_authorization_messages());
+	expect($fields)->not->toHaveKey('data_template_rrd_id');
+	expect(threshold_wizard_authorization_messages())->toBe(['Permission Denied']);
 });
 
 test('templated path does not show aforbidden graph', function (): void {
@@ -256,7 +256,7 @@ test('templated path does not show aforbidden graph', function (): void {
 	$output = threshold_wizard_authorization_drawWizard();
 
 	expect($output)->not->toContain('local_graph_id=9');
-	$this->assertSame(['Permission Denied'], threshold_wizard_authorization_messages());
+	expect(threshold_wizard_authorization_messages())->toBe(['Permission Denied']);
 });
 
 test('chosen graph proceeds for apermitted graph', function (): void {
@@ -298,10 +298,10 @@ test('templated data query path reads nothing for aforbidden device', function (
 
 	threshold_wizard_authorization_drawWizard();
 
-	$this->assertSame([], threshold_wizard_authorization_readsForDevice(3));
-	$this->assertArrayNotHasKey('snmp_index', threshold_wizard_authorization_lastFormFields());
-	$this->assertSame([], CactiStubs::callsTo('html_graph_custom_data'));
-	$this->assertSame(['Permission Denied'], threshold_wizard_authorization_messages());
+	expect(threshold_wizard_authorization_readsForDevice(3))->toBe([]);
+	expect(threshold_wizard_authorization_lastFormFields())->not->toHaveKey('snmp_index');
+	expect(CactiStubs::callsTo('html_graph_custom_data'))->toBe([]);
+	expect(threshold_wizard_authorization_messages())->toBe(['Permission Denied']);
 });
 
 test('templated data query path proceeds for apermitted device', function (): void {
@@ -310,10 +310,10 @@ test('templated data query path proceeds for apermitted device', function (): vo
 
 	threshold_wizard_authorization_drawWizard();
 
-	$this->assertSame(['3'], array_column(CactiStubs::callsTo('is_device_allowed'), 'sql'));
-	$this->assertSame(['noneselected' => 'Select an Available Item', '1' => 'eth0'], threshold_wizard_authorization_lastFormFields()['snmp_index']['array']);
-	$this->assertSame([['3', 6]], threshold_wizard_authorization_customDataDevices());
-	$this->assertNotContains('Permission Denied', threshold_wizard_authorization_messages());
+	expect(array_column(CactiStubs::callsTo('is_device_allowed'), 'sql'))->toBe(['3']);
+	expect(threshold_wizard_authorization_lastFormFields()['snmp_index']['array'])->toBe(['noneselected' => 'Select an Available Item', '1' => 'eth0']);
+	expect(threshold_wizard_authorization_customDataDevices())->toBe([['3', 6]]);
+	expect(threshold_wizard_authorization_messages())->not->toContain('Permission Denied');
 });
 
 test('templated graph template path reads nothing for aforbidden device', function (): void {
@@ -323,9 +323,9 @@ test('templated graph template path reads nothing for aforbidden device', functi
 
 	threshold_wizard_authorization_drawWizard();
 
-	$this->assertSame([], threshold_wizard_authorization_readsForDevice(3));
-	$this->assertSame([], CactiStubs::callsTo('html_graph_custom_data'));
-	$this->assertSame(['Permission Denied'], threshold_wizard_authorization_messages());
+	expect(threshold_wizard_authorization_readsForDevice(3))->toBe([]);
+	expect(CactiStubs::callsTo('html_graph_custom_data'))->toBe([]);
+	expect(threshold_wizard_authorization_messages())->toBe(['Permission Denied']);
 });
 
 test('templated graph template path proceeds for apermitted device', function (): void {
@@ -334,8 +334,8 @@ test('templated graph template path proceeds for apermitted device', function ()
 
 	threshold_wizard_authorization_drawWizard();
 
-	$this->assertSame([['3', 6]], threshold_wizard_authorization_customDataDevices());
-	$this->assertNotContains('Permission Denied', threshold_wizard_authorization_messages());
+	expect(threshold_wizard_authorization_customDataDevices())->toBe([['3', 6]]);
+	expect(threshold_wizard_authorization_messages())->not->toContain('Permission Denied');
 });
 
 test('non templated path reads nothing for aforbidden device', function (): void {
@@ -347,10 +347,10 @@ test('non templated path reads nothing for aforbidden device', function (): void
 
 	$fields = threshold_wizard_authorization_lastFormFields();
 
-	$this->assertSame([], threshold_wizard_authorization_readsForDevice(3));
+	expect(threshold_wizard_authorization_readsForDevice(3))->toBe([]);
 	expect($fields['my_host_id']['id'])->toBe('');
-	$this->assertArrayNotHasKey('local_graph_id', $fields);
-	$this->assertSame(['Permission Denied'], threshold_wizard_authorization_messages());
+	expect($fields)->not->toHaveKey('local_graph_id');
+	expect(threshold_wizard_authorization_messages())->toBe(['Permission Denied']);
 });
 
 test('non templated path proceeds for apermitted device', function (): void {
@@ -363,9 +363,9 @@ test('non templated path proceeds for apermitted device', function (): void {
 
 	expect($fields['my_host_id']['id'])->toBe('3');
 	expect($fields['my_host_id']['value'])->toBe('core-router');
-	$this->assertArrayHasKey('local_graph_id', $fields);
-	$this->assertSame(['gl.host_id=3'], array_column(CactiStubs::callsTo('get_allowed_graphs'), 'sql'));
-	$this->assertNotContains('Permission Denied', threshold_wizard_authorization_messages());
+	expect($fields)->toHaveKey('local_graph_id');
+	expect(array_column(CactiStubs::callsTo('get_allowed_graphs'), 'sql'))->toBe(['gl.host_id=3']);
+	expect(threshold_wizard_authorization_messages())->not->toContain('Permission Denied');
 });
 
 test('templated data query picker offers only permitted devices', function (): void {
@@ -379,9 +379,9 @@ test('templated data query picker offers only permitted devices', function (): v
 	$picker = threshold_wizard_authorization_lastFormFields()['my_host_id'];
 
 	expect($picker['array'])->toBe([2 => 'edge-router']);
-	$this->assertArrayNotHasKey('sql', $picker);
+	expect($picker)->not->toHaveKey('sql');
 	// The wizard's unfiltered device lookup at its start draws nothing, so only the picker's filter is checked.
-	$this->assertContains('h.host_template_id IN(6)', array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	expect(array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'))->toContain('h.host_template_id IN(6)');
 });
 
 test('templated graph template picker offers only permitted devices', function (): void {
@@ -394,9 +394,9 @@ test('templated graph template picker offers only permitted devices', function (
 	$picker = threshold_wizard_authorization_lastFormFields()['my_host_id'];
 
 	expect($picker['array'])->toBe([2 => 'edge-router']);
-	$this->assertArrayNotHasKey('sql', $picker);
+	expect($picker)->not->toHaveKey('sql');
 	// The wizard's unfiltered device lookup at its start draws nothing, so only the picker's filter is checked.
-	$this->assertContains('h.id IN (2, 3)', array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	expect(array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'))->toContain('h.id IN (2, 3)');
 });
 
 test('templated picker without atemplate filter offers only permitted devices', function (): void {
@@ -410,8 +410,8 @@ test('templated picker without atemplate filter offers only permitted devices', 
 	$picker = threshold_wizard_authorization_lastFormFields()['my_host_id'];
 
 	expect($picker['array'])->toBe([2 => 'edge-router']);
-	$this->assertArrayNotHasKey('sql', $picker);
-	$this->assertSame(['', ''], array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	expect($picker)->not->toHaveKey('sql');
+	expect(array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'))->toBe(['', '']);
 });
 
 test('classic theme device list filters by device template', function (): void {
@@ -422,8 +422,8 @@ test('classic theme device list filters by device template', function (): void {
 
 	threshold_wizard_authorization_drawWizard();
 
-	$this->assertSame([2 => 'edge-router'], threshold_wizard_authorization_lastFormFields()['my_host_id']['array']);
-	$this->assertContains('h.host_template_id IN (6, 9)', array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'));
+	expect(threshold_wizard_authorization_lastFormFields()['my_host_id']['array'])->toBe([2 => 'edge-router']);
+	expect(array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql'))->toContain('h.host_template_id IN (6, 9)');
 });
 
 test('classic theme device list without device templates is unfiltered', function (): void {
@@ -435,7 +435,7 @@ test('classic theme device list without device templates is unfiltered', functio
 
 	$filters = array_column(CactiStubs::callsTo('get_allowed_devices'), 'sql');
 
-	$this->assertSame([2 => 'edge-router'], threshold_wizard_authorization_lastFormFields()['my_host_id']['array']);
+	expect(threshold_wizard_authorization_lastFormFields()['my_host_id']['array'])->toBe([2 => 'edge-router']);
 	expect($filters)->not->toBeEmpty();
-	$this->assertSame([''], array_values(array_unique($filters)));
+	expect(array_values(array_unique($filters)))->toBe(['']);
 });

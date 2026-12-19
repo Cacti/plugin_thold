@@ -42,11 +42,11 @@ test('every filter table is marked as layout', function (): void {
 		foreach ($matches[0] as $tag) {
 			$found++;
 
-			$this->assertStringContainsString("role='presentation'", $tag, "$name: $tag");
+			expect($tag)->toContain("role='presentation'");
 		}
 	}
 
-	$this->assertGreaterThan(0, $found);
+	expect($found)->toBeGreaterThan(0);
 });
 
 test('every literal text input and select has alabel', function (): void {
@@ -59,26 +59,26 @@ test('every literal text input and select has alabel', function (): void {
 		foreach (array_count_values($matches[1]) as $id => $controls) {
 			$found += $controls;
 
-			$this->assertSame($controls, substr_count($source, "<label for='$id'>"), "$name: control $id has $controls uses");
+			expect(substr_count($source, "<label for='$id'>"))->toBe($controls, "$name: control $id has $controls uses");
 		}
 	}
 
-	$this->assertGreaterThan(0, $found);
+	expect($found)->toBeGreaterThan(0);
 });
 
 test('template add rows use layout tables', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/setup.php');
 
-	$this->assertSame(2, substr_count($source, "<table role='presentation'>"));
-	$this->assertDoesNotMatchRegularExpression('/^\t+<table>$/m', $source);
+	expect(substr_count($source, "<table role='presentation'>"))->toBe(2);
+	expect($source)->not->toMatch('/^\t+<table>$/m');
 });
 
 test('notify accounts uses only the editors multi select', function (): void {
 	$pages = filter_form_markup_pageSources();
 
 	foreach (['thold.php', 'thold_templates.php'] as $page) {
-		$this->assertSame(1, preg_match("/'notify_accounts'\s*=>\s*\[([^\]]+)]/", $pages[$page], $field), $page);
-		$this->assertMatchesRegularExpression("/'class'\s*=>\s*'multiselect'/", $field[1], $page);
+		expect(preg_match("/'notify_accounts'\s*=>\s*\[([^\]]+)]/", $pages[$page], $field))->toBe(1, $page);
+		expect($field[1])->toMatch("/'class'\s*=>\s*'multiselect'/");
 	}
 });
 
@@ -91,8 +91,5 @@ test('threshold list has no center element', function (): void {
 test('empty threshold list cell is centred by class and spans all columns', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
 
-	$this->assertStringContainsString(
-		"<td class='center' colspan='\" . (cacti_sizeof(\$display_text) + 1) . \"'>\" . __('No Thresholds', 'thold') . '</td>",
-		$source
-	);
+	expect($source)->toContain("<td class='center' colspan='\" . (cacti_sizeof(\$display_text) + 1) . \"'>\" . __('No Thresholds', 'thold') . '</td>");
 });

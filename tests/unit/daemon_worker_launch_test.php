@@ -54,7 +54,7 @@ beforeAll(function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold_daemon.php');
 
 	if (!preg_match('/^function thold_launch_worker\(.*?^\}$/ms', $source, $matches)) {
-		PHPUnit\Framework\Assert::fail('thold_daemon.php no longer defines thold_launch_worker()');
+		test()->fail('thold_daemon.php no longer defines thold_launch_worker()');
 	}
 
 	TestCase::requireExtractedCode($matches[0]);
@@ -74,36 +74,36 @@ test('worker script and arguments are escaped', function (): void {
 
 	thold_launch_worker('3; reboot');
 
-	$this->assertSame([[
+	expect($GLOBALS['__thold_test_exec_background'])->toBe([[
 		'/usr/bin/php',
 		escapeshellarg('/var/www/cacti $(id)/plugins/thold/thold_process.php') . " '--thread=3' '--debug'",
-	]], $GLOBALS['__thold_test_exec_background']);
+	]]);
 });
 
 test('abinary the shell would read differently is not launched', function (): void {
 	CactiStubs::$configOptions['path_php_binary'] = '/opt/php(8.3)/bin/php;touch pwned';
 
-	$this->assertFalse(thold_launch_php_script('/var/www/cacti/plugins/thold/thold_notify.php'));
+	expect(thold_launch_php_script('/var/www/cacti/plugins/thold/thold_notify.php'))->toBeFalse();
 
-	$this->assertArrayNotHasKey('__thold_test_exec_background', $GLOBALS);
-	$this->assertStringContainsString('thold_notify.php was not started', (string) end($GLOBALS['__test_cacti_log']));
+	expect($GLOBALS)->not->toHaveKey('__thold_test_exec_background');
+	expect((string) end($GLOBALS['__test_cacti_log']))->toContain('thold_notify.php was not started');
 });
 
 test('abinary with aspace is not launched', function (): void {
 	CactiStubs::$configOptions['path_php_binary'] = '/opt/my php/bin/php';
 
-	$this->assertFalse(thold_launch_php_script('/var/www/cacti/plugins/thold/thold_notify.php'));
+	expect(thold_launch_php_script('/var/www/cacti/plugins/thold/thold_notify.php'))->toBeFalse();
 
-	$this->assertArrayNotHasKey('__thold_test_exec_background', $GLOBALS);
+	expect($GLOBALS)->not->toHaveKey('__thold_test_exec_background');
 });
 
 test('awindows binary is passed unchanged', function (): void {
 	$GLOBALS['config']['cacti_server_os']         = 'win32';
 	CactiStubs::$configOptions['path_php_binary'] = 'C:\\php\\php.exe';
 
-	$this->assertTrue(thold_launch_php_script('C:/cacti/plugins/thold/poller_thold.php'));
+	expect(thold_launch_php_script('C:/cacti/plugins/thold/poller_thold.php'))->toBeTrue();
 
-	$this->assertSame([['C:\\php\\php.exe', escapeshellarg('C:/cacti/plugins/thold/poller_thold.php')]], $GLOBALS['__thold_test_exec_background']);
+	expect($GLOBALS['__thold_test_exec_background'])->toBe([['C:\\php\\php.exe', escapeshellarg('C:/cacti/plugins/thold/poller_thold.php')]]);
 });
 
 test('poller bottom launches the poller script', function (): void {
@@ -113,6 +113,6 @@ test('poller bottom launches the poller script', function (): void {
 
 	$script = $GLOBALS['config']['base_path'] . '/plugins/thold/poller_thold.php';
 
-	$this->assertFileExists($script);
-	$this->assertSame([['/usr/bin/php', escapeshellarg($script)]], $GLOBALS['__thold_test_exec_background']);
+	expect($script)->toBeFile();
+	expect($GLOBALS['__thold_test_exec_background'])->toBe([['/usr/bin/php', escapeshellarg($script)]]);
 });

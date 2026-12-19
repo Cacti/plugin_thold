@@ -33,13 +33,13 @@ unset($_SESSION['sess_host_cache_array']);
 test('cached host column is returned unescaped outside shell mode', function (): void {
 	CactiStubs::willReturn('db_fetch_row_prepared', ['description' => 'router1', 'hostname' => '10.0.0.1']);
 
-	$this->assertSame('router1', thold_substitute_host_data('|host_description|', '|', '|', 2));
+	expect(thold_substitute_host_data('|host_description|', '|', '|', 2))->toBe('router1');
 
 	// The second call must not query again: it is served from the cache
 	// populated by the first.
-	$this->assertCount(1, CactiStubs::callsTo('db_fetch_row_prepared'));
-	$this->assertSame('router1', thold_substitute_host_data('|host_description|', '|', '|', 2));
-	$this->assertCount(1, CactiStubs::callsTo('db_fetch_row_prepared'));
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toHaveCount(1);
+	expect(thold_substitute_host_data('|host_description|', '|', '|', 2))->toBe('router1');
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toHaveCount(1);
 });
 
 test('host cache evicts the oldest device without renumbering ids', function (): void {
@@ -50,15 +50,15 @@ test('host cache evicts the oldest device without renumbering ids', function ():
 	}
 
 	expect($_SESSION['sess_host_cache_array'])->toHaveCount(1024);
-	$this->assertArrayNotHasKey(1, $_SESSION['sess_host_cache_array']);
-	$this->assertArrayHasKey(2, $_SESSION['sess_host_cache_array']);
-	$this->assertArrayHasKey(1025, $_SESSION['sess_host_cache_array']);
+	expect($_SESSION['sess_host_cache_array'])->not->toHaveKey(1);
+	expect($_SESSION['sess_host_cache_array'])->toHaveKey(2);
+	expect($_SESSION['sess_host_cache_array'])->toHaveKey(1025);
 
 	thold_substitute_host_data('|host_hostname|', '|', '|', 2);
-	$this->assertCount(1025, CactiStubs::callsTo('db_fetch_row_prepared'));
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toHaveCount(1025);
 	thold_substitute_host_data('|host_hostname|', '|', '|', 1);
-	$this->assertCount(1026, CactiStubs::callsTo('db_fetch_row_prepared'));
-	$this->assertArrayNotHasKey(2, $_SESSION['sess_host_cache_array']);
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toHaveCount(1026);
+	expect($_SESSION['sess_host_cache_array'])->not->toHaveKey(2);
 });
 
 test('cached host column is escaped in shell mode', function (): void {
@@ -67,13 +67,13 @@ test('cached host column is escaped in shell mode', function (): void {
 
 	$result = thold_substitute_host_data('|host_description|', '|', '|', 3, true);
 
-	$this->assertSame(escapeshellarg($malicious), $result);
+	expect($result)->toBe(escapeshellarg($malicious));
 });
 
 test('management ip falls through to the hostname substitution', function (): void {
 	CactiStubs::willReturn('db_fetch_row_prepared', ['description' => 'router1', 'hostname' => '10.0.0.1']);
 
-	$this->assertSame('ping 10.0.0.1', thold_substitute_host_data('ping |host_management_ip|', '|', '|', 4));
+	expect(thold_substitute_host_data('ping |host_management_ip|', '|', '|', 4))->toBe('ping 10.0.0.1');
 });
 
 test('management ip is escaped in shell mode', function (): void {
@@ -82,7 +82,7 @@ test('management ip is escaped in shell mode', function (): void {
 
 	$result = thold_substitute_host_data('ping |host_management_ip|', '|', '|', 5, true);
 
-	$this->assertSame('ping ' . escapeshellarg($malicious), $result);
+	expect($result)->toBe('ping ' . escapeshellarg($malicious));
 });
 
 test('custom data value is escaped in shell mode', function (): void {
@@ -95,7 +95,7 @@ test('custom data value is escaped in shell mode', function (): void {
 
 	$result = thold_substitute_custom_data('alert |custom_snmp_community|', '|', '|', 4, true);
 
-	$this->assertSame('alert ' . escapeshellarg($malicious), $result);
+	expect($result)->toBe('alert ' . escapeshellarg($malicious));
 });
 
 test('custom data value is unescaped outside shell mode', function (): void {
@@ -120,15 +120,12 @@ test('shell mode does not re substitute atoken literal inside another value', fu
 
 	$result = thold_substitute_custom_data('cmd |custom_description| |custom_secret|', '|', '|', 4, true);
 
-	$this->assertSame(
-		'cmd ' . escapeshellarg('|custom_secret|') . ' ' . escapeshellarg($malicious),
-		$result
-	);
+	expect($result)->toBe('cmd ' . escapeshellarg('|custom_secret|') . ' ' . escapeshellarg($malicious));
 });
 
 test('no local data id returns the text unchanged', function (): void {
-	$this->assertSame('alert |custom_snmp_community|', thold_substitute_custom_data('alert |custom_snmp_community|', '|', '|', ''));
-	$this->assertCount(0, CactiStubs::callsTo('db_fetch_assoc'));
+	expect(thold_substitute_custom_data('alert |custom_snmp_community|', '|', '|', ''))->toBe('alert |custom_snmp_community|');
+	expect(CactiStubs::callsTo('db_fetch_assoc'))->toHaveCount(0);
 });
 
 test('unterminated custom token is left alone', function (): void {
@@ -147,8 +144,8 @@ test('unterminated custom token is left alone', function (): void {
 });
 
 test('custom data is left alone without adata source', function (): void {
-	$this->assertSame('x |custom_a|', thold_substitute_custom_data('x |custom_a|', '|', '|', ''));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	expect(thold_substitute_custom_data('x |custom_a|', '|', '|', ''))->toBe('x |custom_a|');
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
 });
 
 test('custom data reads alist of data sources as integers', function (): void {
@@ -156,13 +153,13 @@ test('custom data reads alist of data sources as integers', function (): void {
 
 	$sql = implode("\n", array_column(array_merge(CactiStubs::callsTo('db_fetch_assoc'), CactiStubs::callsTo('db_fetch_assoc_prepared')), 'sql'));
 
-	$this->assertStringContainsString('3,4', str_replace(' ', '', $sql));
+	expect(str_replace(' ', '', $sql))->toContain('3,4');
 	expect($sql)->not->toContain('OR 1=1');
 });
 
 test('missing host does not poison the next lookup', function (): void {
 	CactiStubs::willReturn('db_fetch_row_prepared', false);
 	CactiStubs::willReturn('db_fetch_row_prepared', ['hostname' => 'router']);
-	$this->assertSame('', thold_substitute_host_data('|host_management_ip|', '|', '|', 5));
-	$this->assertSame('router', thold_substitute_host_data('|host_management_ip|', '|', '|', 5));
+	expect(thold_substitute_host_data('|host_management_ip|', '|', '|', 5))->toBe('');
+	expect(thold_substitute_host_data('|host_management_ip|', '|', '|', 5))->toBe('router');
 });

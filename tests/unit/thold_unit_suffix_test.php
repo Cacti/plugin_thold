@@ -59,52 +59,52 @@ beforeAll(function (): void {
 });
 
 test('each suffix scales by its si factor', function ($typed, $stored): void {
-	$this->assertEqualsWithDelta($stored, thold_display_to_raw($typed, 'thold_hi'), abs($stored) * 1.0e-9);
+	expect(thold_display_to_raw($typed, 'thold_hi'))->toEqualWithDelta($stored, abs($stored) * 1.0e-9);
 })->with(thold_unit_suffix_suffixProvider());
 
 test('each stored value renders with its si suffix', function ($typed, $stored): void {
-	$this->assertSame($typed, thold_raw_to_display($stored));
+	expect(thold_raw_to_display($stored))->toBe($typed);
 })->with(thold_unit_suffix_suffixProvider());
 
 test('avalue survives being displayed and re entered', function ($typed, $stored): void {
 	$round_tripped = thold_display_to_raw(thold_raw_to_display($stored), 'thold_hi');
 
-	$this->assertEqualsWithDelta($stored, $round_tripped, abs($stored) * 1.0e-9);
+	expect($round_tripped)->toEqualWithDelta($stored, abs($stored) * 1.0e-9);
 })->with(thold_unit_suffix_suffixProvider());
 
 test('aplain number is left alone', function (): void {
-	$this->assertSame('42', thold_display_to_raw('42', 'thold_hi'));
-	$this->assertSame('42', thold_raw_to_display(42));
+	expect(thold_display_to_raw('42', 'thold_hi'))->toBe('42');
+	expect(thold_raw_to_display(42))->toBe('42');
 });
 
 test('zero is left alone', function (): void {
-	$this->assertSame('0', thold_raw_to_display(0));
+	expect(thold_raw_to_display(0))->toBe('0');
 });
 
 test('negative values keep their sign', function (): void {
-	$this->assertSame('-5K', thold_raw_to_display(-5000));
-	$this->assertEqualsWithDelta(-5000, thold_display_to_raw('-5K', 'thold_hi'), 1.0e-6);
+	expect(thold_raw_to_display(-5000))->toBe('-5K');
+	expect(thold_display_to_raw('-5K', 'thold_hi'))->toEqualWithDelta(-5000, 1.0e-6);
 });
 
 test('unusable input is rejected and flagged', function ($typed): void {
-	$this->assertFalse(thold_display_to_raw($typed, 'thold_hi'));
-	$this->assertArrayHasKey('thold_hi', $_SESSION['sess_error_fields']);
+	expect(thold_display_to_raw($typed, 'thold_hi'))->toBeFalse();
+	expect($_SESSION['sess_error_fields'])->toHaveKey('thold_hi');
 })->with(thold_unit_suffix_rejectedInputProvider());
 
 test('non numeric input has no display form', function (): void {
-	$this->assertFalse(thold_raw_to_display('abc'));
+	expect(thold_raw_to_display('abc'))->toBeFalse();
 });
 
 test('magnitudes beyond the largest suffix keep their scale', function (): void {
 	$rendered = thold_raw_to_display(5.0e27);
 
-	$this->assertNotSame('5', $rendered);
-	$this->assertEqualsWithDelta(5.0e27, (float) thold_display_to_raw($rendered, 'thold_hi'), 5.0e18);
+	expect($rendered)->not->toBe('5');
+	expect((float) thold_display_to_raw($rendered, 'thold_hi'))->toEqualWithDelta(5.0e27, 5.0e18);
 });
 
 test('magnitudes below the smallest suffix keep their scale', function (): void {
 	$rendered = thold_raw_to_display(5.0e-18);
 
-	$this->assertNotSame('5', $rendered);
-	$this->assertEqualsWithDelta(5.0e-18, (float) thold_display_to_raw($rendered, 'thold_hi'), 5.0e-27);
+	expect($rendered)->not->toBe('5');
+	expect((float) thold_display_to_raw($rendered, 'thold_hi'))->toEqualWithDelta(5.0e-18, 5.0e-27);
 });

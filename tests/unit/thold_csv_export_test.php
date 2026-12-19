@@ -43,7 +43,7 @@ beforeAll(function (): void {
 });
 
 test('formula cells are neutralized', function (mixed $value, mixed $expected): void {
-	$this->assertSame($expected, thold_csv_safe_cell($value));
+	expect(thold_csv_safe_cell($value))->toBe($expected);
 })->with(thold_csv_export_cellProvider());
 
 test('rows are quoted csv', function (): void {
@@ -55,12 +55,12 @@ test('rows are quoted csv', function (): void {
 	$line = stream_get_contents($handle);
 	fclose($handle);
 
-	$this->assertSame("\"a,b\",\"say \"\"hi\"\"\",'=1+1,-3,\"two\nlines\"\n", $line);
+	expect($line)->toBe("\"a,b\",\"say \"\"hi\"\"\",'=1+1,-3,\"two\nlines\"\n");
 });
 
 test('log export writes through the csv helper', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold_graph.php');
 
-	$this->assertMatchesRegularExpression('/function thold_export_log\(\).*?thold_csv_write_row\(/s', $source);
-	$this->assertStringNotContainsString("implode(',', array_values(\$log))", $source);
+	expect($source)->toMatch('/function thold_export_log\(\).*?thold_csv_write_row\(/s');
+	expect($source)->not->toContain("implode(',', array_values(\$log))");
 });

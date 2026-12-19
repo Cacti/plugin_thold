@@ -45,7 +45,7 @@ test('the requested data source value is returned', function (): void {
 		'values'            => [['1700000000' => 10.0], ['1700000000' => 20.0]],
 	]);
 
-	$this->assertSame(20.0, get_current_value(4, 'traffic_out'));
+	expect(get_current_value(4, 'traffic_out'))->toBe(20.0);
 });
 
 test('unknown data source returns zero rather than the first one', function (): void {
@@ -54,7 +54,7 @@ test('unknown data source returns zero rather than the first one', function (): 
 		'values'            => [['1700000000' => 10.0], ['1700000000' => 20.0]],
 	]);
 
-	$this->assertSame(0, get_current_value(4, 'upper_limit'));
+	expect(get_current_value(4, 'upper_limit'))->toBe(0);
 });
 
 test('first data source is still reachable by name', function (): void {
@@ -63,31 +63,31 @@ test('first data source is still reachable by name', function (): void {
 		'values'            => [['1700000000' => 10.0], ['1700000000' => 20.0]],
 	]);
 
-	$this->assertSame(10.0, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(10.0);
 });
 
 test('missing data source names returns zero', function (): void {
 	get_current_value_rrdReturns([]);
 
-	$this->assertSame(0, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(0);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', ['rrd_step' => 300]);
 	CactiStubs::willReturn('rrdtool_execute', '1700000000');
 	get_current_value_rrdReturns([]);
-	$this->assertSame('', get_current_value(4, 'traffic_in', 0, ''));
+	expect(get_current_value(4, 'traffic_in', 0, ''))->toBe('');
 });
 
 test('missing values returns zero', function (): void {
 	get_current_value_rrdReturns(['data_source_names' => ['traffic_in']]);
 
-	$this->assertSame(0, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(0);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', ['rrd_step' => 300]);
 	CactiStubs::willReturn('rrdtool_execute', '1700000000');
 	get_current_value_rrdReturns(['data_source_names' => ['traffic_out'], 'values' => [['1700000000' => 20.0]]]);
-	$this->assertSame('', get_current_value(4, 'traffic_in', 0, ''));
+	expect(get_current_value(4, 'traffic_in', 0, ''))->toBe('');
 });
 
 test('empty value series returns zero', function (): void {
@@ -96,7 +96,7 @@ test('empty value series returns zero', function (): void {
 		'values'            => [[]],
 	]);
 
-	$this->assertSame(0, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(0);
 });
 
 test('unreadable rrd returns zero rather than throwing', function (): void {
@@ -105,7 +105,7 @@ test('unreadable rrd returns zero rather than throwing', function (): void {
 	CactiStubs::willReturn('rrdtool_execute', '');
 	get_current_value_rrdReturns([]);
 
-	$this->assertSame(0, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(0);
 });
 
 test('value is rounded to four decimals', function (): void {
@@ -114,7 +114,7 @@ test('value is rounded to four decimals', function (): void {
 		'values'            => [['1700000000' => 1.23456789]],
 	]);
 
-	$this->assertSame(1.2346, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(1.2346);
 });
 
 test('non numeric stored value returns the missing value', function (): void {
@@ -123,11 +123,11 @@ test('non numeric stored value returns the missing value', function (): void {
 		'values'            => [['1700000000' => 'U']],
 	]);
 
-	$this->assertSame(0, get_current_value(4, 'traffic_in'));
+	expect(get_current_value(4, 'traffic_in'))->toBe(0);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', ['rrd_step' => 300]);
 	CactiStubs::willReturn('rrdtool_execute', '1700000000');
 	get_current_value_rrdReturns(['data_source_names' => ['traffic_in'], 'values' => [['1700000000' => 'U']]]);
-	$this->assertSame('', get_current_value(4, 'traffic_in', 0, ''));
+	expect(get_current_value(4, 'traffic_in', 0, ''))->toBe('');
 });

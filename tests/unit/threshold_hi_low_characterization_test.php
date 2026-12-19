@@ -43,23 +43,23 @@ beforeAll(function (): void {
 test('reading inside both bounds emits nothing', function (): void {
 	$outcome = threshold_hi_low_characterization_bounded(['lastread' => 50])->poll();
 
-	$this->assertTrue($outcome->isSilent());
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
+	expect($outcome->isSilent())->toBeTrue();
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
 });
 
 test('breach at trigger notifies and logs the alert', function (): void {
 	$outcome = threshold_hi_low_characterization_bounded(['lastread' => 95, 'thold_fail_trigger' => 1])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYAL], $outcome->logStatuses());
-	$this->assertTrue($outcome->touchedLastChanged());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAL]);
+	expect($outcome->touchedLastChanged())->toBeTrue();
 
 	/*
 	 * The legacy contact list is joined with the global address and the
 	 * device address whether or not those are set, so the To header carries
 	 * trailing empty entries. Recorded, not endorsed.
 	 */
-	$this->assertSame(['ops@example.org,,'], $outcome->recipients());
+	expect($outcome->recipients())->toBe(['ops@example.org,,']);
 });
 
 test('breach below trigger counts but does not notify', function (): void {
@@ -69,20 +69,20 @@ test('breach below trigger counts but does not notify', function (): void {
 		'thold_fail_count'   => 0,
 	])->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(0);
 
 	/*
 	 * No log row either. ST_TRIGGERA exists for this case but is only
 	 * written by the time-based arm, so a hi/low threshold counting up to
 	 * its trigger leaves no trace in the log.
 	 */
-	$this->assertSame([], $outcome->logStatuses());
+	expect($outcome->logStatuses())->toBe([]);
 
 	/*
 	 * An alert breach also zeroes the warning counter, so a threshold that
 	 * crosses the warning bound on its way up loses that progress.
 	 */
-	$this->assertSame(['alert' => 1, 'warning' => 0], $outcome->persistedFailCounts());
+	expect($outcome->persistedFailCounts())->toBe(['alert' => 1, 'warning' => 0]);
 });
 
 test('alert state is recorded before the trigger is met', function (): void {
@@ -91,20 +91,20 @@ test('alert state is recorded before the trigger is met', function (): void {
 		'thold_fail_trigger' => 3,
 	])->poll();
 
-	$this->assertSame(STAT_HI, $outcome->persistedAlertState());
+	expect($outcome->persistedAlertState())->toBe(STAT_HI);
 });
 
 test('breach below the lower bound records the low state', function (): void {
 	$outcome = threshold_hi_low_characterization_bounded(['lastread' => 5])->poll();
 
-	$this->assertSame(STAT_LO, $outcome->persistedAlertState());
-	$this->assertSame([ST_NOTIFYAL], $outcome->logStatuses());
+	expect($outcome->persistedAlertState())->toBe(STAT_LO);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAL]);
 });
 
 test('reading between warning and alert bounds notifies the warning', function (): void {
 	$outcome = threshold_hi_low_characterization_bounded(['lastread' => 85])->poll();
 
-	$this->assertSame([ST_NOTIFYWA], $outcome->logStatuses());
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYWA]);
 });
 
 test('falling from alert into the warning band notifies the downgrade', function (): void {
@@ -115,8 +115,8 @@ test('falling from alert into the warning band notifies the downgrade', function
 		'thold_warning_fail_count' => 5,
 	])->poll();
 
-	$this->assertSame([ST_NOTIFYAW], $outcome->logStatuses());
-	$this->assertStringStartsWith('ALERT > WARNING', $outcome->subjects()[0]);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAW]);
+	expect($outcome->subjects()[0])->toStartWith('ALERT > WARNING');
 });
 
 test('restoral from alert notifies and clears the state', function (): void {
@@ -126,9 +126,9 @@ test('restoral from alert notifies and clears the state', function (): void {
 		'thold_fail_count' => 3,
 	])->poll();
 
-	$this->assertSame([ST_NOTIFYRS], $outcome->logStatuses());
-	$this->assertSame(STAT_NORMAL, $outcome->persistedAlertState());
-	$this->assertSame(1, $outcome->mailCount());
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRS]);
+	expect($outcome->persistedAlertState())->toBe(STAT_NORMAL);
+	expect($outcome->mailCount())->toBe(1);
 });
 
 test('restoral resets both fail counts', function (): void {
@@ -139,7 +139,7 @@ test('restoral resets both fail counts', function (): void {
 		'thold_warning_fail_count' => 2,
 	])->poll();
 
-	$this->assertSame(['alert' => 0, 'warning' => 0], $outcome->persistedFailCounts());
+	expect($outcome->persistedFailCounts())->toBe(['alert' => 0, 'warning' => 0]);
 });
 
 test('repeat alert notifies again on the configured interval', function (): void {
@@ -150,7 +150,7 @@ test('repeat alert notifies again on the configured interval', function (): void
 		'repeat_alert'       => 2,
 	])->poll();
 
-	$this->assertSame([ST_NOTIFYRA], $outcome->logStatuses());
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRA]);
 });
 
 test('repeat alert stays quiet between intervals', function (): void {
@@ -161,7 +161,7 @@ test('repeat alert stays quiet between intervals', function (): void {
 		'repeat_alert'       => 3,
 	])->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(0);
 });
 
 test('breach awaiting acknowledgment is mailed', function (): void {
@@ -170,7 +170,7 @@ test('breach awaiting acknowledgment is mailed', function (): void {
 		'acknowledgment' => 'on',
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(1);
 });
 
 test('persist ack sets the acknowledgment on first notification', function (): void {
@@ -179,14 +179,14 @@ test('persist ack sets the acknowledgment on first notification', function (): v
 		'persist_ack' => 'on',
 	])->poll();
 
-	$this->assertTrue($outcome->acknowledged());
+	expect($outcome->acknowledged())->toBeTrue();
 });
 
 test('maintenance window suppresses notification', function (): void {
 	$outcome = threshold_hi_low_characterization_bounded(['lastread' => 95])->inMaintenance()->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertSame([], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(0);
+	expect($outcome->logStatuses())->toBe([]);
 });
 
 test('unknown reading emits no alert', function (): void {
@@ -196,8 +196,8 @@ test('unknown reading emits no alert', function (): void {
 		'thold_fail_count' => 3,
 	])->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertNull($outcome->persistedAlertState());
+	expect($outcome->mailCount())->toBe(0);
+	expect($outcome->persistedAlertState())->toBeNull();
 });
 
 test('threshold with no bounds never breaches', function (): void {
@@ -205,7 +205,7 @@ test('threshold with no bounds never breaches', function (): void {
 		->alertRecipient('ops@example.org')
 		->poll();
 
-	$this->assertTrue($outcome->isSilent());
+	expect($outcome->isSilent())->toBeTrue();
 });
 
 test('disabled globally stops before any evaluation', function (): void {
@@ -213,5 +213,5 @@ test('disabled globally stops before any evaluation', function (): void {
 		->option('thold_disable_all', 'on')
 		->poll();
 
-	$this->assertTrue($outcome->isSilent());
+	expect($outcome->isSilent())->toBeTrue();
 });

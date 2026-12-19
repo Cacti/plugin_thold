@@ -25,11 +25,8 @@ uses(TestCase::class);
 test('get days from time takes the core parameters', function (): void {
 	$function = new ReflectionFunction('get_daysfromtime');
 
-	$this->assertSame(
-		['time', 'secs', 'pad', 'format', 'all'],
-		array_map(static function (ReflectionParameter $parameter) {
+	expect(array_map(static function (ReflectionParameter $parameter) {
 			return $parameter->getName();
-		}, $function->getParameters())
-	);
-	$this->assertSame(1, $function->getNumberOfRequiredParameters());
+		}, $function->getParameters()))->toBe(['time', 'secs', 'pad', 'format', 'all']);
+	expect($function->getNumberOfRequiredParameters())->toBe(1);
 });

@@ -28,8 +28,8 @@ beforeAll(function (): void {
 test('cached name is returned without querying the database', function (): void {
 	$thold = ['name' => '|data_source_description|', 'name_cache' => 'CPU load', 'local_data_id' => 4];
 
-	$this->assertSame('CPU load', thold_get_cached_name($thold));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
+	expect(thold_get_cached_name($thold))->toBe('CPU load');
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([]);
 });
 
 test('empty cache is filled from the data source description', function (): void {
@@ -37,12 +37,12 @@ test('empty cache is filled from the data source description', function (): void
 
 	$thold = ['name' => '|data_source_description|', 'name_cache' => '', 'local_data_id' => 4];
 
-	$this->assertSame('Router - Traffic', thold_get_cached_name($thold));
+	expect(thold_get_cached_name($thold))->toBe('Router - Traffic');
 	expect($thold['name_cache'])->toBe('Router - Traffic');
 });
 
 test('name is kept when the data source has no description', function (): void {
 	$thold = ['name' => 'Manual name', 'name_cache' => '', 'local_data_id' => 4];
 
-	$this->assertSame('Manual name', thold_get_cached_name($thold));
+	expect(thold_get_cached_name($thold))->toBe('Manual name');
 });

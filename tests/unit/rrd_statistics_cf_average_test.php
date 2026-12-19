@@ -44,7 +44,7 @@ function rrd_statistics_cf_average_graphCommand() : string {
 		}
 	}
 
-	PHPUnit\Framework\Assert::fail('No rrdtool graph command was run');
+	test()->fail('No rrdtool graph command was run');
 }
 
 beforeAll(function (): void {
@@ -56,14 +56,14 @@ test('each data source gets its own cf average', function (): void {
 
 	$stats = thold_get_rrd_statistics(4, 1700000300, 1700000000, 'MAX');
 
-	$this->assertSame(['AVG' => '1', 'MAX' => '2', 'MIN' => 0, 'LAST' => 0, 'CFA' => '3'], $stats['traffic_in']);
-	$this->assertSame(['AVG' => '4', 'MAX' => '5', 'MIN' => 0, 'LAST' => 0, 'CFA' => '6'], $stats['traffic_out']);
+	expect($stats['traffic_in'])->toBe(['AVG' => '1', 'MAX' => '2', 'MIN' => 0, 'LAST' => 0, 'CFA' => '3']);
+	expect($stats['traffic_out'])->toBe(['AVG' => '4', 'MAX' => '5', 'MIN' => 0, 'LAST' => 0, 'CFA' => '6']);
 
 	$command = rrd_statistics_cf_average_graphCommand();
 
-	$this->assertSame(2, substr_count($command, '_cfa='));
-	$this->assertSame(2, substr_count($command, ':traffic_in:MAX '));
-	$this->assertSame(2, substr_count($command, ':traffic_out:MAX '));
+	expect(substr_count($command, '_cfa='))->toBe(2);
+	expect(substr_count($command, ':traffic_in:MAX '))->toBe(2);
+	expect(substr_count($command, ':traffic_out:MAX '))->toBe(2);
 });
 
 test('missing cf rra does not shift later values', function (): void {
@@ -71,7 +71,7 @@ test('missing cf rra does not shift later values', function (): void {
 
 	$stats = thold_get_rrd_statistics(4, 1700000300, 1700000000, 'LAST');
 
-	$this->assertSame(['AVG' => '1', 'MAX' => '2', 'MIN' => 0, 'LAST' => 0], $stats['traffic_in']);
-	$this->assertSame(['AVG' => '4', 'MAX' => '5', 'MIN' => 0, 'LAST' => 0], $stats['traffic_out']);
-	$this->assertStringNotContainsString('_cfa=', rrd_statistics_cf_average_graphCommand());
+	expect($stats['traffic_in'])->toBe(['AVG' => '1', 'MAX' => '2', 'MIN' => 0, 'LAST' => 0]);
+	expect($stats['traffic_out'])->toBe(['AVG' => '4', 'MAX' => '5', 'MIN' => 0, 'LAST' => 0]);
+	expect(rrd_statistics_cf_average_graphCommand())->not->toContain('_cfa=');
 });

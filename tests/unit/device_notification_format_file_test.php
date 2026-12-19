@@ -131,9 +131,9 @@ test('adown notice escapes the device values', function (): void {
 	])]);
 
 	expect($bodies)->toHaveCount(1);
-	$this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $bodies[0]);
-	$this->assertStringContainsString('&lt;img src=x onerror=alert(2)&gt;', $bodies[0]);
-	$this->assertStringContainsString('&lt;b&gt;timeout&lt;/b&gt;', $bodies[0]);
+	expect($bodies[0])->toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+	expect($bodies[0])->toContain('&lt;img src=x onerror=alert(2)&gt;');
+	expect($bodies[0])->toContain('&lt;b&gt;timeout&lt;/b&gt;');
 	expect($bodies[0])->not->toContain('<script>');
 	expect($bodies[0])->not->toContain('<img');
 });
@@ -146,7 +146,7 @@ test('an up notice escapes the device values', function (): void {
 	]));
 
 	expect($bodies)->toHaveCount(1);
-	$this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $bodies[0]);
-	$this->assertStringContainsString('&lt;i&gt;rack&lt;/i&gt;', $bodies[0]);
+	expect($bodies[0])->toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+	expect($bodies[0])->toContain('&lt;i&gt;rack&lt;/i&gt;');
 	expect($bodies[0])->not->toContain('<script>');
 });

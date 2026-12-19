@@ -58,11 +58,11 @@ afterEach(function (): void {
 test('redirect target', function (string $url, string $expected): void {
 	$_SERVER['HTTP_HOST'] = 'cacti.example.com';
 
-	$this->assertSame($expected, thold_safe_redirect_target($url, 'fallback.php'));
+	expect(thold_safe_redirect_target($url, 'fallback.php'))->toBe($expected);
 })->with(safe_redirect_target_targetProvider());
 
 test('absolute url falls back without aknown host', function (): void {
-	$this->assertSame('fallback.php', thold_safe_redirect_target('https://cacti.example.com/cacti/thold.php', 'fallback.php'));
+	expect(thold_safe_redirect_target('https://cacti.example.com/cacti/thold.php', 'fallback.php'))->toBe('fallback.php');
 });
 
 test('session and referer return urls are vetted', function (): void {
@@ -71,11 +71,7 @@ test('session and referer return urls are vetted', function (): void {
 	foreach (['thold.php', 'thold_templates.php', 'includes/webapi.php'] as $file) {
 		$source = (string) file_get_contents($plugin . '/' . $file);
 
-		$this->assertDoesNotMatchRegularExpression(
-			'/\$return_to\s*=\s*\$_(SESSION|SERVER)\[/',
-			$source,
-			"$file assigns a session or referrer URL to \$return_to without thold_safe_redirect_target()"
-		);
+		expect($source)->not->toMatch('/\$return_to\s*=\s*\$_(SESSION|SERVER)\[/');
 	}
 });
 
@@ -83,8 +79,8 @@ test('cancel returns to alocal page and escapes the query string', function (): 
 	$_SERVER['HTTP_HOST'] = 'cacti.example.com';
 	$url = 'https://cacti.example.com/graph.php?id=1&view=2';
 
-	$this->assertSame('https://cacti.example.com/graph.php?id=1&amp;view=2', html_escape(thold_safe_redirect_target($url, 'thold.php')));
-	$this->assertSame('thold.php', thold_safe_redirect_target('https://other.example.org/thold.php', 'thold.php'));
+	expect(html_escape(thold_safe_redirect_target($url, 'thold.php')))->toBe('https://cacti.example.com/graph.php?id=1&amp;view=2');
+	expect(thold_safe_redirect_target('https://other.example.org/thold.php', 'thold.php'))->toBe('thold.php');
 	$source = file_get_contents(dirname(__DIR__, 2) . '/thold.php');
-	$this->assertStringContainsString("\$returnTo = html_escape(thold_safe_redirect_target(\$_SESSION['data_return']", $source);
+	expect($source)->toContain("\$returnTo = html_escape(thold_safe_redirect_target(\$_SESSION['data_return']");
 });

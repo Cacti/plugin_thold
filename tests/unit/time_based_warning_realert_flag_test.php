@@ -66,15 +66,15 @@ beforeAll(function (): void {
 test('warning past its trigger without arealert is not logged as one', function (): void {
 	$outcome = time_based_warning_realert_flag_poll(0);
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertCount(1, time_based_warning_realert_flag_loggedDescriptions());
-	$this->assertStringContainsString(' went above ', time_based_warning_realert_flag_loggedDescriptions()[0]);
+	expect($outcome->mailCount())->toBe(0);
+	expect(time_based_warning_realert_flag_loggedDescriptions())->toHaveCount(1);
+	expect(time_based_warning_realert_flag_loggedDescriptions()[0])->toContain(' went above ');
 });
 
 test('due warning realert is mailed as arealert', function (): void {
 	$outcome = time_based_warning_realert_flag_poll(1000);
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertStringContainsString(' is still above ', $outcome->subjects()[0]);
-	$this->assertSame([ST_NOTIFYRAW], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->subjects()[0])->toContain(' is still above ');
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRAW]);
 });

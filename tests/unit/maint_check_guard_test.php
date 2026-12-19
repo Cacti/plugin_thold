@@ -77,10 +77,7 @@ test('recovering device in maintenance is logged not alerted', function (): void
 
 	maint_check_guard_runHostStatus();
 
-	$this->assertContains(
-		'WARNING: Device[42] Hostname[dev42] is recovering! Only logging, maint device',
-		CactiStubs::$log
-	);
+	expect(CactiStubs::$log)->toContain('WARNING: Device[42] Hostname[dev42] is recovering! Only logging, maint device');
 });
 
 test('down device in maintenance is logged not alerted', function (): void {
@@ -91,8 +88,5 @@ test('down device in maintenance is logged not alerted', function (): void {
 
 	maint_check_guard_runHostStatus();
 
-	$this->assertContains(
-		'WARNING: Device[77] Hostname[dev77] is DOWN. Only logging, maint device',
-		CactiStubs::$log
-	);
+	expect(CactiStubs::$log)->toContain('WARNING: Device[77] Hostname[dev77] is DOWN. Only logging, maint device');
 });

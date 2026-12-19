@@ -29,7 +29,7 @@ beforeAll(function (): void {
 });
 
 test('fallback emits the operator and aquoted operand', function (): void {
-	$this->assertSame("RLIKE 'router'", thold_rlike_clause('router'));
+	expect(thold_rlike_clause('router'))->toBe("RLIKE 'router'");
 });
 
 test('quotes in the filter are escaped', function (): void {
@@ -39,15 +39,15 @@ test('quotes in the filter are escaped', function (): void {
 });
 
 test('empty filter still produces avalid clause', function (): void {
-	$this->assertSame("RLIKE ''", thold_rlike_clause(''));
+	expect(thold_rlike_clause(''))->toBe("RLIKE ''");
 });
 
 test('core helper is preferred when available', function (): void {
 	if (!function_exists('db_qstr_rlike')) {
-		$this->assertSame("RLIKE 'x'", thold_rlike_clause('x'));
+		expect(thold_rlike_clause('x'))->toBe("RLIKE 'x'");
 
 		return;
 	}
 
-	$this->assertSame(db_qstr_rlike('x'), thold_rlike_clause('x'));
+	expect(thold_rlike_clause('x'))->toBe(db_qstr_rlike('x'));
 });

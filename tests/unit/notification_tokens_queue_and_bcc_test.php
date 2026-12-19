@@ -92,7 +92,7 @@ CactiStubs::$configOptions['thold_from_email'] = 'cacti@example.org';
 test('restoral subject fills both spellings of the value tag', function ($tag): void {
 	$thold = notification_tokens_queue_and_bcc_restoredThreshold("back to normal, value $tag");
 
-	$this->assertSame('back to normal, value 50', get_email_subject('NORMAL', false, 50, false, true, $thold));
+	expect(get_email_subject('NORMAL', false, 50, false, true, $thold))->toBe('back to normal, value 50');
 })->with(notification_tokens_queue_and_bcc_limitTags());
 
 test('queued mail keeps the object id it was built with', function ($host, $expected): void {
@@ -112,7 +112,7 @@ test('queued payload without an id is stored with object id zero', function (): 
 
 	thold_notification_add('thold_mail', $data, 'id', 0, $host);
 
-	$this->assertSame(0, CactiStubs::callsTo('db_execute_prepared')[0]['params'][2]);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['params'][2])->toBe(0);
 });
 
 test('an unnamed object is queued with the correctly spelled placeholder', function (): void {
@@ -121,7 +121,7 @@ test('an unnamed object is queued with the correctly spelled placeholder', funct
 
 	thold_notification_add('thold_cmd', $data, 'id', 0, $host);
 
-	$this->assertSame('Not Specified', CactiStubs::callsTo('db_execute_prepared')[0]['params'][3]);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['params'][3])->toBe('Not Specified');
 });
 
 test('separately sent mail keeps its bcc recipients', function (): void {
@@ -130,8 +130,8 @@ test('separately sent mail keeps its bcc recipients', function (): void {
 
 	thold_mail('a@example.org,b@example.org', 'audit@example.org', '', 'ALERT: CPU', 'Body', [], [], 0, $host);
 
-	$this->assertSame(['a@example.org', 'b@example.org'], array_column(CactiStubs::$mail, 'to'));
-	$this->assertSame(['audit@example.org', 'audit@example.org'], array_column(CactiStubs::$mail, 'bcc'));
+	expect(array_column(CactiStubs::$mail, 'to'))->toBe(['a@example.org', 'b@example.org']);
+	expect(array_column(CactiStubs::$mail, 'bcc'))->toBe(['audit@example.org', 'audit@example.org']);
 });
 
 test('time based trap reports the alert limits', function (): void {

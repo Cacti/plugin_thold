@@ -83,13 +83,13 @@ beforeAll(function (): void {
 test('gauge returns the reading unchanged', function (): void {
 	$thold = thold_get_currentval_threshold(['data_source_type_id' => THOLD_GET_CURRENTVAL_GAUGE]);
 
-	$this->assertSame(42, thold_get_currentval_currentValue($thold, 42));
+	expect(thold_get_currentval_currentValue($thold, 42))->toBe(42);
 });
 
 test('absolute divides the reading by the step', function (): void {
 	$thold = thold_get_currentval_threshold(['data_source_type_id' => THOLD_GET_CURRENTVAL_ABSOLUTE]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 600), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 600))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('absolute rejects stale and out of order intervals', function (): void {
@@ -100,7 +100,7 @@ test('absolute rejects stale and out of order intervals', function (): void {
 		$item           = [];
 		$currenttime    = 0;
 
-		$this->assertSame('', thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime));
+		expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toBe('');
 	}
 });
 
@@ -111,53 +111,53 @@ test('gauge remains valid across agap', function (): void {
 	$item           = [];
 	$currenttime    = 0;
 
-	$this->assertSame(42, thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime));
+	expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toBe(42);
 });
 
 test('counter returns the delta over the step', function (): void {
 	$thold = thold_get_currentval_threshold(['oldvalue' => 100]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 700), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 700))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('counter treats aprevious reading of zero as real', function (): void {
 	$thold = thold_get_currentval_threshold(['oldvalue' => 0]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 600), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 600))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('counter with no previous reading yields unknown', function (): void {
 	$thold = thold_get_currentval_threshold(['lasttime' => 0, 'oldvalue' => '']);
 
-	$this->assertSame('', thold_get_currentval_currentValue($thold, 600));
+	expect(thold_get_currentval_currentValue($thold, 600))->toBe('');
 });
 
 test('thirty two bit wrap uses the correct modulus', function (): void {
 	$thold = thold_get_currentval_threshold(['oldvalue' => 4294967290, 'rrd_step' => 1, 'lasttime' => 1700000299]);
 
-	$this->assertEqualsWithDelta(11, thold_get_currentval_currentValue($thold, 5), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 5))->toEqualWithDelta(11, 1.0e-9);
 });
 
 test('sixty four bit wrap uses the correct modulus', function (): void {
 	$thold = thold_get_currentval_threshold(['oldvalue' => '18446744073709551610', 'rrd_step' => 1, 'lasttime' => 1700000299]);
 
-	$this->assertEqualsWithDelta(11, thold_get_currentval_currentValue($thold, 5), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 5))->toEqualWithDelta(11, 1.0e-9);
 });
 
 test('sixty four bit wrap accepts scientific notation', function (): void {
 	$thold = thold_get_currentval_threshold(['oldvalue' => '1.8446744073709552E+19', 'rrd_step' => 1, 'lasttime' => 1700000299]);
 
-	$this->assertEqualsWithDelta(5, thold_get_currentval_currentValue($thold, 5), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 5))->toEqualWithDelta(5, 1.0e-9);
 });
 
 test('derive divides the delta by the step', function (): void {
 	$thold = thold_get_currentval_threshold(['data_source_type_id' => THOLD_GET_CURRENTVAL_DERIVE, 'oldvalue' => 100]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 700), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 700))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('non numeric reading yields the no value sentinel', function (): void {
-	$this->assertSame('', thold_get_currentval_currentValue(thold_get_currentval_threshold(), 'U'));
+	expect(thold_get_currentval_currentValue(thold_get_currentval_threshold(), 'U'))->toBe('');
 });
 
 test('missing data source yields the no value sentinel', function (): void {
@@ -167,28 +167,25 @@ test('missing data source yields the no value sentinel', function (): void {
 	$item           = [];
 	$currenttime    = 0;
 
-	$this->assertSame('', thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime));
+	expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toBe('');
 });
 
 test('lower upper combination rejects unknown inputs', function (): void {
 	$thold = ['local_data_id' => 4, 'upper_ds' => 'upper'];
 
-	$this->assertSame('', thold_calculate_lower_upper($thold, '', [4 => ['upper' => 5]]));
-	$this->assertSame('', thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 'U']]));
-	$this->assertSame('', thold_calculate_lower_upper($thold, 7, [4 => []]));
-	$this->assertEqualsWithDelta((5 * 4294967296) + 7, thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 5]]), 1.0e-9);
-	$this->assertEqualsWithDelta((2147483648.0 * 4294967296) + 7, thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 2147483648]]), 1);
-	$this->assertEqualsWithDelta((4294967295.0 * 4294967296) + 7, thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 4294967295]]), 1);
-	$this->assertSame('', thold_calculate_lower_upper($thold, 7, [4 => ['upper' => -1]]));
-	$this->assertSame('', thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 4294967296]]));
+	expect(thold_calculate_lower_upper($thold, '', [4 => ['upper' => 5]]))->toBe('');
+	expect(thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 'U']]))->toBe('');
+	expect(thold_calculate_lower_upper($thold, 7, [4 => []]))->toBe('');
+	expect(thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 5]]))->toEqualWithDelta((5 * 4294967296) + 7, 1.0e-9);
+	expect(thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 2147483648]]))->toEqualWithDelta((2147483648.0 * 4294967296) + 7, 1);
+	expect(thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 4294967295]]))->toEqualWithDelta((4294967295.0 * 4294967296) + 7, 1);
+	expect(thold_calculate_lower_upper($thold, 7, [4 => ['upper' => -1]]))->toBe('');
+	expect(thold_calculate_lower_upper($thold, 7, [4 => ['upper' => 4294967296]]))->toBe('');
 });
 
 test('cdef and nested expression preserve unknown values', function (): void {
-	$this->assertSame('', thold_build_cdef(1, '', 4, 5));
-	$this->assertSame(
-		['sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '', 'lasttime' => 1700000300, 'oldvalue' => 700], 'status_row' => null],
-		thold_polling_sample_row(thold_get_currentval_threshold(), ['traffic_in' => 700], '', 1700000300)
-	);
+	expect(thold_build_cdef(1, '', 4, 5))->toBe('');
+	expect(thold_polling_sample_row(thold_get_currentval_threshold(), ['traffic_in' => 700], '', 1700000300))->toBe(['sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '', 'lasttime' => 1700000300, 'oldvalue' => 700], 'status_row' => null]);
 
 	$nested = thold_get_currentval_threshold([
 		'lasttime'      => 1000,
@@ -199,13 +196,13 @@ test('cdef and nested expression preserve unknown values', function (): void {
 	$reindexed      = [4 => ['traffic_in' => 700]];
 	$time_reindexed = [4 => 1900];
 
-	$this->assertSame('', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toBe('');
 	expect(CactiStubs::$log)->toBe([]);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', $nested);
 	$time_reindexed[4] = 1300;
-	$this->assertEqualsWithDelta(2, thold_calculate_expression($outer, '', $reindexed, $time_reindexed), 1.0e-9);
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toEqualWithDelta(2, 1.0e-9);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
@@ -216,7 +213,7 @@ test('cdef and nested expression preserve unknown values', function (): void {
 		'data_source_names' => ['traffic_in'],
 		'values'            => [['1700000000' => 2.0]],
 	]);
-	$this->assertEqualsWithDelta(2.0, thold_calculate_expression($outer, '', $reindexed, $time_reindexed), 1.0e-9);
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toEqualWithDelta(2.0, 1.0e-9);
 	expect(CactiStubs::$log)->toBe([]);
 
 	CactiStubs::reset();
@@ -224,14 +221,14 @@ test('cdef and nested expression preserve unknown values', function (): void {
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
 	CactiStubs::willReturn('db_fetch_row_prepared', ['data_source_type_id' => THOLD_GET_CURRENTVAL_COUNTER]);
 	CactiStubs::willReturn('db_fetch_cell_prepared', 3.5);
-	$this->assertEqualsWithDelta(3.5, thold_calculate_expression($outer, '', $reindexed, $time_reindexed), 1.0e-9);
-	$this->assertSame([], CactiStubs::callsTo('rrdtool_function_fetch'));
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toEqualWithDelta(3.5, 1.0e-9);
+	expect(CactiStubs::callsTo('rrdtool_function_fetch'))->toBe([]);
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
 	CactiStubs::willReturn('db_fetch_row_prepared', ['data_source_type_id' => THOLD_GET_CURRENTVAL_GAUGE]);
-	$this->assertSame('700', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
-	$this->assertSame([], CactiStubs::callsTo('rrdtool_function_fetch'));
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toBe('700');
+	expect(CactiStubs::callsTo('rrdtool_function_fetch'))->toBe([]);
 
 	foreach ([
 		[],
@@ -243,18 +240,18 @@ test('cdef and nested expression preserve unknown values', function (): void {
 		CactiStubs::willReturn('db_fetch_row_prepared', ['rrd_step' => 300]);
 		CactiStubs::willReturn('rrdtool_execute', '1700000000');
 		CactiStubs::willReturn('rrdtool_function_fetch', $missing_fetch);
-		$this->assertSame('', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
+		expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toBe('');
 	}
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
-	$this->assertSame('', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toBe('');
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_fetch_row_prepared', []);
 	$reindexed = [];
-	$this->assertSame('', thold_calculate_expression($outer, '', $reindexed, $time_reindexed));
+	expect(thold_calculate_expression($outer, '', $reindexed, $time_reindexed))->toBe('');
 	expect(CactiStubs::$log[0])->toContain('expression source traffic_in is unavailable');
 	$log_call = CactiStubs::callsTo('cacti_log')[0];
 	expect($log_call['params'][2])->toBe('THOLD');
@@ -265,18 +262,12 @@ test('missed sample carries the value and timestamp together', function (): void
 	$thold = thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => 100]);
 
 	$missed = thold_sample_persistence($thold, [], 1300);
-	$this->assertSame(['lasttime' => 1000, 'oldvalue' => 100], $missed);
-	$this->assertSame($missed, thold_sample_persistence($thold, ['traffic_in' => 'U'], 1300));
-	$this->assertSame($missed, thold_sample_persistence($thold, ['traffic_in' => 'nan'], 1300));
-	$this->assertSame($missed, thold_sample_persistence($thold, ['traffic_in' => ''], 1300));
-	$this->assertSame(
-		['lasttime' => 1600, 'oldvalue' => 700],
-		thold_sample_persistence($thold, ['traffic_in' => 700], 1600)
-	);
-	$this->assertSame(
-		['lasttime' => 1600, 'oldvalue' => '700'],
-		thold_sample_persistence($thold, ['traffic_in' => '700'], 1600)
-	);
+	expect($missed)->toBe(['lasttime' => 1000, 'oldvalue' => 100]);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 'U'], 1300))->toBe($missed);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 'nan'], 1300))->toBe($missed);
+	expect(thold_sample_persistence($thold, ['traffic_in' => ''], 1300))->toBe($missed);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 700], 1600))->toBe(['lasttime' => 1600, 'oldvalue' => 700]);
+	expect(thold_sample_persistence($thold, ['traffic_in' => '700'], 1600))->toBe(['lasttime' => 1600, 'oldvalue' => '700']);
 
 	$thold['lasttime'] = $missed['lasttime'];
 	$thold['oldvalue'] = $missed['oldvalue'];
@@ -285,11 +276,7 @@ test('missed sample carries the value and timestamp together', function (): void
 	$item              = [];
 	$currenttime       = 0;
 
-	$this->assertEqualsWithDelta(
-		1,
-		thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime),
-		1.0e-9
-	);
+	expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta(1, 1.0e-9);
 });
 
 test('stale gap reanchors arate bearing pair and all other cases still advance', function (): void {
@@ -297,37 +284,22 @@ test('stale gap reanchors arate bearing pair and all other cases still advance',
 
 	// 1000 -> 1601: a 601s gap exceeds the 600s effective heartbeat (2 * 300s),
 	// but the pair still re-anchors so the next poll can recover.
-	$this->assertSame(
-		['lasttime' => 1601, 'oldvalue' => 700],
-		thold_sample_persistence($thold, ['traffic_in' => 700], 1601)
-	);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 700], 1601))->toBe(['lasttime' => 1601, 'oldvalue' => 700]);
 
 	// Right at the heartbeat boundary, the pair still advances.
-	$this->assertSame(
-		['lasttime' => 1600, 'oldvalue' => 700],
-		thold_sample_persistence($thold, ['traffic_in' => 700], 1600)
-	);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 700], 1600))->toBe(['lasttime' => 1600, 'oldvalue' => 700]);
 
 	// A gauge has no baseline to protect, so the same gap still advances it.
 	$gauge = thold_get_currentval_threshold(['data_source_type_id' => THOLD_GET_CURRENTVAL_GAUGE, 'lasttime' => 1000, 'oldvalue' => 100, 'rrd_step' => 300]);
-	$this->assertSame(
-		['lasttime' => 1601, 'oldvalue' => 700],
-		thold_sample_persistence($gauge, ['traffic_in' => 700], 1601)
-	);
+	expect(thold_sample_persistence($gauge, ['traffic_in' => 700], 1601))->toBe(['lasttime' => 1601, 'oldvalue' => 700]);
 
 	// No prior sample at all: the gap check does not apply.
 	$firstSample = thold_get_currentval_threshold(['lasttime' => 0, 'oldvalue' => null, 'rrd_step' => 300]);
-	$this->assertSame(
-		['lasttime' => 1601, 'oldvalue' => 700],
-		thold_sample_persistence($firstSample, ['traffic_in' => 700], 1601)
-	);
+	expect(thold_sample_persistence($firstSample, ['traffic_in' => 700], 1601))->toBe(['lasttime' => 1601, 'oldvalue' => 700]);
 
 	// A backward clock always re-anchors, even across a heartbeat-exceeding gap.
 	$backward = thold_get_currentval_threshold(['lasttime' => 5000, 'oldvalue' => 100, 'rrd_step' => 300]);
-	$this->assertSame(
-		['lasttime' => 1601, 'oldvalue' => 700],
-		thold_sample_persistence($backward, ['traffic_in' => 700], 1601)
-	);
+	expect(thold_sample_persistence($backward, ['traffic_in' => 700], 1601))->toBe(['lasttime' => 1601, 'oldvalue' => 700]);
 });
 
 test('asecond poll at anormal interval recovers after astale gap reanchors', function (): void {
@@ -335,7 +307,7 @@ test('asecond poll at anormal interval recovers after astale gap reanchors', fun
 
 	// First (gap) poll: re-anchors instead of freezing.
 	$afterGap = thold_sample_persistence($thold, ['traffic_in' => 700], 1601);
-	$this->assertSame(['lasttime' => 1601, 'oldvalue' => 700], $afterGap);
+	expect($afterGap)->toBe(['lasttime' => 1601, 'oldvalue' => 700]);
 
 	// Second poll, a normal 300s interval after the re-anchored pair.
 	$recovered = thold_get_currentval_threshold(['lasttime' => $afterGap['lasttime'], 'oldvalue' => $afterGap['oldvalue'], 'rrd_step' => 300]);
@@ -346,11 +318,7 @@ test('asecond poll at anormal interval recovers after astale gap reanchors', fun
 	$currenttime   = 0;
 
 	// A COUNTER's delta is a per-second rate: (900 - 700) / (1901 - 1601).
-	$this->assertEqualsWithDelta(
-		200 / 300,
-		thold_get_currentval($recovered, $reindexed, $timeReindexed, $item, $currenttime),
-		1.0e-9
-	);
+	expect(thold_get_currentval($recovered, $reindexed, $timeReindexed, $item, $currenttime))->toEqualWithDelta(200 / 300, 1.0e-9);
 });
 
 test('stale gap reanchor logs only once on the transition into unavailable', function (): void {
@@ -375,25 +343,13 @@ test('stale gap reanchor logs only once on the transition into unavailable', fun
 test('eligibility honors aconfigured heartbeat and falls back for an invalid rrd step', function (): void {
 	$withHeartbeat = thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => 100, 'rrd_step' => 300, 'rrd_heartbeat' => 1800]);
 
-	$this->assertSame(
-		['lasttime' => 2800, 'oldvalue' => 700],
-		thold_sample_persistence($withHeartbeat, ['traffic_in' => 700], 2800)
-	);
-	$this->assertSame(
-		['lasttime' => 2801, 'oldvalue' => 700],
-		thold_sample_persistence($withHeartbeat, ['traffic_in' => 700], 2801)
-	);
+	expect(thold_sample_persistence($withHeartbeat, ['traffic_in' => 700], 2800))->toBe(['lasttime' => 2800, 'oldvalue' => 700]);
+	expect(thold_sample_persistence($withHeartbeat, ['traffic_in' => 700], 2801))->toBe(['lasttime' => 2801, 'oldvalue' => 700]);
 
 	$invalidStep = thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => 100, 'rrd_step' => 0]);
 
-	$this->assertSame(
-		['lasttime' => 1600, 'oldvalue' => 700],
-		thold_sample_persistence($invalidStep, ['traffic_in' => 700], 1600)
-	);
-	$this->assertSame(
-		['lasttime' => 1601, 'oldvalue' => 700],
-		thold_sample_persistence($invalidStep, ['traffic_in' => 700], 1601)
-	);
+	expect(thold_sample_persistence($invalidStep, ['traffic_in' => 700], 1600))->toBe(['lasttime' => 1600, 'oldvalue' => 700]);
+	expect(thold_sample_persistence($invalidStep, ['traffic_in' => 700], 1601))->toBe(['lasttime' => 1601, 'oldvalue' => 700]);
 });
 
 test('multi interval delta scales the reset guard', function ($maximum, $reading, $expected): void {
@@ -408,7 +364,7 @@ test('multi interval delta scales the reset guard', function ($maximum, $reading
 	$item           = [];
 	$currenttime    = 0;
 
-	$this->assertEqualsWithDelta($expected, thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime), 1.0e-9);
+	expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta($expected, 1.0e-9);
 })->with(thold_get_currentval_emptyMaximumProvider());
 
 test('multi interval wrap uses the whole elapsed time', function (): void {
@@ -418,11 +374,7 @@ test('multi interval wrap uses the whole elapsed time', function (): void {
 	$item           = [];
 	$currenttime    = 0;
 
-	$this->assertEqualsWithDelta(
-		11 / 600,
-		thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime),
-		1.0e-9
-	);
+	expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta(11 / 600, 1.0e-9);
 });
 
 test('wrap reset guard uses the effective sample interval', function (): void {
@@ -434,7 +386,7 @@ test('wrap reset guard uses the effective sample interval', function (): void {
 		'rrd_maximum' => 0,
 	]);
 
-	$this->assertEqualsWithDelta(999 / 300, thold_get_currentval_currentValue($thold, 999), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 999))->toEqualWithDelta(999 / 300, 1.0e-9);
 });
 
 test('stale counter and derive samples are discarded', function (): void {
@@ -445,7 +397,7 @@ test('stale counter and derive samples are discarded', function (): void {
 		$item           = [];
 		$currenttime    = 0;
 
-		$this->assertSame('', thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime));
+		expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toBe('');
 	}
 });
 
@@ -457,14 +409,14 @@ test('invalid rrd step falls back to the poller interval', function ($rrd_step):
 		'rrd_step'            => $rrd_step,
 	]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 600), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 600))->toEqualWithDelta(2, 1.0e-9);
 })->with(thold_get_currentval_invalidRrdStepProvider());
 
 test('evaluation cadence may exceed the rrd step', function (): void {
 	CactiStubs::$configOptions['poller_interval'] = 300;
 	$thold = thold_get_currentval_threshold(['rrd_step' => 60]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 700), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 700))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('rrd heartbeat controls gap acceptance with asafe floor', function (): void {
@@ -474,23 +426,15 @@ test('rrd heartbeat controls gap acceptance with asafe floor', function (): void
 	$item           = [];
 	$currenttime    = 0;
 
-	$this->assertEqualsWithDelta(
-		600 / 900,
-		thold_get_currentval($accepted, $reindexed, $time_reindexed, $item, $currenttime),
-		1.0e-9
-	);
+	expect(thold_get_currentval($accepted, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta(600 / 900, 1.0e-9);
 
 	$floored                  = $accepted;
 	$floored['rrd_heartbeat'] = 120;
 	$time_reindexed[4]        = 1300;
-	$this->assertEqualsWithDelta(
-		2,
-		thold_get_currentval($floored, $reindexed, $time_reindexed, $item, $currenttime),
-		1.0e-9
-	);
+	expect(thold_get_currentval($floored, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta(2, 1.0e-9);
 
 	$time_reindexed[4] = 1700;
-	$this->assertSame('', thold_get_currentval($floored, $reindexed, $time_reindexed, $item, $currenttime));
+	expect(thold_get_currentval($floored, $reindexed, $time_reindexed, $item, $currenttime))->toBe('');
 });
 
 test('non numeric sample time uses the rrd step', function (): void {
@@ -500,7 +444,7 @@ test('non numeric sample time uses the rrd step', function (): void {
 	$item           = [];
 	$currenttime    = 0;
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime), 1.0e-9);
+	expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('first absolute sample uses the validated poller interval', function (): void {
@@ -511,7 +455,7 @@ test('first absolute sample uses the validated poller interval', function (): vo
 		'rrd_step'            => 0,
 	]);
 
-	$this->assertEqualsWithDelta(2, thold_get_currentval_currentValue($thold, 600), 1.0e-9);
+	expect(thold_get_currentval_currentValue($thold, 600))->toEqualWithDelta(2, 1.0e-9);
 });
 
 test('out of order counter and derive samples are unknown', function (): void {
@@ -522,43 +466,33 @@ test('out of order counter and derive samples are unknown', function (): void {
 		$item           = [];
 		$currenttime    = 0;
 
-		$this->assertSame('', thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime));
+		expect(thold_get_currentval($thold, $reindexed, $time_reindexed, $item, $currenttime))->toBe('');
 	}
 
-	$this->assertSame(
-		['lasttime' => 1700000300, 'oldvalue' => 700],
-		thold_sample_persistence($thold, ['traffic_in' => 700], 1700000300)
-	);
-	$this->assertSame(
-		['lasttime' => 1700000400, 'oldvalue' => 100],
-		thold_sample_persistence($thold, ['traffic_in' => 700], 1700000400)
-	);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 700], 1700000300))->toBe(['lasttime' => 1700000300, 'oldvalue' => 700]);
+	expect(thold_sample_persistence($thold, ['traffic_in' => 700], 1700000400))->toBe(['lasttime' => 1700000400, 'oldvalue' => 100]);
 
 	CactiStubs::reset();
-	$this->assertSame([
+	expect(thold_polling_sample_row($thold, ['traffic_in' => 700], '', 1700000300))->toBe([
 		'sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '', 'lasttime' => 1700000300, 'oldvalue' => 700],
 		'status_row' => null,
-	], thold_polling_sample_row($thold, ['traffic_in' => 700], '', 1700000300));
+	]);
 	expect(CactiStubs::$log)->toHaveCount(1);
 	expect(CactiStubs::$log[0])->toContain('clock moved backwards');
 
 	CactiStubs::reset();
-	$this->assertTrue(thold_daemon_persist_sample($thold, ['traffic_in' => 700], '', 1700000300));
+	expect(thold_daemon_persist_sample($thold, ['traffic_in' => 700], '', 1700000300))->toBeTrue();
 	expect(CactiStubs::$log)->toHaveCount(1);
 	expect(CactiStubs::$log[0])->toContain('clock moved backwards');
 	$call = end(CactiStubs::$calls);
-	$this->assertSame([1, '', 1700000300, 700, 9], $call['params']);
+	expect($call['params'])->toBe([1, '', 1700000300, 700, 9]);
 
 	$reanchored     = thold_get_currentval_threshold(['lasttime' => 1700000300, 'oldvalue' => 700]);
 	$reindexed      = [4 => ['traffic_in' => 1000]];
 	$time_reindexed = [4 => 1700000600];
 	$item           = [];
 	$currenttime    = 0;
-	$this->assertEqualsWithDelta(
-		1,
-		thold_get_currentval($reanchored, $reindexed, $time_reindexed, $item, $currenttime),
-		1.0e-9
-	);
+	expect(thold_get_currentval($reanchored, $reindexed, $time_reindexed, $item, $currenttime))->toEqualWithDelta(1, 1.0e-9);
 });
 
 test('derive with an invalid prior value is unknown', function (): void {
@@ -567,90 +501,78 @@ test('derive with an invalid prior value is unknown', function (): void {
 		'oldvalue'            => 'U',
 	]);
 
-	$this->assertSame('', thold_get_currentval_currentValue($thold, 700));
+	expect(thold_get_currentval_currentValue($thold, 700))->toBe('');
 });
 
 test('daemon persists the pair with bound parameters', function (): void {
 	$thold = thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => 100]);
 
-	$this->assertTrue(thold_daemon_persist_sample($thold, [], '', 1300));
+	expect(thold_daemon_persist_sample($thold, [], '', 1300))->toBeTrue();
 	$call = end(CactiStubs::$calls);
-	$this->assertStringContainsString('lasttime = FROM_UNIXTIME(?)', $call['sql']);
-	$this->assertSame([1, '', 1000, 100, 9], $call['params']);
+	expect($call['sql'])->toContain('lasttime = FROM_UNIXTIME(?)');
+	expect($call['params'])->toBe([1, '', 1000, 100, 9]);
 
 	CactiStubs::reset();
-	$this->assertTrue(thold_daemon_persist_sample($thold, ['traffic_in' => 700], 2, 1600));
+	expect(thold_daemon_persist_sample($thold, ['traffic_in' => 700], 2, 1600))->toBeTrue();
 	$call = end(CactiStubs::$calls);
-	$this->assertSame([1, 2, 1600, 700, 9], $call['params']);
+	expect($call['params'])->toBe([1, 2, 1600, 700, 9]);
 });
 
 test('daemon propagates persistence failure', function (): void {
 	CactiStubs::willReturn('db_execute_prepared', false);
-	$this->assertFalse(thold_daemon_persist_sample(
+	expect(thold_daemon_persist_sample(
 		thold_get_currentval_threshold(['lasttime' => 1000]),
 		[],
 		'',
 		1300
-	));
+	))->toBeFalse();
 
 	CactiStubs::reset();
 	CactiStubs::willReturn('db_execute_prepared', false);
-	$this->assertFalse(thold_daemon_persist_sample(
+	expect(thold_daemon_persist_sample(
 		thold_get_currentval_threshold(['lasttime' => 0]),
 		[],
 		'',
 		1300
-	));
+	))->toBeFalse();
 });
 
 test('never sampled threshold leaves the timestamp pair untouched', function (): void {
 	$thold = thold_get_currentval_threshold(['lasttime' => 0, 'oldvalue' => null]);
 
-	$this->assertSame(
-		['lasttime' => 0, 'oldvalue' => null],
-		thold_sample_persistence($thold, ['traffic_in' => 'U'], 1300)
-	);
-	$this->assertTrue(thold_daemon_persist_sample($thold, ['traffic_in' => 'U'], '', 1300));
+	expect(thold_sample_persistence($thold, ['traffic_in' => 'U'], 1300))->toBe(['lasttime' => 0, 'oldvalue' => null]);
+	expect(thold_daemon_persist_sample($thold, ['traffic_in' => 'U'], '', 1300))->toBeTrue();
 	$call = end(CactiStubs::$calls);
 	expect($call['sql'])->not->toContain('FROM_UNIXTIME');
 	expect($call['sql'])->not->toContain('oldvalue');
-	$this->assertSame([1, '', 9], $call['params']);
+	expect($call['params'])->toBe([1, '', 9]);
 
 	CactiStubs::reset();
-	$this->assertSame(
-		['sample_row' => null, 'status_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '']],
-		thold_polling_sample_row($thold, ['traffic_in' => 'U'], '', 1300)
-	);
+	expect(thold_polling_sample_row($thold, ['traffic_in' => 'U'], '', 1300))->toBe(['sample_row' => null, 'status_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => '']]);
 	expect(CactiStubs::$calls)->toBe([]);
 });
 
 test('poller builds the same persisted pair', function (): void {
 	$thold = thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => 100]);
 
-	$this->assertSame([
+	expect(thold_polling_sample_row($thold, [], 2, 1300))->toBe([
 		'sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => 2, 'lasttime' => 1000, 'oldvalue' => 100],
 		'status_row' => null,
-	], thold_polling_sample_row($thold, [], 2, 1300));
-	$this->assertSame([
+	]);
+	expect(thold_polling_sample_row($thold, ['traffic_in' => 700], 2, 1600))->toBe([
 		'sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => 2, 'lasttime' => 1600, 'oldvalue' => 700],
 		'status_row' => null,
-	], thold_polling_sample_row($thold, ['traffic_in' => 700], 2, 1600));
-	$this->assertSame([
+	]);
+	expect(thold_polling_sample_row(thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => null]), [], 2, 1300))->toBe([
 		'sample_row' => ['id' => 9, 'tcheck' => 1, 'lastread' => 2, 'lasttime' => 1000, 'oldvalue' => null],
 		'status_row' => null,
-	], thold_polling_sample_row(thold_get_currentval_threshold(['lasttime' => 1000, 'oldvalue' => null]), [], 2, 1300));
+	]);
 });
 
 test('missing persistence keys fail closed', function (): void {
-	$this->assertSame(
-		['lasttime' => 0, 'oldvalue' => null],
-		thold_sample_persistence([], ['traffic_in' => 700], 1600)
-	);
-	$this->assertFalse(thold_daemon_persist_sample([], ['traffic_in' => 700], 2, 1600));
-	$this->assertSame(
-		['sample_row' => null, 'status_row' => null],
-		thold_polling_sample_row([], ['traffic_in' => 700], 2, 1600)
-	);
+	expect(thold_sample_persistence([], ['traffic_in' => 700], 1600))->toBe(['lasttime' => 0, 'oldvalue' => null]);
+	expect(thold_daemon_persist_sample([], ['traffic_in' => 700], 2, 1600))->toBeFalse();
+	expect(thold_polling_sample_row([], ['traffic_in' => 700], 2, 1600))->toBe(['sample_row' => null, 'status_row' => null]);
 });
 
 test('unavailable sample logs only on the state transition', function (): void {
@@ -678,7 +600,7 @@ test('poller cleanup runs for either batch type', function (): void {
 	thold_polling_cleanup(true);
 	expect(CactiStubs::$calls[0]['fn'])->toBe('db_execute_prepared');
 	expect(CactiStubs::$calls[0]['sql'])->toContain('local_data_id = 0');
-	$this->assertArrayHasKey('time_last_change_thold', CactiStubs::$configOptions);
+	expect(CactiStubs::$configOptions)->toHaveKey('time_last_change_thold');
 });
 
 test('gauge without atimestamp retains its reading', function (): void {
@@ -688,6 +610,6 @@ test('gauge without atimestamp retains its reading', function (): void {
 	$item     = null;
 	$time     = 1;
 
-	$this->assertSame(42, thold_get_currentval($thold, $readings, $times, $item, $time));
+	expect(thold_get_currentval($thold, $readings, $times, $item, $time))->toBe(42);
 	expect($time)->toBeNull();
 });

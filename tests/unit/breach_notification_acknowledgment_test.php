@@ -64,8 +64,8 @@ test('suspendible re alert is mailed while awaiting acknowledgment', function ()
 		'thold_fail_count' => 1,
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYRA], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRA]);
 });
 
 test('suspendible re alert is suppressed once acknowledged', function (): void {
@@ -76,7 +76,7 @@ test('suspendible re alert is suppressed once acknowledged', function (): void {
 		'thold_fail_count' => 1,
 	])->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(0);
 });
 
 test('persistent re alert is mailed while awaiting acknowledgment', function (): void {
@@ -87,7 +87,7 @@ test('persistent re alert is mailed while awaiting acknowledgment', function ():
 		'thold_fail_count' => 1,
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(1);
 });
 
 test('persistent first alert of anew breach is mailed', function (): void {
@@ -96,8 +96,8 @@ test('persistent first alert of anew breach is mailed', function (): void {
 		'acknowledgment' => 'on',
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYAL], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAL]);
 });
 
 test('re alert copied to the warning list is mailed while awaiting acknowledgment', function (): void {
@@ -110,7 +110,7 @@ test('re alert copied to the warning list is mailed while awaiting acknowledgmen
 		'notify_warning'   => 2,
 	]))->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(2);
 });
 
 test('alert to warning is mailed while awaiting acknowledgment', function (): void {
@@ -127,7 +127,7 @@ test('alert to warning is mailed while awaiting acknowledgment', function (): vo
 		'notify_warning'           => 2,
 	]))->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(2);
 });
 
 test('baseline re alert is mailed while awaiting acknowledgment', function (): void {
@@ -142,7 +142,7 @@ test('baseline re alert is mailed while awaiting acknowledgment', function (): v
 		'notify_warning' => 2,
 	]))->referenceStatistics(50, 50, 50, 50)->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(2);
 });
 
 test('time based re alert is mailed while awaiting acknowledgment', function (): void {
@@ -160,8 +160,8 @@ test('time based re alert is mailed while awaiting acknowledgment', function ():
 
 	$outcome = $scenario->poll();
 
-	$this->assertSame(2, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYRA], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(2);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRA]);
 });
 
 test('time based warning is mailed while awaiting acknowledgment', function (): void {
@@ -174,6 +174,6 @@ test('time based warning is mailed while awaiting acknowledgment', function (): 
 		'notify_warning_extra' => 'warn@example.org',
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYWA], $outcome->logStatuses());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYWA]);
 });

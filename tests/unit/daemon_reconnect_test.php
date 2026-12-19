@@ -32,10 +32,10 @@ function daemon_reconnect_childBranch() {
 	$source = file_get_contents(dirname(__DIR__, 2) . '/thold_daemon.php');
 
 	$start = strpos($source, 'if ($pid == 0) {');
-	PHPUnit\Framework\Assert::assertNotFalse($start, 'thold_daemon.php no longer has the forked-child branch');
+	expect($start)->not->toBeFalse('thold_daemon.php no longer has the forked-child branch');
 
 	$end = strpos($source, '} else {', $start);
-	PHPUnit\Framework\Assert::assertNotFalse($end);
+	expect($end)->not->toBeFalse();
 
 	return substr($source, $start, $end - $start);
 }
@@ -46,20 +46,20 @@ test('the child turns off persistent connections before reconnecting', function 
 	$persist   = strpos($branch, '$database_persist = false;');
 	$reconnect = strpos($branch, 'db_connect_real(');
 
-	PHPUnit\Framework\Assert::assertNotFalse($reconnect, 'the child no longer reconnects');
-	PHPUnit\Framework\Assert::assertNotFalse($persist, 'the child reconnects without turning off persistent connections');
-	PHPUnit\Framework\Assert::assertLessThan($reconnect, $persist);
+	expect($reconnect)->not->toBeFalse('the child no longer reconnects');
+	expect($persist)->not->toBeFalse('the child reconnects without turning off persistent connections');
+	expect($persist)->toBeLessThan($reconnect);
 });
 
 test('the worker reconnects with the daemons arguments', function (): void {
 	$source = file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
 
-	PHPUnit\Framework\Assert::assertMatchesRegularExpression('/db_connect_real\(\$database_hostname, \$database_username, \$database_password, \$database_default, \$database_type, \$database_port, \$database_retries, \$database_ssl, \$database_ssl_key, \$database_ssl_cert, \$database_ssl_ca\)/', $source);
+	expect($source)->toMatch('/db_connect_real\(\$database_hostname, \$database_username, \$database_password, \$database_default, \$database_type, \$database_port, \$database_retries, \$database_ssl, \$database_ssl_key, \$database_ssl_cert, \$database_ssl_ca\)/');
 });
 
 test('the worker heartbeats after every batch', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
 
-	PHPUnit\Framework\Assert::assertSame(1, preg_match('/while \(cacti_sizeof\(\$ids = thold_daemon_queue_batch_ids\(.*?\n\t\t\}\n/s', $source, $batch_loop));
-	PHPUnit\Framework\Assert::assertStringContainsString("heartbeat_process('thold', thold_daemon_task_name('child'), \$thread);", $batch_loop[0]);
+	expect(preg_match('/while \(cacti_sizeof\(\$ids = thold_daemon_queue_batch_ids\(.*?\n\t\t\}\n/s', $source, $batch_loop))->toBe(1);
+	expect($batch_loop[0])->toContain("heartbeat_process('thold', thold_daemon_task_name('child'), \$thread);");
 });

@@ -39,9 +39,9 @@ test('anew install creates the key', function (): void {
 		$match
 	);
 
-	$this->assertSame(1, $found, 'thold_setup_database() does not define the key');
+	expect($found)->toBe(1, 'thold_setup_database() does not define the key');
 	expect($match[2])->toBe('plugin_thold_log');
-	$this->assertSame(LOG_COMPOSITE_KEY_COLUMNS, array_map('trim', explode('`,', str_replace('`, `', '`,', $match[1]))));
+	expect(array_map('trim', explode('`,', str_replace('`, `', '`,', $match[1]))))->toBe(LOG_COMPOSITE_KEY_COLUMNS);
 });
 
 test('an upgrade adds the same key once whatever the old version', function (): void {
@@ -49,15 +49,15 @@ test('an upgrade adds the same key once whatever the old version', function (): 
 	$guard  = "if (!db_index_exists('plugin_thold_log', '" . LOG_COMPOSITE_KEY_KEY . "')) {";
 	$add    = "db_add_index('plugin_thold_log', 'INDEX', '" . LOG_COMPOSITE_KEY_KEY . "', ['" . implode("', '", LOG_COMPOSITE_KEY_COLUMNS) . "']);";
 
-	$this->assertSame(1, substr_count($source, $guard));
-	$this->assertSame(1, substr_count($source, $add));
+	expect(substr_count($source, $guard))->toBe(1);
+	expect(substr_count($source, $add))->toBe(1);
 
 	$upgrade = substr($source, (int) strpos($source, 'function thold_upgrade_database('));
 	$guardAt = strpos($upgrade, $guard);
 	$addAt   = strpos($upgrade, $add);
 
-	$this->assertNotFalse($guardAt);
-	$this->assertGreaterThan($guardAt, $addAt);
+	expect($guardAt)->not->toBeFalse();
+	expect($addAt)->toBeGreaterThan($guardAt);
 
 	// Not inside a version gate: develop installs already at the current version need it too
 	foreach (['guard' => $guardAt, 'add' => $addAt] as $what => $at) {
@@ -65,11 +65,11 @@ test('an upgrade adds the same key once whatever the old version', function (): 
 		$depth  = substr_count($before, '{') - substr_count($before, '}');
 
 		// 1 is the function body; the add sits one level deeper, inside its guard only
-		$this->assertSame($what === 'guard' ? 1 : 2, $depth, "the $what is inside a version gate");
+		expect($depth)->toBe($what === 'guard' ? 1 : 2, "the $what is inside a version gate");
 	}
 
 	// Nothing but the guard's opening brace separates the two
-	$this->assertSame('', trim(substr($upgrade, (int) $guardAt + strlen($guard), (int) $addAt - (int) $guardAt - strlen($guard))));
+	expect(trim(substr($upgrade, (int) $guardAt + strlen($guard), (int) $addAt - (int) $guardAt - strlen($guard))))->toBe('');
 });
 
 test('the restoral lookup filters on the key columns', function (): void {

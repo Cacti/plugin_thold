@@ -37,29 +37,29 @@ beforeAll(function (): void {
 });
 
 test('reading is expressed as apercentage of the reference', function (): void {
-	$this->assertEqualsWithDelta(25, thold_calculate_percent_percent(200), 1.0e-9);
+	expect(thold_calculate_percent_percent(200))->toEqualWithDelta(25, 1.0e-9);
 });
 
 test('fractional denominator is not truncated', function (): void {
-	$this->assertEqualsWithDelta(1000, thold_calculate_percent_percent(0.5, 5), 1.0e-9);
+	expect(thold_calculate_percent_percent(0.5, 5))->toEqualWithDelta(1000, 1.0e-9);
 });
 
 test('negative denominator gives anegative percentage', function (): void {
-	$this->assertEqualsWithDelta(-25, thold_calculate_percent_percent(-200), 1.0e-9);
+	expect(thold_calculate_percent_percent(-200))->toEqualWithDelta(-25, 1.0e-9);
 });
 
 test('zero denominator gives zero rather than dividing by zero', function (): void {
-	$this->assertSame(0, thold_calculate_percent_percent(0));
+	expect(thold_calculate_percent_percent(0))->toBe(0);
 });
 
 test('non numeric denominator yields the no value sentinel', function (): void {
-	$this->assertSame('', thold_calculate_percent_percent('U'));
+	expect(thold_calculate_percent_percent('U'))->toBe('');
 });
 
 test('non numeric reading yields the no value sentinel', function (): void {
-	$this->assertSame('', thold_calculate_percent_percent(200, 'U'));
+	expect(thold_calculate_percent_percent(200, 'U'))->toBe('');
 });
 
 test('missing reference data source yields the no value sentinel', function (): void {
-	$this->assertSame('', thold_calculate_percent(thold_calculate_percent_threshold(), 50, [4 => ['other' => 200]]));
+	expect(thold_calculate_percent(thold_calculate_percent_threshold(), 50, [4 => ['other' => 200]]))->toBe('');
 });

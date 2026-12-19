@@ -67,8 +67,8 @@ test('device edit pre bottom emits a nonced inline script', function (): void {
 	$output = ob_get_clean();
 
 	expect($output)->toContain("<script type='text/javascript'");
-	$this->assertStringContainsString("$('#add_tt').off('click').on('click', addThresholdTemplate);", $output);
-	$this->assertStringNotContainsStringIgnoringCase('onclick', $output);
+	expect($output)->toContain("$('#add_tt').off('click').on('click', addThresholdTemplate);");
+	expect(strtolower((string) $output))->not->toContain(strtolower((string) 'onclick'));
 });
 
 test('device template edit emits a nonced inline script', function (): void {
@@ -80,8 +80,8 @@ test('device template edit emits a nonced inline script', function (): void {
 	$output = ob_get_clean();
 
 	expect($output)->toContain("<script type='text/javascript'");
-	$this->assertStringContainsString("$('#add_tt').off('click').on('click', addThresholdTemplate);", $output);
-	$this->assertStringNotContainsStringIgnoringCase('onclick', $output);
+	expect($output)->toContain("$('#add_tt').off('click').on('click', addThresholdTemplate);");
+	expect(strtolower((string) $output))->not->toContain(strtolower((string) 'onclick'));
 });
 
 test('csp nonce delegates to secure headers when available', function (): void {
@@ -92,7 +92,7 @@ test('csp nonce delegates to secure headers when available', function (): void {
 		eval('class CactiSecureHeaders { public static function getNonceAttribute(): string { return "nonce=\"unit\""; } }');
 	}
 
-	$this->assertSame('nonce="unit"', plugin_thold_csp_nonce());
+	expect(plugin_thold_csp_nonce())->toBe('nonce="unit"');
 });
 
 test('every inline script carries the csp nonce', function (): void {
@@ -117,9 +117,9 @@ test('every inline script carries the csp nonce', function (): void {
 test('remove template dialogs bind cancel without an inline handler', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/setup.php');
 
-	$this->assertStringNotContainsString('onClick=\'$("#cdialog").dialog("close")\'', $source);
-	$this->assertSame(1, substr_count($source, "\$('#thold_device_tt_cancel').on('click', function() {"));
-	$this->assertSame(1, substr_count($source, "\$('#thold_device_template_tt_cancel').on('click', function() {"));
+	expect($source)->not->toContain('onClick=\'$("#cdialog").dialog("close")\'');
+	expect(substr_count($source, "\$('#thold_device_tt_cancel').on('click', function() {"))->toBe(1);
+	expect(substr_count($source, "\$('#thold_device_template_tt_cancel').on('click', function() {"))->toBe(1);
 });
 
 test('no inline event handlers are printed', function (): void {
@@ -150,13 +150,13 @@ test('cancel buttons use the plugin bound return class', function (): void {
 			$found[] = $file;
 		}
 
-		$this->assertSame(substr_count($source, 'tholdReturnTo'), substr_count($source, 'thold_return_to_script()'), $file);
+		expect(substr_count($source, 'thold_return_to_script()'))->toBe(substr_count($source, 'tholdReturnTo'), $file);
 	}
 
 	expect($found)->toBe([]);
 
 	$script = thold_return_to_script();
 
-	$this->assertStringContainsString("$('.tholdReturnTo').off('click').on('click'", $script);
-	$this->assertStringContainsString('cactiReturnTo(', $script);
+	expect($script)->toContain("$('.tholdReturnTo').off('click').on('click'");
+	expect($script)->toContain('cactiReturnTo(');
 });

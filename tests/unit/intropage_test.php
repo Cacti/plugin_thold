@@ -116,12 +116,12 @@ test('sync is a no-op without intropage', function (): void {
 		$this->markTestSkipped('Intropage\'s registration API was loaded by an earlier test in this process.');
 	}
 
-	$this->assertSame('string', thold_intropage_site_var_type());
-	$this->assertSame(5, thold_intropage_lines(['height' => 'double'], 1));
+	expect(thold_intropage_site_var_type())->toBe('string');
+	expect(thold_intropage_lines(['height' => 'double'], 1))->toBe(5);
 
 	thold_intropage_sync(true);
 
-	$this->assertSame([], CactiStubs::callsTo('set_config_option'));
+	expect(CactiStubs::callsTo('set_config_option'))->toBe([]);
 });
 
 test('sync loads intropage and registers every card', function (): void {
@@ -133,21 +133,21 @@ test('sync loads intropage and registers every card', function (): void {
 	$ids = array_column(thold_intropage_panels(), 'panel_id');
 
 	expect($ids)->toHaveCount(13);
-	$this->assertSame(array_map(function ($id) {
+	expect($GLOBALS['thold_test_ip']['calls'])->toBe(array_map(function ($id) {
 		return ['register', $id];
-	}, $ids), $GLOBALS['thold_test_ip']['calls']);
-	$this->assertSame(thold_intropage_hash(thold_intropage_panels()), CactiStubs::$configOptions['thold_intropage_sync'] ?? null);
+	}, $ids));
+	expect(CactiStubs::$configOptions['thold_intropage_sync'] ?? null)->toBe(thold_intropage_hash(thold_intropage_panels()));
 });
 
 test('panel definitions fit intropage limits', function (): void {
 	foreach (thold_intropage_panels() as $panel) {
-		$this->assertMatchesRegularExpression('/^[a-z0-9_]{1,50}$/', $panel['panel_id']);
-		$this->assertLessThanOrEqual(30, strlen($panel['name']));
-		$this->assertLessThanOrEqual(200, strlen($panel['description']));
-		$this->assertLessThanOrEqual(30, strlen($panel['update_func']));
+		expect($panel['panel_id'])->toMatch('/^[a-z0-9_]{1,50}$/');
+		expect(strlen($panel['name']))->toBeLessThanOrEqual(30);
+		expect(strlen($panel['description']))->toBeLessThanOrEqual(200);
+		expect(strlen($panel['update_func']))->toBeLessThanOrEqual(30);
 		expect($panel['level'])->toBe(1);
-		$this->assertSame([['name' => 'site', 'type' => 'numeric_list', 'required' => false, 'default' => '-1']], $panel['request_vars']);
-		$this->assertFileExists(dirname(__DIR__, 2) . '/' . substr($panel['include_file'], strlen('plugins/thold/')));
+		expect($panel['request_vars'])->toBe([['name' => 'site', 'type' => 'numeric_list', 'required' => false, 'default' => '-1']]);
+		expect(dirname(__DIR__, 2) . '/' . substr($panel['include_file'], strlen('plugins/thold/')))->toBeFile();
 		expect($panel['width'])->toBe($panel['panel_id'] === 'thold_dash_recent' ? 'half-panel' : 'quarter-panel');
 	}
 });
@@ -170,17 +170,17 @@ test('sync keeps disabled panels disabled and withdraws stale ones', function ()
 
 	$calls = $GLOBALS['thold_test_ip']['calls'];
 
-	$this->assertContains(['update', 'thold_dash_health', false], $calls);
-	$this->assertContains(['unregister', 'thold_dash_gone'], $calls);
-	$this->assertStringContainsString('Unable to register the Intropage panel thold_dash_events: bad width', implode("\n", CactiStubs::$log));
-	$this->assertArrayNotHasKey('thold_intropage_sync', CactiStubs::$configOptions);
+	expect($calls)->toContain(['update', 'thold_dash_health', false]);
+	expect($calls)->toContain(['unregister', 'thold_dash_gone']);
+	expect(implode("\n", CactiStubs::$log))->toContain('Unable to register the Intropage panel thold_dash_events: bad width');
+	expect(CactiStubs::$configOptions)->not->toHaveKey('thold_intropage_sync');
 });
 
 test('unregister withdraws the panels and the sync state', function (): void {
 	thold_intropage_unregister();
 
-	$this->assertSame([['unregister_plugin', 'thold']], $GLOBALS['thold_test_ip']['calls']);
-	$this->assertSame(['thold_intropage_sync'], CactiStubs::callsTo('db_execute_prepared')[0]['params']);
+	expect($GLOBALS['thold_test_ip']['calls'])->toBe([['unregister_plugin', 'thold']]);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['params'])->toBe(['thold_intropage_sync']);
 });
 
 test('poller bottom resyncs on the main poller only', function (): void {
@@ -200,18 +200,18 @@ test('poller bottom resyncs on the main poller only', function (): void {
 });
 
 test('helpers', function (): void {
-	$this->assertSame('health', thold_intropage_card_key('thold_dash_health'));
-	$this->assertSame('', thold_intropage_card_key('thold_dash_nope'));
-	$this->assertSame('', thold_intropage_card_key('mikrotik_fleet_overview'));
-	$this->assertSame(['red', 'yellow', 'green', 'grey'], array_map('thold_intropage_alarm', ['down', 'warning', 'up', '']));
-	$this->assertSame("<link rel='stylesheet' href='/cacti/plugins/thold/css/dashboard.css?v=2.0'>", thold_intropage_css_link());
-	$this->assertSame('/cacti/plugins/thold/thold_graph.php?action=dashboard&site=0,4', thold_intropage_dashboard_url([0, 4]));
-	$this->assertSame(10, thold_intropage_lines(['height' => 'double'], 1));
-	$this->assertSame(5, thold_intropage_lines([], 1));
+	expect(thold_intropage_card_key('thold_dash_health'))->toBe('health');
+	expect(thold_intropage_card_key('thold_dash_nope'))->toBe('');
+	expect(thold_intropage_card_key('mikrotik_fleet_overview'))->toBe('');
+	expect(array_map('thold_intropage_alarm', ['down', 'warning', 'up', '']))->toBe(['red', 'yellow', 'green', 'grey']);
+	expect(thold_intropage_css_link())->toBe("<link rel='stylesheet' href='/cacti/plugins/thold/css/dashboard.css?v=2.0'>");
+	expect(thold_intropage_dashboard_url([0, 4]))->toBe('/cacti/plugins/thold/thold_graph.php?action=dashboard&site=0,4');
+	expect(thold_intropage_lines(['height' => 'double'], 1))->toBe(10);
+	expect(thold_intropage_lines([], 1))->toBe(5);
 });
 
 test('render notices for unknown and forbidden panels', function (): void {
-	$this->assertStringContainsString('no longer available', thold_intropage_render('', [])['data']);
+	expect(thold_intropage_render('', [])['data'])->toContain('no longer available');
 
 	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_realms', 0);
 
@@ -229,9 +229,9 @@ test('render fits the card to the panel rows', function (): void {
 	$result = thold_intropage_render('breached', [], 3);
 
 	expect($result['alarm'])->toBe('red');
-	$this->assertStringStartsWith("<link rel='stylesheet'", $result['data']);
+	expect($result['data'])->toStartWith("<link rel='stylesheet'");
 	expect($result['data'])->toContain('<p class="tholdDashHint">Thresholds past their limits · now</p>');
-	$this->assertStringContainsString('href="/cacti/plugins/thold/thold_graph.php?action=dashboard&amp;site=-1">+3 more</a>', $result['data']);
+	expect($result['data'])->toContain('href="/cacti/plugins/thold/thold_graph.php?action=dashboard&amp;site=-1">+3 more</a>');
 
 	thold_dash_user(0);
 });
@@ -249,7 +249,7 @@ test('render replaces an oversized card with alink', function (): void {
 	$result = thold_intropage_render('breached', [], 1000);
 
 	expect($result['data'])->toContain('Open the Threshold Dashboard');
-	$this->assertLessThan(1000, strlen($result['data']));
+	expect(strlen($result['data']))->toBeLessThan(1000);
 
 	thold_dash_user(0);
 });
@@ -267,8 +267,8 @@ test('update renders for the user and site then saves', function (): void {
 	expect($user)->toBe(4003);
 	expect($panel['alarm'])->toBe('yellow');
 	expect($panel['data'])->toContain('router - cpu');
-	$this->assertSame(0, thold_dash_user());
-	$this->assertStringContainsString('h.site_id IN (?)', CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['sql']);
+	expect(thold_dash_user())->toBe(0);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared')[1]['sql'])->toContain('h.site_id IN (?)');
 });
 
 test('update refuses auser without the view realm', function (): void {
@@ -288,7 +288,7 @@ test('update refuses auser without the view realm', function (): void {
 
 	expect($user)->toBe(4005);
 	expect($panel['data'])->toContain('do not have permission to view the Threshold Dashboard');
-	$this->assertSame([105, 4005], CactiStubs::callsTo('is_realm_allowed')[0]['params']);
+	expect(CactiStubs::callsTo('is_realm_allowed')[0]['params'])->toBe([105, 4005]);
 });
 
 test('update scopes each panel user by their own graph permissions', function (): void {
@@ -312,7 +312,7 @@ test('update scopes each panel user by their own graph permissions', function ()
 	CactiStubs::willAlwaysReturn('get_simple_graph_perms', true);
 	thold_intropage_update(['panel_id' => 'thold_dash_events', 'id' => 3, 'vars' => []], 4003);
 
-	$this->assertSame([], CactiStubs::callsTo('get_policy_where'));
+	expect(CactiStubs::callsTo('get_policy_where'))->toBe([]);
 
 	CactiStubs::willAlwaysReturn('get_simple_graph_perms', false);
 	thold_intropage_update(['panel_id' => 'thold_dash_events', 'id' => 4, 'vars' => []], 4004);
@@ -320,8 +320,8 @@ test('update scopes each panel user by their own graph permissions', function ()
 	$queries = array_column(CactiStubs::callsTo('db_fetch_assoc_prepared'), 'sql');
 	$scoped  = array_values(array_filter($queries, fn ($sql) => strpos($sql, 'policy_marker') !== false));
 
-	$this->assertNotEmpty(array_filter($scoped, fn ($sql) => strpos($sql, 'FROM thold_data') !== false), 'the threshold query carries the policy');
-	$this->assertNotEmpty(array_filter($scoped, fn ($sql) => strpos($sql, 'FROM plugin_thold_log') !== false), 'the log query carries the policy');
+	expect(array_filter($scoped, fn ($sql) => strpos($sql, 'FROM thold_data') !== false))->not->toBeEmpty();
+	expect(array_filter($scoped, fn ($sql) => strpos($sql, 'FROM plugin_thold_log') !== false))->not->toBeEmpty();
 
 	// No per-user session cache reaches either render, and the session comes back as it was
 	expect($seen)->not->toBeEmpty();
@@ -331,6 +331,6 @@ test('update scopes each panel user by their own graph permissions', function ()
 	}
 
 	expect($_SESSION)->toBe($before);
-	$this->assertSame(0, thold_dash_user());
+	expect(thold_dash_user())->toBe(0);
 });
 });

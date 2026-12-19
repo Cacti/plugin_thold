@@ -93,45 +93,45 @@ beforeAll(function (): void {
 });
 
 test('binary operators compute in stack order', function (array $stack, $operator, $expected): void {
-	$this->assertSame([$expected], thold_expression_math_rpn_evaluate($stack, $operator));
+	expect(thold_expression_math_rpn_evaluate($stack, $operator))->toBe([$expected]);
 	expect($GLOBALS['rpn_error'])->toBeFalse();
 })->with(thold_expression_math_rpn_binaryOperatorProvider());
 
 test('caret operator is integer xor not exponentiation', function (): void {
-	$this->assertSame([6], thold_expression_math_rpn_evaluate([5, 3], '^'));
-	$this->assertSame([1], thold_expression_math_rpn_evaluate([2, 3], '^'));
+	expect(thold_expression_math_rpn_evaluate([5, 3], '^'))->toBe([6]);
+	expect(thold_expression_math_rpn_evaluate([2, 3], '^'))->toBe([1]);
 });
 
 test('caret operator truncates float operands to integers', function (): void {
-	$this->assertSame([6], thold_expression_math_rpn_evaluate([5.9, 3.9], '^'));
+	expect(thold_expression_math_rpn_evaluate([5.9, 3.9], '^'))->toBe([6]);
 });
 
 test('modulo truncates float operands to integers', function (): void {
-	$this->assertSame([1], thold_expression_math_rpn_evaluate([7.9, 3.2], '%'));
+	expect(thold_expression_math_rpn_evaluate([7.9, 3.2], '%'))->toBe([1]);
 });
 
 test('zero divided by zero yields zero without error', function (): void {
-	$this->assertSame([0], thold_expression_math_rpn_evaluate([0, 0], '/'));
+	expect(thold_expression_math_rpn_evaluate([0, 0], '/'))->toBe([0]);
 	expect($GLOBALS['rpn_error'])->toBeFalse();
 });
 
 test('division by zero flags error and pushes nothing', function (): void {
-	$this->assertSame([], thold_expression_math_rpn_evaluate([8, 0], '/'));
+	expect(thold_expression_math_rpn_evaluate([8, 0], '/'))->toBe([]);
 	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('modulo by zero flags error instead of throwing', function (): void {
-	$this->assertSame([], thold_expression_math_rpn_evaluate([8, 0], '%'));
+	expect(thold_expression_math_rpn_evaluate([8, 0], '%'))->toBe([]);
 	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('modulo by fractional zero divisor flags error instead of throwing', function (): void {
-	$this->assertSame([], thold_expression_math_rpn_evaluate([8, 0.5], '%'));
+	expect(thold_expression_math_rpn_evaluate([8, 0.5], '%'))->toBe([]);
 	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('non numeric operands flag error and push nothing', function (array $stack, $operator): void {
-	$this->assertSame([], thold_expression_math_rpn_evaluate($stack, $operator));
+	expect(thold_expression_math_rpn_evaluate($stack, $operator))->toBe([]);
 	expect($GLOBALS['rpn_error'])->toBeTrue();
 	expect(CactiStubs::$log)->not->toBeEmpty();
 })->with(thold_expression_math_rpn_nonNumericOperandProvider());
@@ -140,32 +140,32 @@ test('unary functions dispatch to native math', function ($operand, $operator, $
 	$stack = thold_expression_math_rpn_evaluate([$operand], $operator);
 
 	expect($stack)->toHaveCount(1);
-	$this->assertEqualsWithDelta($expected, $stack[0], 1.0e-9);
+	expect($stack[0])->toEqualWithDelta($expected, 1.0e-9);
 	expect($GLOBALS['rpn_error'])->toBeFalse();
 })->with(thold_expression_math_rpn_unaryFunctionProvider());
 
 test('unary function rejects non numeric operand', function (): void {
-	$this->assertSame([], thold_expression_math_rpn_evaluate(['U'], 'SQRT'));
+	expect(thold_expression_math_rpn_evaluate(['U'], 'SQRT'))->toBe([]);
 	expect($GLOBALS['rpn_error'])->toBeTrue();
 });
 
 test('undefined results flag error instead of pushing nan or inf', function ($operand, $operator): void {
-	$this->assertSame([], thold_expression_math_rpn_evaluate([$operand], $operator));
+	expect(thold_expression_math_rpn_evaluate([$operand], $operator))->toBe([]);
 	expect($GLOBALS['rpn_error'])->toBeTrue();
 })->with(thold_expression_math_rpn_undefinedResultProvider());
 
 test('atan2 computes against both operands', function (): void {
 	$stack = thold_expression_math_rpn_evaluate([1, 1], 'ATAN2');
 
-	$this->assertEqualsWithDelta(M_PI / 4, $stack[0], 1.0e-9);
+	expect($stack[0])->toEqualWithDelta(M_PI / 4, 1.0e-9);
 });
 
 test('add nan skips unknown operands', function (array $stack, $expected): void {
-	$this->assertSame([$expected], thold_expression_math_rpn_evaluate($stack, 'ADDNAN'));
+	expect(thold_expression_math_rpn_evaluate($stack, 'ADDNAN'))->toBe([$expected]);
 })->with(thold_expression_math_rpn_addNanProvider());
 
 test('unknown operator leaves stack untouched', function (): void {
-	$this->assertSame([1, 2], thold_expression_math_rpn_evaluate([1, 2], 'NOSUCHOP'));
+	expect(thold_expression_math_rpn_evaluate([1, 2], 'NOSUCHOP'))->toBe([1, 2]);
 });
 
 test('underflow flags error rather than popping an empty stack', function (): void {

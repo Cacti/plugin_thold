@@ -44,7 +44,7 @@ require_once dirname(__DIR__) . '/Fixtures/optional-core-functions.php';
 });
 
 test('rlike clause delegates to the core helper', function (): void {
-	$this->assertSame(db_qstr_rlike('router'), thold_rlike_clause('router'));
+	expect(thold_rlike_clause('router'))->toBe(db_qstr_rlike('router'));
 });
 
 test('rlike clause inherits the core operand restrictions', function (): void {
@@ -61,15 +61,15 @@ test('row count uses the core cache when not filtered by graph', function ($func
 	$function('', 'td.name', '', $total, -1, 0);
 
 	expect($total)->toBe(12);
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([]);
 })->with(z_optional_core_function_accessorProvider());
 
 test('row count bypasses the cache for asingle graph', function ($function, $class): void {
 	$total = 0;
 	$function('', 'td.name', '', $total, -1, 5);
 
-	$this->assertSame([], CactiStubs::callsTo('get_total_row_data'));
-	$this->assertNotEmpty(CactiStubs::callsTo('db_fetch_cell_prepared'));
+	expect(CactiStubs::callsTo('get_total_row_data'))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->not->toBeEmpty();
 })->with(z_optional_core_function_accessorProvider());
 
 test('windows scripts start without ashell where core can', function (): void {
@@ -82,16 +82,16 @@ test('windows scripts start without ashell where core can', function (): void {
 	CactiStubs::willReturn('exec_background_process', false);
 
 	try {
-		$this->assertFalse(thold_launch_php_script('C:/cacti/plugins/thold/thold_process.php', ['--thread=2', '--debug']));
+		expect(thold_launch_php_script('C:/cacti/plugins/thold/thold_process.php', ['--thread=2', '--debug']))->toBeFalse();
 	} finally {
 		$GLOBALS['config']['cacti_server_os'] = $saved_os;
 	}
 
-	$this->assertSame([[
+	expect(CactiStubs::callsTo('exec_background_process'))->toBe([[
 		'fn'     => 'exec_background_process',
 		'sql'    => 'C:\\Program Files\\PHP\\php.exe',
 		'params' => ['C:/cacti/plugins/thold/thold_process.php', '--thread=2', '--debug'],
-	]], CactiStubs::callsTo('exec_background_process'));
+	]]);
 });
 
 test('unix scripts are detached through the quoting shell where core can', function (): void {
@@ -104,7 +104,7 @@ test('unix scripts are detached through the quoting shell where core can', funct
 	unset($GLOBALS['__thold_test_exec_background']);
 
 	try {
-		$this->assertTrue(thold_launch_php_script('/var/www/cacti $(id)/plugins/thold/thold_process.php', ['--thread=2', 3]));
+		expect(thold_launch_php_script('/var/www/cacti $(id)/plugins/thold/thold_process.php', ['--thread=2', 3]))->toBeTrue();
 	} finally {
 		$GLOBALS['config']['cacti_server_os'] = $saved_os;
 	}

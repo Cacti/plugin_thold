@@ -105,13 +105,13 @@ test('ahandled recovery is cleared before the next device', function (): void {
 	try {
 		recovery_notice_repeat_runHostStatus([recovery_notice_repeat_recoveredDevice(42), new RuntimeException('poller run cut short')]);
 
-		$this->fail('the run was expected to stop at the second device');
+		test()->fail('the run was expected to stop at the second device');
 	} catch (RuntimeException $e) {
-		$this->assertSame('poller run cut short', $e->getMessage());
+		expect($e->getMessage())->toBe('poller run cut short');
 	}
 
 	expect(CactiStubs::$mail)->toHaveCount(1);
-	$this->assertSame([5], recovery_notice_repeat_rowsDeleted());
+	expect(recovery_notice_repeat_rowsDeleted())->toBe([5]);
 });
 
 test('arun that dies in the up command does not repeat the notice', function (): void {
@@ -133,18 +133,18 @@ test('arun that dies in the up command does not repeat the notice', function ():
 	try {
 		recovery_notice_repeat_runHostStatus([recovery_notice_repeat_recoveredDevice(42), recovery_notice_repeat_recoveredDevice(43)]);
 
-		$this->fail('the run was expected to stop in the first up command');
+		test()->fail('the run was expected to stop in the first up command');
 	} catch (RuntimeException $e) {
-		$this->assertSame('poller run cut short in the up command', $e->getMessage());
+		expect($e->getMessage())->toBe('poller run cut short in the up command');
 	}
 
-	$this->assertSame(2, $queued, 'the recovery mail and then the up command were queued');
-	$this->assertSame([5], recovery_notice_repeat_rowsDeleted());
+	expect($queued)->toBe(2, 'the recovery mail and then the up command were queued');
+	expect(recovery_notice_repeat_rowsDeleted())->toBe([5]);
 });
 
 test('every handled recovery is cleared', function (): void {
 	recovery_notice_repeat_runHostStatus([recovery_notice_repeat_recoveredDevice(42), recovery_notice_repeat_recoveredDevice(43)]);
 
 	expect(CactiStubs::$mail)->toHaveCount(2);
-	$this->assertSame([5, 6], recovery_notice_repeat_rowsDeleted());
+	expect(recovery_notice_repeat_rowsDeleted())->toBe([5, 6]);
 });

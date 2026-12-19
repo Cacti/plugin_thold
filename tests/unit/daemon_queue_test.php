@@ -28,7 +28,7 @@ uses(TestCase::class);
 function daemon_queue_lastCall($fn) {
 	$calls = CactiStubs::callsTo($fn);
 
-	PHPUnit\Framework\Assert::assertNotEmpty($calls, "no call to $fn");
+	expect($calls)->not->toBeEmpty("no call to $fn");
 
 	return end($calls);
 }
@@ -46,83 +46,83 @@ $GLOBALS['config']['poller_id'] = 3;
 });
 
 test('the poller filter applies only to remote storage', function (): void {
-	$this->assertSame(['', []], thold_daemon_queue_poller_filter());
+	expect(thold_daemon_queue_poller_filter())->toBe(['', []]);
 
 	CactiStubs::$configOptions['remote_storage_method'] = 1;
 
-	$this->assertSame([' AND tdd.poller_id = ?', [3]], thold_daemon_queue_poller_filter());
+	expect(thold_daemon_queue_poller_filter())->toBe([' AND tdd.poller_id = ?', [3]]);
 });
 
 test('batch ids walk the thread queue in bounded steps', function (): void {
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => '7'], ['id' => '12']]);
 
-	$this->assertSame([7, 12], thold_daemon_queue_batch_ids(2, 1700000000, 5, 250));
+	expect(thold_daemon_queue_batch_ids(2, 1700000000, 5, 250))->toBe([7, 12]);
 
 	$call = daemon_queue_lastCall('db_fetch_assoc_prepared');
 	$sql  = daemon_queue_flat($call['sql']);
 
-	$this->assertStringContainsString('WHERE td.thread_id = ? AND tdd.time <= FROM_UNIXTIME(?) AND tdd.id > ?', $sql);
+	expect($sql)->toContain('WHERE td.thread_id = ? AND tdd.time <= FROM_UNIXTIME(?) AND tdd.id > ?');
 	expect($sql)->toContain('ORDER BY tdd.id LIMIT 250');
-	$this->assertSame([2, 1700000000, 5], $call['params']);
+	expect($call['params'])->toBe([2, 1700000000, 5]);
 });
 
 test('batch ids use the default batch and the poller on remote storage', function (): void {
 	CactiStubs::$configOptions['remote_storage_method'] = 1;
 
-	$this->assertSame([], thold_daemon_queue_batch_ids(1, 100, 0));
+	expect(thold_daemon_queue_batch_ids(1, 100, 0))->toBe([]);
 
 	$call = daemon_queue_lastCall('db_fetch_assoc_prepared');
 
-	$this->assertStringContainsString('AND tdd.poller_id = ? ORDER BY tdd.id LIMIT 1000', daemon_queue_flat($call['sql']));
-	$this->assertSame([1, 100, 0, 3], $call['params']);
+	expect(daemon_queue_flat($call['sql']))->toContain('AND tdd.poller_id = ? ORDER BY tdd.id LIMIT 1000');
+	expect($call['params'])->toBe([1, 100, 0, 3]);
 });
 
 test('batch ids survive afailed query and anon positive limit', function (): void {
 	CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
-	$this->assertSame([], thold_daemon_queue_batch_ids(1, 100, 0, 0));
-	$this->assertStringContainsString('LIMIT 1', daemon_queue_lastCall('db_fetch_assoc_prepared')['sql']);
+	expect(thold_daemon_queue_batch_ids(1, 100, 0, 0))->toBe([]);
+	expect(daemon_queue_lastCall('db_fetch_assoc_prepared')['sql'])->toContain('LIMIT 1');
 });
 
 test('samples are read for the batch oldest first', function (): void {
 	$rows = [['id' => 7, 'thold_id' => 7], ['id' => 7, 'thold_id' => 7]];
 	CactiStubs::willReturn('db_fetch_assoc_prepared', $rows);
 
-	$this->assertSame($rows, thold_daemon_queue_samples([7, 12], 1700000000));
+	expect(thold_daemon_queue_samples([7, 12], 1700000000))->toBe($rows);
 
 	$call = daemon_queue_lastCall('db_fetch_assoc_prepared');
 	$sql  = daemon_queue_flat($call['sql']);
 
-	$this->assertStringContainsString('WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)', $sql);
-	$this->assertStringContainsString("AND dtr.data_source_name != '' ORDER BY tdd.time, tdd.id", $sql);
+	expect($sql)->toContain('WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)');
+	expect($sql)->toContain("AND dtr.data_source_name != '' ORDER BY tdd.time, tdd.id");
 	expect($sql)->not->toContain('thread_id');
-	$this->assertSame([7, 12, 1700000000], $call['params']);
+	expect($call['params'])->toBe([7, 12, 1700000000]);
 });
 
 test('samples respect the remote poller and skip empty batches', function (): void {
-	$this->assertSame([], thold_daemon_queue_samples([], 100));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	expect(thold_daemon_queue_samples([], 100))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
 
 	CactiStubs::$configOptions['remote_storage_method'] = 1;
 	CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
-	$this->assertFalse(thold_daemon_queue_samples([4], 100));
-	$this->assertSame([4, 100, 3], daemon_queue_lastCall('db_fetch_assoc_prepared')['params']);
+	expect(thold_daemon_queue_samples([4], 100))->toBeFalse();
+	expect(daemon_queue_lastCall('db_fetch_assoc_prepared')['params'])->toBe([4, 100, 3]);
 });
 
 test('checks return one row per threshold', function (): void {
 	$rows = [['id' => 7], ['id' => 12]];
 	CactiStubs::willReturn('db_fetch_assoc_prepared', $rows);
 
-	$this->assertSame($rows, thold_daemon_queue_checks(2, [7, 12]));
+	expect(thold_daemon_queue_checks(2, [7, 12]))->toBe($rows);
 
 	$call = daemon_queue_lastCall('db_fetch_assoc_prepared');
 	$sql  = daemon_queue_flat($call['sql']);
 
-	$this->assertStringContainsString('FROM thold_data AS td LEFT JOIN host AS h ON td.host_id = h.id WHERE td.id IN (?, ?) AND td.thread_id = ?', $sql);
+	expect($sql)->toContain('FROM thold_data AS td LEFT JOIN host AS h ON td.host_id = h.id WHERE td.id IN (?, ?) AND td.thread_id = ?');
 	expect($sql)->toContain("td.tcheck = 1 AND h.status = 3 ORDER BY td.id");
 	expect($sql)->not->toContain('plugin_thold_daemon_data');
-	$this->assertSame([7, 12, 2], $call['params']);
+	expect($call['params'])->toBe([7, 12, 2]);
 });
 
 test('the device columns that the evaluator reuses are selected', function (): void {
@@ -134,62 +134,62 @@ test('the device columns that the evaluator reuses are selected', function (): v
 	$reused   = thold_evaluation_device(['id' => 7, 'host_id' => 2, 'status' => 3]);
 
 	foreach (array_diff(array_keys($reused), ['id', 'thold_id']) as $column) {
-		$this->assertMatchesRegularExpression('/\\bh\\.' . $column . '\\b/', $selected);
+		expect($selected)->toMatch('/\\bh\\.' . $column . '\\b/');
 	}
 });
 
 test('checks skip empty batches and survive afailed query', function (): void {
-	$this->assertSame([], thold_daemon_queue_checks(1, []));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	expect(thold_daemon_queue_checks(1, []))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
 
 	CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
-	$this->assertSame([], thold_daemon_queue_checks(1, [4]));
+	expect(thold_daemon_queue_checks(1, [4]))->toBe([]);
 });
 
 test('delete removes exactly the batch up to the cutoff', function (): void {
-	$this->assertTrue(thold_daemon_queue_delete([7, 12], 1700000000));
+	expect(thold_daemon_queue_delete([7, 12], 1700000000))->toBeTrue();
 
 	$call = daemon_queue_lastCall('db_execute_prepared');
 	$sql  = daemon_queue_flat($call['sql']);
 
-	$this->assertSame('DELETE tdd FROM plugin_thold_daemon_data AS tdd WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)', trim($sql));
-	$this->assertSame([7, 12, 1700000000], $call['params']);
+	expect(trim($sql))->toBe('DELETE tdd FROM plugin_thold_daemon_data AS tdd WHERE tdd.id IN (?, ?) AND tdd.time <= FROM_UNIXTIME(?)');
+	expect($call['params'])->toBe([7, 12, 1700000000]);
 });
 
 test('delete skips empty batches and reports failure', function (): void {
-	$this->assertTrue(thold_daemon_queue_delete([], 100));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(thold_daemon_queue_delete([], 100))->toBeTrue();
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 
 	CactiStubs::$configOptions['remote_storage_method'] = 1;
 	CactiStubs::willReturn('db_execute_prepared', false);
 
-	$this->assertFalse(thold_daemon_queue_delete([4], 100));
-	$this->assertStringEndsWith('AND tdd.poller_id = ?', trim(daemon_queue_lastCall('db_execute_prepared')['sql']));
-	$this->assertSame([4, 100, 3], daemon_queue_lastCall('db_execute_prepared')['params']);
+	expect(thold_daemon_queue_delete([4], 100))->toBeFalse();
+	expect(trim(daemon_queue_lastCall('db_execute_prepared')['sql']))->toEndWith('AND tdd.poller_id = ?');
+	expect(daemon_queue_lastCall('db_execute_prepared')['params'])->toBe([4, 100, 3]);
 });
 
 test('purge reads orphans then deletes them by id', function (): void {
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => '99'], ['id' => '104']]);
 	CactiStubs::willReturn('db_affected_rows', 4);
 
-	$this->assertSame(4, thold_daemon_queue_purge_orphans(50));
+	expect(thold_daemon_queue_purge_orphans(50))->toBe(4);
 
-	$this->assertStringContainsString('LEFT JOIN thold_data AS td ON td.id = tdd.id WHERE td.id IS NULL LIMIT 50', daemon_queue_flat(daemon_queue_lastCall('db_fetch_assoc_prepared')['sql']));
-	$this->assertSame([], CactiStubs::callsTo('db_execute'));
+	expect(daemon_queue_flat(daemon_queue_lastCall('db_fetch_assoc_prepared')['sql']))->toContain('LEFT JOIN thold_data AS td ON td.id = tdd.id WHERE td.id IS NULL LIMIT 50');
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
 
 	$delete = daemon_queue_lastCall('db_execute_prepared');
 
-	$this->assertSame('DELETE FROM plugin_thold_daemon_data WHERE id IN (?, ?)', trim(daemon_queue_flat($delete['sql'])));
-	$this->assertSame([99, 104], $delete['params']);
+	expect(trim(daemon_queue_flat($delete['sql'])))->toBe('DELETE FROM plugin_thold_daemon_data WHERE id IN (?, ?)');
+	expect($delete['params'])->toBe([99, 104]);
 });
 
 test('purge without orphans writes nothing', function (): void {
 	CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
-	$this->assertSame(0, thold_daemon_queue_purge_orphans(0));
-	$this->assertStringContainsString('LIMIT 1', daemon_queue_lastCall('db_fetch_assoc_prepared')['sql']);
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(thold_daemon_queue_purge_orphans(0))->toBe(0);
+	expect(daemon_queue_lastCall('db_fetch_assoc_prepared')['sql'])->toContain('LIMIT 1');
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('assignment with every threshold placed only reads', function (): void {
@@ -198,11 +198,11 @@ test('assignment with every threshold placed only reads', function (): void {
 		['thread_id' => 4, 'total' => 7],
 	]);
 
-	$this->assertSame(0, thold_prime_distribution('4'));
+	expect(thold_prime_distribution('4'))->toBe(0);
 
-	$this->assertCount(1, CactiStubs::callsTo('db_fetch_assoc'));
-	$this->assertSame([], CactiStubs::callsTo('db_execute'));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(CactiStubs::callsTo('db_fetch_assoc'))->toHaveCount(1);
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('achanged process count reassigns everything', function (): void {
@@ -210,16 +210,16 @@ test('achanged process count reassigns everything', function (): void {
 	CactiStubs::willReturn('db_affected_rows', 3);
 	CactiStubs::willReturn('db_affected_rows', 4);
 
-	$this->assertSame(7, thold_prime_distribution(2, true));
+	expect(thold_prime_distribution(2, true))->toBe(7);
 
-	$this->assertSame('UPDATE thold_data SET thread_id = 0', daemon_queue_lastCall('db_execute')['sql']);
-	$this->assertCount(1, CactiStubs::callsTo('db_fetch_assoc'));
+	expect(daemon_queue_lastCall('db_execute')['sql'])->toBe('UPDATE thold_data SET thread_id = 0');
+	expect(CactiStubs::callsTo('db_fetch_assoc'))->toHaveCount(1);
 
 	$assignments = array_map(static function ($call) {
 		return $call['params'];
 	}, CactiStubs::callsTo('db_execute_prepared'));
 
-	$this->assertSame([[1, 10], [2, 20]], $assignments);
+	expect($assignments)->toBe([[1, 10], [2, 20]]);
 });
 
 test('unassigned thresholds join their device or the least loaded thread', function (): void {
@@ -242,11 +242,11 @@ test('unassigned thresholds join their device or the least loaded thread', funct
 		CactiStubs::willReturn('db_affected_rows', $affected);
 	}
 
-	$this->assertSame(53, thold_prime_distribution(3));
+	expect(thold_prime_distribution(3))->toBe(53);
 
 	$updates = CactiStubs::callsTo('db_execute_prepared');
 
-	$this->assertStringContainsString('SET thread_id = 0 WHERE thread_id > ?', daemon_queue_flat($updates[0]['sql']));
+	expect(daemon_queue_flat($updates[0]['sql']))->toContain('SET thread_id = 0 WHERE thread_id > ?');
 	expect($updates[0]['params'])->toBe([3]);
 
 	$assignments = array_map(static function ($call) {
@@ -256,23 +256,23 @@ test('unassigned thresholds join their device or the least loaded thread', funct
 	// Host 10 keeps thread 3. Host 20 goes to thread 2 (10 thresholds),
 	// which then holds 55, so host 30 goes to thread 3 (42) and host 40
 	// to thread 3 again (47 against 50 and 55).
-	$this->assertSame([[3, 10], [2, 20], [3, 30], [3, 40]], $assignments);
-	$this->assertStringContainsString('WHERE host_id = ? AND thread_id = 0', daemon_queue_flat(end($updates)['sql']));
+	expect($assignments)->toBe([[3, 10], [2, 20], [3, 30], [3, 40]]);
+	expect(daemon_queue_flat(end($updates)['sql']))->toContain('WHERE host_id = ? AND thread_id = 0');
 });
 
 test('unassigned thresholds need no reset and may already be gone', function (): void {
 	CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [['thread_id' => 0, 'total' => 1]]);
 
-	$this->assertSame(0, thold_prime_distribution(2));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(thold_prime_distribution(2))->toBe(0);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('azero process count still assigns to one thread', function (): void {
 	CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT thread_id, COUNT(*)', [['thread_id' => 0, 'total' => 1]]);
 	CactiStubs::willReturnFor('db_fetch_assoc', 'SELECT DISTINCT host_id', [['host_id' => 5]]);
 
-	$this->assertSame(1, thold_prime_distribution(0));
-	$this->assertSame([1, 5], daemon_queue_lastCall('db_execute_prepared')['params']);
+	expect(thold_prime_distribution(0))->toBe(1);
+	expect(daemon_queue_lastCall('db_execute_prepared')['params'])->toBe([1, 5]);
 });
 
 test('the heartbeat plan checks every worker and relaunches only free slots', function (): void {
@@ -288,10 +288,10 @@ test('the heartbeat plan checks every worker and relaunches only free slots', fu
 		return $pid !== 102;
 	});
 
-	$this->assertSame([102], array_column($plan['dead'], 'pid'));
-	$this->assertSame([103], array_column($plan['hung'], 'pid'));
+	expect(array_column($plan['dead'], 'pid'))->toBe([102]);
+	expect(array_column($plan['hung'], 'pid'))->toBe([103]);
 	expect($plan['surplus'])->toBe([]);
-	$this->assertSame([2, 3], $plan['launch']);
+	expect($plan['launch'])->toBe([2, 3]);
 });
 
 test('the heartbeat plan follows the configured thread count', function (): void {
@@ -302,12 +302,12 @@ test('the heartbeat plan follows the configured thread count', function (): void
 	$procs   = [daemon_queue_worker(1, 101, $now), daemon_queue_worker(2, 102, $now), daemon_queue_worker(3, 103, $now)];
 
 	$shrink = thold_daemon_worker_plan($procs, 2, $now, $running);
-	$this->assertSame([103], array_column($shrink['surplus'], 'pid'));
+	expect(array_column($shrink['surplus'], 'pid'))->toBe([103]);
 	expect($shrink['launch'])->toBe([]);
 
 	$grow = thold_daemon_worker_plan($procs, '5', $now, $running);
 	expect($grow['surplus'])->toBe([]);
-	$this->assertSame([4, 5], $grow['launch']);
+	expect($grow['launch'])->toBe([4, 5]);
 });
 
 test('worker liveness uses whichever posix check exists', function (): void {
@@ -317,46 +317,46 @@ test('worker liveness uses whichever posix check exists', function (): void {
 
 	$only = fn (string $available) => fn (string $function) => $function === $available;
 
-	$this->assertTrue(thold_daemon_worker_running(getmypid()));
-	$this->assertTrue(thold_daemon_worker_running(getmypid(), $only('posix_kill')));
-	$this->assertFalse(thold_daemon_worker_running(2147483646, $only('posix_kill')));
-	$this->assertTrue(thold_daemon_worker_running(2147483646, $only('none')));
+	expect(thold_daemon_worker_running(getmypid()))->toBeTrue();
+	expect(thold_daemon_worker_running(getmypid(), $only('posix_kill')))->toBeTrue();
+	expect(thold_daemon_worker_running(2147483646, $only('posix_kill')))->toBeFalse();
+	expect(thold_daemon_worker_running(2147483646, $only('none')))->toBeTrue();
 });
 
 test('registration rejects central remotes and leaves busy slots alone', function (): void {
-	$this->assertFalse(thold_daemon_register('parent', 0));
-	$this->assertFalse(thold_daemon_register('child', 1));
-	$this->assertSame([], CactiStubs::callsTo('register_process_start'));
+	expect(thold_daemon_register('parent', 0))->toBeFalse();
+	expect(thold_daemon_register('child', 1))->toBeFalse();
+	expect(CactiStubs::callsTo('register_process_start'))->toBe([]);
 
 	CactiStubs::$configOptions['remote_storage_method'] = 1;
 	CactiStubs::willReturn('register_process_start', false);
-	$this->assertFalse(thold_daemon_register('parent', 0));
-	$this->assertSame(['thold', 'parent_3', 0, 99999999], daemon_queue_lastCall('register_process_start')['params']);
-	$this->assertSame([], CactiStubs::callsTo('unregister_process'));
+	expect(thold_daemon_register('parent', 0))->toBeFalse();
+	expect(daemon_queue_lastCall('register_process_start')['params'])->toBe(['thold', 'parent_3', 0, 99999999]);
+	expect(CactiStubs::callsTo('unregister_process'))->toBe([]);
 
-	$this->assertTrue(thold_daemon_register('child', 1));
-	$this->assertSame(['thold', 'child_3', 1, 99999999], daemon_queue_lastCall('register_process_start')['params']);
+	expect(thold_daemon_register('child', 1))->toBeTrue();
+	expect(daemon_queue_lastCall('register_process_start')['params'])->toBe(['thold', 'child_3', 1, 99999999]);
 
 	$GLOBALS['config']['poller_id'] = 1;
-	$this->assertTrue(thold_daemon_register('child', 1));
-	$this->assertSame(['thold', 'child', 1, 99999999], daemon_queue_lastCall('register_process_start')['params']);
+	expect(thold_daemon_register('child', 1))->toBeTrue();
+	expect(daemon_queue_lastCall('register_process_start')['params'])->toBe(['thold', 'child', 1, 99999999]);
 });
 
 test('remote startup and orphan removal stay on one collector', function (): void {
 	CactiStubs::$configOptions['remote_storage_method'] = 1;
 	thold_daemon_reset_queue();
-	$this->assertSame([], CactiStubs::callsTo('db_execute'));
-	$this->assertStringContainsString('WHERE poller_id = ?', daemon_queue_lastCall('db_execute_prepared')['sql']);
-	$this->assertSame([3], daemon_queue_lastCall('db_execute_prepared')['params']);
+	expect(CactiStubs::callsTo('db_execute'))->toBe([]);
+	expect(daemon_queue_lastCall('db_execute_prepared')['sql'])->toContain('WHERE poller_id = ?');
+	expect(daemon_queue_lastCall('db_execute_prepared')['params'])->toBe([3]);
 
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 5]]);
 	thold_daemon_queue_purge_orphans();
-	$this->assertSame([3], daemon_queue_lastCall('db_fetch_assoc_prepared')['params']);
-	$this->assertSame([5, 3], daemon_queue_lastCall('db_execute_prepared')['params']);
-	$this->assertStringContainsString('AND poller_id = ?', daemon_queue_lastCall('db_execute_prepared')['sql']);
+	expect(daemon_queue_lastCall('db_fetch_assoc_prepared')['params'])->toBe([3]);
+	expect(daemon_queue_lastCall('db_execute_prepared')['params'])->toBe([5, 3]);
+	expect(daemon_queue_lastCall('db_execute_prepared')['sql'])->toContain('AND poller_id = ?');
 
 	CactiStubs::$configOptions['remote_storage_method'] = 0;
 	$GLOBALS['config']['poller_id'] = 1;
 	thold_daemon_reset_queue();
-	$this->assertSame('TRUNCATE TABLE plugin_thold_daemon_data', daemon_queue_lastCall('db_execute')['sql']);
+	expect(daemon_queue_lastCall('db_execute')['sql'])->toBe('TRUNCATE TABLE plugin_thold_daemon_data');
 });

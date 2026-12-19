@@ -49,19 +49,19 @@ beforeAll(function (): void {
 });
 
 test('numeric values survive substitution', function ($replace, $expected): void {
-	$this->assertSame($expected, thold_str_replace('<X>', $replace, 'v=<X>'));
+	expect(thold_str_replace('<X>', $replace, 'v=<X>'))->toBe($expected);
 })->with(thold_str_replace_preservedValueProvider());
 
 test('absent values become empty', function ($replace): void {
-	$this->assertSame('v=', thold_str_replace('<X>', $replace, 'v=<X>'));
+	expect(thold_str_replace('<X>', $replace, 'v=<X>'))->toBe('v=');
 })->with(thold_str_replace_absentValueProvider());
 
 test('every occurrence is replaced', function (): void {
-	$this->assertSame('0 and 0', thold_str_replace('<X>', 0, '<X> and <X>'));
+	expect(thold_str_replace('<X>', 0, '<X> and <X>'))->toBe('0 and 0');
 });
 
 test('subject without the tag is unchanged', function (): void {
-	$this->assertSame('no tags here', thold_str_replace('<X>', 5, 'no tags here'));
+	expect(thold_str_replace('<X>', 5, 'no tags here'))->toBe('no tags here');
 });
 
 test('nullable subject is normalized at the boundary', function (): void {
@@ -77,8 +77,8 @@ test('nullable subject is normalized at the boundary', function (): void {
 	});
 
 	try {
-		$this->assertSame('', thold_str_replace('<X>', 'value', null));
-		$this->assertSame('', thold_str_replace('<X>', null, null));
+		expect(thold_str_replace('<X>', 'value', null))->toBe('');
+		expect(thold_str_replace('<X>', null, null))->toBe('');
 	} finally {
 		restore_error_handler();
 	}

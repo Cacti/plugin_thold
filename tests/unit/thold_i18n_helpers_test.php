@@ -34,14 +34,14 @@ test('form field helpers return translated definitions', function (): void {
 	$cdef = thold_cdef_form_field(['cdef' => 4]);
 	expect($cdef['friendly_name'])->toBe('Threshold CDEF');
 	expect($cdef['value'])->toBe(4);
-	$this->assertArrayHasKey(0, $cdef['array']);
+	expect($cdef['array'])->toHaveKey(0);
 });
 
 test('reports threshold creation results for non empty and empty messages', function (): void {
 	thold_report_template_creation_result(2, 'Threshold created');
 	thold_report_template_creation_result(0, '');
 
-	$this->assertCount(2, CactiStubs::callsTo('raise_message'));
+	expect(CactiStubs::callsTo('raise_message'))->toHaveCount(2);
 });
 
 test('invokes template creation reporting from data source and graph actions', function (): void {
@@ -52,11 +52,11 @@ test('invokes template creation reporting from data source and graph actions', f
 	CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM data_template_rrd', []);
 
 	try {
-		$this->assertSame('plugin_thold_create', thold_data_source_action_execute('plugin_thold_create'));
-		$this->assertSame('plugin_thold_create', thold_graphs_action_execute('plugin_thold_create'));
+		expect(thold_data_source_action_execute('plugin_thold_create'))->toBe('plugin_thold_create');
+		expect(thold_graphs_action_execute('plugin_thold_create'))->toBe('plugin_thold_create');
 	} finally {
 		unset($_SERVER['REQUEST_METHOD']);
 	}
 
-	$this->assertCount(2, CactiStubs::callsTo('raise_message'));
+	expect(CactiStubs::callsTo('raise_message'))->toHaveCount(2);
 });

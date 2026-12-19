@@ -44,55 +44,55 @@ beforeAll(function (): void {
 test('associating changes only the thresholds the user may view', function (): void {
 	notify_list_devices_deviceWithOneHiddenThreshold();
 
-	$this->assertTrue(thold_notify_list_set_device(3, 4, true, 2, 1, 1));
+	expect(thold_notify_list_set_device(3, 4, true, 2, 1, 1))->toBeTrue();
 
-	$this->assertSame([
+	expect(notify_list_devices_thresholdStatements())->toBe([
 		['UPDATE thold_data SET notify_warning = ? WHERE id IN (?)', [3, 11]],
 		["UPDATE thold_data SET notify_warning_extra = '' WHERE id IN (?)", [11]],
 		['UPDATE thold_data SET notify_alert = ? WHERE id IN (?)', [3, 11]],
 		["UPDATE thold_data SET notify_extra = '' WHERE id IN (?)", [11]],
 		['DELETE FROM plugin_thold_threshold_contact WHERE thold_id IN (?)', [11]],
-	], notify_list_devices_thresholdStatements());
+	]);
 
 	$lookup = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
-	$this->assertStringContainsString('WHERE td.host_id = ? AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)', preg_replace('/\s+/', ' ', $lookup['sql']));
+	expect(preg_replace('/\s+/', ' ', $lookup['sql']))->toContain('WHERE td.host_id = ? AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)');
 	expect($lookup['params'])->toBe([4]);
 
 	$hosts = array_column(CactiStubs::callsTo('db_execute_prepared'), 'params');
-	$this->assertSame([3, 4], $hosts[0], 'The device itself is set to the list.');
-	$this->assertSame([2, 4], $hosts[1], 'The device keeps the requested global/list election.');
+	expect($hosts[0])->toBe([3, 4], 'The device itself is set to the list.');
+	expect($hosts[1])->toBe([2, 4], 'The device keeps the requested global/list election.');
 });
 
 test('setting the list only leaves the other settings', function (): void {
 	notify_list_devices_deviceWithOneHiddenThreshold();
 
-	$this->assertTrue(thold_notify_list_set_device(3, 4, true, 2, 2, 2));
+	expect(thold_notify_list_set_device(3, 4, true, 2, 2, 2))->toBeTrue();
 
-	$this->assertSame([
+	expect(notify_list_devices_thresholdStatements())->toBe([
 		['UPDATE thold_data SET notify_warning = ? WHERE id IN (?)', [3, 11]],
 		['UPDATE thold_data SET notify_alert = ? WHERE id IN (?)', [3, 11]],
-	], notify_list_devices_thresholdStatements());
+	]);
 });
 
 test('removing clears only the thresholds the user may view', function (): void {
 	notify_list_devices_deviceWithOneHiddenThreshold();
 
-	$this->assertTrue(thold_notify_list_set_device(3, 4, false, 0, 1, 1));
+	expect(thold_notify_list_set_device(3, 4, false, 0, 1, 1))->toBeTrue();
 
-	$this->assertSame([
+	expect(notify_list_devices_thresholdStatements())->toBe([
 		['UPDATE thold_data SET notify_warning = 0 WHERE id IN (?) AND notify_warning = ?', [11, 3]],
 		['UPDATE thold_data SET notify_alert = 0 WHERE id IN (?) AND notify_alert = ?', [11, 3]],
-	], notify_list_devices_thresholdStatements());
-	$this->assertSame([0, 4], CactiStubs::callsTo('db_execute_prepared')[0]['params']);
+	]);
+	expect(CactiStubs::callsTo('db_execute_prepared')[0]['params'])->toBe([0, 4]);
 });
 
 test('adevice with no viewable thresholds changes only its own settings', function (): void {
 	CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'FROM thold_data AS td', []);
 	CactiStubs::willReturn('db_execute_prepared', false);
 
-	$this->assertFalse(thold_notify_list_set_device(3, 4, true, 2, 1, 1));
-	$this->assertSame([], notify_list_devices_thresholdStatements());
-	$this->assertCount(2, CactiStubs::callsTo('db_execute_prepared'));
+	expect(thold_notify_list_set_device(3, 4, true, 2, 1, 1))->toBeFalse();
+	expect(notify_list_devices_thresholdStatements())->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toHaveCount(2);
 });
 
 test('the tab lists only devices the user may view', function (): void {
@@ -112,10 +112,10 @@ test('the tab lists only devices the user may view', function (): void {
 
 	$call = CactiStubs::callsTo('get_allowed_devices')[0];
 
-	$this->assertSame('(h.hostname ' . thold_rlike_clause('core') . ' OR h.description ' . thold_rlike_clause('core') . ') AND h.site_id = 1 AND h.host_template_id = 7 AND (h.thold_send_email > 1 AND h.thold_host_email = 3)', $call['sql']);
-	$this->assertSame(['(SELECT s.name FROM sites AS s WHERE s.id = h1.site_id) DESC', '30,30'], $call['params']);
+	expect($call['sql'])->toBe('(h.hostname ' . thold_rlike_clause('core') . ' OR h.description ' . thold_rlike_clause('core') . ') AND h.site_id = 1 AND h.host_template_id = 7 AND (h.thold_send_email > 1 AND h.thold_host_email = 3)');
+	expect($call['params'])->toBe(['(SELECT s.name FROM sites AS s WHERE s.id = h1.site_id) DESC', '30,30']);
 	expect($total)->toBe(2);
-	$this->assertSame(['HQ', ''], array_column($hosts, 'site_name'));
+	expect(array_column($hosts, 'site_name'))->toBe(['HQ', '']);
 });
 
 test('an unfiltered tab passes no filter', function (): void {
@@ -130,7 +130,7 @@ test('an unfiltered tab passes no filter', function (): void {
 	$call = CactiStubs::callsTo('get_allowed_devices')[0];
 
 	expect($call['sql'])->toBe('');
-	$this->assertSame(['`description` ASC', '0,30'], $call['params']);
+	expect($call['params'])->toBe(['`description` ASC', '0,30']);
 	expect($hosts)->toBe([]);
 	expect($total)->toBe(0);
 });

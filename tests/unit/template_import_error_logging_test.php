@@ -29,8 +29,8 @@ test('each import error uses its own message', function (): void {
 	foreach ($return_data['errors'] as $error) {
 		eval($loop[1]);
 	}
-	$this->assertSame([
+	expect(CactiStubs::$log)->toBe([
 		'NOTE: Template Import Error!.  Message: missing field',
 		'NOTE: Template Import Error!.  Message: invalid template',
-	], CactiStubs::$log);
+	]);
 });

@@ -136,8 +136,8 @@ test('only the evaluated thresholds are cleared', function (): void {
 	}));
 
 	expect($clears)->toHaveCount(1);
-	$this->assertSame([7, 9], $clears[0]['params']);
-	$this->assertStringContainsString('WHERE id IN (?, ?)', $clears[0]['sql']);
+	expect($clears[0]['params'])->toBe([7, 9]);
+	expect($clears[0]['sql'])->toContain('WHERE id IN (?, ?)');
 });
 
 test('the device columns that the evaluator reuses are selected', function (): void {
@@ -156,7 +156,7 @@ test('the device columns that the evaluator reuses are selected', function (): v
 	$reused   = thold_evaluation_device(['id' => 7, 'host_id' => 2, 'status' => 3]);
 
 	foreach (array_diff(array_keys($reused), ['id', 'thold_id']) as $column) {
-		$this->assertMatchesRegularExpression('/\\bh\\.' . $column . '\\b/', $selected);
+		expect($selected)->toMatch('/\\bh\\.' . $column . '\\b/');
 	}
 });
 
@@ -169,7 +169,7 @@ test('nothing is cleared when nothing was evaluated', function (): void {
 		return strpos($call['sql'], 'tcheck = 0') !== false;
 	});
 
-	$this->assertSame([], array_values($clears));
+	expect(array_values($clears))->toBe([]);
 });
 
 test('the run reports how many thresholds it evaluated', function (): void {
@@ -180,7 +180,7 @@ test('the run reports how many thresholds it evaluated', function (): void {
 		poller_scheduling_threshold(3),
 	]);
 
-	$this->assertSame(3, thold_check_all_thresholds());
+	expect(thold_check_all_thresholds())->toBe(3);
 });
 
 test('the dirty flag is never cleared table wide', function (): void {
@@ -207,12 +207,12 @@ test('large run reads and clears thresholds in pages', function (): void {
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 401]]);
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [poller_scheduling_threshold(401)]);
 
-	$this->assertSame(401, thold_check_all_thresholds());
+	expect(thold_check_all_thresholds())->toBe(401);
 
 	$reads  = array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400'));
 	$clears = array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0'));
-	$this->assertSame([[0], [400]], array_column($reads, 'params'));
-	$this->assertSame([range(1, 400), [401]], array_column($clears, 'params'));
+	expect(array_column($reads, 'params'))->toBe([[0], [400]]);
+	expect(array_column($clears, 'params'))->toBe([range(1, 400), [401]]);
 });
 
 test('afiltered page does not prevent checking the next page', function (): void {
@@ -223,20 +223,20 @@ test('afiltered page does not prevent checking the next page', function (): void
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 401]]);
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [poller_scheduling_threshold(401)]);
 
-	$this->assertSame(1, thold_check_all_thresholds());
+	expect(thold_check_all_thresholds())->toBe(1);
 
 	$reads = array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), static fn ($call) => str_contains($call['sql'], 'LIMIT 400'));
 	$clears = array_filter(CactiStubs::callsTo('db_execute_prepared'), static fn ($call) => str_contains($call['sql'], 'SET tcheck = 0'));
-	$this->assertSame([[0], [400]], array_column($reads, 'params'));
-	$this->assertSame([[401]], array_column($clears, 'params'));
+	expect(array_column($reads, 'params'))->toBe([[0], [400]]);
+	expect(array_column($clears, 'params'))->toBe([[401]]);
 });
 
 test('failed host join leaves dirty thresholds for retry', function (): void {
 	CactiStubs::willReturn('db_fetch_assoc_prepared', [['id' => 7]]);
 	CactiStubs::willReturn('db_fetch_assoc_prepared', false);
 
-	$this->assertSame(0, thold_check_all_thresholds());
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(thold_check_all_thresholds())->toBe(0);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('synchronous sample pages bind at most400 source ids', function (): void {
@@ -250,8 +250,8 @@ test('synchronous sample pages bind at most400 source ids', function (): void {
 
 	$reads = CactiStubs::callsTo('db_fetch_assoc_prepared');
 	expect($reads)->toHaveCount(2);
-	$this->assertSame(array_merge(range(1, 400), [0]), $reads[0]['params']);
-	$this->assertSame([401, 0], $reads[1]['params']);
+	expect($reads[0]['params'])->toBe(array_merge(range(1, 400), [0]));
+	expect($reads[1]['params'])->toBe([401, 0]);
 	expect($reads[0]['sql'])->toContain('LIMIT 400');
 });
 
@@ -267,16 +267,16 @@ test('failed sample page does not persist partial source batch', function (): vo
 	thold_poller_output($readings);
 
 	$reads = CactiStubs::callsTo('db_fetch_assoc_prepared');
-	$this->assertSame([[4, 0], [4, 400]], array_column($reads, 'params'));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(array_column($reads, 'params'))->toBe([[4, 0], [4, 400]]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('poller runtime uses the configured interval', function (): void {
-	$this->assertSame('normal', thold_poller_runtime_level(100, 0));
-	$this->assertSame('normal', thold_poller_runtime_level(44.99, 60));
-	$this->assertSame('warning', thold_poller_runtime_level(45, 60));
-	$this->assertSame('overrun', thold_poller_runtime_level(60, 60));
-	$this->assertSame('normal', thold_poller_runtime_level(60, 300));
+	expect(thold_poller_runtime_level(100, 0))->toBe('normal');
+	expect(thold_poller_runtime_level(44.99, 60))->toBe('normal');
+	expect(thold_poller_runtime_level(45, 60))->toBe('warning');
+	expect(thold_poller_runtime_level(60, 60))->toBe('overrun');
+	expect(thold_poller_runtime_level(60, 300))->toBe('normal');
 });
 
 test('the daemon writes readings in batches of fifty', function (): void {
@@ -330,7 +330,7 @@ test('the daemon path does not interpolate raw identifiers', function (): void {
 	}));
 
 	expect($select)->toHaveCount(1);
-	$this->assertMatchesRegularExpression('/IN \(7\)/', $select[0]['sql']);
+	expect($select[0]['sql'])->toMatch('/IN \(7\)/');
 
 	$inserts = array_values(array_filter(CactiStubs::$calls, static function ($call) {
 		return strpos($call['sql'], 'plugin_thold_daemon_data') !== false;
@@ -338,7 +338,7 @@ test('the daemon path does not interpolate raw identifiers', function (): void {
 
 	expect($inserts)->toHaveCount(1);
 	expect($inserts[0]['sql'])->not->toContain('DROP TABLE');
-	$this->assertStringContainsString('(?, ?, ?, ?, ?)', $inserts[0]['sql']);
+	expect($inserts[0]['sql'])->toContain('(?, ?, ?, ?, ?)');
 });
 
 test('non daemon path persists anumeric sample row', function (): void {
@@ -363,7 +363,7 @@ test('non daemon path persists anumeric sample row', function (): void {
 		return strpos($call['sql'], 'INSERT INTO thold_data') !== false && strpos($call['sql'], 'lasttime') === false;
 	});
 
-	$this->assertSame([], array_values($status_inserts));
+	expect(array_values($status_inserts))->toBe([]);
 });
 
 test('non daemon path persists astatus only row for an unavailable reading', function (): void {
@@ -382,13 +382,13 @@ test('non daemon path persists astatus only row for an unavailable reading', fun
 	}));
 
 	expect($status_inserts)->toHaveCount(1);
-	$this->assertSame([9, 1, ''], $status_inserts[0]['params']);
+	expect($status_inserts[0]['params'])->toBe([9, 1, '']);
 
 	$sample_upserts = array_filter(CactiStubs::$calls, static function ($call) {
 		return strpos($call['sql'], 'FROM_UNIXTIME') !== false;
 	});
 
-	$this->assertSame([], array_values($sample_upserts));
+	expect(array_values($sample_upserts))->toBe([]);
 });
 
 test('non daemon path logs and still preserves unavailable state when consider unknown zero is on', function (): void {
@@ -415,7 +415,7 @@ test('non daemon path logs and still preserves unavailable state when consider u
 	}));
 
 	expect($status_inserts)->toHaveCount(1);
-	$this->assertSame([9, 1, ''], $status_inserts[0]['params']);
+	expect($status_inserts[0]['params'])->toBe([9, 1, '']);
 });
 
 test('non daemon path runs cleanup after writing', function (): void {
@@ -439,13 +439,13 @@ test('non daemon path runs cleanup after writing', function (): void {
 test('the poller alternation is parenthesised', function (): void {
 	$src = file_get_contents(dirname(__DIR__, 2) . '/includes/polling.php');
 
-	$this->assertStringContainsString('AND (h.poller_id = 1 OR h.poller_id IS NULL)', $src);
+	expect($src)->toContain('AND (h.poller_id = 1 OR h.poller_id IS NULL)');
 	expect($src)->not->toContain("AND h.poller_id = 1 OR h.poller_id IS NULL\n");
 });
 
 test('the daemon batches readings fifty at atime', function (): void {
 	$src = file_get_contents(dirname(__DIR__, 2) . '/includes/polling.php');
 
-	$this->assertStringContainsString('array_chunk($rrd_update_array, 50, true)', $src);
-	$this->assertStringNotContainsString('ceil(sizeof($rrd_update_array) / 50)', $src);
+	expect($src)->toContain('array_chunk($rrd_update_array, 50, true)');
+	expect($src)->not->toContain('ceil(sizeof($rrd_update_array) / 50)');
 });

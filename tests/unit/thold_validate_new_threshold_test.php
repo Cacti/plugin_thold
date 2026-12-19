@@ -69,33 +69,33 @@ beforeAll(function (): void {
 });
 
 test('new threshold with impossible limits is rejected', function (): void {
-	$this->assertFalse(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '10', 'thold_low' => '50']), 'thold'));
+	expect(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '10', 'thold_low' => '50']), 'thold'))->toBeFalse();
 	expect($_SESSION['sess_error_fields']['thold_hi'])->toBe('thold_hi');
-	$this->assertCount(1, CactiStubs::callsTo('raise_message'));
+	expect(CactiStubs::callsTo('raise_message'))->toHaveCount(1);
 });
 
 test('new threshold without any alert limit is rejected', function (): void {
-	$this->assertFalse(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '', 'thold_low' => '']), 'thold'));
+	expect(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '', 'thold_low' => '']), 'thold'))->toBeFalse();
 });
 
 test('new threshold with valid limits is accepted', function (): void {
-	$this->assertTrue(thold_validate_save(thold_validate_new_threshold_save(), 'thold'));
-	$this->assertSame([], CactiStubs::callsTo('raise_message'));
+	expect(thold_validate_save(thold_validate_new_threshold_save(), 'thold'))->toBeTrue();
+	expect(CactiStubs::callsTo('raise_message'))->toBe([]);
 });
 
 test('skip lets only anew threshold through', function (): void {
 	$invalid = ['thold_hi' => '10', 'thold_low' => '50'];
 
-	$this->assertTrue(thold_validate_save(thold_validate_new_threshold_save($invalid), 'thold', true));
-	$this->assertFalse(thold_validate_save(thold_validate_new_threshold_save($invalid + ['id' => 12]), 'thold', true));
+	expect(thold_validate_save(thold_validate_new_threshold_save($invalid), 'thold', true))->toBeTrue();
+	expect(thold_validate_save(thold_validate_new_threshold_save($invalid + ['id' => 12]), 'thold', true))->toBeFalse();
 });
 
 test('skip does not apply to templates', function (): void {
-	$this->assertFalse(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '10', 'thold_low' => '50']), 'thold_template', true));
+	expect(thold_validate_save(thold_validate_new_threshold_save(['thold_hi' => '10', 'thold_low' => '50']), 'thold_template', true))->toBeFalse();
 });
 
 test('saved threshold reopens by id', function (): void {
-	$this->assertSame('thold.php?action=edit&header=false&id=12', thold_edit_url(['id' => '12']));
+	expect(thold_edit_url(['id' => '12']))->toBe('thold.php?action=edit&header=false&id=12');
 });
 
 test('new threshold reopens from its data source', function (): void {
@@ -117,8 +117,8 @@ test('save thold rejects an impossible new threshold', function (): void {
 
 	$return_url = null;
 
-	$this->assertFalse(save_thold($return_url));
-	$this->assertSame([], CactiStubs::callsTo('sql_save'));
+	expect(save_thold($return_url))->toBeFalse();
+	expect(CactiStubs::callsTo('sql_save'))->toBe([]);
 	expect($return_url)->toBe('thold.php?action=edit&header=false&local_data_id=4&local_graph_id=7&host_id=3'
 		. '&data_template_id=9&data_template_rrd_id=5&thold_template_id=0');
 });
@@ -129,9 +129,9 @@ test('save thold still saves the wizards empty threshold', function (): void {
 
 	$return_url = null;
 
-	$this->assertSame(1, save_thold($return_url));
+	expect(save_thold($return_url))->toBe(1);
 	expect($return_url)->toBeNull();
-	$this->assertCount(1, CactiStubs::callsTo('sql_save'));
+	expect(CactiStubs::callsTo('sql_save'))->toHaveCount(1);
 });
 
 test('save thold rejects limits posted without atype', function (): void {
@@ -140,8 +140,8 @@ test('save thold rejects limits posted without atype', function (): void {
 
 	$return_url = null;
 
-	$this->assertFalse(save_thold($return_url));
-	$this->assertSame([], CactiStubs::callsTo('sql_save'));
+	expect(save_thold($return_url))->toBeFalse();
+	expect(CactiStubs::callsTo('sql_save'))->toBe([]);
 	expect($return_url)->not->toBeNull();
 });
 
@@ -149,6 +149,6 @@ test('missing type is rejected when validated', function (): void {
 	$save = thold_validate_new_threshold_save();
 	unset($save['thold_type']);
 
-	$this->assertFalse(thold_validate_save($save, 'thold'));
-	$this->assertFalse(thold_validate_save(['thold_type' => ''] + $save, 'thold'));
+	expect(thold_validate_save($save, 'thold'))->toBeFalse();
+	expect(thold_validate_save(['thold_type' => ''] + $save, 'thold'))->toBeFalse();
 });

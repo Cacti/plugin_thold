@@ -117,8 +117,8 @@ function threshold_object_authorization_dataSourceOnGraphs($local_data_id, array
 function threshold_object_authorization_assertSaveRefused($reason) {
 	$return_url = null;
 
-	PHPUnit\Framework\Assert::assertFalse(save_thold($return_url), $reason);
-	PHPUnit\Framework\Assert::assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written when the save is refused.');
+	expect(save_thold($return_url))->toBeFalse($reason);
+	expect(CactiStubs::callsTo('sql_save'))->toBe([], 'Nothing may be written when the save is refused.');
 }
 
 function threshold_object_authorization_editFormThreshold(array $overrides = []) : array {
@@ -250,8 +250,7 @@ test('toggle is refused for aforbidden graph', function ($function): void {
 
 	$function(7);
 
-	$this->assertSame(0, threshold_object_authorization_enableFlagUpdates(),
-		'A forbidden threshold must not be updated.');
+	expect(threshold_object_authorization_enableFlagUpdates())->toBe(0, 'A forbidden threshold must not be updated.');
 })->with(threshold_object_authorization_toggleActions());
 
 test('toggle is applied for apermitted graph', function ($function): void {
@@ -260,8 +259,7 @@ test('toggle is applied for apermitted graph', function ($function): void {
 
 	$function(7);
 
-	$this->assertSame(1, threshold_object_authorization_enableFlagUpdates(),
-		'A permitted threshold must be updated.');
+	expect(threshold_object_authorization_enableFlagUpdates())->toBe(1, 'A permitted threshold must be updated.');
 })->with(threshold_object_authorization_toggleActions());
 
 test('toggle is refused for athreshold with no graph', function ($function): void {
@@ -271,7 +269,7 @@ test('toggle is refused for athreshold with no graph', function ($function): voi
 
 	$function(7);
 
-	$this->assertSame(0, threshold_object_authorization_enableFlagUpdates());
+	expect(threshold_object_authorization_enableFlagUpdates())->toBe(0);
 })->with(threshold_object_authorization_toggleActions());
 
 test('toggle checks the data source graph when the row has none', function ($function): void {
@@ -280,11 +278,11 @@ test('toggle checks the data source graph when the row has none', function ($fun
 
 	CactiStubs::$allowedGraphs = [9];
 	$function(7);
-	$this->assertSame(1, threshold_object_authorization_enableFlagUpdates(), 'A permitted data source graph allows the action.');
+	expect(threshold_object_authorization_enableFlagUpdates())->toBe(1, 'A permitted data source graph allows the action.');
 
 	CactiStubs::$allowedGraphs = [2];
 	$function(7);
-	$this->assertSame(1, threshold_object_authorization_enableFlagUpdates(), 'A forbidden data source graph must not allow it.');
+	expect(threshold_object_authorization_enableFlagUpdates())->toBe(1, 'A forbidden data source graph must not allow it.');
 })->with(threshold_object_authorization_toggleActions());
 
 test('toggle is refused for an unknown threshold', function (): void {
@@ -292,7 +290,7 @@ test('toggle is refused for an unknown threshold', function (): void {
 
 	thold_threshold_enable(99);
 
-	$this->assertSame(0, threshold_object_authorization_enableFlagUpdates());
+	expect(threshold_object_authorization_enableFlagUpdates())->toBe(0);
 });
 
 test('acknowledge is refused for athreshold with no graph', function ($function): void {
@@ -301,14 +299,14 @@ test('acknowledge is refused for athreshold with no graph', function ($function)
 
 	$function(7);
 
-	$this->assertSame(0, threshold_object_authorization_acknowledgmentUpdates());
+	expect(threshold_object_authorization_acknowledgmentUpdates())->toBe(0);
 })->with(threshold_object_authorization_acknowledgeActions());
 
 test('an empty graph id is not permitted', function ($graph_id): void {
 	CactiStubs::willAlwaysReturn('is_graph_allowed', true);
 
-	$this->assertFalse(is_thold_allowed_graph($graph_id));
-	$this->assertSame([], CactiStubs::callsTo('is_graph_allowed'));
+	expect(is_thold_allowed_graph($graph_id))->toBeFalse();
+	expect(CactiStubs::callsTo('is_graph_allowed'))->toBe([]);
 })->with(threshold_object_authorization_emptyGraphIds());
 
 test('new threshold on aforbidden graph is refused', function (): void {
@@ -347,13 +345,12 @@ test('host id is derived from the data source not the request', function (): voi
 
 	$return_url = null;
 
-	$this->assertSame(1, save_thold($return_url), 'A legitimate create must still succeed.');
+	expect(save_thold($return_url))->toBe(1, 'A legitimate create must still succeed.');
 
 	$saves = CactiStubs::callsTo('sql_save');
 
 	expect($saves)->toHaveCount(1);
-	$this->assertSame(1, (int) $saves[0]['params']['host_id'],
-		'host_id must come from the data source (device 1), not the request value.');
+	expect((int) $saves[0]['params']['host_id'])->toBe(1, 'host_id must come from the data source (device 1), not the request value.');
 });
 
 test('new threshold with no requested graph is saved for apermitted data source', function (): void {
@@ -368,8 +365,8 @@ test('new threshold with no requested graph is saved for apermitted data source'
 
 	$return_url = null;
 
-	$this->assertSame(1, save_thold($return_url));
-	$this->assertCount(1, CactiStubs::callsTo('sql_save'));
+	expect(save_thold($return_url))->toBe(1);
+	expect(CactiStubs::callsTo('sql_save'))->toHaveCount(1);
 });
 
 test('existing threshold is checked against its stored graph', function (): void {
@@ -412,28 +409,28 @@ test('edit form for anew threshold is allowed on apermitted graph', function ():
 	CactiStubs::$allowedGraphs = [2];
 	threshold_object_authorization_dataSourceItemIsOnGraph2();
 
-	$this->assertTrue(thold_edit_allowed(threshold_object_authorization_editFormThreshold()));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold()))->toBeTrue();
 });
 
 test('edit form for anew threshold is refused on aforbidden graph', function (): void {
 	CactiStubs::$allowedGraphs = [2];
 	threshold_object_authorization_dataSourceItemIsOnGraph2();
 
-	$this->assertFalse(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 6])));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 6])))->toBeFalse();
 });
 
 test('edit form for anew threshold is refused for adata source off the graph', function (): void {
 	CactiStubs::$allowedGraphs = [2, 6];
 	threshold_object_authorization_dataSourceItemIsOnGraph2();
 
-	$this->assertFalse(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 6])));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 6])))->toBeFalse();
 });
 
 test('edit form for anew threshold is refused for an item of another data source', function (): void {
 	CactiStubs::$allowedGraphs = [2];
 	threshold_object_authorization_dataSourceItemIsOnGraph2(9);
 
-	$this->assertFalse(thold_edit_allowed(threshold_object_authorization_editFormThreshold()));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold()))->toBeFalse();
 });
 
 test('edit form for anew threshold uses the data source graph when none is given', function (): void {
@@ -441,32 +438,30 @@ test('edit form for anew threshold uses the data source graph when none is given
 	threshold_object_authorization_dataSourceItemIsOnGraph2();
 	threshold_object_authorization_dataSourceDisplayedOn(2);
 
-	$this->assertTrue(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 0])));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 0])))->toBeTrue();
 
 	threshold_object_authorization_resetWithNoDataSourceGraph();
 
-	$this->assertFalse(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 0, 'local_data_id' => 0])),
-		'No graph for the request means nothing to check.');
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['local_graph_id' => 0, 'local_data_id' => 0])))->toBeFalse('No graph for the request means nothing to check.');
 });
 
 test('edit form for an existing threshold is checked against its own graph', function (): void {
 	CactiStubs::$allowedGraphs = [2];
 
-	$this->assertTrue(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5])));
-	$this->assertFalse(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5, 'local_graph_id' => 6])));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'),
-		'An existing threshold is not matched to a data source again.');
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5])))->toBeTrue();
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5, 'local_graph_id' => 6])))->toBeFalse();
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([], 'An existing threshold is not matched to a data source again.');
 });
 
 test('edit form for an existing threshold with no graph uses the data source graph', function (): void {
 	CactiStubs::$allowedGraphs = [9];
 	threshold_object_authorization_dataSourceDisplayedOn(9);
 
-	$this->assertTrue(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5, 'local_graph_id' => 0])));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5, 'local_graph_id' => 0])))->toBeTrue();
 
 	threshold_object_authorization_resetWithNoDataSourceGraph();
 
-	$this->assertFalse(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5, 'local_graph_id' => 0])));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['id' => 5, 'local_graph_id' => 0])))->toBeFalse();
 });
 
 test('single graph template add is refused for aforbidden graph', function (): void {
@@ -474,9 +469,9 @@ test('single graph template add is refused for aforbidden graph', function (): v
 
 	threshold_object_authorization_addFromTemplateForGraph(6);
 
-	$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a graph the user may not view.');
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'), 'The graph is checked before the template is read.');
-	$this->assertSame(['Permission Denied'], array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0));
+	expect(CactiStubs::callsTo('sql_save'))->toBe([], 'Nothing may be written for a graph the user may not view.');
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([], 'The graph is checked before the template is read.');
+	expect(array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0))->toBe(['Permission Denied']);
 });
 
 test('single graph template add proceeds for apermitted graph', function (): void {
@@ -486,8 +481,8 @@ test('single graph template add proceeds for apermitted graph', function (): voi
 
 	threshold_object_authorization_addFromTemplateForGraph(2);
 
-	$this->assertNotSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
-	$this->assertNotContains('Permission Denied', array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0));
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->not->toBe([]);
+	expect(array_column(array_column(CactiStubs::callsTo('raise_message'), 'params'), 0))->not->toContain('Permission Denied');
 });
 
 test('the created message escapes the template names', function (): void {
@@ -503,7 +498,7 @@ test('the created message escapes the template names', function (): void {
 	$messages = array_values(array_filter(CactiStubs::callsTo('raise_message'), static fn ($call) => $call['sql'] === 'thold_created'));
 
 	expect($messages)->toHaveCount(1);
-	$this->assertSame("Created Threshold for the Graph 'Load &lt;b&gt;' using the Data Source 'in &amp; out'<br>", $messages[0]['params'][0]);
+	expect($messages[0]['params'][0])->toBe("Created Threshold for the Graph 'Load &lt;b&gt;' using the Data Source 'in &amp; out'<br>");
 });
 
 test('single graph template add does nothing on get', function (): void {
@@ -512,14 +507,14 @@ test('single graph template add does nothing on get', function (): void {
 
 	threshold_object_authorization_addFromTemplateForGraph(2, 'GET');
 
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_row_prepared'));
-	$this->assertSame([], CactiStubs::callsTo('db_execute_prepared'));
+	expect(CactiStubs::callsTo('db_fetch_row_prepared'))->toBe([]);
+	expect(CactiStubs::callsTo('db_execute_prepared'))->toBe([]);
 });
 
 test('new graphs selection refuses non numeric ids', function (): void {
-	$this->assertFalse(thold_new_graphs_selection_allowed(1, ['cg' => ['1 OR 1=1' => [1 => true]]]));
-	$this->assertFalse(thold_new_graphs_selection_allowed(1, ['sg' => [0 => [1 => true]]]));
-	$this->assertSame([], array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'), fn ($call) => strpos($call['sql'], 'host_graph') !== false));
+	expect(thold_new_graphs_selection_allowed(1, ['cg' => ['1 OR 1=1' => [1 => true]]]))->toBeFalse();
+	expect(thold_new_graphs_selection_allowed(1, ['sg' => [0 => [1 => true]]]))->toBeFalse();
+	expect(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'), fn ($call) => strpos($call['sql'], 'host_graph') !== false))->toBe([]);
 });
 
 test('template create is refused for agraph the user may not view', function (): void {
@@ -527,10 +522,10 @@ test('template create is refused for agraph the user may not view', function ():
 
 	$message = '';
 
-	$this->assertFalse(thold_create_from_template(7, 6, 18, threshold_object_authorization_thresholdTemplate(), $message));
-	$this->assertSame([], CactiStubs::callsTo('sql_save'), 'Nothing may be written for a graph the user may not view.');
+	expect(thold_create_from_template(7, 6, 18, threshold_object_authorization_thresholdTemplate(), $message))->toBeFalse();
+	expect(CactiStubs::callsTo('sql_save'))->toBe([], 'Nothing may be written for a graph the user may not view.');
 	expect($message)->toBe('');
-	$this->assertSame(['thold_denied'], array_column(CactiStubs::callsTo('raise_message'), 'sql'));
+	expect(array_column(CactiStubs::callsTo('raise_message'), 'sql'))->toBe(['thold_denied']);
 });
 
 test('template create succeeds for agraph the user may view', function (): void {
@@ -538,9 +533,9 @@ test('template create succeeds for agraph the user may view', function (): void 
 
 	$message = '';
 
-	$this->assertTrue(thold_create_from_template(2, 2, 11, threshold_object_authorization_thresholdTemplate(), $message));
-	$this->assertSame([2], threshold_object_authorization_createdOnGraphs());
-	$this->assertSame([], CactiStubs::callsTo('raise_message'));
+	expect(thold_create_from_template(2, 2, 11, threshold_object_authorization_thresholdTemplate(), $message))->toBeTrue();
+	expect(threshold_object_authorization_createdOnGraphs())->toBe([2]);
+	expect(CactiStubs::callsTo('raise_message'))->toBe([]);
 });
 
 test('autocreate creates nothing for adevice the user may not view', function (): void {
@@ -549,8 +544,8 @@ test('autocreate creates nothing for adevice the user may not view', function ()
 		['id' => 18, 'local_graph_id' => 6, 'local_data_id' => 7],
 	]);
 
-	$this->assertSame(0, autocreate(2));
-	$this->assertSame([], CactiStubs::callsTo('sql_save'));
+	expect(autocreate(2))->toBe(0);
+	expect(CactiStubs::callsTo('sql_save'))->toBe([]);
 });
 
 test('autocreate still creates for adevice the user may view', function (): void {
@@ -559,8 +554,8 @@ test('autocreate still creates for adevice the user may view', function (): void
 		['id' => 11, 'local_graph_id' => 2, 'local_data_id' => 2],
 	]);
 
-	$this->assertSame(1, autocreate(1));
-	$this->assertSame([2], threshold_object_authorization_createdOnGraphs());
+	expect(autocreate(1))->toBe(1);
+	expect(threshold_object_authorization_createdOnGraphs())->toBe([2]);
 });
 
 test('autocreate creates only for the graphs the user may view', function (): void {
@@ -571,12 +566,12 @@ test('autocreate creates only for the graphs the user may view', function (): vo
 		['id' => 21, 'local_graph_id' => 8, 'local_data_id' => 9],
 	]);
 
-	$this->assertSame(1, autocreate(1));
-	$this->assertSame([2], threshold_object_authorization_createdOnGraphs());
+	expect(autocreate(1))->toBe(1);
+	expect(threshold_object_authorization_createdOnGraphs())->toBe([2]);
 
 	$denials = array_keys(array_column(CactiStubs::callsTo('raise_message'), 'sql'), 'thold_denied', true);
 
-	$this->assertCount(2, $denials, 'Each skipped graph reuses the one denial message id.');
+	expect($denials)->toHaveCount(2);
 });
 
 test('autocreate without alogged in user is not restricted', function (): void {
@@ -588,30 +583,30 @@ test('autocreate without alogged in user is not restricted', function (): void {
 		['id' => 18, 'local_graph_id' => 6, 'local_data_id' => 7],
 	]);
 
-	$this->assertSame(2, autocreate(1));
-	$this->assertSame([2, 6], threshold_object_authorization_createdOnGraphs());
-	$this->assertSame([], array_keys(array_column(CactiStubs::callsTo('raise_message'), 'sql'), 'thold_denied', true));
+	expect(autocreate(1))->toBe(2);
+	expect(threshold_object_authorization_createdOnGraphs())->toBe([2, 6]);
+	expect(array_keys(array_column(CactiStubs::callsTo('raise_message'), 'sql'), 'thold_denied', true))->toBe([]);
 });
 
 test('edit form for anew threshold with no item is allowed on apermitted graph', function (): void {
 	CactiStubs::$allowedGraphs = [2];
 	threshold_object_authorization_dataSourceItemIsOnGraph2();
 
-	$this->assertTrue(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['data_template_rrd_id' => ''])));
-	$this->assertSame([], array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'),
-		fn($call) => strpos($call['sql'], 'FROM data_template_rrd') !== false)), 'No item to look up.');
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['data_template_rrd_id' => ''])))->toBeTrue();
+	expect(array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'),
+		fn($call) => strpos($call['sql'], 'FROM data_template_rrd') !== false)))->toBe([], 'No item to look up.');
 });
 
 test('edit form for anew threshold checks the graph for the data source', function (): void {
 	CactiStubs::$allowedGraphs = [2];
 	threshold_object_authorization_dataSourceItemIsOnGraph2();
 
-	$this->assertTrue(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['data_template_rrd_id' => 19])));
+	expect(thold_edit_allowed(threshold_object_authorization_editFormThreshold(['data_template_rrd_id' => 19])))->toBeTrue();
 
 	$on_graph = array_values(array_filter(CactiStubs::callsTo('db_fetch_cell_prepared'),
 		fn($call) => strpos($call['sql'], 'SELECT COUNT(*)') !== false));
 
-	$this->assertSame([7, 2], $on_graph[0]['params']);
+	expect($on_graph[0]['params'])->toBe([7, 2]);
 });
 
 test('save accepts agraph that shows another item of the data source', function (): void {
@@ -622,7 +617,7 @@ test('save accepts agraph that shows another item of the data source', function 
 
 	$return_url = null;
 
-	$this->assertSame(1, save_thold($return_url));
+	expect(save_thold($return_url))->toBe(1);
 
 	$lookups = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'),
 		fn($call) => strpos($call['sql'], 'FROM graph_templates_item') !== false));
@@ -640,19 +635,19 @@ test('save refuses aposted graph the user may not view', function (): void {
 });
 
 test('no data source or graph is never on agraph', function (): void {
-	$this->assertFalse(thold_data_source_on_graph(0, 2));
-	$this->assertFalse(thold_data_source_on_graph(7, 0));
-	$this->assertSame([], thold_data_source_graph_ids(0));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_cell_prepared'));
-	$this->assertSame([], CactiStubs::callsTo('db_fetch_assoc_prepared'));
+	expect(thold_data_source_on_graph(0, 2))->toBeFalse();
+	expect(thold_data_source_on_graph(7, 0))->toBeFalse();
+	expect(thold_data_source_graph_ids(0))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_cell_prepared'))->toBe([]);
+	expect(CactiStubs::callsTo('db_fetch_assoc_prepared'))->toBe([]);
 });
 
 test('bulk action confirmation lists only permitted thresholds', function (): void {
 	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold.php');
 	$start  = strpos($source, 'function do_actions(');
 
-	$this->assertNotFalse($start);
-	$this->assertSame(1, preg_match('/\n\tforeach \(\$_POST as \$var => \$val\) \{\n(.*?)\n\t\}\n/s', substr($source, $start), $loop));
+	expect($start)->not->toBeFalse();
+	expect(preg_match('/\n\tforeach \(\$_POST as \$var => \$val\) \{\n(.*?)\n\t\}\n/s', substr($source, $start), $loop))->toBe(1);
 
 	if (!function_exists('input_validate_input_number')) {
 		TestCase::requireExtractedCode('function input_validate_input_number($value) { return $value; }');
@@ -684,19 +679,19 @@ test('bulk action confirmation lists only permitted thresholds', function (): vo
 	}
 
 	expect($tholds)->toBe([5 => 'Threshold 5']);
-	$this->assertSame(['5'], array_map('strval', $tholds_list));
+	expect(array_map('strval', $tholds_list))->toBe(['5']);
 });
 
 test('missing template or source does not create athreshold', function (): void {
 	CactiStubs::$allowedGraphs = [2];
 	CactiStubs::willReturn('db_fetch_row_prepared', false);
 	threshold_object_authorization_addFromTemplateForGraph(2);
-	$this->assertSame([], CactiStubs::callsTo('sql_save'));
+	expect(CactiStubs::callsTo('sql_save'))->toBe([]);
 
 	CactiStubs::willReturnFor('db_fetch_row_prepared', 'FROM thold_template', threshold_object_authorization_thresholdTemplate());
 	CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT dtr.local_data_id', false);
 	threshold_object_authorization_addFromTemplateForGraph(2);
-	$this->assertSame([], CactiStubs::callsTo('sql_save'));
+	expect(CactiStubs::callsTo('sql_save'))->toBe([]);
 	$reads = CactiStubs::callsTo('db_fetch_row_prepared');
-	$this->assertSame(['2', 2, 'load_1min'], end($reads)['params']);
+	expect(end($reads)['params'])->toBe(['2', 2, 'load_1min']);
 });

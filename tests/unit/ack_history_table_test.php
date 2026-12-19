@@ -33,9 +33,9 @@ test('operator comment is escaped', function (): void {
 		],
 	]);
 
-	$this->assertStringContainsString('<td>&lt;img src=x onerror=alert(1)&gt; &amp; co</td>', $html);
+	expect($html)->toContain('<td>&lt;img src=x onerror=alert(1)&gt; &amp; co</td>');
 	expect($html)->not->toContain('<img');
-	$this->assertStringContainsString('<td>' . date('Y-m-d H:i:s', 1700000000) . '</td>', $html);
+	expect($html)->toContain('<td>' . date('Y-m-d H:i:s', 1700000000) . '</td>');
 });
 
 test('row without comment shows the fallback', function (): void {

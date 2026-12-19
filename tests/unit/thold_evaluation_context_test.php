@@ -79,28 +79,28 @@ test('unset triggers fall back to the global default', function (): void {
 });
 
 test('syslog is off unless the threshold enables it', function (): void {
-	$this->assertFalse(thold_evaluation_context_context()['syslog']);
-	$this->assertTrue(thold_evaluation_context_context(['syslog_enabled' => 'on'])['syslog']);
+	expect(thold_evaluation_context_context()['syslog'])->toBeFalse();
+	expect(thold_evaluation_context_context(['syslog_enabled' => 'on'])['syslog'])->toBeTrue();
 });
 
 test('each trap class follows its own setting', function ($option, $key): void {
-	$this->assertFalse(thold_evaluation_context_context()[$key]);
+	expect(thold_evaluation_context_context()[$key])->toBeFalse();
 
 	CactiStubs::$configOptions[$option] = 'on';
 
-	$this->assertTrue(thold_evaluation_context_context()[$key]);
+	expect(thold_evaluation_context_context()[$key])->toBeTrue();
 })->with(thold_evaluation_context_trapSettingProvider());
 
 test('warning recipients are added only when configured and distinct', function (): void {
 	CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
 
-	$this->assertTrue(thold_evaluation_context_context(['notify_alert' => 1, 'notify_warning' => 2])['notify_different']);
-	$this->assertFalse(thold_evaluation_context_context(['notify_alert' => 2, 'notify_warning' => 2])['notify_different']);
-	$this->assertFalse(thold_evaluation_context_context(['notify_alert' => 1, 'notify_warning' => 0])['notify_different']);
+	expect(thold_evaluation_context_context(['notify_alert' => 1, 'notify_warning' => 2])['notify_different'])->toBeTrue();
+	expect(thold_evaluation_context_context(['notify_alert' => 2, 'notify_warning' => 2])['notify_different'])->toBeFalse();
+	expect(thold_evaluation_context_context(['notify_alert' => 1, 'notify_warning' => 0])['notify_different'])->toBeFalse();
 });
 
 test('warning recipients are not added when the option is off', function (): void {
-	$this->assertFalse(thold_evaluation_context_context(['notify_alert' => 1, 'notify_warning' => 2])['notify_different']);
+	expect(thold_evaluation_context_context(['notify_alert' => 1, 'notify_warning' => 2])['notify_different'])->toBeFalse();
 });
 
 test('agraph is attached by default', function (): void {
@@ -113,20 +113,17 @@ test('agraph is attached by default', function (): void {
 test('text only notifications attach no graph', function (): void {
 	CactiStubs::$configOptions['thold_send_text_only'] = 'on';
 
-	$this->assertSame([], thold_evaluation_context_context()['file_array']);
+	expect(thold_evaluation_context_context()['file_array'])->toBe([]);
 });
 
 test('no graph is attached when the threshold has none', function (): void {
-	$this->assertSame([], thold_evaluation_context_context(['local_graph_id' => 0])['file_array']);
+	expect(thold_evaluation_context_context(['local_graph_id' => 0])['file_array'])->toBe([]);
 });
 
 test('the graph url points at the thresholds graph', function (): void {
 	CactiStubs::$configOptions['base_url'] = 'http://cacti.example.org';
 
-	$this->assertSame(
-		'http://cacti.example.org/graph.php?local_graph_id=7&rra_id=all',
-		thold_evaluation_context_context()['url']
-	);
+	expect(thold_evaluation_context_context()['url'])->toBe('http://cacti.example.org/graph.php?local_graph_id=7&rra_id=all');
 });
 
 test('recipients are resolved for both classes', function (): void {
@@ -135,15 +132,15 @@ test('recipients are resolved for both classes', function (): void {
 	$context = thold_evaluation_context_context();
 
 	expect($context['alert_emails'])->toContain('ops@example.org');
-	$this->assertArrayHasKey('warning_emails', $context);
-	$this->assertArrayHasKey('alert_bcc_emails', $context);
-	$this->assertArrayHasKey('warning_bcc_emails', $context);
+	expect($context)->toHaveKey('warning_emails');
+	expect($context)->toHaveKey('alert_bcc_emails');
+	expect($context)->toHaveKey('warning_bcc_emails');
 });
 
 test('the current reading is carried through', function (): void {
-	$this->assertSame(95, thold_evaluation_context_context(['lastread' => 95])['lastread']);
+	expect(thold_evaluation_context_context(['lastread' => 95])['lastread'])->toBe(95);
 });
 
 test('the previous alert state is carried through', function (): void {
-	$this->assertSame(2, thold_evaluation_context_context(['thold_alert' => 2])['alertstat']);
+	expect(thold_evaluation_context_context(['thold_alert' => 2])['alertstat'])->toBe(2);
 });

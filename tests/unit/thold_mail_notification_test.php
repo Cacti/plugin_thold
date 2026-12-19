@@ -97,17 +97,17 @@ test('recipients receive the notification', function (): void {
 });
 
 test('nothing is sent without recipients', function ($recipients): void {
-	$this->assertSame('', thold_mail_notification_deliver($recipients));
+	expect(thold_mail_notification_deliver($recipients))->toBe('');
 	expect(CactiStubs::$mail)->toBe([]);
 })->with(thold_mail_notification_emptyRecipientProvider());
 
 test('alert awaiting acknowledgment is mailed', function (): void {
-	$this->assertNotSame('', thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on']));
+	expect(thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on']))->not->toBe('');
 	expect(CactiStubs::$mail)->toHaveCount(1);
 });
 
 test('restoral awaiting acknowledgment is mailed', function (): void {
-	$this->assertNotSame('', thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on'], 'restoral'));
+	expect(thold_mail_notification_deliver('ops@example.org', ['acknowledgment' => 'on'], 'restoral'))->not->toBe('');
 	expect(CactiStubs::$mail)->toHaveCount(1);
 });
 
@@ -119,19 +119,19 @@ test('no message is built when there is no one to mail', function (): void {
 		return strpos($call['sql'], 'FROM sites') !== false;
 	});
 
-	$this->assertSame([], array_values($site_lookups));
+	expect(array_values($site_lookups))->toBe([]);
 });
 
 test('each notification class uses its own body', function ($type, $option): void {
 	CactiStubs::$configOptions[$option] = 'body for ' . $type;
 
-	$this->assertSame('body for ' . $type, thold_mail_notification_deliver('ops@example.org', [], $type));
+	expect(thold_mail_notification_deliver('ops@example.org', [], $type))->toBe('body for ' . $type);
 })->with(thold_mail_notification_textTypeProvider());
 
 test('the sent message is returned for reuse', function (): void {
 	CactiStubs::$configOptions['thold_alert_text'] = 'the body';
 
-	$this->assertSame('the body', thold_mail_notification_deliver('ops@example.org'));
+	expect(thold_mail_notification_deliver('ops@example.org'))->toBe('the body');
 });
 
 test('the list format is resolved even when nothing is sent', function (): void {
@@ -153,7 +153,7 @@ test('the html body escapes device and threshold values', function ($type, $opti
 
 	$body = thold_mail_notification('ops@example.org', '', 'ALERT', $type, 4, [], $thold, $device);
 
-	$this->assertStringStartsWith('<p>&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(1)&gt; on 10.0.0.1 <a href=', $body);
+	expect($body)->toStartWith('<p>&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(1)&gt; on 10.0.0.1 <a href=');
 	expect($body)->not->toContain('<script>');
 	expect($body)->not->toContain('<img');
 })->with(thold_mail_notification_bodyOptionProvider());
@@ -167,8 +167,8 @@ test('tags in the notes still expand in the html body', function (): void {
 
 	$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
 
-	$this->assertStringStartsWith('<p>a &lt; b <a href=', $body);
-	$this->assertStringNotContainsString('&lt;a href', $body);
+	expect($body)->toStartWith('<p>a &lt; b <a href=');
+	expect($body)->not->toContain('&lt;a href');
 	expect($body)->toContain('<GRAPH>');
 });
 
@@ -180,7 +180,7 @@ test('uppercase html in the notes is escaped', function (): void {
 
 	$body = thold_mail_notification('ops@example.org', '', 'ALERT', 'alert', 4, [], $thold, $device);
 
-	$this->assertSame('<p>&lt;SCRIPT&gt;alert(1)&lt;/SCRIPT&gt; &lt;B&gt;forged&lt;/B&gt; 10.0.0.1</p>', $body);
+	expect($body)->toBe('<p>&lt;SCRIPT&gt;alert(1)&lt;/SCRIPT&gt; &lt;B&gt;forged&lt;/B&gt; 10.0.0.1</p>');
 });
 
 test('the subject is escaped only where it is placed in the html body', function (): void {
@@ -199,6 +199,6 @@ test('the subject is escaped only where it is placed in the html body', function
 	}
 
 	expect($data['subject'])->toBe('Down: <b>sw1</b>');
-	$this->assertStringContainsString('<p>Down: &lt;b&gt;sw1&lt;/b&gt;</p>', $data['body']);
+	expect($data['body'])->toContain('<p>Down: &lt;b&gt;sw1&lt;/b&gt;</p>');
 	expect($data['body_text'])->toContain('Down: <b>sw1</b>');
 });

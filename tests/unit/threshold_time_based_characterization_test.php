@@ -41,21 +41,21 @@ beforeAll(function (): void {
 test('reading inside both bounds emits nothing', function (): void {
 	$outcome = threshold_time_based_characterization_bounded(['lastread' => 50])->poll();
 
-	$this->assertTrue($outcome->isSilent());
+	expect($outcome->isSilent())->toBeTrue();
 });
 
 test('breach at trigger notifies and logs the alert', function (): void {
 	$outcome = threshold_time_based_characterization_bounded(['lastread' => 95, 'time_fail_trigger' => 1])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertSame([ST_NOTIFYAL], $outcome->logStatuses());
-	$this->assertSame(STAT_HI, $outcome->persistedAlertState());
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYAL]);
+	expect($outcome->persistedAlertState())->toBe(STAT_HI);
 });
 
 test('breach below the lower bound records the low state', function (): void {
 	$outcome = threshold_time_based_characterization_bounded(['lastread' => 5, 'time_fail_trigger' => 1])->poll();
 
-	$this->assertSame(STAT_LO, $outcome->persistedAlertState());
+	expect($outcome->persistedAlertState())->toBe(STAT_LO);
 });
 
 test('restoral logs and mails the alert recipients', function (): void {
@@ -67,10 +67,10 @@ test('restoral logs and mails the alert recipients', function (): void {
 		'time_warning_fail_trigger' => 0,
 	])->poll();
 
-	$this->assertSame([ST_NOTIFYRS], $outcome->logStatuses());
-	$this->assertSame(STAT_NORMAL, $outcome->persistedAlertState());
-	$this->assertSame(1, $outcome->mailCount());
-	$this->assertStringStartsWith('ops@example.org', $outcome->recipients()[0]);
+	expect($outcome->logStatuses())->toBe([ST_NOTIFYRS]);
+	expect($outcome->persistedAlertState())->toBe(STAT_NORMAL);
+	expect($outcome->mailCount())->toBe(1);
+	expect($outcome->recipients()[0])->toStartWith('ops@example.org');
 });
 
 test('restoral resets the fail counts', function (): void {
@@ -83,7 +83,7 @@ test('restoral resets the fail counts', function (): void {
 		'time_warning_fail_trigger' => 0,
 	])->poll();
 
-	$this->assertSame(['alert' => 0, 'warning' => 0], $outcome->persistedFailCounts());
+	expect($outcome->persistedFailCounts())->toBe(['alert' => 0, 'warning' => 0]);
 });
 
 test('restoral clears acknowledgment when reset ack enabled', function (): void {
@@ -95,7 +95,7 @@ test('restoral clears acknowledgment when reset ack enabled', function (): void 
 		'reset_ack'        => 'on',
 	])->poll();
 
-	$this->assertTrue($outcome->acknowledgmentCleared());
+	expect($outcome->acknowledgmentCleared())->toBeTrue();
 });
 
 test('maintenance window suppresses notification', function (): void {
@@ -104,13 +104,13 @@ test('maintenance window suppresses notification', function (): void {
 		$fixture_root = realpath(dirname(__DIR__) . '/Fixtures');
 	$base_path    = realpath($GLOBALS['config']['base_path']);
 
-	$this->assertNotFalse($fixture_root);
-	$this->assertNotFalse($base_path);
-	$this->assertStringStartsWith($fixture_root . DIRECTORY_SEPARATOR, $base_path . DIRECTORY_SEPARATOR);
+	expect($fixture_root)->not->toBeFalse();
+	expect($base_path)->not->toBeFalse();
+	expect($base_path . DIRECTORY_SEPARATOR)->toStartWith($fixture_root . DIRECTORY_SEPARATOR);
 
 	$outcome = $scenario->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(0);
 });
 
 test('breach awaiting acknowledgment is mailed', function (): void {
@@ -120,7 +120,7 @@ test('breach awaiting acknowledgment is mailed', function (): void {
 		'acknowledgment'    => 'on',
 	])->poll();
 
-	$this->assertSame(1, $outcome->mailCount());
+	expect($outcome->mailCount())->toBe(1);
 });
 
 test('unknown reading emits no alert', function (): void {
@@ -130,8 +130,8 @@ test('unknown reading emits no alert', function (): void {
 		'thold_fail_count' => 3,
 	])->poll();
 
-	$this->assertSame(0, $outcome->mailCount());
-	$this->assertNull($outcome->persistedAlertState());
+	expect($outcome->mailCount())->toBe(0);
+	expect($outcome->persistedAlertState())->toBeNull();
 });
 
 test('threshold with no bounds never breaches', function (): void {
@@ -139,5 +139,5 @@ test('threshold with no bounds never breaches', function (): void {
 		->alertRecipient('ops@example.org')
 		->poll();
 
-	$this->assertTrue($outcome->isSilent());
+	expect($outcome->isSilent())->toBeTrue();
 });

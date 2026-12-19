@@ -56,13 +56,13 @@ beforeAll(function (): void {
 });
 
 test('time based alert tag uses the time bound', function (): void {
-	$this->assertSame('HRULE:95#FF0000:Alert', graph_thold_tag_render('2', 'HRULE:|thold\:hi\:cpu|#FF0000:Alert'));
+	expect(graph_thold_tag_render('2', 'HRULE:|thold\:hi\:cpu|#FF0000:Alert'))->toBe('HRULE:95#FF0000:Alert');
 });
 
 test('time based warning tag uses the time bound', function (): void {
-	$this->assertSame('HRULE:85#FFA500:Warn', graph_thold_tag_render('2', 'HRULE:|thold\:warning_hi\:cpu|#FFA500:Warn'));
+	expect(graph_thold_tag_render('2', 'HRULE:|thold\:warning_hi\:cpu|#FFA500:Warn'))->toBe('HRULE:85#FFA500:Warn');
 });
 
 test('hi low tag still uses the thold bound', function (): void {
-	$this->assertSame('HRULE:90#FF0000:Alert', graph_thold_tag_render('0', 'HRULE:|thold\:hi\:cpu|#FF0000:Alert'));
+	expect(graph_thold_tag_render('0', 'HRULE:|thold\:hi\:cpu|#FF0000:Alert'))->toBe('HRULE:90#FF0000:Alert');
 });

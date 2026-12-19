@@ -42,15 +42,12 @@ CactiStubs::$configOptions['thold_from_email']            = 'cacti@example.org';
 test('addresses after acomma and space are mailed', function (): void {
 	thold_mail_separate_recipients_send('ops@example.org, noc@example.org,  oncall@example.org ,');
 
-	$this->assertSame(
-		['ops@example.org', 'noc@example.org', 'oncall@example.org'],
-		array_column(CactiStubs::$mail, 'to')
-	);
+	expect(array_column(CactiStubs::$mail, 'to'))->toBe(['ops@example.org', 'noc@example.org', 'oncall@example.org']);
 });
 
 test('an invalid address is logged not silently dropped', function (): void {
 	thold_mail_separate_recipients_send('ops@example.org, not-an-address');
 
-	$this->assertSame(['ops@example.org'], array_column(CactiStubs::$mail, 'to'));
-	$this->assertContains("WARNING: Not sending Email to invalid address 'not-an-address' Subject:ALERT: CPU", CactiStubs::$log);
+	expect(array_column(CactiStubs::$mail, 'to'))->toBe(['ops@example.org']);
+	expect(CactiStubs::$log)->toContain("WARNING: Not sending Email to invalid address 'not-an-address' Subject:ALERT: CPU");
 });

@@ -46,8 +46,8 @@ test('thold legend renders one chip per threshold state', function (): void {
 		$expected = max($expected, mb_strlen($state['display']));
 	}
 
-	$this->assertStringContainsString('<div class="tholdLegend" style="--thold-chip-min: calc(' . $expected . 'ch + 1.5rem)">', $output);
-	$this->assertSame(count($states), substr_count($output, 'tholdLegendItem'));
+	expect($output)->toContain('<div class="tholdLegend" style="--thold-chip-min: calc(' . $expected . 'ch + 1.5rem)">');
+	expect(substr_count($output, 'tholdLegendItem'))->toBe(count($states));
 
 	foreach ($states as $state) {
 		expect($output)->toContain('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display'] . '</div>');
@@ -66,8 +66,8 @@ test('host legend renders one chip per device state', function (): void {
 		$expected = max($expected, mb_strlen($state['display']));
 	}
 
-	$this->assertStringContainsString('<div class="tholdLegend" style="--thold-chip-min: calc(' . $expected . 'ch + 1.5rem)">', $output);
-	$this->assertSame(count($states), substr_count($output, 'tholdLegendItem'));
+	expect($output)->toContain('<div class="tholdLegend" style="--thold-chip-min: calc(' . $expected . 'ch + 1.5rem)">');
+	expect(substr_count($output, 'tholdLegendItem'))->toBe(count($states));
 
 	foreach ($states as $state) {
 		expect($output)->toContain('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display'] . '</div>');
@@ -86,8 +86,8 @@ test('log legend renders one chip per log state using short labels', function ()
 		$expected = max($expected, mb_strlen($state['display_short']));
 	}
 
-	$this->assertStringContainsString('<div class="tholdLegend" style="--thold-chip-min: calc(' . $expected . 'ch + 1.5rem)">', $output);
-	$this->assertSame(count($states), substr_count($output, 'tholdLegendItem'));
+	expect($output)->toContain('<div class="tholdLegend" style="--thold-chip-min: calc(' . $expected . 'ch + 1.5rem)">');
+	expect(substr_count($output, 'tholdLegendItem'))->toBe(count($states));
 
 	foreach ($states as $state) {
 		expect($output)->toContain('<div class="tholdLegendItem ' . $state['class'] . '">' . $state['display_short'] . '</div>');
