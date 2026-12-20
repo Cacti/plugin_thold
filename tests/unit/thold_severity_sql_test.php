@@ -1,0 +1,141 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * thold_severity_sql() and the severity branch of thold_get_state_filter().
+ *
+ * The status-pill column sorts and filters on a severity rank computed in SQL;
+ * these exercise the rank expression and the 101-107 severity filter mapping.
+ */
+
+function thold_test_thold_severity_sql_rankBySeverity(): array {
+		return [
+			THOLD_SEVERITY_ALERT    => 1,
+			THOLD_SEVERITY_BASELINE => 2,
+			THOLD_SEVERITY_WARNING  => 3,
+			THOLD_SEVERITY_NOTICE   => 4,
+			THOLD_SEVERITY_NORMAL   => 5,
+			THOLD_SEVERITY_ACKREQ   => 6,
+			THOLD_SEVERITY_DISABLED => 7,
+		];
+
+}
+
+function thold_test_thold_severity_sql_baseline(): array {
+		return [
+			'template_enabled'           => 'on',
+			'thold_enabled'              => 'on',
+			'thold_per_enabled'          => 'on',
+			'thold_type'                 => 0,
+			'thold_alert'                => 0,
+			'thold_hi'                   => '',
+			'thold_low'                  => '',
+			'thold_fail_count'           => 0,
+			'thold_fail_trigger'         => 0,
+			'lastread'                   => 50,
+			'thold_warning_hi'           => '',
+			'thold_warning_low'          => '',
+			'thold_warning_fail_count'   => 0,
+			'thold_warning_fail_trigger' => 0,
+			'acknowledgment'             => '',
+			'bl_alert'                   => 0,
+			'bl_fail_count'              => 0,
+			'bl_fail_trigger'            => 0,
+			'time_hi'                    => '',
+			'time_low'                   => '',
+			'time_fail_trigger'          => 0,
+			'time_warning_hi'            => '',
+			'time_warning_low'           => '',
+			'time_warning_fail_trigger'  => 0,
+		];
+
+}
+
+function thold_test_thold_severity_sql_sqlRank(array $td): int {
+		$columns = [];
+	
+		foreach ($td as $name => $value) {
+			if (is_int($value) || is_float($value)) {
+				$columns[] = $value . ' AS ' . $name;
+			} else {
+				$columns[] = "'" . str_replace("'", "''", (string) $value) . "' AS " . $name;
+			}
+		}
+	
+		$pdo = new PDO('sqlite::memory:');
+		$sql = 'SELECT ' . thold_severity_sql() . ' AS severity FROM (SELECT ' . implode(', ', $columns) . ') AS td';
+	
+		return (int) $pdo->query($sql)->fetchColumn();
+
+}
+
+beforeAll(function () {
+		thold_load_source('includes/functions.php');
+		thold_load_constants();
+	
+});
+
+afterEach(function () {
+		CactiStubs::$requestVars = [];
+	
+});
+
+it('sql rank matches get thold severity', function (array $overrides) {
+		if (!extension_loaded('pdo_sqlite')) {
+			$this->markTestSkipped('pdo_sqlite is required to evaluate the severity CASE');
+		}
+
+		$td = $overrides + thold_test_thold_severity_sql_baseline();
+
+		$expected = thold_test_thold_severity_sql_rankBySeverity()[get_thold_severity($td)];
+
+		expect(thold_test_thold_severity_sql_sqlRank($td))->toBe($expected);
+	
+})->with(function () {
+		return [
+			'within bounds'           => [[]],
+			'per-threshold disabled'  => [['thold_per_enabled' => '']],
+			'template disabled'       => [['thold_enabled' => 'off']],
+			'hi/low at trigger'       => [['thold_alert' => 1, 'thold_hi' => '90', 'thold_fail_count' => 2, 'thold_fail_trigger' => 1]],
+			'hi/low warning'          => [['thold_alert' => 1, 'thold_hi' => '90', 'thold_fail_trigger' => 3, 'thold_warning_hi' => '80', 'thold_warning_fail_count' => 2, 'thold_warning_fail_trigger' => 1, 'lastread' => 85]],
+			'ack required'            => [['acknowledgment' => 'on']],
+			'baseline triggered'      => [['thold_type' => 1, 'bl_alert' => 1, 'bl_fail_count' => 2, 'bl_fail_trigger' => 1]],
+			'baseline below trigger'  => [['thold_type' => 1, 'bl_alert' => 1, 'bl_fail_count' => 0, 'bl_fail_trigger' => 3]],
+			'time-based breach'       => [['thold_type' => 2, 'thold_alert' => 1, 'time_hi' => '90', 'time_fail_trigger' => 1, 'thold_fail_count' => 2]],
+			// time_warning_low of '0' is falsy in PHP and must not open the warning branch.
+			'time warning_low is 0'   => [['thold_type' => 2, 'thold_alert' => 1, 'time_warning_low' => '0']],
+		];
+	
+});
+
+it('state filter maps the alert severity to rank one', function () {
+		CactiStubs::$requestVars['state'] = 101;
+
+		$filter = thold_get_state_filter(101);
+
+		expect($filter)->toContain(thold_severity_sql());
+		expect($filter)->toContain('= 1)');
+	
+});
+
+it('state filter maps the disabled severity to rank seven', function () {
+		CactiStubs::$requestVars['state'] = 107;
+
+		$filter = thold_get_state_filter(107);
+
+		expect($filter)->toContain('= 7)');
+	
+});

@@ -50,7 +50,7 @@ from `THOLD_GATE_TREE`, which the runner sets.
 | `static` | `php-lint` | `php -l` on every PHP file on the oldest and newest PHP in `.github/workflows/plugin-ci-workflow.yml`. |
 | `unit` | `pest-unit` | The `Unit` testsuite of `phpunit.xml` on every PHP in that matrix, with the locked Pest harness and Cacti 1.2.x the plugin's CI uses, as an ordinary user so the permission tests run. |
 | `unit` | `tools-python` | The runner and the checks below. |
-| `bdd` | `bdd-scenarios` | The `Behaviour` testsuite, `tests/Behaviour/`, run like `pest-unit`: one file per feature, each scenario a sentence describing a behaviour of the plugin's real functions. |
+| `bdd` | `bdd-scenarios` | The `Behaviour` testsuite, `tests/behaviour/`, run like `pest-unit`: one file per feature, each scenario a sentence describing a behaviour of the plugin's real functions. |
 | `bdd` | `bdd-live` | The scenarios in `suites/bdd_live.py` on a live Cacti 1.2.x and MariaDB: install and upgrade from the command line and a page, forms posted with their CSRF token, poller runs that drive a breach and a restoral, acknowledgment, and a restricted user who may view only some graphs. |
 | `i18n` | `i18n-pot` | `locales/po/cacti.pot` holds exactly the strings `xgettext` extracts from the source, using the command in `locales/build_gettext.sh`. |
 | `i18n` | `i18n-parity` | Every translation in every catalog keeps the format specifiers of its source string. |
