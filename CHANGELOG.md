@@ -20,6 +20,7 @@
 * issue#1033: Reuse joined host status and metadata during threshold evaluation
 * issue#1035: Preserve threshold and notification settings on saves and upgrades, isolate Threshold Daemon work by collector, and keep processing after an invalid notification
 * issue#1039: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
+* issue#1056: Exercise the acknowledgment prompt from the CLI and verify device counts and host status restoration
 
 --- 2.0.1 ---
 

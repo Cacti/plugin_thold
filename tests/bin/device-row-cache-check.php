@@ -63,15 +63,20 @@ $liveCount = static function (int $status) : int {
 try {
 	$total_rows = 0;
 	thold_get_allowed_devices("h.status = $target_status", 'description', '0,30', $total_rows, -1, 0);
-	$check((int) $total_rows === $liveCount($target_status), 'initial total_rows matches live COUNT(*)');
+	$initial_count = $liveCount($target_status);
+	$check((int) $total_rows === $initial_count, 'initial total_rows matches live COUNT(*)');
 
 	db_execute_prepared('UPDATE host SET status = ? WHERE id = ?', [$target_status, $host_id]);
 
 	$total_rows = 0;
 	thold_get_allowed_devices("h.status = $target_status", 'description', '0,30', $total_rows, -1, 0);
-	$check((int) $total_rows === $liveCount($target_status), 'updated total_rows matches live COUNT(*) after host status change');
+	$updated_count = $liveCount($target_status);
+	$check($updated_count === $initial_count + 1, 'changing one host increases the live count by one');
+	$check((int) $total_rows === $updated_count, 'updated total_rows matches live COUNT(*) after host status change');
 } finally {
 	db_execute_prepared('UPDATE host SET status = ? WHERE id = ?', [$original_status, $host_id]);
+	$restored = db_fetch_cell_prepared('SELECT status FROM host WHERE id = ?', [$host_id]);
+	$check(is_numeric($restored) && (int) $restored === $original_status, 'original host status restored');
 }
 
 if ($failures > 0) {

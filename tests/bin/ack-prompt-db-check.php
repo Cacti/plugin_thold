@@ -50,13 +50,21 @@ if ($user_id === 0) {
 	exit(0);
 }
 
+// The CLI bootstrap omits the request URI and session options used by the prompt's footer.
+$_SERVER['REQUEST_URI']      ??= $config['url_path'] . 'plugins/thold/thold_graph.php?action=ack';
+$config['cacti_session_name'] ??= 'Cacti';
+$config['cookie_options']     ??= ['use_cookies' => false, 'read_and_close' => true];
+set_request_var('header', 'false');
 $_SESSION['sess_user_id'] = $user_id;
+
+// Rendering the footer can close both the session and the database connection.
+$allowed = api_user_realm_auth('thold.php') && is_thold_allowed($thold_id);
 
 ob_start();
 thold_threshold_ack_prompt($thold_id);
 $html = (string) ob_get_clean();
 
-if (api_user_realm_auth('thold.php') && is_thold_allowed($thold_id)) {
+if ($allowed) {
 	if (!str_contains($html, html_escape($name_cache)) || !str_contains($html, "name='action' value='ack_confirm'")) {
 		fwrite(STDERR, "FAIL: thold_threshold_ack_prompt() did not render expected prompt for threshold $thold_id.\n");
 
