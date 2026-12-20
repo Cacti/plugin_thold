@@ -1,0 +1,67 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * The daemon child must reconnect on a connection of its own (#711).
+ *
+ * thold_daemon.php closes its connection, forks, and the child reconnects
+ * while the parent exits. With persistent PDO connections (the include/
+ * global.php default when config.php does not set $database_persist), the
+ * child's "new" connection came back from the pool it inherited, i.e. the
+ * parent's socket, which died with the parent: every query then failed with
+ * "MySQL server has gone away". The script runs at top level, so this checks
+ * its source.
+ */
+
+function thold_test_daemon_reconnect_childBranch() {
+		$source = file_get_contents(dirname(__DIR__, 2) . '/thold_daemon.php');
+	
+		$start = strpos($source, 'if ($pid == 0) {');
+		expect($start)->not->toBeFalse();
+	
+		$end = strpos($source, '} else {', $start);
+		expect($end)->not->toBeFalse();
+	
+		return substr($source, $start, $end - $start);
+
+}
+
+it('the child turns off persistent connections before reconnecting', function () {
+		$branch = thold_test_daemon_reconnect_childBranch();
+
+		$persist   = strpos($branch, '$database_persist = false;');
+		$reconnect = strpos($branch, 'db_connect_real(');
+
+		expect($reconnect)->not->toBeFalse();
+		expect($persist)->not->toBeFalse();
+		expect($persist)->toBeLessThan($reconnect);
+	
+});
+
+it('the worker reconnects with the daemons arguments', function () {
+		$source = file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
+
+		expect($source)->toMatch('/db_connect_real\(\$database_hostname, \$database_username, \$database_password, \$database_default, \$database_type, \$database_port, \$database_retries, \$database_ssl, \$database_ssl_key, \$database_ssl_cert, \$database_ssl_ca\)/');
+	
+});
+
+it('the worker heartbeats after every batch', function () {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/thold_process.php');
+
+		expect(preg_match('/while \(cacti_sizeof\(\$ids = thold_daemon_queue_batch_ids\(.*?\n\t\t\}\n/s', $source, $batch_loop))->toBe(1);
+		expect($batch_loop[0])->toContain("heartbeat_process('thold', thold_daemon_task_name('child'), \$thread);");
+	
+});
