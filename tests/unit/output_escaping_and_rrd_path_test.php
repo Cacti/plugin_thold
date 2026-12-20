@@ -1,0 +1,150 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * A data source RRD path whose file name holds whitespace or quote
+ * characters must not be placed in an rrdtool command line, where it would
+ * split into several arguments.
+ */
+
+beforeAll(function () {
+		thold_load_source('includes/functions.php');
+	
+});
+
+it('path safety', function (string $path, bool $expected) {
+		expect(thold_rrd_path_is_safe($path))->toBe($expected);
+	
+})->with(function () {
+		return [
+			'plain'                    => ['/var/lib/cacti/rra/host_1.rrd', true],
+			'space in directory only'  => ['/var/lib/cacti/my rra/host_1.rrd', true],
+			'quote in directory'       => ['/var/lib/cacti/a"b/host.rrd', false],
+			'newline in directory'     => ["/var/lib/cacti/test\nrra/host.rrd", false],
+			'windows directory space'  => ['C:\\cacti data\\host.rrd', true],
+			'space in file'            => ['/var/lib/cacti/rra/host 1.rrd', false],
+			'tab in file'              => ["/var/lib/cacti/rra/host\t1.rrd", false],
+			'newline in file'          => ["/var/lib/cacti/rra/host\n1.rrd", false],
+			'apostrophe in file'       => ["/var/lib/cacti/rra/a'b.rrd", false],
+			'double quote in file'     => ['/var/lib/cacti/rra/a"b.rrd', false],
+			'backtick in file'         => ['/var/lib/cacti/rra/a`b.rrd', false],
+			'windows path with space'  => ['C:\\rra\\host 1.rrd', false],
+			'empty'                    => ['', false],
+		];
+	
+});
+
+it('statistics skips an unsafe path without calling rrdtool', function () {
+		CactiStubs::willReturn('db_fetch_cell_prepared', "/var/lib/cacti/rra/a 'b.rrd");
+
+		expect(thold_get_rrd_statistics(4, 1700000300, 1700000000, 'AVERAGE'))->toBeFalse();
+		expect(CactiStubs::callsTo('rrdtool_execute'))->toBe([]);
+	
+});
+
+it('last update skips a file name with spaces', function () {
+		CactiStubs::willReturn('get_data_source_path', '/var/lib/cacti/rra/router 4.rrd');
+
+		expect(thold_rrd_last(4))->toBe('');
+		expect(CactiStubs::callsTo('rrdtool_execute'))->toBe([]);
+	
+});
+
+it('directory spaces stay inside one rrdtool argument', function () {
+		$path = '/var/lib/cacti/my rra/router.rrd';
+		CactiStubs::$configOptions['storage_location'] = '1';
+		CactiStubs::willReturn('get_data_source_path', $path);
+		CactiStubs::willReturn('db_fetch_cell_prepared', $path);
+		CactiStubs::willReturn('rrdtool_execute', "1700000300\n");
+		CactiStubs::willReturn('rrdtool_execute', true);
+		CactiStubs::willReturn('rrdtool_execute', '');
+
+		expect(thold_rrd_last(4))->toBe('1700000300');
+		thold_get_rrd_statistics(4, 1700000300, 1700000000, '');
+
+		expect(array_column(CactiStubs::callsTo('rrdtool_execute'), 'sql'))->toBe([
+			'last "' . $path . '"',
+			'file_exists "' . $path . '"',
+			'info "' . $path . '"',
+		]);
+	
+});
+
+it('notify list template option escapes the name', function () {
+		$source = file_get_contents(__DIR__ . '/../../notify_lists.php');
+
+		expect($source)->toContain("'>' . html_escape(\$row['name']) . '</option>'");
+		expect($source)->not->toContain("'>' . \$row['name'] . '</option>'");
+	
+});
+
+it('notify list id is an integer in java script', function () {
+		$source = (string) file_get_contents(__DIR__ . '/../../notify_lists.php');
+
+		expect($source)->not->toContain("<?php print get_request_var('id'); ?>");
+		expect(substr_count($source, "<?php print intval(get_request_var('id')); ?>"))->toBe(6);
+	
+});
+
+it('stored strings are escaped in list cells', function (string $file, string $needle) {
+		$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
+
+		expect($source)->toContain($needle);
+		expect($source)->not->toMatch('/form_selectable_cell\((\$thold_data\[\'external_id\'\]|\$data_source|\$l\[\'hdescription\'\]|\$template\[\'(external_id|data_source_name)\'\])/');
+	
+})->with(function () {
+		return [
+			'thold.php external id'                 => ['thold.php', "form_selectable_ecell(\$thold_data['external_id'],"],
+			'thold.php data source'                 => ['thold.php', 'form_selectable_ecell($data_source,'],
+			'thold_graph.php external id'           => ['thold_graph.php', "form_selectable_ecell(\$thold_data['external_id'],"],
+			'thold_graph.php log device'            => ['thold_graph.php', "form_selectable_ecell(\$l['hdescription'],"],
+			'thold_templates.php external id'       => ['thold_templates.php', "form_selectable_ecell(\$template['external_id'],"],
+			'thold_templates.php data source name'  => ['thold_templates.php', "form_selectable_ecell(\$template['data_source_name'],"],
+		];
+	
+});
+
+it('the units suffix is escaped on the pages', function () {
+		foreach (['thold.php', 'thold_graph.php'] as $file) {
+			$source = (string) file_get_contents(__DIR__ . '/../../' . $file);
+
+			expect(substr_count($source, '$units_suffix = html_escape('))->toBe(2);
+		}
+	
+});
+
+it('notification queue escapes suspension and unknown topic labels', function () {
+		$source = (string) file_get_contents(__DIR__ . '/../../notify_queue.php');
+
+		expect($source)->toContain("html_start_box(__esc('Event Notifications [");
+		expect($source)->toContain("form_selectable_ecell(\$thold_notification_topics[\$n['topic']] ?? \$n['topic'],");
+		expect($source)->toContain("if (!isset(\$actions[get_request_var('drp_action')]))");
+	
+});
+
+it('raise message html passes the markup through', function () {
+		if (function_exists('raise_message_html')) {
+			$this->markTestSkipped('raise_message_html() is defined in this runtime.');
+		}
+
+		thold_raise_message_html('duplicate_email', 'invalid<br>&lt;b&gt;', MESSAGE_LEVEL_WARN);
+
+		$calls = CactiStubs::callsTo('raise_message');
+
+		expect($calls)->toHaveCount(1);
+		expect($calls[0]['params'][0])->toBe('invalid<br>&lt;b&gt;');
+	
+});
