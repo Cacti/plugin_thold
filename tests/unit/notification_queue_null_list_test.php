@@ -1,0 +1,40 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * A threshold whose notify_alert/notify_warning is NULL must still queue its
+ * alert; notification_queue.notification_list_id is NOT NULL (#895).
+ */
+
+beforeAll(function () {
+		thold_load_source('includes/functions.php');
+	
+});
+
+it('null list id is queued as no list', function () {
+		$data = ['subject' => 'Threshold alert', 'data' => ['id' => 7]];
+		$host = [];
+
+		thold_notification_add('thold_mail', $data, 'id', null, $host);
+
+		$calls = CactiStubs::callsTo('db_execute_prepared');
+
+		expect($calls)->toHaveCount(1);
+		expect($calls[0]['sql'])->toContain('INSERT INTO notification_queue');
+		expect($calls[0]['params'][1])->toBe(0);
+		expect($calls[0]['params'][2])->toBe(7);
+	
+});

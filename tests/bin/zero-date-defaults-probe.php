@@ -18,7 +18,7 @@
  * Creates a temporary table with thold's two zero-date timestamp defaults on
  * the database connection Cacti opens, then on the same connection switched to
  * a strict sql_mode, and prints the outcome as JSON. Run by
- * tests/Integration/ZeroDateDefaultsTest.php; it needs an installed Cacti and
+ * tests/integration/zero_date_defaults_test.php; it needs an installed Cacti and
  * writes nothing but session-scoped temporary tables.
  */
 
