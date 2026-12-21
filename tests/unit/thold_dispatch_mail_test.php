@@ -47,26 +47,6 @@ if (!function_exists('api_notification_send')) {
 	}
 }
 
-if (!function_exists('parse_email_details')) {
-	function parse_email_details($emails) {
-		if (isset($GLOBALS['thold_test_parsed_emails'])) {
-			return $GLOBALS['thold_test_parsed_emails'];
-		}
-
-		$details = [];
-
-		foreach (explode(',', (string) $emails) as $email) {
-			$email = trim($email);
-
-			if ($email !== '') {
-				$details[$email] = ['name' => '', 'email' => $email];
-			}
-		}
-
-		return $details;
-	}
-}
-
 function thold_test_dispatch_mail(string $to = 'ops@example.org,noc@example.org', string $bcc = '', $headers = [], $attachments = null) {
 	return thold_dispatch_mail(['cacti@example.org', 'Cacti'], $to, '', $bcc, '', 'ALERT: Disk', '<b>Full</b>', 'Full', $attachments, $headers, true);
 }
@@ -87,8 +67,7 @@ afterEach(function () {
 		$GLOBALS['thold_test_notification_api'],
 		$GLOBALS['thold_test_notification_deps'],
 		$GLOBALS['thold_test_notification_sent'],
-		$GLOBALS['thold_test_notification_result'],
-		$GLOBALS['thold_test_parsed_emails']
+		$GLOBALS['thold_test_notification_result']
 	);
 });
 
@@ -109,15 +88,26 @@ it('sends through api_notification_send when the core supports multiple recipien
 	expect(CactiStubs::$mail)->toBe([]);
 });
 
-it('takes the primary recipient from the parsed address list, not from a comma split', function () {
-	$GLOBALS['thold_test_parsed_emails'] = [
-		'a@example.org' => ['name' => 'Last, First', 'email' => 'a@example.org'],
-		'b@example.org' => ['name' => '', 'email' => 'b@example.org'],
-	];
-
+it('takes the primary recipient from the address list, not from a comma split', function () {
 	thold_test_dispatch_mail('"Last, First" <a@example.org>,b@example.org');
 
 	expect($GLOBALS['thold_test_notification_sent'][0]['recipients'])->toBe([['name' => 'Last, First', 'email' => 'a@example.org']]);
+});
+
+describe('thold_first_recipient()', function () {
+	it('reads the first recipient of a list', function (string $to, ?array $expected) {
+		expect(thold_first_recipient($to))->toBe($expected);
+	})->with([
+		'bare address'            => ['ops@example.org', ['name' => '', 'email' => 'ops@example.org']],
+		'two addresses'           => [' ops@example.org , noc@example.org', ['name' => '', 'email' => 'ops@example.org']],
+		'name with a comma'       => ['"Last, First" <a@example.org>, b@example.org', ['name' => 'Last, First', 'email' => 'a@example.org']],
+		'escaped quote'           => ['"Say \\"hi, you\\"" <a@example.org>', ['name' => 'Say "hi, you"', 'email' => 'a@example.org']],
+		'unquoted name'           => ['Ops Team <ops@example.org>,x@example.org', ['name' => 'Ops Team', 'email' => 'ops@example.org']],
+		'comma inside the angles' => ['<a,b@example.org>, c@example.org', ['name' => '', 'email' => 'a,b@example.org']],
+		'leading empty entries'   => [' , ,ops@example.org', ['name' => '', 'email' => 'ops@example.org']],
+		'nothing usable'          => [' , ', null],
+		'empty'                   => ['', null],
+	]);
 });
 
 it('passes array attachments and headers through', function () {
@@ -130,8 +120,6 @@ it('passes array attachments and headers through', function () {
 });
 
 it('uses the whole recipient string when it holds no usable address', function () {
-	$GLOBALS['thold_test_parsed_emails'] = [];
-
 	thold_test_dispatch_mail(' , ');
 
 	expect($GLOBALS['thold_test_notification_sent'][0]['recipients'])->toBe(' , ');

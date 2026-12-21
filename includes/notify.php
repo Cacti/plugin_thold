@@ -1172,6 +1172,72 @@ function thold_html_to_text(string $html): string {
 }
 
 /**
+ * thold_first_recipient - the first address of a recipient list. The list is split on the commas
+ * that are outside double quotes and angle brackets, so "Last, First" <a@example.org> is one
+ * recipient. (Core's parse_email_details() splits on every comma.)
+ *
+ * @param string $to Comma-separated recipients, each a bare address or "Name" <address>.
+ *
+ * @return array{name: string, email: string}|null The first recipient with an address, or null.
+ */
+function thold_first_recipient(string $to): ?array {
+	$parts   = [];
+	$current = '';
+	$quoted  = false;
+	$angle   = false;
+	$length  = strlen($to);
+
+	for ($i = 0; $i < $length; $i++) {
+		$char = $to[$i];
+
+		if ($quoted && $char === '\\' && $i + 1 < $length) {
+			$current .= $char . $to[++$i];
+
+			continue;
+		}
+
+		if ($char === '"' && !$angle) {
+			$quoted = !$quoted;
+		} elseif (!$quoted && $char === '<') {
+			$angle = true;
+		} elseif (!$quoted && $char === '>') {
+			$angle = false;
+		} elseif ($char === ',' && !$quoted && !$angle) {
+			$parts[] = $current;
+			$current = '';
+
+			continue;
+		}
+
+		$current .= $char;
+	}
+
+	$parts[] = $current;
+
+	foreach ($parts as $part) {
+		$part = trim($part);
+
+		if (preg_match('/^(.*?)\s*<([^<>]+)>$/s', $part, $m) === 1) {
+			$name  = trim($m[1]);
+			$email = trim($m[2]);
+
+			if (strlen($name) >= 2 && $name[0] === '"' && str_ends_with($name, '"')) {
+				$name = stripslashes(substr($name, 1, -1));
+			}
+		} else {
+			$name  = '';
+			$email = $part;
+		}
+
+		if ($email !== '') {
+			return ['name' => $name, 'email' => $email];
+		}
+	}
+
+	return null;
+}
+
+/**
  * Dispatch threshold alert mail through Cacti's notification API when it can
  * carry the message, and through mailer() otherwise.
  *
@@ -1194,15 +1260,8 @@ function thold_dispatch_mail(array|string $from, string $to, string $cc, string 
 
 	if ($api_usable) {
 		// The first recipient is the primary one; the 'to' option carries the full list.
-		$primary = $to;
-
-		if (function_exists('parse_email_details')) {
-			$details = array_values(parse_email_details($to));
-
-			if (isset($details[0])) {
-				$primary = [$details[0]];
-			}
-		}
+		$first   = thold_first_recipient($to);
+		$primary = ($first !== null ? [$first] : $to);
 
 		$options = [
 			'email' => [
@@ -1222,6 +1281,8 @@ function thold_dispatch_mail(array|string $from, string $to, string $cc, string 
 			return '';
 		}
 
+		// The API may have delivered to some recipients before it failed, and mailer() then sends
+		// to all of them again. A duplicate alert is accepted over a lost one.
 		cacti_log('WARNING: api_notification_send() failed for threshold mail, retrying with mailer()', false, 'THOLD');
 	}
 
