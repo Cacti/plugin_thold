@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-21 04:47+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-21 05:07+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -585,40 +585,28 @@ msgid "Breached Thresholds"
 msgstr "დარღვეული ზღვრები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Graph Template"
 msgid "Breaches by Template"
-msgstr "გრაფიკის შაბლონი"
+msgstr "გაჟონვები შაბლონით"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Event - Restoral"
 msgid "Alerts and Restorals"
-msgstr "მოვლენა - აღდგენის"
+msgstr "განგაშები და აღდგენები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Threshold Type"
 msgid "Threshold Types"
-msgstr "ზღვრის ტიპი"
+msgstr "ზღვრის ტიპები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "No Devices"
 msgid "Top Devices"
-msgstr "მოწყობილობების გარეშე"
+msgstr "საუკეთესო მოწყობილობები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "No Thresholds"
 msgid "Noisiest Thresholds"
-msgstr "შეზღუდვების გარეშე"
+msgstr "ყველაზე ხმაურიანი შეზღუდვები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Acknowledgment"
 msgid "Awaiting Acknowledgment"
-msgstr "დადასტურება"
+msgstr "დადასტურების მოლოდინი"
 
 #: includes/dashboard.php includes/display.php includes/settings.php
 #: thold_graph.php
@@ -634,20 +622,16 @@ msgid "Notification Queue"
 msgstr "გაფრთხილებების რიგი"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Alert Event"
 msgid "Recent Events"
-msgstr "განგაშის მოვლენა"
+msgstr "უახლესი მოვლენები"
 
 #: includes/dashboard.php
 msgid "No thresholds in this scope."
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Created %s thresholds"
 msgid "List these thresholds"
-msgstr "შეიქმნა %s ზღვარი"
+msgstr "ამ ზღვრების ჩამოთვლა"
 
 #: includes/dashboard.php
 msgid "Thresholds on devices that are not up; the Thresholds tab does not list them"
@@ -737,10 +721,8 @@ msgid "Thresholds"
 msgstr "ზღვრები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Breached"
 msgid "Breached Now"
-msgstr "დარღვეულია"
+msgstr "ახლა გაჟონილი"
 
 #: includes/dashboard.php
 msgid "Breaches"
@@ -787,10 +769,8 @@ msgid "The %s noisiest of %s are shown."
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "The Threshold has been Ascknowledged."
 msgid "No threshold awaits an acknowledgment."
-msgstr "ზღვარი დადასტურებულია."
+msgstr "დადასტურებას ზღვრები არ ელოდება."
 
 #: includes/dashboard.php
 msgid "Waiting"
@@ -840,10 +820,8 @@ msgid "%s queued"
 msgstr "%s რიგშია"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "The Threshold has been Ascknowledged."
 msgid "No threshold run has been recorded yet."
-msgstr "ზღვარი დადასტურებულია."
+msgstr "ჯერ ზღვრები არ ჩაწერილა."
 
 #: includes/dashboard.php
 #, php-format
@@ -910,38 +888,28 @@ msgid "Value"
 msgstr "მნიშვნელობა"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Thresholds - Failures"
 msgid "Thresholds by current state"
-msgstr "ზღვრები - ჩავარდნები"
+msgstr "ზღვრები მიმდინარე მდგომარეობით"
 
 #: includes/dashboard.php
 msgid "New alerts and warnings logged"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Threshold Template Import"
 msgid "Thresholds past their limits"
-msgstr "ზღვრის შაბლონის შემოტანა"
+msgstr "გადაცილებული ზღვრები"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Select a Threshold Template"
 msgid "Breaches per threshold template"
-msgstr "აირჩიეთ ზღვრის შაბლონი"
+msgstr "გაჟონვა თითოეული ზღვრის შაბლონისთვის"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Threshold Creation Criteria"
 msgid "Threshold events per interval"
-msgstr "ზღვრის შექმნის პირობა"
+msgstr "ზღვრის მოვლენები თითოეული ინტერვალისთვის"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Threshold Type"
 msgid "Thresholds per type"
-msgstr "ზღვრის ტიპი"
+msgstr "ზღვრები თითოეული ტიპისთვის"
 
 #: includes/dashboard.php
 msgid "Devices with the most breaches"
@@ -968,10 +936,8 @@ msgid "Pending now, delivered and failed"
 msgstr ""
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Create Threshold from Template"
 msgid "Latest threshold log entries"
-msgstr "ზღვრის შექმნა შაბლონიდან"
+msgstr "ზღვრის ჟურნალის უახლესი ჩანაწერები"
 
 #: includes/dashboard.php
 #, php-format
@@ -983,10 +949,8 @@ msgid "All Sites"
 msgstr "ყველა საიტი"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Site"
 msgid "No Site"
-msgstr "საიტი"
+msgstr "საიტის გარეშე"
 
 #: includes/dashboard.php includes/dashboard_common.php
 msgid "Invalid request. Please try again."
@@ -1115,16 +1079,12 @@ msgid "Add a card…"
 msgstr "ბარათის დამატება…"
 
 #: includes/dashboard_common.php
-#, fuzzy
-#| msgid "Set/Refresh Filters"
 msgid "Refresh all cards"
-msgstr "ფილტრების დაყენება/განახლება"
+msgstr "ყველა ბარათის განახლება"
 
 #: includes/dashboard_data.php
-#, fuzzy
-#| msgid "Non Templated"
 msgid "No Template"
-msgstr "არაშაბლონური"
+msgstr "შაბლონის გარეშე"
 
 #: includes/dashboard_data.php
 #, php-format
@@ -1233,8 +1193,6 @@ msgid "Acknowledgment Options"
 msgstr "დადასტურების პარამეტრები"
 
 #: includes/display.php
-#, fuzzy
-#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "არსებობს დადასტურების სამი დონე, რომლებიც აკონტროლებს, როგორ უნდა უპასუხოთ ზღვრის დარღვევის მდგომარეობას. ესენია:<br><br><ul><li><i>არ არის საჭირო</i> - ამ პარამეტრის არჩევისას ზღვრის დარღვევისთვის დადასტურება საჭირო არ არის.</li><li><i>შეჩერებადი შეტყობინება</i> - ამ პარამეტრით, მას შემდეგ რაც დაადასტურებთ ან შეაჩერებთ ზღვრის შეტყობინებებს, დარღვევის პერიოდში შეტყობინებებს აღარ მიიღებთ. შემდგომში შეგიძლიათ განაახლოთ შეტყობინებები დარღვევის განმავლობაში.</li><li><i>მუდმივი დადასტურება</i> - ამ პარამეტრით, ზღვრის ნორმალურ მდგომარეობაში დაბრუნების შემდეგაც კი უნდა დაადასტუროთ ზღვარი და მიუთითოთ არასავალდებულო ოპერატორის შეტყობინება.</li></ul>"
 
@@ -1243,8 +1201,6 @@ msgid "None Required"
 msgstr "აუცილებელი არცერთია"
 
 #: includes/display.php
-#, fuzzy
-#| msgid "Suspendible Notification"
 msgid "Suspendable Notification"
 msgstr "გაჩერებადი გაფრთხილება"
 
@@ -1287,10 +1243,8 @@ msgid "This card holds too much data to show here."
 msgstr ""
 
 #: includes/intropage.php
-#, fuzzy
-#| msgid "Enable Threshold Daemon"
 msgid "Open the Threshold Dashboard"
-msgstr "ზღვრის დემონის ჩართვა"
+msgstr "ზღვრის სამუშაო დაფის გახსნა"
 
 #: includes/intropage.php
 msgid "You do not have permission to view the Threshold Dashboard."
@@ -1389,10 +1343,8 @@ msgid "(add)"
 msgstr "(დამატება)"
 
 #: includes/settings.php
-#, fuzzy
-#| msgid "Threshold Daemon"
 msgid "Threshold Dashboard"
-msgstr "შეზღუდვის დემონი"
+msgstr "ზღვრის სამუშაო დაფა"
 
 #: includes/settings.php
 msgid "Threshold Logs"
@@ -1711,10 +1663,8 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "ზღვრების ჟურნალების შენახვა მითითებული დღეების განმავლობაში."
 
 #: includes/settings.php
-#, fuzzy
-#| msgid "Consider Unknown Data as Zero"
 msgid "Log When Unknown Data Is Treated as Zero"
-msgstr "უცნობი მონაცემების ნულად მიჩნევა"
+msgstr "ჟურნალში ჩაწერა, როცა უცნობი მონაცემები ნულად აღიქმება"
 
 #: includes/settings.php
 msgid "When 'Consider Unknown Data as Zero' is enabled, log when it occurs"
