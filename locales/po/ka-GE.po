@@ -4,19 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: Cacti\n"
-"Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-16 14:55-0500\n"
-"PO-Revision-Date: 2026-12-18 10:52+0000\n"
-"Last-Translator: Ekaterine papava <papava.e@gtu.ge>\n"
-"Language-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\n"
-"Language: ka-GE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-21 04:43+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -547,10 +535,8 @@ msgid "OK"
 msgstr "კარგი"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Device"
 msgid "Device Not Up"
-msgstr "მოწყობილობა"
+msgstr "მოწყობილობა ჩართული არაა"
 
 #: includes/dashboard.php
 #, php-format
@@ -579,10 +565,8 @@ msgid "Re-Warning"
 msgstr "თავიდან გაფრთხილება"
 
 #: includes/dashboard.php
-#, fuzzy
-#| msgid "Alert2Warn"
 msgid "Alert to Warning"
-msgstr "ყურადღება"
+msgstr "განგაში გაფრთხილებამდე"
 
 #: includes/dashboard.php
 msgid "Restored"
@@ -2220,10 +2204,8 @@ msgid "Acknowledge Threshold"
 msgstr "ზღვრის მიღება"
 
 #: includes/threshold_api.php
-#, fuzzy
-#| msgid "Threshold Mail"
 msgid "Threshold unavailable."
-msgstr "ზღვრის ელფოსტა"
+msgstr "ზღვარი ხელმიუწვდომელია."
 
 #: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
@@ -2234,10 +2216,8 @@ msgid "Acknowledge Threshold(s)"
 msgstr "ზღვრების დადასტურება"
 
 #: includes/threshold_api.php thold.php
-#, fuzzy
-#| msgid "Operator Notes"
 msgid "Operator Message:"
-msgstr "ოპერატორის შენიშვნები"
+msgstr "ოპერატორის შეტყობინება:"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
