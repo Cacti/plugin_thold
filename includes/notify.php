@@ -1171,32 +1171,6 @@ function thold_html_to_text(string $html): string {
 	return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
 
-// Sends a group of graphs to a user
-/**
- * thold_mail - sends (or, when the notification queue is enabled, enqueues) a threshold/device
- * notification email, attaching graph images referenced by `<GRAPH>` in the message body and
- * applying any configured report format file.
- *
- * @param string $to_email Comma-separated recipient addresses.
- * @param string $bcc_email Comma-separated blind-copy addresses.
- * @param string $from_email Sender address; falls back to the 'thold_from_email' setting (or a
- *   generated cacti@hostname address) when empty.
- * @param string $subject The message subject line.
- * @param string $message The message body (may contain a `<GRAPH>`/`<SUBJECT>` token).
- * @param array|string $filename Graph attachment descriptor(s) (local_graph_id/local_data_id), or a
- *   single descriptor array; an empty string means no attachment.
- * @param array|string $headers Additional mail headers to merge in; a non-array value is ignored.
- * @param int|string|null $notify_list_id The notification list id this send belongs to, when queuing.
- * @param array &$host The device row associated with this notification.
- * @param string $format_file Optional report format file to wrap the message body in.
- * @param int|string $graph_timespan The graph attachment's timespan, in days.
- * @param string $topic The notification_queue topic to use when queuing.
- *
- * @global array $config Cacti's global configuration array.
- *
- * @return string An empty string on success (or successful queuing), or the mailer/validation
- *   error message on failure.
- */
 /**
  * Dispatch threshold alert mail through Cacti's notification API when available,
  * falling back to legacy mailer() on older Cacti cores.
@@ -1234,6 +1208,32 @@ function thold_dispatch_mail(array|string $from, string $to, string $cc, string 
 	return (string) mailer($from, $to, $cc, $bcc, $replyto, $subject, $html, $text, $attachments, $headers, $is_html);
 }
 
+// Sends a group of graphs to a user
+/**
+ * thold_mail - sends (or, when the notification queue is enabled, enqueues) a threshold/device
+ * notification email, attaching graph images referenced by `<GRAPH>` in the message body and
+ * applying any configured report format file.
+ *
+ * @param string $to_email Comma-separated recipient addresses.
+ * @param string $bcc_email Comma-separated blind-copy addresses.
+ * @param string $from_email Sender address; falls back to the 'thold_from_email' setting (or a
+ *   generated cacti@hostname address) when empty.
+ * @param string $subject The message subject line.
+ * @param string $message The message body (may contain a `<GRAPH>`/`<SUBJECT>` token).
+ * @param array|string $filename Graph attachment descriptor(s) (local_graph_id/local_data_id), or a
+ *   single descriptor array; an empty string means no attachment.
+ * @param array|string $headers Additional mail headers to merge in; a non-array value is ignored.
+ * @param int|string|null $notify_list_id The notification list id this send belongs to, when queuing.
+ * @param array &$host The device row associated with this notification.
+ * @param string $format_file Optional report format file to wrap the message body in.
+ * @param int|string $graph_timespan The graph attachment's timespan, in days.
+ * @param string $topic The notification_queue topic to use when queuing.
+ *
+ * @global array $config Cacti's global configuration array.
+ *
+ * @return string An empty string on success (or successful queuing), or the mailer/validation
+ *   error message on failure.
+ */
 function thold_mail(string $to_email, string $bcc_email, string $from_email, string $subject, string $message, array|string $filename, array|string $headers = [], int|string|null $notify_list_id = 0, array &$host = [], string $format_file = '', int|string $graph_timespan = 7, string $topic = 'thold_mail'): string {
 	thold_debug('Preparing to send email');
 	global $config;
