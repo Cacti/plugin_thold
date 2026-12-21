@@ -1314,7 +1314,9 @@ msgid "Acknowledgment Options"
 msgstr "Opciones de reconocimiento"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "Hay tres niveles de Reconocimiento que controlan cómo debe responder a una condición de traspaso del Umbral.  Son:<br><br><ul><li><i>Ninguno Requerido</i> - Cuando usted selecciona esta opción, no se requiere ningún Reconocimiento para una violación del Umbral.</li><li><i>Notificación suspendible</i> - Con esta opción, una vez que reconozcas o suspendas las notificaciones en el umbral, no recibirás mas notificaciones mientras este sea traspasado.  Puedes resumir las notificaciones subsecuentemente mientras sea traspasado.</li><li><i>Reconocimiento persistente</i> - Con esta opción, aún después de que el umbral ha regresado a la normalidad, debes reconocer el umbral y proveer un mensaje opcional de Operador.</li></ul>"
 
 #: includes/display.php
@@ -1322,7 +1324,9 @@ msgid "None Required"
 msgstr "Ninguno Requerido"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "Notificación suspendible"
 
 #: includes/display.php
@@ -1792,7 +1796,9 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "Guarde los registros de umbral para este número de días."
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
 msgstr "Considere los datos desconocidos como cero"
 
 #: includes/settings.php
@@ -1832,8 +1838,10 @@ msgid "Alert Presets"
 msgstr "Preconfiguraciones de alertas"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
-msgstr "Exenciones de fin de semana"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
+msgstr "Exención de fin de semana"
 
 #: includes/settings.php
 msgid "If this is checked, Thold will not run on weekends."
@@ -1968,7 +1976,9 @@ msgid "Single Email Notification"
 msgstr "Notificación por correo electrónico único"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "Solo se admite para listas de notificaciones y cola de notificaciones.  Si hay notificaciones de dispositivo inactivo en un solo ciclo de procesamiento.  Envíe solo un correo electrónico a los repipientes de la lista de notificaciones para todos los dispositivos."
 
 #: includes/settings.php
@@ -2275,12 +2285,24 @@ msgid "Acknowledge Threshold"
 msgstr "Reconocer umbral"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "Límite"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "Haga clic en \"Continuar\" para confirmar los siguientes umbrales."
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "Reconocer umbral(es)"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "Notas del operador"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2445,8 +2467,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "Este Umbral será <b>NOT</b> Plantilla y sólo funcionará en los Gráficos existentes.  Si desea crear el gráfico y el umbral simultáneamente, seleccione Threshold Template en el menú desplegable y continúe hasta que aparezca el botón `Crear'."
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "Este Umbral <b>NO</b> será convertido en plantilla.  Puede seleccionar por gráfico donde seleccionará un dispositivo, gráfico y fuente de datos existente antes de crear su Umbral, o puede seleccionar plantilla de umbral que le permitirá crear un umbral que no tenga plantilla y el gráfico correspondiente simultáneamente"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3132,8 +3154,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "No está autorizado a modificar uno o más de los Umbrales seleccionados"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "Haga clic en \"Eliminar\" para eliminar los siguientes Umbrales."
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "Haga clic en'Continuar' para activar los siguientes Umbrales."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3164,7 +3188,9 @@ msgid "Apply Suggestion"
 msgstr "Aplicar sugerencia"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "Haga clic en'Continuar' para actualizar los siguientes Umbrales con los detalles de su plantilla asociada."
 
 #: thold.php
@@ -3172,11 +3198,15 @@ msgid "Reapply Template"
 msgstr "Volver a aplicar la plantilla"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Haga clic en 'Continuar' para reconocer los siguientes umbrales. Los umbrales que no lo permitan, o que no se activen, serán ignorados."
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Haga clic en 'Continuar' para reanudar las notificaciones de los siguientes umbrales. Los umbrales que no lo permitan o que no se activen serán ignorados."
 
 #: thold.php
@@ -3184,7 +3214,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "Reanudar notificaciones para umbral(es)"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Haga clic en 'Continuar' para suspender las notificaciones de los siguientes umbrales. Los umbrales que no lo permitan o que no se activen serán ignorados."
 
 #: thold.php
@@ -3345,6 +3377,12 @@ msgstr "BL Arriba:"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL abajo:"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "Ver umbrales"
 
 #: thold.php
 #, php-format
@@ -3586,19 +3624,17 @@ msgstr "Especifica el punto en el pasado (basado en la resolución rrd) que se u
 msgid "Deviation UP"
 msgstr "Desviación UP"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Especifica la desviación permitida para el Umbral de límite superior. Si no se establece, no se comprobará el Umbral de límite superior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "Desviación DOWN"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Especifica la desviación permitida para el Umbral de límite inferior. Si no se establece, no se comprobará el Umbral de límite inferior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3875,7 +3911,9 @@ msgid "All Users Selected"
 msgstr "Todos los usuarios seleccionados"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "El umbral ha sido reconocido."
 
 #: thold_graph.php
@@ -4183,16 +4221,6 @@ msgstr "Monitoreo de la línea de base"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Especifica la desviación permitida para el Umbral de límite superior. Si no se establece, no se comprobará el Umbral de límite superior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Especifica la desviación permitida para el Umbral de límite inferior. Si no se establece, no se comprobará el Umbral de límite inferior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "Número de veces consecutivas que la fuente de datos debe estar en una condición de violación para que se produzca una alerta. <br>Dejar vacío para utilizar el valor predeterminado (Predeterminado: %s ciclos"
 
@@ -4397,6 +4425,34 @@ msgstr "NOTA:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ERROR:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "Considere los datos desconocidos como cero"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "Exenciones de fin de semana"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "Haga clic en \"Eliminar\" para eliminar los siguientes Umbrales."
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Especifica la desviación permitida para el Umbral de límite superior. Si no se establece, no se comprobará el Umbral de límite superior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Especifica la desviación permitida para el Umbral de límite inferior. Si no se establece, no se comprobará el Umbral de límite inferior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Especifica la desviación permitida para el Umbral de límite superior. Si no se establece, no se comprobará el Umbral de límite superior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Especifica la desviación permitida para el Umbral de límite inferior. Si no se establece, no se comprobará el Umbral de límite inferior. La unidad de medida es un valor absoluto para el tipo 'Valor absoluto' y un porcentaje tanto para '%% Desviación' como para '%% Media móvil'"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "Este Umbral <b>NO</b> será convertido en plantilla.  Puede seleccionar por gráfico donde seleccionará un dispositivo, gráfico y fuente de datos existente antes de crear su Umbral, o puede seleccionar plantilla de umbral que le permitirá crear un umbral que no tenga plantilla y el gráfico correspondiente simultáneamente"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Umbrales - Normal"

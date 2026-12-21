@@ -1313,7 +1313,9 @@ msgid "Acknowledgment Options"
 msgstr "Àwọn Àṣàyàn Ìjẹ́wọ́"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "Ìpele Ìjẹ́wọ́ mẹ́ta ló wà tí ó ń darí bí o ṣe gbọ́dọ̀ dáhùn sí ipò ìrékọjá Àlà. Àwọn ni:<br><br><ul><li><i>Kò Pọndandan</i> - Nígbà tí o bá yan àṣàyàn yìí, kò sí Ìjẹ́wọ́ tí a nílò fún ìrékọjá Àlà.</li><li><i>Ìfitónilétí Tó Ṣeé Dádúró</i> - Pẹ̀lú àṣàyàn yìí, nígbà tí o bá ti Jẹ́wọ́ tàbí Dádúró Àwọn Ìfitónilétí lórí Àlà náà, o kò ní gba àwọn ìfitónilétí mọ́ nígbà tí ó bá wà ní ìrékọjá. Lẹ́yìn náà, o lè Tún Àwọn Ìfitónilétí Bẹ̀rẹ̀ nígbà tí ó ṣì wà ní ìrékọjá.</li><li><i>Ìjẹ́wọ́ Títẹ̀síwájú</i> - Pẹ̀lú àṣàyàn yìí, kódà lẹ́yìn tí Àlà náà bá ti padà sí déédéé, o gbọ́dọ̀ Jẹ́wọ́ Àlà náà kí o sì pèsè Ìfiranṣẹ́ Olùṣiṣẹ́ àṣàyàn.</li></ul>"
 
 #: includes/display.php
@@ -1321,7 +1323,9 @@ msgid "None Required"
 msgstr "Kò Nílò Kankan"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "Ìfitónilétí tí a Lè Dá Dúró Díẹ̀"
 
 #: includes/display.php
@@ -1791,8 +1795,10 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "Pa Àwọn Àkọsílẹ̀ Àlà mọ́ fún iye ọjọ́ yìí."
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
-msgstr "Ṣàkọsílẹ̀ ìṣe Kà Dátà Àìmọ̀ sí Òdo"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
+msgstr "Ka Dátà Tí A Kò Mọ̀ sí Òdo"
 
 #: includes/settings.php
 msgid "When 'Consider Unknown Data as Zero' is enabled, log when it occurs"
@@ -1831,8 +1837,10 @@ msgid "Alert Presets"
 msgstr "Àwọn Ètò Àtẹ̀lẹ̀ Ìfiyèsí"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
-msgstr "Àwọn ìyọ̀ǹda ìparí ọ̀sẹ̀"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
+msgstr "Ìyọ̀ǹda Ìparí Ọ̀sẹ̀"
 
 #: includes/settings.php
 msgid "If this is checked, Thold will not run on weekends."
@@ -1967,7 +1975,9 @@ msgid "Single Email Notification"
 msgstr "Ìfitónilétí Ímeèlì Kanṣoṣo"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "Ní àtìlẹ́yìn fún Àwọn Àtòjọ Ìfitónilétí àti Ìlà Ìfitónilétí nìkan. Tí Àwọn Ìfitónilétí Ẹ̀rọ Tó Kùnà bá wà nínú ìyípo ìṣiṣẹ́ kan ṣoṣo, fi Ímeèlì kan ṣoṣo ránṣẹ́ sí àwọn olùgbà Àtòjọ Ìfitónilétí fún gbogbo Àwọn Ẹ̀rọ."
 
 #: includes/settings.php
@@ -2274,12 +2284,24 @@ msgid "Acknowledge Threshold"
 msgstr "Jẹ́wọ́ Àlà"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "Méèlì Àlà"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "Tẹ 'Tẹ̀síwájú' láti Jẹ́wọ́ Àlà wọ̀nyí."
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "Jẹ́wọ́ Àwọn Àlà"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "Àwọn Àkọsílẹ̀ Olùṣiṣẹ́"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2444,8 +2466,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "Àlà yìí <b>KÒ</b> ní jẹ́ ti Àdàkọ, yóò sì ṣiṣẹ́ lórí Àwọn Gíráàfù tó wà tẹ́lẹ̀ nìkan. Tí o bá fẹ́ Dá Gíráfù àti Àlà náà lẹ́ẹ̀kan náà, yan Àdàkọ Àlà láti inú àkójọ ìsàlẹ̀ kí o sì tẹ̀síwájú títí bọ́tìnì 'Dá' yóò fi hàn."
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "Àlà yìí <b>KÒ</b> ní jẹ́ ti Àdàkọ. O lè yan Nípasẹ̀ Gíráfù níbi tí o ti máa yan Ẹ̀rọ, Gíráfù àti Orísun Dátà tó wà tẹ́lẹ̀ ṣáájú dídá Àlà rẹ, tàbí kí o yan Àdàkọ Àlà tí yóò jẹ́ kí o lè dá Àlà Tí Kì Í Ṣe Àdàkọ àti Gíráfù tó bá a mu lẹ́ẹ̀kan náà"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3129,8 +3151,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "O kò ní àṣẹ láti yí ọ̀kan tàbí jù bẹ́ẹ̀ lọ lára Àwọn Àlà tí a yàn padà"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "Tẹ 'Pa rẹ́' láti pa Àlà wọ̀nyí rẹ́."
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "Tẹ 'Tẹ̀síwájú' láti mú kí Àlà wọ̀nyí ṣiṣẹ́."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3161,7 +3185,9 @@ msgid "Apply Suggestion"
 msgstr "Lo Àbá"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "Tẹ 'Tẹ̀síwájú' láti ṣe àtúnṣe Àlà wọ̀nyí pẹ̀lú àlàyé Àdàkọ wọn tí ó bá mu."
 
 #: thold.php
@@ -3169,11 +3195,15 @@ msgid "Reapply Template"
 msgstr "Tún Lo Àdàkọ"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Tẹ 'Tẹ̀síwájú' láti Jẹ́wọ́ Àlà wọ̀nyí. Àwọn Àlà tí kò gba èyí láàyè, tàbí tí a kò mú ṣiṣẹ́, ni a ó fojú fò."
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Tẹ 'Tẹ̀síwájú' láti bẹ̀rẹ̀ Àwọn Ìfitónilétí padà fún Àlà wọ̀nyí.  Àwọn Àlà tí kò gba èyí láyè, tàbí tí a kò tíì dá sílẹ̀ ni a ó gbójú fò."
 
 #: thold.php
@@ -3181,7 +3211,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "Bẹ̀rẹ̀ Àwọn Ìfitọ́nilétí Padà fún Àwọn Àlà"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Tẹ 'Tẹ̀síwájú' láti dá Àwọn Ìfitónilétí dúró fún Àlà wọ̀nyí.  Àwọn Àlà tí kò gba èyí láyè, tàbí tí a kò tíì dá sílẹ̀ ni a ó gbójú fò."
 
 #: thold.php
@@ -3342,6 +3374,12 @@ msgstr "BL Òkè:"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL Ìsàlẹ̀:"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "Wo Àwọn Àlà"
 
 #: thold.php
 #, php-format
@@ -3583,19 +3621,17 @@ msgstr "Ṣàlàyé àkókò ní ìṣẹ̀lẹ̀ sẹ́yìn (tí ó dá lórí 
 msgid "Deviation UP"
 msgstr "Ìyàtọ̀ SÓKÈ"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà òkè. Tí a kò bá ṣètò rẹ̀, a kò ní ṣàyẹ̀wò Àlà òkè rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "Ìyàtọ̀ SÍLẸ̀"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà ìsàlẹ̀. Tí a kò bá ṣètò rẹ̀, a kò ní ṣàyẹ̀wò Àlà ìsàlẹ̀ rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3872,7 +3908,9 @@ msgid "All Users Selected"
 msgstr "Gbogbo Àwọn Olùlò Ti A Yàn"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "A ti gbà Àlà náà mọ́."
 
 #: thold_graph.php
@@ -4180,16 +4218,6 @@ msgstr "Àbójútó Ìpìlẹ̀"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà òkè. Tí kò bá sí ní ètò, a kò ní ṣàyẹ̀wò Àlà òkè rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà ìsàlẹ̀. Tí kò bá sí ní ètò, a kò ní ṣàyẹ̀wò Àlà ìsàlẹ̀ rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "Iye ìgbà tẹ̀léra tí Orísun Dátà gbọ́dọ̀ wà ní ipò ìrúfin kí ìtánilólóbó tó lè dìde.<br>Fi sílẹ̀ ní òfo láti lo ìníyelórí àìyípadà (Àìyípadà: ìyípo %s"
 
@@ -4394,6 +4422,34 @@ msgstr "ÀKÍYÈSÍ:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "ÀṢÌṢE:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "Ṣàkọsílẹ̀ ìṣe Kà Dátà Àìmọ̀ sí Òdo"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "Àwọn ìyọ̀ǹda ìparí ọ̀sẹ̀"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "Tẹ 'Pa rẹ́' láti pa Àlà wọ̀nyí rẹ́."
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà òkè. Tí a kò bá ṣètò rẹ̀, a kò ní ṣàyẹ̀wò Àlà òkè rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà ìsàlẹ̀. Tí a kò bá ṣètò rẹ̀, a kò ní ṣàyẹ̀wò Àlà ìsàlẹ̀ rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà òkè. Tí kò bá sí ní ètò, a kò ní ṣàyẹ̀wò Àlà òkè rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Ṣàlàyé ìyàtọ̀ tí a gbà láyè fún Àlà ìsàlẹ̀. Tí kò bá sí ní ètò, a kò ní ṣàyẹ̀wò Àlà ìsàlẹ̀ rárá.  Ẹyọ ìwọ̀n jẹ́ iye pàtó fún Irú 'Iye Pàtó', àti Ìdá-ọgọ́rùn-ún fún méjèèjì '%% Ìyàtọ̀' àti '%% Àròpin Tó Ń Fò'"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "Àlà yìí <b>KÒ</b> ní jẹ́ ti Àdàkọ. O lè yan Nípasẹ̀ Gíráfù níbi tí o ti máa yan Ẹ̀rọ, Gíráfù àti Orísun Dátà tó wà tẹ́lẹ̀ ṣáájú dídá Àlà rẹ, tàbí kí o yan Àdàkọ Àlà tí yóò jẹ́ kí o lè dá Àlà Tí Kì Í Ṣe Àdàkọ àti Gíráfù tó bá a mu lẹ́ẹ̀kan náà"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Àwọn Àlà - Dédé"

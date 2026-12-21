@@ -654,3 +654,14 @@ function thold_get_rrd_statistics(int|string $local_data_id, int $current_time, 
 
 	return false;
 }
+
+/**
+ * Determine whether a baseline deviation uses percentage units.
+ *
+ * @param int|string $type The configured baseline type.
+ *
+ * @return bool
+ */
+function thold_baseline_uses_percent(int|string $type): bool {
+	return in_array((string) $type, ['0', '1', '4', '5'], true);
+}

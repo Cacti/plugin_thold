@@ -27,7 +27,7 @@
  * a future integration suite loads real Cacti first.
  */
 
-$cacti_root = dirname(__DIR__, 3);
+$cacti_root = getenv('CACTI_ROOT') ?: dirname(__DIR__, 3);
 $autoload   = $cacti_root . '/include/vendor/autoload.php';
 $version    = $cacti_root . '/include/cacti_version';
 $expected   = __DIR__ . '/.cacti-version';
@@ -61,10 +61,10 @@ if (!in_array($expected_version, ['1.2.x', 'develop'], true) && $cacti_version !
 }
 
 require_once $autoload;
-require_once __DIR__ . '/Helpers/CactiStubs.php';
+require_once __DIR__ . '/helpers/CactiStubs.php';
 require_once __DIR__ . '/TestCase.php';
-require_once __DIR__ . '/Helpers/ThresholdOutcome.php';
-require_once __DIR__ . '/Helpers/ThresholdScenario.php';
+require_once __DIR__ . '/helpers/ThresholdOutcome.php';
+require_once __DIR__ . '/helpers/ThresholdScenario.php';
 
 if (!defined('POLLER_VERBOSITY_MEDIUM')) {
 	define('POLLER_VERBOSITY_MEDIUM', 3);
@@ -102,7 +102,7 @@ $GLOBALS['config'] = [
 $GLOBALS['__test_original_base_path'] = $cacti_root;
 
 // thold_expand_string() include_once()s library_path/variables.php at call time.
-$GLOBALS['config']['library_path'] = __DIR__ . '/Fixtures/cacti-lib';
+$GLOBALS['config']['library_path'] = __DIR__ . '/fixtures/cacti-lib';
 
 // thold reads and writes this on every RPN evaluation.
 $GLOBALS['rpn_error'] = false;
@@ -303,7 +303,7 @@ if (!function_exists('html_header')) {
 
 if (!function_exists('html_start_box')) {
 	function html_start_box(...$args) {
-		CactiStubs::record('html_start_box');
+		CactiStubs::record('html_start_box', '', $args);
 	}
 }
 
@@ -319,9 +319,27 @@ if (!function_exists('top_header')) {
 	}
 }
 
+if (!function_exists('general_header')) {
+	function general_header(...$args) {
+		CactiStubs::record('general_header');
+	}
+}
+
+if (!function_exists('load_current_session_value')) {
+	function load_current_session_value($request_var_name, $session_var_name, $default_value) {
+		CactiStubs::record('load_current_session_value', $request_var_name);
+	}
+}
+
 if (!function_exists('bottom_footer')) {
 	function bottom_footer(...$args) {
 		CactiStubs::record('bottom_footer');
+	}
+}
+
+if (!function_exists('form_selectable_cell')) {
+	function form_selectable_cell($value, ...$args) {
+		CactiStubs::record('form_selectable_cell', '', [$value, ...$args]);
 	}
 }
 
@@ -856,6 +874,12 @@ if (!function_exists('api_user_realm_auth')) {
 	}
 }
 
+if (!function_exists('get_simple_device_perms')) {
+	function get_simple_device_perms($user_id) {
+		return CactiStubs::nextReturn('get_simple_device_perms', true);
+	}
+}
+
 if (!function_exists('is_graph_allowed')) {
 	function is_graph_allowed($local_graph_id, $user = 0) {
 		CactiStubs::record('is_graph_allowed', '', [$local_graph_id, $user]);
@@ -1048,4 +1072,8 @@ function thold_test_load_always($path) {
 			$GLOBALS[$__name] = $__value;
 		}
 	}
+}
+
+if (class_exists(\Pest\TestSuite::class, false)) {
+	require_once __DIR__ . '/Pest.php';
 }

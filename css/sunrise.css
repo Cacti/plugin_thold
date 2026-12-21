@@ -259,6 +259,19 @@
 	color: #CACACA;
 }
 
+#main:has(.tholdListScroll) {
+	box-sizing: border-box;
+	table-layout: fixed;
+}
+
+#thold > .filterTable {
+	max-width: 100%;
+}
+
+#thold #rfilter {
+	width: min(100%, 14em);
+}
+
 .tholdGlyphEdit {
 	color: #b3b3b3;
 }
