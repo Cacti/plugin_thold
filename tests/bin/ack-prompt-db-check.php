@@ -61,7 +61,14 @@ if ($render_user !== null && $render_id !== null) {
 	set_request_var('header', 'false');
 	$_SESSION['sess_user_id'] = $render_user;
 
+	// The prompt's footer starts a session to clear the page messages. In the CLI any output
+	// before that counts as headers sent, so session_name()/session_start() warn and the CI
+	// log scan fails. Buffer the page until the footer is done.
+	ob_start();
+
 	thold_threshold_ack_prompt($render_id);
+
+	ob_end_flush();
 
 	exit(0);
 }
