@@ -75,6 +75,10 @@ foreach (['high', 'low', 'warning-high', 'warning-low'] as $name) {
 	}
 }
 
+if (isset($options['samples']) && (!is_string($options['samples']) || $options['samples'] === '')) {
+	thold_replay_fail('--samples needs a file name.');
+}
+
 if (isset($options['threshold-id']) !== isset($options['user-id'])) {
 	thold_replay_fail('--threshold-id and --user-id go together.');
 }

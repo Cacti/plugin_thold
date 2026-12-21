@@ -131,6 +131,21 @@ function thold_hilow_decision(array $thold_data, mixed $trigger, mixed $warning_
 }
 
 /**
+ * thold_hilow_step - the decision for the current reading: the one thold_check_threshold_hilow()
+ * stored in the context, or, for a caller that runs a handler on its own, a fresh one computed
+ * from the threshold row before the handler changes it.
+ *
+ * @param array $thold_data The threshold row.
+ * @param array $context    The shared settings from thold_evaluation_context(), with the decision when set.
+ * @param bool  $maint_dev  Whether the device is in a maintenance window.
+ *
+ * @return array The result of thold_hilow_decision().
+ */
+function thold_hilow_step(array $thold_data, array $context, bool $maint_dev): array {
+	return $context['decision'] ?? thold_hilow_decision($thold_data, $context['trigger'], $context['warning_trigger'], $maint_dev);
+}
+
+/**
  * thold_hilow_classify - which Hi / Low limits the current reading breaches. Pure: reads only the
  * threshold row. A reading that is not numeric breaches nothing.
  *
@@ -185,7 +200,7 @@ function thold_hilow_alert(array &$thold_data, array $context, array $h, bool $m
 
 	thold_debug('Threshold HI / Low check breached HI:' . $thold_data['thold_hi'] . '  LOW:' . $thold_data['thold_low'] . ' VALUE:' . $thold_data['lastread']);
 
-	$step   = $context['decision'];
+	$step   = thold_hilow_step($thold_data, $context, $maint_dev);
 	$ra     = $step['ra'];
 	$notify = $step['notify'];
 
@@ -294,7 +309,7 @@ function thold_hilow_warning(array &$thold_data, array $context, array $h, bool 
 		' TRIGGER:' . $trigger .
 		' WRNCNT:' . $thold_data['thold_warning_fail_count']);
 
-	$step   = $context['decision'];
+	$step   = thold_hilow_step($thold_data, $context, $maint_dev);
 	$ra     = $step['ra'];
 	$notify = $step['notify'];
 
@@ -438,7 +453,7 @@ function thold_hilow_alert_to_warning(array &$thold_data, array $context, array 
  * @return void
  */
 function thold_hilow_normal(array &$thold_data, array $context, array $h, bool $maint_dev, array $overwrite, array $breach): void {
-	$restoral         = $context['decision']['restoral'];
+	$restoral         = thold_hilow_step($thold_data, $context, $maint_dev)['restoral'];
 	$alertstat        = $context['alertstat'];
 	$lastread         = $context['lastread'];
 	$alert_emails     = $context['alert_emails'];

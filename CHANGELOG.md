@@ -1,9 +1,5 @@
 ## ChangeLog
 
---- develop ---
-
-* feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
-
 --- 2.1 ---
 
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
@@ -24,6 +20,7 @@
 * issue#1033: Reuse joined host status and metadata during threshold evaluation
 * issue#1035: Preserve threshold and notification settings on saves and upgrades, isolate Threshold Daemon work by collector, and keep processing after an invalid notification
 * issue#1039: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
+* feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
 
 --- 2.0.1 ---
 

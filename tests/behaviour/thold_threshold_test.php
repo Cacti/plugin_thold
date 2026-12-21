@@ -22,9 +22,7 @@
  +-------------------------------------------------------------------------+
 */
 
-uses(TestCase::class);
-
-require_once dirname(__DIR__) . '/Fixtures/mcp-contract.php';
+require_once dirname(__DIR__) . '/fixtures/mcp-contract.php';
 
 beforeAll(function () {
 	thold_test_load(dirname(__DIR__, 2) . '/includes/functions.php');
@@ -227,6 +225,19 @@ describe('replaying readings', function () {
 	});
 });
 
+describe('the Hi / Low decision for a handler run on its own', function () {
+	it('is the one the poll stored, or a fresh one from the threshold row', function () {
+		$row     = ['lastread' => '95', 'thold_hi' => '90', 'thold_low' => '', 'thold_warning_hi' => '', 'thold_warning_low' => '',
+			'thold_alert' => 0, 'thold_fail_count' => 1, 'thold_warning_fail_count' => 0, 'repeat_alert' => 0];
+		$context = ['trigger' => 2, 'warning_trigger' => 2];
+		$fresh   = thold_hilow_decision($row, 2, 2, false);
+
+		expect($fresh['level'])->toBe('alert')->and($fresh['notify'])->toBeTrue()
+			->and(thold_hilow_step($row, $context, false))->toBe($fresh)
+			->and(thold_hilow_step($row, $context + ['decision' => ['level' => 'stored']], false))->toBe(['level' => 'stored']);
+	});
+});
+
 describe('the replay_threshold.php command', function () {
 	beforeEach(function () {
 		// Run the real command and decisions beside stand-ins for Cacti and the stored threshold.
@@ -320,6 +331,7 @@ describe('the replay_threshold.php command', function () {
 		'negative trigger'     => [['--high=90', '--trigger=-1'], '', 'invalid_request'],
 		'threshold, no user'   => [['--threshold-id=7'], '', 'go together'],
 		'state, no threshold'  => [['--high=90', '--current-state'], '', '--current-state needs'],
+		'empty file name'       => [['--high=90', '--samples='], '', '--samples needs a file name'],
 		'file not there'       => [['--high=90', '--samples=/nonexistent/readings'], '', 'Cannot read'],
 		'line without a value' => [['--high=90'], "1,2\n3\n", 'Line 2'],
 		'value that is text'   => [['--high=90'], "1,high\n", 'on line 1'],
