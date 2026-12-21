@@ -20,7 +20,8 @@
 
 /*
  * thold_dispatch_mail() hands threshold mail to Cacti's notification API when
- * the core offers it and falls back to mailer() on older cores.
+ * the core offers it and can carry the message, and falls back to mailer()
+ * otherwise, including when the API reports a failed delivery.
  *
  * The notification API functions are declared once for the whole test process,
  * so they only report the API as available while a test turns the switch on.
@@ -32,11 +33,37 @@ if (!function_exists('api_notification_email_supports_multiple_to')) {
 	}
 }
 
+if (!function_exists('api_notification_dependencies_available')) {
+	function api_notification_dependencies_available() {
+		return $GLOBALS['thold_test_notification_deps'] ?? true;
+	}
+}
+
 if (!function_exists('api_notification_send')) {
 	function api_notification_send($subject, $content, $recipients, array $channels = ['email'], array $options = []) {
 		$GLOBALS['thold_test_notification_sent'][] = compact('subject', 'content', 'recipients', 'channels', 'options');
 
 		return $GLOBALS['thold_test_notification_result'] ?? true;
+	}
+}
+
+if (!function_exists('parse_email_details')) {
+	function parse_email_details($emails) {
+		if (isset($GLOBALS['thold_test_parsed_emails'])) {
+			return $GLOBALS['thold_test_parsed_emails'];
+		}
+
+		$details = [];
+
+		foreach (explode(',', (string) $emails) as $email) {
+			$email = trim($email);
+
+			if ($email !== '') {
+				$details[$email] = ['name' => '', 'email' => $email];
+			}
+		}
+
+		return $details;
 	}
 }
 
@@ -50,12 +77,19 @@ beforeAll(function () {
 
 beforeEach(function () {
 	$GLOBALS['thold_test_notification_api']    = true;
+	$GLOBALS['thold_test_notification_deps']   = true;
 	$GLOBALS['thold_test_notification_sent']   = [];
 	$GLOBALS['thold_test_notification_result'] = true;
 });
 
 afterEach(function () {
-	unset($GLOBALS['thold_test_notification_api'], $GLOBALS['thold_test_notification_sent'], $GLOBALS['thold_test_notification_result']);
+	unset(
+		$GLOBALS['thold_test_notification_api'],
+		$GLOBALS['thold_test_notification_deps'],
+		$GLOBALS['thold_test_notification_sent'],
+		$GLOBALS['thold_test_notification_result'],
+		$GLOBALS['thold_test_parsed_emails']
+	);
 });
 
 it('sends through api_notification_send when the core supports multiple recipients', function () {
@@ -65,7 +99,7 @@ it('sends through api_notification_send when the core supports multiple recipien
 
 	expect($sent)->toHaveCount(1);
 	expect($sent[0]['subject'])->toBe('ALERT: Disk');
-	expect($sent[0]['recipients'])->toBe('ops@example.org');
+	expect($sent[0]['recipients'])->toBe([['name' => '', 'email' => 'ops@example.org']]);
 	expect($sent[0]['channels'])->toBe(['email']);
 	expect($sent[0]['options']['email']['to'])->toBe('ops@example.org, noc@example.org');
 	expect($sent[0]['options']['email']['bcc'])->toBe('bcc@example.org');
@@ -75,28 +109,65 @@ it('sends through api_notification_send when the core supports multiple recipien
 	expect(CactiStubs::$mail)->toBe([]);
 });
 
-it('passes array attachments and headers through and ignores other types', function () {
+it('takes the primary recipient from the parsed address list, not from a comma split', function () {
+	$GLOBALS['thold_test_parsed_emails'] = [
+		'a@example.org' => ['name' => 'Last, First', 'email' => 'a@example.org'],
+		'b@example.org' => ['name' => '', 'email' => 'b@example.org'],
+	];
+
+	thold_test_dispatch_mail('"Last, First" <a@example.org>,b@example.org');
+
+	expect($GLOBALS['thold_test_notification_sent'][0]['recipients'])->toBe([['name' => 'Last, First', 'email' => 'a@example.org']]);
+});
+
+it('passes array attachments and headers through', function () {
 	thold_test_dispatch_mail('ops@example.org', '', ['X-Thold' => '1'], [['attachment' => 'graph']]);
-	thold_test_dispatch_mail('ops@example.org', '', 'not-an-array', 'not-an-array');
 
 	$sent = $GLOBALS['thold_test_notification_sent'];
 
 	expect($sent[0]['options']['email']['headers'])->toBe(['X-Thold' => '1']);
 	expect($sent[0]['options']['email']['attachments'])->toBe([['attachment' => 'graph']]);
-	expect($sent[1]['options']['email']['headers'])->toBe([]);
-	expect($sent[1]['options']['email']['attachments'])->toBe([]);
 });
 
 it('uses the whole recipient string when it holds no usable address', function () {
+	$GLOBALS['thold_test_parsed_emails'] = [];
+
 	thold_test_dispatch_mail(' , ');
 
 	expect($GLOBALS['thold_test_notification_sent'][0]['recipients'])->toBe(' , ');
 });
 
-it('reports a failed delivery through the notification API', function () {
+it('retries with mailer when the notification API reports a failed delivery', function () {
+	$GLOBALS['thold_test_notification_result'] = false;
+	CactiStubs::willReturn('mailer', 'simulated-mailer-error');
+
+	expect(thold_test_dispatch_mail())->toBe('simulated-mailer-error');
+	expect($GLOBALS['thold_test_notification_sent'])->toHaveCount(1);
+	expect(CactiStubs::$mail)->toHaveCount(1);
+});
+
+it('delivers through mailer when the notification API fails and mailer succeeds', function () {
 	$GLOBALS['thold_test_notification_result'] = false;
 
-	expect(thold_test_dispatch_mail())->toBe('Notification delivery failed via api_notification_send.');
+	expect(thold_test_dispatch_mail())->toBe('');
+	expect(CactiStubs::$mail)->toHaveCount(1);
+});
+
+it('uses mailer when the notification dependencies are missing', function () {
+	$GLOBALS['thold_test_notification_deps'] = false;
+
+	expect(thold_test_dispatch_mail())->toBe('');
+	expect($GLOBALS['thold_test_notification_sent'])->toBe([]);
+	expect(CactiStubs::$mail)->toHaveCount(1);
+});
+
+it('uses mailer for headers or attachments the notification API cannot carry', function () {
+	thold_test_dispatch_mail('ops@example.org', '', 'X-Thold: 1');
+	thold_test_dispatch_mail('ops@example.org', '', [], '/tmp/graph.png');
+
+	expect($GLOBALS['thold_test_notification_sent'])->toBe([]);
+	expect(CactiStubs::$mail)->toHaveCount(2);
+	expect(CactiStubs::$mail[1]['attachments'])->toBe('/tmp/graph.png');
 });
 
 it('falls back to mailer when the core cannot send to multiple recipients', function () {

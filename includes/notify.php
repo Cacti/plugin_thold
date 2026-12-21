@@ -1172,19 +1172,37 @@ function thold_html_to_text(string $html): string {
 }
 
 /**
- * Dispatch threshold alert mail through Cacti's notification API when available,
- * falling back to legacy mailer() on older Cacti cores.
+ * Dispatch threshold alert mail through Cacti's notification API when it can
+ * carry the message, and through mailer() otherwise.
+ *
+ * mailer() is used when the core has no notification API, when the API's
+ * dependencies are missing, when the headers or attachments are given in a form
+ * the API cannot carry (it accepts arrays only), and whenever the API reports a
+ * failed delivery, so that an alert is not lost because the API cannot run here.
  *
  * @param array{0: string, 1: string}|string $from
  * @param array<int|string, mixed>|string    $headers
  */
 function thold_dispatch_mail(array|string $from, string $to, string $cc, string $bcc, string $replyto,
 	string $subject, string $html, string $text, mixed $attachments, array|string $headers, bool $is_html): string {
-	if (function_exists('api_notification_send')
+	$api_usable = function_exists('api_notification_send')
 		&& function_exists('api_notification_email_supports_multiple_to')
-		&& api_notification_email_supports_multiple_to()) {
-		$recipients = array_values(array_filter(array_map('trim', explode(',', $to)), static fn (string $addr): bool => $addr !== ''));
-		$primary    = $recipients[0] ?? $to;
+		&& api_notification_email_supports_multiple_to()
+		&& (!function_exists('api_notification_dependencies_available') || api_notification_dependencies_available())
+		&& is_array($headers)
+		&& ($attachments === null || $attachments === '' || is_array($attachments));
+
+	if ($api_usable) {
+		// The first recipient is the primary one; the 'to' option carries the full list.
+		$primary = $to;
+
+		if (function_exists('parse_email_details')) {
+			$details = array_values(parse_email_details($to));
+
+			if (isset($details[0])) {
+				$primary = [$details[0]];
+			}
+		}
 
 		$options = [
 			'email' => [
@@ -1195,14 +1213,16 @@ function thold_dispatch_mail(array|string $from, string $to, string $cc, string 
 				'reply_to'    => $replyto !== '' ? $replyto : null,
 				'text'        => $text,
 				'attachments' => is_array($attachments) ? $attachments : [],
-				'headers'     => is_array($headers) ? $headers : [],
+				'headers'     => $headers,
 				'html'        => $is_html,
 			],
 		];
 
-		$ok = api_notification_send($subject, $html, $primary, ['email'], $options);
+		if (api_notification_send($subject, $html, $primary, ['email'], $options)) {
+			return '';
+		}
 
-		return $ok ? '' : 'Notification delivery failed via api_notification_send.';
+		cacti_log('WARNING: api_notification_send() failed for threshold mail, retrying with mailer()', false, 'THOLD');
 	}
 
 	return (string) mailer($from, $to, $cc, $bcc, $replyto, $subject, $html, $text, $attachments, $headers, $is_html);
