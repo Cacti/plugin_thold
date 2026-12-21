@@ -18,7 +18,7 @@
  * Verify thold_get_allowed_devices() returns live COUNT(*) totals after a
  * host status change against a real Cacti database (#1051).
  *
- *   THOLD_DAEMON_DB_CHECK=1 php plugins/thold/tests/bin/device-row-cache-check.php
+ *   THOLD_DAEMON_DB_CHECK=1 php plugins/thold/tests/bin/device-row-count-check.php
  */
 
 if (getenv('THOLD_DAEMON_DB_CHECK') !== '1') {
@@ -44,17 +44,13 @@ $check = function (bool $condition, string $message) use (&$failures, &$checks):
 	}
 };
 
-$host = db_fetch_row('SELECT id, status FROM host LIMIT 1');
+// A host of our own, so the check has a row to change whatever the database holds.
+$host_id         = 900000 + (int) db_fetch_cell('SELECT COALESCE(MAX(id), 0) FROM host');
+$original_status = 2;
+$target_status   = 3;
 
-if (!cacti_sizeof($host)) {
-	fwrite(STDOUT, "SKIP: no host rows in database.\n");
-
-	exit(0);
-}
-
-$host_id         = (int) $host['id'];
-$original_status = (int) $host['status'];
-$target_status   = $original_status === 1 ? 3 : 1;
+db_execute_prepared('INSERT INTO host (id, description, hostname, status) VALUES (?, ?, ?, ?)',
+	[$host_id, 'device-row-count-check', '192.0.2.4', $original_status]);
 
 $liveCount = static function (int $status) : int {
 	return (int) db_fetch_cell_prepared('SELECT COUNT(DISTINCT id) FROM host WHERE status = ?', [$status]);
@@ -74,9 +70,8 @@ try {
 	$check($updated_count === $initial_count + 1, 'changing one host increases the live count by one');
 	$check((int) $total_rows === $updated_count, 'updated total_rows matches live COUNT(*) after host status change');
 } finally {
-	db_execute_prepared('UPDATE host SET status = ? WHERE id = ?', [$original_status, $host_id]);
-	$restored = db_fetch_cell_prepared('SELECT status FROM host WHERE id = ?', [$host_id]);
-	$check(is_numeric($restored) && (int) $restored === $original_status, 'original host status restored');
+	db_execute_prepared('DELETE FROM host WHERE id = ?', [$host_id]);
+	$check((int) db_fetch_cell_prepared('SELECT COUNT(*) FROM host WHERE id = ?', [$host_id]) === 0, 'the check host is removed');
 }
 
 if ($failures > 0) {
