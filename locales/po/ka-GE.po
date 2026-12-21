@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-21 05:07+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-21 05:26+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/thold/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -1703,10 +1703,8 @@ msgid "Alert Presets"
 msgstr "განგაშის პრესეტები"
 
 #: includes/settings.php
-#, fuzzy
-#| msgid "Weekend Exemption"
 msgid "Weekend Exemptions"
-msgstr "შაბათკვირის ამოღება"
+msgstr "შაბათკვირას გათავისუფლება"
 
 #: includes/settings.php
 msgid "If this is checked, Thold will not run on weekends."
@@ -1841,8 +1839,6 @@ msgid "Single Email Notification"
 msgstr "ერთიანი ელფოსტით შეტყობინება"
 
 #: includes/settings.php
-#, fuzzy
-#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
 msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "მხარდაჭერილია მხოლოდ შეტყობინებების სიებისა და შეტყობინებების რიგისთვის. თუ დამუშავების ერთ ციკლში არის გათიშული მოწყობილობების შეტყობინებები, შეტყობინებების სიის მიმღებებს გაუგზავნეთ მხოლოდ ერთი ელფოსტა ყველა მოწყობილობისთვის."
 
@@ -2084,10 +2080,8 @@ msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
 msgstr "დაკავშირებული გრაფიკის შაბლონის ელემენტი '%d' ვერ მოიძებნა ზღვარზე '%d'"
 
 #: includes/threshold_api.php
-#, fuzzy
-#| msgid "Threshold Alert Message"
 msgid "The Threshold could not be saved"
-msgstr "ზღვრის განგაშის შეტყობინება"
+msgstr "ზღვრის შენახვა შეუძლებელია"
 
 #: includes/threshold_api.php
 msgid "Unknown Threshold Type!"
@@ -3015,10 +3009,8 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "თქვენ არ გაქვთ უფლებამოსილება შეცვალოთ ერთი ან მეტი არჩეული ზღვარი"
 
 #: thold.php
-#, fuzzy
-#| msgid "Click 'Continue' to enable the following Threshold(s)."
 msgid "Click 'Continue' to delete the following Threshold(s)."
-msgstr "შემდეგი ზღვრის(ების) ჩასართავად დააწკაპუნეთ „გაგრძელება“-ზე."
+msgstr "შემდეგი ზღვრის(ების) წასაშლელად დააწკაპუნეთ ღილაკზე „გაგრძელება“."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3049,36 +3041,28 @@ msgid "Apply Suggestion"
 msgstr "მინიშნების გადატარება"
 
 #: thold.php
-#, fuzzy
-#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
 msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
-msgstr "შემდეგი ზღვრის(ების) დაკავშირებული შაბლონის დეტალებით განსაახლებლად დააწკაპუნეთ „გაგრძელება“-ზე."
+msgstr "შემდეგი ზღვრის(ების) დაკავშირებული შაბლონის პარამეტრებით განახლებისთვის დააწკაპუნეთ ღილაკზე „გაგრძელება“."
 
 #: thold.php
 msgid "Reapply Template"
 msgstr "შაბლონის თავიდან გადატარება"
 
 #: thold.php
-#, fuzzy
-#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
 msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
-msgstr "შემდეგი ზღვრის(ების) დასადასტურებლად დააწკაპუნეთ „გაგრძელება“-ზე. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
+msgstr "შემდეგი ზღვრის(ების) დასადასტურებლად დააწკაპუნეთ ღილაკზე „გაგრძელება“. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
 
 #: thold.php
-#, fuzzy
-#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
 msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
-msgstr "შემდეგი ზღვრის(ების)თვის შეტყობინებების განსაახლებლად დააწკაპუნეთ „გაგრძელება“-ზე. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
+msgstr "შემდეგი ზღვრის(ების)თვის შეტყობინებების განსაახლებლად დააწკაპუნეთ ღილაკზე „გაგრძელება“. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
 
 #: thold.php
 msgid "Resume Notifications for Threshold(s)"
 msgstr "შეტყობინებების განახლება ზღვრის(ების)თვის"
 
 #: thold.php
-#, fuzzy
-#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
 msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
-msgstr "შემდეგი ზღვრის(ების)თვის შეტყობინებების შესაჩერებლად დააწკაპუნეთ „გაგრძელება“-ზე. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
+msgstr "შემდეგი ზღვრის(ების)თვის შეტყობინებების შესაჩერებლად დააწკაპუნეთ ღილაკზე „გაგრძელება“. ზღვრები, რომლებიც ამას არ უშვებენ ან არ არიან ამოქმედებული, იგნორირებული იქნება."
 
 #: thold.php
 msgid "Suspend Notification for Threshold(s)"
@@ -3238,10 +3222,8 @@ msgid "BL Down:"
 msgstr "BL Down:"
 
 #: thold.php
-#, fuzzy
-#| msgid "View Thresholds"
 msgid "New Threshold"
-msgstr "ზღვრების ნახვა"
+msgstr "ახალი ზღვარი"
 
 #: thold.php
 #, php-format
@@ -3770,8 +3752,6 @@ msgid "All Users Selected"
 msgstr "ყველა მონიშნული მომხმარებელი"
 
 #: thold_graph.php
-#, fuzzy
-#| msgid "The Threshold has been Ascknowledged."
 msgid "The Threshold has been Acknowledged."
 msgstr "ზღვარი დადასტურებულია."
 
