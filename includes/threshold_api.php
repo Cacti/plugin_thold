@@ -1548,9 +1548,9 @@ function thold_threshold_ack_prompt(int|string|null $id): void {
  *
  * @param int|string|null $id The threshold id to acknowledge.
  *
- * @return void
+ * @return bool True when the caller may change the threshold and the change ran.
  */
-function thold_threshold_ack(int|string|null $id): void {
+function thold_threshold_ack(int|string|null $id): bool {
 	if (api_user_realm_auth('thold.php')) {
 		if (is_thold_allowed($id)) {
 			plugin_thold_log_changes($id, 'acknowledge_threshold', ['id' => $id]);
@@ -1561,8 +1561,12 @@ function thold_threshold_ack(int|string|null $id): void {
 				[$id]);
 
 			ack_logging($id, get_request_var('message'));
+
+			return true;
 		}
 	}
+
+	return false;
 }
 
 /**
@@ -1572,9 +1576,9 @@ function thold_threshold_ack(int|string|null $id): void {
  *
  * @param int|string|null $id The threshold id to update.
  *
- * @return void
+ * @return bool True when the caller may change the threshold and the change ran.
  */
-function thold_threshold_suspend_ack(int|string|null $id): void {
+function thold_threshold_suspend_ack(int|string|null $id): bool {
 	if (api_user_realm_auth('thold.php')) {
 		if (is_thold_allowed($id)) {
 			plugin_thold_log_changes($id, 'suspend_acknowledge_threshold', ['id' => $id]);
@@ -1584,8 +1588,12 @@ function thold_threshold_suspend_ack(int|string|null $id): void {
 				WHERE id = ?
 				AND reset_ack = "on"',
 				[$id]);
+
+			return true;
 		}
 	}
+
+	return false;
 }
 
 /**
@@ -1594,9 +1602,9 @@ function thold_threshold_suspend_ack(int|string|null $id): void {
  *
  * @param int|string|null $id The threshold id to update.
  *
- * @return void
+ * @return bool True when the caller may change the threshold and the change ran.
  */
-function thold_threshold_resume_ack(int|string|null $id): void {
+function thold_threshold_resume_ack(int|string|null $id): bool {
 	if (api_user_realm_auth('thold.php')) {
 		if (is_thold_allowed($id)) {
 			plugin_thold_log_changes($id, 'resume_acknowledge_threshold', ['id' => $id]);
@@ -1607,8 +1615,12 @@ function thold_threshold_resume_ack(int|string|null $id): void {
 				AND thold_alert > 0
 				AND reset_ack = "on"',
 				[$id]);
+
+			return true;
 		}
 	}
+
+	return false;
 }
 
 /**

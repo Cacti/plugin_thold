@@ -60,3 +60,55 @@ it('keeps saved baseline deviations and uses the supplied fallback for missing f
 	expect($fields['bl_pct_up']['value'])->toBe('12')
 		->and($fields['bl_pct_down']['value'])->toBe('5');
 });
+
+it('shows a percentage deviation without the data units and an absolute deviation with them', function () {
+	expect(thold_format_baseline_deviation('10', '4', 0, 1000, false, false, 'ms'))->toBe('10 %')
+		->and(thold_format_baseline_deviation('10', '2', 0, 1000, false, false, 'ms'))->toBe('10 ms')
+		->and(thold_format_baseline_deviation('', '4', 0, 1000, false, false, 'ms'))->toBe('-');
+});
+
+it('lists a percentage deviation without the data units', function () {
+	$row = [
+		'id' => 8,
+		'thold_hi' => '376',
+		'thold_low' => '308',
+		'bl_pct_up' => '10',
+		'bl_pct_down' => '5',
+		'local_data_id' => 9,
+		'bl_fail_trigger' => '',
+		'bl_ref_time_range' => 600,
+		'rrd_step' => 300,
+		'bl_type' => '1'
+	];
+
+	CactiStubs::reset();
+
+	thold_baseline_list_cells($row, 0, 1000, false, false, 'ms', [2 => '10 Minutes']);
+
+	$cells = array_column(CactiStubs::callsTo('form_selectable_cell'), 'params');
+	expect($cells[0][0])->toBe('376 ms [ 10 % ]')
+		->and($cells[1][0])->toBe('308 ms [ 5 % ]');
+});
+
+it('lists an absolute deviation with the data units and no percent sign', function () {
+	$row = [
+		'id' => 8,
+		'thold_hi' => '376',
+		'thold_low' => '308',
+		'bl_pct_up' => '10',
+		'bl_pct_down' => '5',
+		'local_data_id' => 9,
+		'bl_fail_trigger' => '',
+		'bl_ref_time_range' => 600,
+		'rrd_step' => 300,
+		'bl_type' => '3'
+	];
+
+	CactiStubs::reset();
+
+	thold_baseline_list_cells($row, 0, 1000, false, false, 'ms', [2 => '10 Minutes']);
+
+	$cells = array_column(CactiStubs::callsTo('form_selectable_cell'), 'params');
+	expect($cells[0][0])->toBe('376 ms [ 10 ms ]')
+		->and($cells[1][0])->toBe('308 ms [ 5 ms ]');
+});

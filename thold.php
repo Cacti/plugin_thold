@@ -1419,20 +1419,14 @@ function thold_edit(): void {
 						}
 					} else {
 						$hi      = thold_format_number($td['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-						$hi_var  = thold_format_number($td['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+						$hi_var  = thold_format_baseline_deviation($td['bl_pct_up'], $td['bl_type'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 						$low     = thold_format_number($td['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-						$low_var = thold_format_number($td['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-
-						if (thold_baseline_uses_percent($td['bl_type'])) {
-							$suffix = ' %';
-						} else {
-							$suffix = '';
-						}
+						$low_var = thold_format_baseline_deviation($td['bl_pct_down'], $td['bl_type'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 
 						$cur_setting .= '<span style="padding:4px">' . __('BL Up:', 'thold') . '</span>' .
-							'<span>' . ($td['bl_pct_up'] != '' ? $hi . ' [ ' . $hi_var . " $suffix ]" : __('N/A', 'thold')) . '</span>';
+							'<span>' . ($td['bl_pct_up'] != '' ? $hi . ' [ ' . $hi_var . ' ]' : __('N/A', 'thold')) . '</span>';
 						$cur_setting .= '<span style="padding:4px">' . __('BL Down:', 'thold') . '</span>' .
-							'<span>' . ($td['bl_pct_down'] != '' ? $low . ' [ ' . $low_var . " $suffix ]" : __('N/A', 'thold')) . '</span>';
+							'<span>' . ($td['bl_pct_down'] != '' ? $low . ' [ ' . $low_var . ' ]' : __('N/A', 'thold')) . '</span>';
 					}
 				}
 
