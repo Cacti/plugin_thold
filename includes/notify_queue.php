@@ -680,7 +680,7 @@ function thold_notification_register_process(int|string $thread, int|string $tim
 }
 
 /**
- * Claim all currently unowned queue rows for one registered worker.
+ * Claim the oldest ready, unowned queue rows for one registered worker.
  *
  * @param int|string $pid
  * @param int $limit Maximum number of ready queue rows to claim.
@@ -728,6 +728,7 @@ function thold_notification_claim(int|string $pid, int $limit = 500): int|false 
 		WHERE event_processed = 0
 		AND (next_attempt IS NULL OR next_attempt <= NOW())
 		AND process_id = 0
+		ORDER BY event_time ASC, id ASC
 		LIMIT ' . $limit,
 		[$pid]);
 
@@ -961,7 +962,11 @@ function thold_notification_reject_unknown_topic(int|string $id, int|string $pid
 }
 
 /**
- * Claim, drain, and always release one worker's queue slice.
+ * Claim and drain the queue in batches, and always release what is left.
+ *
+ * Another batch is claimed while the last one was full and one more of the
+ * same length fits in the poller interval, so a backlog does not wait a cycle
+ * per batch. A record limit or suspended notifications end the run after one.
  *
  * @param int|string    $pid
  * @param int|string    $max_records
@@ -975,10 +980,24 @@ function thold_notification_run(int|string $pid, int|string $max_records = 'all'
 	}
 
 	$total_rows = 0;
+	$limit      = 500;
+	$interval   = (int) read_config_option('poller_interval');
+	$interval   = $interval > 0 ? $interval : 300;
+	$start      = microtime(true);
 
 	try {
-		$total_rows = thold_notification_claim($pid);
-		thold_notification_execute($pid, $max_records, $heartbeat);
+		do {
+			$batch_start = microtime(true);
+			$claimed     = thold_notification_claim($pid, $limit);
+			$total_rows  = $claimed === false ? false : (int) $total_rows + $claimed;
+
+			thold_notification_execute($pid, $max_records, $heartbeat);
+
+			$now = microtime(true);
+		} while ($max_records == 'all'
+			&& $claimed >= $limit
+			&& read_config_option('thold_notification_suspended', true) != 1
+			&& ($now - $start) + ($now - $batch_start) < $interval);
 	} finally {
 		try {
 			if (is_callable($heartbeat)) {
