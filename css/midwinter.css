@@ -309,11 +309,12 @@
 }
 
 
-.thold-pill:not(.tholdRecovered),
-.tholdLegend .tholdLegendItem:not(.tholdRecovered) {
+/* Midwinter is dark unless data-theme-color is 'light'. */
+html[data-theme-color='light'] .thold-pill:not(.tholdRecovered),
+html[data-theme-color='light'] .tholdLegend .tholdLegendItem:not(.tholdRecovered) {
 	color: #202020;
 }
 
-.tholdLegendFooter .tableRow {
+html[data-theme-color='light'] .tholdLegendFooter .tableRow {
 	background-color: #fff;
 }

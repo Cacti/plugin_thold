@@ -27,7 +27,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .deviceDownFull {
@@ -36,7 +36,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .deviceUnknownFull {
@@ -45,7 +45,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .deviceDisabledFull {
@@ -54,7 +54,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .deviceRecoveringFull {
@@ -63,7 +63,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .deviceErrorFull {
@@ -72,7 +72,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .deviceNotMonFull {
@@ -81,7 +81,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdAlertNotify {
@@ -90,7 +90,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdAlert2Warn {
@@ -99,7 +99,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdWarningNotify {
@@ -108,7 +108,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdReTriggerNotify {
@@ -117,7 +117,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdReTriggerEvent {
@@ -126,7 +126,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdTriggerEvent {
@@ -135,7 +135,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdWarnTrigger {
@@ -144,7 +144,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdRestoralNotify {
@@ -153,7 +153,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdRestoralEvent {
@@ -162,7 +162,7 @@
 	white-space: nowrap;
 	width: 11.11%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdRestore {
@@ -171,7 +171,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdAlertTrigger {
@@ -180,7 +180,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdReTrigger {
@@ -189,7 +189,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdWarning {
@@ -198,7 +198,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdAlert {
@@ -207,7 +207,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdAckCol {
@@ -220,7 +220,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdBaseAlert {
@@ -229,7 +229,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdNotice {
@@ -238,7 +238,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdOk {
@@ -247,7 +247,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdDisabled {
@@ -256,7 +256,7 @@
 	white-space: nowrap;
 	width: 14%;
 	padding: 3px;
-	color: #eeeeee;
+	color: var(--ll-ink, #17222b);
 }
 
 .tholdGlyphEdit {
