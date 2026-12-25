@@ -38,6 +38,7 @@
 }
 
 .tholdDashToolbar {
+	clear: both;
 	flex-wrap: wrap;
 }
 
@@ -220,4 +221,19 @@ a.tholdDashTileLink:focus-visible {
 	.tholdDashSplit {
 		flex-direction: column;
 	}
+}
+
+.tholdTrend {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: auto minmax(0, 1fr);
+}
+
+.tholdTrendRow {
+	display: contents;
+}
+
+.tholdTrendRow .ccSpark {
+	height: 42px;
+	border-bottom: 1px solid var(--cc-border, currentColor);
 }

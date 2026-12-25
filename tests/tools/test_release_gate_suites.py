@@ -75,12 +75,12 @@ class ArchiveTest(unittest.TestCase):
     def test_development_files_are_found_by_what_they_are(self) -> None:
         names = [
             "INFO", "setup.php", "includes/functions.php", "locales/po/cacti.pot",
-            ".github/workflows/x.yml", "tests/Unit/A.php", "phpunit.xml", ".gitignore", "composer.json",
+            ".github/workflows/x.yml", "tests/unit/A.php", "phpunit.xml", ".gitignore", "composer.json",
             "coverage/clover.xml", "tests/harness/gate.py",
         ]
 
         self.assertEqual(
-            [".github/workflows/x.yml", "tests/Unit/A.php", "phpunit.xml", ".gitignore", "composer.json",
+            [".github/workflows/x.yml", "tests/unit/A.php", "phpunit.xml", ".gitignore", "composer.json",
              "coverage/clover.xml", "tests/harness/gate.py"],
             package.development_files(names),
         )

@@ -1314,7 +1314,9 @@ msgid "Acknowledgment Options"
 msgstr "Tùy chọn công nhận"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "Có ba cấp độ Xác nhận kiểm soát cách bạn phải phản ứng với điều kiện vi phạm Ngưỡng. Họ đang: <br><br><ul><li> <i>Không bắt buộc</i> - Khi bạn chọn tùy chọn này, không yêu cầu Xác nhận đối với vi phạm Ngưỡng. </li><li> <i>Đặt lại xác nhận</i> - Với tùy chọn này, một khi bạn xác nhận Ngưỡng, bạn sẽ không còn nhận được Thông báo trong khi nó bị vi phạm. </li><li> <i>Xác nhận bền bỉ</i> - Với tùy chọn này, ngay cả sau khi Ngưỡng trở lại bình thường, bạn phải Xác nhận Ngưỡng và cung cấp Thông báo Người vận hành tùy chọn. </li></ul>"
 
 #: includes/display.php
@@ -1322,7 +1324,9 @@ msgid "None Required"
 msgstr "Không cần thiết"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "Thông báo có thể tạm ngưng"
 
 #: includes/display.php
@@ -1792,7 +1796,9 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "Giữ Nhật ký Ngưỡng cho số ngày này."
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
 msgstr "Coi dữ liệu không xác định là 0"
 
 #: includes/settings.php
@@ -1832,7 +1838,9 @@ msgid "Alert Presets"
 msgstr "Cài đặt trước cảnh báo"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
 msgstr "Miễn cuối tuần"
 
 #: includes/settings.php
@@ -1968,7 +1976,9 @@ msgid "Single Email Notification"
 msgstr "Thông báo qua một email duy nhất"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "Chỉ được hỗ trợ cho Danh sách thông báo và Hàng đợi thông báo. Nếu có các Thông báo thiết bị ngừng hoạt động trong một chu kỳ xử lý duy nhất, chỉ gửi một Email đến người nhận trong Danh sách thông báo cho tất cả các Thiết bị."
 
 #: includes/settings.php
@@ -2275,12 +2285,24 @@ msgid "Acknowledge Threshold"
 msgstr "Xác nhận ngưỡng"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "Ngưỡng"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "Nhấp vào 'Tiếp tục' để xác nhận Ngưỡng sau (s)."
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "Xác nhận (các) ngưỡng"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "Ghi chú của người vận hành"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2445,8 +2467,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "Ngưỡng này sẽ <b>KHÔNG</b> được Templated và sẽ chỉ hoạt động trên các Đồ thị hiện có. Nếu bạn muốn đồng thời cả Tạo đồ thị và Ngưỡng, hãy chọn Mẫu ngưỡng từ trình đơn thả xuống và tiếp tục cho đến khi nút 'Tạo' xuất hiện."
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "Ngưỡng này sẽ <b>KHÔNG</b> được Templated. Bạn có thể chọn Theo đồ thị, sau đó bạn sẽ chọn Nguồn thiết bị, đồ thị và dữ liệu hiện có trước khi tạo Ngưỡng của mình hoặc bạn có thể chọn Mẫu ngưỡng cho phép bạn tạo Ngưỡng không theo khuôn mẫu và Biểu đồ tương ứng"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3130,8 +3152,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "Bạn không được phép sửa đổi một hoặc nhiều Ngưỡng được chọn"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "Nhấp vào 'Xóa' để xóa (các) Ngưỡng sau."
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "Nhấp vào 'Tiếp tục' để bật (các) Ngưỡng sau."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3162,7 +3186,9 @@ msgid "Apply Suggestion"
 msgstr "Áp dụng đề xuất"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "Nhấp vào 'Tiếp tục' để cập nhật (các) Ngưỡng sau với thông tin chi tiết về mẫu liên kết của chúng."
 
 #: thold.php
@@ -3170,11 +3196,15 @@ msgid "Reapply Template"
 msgstr "Áp dụng lại mẫu"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Nhấp vào 'Tiếp tục' để Xác nhận (các) Ngưỡng sau. Các ngưỡng không cho phép điều này hoặc không được kích hoạt sẽ bị bỏ qua."
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Nhấp vào 'Tiếp tục' để Tiếp tục Thông báo cho (các) Ngưỡng sau. Các ngưỡng không cho phép điều này hoặc không được kích hoạt sẽ bị bỏ qua."
 
 #: thold.php
@@ -3182,7 +3212,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "Tiếp tục thông báo cho (các) Ngưỡng"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Nhấp vào 'Tiếp tục' để Tạm ngừng Thông báo cho (các) Ngưỡng sau. Các ngưỡng không cho phép điều này hoặc không được kích hoạt sẽ bị bỏ qua."
 
 #: thold.php
@@ -3343,6 +3375,12 @@ msgstr "BL lên:"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL xuống:"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "Xem Ngưỡng"
 
 #: thold.php
 #, php-format
@@ -3584,19 +3622,17 @@ msgstr "Chỉ định điểm trong quá khứ (dựa trên độ phân giải r
 msgid "Deviation UP"
 msgstr "Độ lệch LÊN"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn trên. Nếu không đặt, Ngưỡng giới hạn trên sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "Độ lệch XUỐNG"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn dưới. Nếu không đặt, Ngưỡng giới hạn dưới sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3873,7 +3909,9 @@ msgid "All Users Selected"
 msgstr "Đã chọn tất cả người dùng"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "Ngưỡng đã được xác nhận."
 
 #: thold_graph.php
@@ -4181,16 +4219,6 @@ msgstr "Giám sát đường cơ sở"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn trên. Nếu không đặt, Ngưỡng giới hạn trên sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn dưới. Nếu không đặt, Ngưỡng giới hạn dưới sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "Số lần liên tiếp nguồn dữ liệu phải ở trong tình trạng bị vi phạm để cảnh báo được đưa ra. <br> Để trống để sử dụng giá trị mặc định (Mặc định: %s chu kỳ"
 
@@ -4395,6 +4423,34 @@ msgstr "CHÚ Ý:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "Lỗi:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "Coi dữ liệu không xác định là 0"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "Miễn cuối tuần"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "Nhấp vào 'Xóa' để xóa (các) Ngưỡng sau."
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn trên. Nếu không đặt, Ngưỡng giới hạn trên sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn dưới. Nếu không đặt, Ngưỡng giới hạn dưới sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn trên. Nếu không đặt, Ngưỡng giới hạn trên sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Chỉ định độ lệch cho phép đối với Ngưỡng giới hạn dưới. Nếu không đặt, Ngưỡng giới hạn dưới sẽ không được kiểm tra. Đơn vị đo là giá trị tuyệt đối cho loại 'Giá trị tuyệt đối' và phần trăm cho cả '%% Độ lệch' và '%% Trung bình trượt'"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "Ngưỡng này sẽ <b>KHÔNG</b> được Templated. Bạn có thể chọn Theo đồ thị, sau đó bạn sẽ chọn Nguồn thiết bị, đồ thị và dữ liệu hiện có trước khi tạo Ngưỡng của mình hoặc bạn có thể chọn Mẫu ngưỡng cho phép bạn tạo Ngưỡng không theo khuôn mẫu và Biểu đồ tương ứng"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Ngưỡng - Bình thường"

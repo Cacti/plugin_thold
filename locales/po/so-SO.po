@@ -1313,7 +1313,9 @@ msgid "Acknowledgment Options"
 msgstr "Ikhtiyaarrada Qirashada"
 
 #: includes/display.php
-msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+#, fuzzy
+#| msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendible Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
+msgid "There are three Acknowledgment levels that control how you must respond to a Threshold breach condition.  They are:<br><br><ul><li><i>None Required</i> - When you select this option, no Acknowledgment is required for a Threshold breach.</li><li><i>Suspendable Notification</i> - With this option, once you Acknowledge or Suspend Notifications on the Threshold, you will no longer receive notifications while it is breached.  You may subsequently, Resume Notifications while its breached.</li><li><i>Persistent Acknowledgment</i> - With this option, even after the Threshold has returned to normal, you must Acknowledge the Threshold and provide an optional Operator Message.</li></ul>"
 msgstr "Waxaa jira saddex heer oo Qirasho ah kuwaas oo xakameeya sida ay tahay inaad uga jawaabto xaaladda jabinta Xadka. Waxay kala yihiin:<br><br><ul><li><i>Looma Baahna</i> - Marka aad doorato ikhtiyaarkan, looma baahna wax Qirasho ah marka Xadka la jabiyo.</li><li><i>Ogeysiis La Hakin Karo</i> - Ikhtiyaarkan, marka aad Qirato ama Hakiso Ogeysiisyada Xadka, mar dambe heli maysid ogeysiisyo inta uu jaban yahay. Waxaad dib u bilaabi kartaa Ogeysiisyada inta uu jaban yahay.</li><li><i>Qirasho Joogto Ah</i> - Ikhtiyaarkan, xitaa ka dib marka Xadka uu ku soo noqdo xaaladda caadiga ah, waa inaad Qirataa Xadka oo aad bixisaa Fariin Hawlwadeen oo ikhtiyaari ah.</li></ul>"
 
 #: includes/display.php
@@ -1321,7 +1323,9 @@ msgid "None Required"
 msgstr "Midna Looma Baahna"
 
 #: includes/display.php
-msgid "Suspendible Notification"
+#, fuzzy
+#| msgid "Suspendible Notification"
+msgid "Suspendable Notification"
 msgstr "Ogeysiis la Hakin Karo"
 
 #: includes/display.php
@@ -1791,8 +1795,10 @@ msgid "Keep Threshold Logs for this number of days."
 msgstr "U hay diiwaannada Xadka tirada maalmahan."
 
 #: includes/settings.php
-msgid "Log action Consider Unknown Data as Zero"
-msgstr "Diiwaangeli falka U qaado Xogta Aan La Aqoon Eber ahaan"
+#, fuzzy
+#| msgid "Consider Unknown Data as Zero"
+msgid "Log When Unknown Data Is Treated as Zero"
+msgstr "U tixgeli Xogta Aan La Aqoon Sida Eber"
 
 #: includes/settings.php
 msgid "When 'Consider Unknown Data as Zero' is enabled, log when it occurs"
@@ -1831,8 +1837,10 @@ msgid "Alert Presets"
 msgstr "Dejinta Hore ee Feejignaanta"
 
 #: includes/settings.php
-msgid "Weekend exemptions"
-msgstr "Ka-dhaafitaannada dhammaadka toddobaadka"
+#, fuzzy
+#| msgid "Weekend Exemption"
+msgid "Weekend Exemptions"
+msgstr "Ka-dhaafitaanka Dhammaadka Toddobaadka"
 
 #: includes/settings.php
 msgid "If this is checked, Thold will not run on weekends."
@@ -1967,7 +1975,9 @@ msgid "Single Email Notification"
 msgstr "Ogeysiis Iimayl oo Keli ah"
 
 #: includes/settings.php
-msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+#, fuzzy
+#| msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List repipients for all Devices."
+msgid "Supported for Notification Lists and the Notification Queue only.  If there are Down Device Notifications in a single processing cycle.  Send only one Email to Notification List recipients for all Devices."
 msgstr "Waxaa loo taageeraa Liisaska Ogeysiisyada iyo Safka Ogeysiiska oo keliya. Haddii ay jiraan Ogeysiisyada Qalabka Hoos u Dhacsan hal wareeg oo habayn ah. U dir hal Iimayl oo keliya dadka hela Liiska Ogeysiiska ee dhammaan Aaladaha."
 
 #: includes/settings.php
@@ -2274,12 +2284,24 @@ msgid "Acknowledge Threshold"
 msgstr "Qir Xadka"
 
 #: includes/threshold_api.php
+#, fuzzy
+#| msgid "Threshold Mail"
+msgid "Threshold unavailable."
+msgstr "Iimaylka Xadka"
+
+#: includes/threshold_api.php
 msgid "Click 'Continue' to Acknowledge the following Threshold(s)."
 msgstr "Guji 'Sii wad' si aad u Qirato Xadka/Xadadka soo socda."
 
 #: includes/threshold_api.php thold.php
 msgid "Acknowledge Threshold(s)"
 msgstr "Qir Xadka/Xadadka"
+
+#: includes/threshold_api.php thold.php
+#, fuzzy
+#| msgid "Operator Notes"
+msgid "Operator Message:"
+msgstr "Qoraallada Hawlwadeenka"
 
 #: includes/threshold_api.php notify_lists.php notify_queue.php setup.php
 #: thold.php thold_templates.php
@@ -2444,8 +2466,8 @@ msgid "This Threshold will <b>NOT</b> be Templated and will only work on existin
 msgstr "Xadkan <b>MA</b> yeelan doono Qaab-dhismeed wuxuuna kaliya ka shaqayn doonaa Jaantusyada jira. Haddii aad rabto inaad abuurto Garaafka iyo Xadka isku mar, ka dooro Qaab-dhismeedka Xadka liiska hoos u dhaca oo Sii wad ilaa badhanka 'Abuur' uu ka soo muuqdo."
 
 #: includes/webapi.php
-msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
-msgstr "Xadkan <b>MA</b> yeelan doono Qaab-dhismeed. Waxaad dooran kartaa midkood Garaaf Ahaan halkaas oo aad ka dooran doonto Qalab jira, Garaafka iyo Isha Xogta ka hor intaadan abuurin Xadkaaga, ama waxaad dooran kartaa Qaab-dhismeedka Xadka kaas oo kuu oggolaanaya inaad isku mar abuurto Xad aan lahayn Qaab-dhismeed iyo Garaafka u dhigma"
+msgid "Choose Non Templated to create a threshold for an existing device, graph and data source. Choose Threshold Template to create a templated threshold and its graph together."
+msgstr ""
 
 #: includes/webapi.php
 msgid "Selected Graph"
@@ -3131,8 +3153,10 @@ msgid "You are not authorized to modify one or more of the Thresholds selected"
 msgstr "Looma oggola inaad wax ka beddesho mid ama in ka badan oo ka mid ah Xadadka la doortay"
 
 #: thold.php
-msgid "Click 'Delete' to delete the following Threshold(s)."
-msgstr "Guji 'Tirtir' si aad u tirtirto Xadka(yada) soo socda."
+#, fuzzy
+#| msgid "Click 'Continue' to enable the following Threshold(s)."
+msgid "Click 'Continue' to delete the following Threshold(s)."
+msgstr "Guji 'Sii wad' si aad u hawlgeliso Xadka(yada) soo socda."
 
 #: thold.php
 msgid "Delete Threshold(s)"
@@ -3163,7 +3187,9 @@ msgid "Apply Suggestion"
 msgstr "Dabbaq Soo jeedinta"
 
 #: thold.php
-msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+#, fuzzy
+#| msgid "Click 'Continue' to update the following Threshold(s) with their associate Template's details."
+msgid "Click 'Continue' to update the following Threshold(s) with the settings from their associated templates."
 msgstr "Guji 'Sii wad' si aad ugu cusbooneysiiso Xadka(yada) soo socda faahfaahinta Qaab-dhismeedkooda la xiriira."
 
 #: thold.php
@@ -3171,11 +3197,15 @@ msgid "Reapply Template"
 msgstr "Dib uga dhaqan geli Qaab-dhismeedka"
 
 #: thold.php
-msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allows this, or that are not triggered, will be ignored."
+msgid "Click 'Continue' to Acknowledge the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Guji 'Sii wad' si aad u Qirato Xadka/Xadadka soo socda.  Xadadka aan tan oggolayn, ama aan kicin, waa la iska indho-tiri doonaa."
 
 #: thold.php
-msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Resume Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Guji 'Sii wad' si aad dib ugu bilowdo Ogeysiisyada Xadka(yada) soo socda.  Xadka aan oggolaan tan, ama aan la kicin waa la iska indho tiri doonaa."
 
 #: thold.php
@@ -3183,7 +3213,9 @@ msgid "Resume Notifications for Threshold(s)"
 msgstr "Dib u bilow Ogeysiisyada Xadka(yada)"
 
 #: thold.php
-msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+#, fuzzy
+#| msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allows this, or that are not triggered will be ignored."
+msgid "Click 'Continue' to Suspend Notifications for the following Threshold(s).  Thresholds that do not allow this, or that are not triggered, will be ignored."
 msgstr "Guji 'Sii wad' si aad u hakiso Ogeysiisyada Xadka(yada) soo socda.  Xadka aan oggolaan tan, ama aan la kicin waa la iska indho tiri doonaa."
 
 #: thold.php
@@ -3344,6 +3376,12 @@ msgstr "BL Kor u kac:"
 #: thold.php
 msgid "BL Down:"
 msgstr "BL Hoos u dhac:"
+
+#: thold.php
+#, fuzzy
+#| msgid "View Thresholds"
+msgid "New Threshold"
+msgstr "Eeg Xadadka"
 
 #: thold.php
 #, php-format
@@ -3585,19 +3623,17 @@ msgstr "Waxay qeexaysaa barta waqtigii hore (oo ku salaysan xallinta rrd) ee loo
 msgid "Deviation UP"
 msgstr "Leexashada KOR"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta sare ee Xadka. Haddii aan la dejin, soohdinta sare ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiime dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Deviation DOWN"
 msgstr "Leexashada HOOS"
 
-#: thold.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta hoose ee Xadka. Haddii aan la dejin, soohdinta hoose ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiimayaal dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Trigger Count"
@@ -3874,7 +3910,9 @@ msgid "All Users Selected"
 msgstr "Dhammaan Isticmaalayaasha La Doortay"
 
 #: thold_graph.php
-msgid "The Threshold has been Ascknowledged."
+#, fuzzy
+#| msgid "The Threshold has been Ascknowledged."
+msgid "The Threshold has been Acknowledged."
 msgstr "Xadka waa la qiray."
 
 #: thold_graph.php
@@ -4182,16 +4220,6 @@ msgstr "Kormeerka Heerka Aasaasiga ah"
 
 #: thold_templates.php
 #, php-format
-msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta sare ee Xadka. Haddii aan la dejin, soohdinta sare ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiime dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
-
-#: thold_templates.php
-#, php-format
-msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
-msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta hoose ee Xadka. Haddii aan la dejin, soohdinta hoose ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiime dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
-
-#: thold_templates.php
-#, php-format
 msgid "Number of consecutive times the Data Source must be in a breached condition for an alert to be raised.<br>Leave empty to use default value (Default: %s cycles"
 msgstr "Tirada jeer ee isku xigta ee Isha Xogta ay tahay in ay ku jirto xaalad jebinta ah si digniin loo kiciyo.<br>Bannaan u dhaaf si aad u isticmaasho qiimaha caadiga ah (Caadiga ah: %s wareeg"
 
@@ -4396,6 +4424,34 @@ msgstr "FIIRO GAAR AH:"
 #: thold_templates.php
 msgid "ERROR:"
 msgstr "KHALAD:"
+
+#~ msgid "Log action Consider Unknown Data as Zero"
+#~ msgstr "Diiwaangeli falka U qaado Xogta Aan La Aqoon Eber ahaan"
+
+#~ msgid "Weekend exemptions"
+#~ msgstr "Ka-dhaafitaannada dhammaadka toddobaadka"
+
+#~ msgid "Click 'Delete' to delete the following Threshold(s)."
+#~ msgstr "Guji 'Tirtir' si aad u tirtirto Xadka(yada) soo socda."
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, the upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta sare ee Xadka. Haddii aan la dejin, soohdinta sare ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiime dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, the lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta hoose ee Xadka. Haddii aan la dejin, soohdinta hoose ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiimayaal dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the upper bound Threshold. If not set, upper bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta sare ee Xadka. Haddii aan la dejin, soohdinta sare ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiime dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
+
+#, php-format
+#~ msgid "Specifies allowed deviation for the lower bound Threshold. If not set, lower bound Threshold will not be checked at all.  The unit of measure is an absolute values for 'Absolute Value' Type, and a Percentable for both '%% Deviation' and '%% Floating Average'"
+#~ msgstr "Waxay qeexaysaa leexashada la oggol yahay ee soohdinta hoose ee Xadka. Haddii aan la dejin, soohdinta hoose ee Xadka lama hubin doono haba yaraatee. Halbeegga cabbirku waa qiime dhab ah oo loogu talagalay Nooca 'Absolute Value', iyo Boqolley labadaba '%% Deviation' iyo '%% Floating Average'"
+
+#~ msgid "This Threshold will <b>NOT</b> be Templated.  You can select either By Graph where you will then select an existing Device, Graph and Data Source before creating your Threshold, or you can select Threshold Template which will allow you to create a Non Templated Threshold and corresponding Graph simultaneously"
+#~ msgstr "Xadkan <b>MA</b> yeelan doono Qaab-dhismeed. Waxaad dooran kartaa midkood Garaaf Ahaan halkaas oo aad ka dooran doonto Qalab jira, Garaafka iyo Isha Xogta ka hor intaadan abuurin Xadkaaga, ama waxaad dooran kartaa Qaab-dhismeedka Xadka kaas oo kuu oggolaanaya inaad isku mar abuurto Xad aan lahayn Qaab-dhismeed iyo Garaafka u dhigma"
 
 #~ msgid "Thresholds - Normal"
 #~ msgstr "Xadadka - Caadi"

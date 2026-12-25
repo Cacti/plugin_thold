@@ -1,0 +1,149 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/**
+ * Notification tokens, the queued object id, the queue placeholder name, bcc
+ * on separately sent mail and the limits a Time Based trap reports.
+ */
+
+function thold_test_notification_tokens_queue_and_bcc_restoredThreshold($subject) {
+		CactiStubs::$configOptions['thold_enable_per_thold_body'] = 'on';
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT base_value', 1000);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT hostname', '10.0.0.1');
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT s.name', 'Berlin');
+	
+		return [
+			'id'                     => 3,
+			'name'                   => 'CPU utilisation',
+			'name_cache'             => 'CPU utilisation',
+			'host_id'                => 2,
+			'local_graph_id'         => 7,
+			'data_source_name'       => 'traffic_in',
+			'data_type'              => 0,
+			'thold_type'             => 0,
+			'lastread'               => 50,
+			'thold_hi'               => 90,
+			'thold_low'              => 10,
+			'show_units'             => '',
+			'units_suffix'           => '',
+			'decimals'               => 2,
+			'location'               => 'rack 4',
+			'email_subject_restoral' => $subject,
+		];
+
+}
+
+function thold_test_notification_tokens_queue_and_bcc_timeBasedThreshold() {
+		return [
+			'name'                   => 'CPU',
+			'name_cache'             => 'CPU utilisation',
+			'thold_type'             => 2,
+			'thold_hi'               => 90,
+			'thold_low'              => 10,
+			'time_hi'                => 70,
+			'time_low'               => 30,
+			'time_warning_hi'        => 60,
+			'time_warning_low'       => 40,
+			'thold_template_id'      => 0,
+			'snmp_event_category'    => '',
+			'snmp_event_description' => '<HI>/<LOW>',
+		];
+
+}
+
+beforeAll(function () {
+		thold_load_source('includes/functions.php');
+		thold_load_source_always('includes/arrays.php');
+		thold_load_constants();
+	
+});
+
+beforeEach(function () {
+		CactiStubs::$configOptions['thold_from_email'] = 'cacti@example.org';
+		CactiStubs::$configOptions['thold_from_name']  = 'Cacti';
+	
+});
+
+it('restoral subject fills both spellings of the value tag', function ($tag) {
+		$thold = thold_test_notification_tokens_queue_and_bcc_restoredThreshold("back to normal, value $tag");
+
+		expect(get_email_subject('NORMAL', false, 50, false, true, $thold))->toBe('back to normal, value 50');
+	
+})->with(function () {
+		return [
+			'the tag the settings page documents' => ['<THRESHOLDVALUE>'],
+			'the tag earlier releases accepted'   => ['<THOLDVALUE>'],
+		];
+	
+});
+
+it('queued mail keeps the object id it was built with', function ($host, $expected) {
+		CactiStubs::$configOptions['thold_notification_queue'] = 'on';
+
+		thold_mail('ops@example.org', '', '', 'ALERT: CPU', 'Body', [], [], 0, $host);
+
+		$calls = CactiStubs::callsTo('db_execute_prepared');
+
+		expect($calls)->toHaveCount(1);
+		expect($calls[0]['params'][2])->toBe($expected);
+	
+})->with(function () {
+		return [
+			'a threshold id on the row' => [['id' => 2, 'thold_id' => 41], 41],
+			'only a device id'          => [['id' => 2], 2],
+		];
+	
+});
+
+it('queued payload without an id is stored with object id zero', function () {
+		$data = ['subject' => 'S'];
+		$host = [];
+
+		thold_notification_add('thold_mail', $data, 'id', 0, $host);
+
+		expect(CactiStubs::callsTo('db_execute_prepared')[0]['params'][2])->toBe(0);
+	
+});
+
+it('an unnamed object is queued with the correctly spelled placeholder', function () {
+		$data = ['data' => ['id' => 1]];
+		$host = [];
+
+		thold_notification_add('thold_cmd', $data, 'id', 0, $host);
+
+		expect(CactiStubs::callsTo('db_execute_prepared')[0]['params'][3])->toBe('Not Specified');
+	
+});
+
+it('separately sent mail keeps its bcc recipients', function () {
+		CactiStubs::$configOptions['thold_send_email_separately'] = 'on';
+		$host = ['id' => 2];
+
+		thold_mail('a@example.org,b@example.org', 'audit@example.org', '', 'ALERT: CPU', 'Body', [], [], 0, $host);
+
+		expect(array_column(CactiStubs::$mail, 'to'))->toBe(['a@example.org', 'b@example.org']);
+		expect(array_column(CactiStubs::$mail, 'bcc'))->toBe(['audit@example.org', 'audit@example.org']);
+	
+});
+
+it('time based trap reports the alert limits', function () {
+		$data = get_thold_snmp_data('traffic_in', thold_test_notification_tokens_queue_and_bcc_timeBasedThreshold(), ['hostname' => 'core-1'], 95);
+
+		expect($data['eventHigh'])->toBe(70);
+		expect($data['eventLow'])->toBe(30);
+		expect($data['eventDescription'])->toBe('70/30');
+	
+});
