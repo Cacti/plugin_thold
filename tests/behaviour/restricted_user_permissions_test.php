@@ -258,6 +258,30 @@ describe('Feature: the realm of a user gates every threshold action', function (
 		'resume'      => ['thold_threshold_resume_ack'],
 	]);
 
+	test('a notification action reports that it did not run when the user is refused', function ($action, $refuse) {
+		// Given a user without the realm, or one who may not view the threshold's graph
+		$refuse();
+
+		// When they try to acknowledge, suspend or resume notifications
+		// Then the action reports that it did not run
+		expect($action(7))->toBeFalse()
+			->and(bdd_restricted_write_count())->toBe(0);
+	})->with([
+		'acknowledge' => ['thold_threshold_ack'],
+		'suspend'     => ['thold_threshold_suspend_ack'],
+		'resume'      => ['thold_threshold_resume_ack'],
+	])->with([
+		'without the realm' => [function () {
+			CactiStubs::willAlwaysReturn('api_user_realm_auth', false);
+			CactiStubs::willAlwaysReturn('is_graph_allowed', true);
+			bdd_restricted_threshold_row(2);
+		}],
+		'on a forbidden graph' => [function () {
+			bdd_restricted_threshold_row(6);
+			CactiStubs::$allowedGraphs = [2];
+		}],
+	]);
+
 	test('a user who may view the graph enables or disables the threshold and resets its state', function ($action, $enabled) {
 		// Given a viewable graph
 		bdd_restricted_threshold_row(2);

@@ -2155,7 +2155,7 @@ msgstr ""
 msgid "Acknowledge Threshold"
 msgstr ""
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 msgid "Threshold unavailable."
 msgstr ""
 
