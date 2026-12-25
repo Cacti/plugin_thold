@@ -2,6 +2,9 @@
 
 --- 2.1 ---
 
+* Restore Linklight state styles, improve status and notification-list contrast, and use the same state styles for row pills and legends
+* Restore readable graph-side lists in Paper Plane and Graph Data labels in Paper Plane and Sunrise
+
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
 * Keep the Thresholds list controls reachable and repair the threshold and template creation wizard layout and notes
