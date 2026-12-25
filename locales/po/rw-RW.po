@@ -2283,7 +2283,7 @@ msgstr "Urwego ntarengwa rudashoboka: 'Urwego ntarengwa rw'Iburira ryo Hasi' ni 
 msgid "Acknowledge Threshold"
 msgstr "Emeza Urwego ntarengwa"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
