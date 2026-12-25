@@ -2283,7 +2283,7 @@ msgstr "Ọnụ ụzọ na-agaghị ekwe omume: 'Ọnụ ụzọ Ịdọ aka ná
 msgid "Acknowledge Threshold"
 msgstr "Kwenye Ọnụ ụzọ"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
