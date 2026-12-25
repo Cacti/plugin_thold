@@ -2284,7 +2284,7 @@ msgstr "Soglia impossibile: 'Soglia di avviso bassa' minore della 'Soglia di all
 msgid "Acknowledge Threshold"
 msgstr "Riconosci soglia"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
