@@ -293,3 +293,35 @@ td.tholdGraphDataLabel label {
 .tholdLegend .tholdLegendItem:not(.tholdRecovered) {
 	color: #202020;
 }
+
+/* Graph-side rows use a light surface, so their action glyphs need the light-theme palette. */
+.tholdGraphList .tholdGlyphEdit,
+.tholdGraphList .tholdEdit {
+	color: #666666;
+}
+
+.tholdGraphList .tholdGlyphDisable {
+	color: #990000;
+}
+
+.tholdGraphList .tholdGlyphEnable {
+	color: #006600;
+}
+
+.tholdGraphList .tholdGlyphChart {
+	color: #8a5c00;
+}
+
+.tholdGraphList .tholdGlyphLog {
+	color: #6b6b00;
+}
+
+.tholdGraphList .tholdGlyphAcknowledge,
+.tholdGraphList .tholdGlyphAcknowledgeResume,
+.tholdGraphList .tholdGlyphAcknowledgeSuspend {
+	color: #336600;
+}
+
+.tholdGraphList .tholdVRules {
+	color: #1b6ca8;
+}
