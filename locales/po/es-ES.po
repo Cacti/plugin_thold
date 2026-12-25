@@ -2284,7 +2284,7 @@ msgstr "¡Umbral imposible: 'Umbral de advertencia bajo' es menor que 'Umbral de
 msgid "Acknowledge Threshold"
 msgstr "Reconocer umbral"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
