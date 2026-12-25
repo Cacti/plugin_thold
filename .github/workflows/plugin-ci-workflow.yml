@@ -91,13 +91,17 @@ jobs:
         php tests/bin/validate-manifest.php
 
         # The unit suite stubs the database; these run the daemon queue, thread
-        # assignment, log key upgrade and graph alert against the real one.
+        # assignment, log key upgrade, graph alert, device counts and the
+        # acknowledgement prompt against the real one.
         export THOLD_DAEMON_DB_CHECK=1
         cd ../..
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-queue-db-check.php
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-worker-check.php
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/log-key-upgrade-check.php
         sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/daemon-graph-alert-check.php
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/device-row-count-check.php
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/ack-prompt-db-check.php
+        sudo --preserve-env=THOLD_DAEMON_DB_CHECK php plugins/thold/tests/bin/cli-smoke-check.php
 
         cd plugins/thold
         # Fail the step when either find or any php -l fails, not only the last command.
