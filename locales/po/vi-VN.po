@@ -2284,7 +2284,7 @@ msgstr "Ngưỡng không hợp lệ: 'Ngưỡng cảnh báo thấp' nhỏ hơn '
 msgid "Acknowledge Threshold"
 msgstr "Xác nhận ngưỡng"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
