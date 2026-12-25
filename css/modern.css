@@ -42,7 +42,7 @@
 }
 
 .deviceUnknownFull {
-	background-color: rgba(0, 0, 255, 0.6);
+	background-color: rgba(0, 0, 255, 0.8);
 	text-align: center;
 	white-space: nowrap;
 	width: 14%;
@@ -66,7 +66,7 @@
 }
 
 .deviceErrorFull {
-	background-color: rgba(117, 15, 125, 0.6);
+	background-color: rgba(117, 15, 125, 0.8);
 	text-align: center;
 	white-space: nowrap;
 	width: 14%;

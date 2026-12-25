@@ -260,43 +260,84 @@
 }
 
 .tholdGlyphEdit {
-	color: #b3b3b3;
+	color: #666666;
 }
 
 .tholdGlyphDisable {
-	color: #e06666;
+	color: #990000;
 }
 
 .tholdGlyphEnable {
-	color: #4caf50;
+	color: #006600;
 }
 
 .tholdGlyphChart {
-	color: #d6a13a;
+	color: #8a5c00;
 }
 
 .tholdGlyphLog {
-	color: #c7c04a;
+	color: #6b6b00;
 }
 
 .tholdGlyphAcknowledge {
-	color: #7cb342;
+	color: #336600;
 }
 
 .tholdGlyphAcknowledgeResume {
-	color: #7cb342;
+	color: #336600;
 }
 
 .tholdGlyphAcknowledgeSuspend {
-	color: #7cb342;
+	color: #336600;
 }
 
 /* Graph view action glyphs (toggle threshold VRULEs, create threshold) */
 .tholdVRules {
-	color: #4aa3df;
+	color: #1b6ca8;
 }
 
 .tholdEdit {
+	color: #666666;
+}
+
+/* Keep the brighter glyph palette for Linklight dark mode. */
+html[data-theme-color='dark'] .tholdGlyphEdit {
+	color: #b3b3b3;
+}
+
+html[data-theme-color='dark'] .tholdGlyphDisable {
+	color: #e06666;
+}
+
+html[data-theme-color='dark'] .tholdGlyphEnable {
+	color: #4caf50;
+}
+
+html[data-theme-color='dark'] .tholdGlyphChart {
+	color: #d6a13a;
+}
+
+html[data-theme-color='dark'] .tholdGlyphLog {
+	color: #c7c04a;
+}
+
+html[data-theme-color='dark'] .tholdGlyphAcknowledge {
+	color: #7cb342;
+}
+
+html[data-theme-color='dark'] .tholdGlyphAcknowledgeResume {
+	color: #7cb342;
+}
+
+html[data-theme-color='dark'] .tholdGlyphAcknowledgeSuspend {
+	color: #7cb342;
+}
+
+html[data-theme-color='dark'] .tholdVRules {
+	color: #4aa3df;
+}
+
+html[data-theme-color='dark'] .tholdEdit {
 	color: #b3b3b3;
 }
 
