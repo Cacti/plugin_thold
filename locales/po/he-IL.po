@@ -2284,7 +2284,7 @@ msgstr "סף בלתי אפשרי: 'סף אזהרה נמוך' קטן מ-'סף ה�
 msgid "Acknowledge Threshold"
 msgstr "אשר סף"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

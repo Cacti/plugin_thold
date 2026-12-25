@@ -2284,7 +2284,7 @@ msgstr "Unmöglicher Schwellenwert: 'Unterer Warn-Schwellenwert' ist kleiner als
 msgid "Acknowledge Threshold"
 msgstr "Schwellenwert bestätigen"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

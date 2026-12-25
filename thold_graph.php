@@ -95,22 +95,31 @@ switch(get_request_var('action')) {
 
 		break;
 	case 'ack_confirm':
-		thold_threshold_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold has been Acknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
+		if (thold_threshold_ack(get_filter_request_var('threshold_id'))) {
+			raise_message('reset_ack', __('The Threshold has been Acknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('reset_ack', __('Threshold unavailable.', 'thold'), MESSAGE_LEVEL_ERROR);
+		}
 
 		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'reset_ack':
-		thold_threshold_suspend_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold will no longer generate Alerts, Notifications, or execute commands.', 'thold'), MESSAGE_LEVEL_INFO);
+		if (thold_threshold_suspend_ack(get_filter_request_var('threshold_id'))) {
+			raise_message('reset_ack', __('The Threshold will no longer generate Alerts, Notifications, or execute commands.', 'thold'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('reset_ack', __('Threshold unavailable.', 'thold'), MESSAGE_LEVEL_ERROR);
+		}
 
 		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'resume_ack':
-		thold_threshold_resume_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold will restart generating Alerts.', 'thold'), MESSAGE_LEVEL_INFO);
+		if (thold_threshold_resume_ack(get_filter_request_var('threshold_id'))) {
+			raise_message('reset_ack', __('The Threshold will restart generating Alerts.', 'thold'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('reset_ack', __('Threshold unavailable.', 'thold'), MESSAGE_LEVEL_ERROR);
+		}
 
 		header('Location: thold_graph.php?action=thold');
 

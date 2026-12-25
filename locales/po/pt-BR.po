@@ -2284,7 +2284,7 @@ msgstr "Limiar impossível: 'Limiar de aviso baixo' menor que o 'Limiar de alert
 msgid "Acknowledge Threshold"
 msgstr "Reconhecer Limiar"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

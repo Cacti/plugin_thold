@@ -2284,7 +2284,7 @@ msgstr "不可能的阈值：“低警告阈值”小于“低警报阈值”！
 msgid "Acknowledge Threshold"
 msgstr "确认阈值"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

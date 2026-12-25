@@ -2284,7 +2284,7 @@ msgstr "Onmogelijke drempelwaarde: 'Lage waarschuwingsdrempelwaarde' kleiner dan
 msgid "Acknowledge Threshold"
 msgstr "Drempelwaarde bevestigen"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

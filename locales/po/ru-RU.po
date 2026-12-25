@@ -2284,7 +2284,7 @@ msgstr "Недопустимый порог: 'Нижний порог преду
 msgid "Acknowledge Threshold"
 msgstr "Подтвердить порог"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
