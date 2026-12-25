@@ -2284,7 +2284,7 @@ msgstr "Αδύνατο κατώφλι: Το 'Χαμηλό όριο προειδ�
 msgid "Acknowledge Threshold"
 msgstr "Άγνωστο όριο"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
