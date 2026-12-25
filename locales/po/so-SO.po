@@ -2283,7 +2283,7 @@ msgstr "Xadka aan suurtogalka ahayn: 'Xadka Digniinta Hoose' wuu ka yar yahay 'X
 msgid "Acknowledge Threshold"
 msgstr "Qir Xadka"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

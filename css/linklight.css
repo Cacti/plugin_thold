@@ -1,0 +1,352 @@
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2025 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ |                                                                         |
+ | This program is distributed in the hope that it will be useful,         |
+ | but WITHOUT ANY WARRANTY; without even the implied warranty of          |
+ | MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the           |
+ | GNU General Public License for more details.                            |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | This code is designed, written, and maintained by the Cacti Group. See  |
+ | about.php and/or the AUTHORS file for specific developer information.   |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+.deviceUpFull {
+	background-color: rgba(25, 142, 50, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.deviceDownFull {
+	background-color: rgba(255, 0, 0, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.deviceUnknownFull {
+	background-color: rgba(0, 0, 255, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.deviceDisabledFull {
+	background-color: rgba(161, 161, 161, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.deviceRecoveringFull {
+	background-color: rgba(255, 143, 30, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.deviceErrorFull {
+	background-color: rgba(117, 15, 125, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.deviceNotMonFull {
+	background-color: rgba(250, 253, 158, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdAlertNotify {
+	background-color: rgba(242, 25, 36, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdAlert2Warn {
+	background-color: rgba(193, 54, 113, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdWarningNotify {
+	background-color: rgba(251, 74, 20, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdReTriggerNotify {
+	background-color: rgba(200, 125, 88, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdReTriggerEvent {
+	background-color: rgba(191, 138, 34, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdTriggerEvent {
+	background-color: rgba(250, 253, 158, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdWarnTrigger {
+	background-color: rgba(151, 190, 64, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdRestoralNotify {
+	background-color: rgba(204, 255, 204, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdRestoralEvent {
+	background-color: rgba(205, 207, 196, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 11.11%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdRestore {
+	background-color: rgba(204, 255, 204, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdAlertTrigger {
+	background-color: rgba(242, 23, 33, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdReTrigger {
+	background-color: rgba(250, 116, 32, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdWarning {
+	background-color: rgba(255, 122, 48, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdAlert {
+	background-color: rgba(242, 25, 36, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdAckCol {
+	background-color: rgba(138, 43, 226, 0.2);
+}
+
+.tholdAcknowledgment {
+	background-color: rgba(138, 43, 226, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdBaseAlert {
+	background-color: rgba(251, 74, 20, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdNotice {
+	background-color: rgba(250, 253, 158, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdOk {
+	background-color: rgba(204, 255, 204, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdDisabled {
+	background-color: rgba(205, 207, 196, 0.2);
+	text-align: center;
+	white-space: nowrap;
+	width: 14%;
+	padding: 3px;
+	color: var(--ll-ink, #17222b);
+}
+
+.tholdGlyphEdit {
+	color: #666666;
+}
+
+.tholdGlyphDisable {
+	color: #990000;
+}
+
+.tholdGlyphEnable {
+	color: #006600;
+}
+
+.tholdGlyphChart {
+	color: #8a5c00;
+}
+
+.tholdGlyphLog {
+	color: #6b6b00;
+}
+
+.tholdGlyphAcknowledge {
+	color: #336600;
+}
+
+.tholdGlyphAcknowledgeResume {
+	color: #336600;
+}
+
+.tholdGlyphAcknowledgeSuspend {
+	color: #336600;
+}
+
+/* Graph view action glyphs (toggle threshold VRULEs, create threshold) */
+.tholdVRules {
+	color: #1b6ca8;
+}
+
+.tholdEdit {
+	color: #666666;
+}
+
+/* Keep the brighter glyph palette for Linklight dark mode. */
+html[data-theme-color='dark'] .tholdGlyphEdit {
+	color: #b3b3b3;
+}
+
+html[data-theme-color='dark'] .tholdGlyphDisable {
+	color: #e06666;
+}
+
+html[data-theme-color='dark'] .tholdGlyphEnable {
+	color: #4caf50;
+}
+
+html[data-theme-color='dark'] .tholdGlyphChart {
+	color: #d6a13a;
+}
+
+html[data-theme-color='dark'] .tholdGlyphLog {
+	color: #c7c04a;
+}
+
+html[data-theme-color='dark'] .tholdGlyphAcknowledge {
+	color: #7cb342;
+}
+
+html[data-theme-color='dark'] .tholdGlyphAcknowledgeResume {
+	color: #7cb342;
+}
+
+html[data-theme-color='dark'] .tholdGlyphAcknowledgeSuspend {
+	color: #7cb342;
+}
+
+html[data-theme-color='dark'] .tholdVRules {
+	color: #4aa3df;
+}
+
+html[data-theme-color='dark'] .tholdEdit {
+	color: #b3b3b3;
+}
+
+.tholdLog {
+	white-space: pre-wrap !important;
+}
+
+/* Leave room for the console list's checkbox column at the right edge. */
+form#chk[action='thold.php'] .selectable td:not(:first-child),
+form#chk[action='thold.php'] .tableHeader th:not(:first-child) {
+	padding-inline: 3px;
+}

@@ -2284,7 +2284,7 @@ msgstr "असंभव थ्रेशोल्ड: 'निम्न चेत�
 msgid "Acknowledge Threshold"
 msgstr "थ्रेशोल्ड स्वीकार करें"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

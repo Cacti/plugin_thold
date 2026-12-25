@@ -1064,17 +1064,43 @@ function thold_cdef_form_field(array $thold_data): array {
  */
 function thold_baseline_list_cells(array $thold_data, int|string|null $decimals, int|float|string|false|null $baseu, bool|string $suffix, bool $show_units, string|false|null $units_suffix, array $timearray): void {
 	$hi      = thold_format_number($thold_data['thold_hi'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-	$hi_var  = thold_format_number($thold_data['bl_pct_up'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+	$hi_var  = thold_format_baseline_deviation($thold_data['bl_pct_up'], $thold_data['bl_type'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 	$low     = thold_format_number($thold_data['thold_low'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
-	$low_var = thold_format_number($thold_data['bl_pct_down'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
+	$low_var = thold_format_baseline_deviation($thold_data['bl_pct_down'], $thold_data['bl_type'], $decimals, $baseu, $suffix, $show_units, $units_suffix);
 
-	$deviation_suffix = thold_baseline_uses_percent($thold_data['bl_type']) ? ' %' : '';
-
-	form_selectable_cell($hi != '' ? $hi . ' [ ' . $hi_var . " $deviation_suffix ]" : '-', $thold_data['id'], '', 'right');
-	form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . " $deviation_suffix ]" : '-', $thold_data['id'], '', 'right');
+	form_selectable_cell($hi != '' ? $hi . ' [ ' . $hi_var . ' ]' : '-', $thold_data['id'], '', 'right');
+	form_selectable_cell($low != '' ? $low . ' [ ' . $low_var . ' ]' : '-', $thold_data['id'], '', 'right');
 
 	form_selectable_cell('<i>' . plugin_thold_duration_convert($thold_data['local_data_id'], $thold_data['bl_fail_trigger'], 'alert') . '</i>', $thold_data['id'], '', 'right');
 	form_selectable_cell(thold_baseline_range_label($timearray, $thold_data['bl_ref_time_range'], $thold_data['rrd_step']), $thold_data['id'], '', 'right');
+}
+
+/**
+ * Format a baseline deviation for display.
+ *
+ * A percentage deviation is a plain number followed by '%': the data source's
+ * units and magnitude prefixes describe the measured value, not the deviation.
+ * An absolute deviation is in the data source's units, so it is formatted like
+ * the limits.
+ *
+ * @param mixed $value The configured deviation.
+ * @param int|string $type The configured baseline type.
+ * @param int|string|null $decimals Decimal places.
+ * @param int|float|string|false|null $baseu Number formatting base.
+ * @param bool|string $suffix Whether to show the magnitude suffix.
+ * @param bool $show_units Whether to display the configured units.
+ * @param string|false|null $units_suffix Configured units.
+ *
+ * @return string The formatted deviation, or '-' when it is not numeric.
+ */
+function thold_format_baseline_deviation(mixed $value, int|string $type, int|string|null $decimals, int|float|string|false|null $baseu, bool|string $suffix, bool $show_units, string|false|null $units_suffix): string {
+	if (!thold_baseline_uses_percent($type)) {
+		return thold_format_number($value, $decimals, $baseu, $suffix, $show_units, $units_suffix);
+	}
+
+	$number = thold_format_number($value, $decimals, $baseu, false, false, '');
+
+	return $number === '-' ? $number : $number . ' %';
 }
 
 /**

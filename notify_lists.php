@@ -1700,7 +1700,7 @@ function thold_notify_list_tholds(string $header_label): void {
 
 			if (!empty($row['notify_alert'])) {
 				if (get_request_var('id') == $row['notify_alert']) {
-					$alert_stat .= (strlen($alert_stat) ? ', ' : '') . "<span class='deviceUp'>" . __('Current List', 'thold') . '</span>';
+					$alert_stat .= (strlen($alert_stat) ? ', ' : '') . "<span class='tholdCurrentList'>" . __('Current List', 'thold') . '</span>';
 				} else {
 					$alert_info = db_fetch_cell_prepared('SELECT name
 						FROM plugin_notification_lists
@@ -1728,7 +1728,7 @@ function thold_notify_list_tholds(string $header_label): void {
 
 			if (!empty($row['notify_warning'])) {
 				if (get_request_var('id') == $row['notify_warning']) {
-					$warn_stat .= (strlen($warn_stat) ? ', ' : '') . "<span class='deviceUp'>" . __('Current List', 'thold') . '</span>';
+					$warn_stat .= (strlen($warn_stat) ? ', ' : '') . "<span class='tholdCurrentList'>" . __('Current List', 'thold') . '</span>';
 				} else {
 					$warn_list = db_fetch_cell_prepared('SELECT name
 						FROM plugin_notification_lists
@@ -1950,7 +1950,7 @@ function thold_notify_list_templates(string $header_label): void {
 
 			if (!empty($row['notify_alert'])) {
 				if (get_request_var('id') == $row['notify_alert']) {
-					$alert_stat .= (strlen($alert_stat) ? ', ' : '') . "<span class='deviceUp'>" . __('Current List', 'thold') . '</span>';
+					$alert_stat .= (strlen($alert_stat) ? ', ' : '') . "<span class='tholdCurrentList'>" . __('Current List', 'thold') . '</span>';
 				} else {
 					$alert_info = db_fetch_cell_prepared('SELECT name
 						FROM plugin_notification_lists
@@ -1978,7 +1978,7 @@ function thold_notify_list_templates(string $header_label): void {
 
 			if (!empty($row['notify_warning'])) {
 				if (get_request_var('id') == $row['notify_warning']) {
-					$warn_stat .= (strlen($warn_stat) ? ', ' : '') . "<span class='deviceUp'>" . __('Current List', 'thold') . '</span>';
+					$warn_stat .= (strlen($warn_stat) ? ', ' : '') . "<span class='tholdCurrentList'>" . __('Current List', 'thold') . '</span>';
 				} else {
 					$warn_list = db_fetch_cell_prepared('SELECT name
 						FROM plugin_notification_lists

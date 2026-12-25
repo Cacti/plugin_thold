@@ -2284,7 +2284,7 @@ msgstr "不可能なしきい値：「低警告しきい値」が「低アラー
 msgid "Acknowledge Threshold"
 msgstr "しきい値を確認応答"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

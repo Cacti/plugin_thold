@@ -65,3 +65,34 @@ span.thold-pill {
 	background-color: #176d6d;
 	color: #ffffff;
 }
+
+/* Use the same state classes for the legend and the rows. */
+.tholdLegend {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--thold-chip-min, 8ch), 1fr));
+	gap: 4px;
+	width: 100%;
+}
+
+.tholdLegendFooter {
+	display: table;
+	width: 100%;
+	margin: 8px auto 0;
+}
+
+.tholdLegend .tholdLegendItem {
+	box-sizing: border-box;
+	width: 100%;
+	text-align: center;
+	white-space: nowrap;
+	padding: 4px 6px;
+	border-radius: 3px;
+}
+
+.tholdCurrentList {
+	background-color: #e8f5e9;
+	color: #1e4f2b;
+	border-radius: 3px;
+	padding: 1px 4px;
+	font-weight: 600;
+}

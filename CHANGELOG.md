@@ -2,6 +2,9 @@
 
 --- 2.1 ---
 
+* Restore Linklight state styles, improve status and notification-list contrast, and use the same state styles for row pills and legends
+* Restore readable graph-side lists in Paper Plane and Graph Data labels in Paper Plane and Sunrise
+
 * issue#1012: Use the previous counter sample when a daemon batch contains multiple readings for one threshold
 * issue#1013: Use the same upgrade lock for legacy migrations, automatic schema repairs and standard upgrades
 * Keep the Thresholds list controls reachable and repair the threshold and template creation wizard layout and notes
@@ -20,6 +23,8 @@
 * issue#1033: Reuse joined host status and metadata during threshold evaluation
 * issue#1035: Preserve threshold and notification settings on saves and upgrades, isolate Threshold Daemon work by collector, and keep processing after an invalid notification
 * issue#1039: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
+* issue#1056: Exercise the acknowledgment prompt from the CLI and verify device counts and host status restoration
+* issue#1066: Report Threshold unavailable when an Acknowledge, Suspend or Resume Notifications action is not allowed, and show percentage baseline deviations without the data source's units
 * feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
 
 --- 2.0.1 ---

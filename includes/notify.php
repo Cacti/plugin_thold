@@ -1171,6 +1171,124 @@ function thold_html_to_text(string $html): string {
 	return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
 
+/**
+ * thold_first_recipient - the first address of a recipient list. The list is split on the commas
+ * that are outside double quotes and angle brackets, so "Last, First" <a@example.org> is one
+ * recipient. (Core's parse_email_details() splits on every comma.)
+ *
+ * @param string $to Comma-separated recipients, each a bare address or "Name" <address>.
+ *
+ * @return array{name: string, email: string}|null The first recipient with an address, or null.
+ */
+function thold_first_recipient(string $to): ?array {
+	$parts   = [];
+	$current = '';
+	$quoted  = false;
+	$angle   = false;
+	$length  = strlen($to);
+
+	for ($i = 0; $i < $length; $i++) {
+		$char = $to[$i];
+
+		if ($quoted && $char === '\\' && $i + 1 < $length) {
+			$current .= $char . $to[++$i];
+
+			continue;
+		}
+
+		if ($char === '"' && !$angle) {
+			$quoted = !$quoted;
+		} elseif (!$quoted && $char === '<') {
+			$angle = true;
+		} elseif (!$quoted && $char === '>') {
+			$angle = false;
+		} elseif ($char === ',' && !$quoted && !$angle) {
+			$parts[] = $current;
+			$current = '';
+
+			continue;
+		}
+
+		$current .= $char;
+	}
+
+	$parts[] = $current;
+
+	foreach ($parts as $part) {
+		$part = trim($part);
+
+		if (preg_match('/^(.*?)\s*<([^<>]+)>$/s', $part, $m) === 1) {
+			$name  = trim($m[1]);
+			$email = trim($m[2]);
+
+			if (strlen($name) >= 2 && $name[0] === '"' && str_ends_with($name, '"')) {
+				$name = stripslashes(substr($name, 1, -1));
+			}
+		} else {
+			$name  = '';
+			$email = $part;
+		}
+
+		if ($email !== '') {
+			return ['name' => $name, 'email' => $email];
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Dispatch threshold alert mail through Cacti's notification API when it can
+ * carry the message, and through mailer() otherwise.
+ *
+ * mailer() is used when the core has no notification API, when the API's
+ * dependencies are missing, when the headers or attachments are given in a form
+ * the API cannot carry (it accepts arrays only), and whenever the API reports a
+ * failed delivery, so that an alert is not lost because the API cannot run here.
+ *
+ * @param array{0: string, 1: string}|string $from
+ * @param array<int|string, mixed>|string    $headers
+ */
+function thold_dispatch_mail(array|string $from, string $to, string $cc, string $bcc, string $replyto,
+	string $subject, string $html, string $text, mixed $attachments, array|string $headers, bool $is_html): string {
+	$api_usable = function_exists('api_notification_send')
+		&& function_exists('api_notification_email_supports_multiple_to')
+		&& api_notification_email_supports_multiple_to()
+		&& (!function_exists('api_notification_dependencies_available') || api_notification_dependencies_available())
+		&& is_array($headers)
+		&& ($attachments === null || $attachments === '' || is_array($attachments));
+
+	if ($api_usable) {
+		// The first recipient is the primary one; the 'to' option carries the full list.
+		$first   = thold_first_recipient($to);
+		$primary = ($first !== null ? [$first] : $to);
+
+		$options = [
+			'email' => [
+				'from'        => $from,
+				'to'          => $to,
+				'cc'          => $cc !== '' ? $cc : null,
+				'bcc'         => $bcc !== '' ? $bcc : null,
+				'reply_to'    => $replyto !== '' ? $replyto : null,
+				'text'        => $text,
+				'attachments' => is_array($attachments) ? $attachments : [],
+				'headers'     => $headers,
+				'html'        => $is_html,
+			],
+		];
+
+		if (api_notification_send($subject, $html, $primary, ['email'], $options)) {
+			return '';
+		}
+
+		// The API may have delivered to some recipients before it failed, and mailer() then sends
+		// to all of them again. A duplicate alert is accepted over a lost one.
+		cacti_log('WARNING: api_notification_send() failed for threshold mail, retrying with mailer()', false, 'THOLD');
+	}
+
+	return (string) mailer($from, $to, $cc, $bcc, $replyto, $subject, $html, $text, $attachments, $headers, $is_html);
+}
+
 // Sends a group of graphs to a user
 /**
  * thold_mail - sends (or, when the notification queue is enabled, enqueues) a threshold/device
@@ -1367,7 +1485,7 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 
 			thold_notification_add($topic, $data, 'id', $notify_list_id, $host);
 		} else {
-			$any_error = mailer(
+			$any_error = thold_dispatch_mail(
 				[$from_email, $from_name],
 				$to_email,
 				'',
@@ -1415,7 +1533,7 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
 
 					thold_notification_add($topic, $data, 'id', $notify_list_id, $host);
 				} else {
-					$error = mailer(
+					$error = thold_dispatch_mail(
 						[$from_email, $from_name],
 						$to,
 						'',

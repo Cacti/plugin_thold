@@ -2282,7 +2282,7 @@ msgstr "Немогућ праг: 'Доњи праг упозорења' је м�
 msgid "Acknowledge Threshold"
 msgstr "Потврди праг"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

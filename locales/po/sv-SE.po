@@ -2284,7 +2284,7 @@ msgstr "Omöjligt tröskelvärde: den nedre varningströskeln är lägre än den
 msgid "Acknowledge Threshold"
 msgstr "Bekräfta tröskelvärde"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."

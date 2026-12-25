@@ -288,6 +288,35 @@ describe('Feature: an operator acknowledges an alerting threshold', function () 
 		'resume'  => ['thold_threshold_resume_ack', 'by User[7] TH[5]'],
 	]);
 
+	test('each notification action reports that it ran for an allowed operator', function ($action) {
+		// Given an allowed operator
+		bdd_ack_operator();
+
+		// When the operator acknowledges, suspends or resumes threshold 5
+		// Then the action reports that it ran
+		expect($action(5))->toBeTrue();
+	})->with([
+		'acknowledge' => ['thold_threshold_ack'],
+		'suspend'     => ['thold_threshold_suspend_ack'],
+		'resume'      => ['thold_threshold_resume_ack'],
+	]);
+
+	test('each notification action reports that it did not run for a threshold that does not exist', function ($action) {
+		// Given an operator and no threshold 404
+		$GLOBALS['config']['is_web'] = true;
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT local_graph_id, local_data_id', []);
+
+		// When the operator acts on it
+		// Then the action reports that it did not run, and nothing is written
+		expect($action(404))->toBeFalse()
+			->and(bdd_ack_updates())->toBe([])
+			->and(CactiStubs::callsTo('sql_save'))->toBe([]);
+	})->with([
+		'acknowledge' => ['thold_threshold_ack'],
+		'suspend'     => ['thold_threshold_suspend_ack'],
+		'resume'      => ['thold_threshold_resume_ack'],
+	]);
+
 	test('nothing is acknowledged for a threshold that does not exist', function () {
 		// Given an operator and no threshold 404
 		$GLOBALS['config']['is_web'] = true;

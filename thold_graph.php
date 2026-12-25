@@ -95,22 +95,31 @@ switch(get_request_var('action')) {
 
 		break;
 	case 'ack_confirm':
-		thold_threshold_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold has been Acknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
+		if (thold_threshold_ack(get_filter_request_var('threshold_id'))) {
+			raise_message('reset_ack', __('The Threshold has been Acknowledged.', 'thold'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('reset_ack', __('Threshold unavailable.', 'thold'), MESSAGE_LEVEL_ERROR);
+		}
 
 		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'reset_ack':
-		thold_threshold_suspend_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold will no longer generate Alerts, Notifications, or execute commands.', 'thold'), MESSAGE_LEVEL_INFO);
+		if (thold_threshold_suspend_ack(get_filter_request_var('threshold_id'))) {
+			raise_message('reset_ack', __('The Threshold will no longer generate Alerts, Notifications, or execute commands.', 'thold'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('reset_ack', __('Threshold unavailable.', 'thold'), MESSAGE_LEVEL_ERROR);
+		}
 
 		header('Location: thold_graph.php?action=thold');
 
 		break;
 	case 'resume_ack':
-		thold_threshold_resume_ack(get_filter_request_var('threshold_id'));
-		raise_message('reset_ack', __('The Threshold will restart generating Alerts.', 'thold'), MESSAGE_LEVEL_INFO);
+		if (thold_threshold_resume_ack(get_filter_request_var('threshold_id'))) {
+			raise_message('reset_ack', __('The Threshold will restart generating Alerts.', 'thold'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('reset_ack', __('Threshold unavailable.', 'thold'), MESSAGE_LEVEL_ERROR);
+		}
 
 		header('Location: thold_graph.php?action=thold');
 
@@ -495,6 +504,7 @@ function tholds(): void {
 
 	print $nav;
 
+	print '<div class="tholdGraphList">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -826,6 +836,7 @@ function tholds(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($tholds)) {
 		print $nav;
@@ -1071,6 +1082,7 @@ function hosts(): void {
 
 	print $nav;
 
+	print '<div class="tholdGraphList">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -1227,6 +1239,7 @@ function hosts(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($hosts)) {
 		print $nav;
@@ -1630,6 +1643,7 @@ function thold_show_log(): void {
 
 	print $nav;
 
+	print '<div class="tholdGraphList">';
 	html_start_box('', '100%', false, '3', 'center', '');
 
 	$display_text = [
@@ -1718,6 +1732,7 @@ function thold_show_log(): void {
 	}
 
 	html_end_box(false);
+	print '</div>';
 
 	if (cacti_sizeof($logs)) {
 		print $nav;

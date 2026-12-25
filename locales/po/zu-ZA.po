@@ -2283,7 +2283,7 @@ msgstr "Umkhawulo ongenzeki: 'Umkhawulo Wesexwayiso Esiphansi' mncane kuno-'Umkh
 msgid "Acknowledge Threshold"
 msgstr "Qinisekisa Umkhawulo"
 
-#: includes/threshold_api.php
+#: includes/threshold_api.php thold_graph.php
 #, fuzzy
 #| msgid "Threshold Mail"
 msgid "Threshold unavailable."
