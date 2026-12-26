@@ -26,6 +26,7 @@
 * issue#1039: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 * issue#1056: Exercise the acknowledgment prompt from the CLI and verify device counts and host status restoration
 * issue#1066: Report Threshold unavailable when an Acknowledge, Suspend or Resume Notifications action is not allowed, and show percentage baseline deviations without the data source's units
+* feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
 
 --- 2.0.1 ---
 
