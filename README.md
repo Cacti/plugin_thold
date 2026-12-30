@@ -300,10 +300,13 @@ variables that hold no value.  Thold refuses, also when the command would be har
   shell, and `$(( ))` with an element of an array or the output of a program other
   than `date`, `cat`, `stat -c %Y` and similar;
 - the words `function`, `select`, `coproc`, `let` and `alias`, and `for NAME do` on one
-  line.  Write `name() { }`, `N=$((N + 1))` and `for NAME in "$@"; do`;
+  line.  Write `name() { ...; }` in place of `function name() { ...; }`,
+  `N=$((N + 1))` in place of `let N=N+1`, and `for NAME in "$@"; do`;
 - a shell, a database client or another program that reads code from its input,
   unless its input is a here-document, a file that the command only names there, or the text of
-  `echo` or `printf` without a value.
+  `echo` or `printf` without a value.  In place of
+  `/opt/gen.sh "$THOLD_HOSTNAME" | mysql db`, put the whole pipe into a script and
+  call that with the variable as an argument: `/opt/load.sh "$THOLD_HOSTNAME"`.
 
 The form does not save such a command.  A tag that another plugin adds is checked
 when the command runs.  Thold does not run a command that was saved by an earlier

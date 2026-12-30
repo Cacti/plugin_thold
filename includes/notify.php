@@ -694,12 +694,12 @@ function thold_command_help(): string {
 function thold_command_problem_text(string $problem): string {
 	$reasons = [
 		'program'  => __('a replacement tag stands where the name of a program or script belongs.', 'thold'),
-		'code'     => __('a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk.', 'thold'),
+		'code'     => __('a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk, or in the output that goes by | or <<< to a program such as mysql or sh.  Put the whole pipe into a script, and call the script with the tag or the variable as an argument.', 'thold'),
 		'document' => __('a replacement tag stands in a here-document whose delimiter is quoted.', 'thold'),
 		'format'   => __('a replacement tag or a THOLD_ variable stands in the format of printf.  Write %%s there, and put the tag behind the format.', 'thold'),
 		'position' => __('a replacement tag or a THOLD_ variable stands where it cannot be passed as text, for example in the name of a file behind > or <, in ${ }, $(( )) or [[ ]], where the shell expects a number, behind a backslash, or in a variable or $( ) without double quotes around it; or the command has an expansion, a calculation or a list of the shell that Thold does not follow, such as ${!NAME}.', 'thold'),
 		'option'   => __('a replacement tag stands where the program could read its text as an option or as the name of a file.  Put -- in front of it if the program supports that, or some text of your own.', 'thold'),
-		'stored'   => __('it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow.', 'thold'),
+		'stored'   => __('it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow.  Without a tag, beside a THOLD_ variable, write NAME() { ...; } in place of function NAME() { ...; }.', 'thold'),
 		'syntax'   => __('a quote or a bracket is not closed.', 'thold'),
 		'unknown'  => __('it is not clear which program runs, because a variable stands in its place or a command such as sudo has an option that Thold does not know.', 'thold'),
 		'queued'   => __('it was queued by an earlier version of Thold, with a replacement tag inside quotes.  The next one will run.', 'thold'),

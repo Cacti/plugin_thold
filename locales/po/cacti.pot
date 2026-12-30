@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thold 2.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-29 22:49-0800\n"
+"POT-Creation-Date: 2026-12-29 22:53-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1307,7 +1307,7 @@ msgid "a replacement tag stands where the name of a program or script belongs."
 msgstr ""
 
 #: includes/notify.php
-msgid "a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk."
+msgid "a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk, or in the output that goes by | or <<< to a program such as mysql or sh.  Put the whole pipe into a script, and call the script with the tag or the variable as an argument."
 msgstr ""
 
 #: includes/notify.php
@@ -1328,7 +1328,7 @@ msgid "a replacement tag stands where the program could read its text as an opti
 msgstr ""
 
 #: includes/notify.php
-msgid "it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow."
+msgid "it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow.  Without a tag, beside a THOLD_ variable, write NAME() { ...; } in place of function NAME() { ...; }."
 msgstr ""
 
 #: includes/notify.php
