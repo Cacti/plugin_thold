@@ -1117,6 +1117,10 @@ it('a part of an argument can be used in a command without a tag', function () {
 		expect(thold_check_command('sh -c \'logger -- "${1:0:20}" "${HOME:1:2}"; shift; for i; do logger -- "$i"; done\' x "$THOLD_NOTES"')->problem())->toBe('');
 });
 
+it('the log shows how to write the format of printf', function () {
+		expect(thold_command_problem_text('format'))->toContain('Write %s there,');
+});
+
 it('a value cannot stand in the format of printf', function (string $command, string $problem = 'format') {
 		expect(thold_check_command($command)->problem())->toBe($problem);
 
