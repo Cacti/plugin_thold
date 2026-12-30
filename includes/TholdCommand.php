@@ -487,7 +487,7 @@ class TholdCommand {
 				$start = $i;
 				$out .= $c === '`' ? $this->scanBackticks($s, $i, '') : $this->scanDollar($s, $i, true);
 
-				if ($i === $start + 1 && preg_match('/\G\w+/', $s, $match, 0, $i)) {
+				if ($i === $start + 1 && preg_match('/\G(?:\w+|[@*])/', $s, $match, 0, $i)) {
 					$out .= $match[0];
 					$i   += strlen($match[0]);
 				}
