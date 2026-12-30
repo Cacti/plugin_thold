@@ -1084,6 +1084,7 @@ function thold_setup_database(): void {
 	$data['columns'][] = ['name' => 'id', 'type' => 'int(12)', 'NULL' => false, 'unsigned' => true, 'auto_increment' => true];
 	$data['columns'][] = ['name' => 'poller_id', 'type' => 'int(10)', 'unsigned' => true, 'NULL' => false, 'default' => '1'];
 	$data['columns'][] = ['name' => 'host_id', 'type' => 'int(12)', 'unsigned' => true, 'NULL' => false];
+	$data['columns'][] = ['name' => 'withheld', 'type' => 'char(3)', 'NULL' => false, 'default' => ''];
 
 	$data['primary']   = 'id';
 	$data['type']      = 'InnoDB';

@@ -110,13 +110,13 @@ afterEach(function () {
 it('a remote poller records its own id', function () {
 		$sql = thold_test_host_failed_poller_id_rebuildOn(3);
 
-		expect($sql)->toContain('(poller_id, host_id)');
-		expect($sql)->toContain('VALUES (3, 77)');
+		expect($sql)->toContain('(poller_id, host_id, withheld)');
+		expect($sql)->toContain('VALUES (3, 77, "")');
 	
 });
 
 it('the main poller records one', function () {
-		expect(thold_test_host_failed_poller_id_rebuildOn(1))->toContain('VALUES (1, 77)');
+		expect(thold_test_host_failed_poller_id_rebuildOn(1))->toContain('VALUES (1, 77, "")');
 	
 });
 

@@ -405,6 +405,55 @@ describe('Feature: a device that is down is announced', function () {
 			->and(bdd_devstat_logged('WARNING: Device[42] Hostname[core-rtr.example.org] is DOWN. Only logging, maint device'))->toBeTrue();
 	});
 
+	test('a device that goes down in a maintenance window is announced when the window ends', function (int $storage) {
+		// Given a device that is still down, whose notice was withheld in an earlier poll
+		$failed = [['id' => 5, 'poller_id' => 1, 'host_id' => 42, 'withheld' => 'on']];
+
+		// When the host status pass runs after the window
+		bdd_devstat_run(['failed' => $failed, 'device' => bdd_devstat_down(), 'down' => [bdd_devstat_down()], 'rebuild' => [bdd_devstat_down()], 'options' => ['remote_storage_method' => $storage]]);
+
+		// Then the lookup includes that device whatever its count is, the notice is mailed and the record no longer withholds one
+		$lookup = array_values(array_filter(CactiStubs::callsTo('db_fetch_assoc_prepared'), fn ($call) => strpos($call['sql'], 'availability_method') !== false))[0];
+
+		expect($lookup['sql'])->toContain('status_event_count > IF(')->toContain('AND id IN (42)')
+			->and(substr_count($lookup['sql'], '?'))->toBe(count($lookup['params']))
+			->and(CactiStubs::$mail)->toHaveCount(1)
+			->and(bdd_devstat_rebuilt())->toEndWith('(poller_id, host_id, withheld) VALUES (1, 42, "")');
+	})->with([0, 1]);
+
+	test('a notice that is withheld is kept until the window ends and logged once', function (array $failed, bool $logged) {
+		// Given a down device in a maintenance window
+		bdd_devstat_maintenance();
+
+		// When the host status pass runs
+		bdd_devstat_run(['failed' => $failed, 'device' => bdd_devstat_down(), 'down' => [bdd_devstat_down()], 'rebuild' => [bdd_devstat_down()]]);
+
+		// Then it is recorded, and only the first poll logs it
+		expect(CactiStubs::$mail)->toBe([])
+			->and(bdd_devstat_rebuilt())->toEndWith('VALUES (1, 42, "on")')
+			->and(bdd_devstat_logged('is DOWN. Only logging, maint device'))->toBe($logged);
+	})->with([
+		'in the first poll' => [[], true],
+		'in a later poll'   => [[['id' => 5, 'poller_id' => 1, 'host_id' => 42, 'withheld' => 'on']], false],
+	]);
+
+	test('the recovery of a device whose notice was withheld is announced', function () {
+		$failed = [['id' => 5, 'poller_id' => 1, 'host_id' => 42, 'withheld' => 'on']];
+
+		bdd_devstat_run(['failed' => $failed, 'device' => bdd_devstat_up()]);
+
+		// An earlier DOWN notice may have been sent before the window
+		expect(CactiStubs::$mail)->toHaveCount(1);
+	});
+
+	test('without the column of a later upgrade the table is rebuilt as before', function () {
+		CactiStubs::willAlwaysReturn('db_column_exists', false);
+
+		bdd_devstat_run(['down' => [bdd_devstat_down()], 'rebuild' => [bdd_devstat_down()]]);
+
+		expect(bdd_devstat_rebuilt())->toEndWith('(poller_id, host_id) VALUES (1, 42)');
+	});
+
 	test('plugins are given the subject, message and addresses of a down device', function () {
 		// Given a down device
 		// When the host status pass runs
@@ -554,7 +603,7 @@ describe('Feature: the table of failed devices follows the poll', function () {
 		$truncated = array_filter(CactiStubs::callsTo('db_execute'), fn ($call) => strpos($call['sql'], 'TRUNCATE plugin_thold_host_failed') !== false);
 
 		expect($truncated)->toHaveCount(1)
-			->and(bdd_devstat_rebuilt())->toContain('VALUES (1, 42), (1, 43)');
+			->and(bdd_devstat_rebuilt())->toContain('VALUES (1, 42, ""), (1, 43, "")');
 	});
 
 	test('a recovering device is recorded only when it was already failed', function () {
@@ -569,7 +618,7 @@ describe('Feature: the table of failed devices follows the poll', function () {
 		bdd_devstat_run($setup);
 
 		// Then only device 43 is written back
-		expect(bdd_devstat_rebuilt())->toContain('VALUES (1, 43)')
+		expect(bdd_devstat_rebuilt())->toContain('VALUES (1, 43, "")')
 			->and(bdd_devstat_rebuilt())->not->toContain('44');
 	});
 
@@ -589,6 +638,6 @@ describe('Feature: the table of failed devices follows the poll', function () {
 
 		expect($scoped)->toHaveCount(3)
 			->and(bdd_devstat_deleted('poller_id'))->toBe([3])
-			->and(bdd_devstat_rebuilt())->toContain('VALUES (3, 42)');
+			->and(bdd_devstat_rebuilt())->toContain('VALUES (3, 42, "")');
 	});
 });
