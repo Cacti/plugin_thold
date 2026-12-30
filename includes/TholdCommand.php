@@ -432,8 +432,9 @@ class TholdCommand {
 			}
 
 			// Only echo and printf are sure to write what stands in the command
-			$fixed = in_array($words[0]['text'] ?? '', ['echo', 'printf'], true) && $input === '' &&
-				array_filter($words, fn (array $word): bool => $word['tag'] || $word['variable'] || $word['named'] || $this->expands($this->withoutPlainOutput($word['text']))) === [];
+			$prints = in_array($words[0]['text'] ?? '', ['echo', 'printf'], true);
+			$values = array_filter($words, fn (array $word): bool => $word['tag'] || $word['variable'] || $word['named'] || $this->expands($this->withoutPlainOutput($word['text'])));
+			$fixed  = $prints && $values === [] && $input === '';
 
 			$piped  = str_starts_with($end, '|') && $end !== '||' ? $fixed && $piped === null : null;
 			$words  = [];
