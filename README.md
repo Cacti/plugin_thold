@@ -301,8 +301,11 @@ code by name, but not all of them, and it cannot check your own scripts or a scr
 that the command writes and then runs.  If a script passes an argument on to a
 program that reads code, the script must quote it.
 
-On Windows the value stands in double quotes, and the characters `"` and `%` are
-removed from it.  Use a tag instead of `%THOLD_HOSTNAME%` on the command line
+On Windows the value stands in double quotes, and each character of it that is not a
+letter, a digit, a space or one of `. _ : / @ + - # ,` becomes a `_`.  The `THOLD_`
+variables keep the full text.  A command with a tag must not have `\"`, `^"` or `""`
+inside an argument, and no `\` directly in front of a closing quote or a tag: cmd.exe
+and the program do not agree on where such an argument ends.  Use a tag instead of `%THOLD_HOSTNAME%` on the command line
 there; in a script, use the variable.
 
 ### Threshold Daemon and command line scripts

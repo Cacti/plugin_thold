@@ -34,7 +34,9 @@
  *
  * cmd.exe replaces %NAME% before it reads the quotes, so a reference does not
  * help on Windows. There the value stands in the command text, inside double
- * quotes and without the characters that quotes do not protect.
+ * quotes, and each character outside a short list of safe ones becomes a "_". cmd.exe
+ * and the program each read the quotes with rules of their own, so a command in
+ * which the two disagree is refused.
  *
  * The shell can read a variable as an expression or as code later. So a variable
  * that the command gives a value counts as a tag wherever it is used, and so do
@@ -1332,6 +1334,7 @@ class TholdCommand {
 
 		if ($this->tagged) {
 			$this->checkWindowsPrograms($s);
+			$this->checkWindowsQuotes(str_replace(self::NUMBER_END, '', $s));
 		}
 
 		$place  = 0;
@@ -1353,7 +1356,7 @@ class TholdCommand {
 					$this->fail('program');
 				}
 
-				$out .= $this->windowsValue($mark, $this->spaces[$place++] ?? null, $quoted, substr($s, $i, 1) === '"');
+				$out .= $this->windowsValue($mark, $this->spaces[$place++] ?? null, $quoted);
 
 				continue;
 			}
@@ -1453,23 +1456,76 @@ class TholdCommand {
 	}
 
 	/**
+	 * Refuses quotes that cmd.exe and the C library of a program read in different ways. cmd.exe
+	 * knows ^" outside quotes, and a program knows \" and "" inside them.
+	 *
+	 * @param string $s The command, with at least one tag.
+	 *
+	 * @return void
+	 */
+	private function checkWindowsQuotes(string $s): void {
+		$quoted = false;
+		$length = strlen($s);
+
+		// Whether a quote stands at an offset, or a tag that gets quotes around its value
+		$is_quote = function (int $offset) use ($s, &$quoted): bool {
+			return substr($s, $offset, 1) === '"' || (!$quoted && $this->tagAt($s, $offset) !== '');
+		};
+
+		for ($i = 0; $i < $length; $i++) {
+			$mark = $s[$i] === "\x01" ? $this->tagAt($s, $i) : '';
+
+			if ($mark !== '') {
+				$i += strlen($mark) - 1;
+
+				$joined = !$quoted && $is_quote($i + 1);
+			} elseif ($s[$i] === '\\') {
+				$count = strspn($s, '\\', $i);
+				$i += $count - 1;
+
+				$joined = $count % 2 === 1 && $is_quote($i + 1);
+			} elseif ($s[$i] === '^' && !$quoted) {
+				// The backslash behind it still counts for the program
+				$joined = substr($s, $i + 1, 1) === '"';
+				$i += (int) (substr($s, $i + 1, 1) !== '\\');
+			} elseif ($s[$i] === '"') {
+				$closes = $quoted;
+				$quoted = !$quoted;
+				$joined = $closes && $is_quote($i + 1);
+			} else {
+				$joined = false;
+			}
+
+			if ($joined) {
+				$this->fail('quotes');
+			}
+		}
+
+		if ($quoted) {
+			$this->fail('quotes');
+		}
+	}
+
+	/**
 	 * @param string $mark The mark of a tag.
 	 *
-	 * @return string Its value without the characters that double quotes do not protect.
+	 * @return string Its value with a "_" for each character that is not known to be safe. Some programs
+	 *                turn other signs, such as a wide quote, into a plain one.
 	 */
 	private function windowsText(string $mark): string {
-		return str_replace(['"', '%'], '', (string) $this->values[$mark]);
+		$value = (string) $this->values[$mark];
+
+		return (string) (preg_replace('/[^\p{Lu}\p{Ll}\p{Lo}\p{Mn}\p{Mc}\p{Nd} ._:\/@+#,-]/u', '_', $value) ?? preg_replace('/[^A-Za-z0-9 ._:\/@+#,-]/', '_', $value));
 	}
 
 	/**
 	 * @param string   $mark   The mark of a tag.
 	 * @param int|null $option See withSpace(), null when the value cannot be an option.
 	 * @param bool     $quoted Whether the tag stands inside double quotes.
-	 * @param bool     $last   Whether a double quote follows the tag.
 	 *
 	 * @return string The value as cmd.exe text.
 	 */
-	private function windowsValue(string $mark, ?int $option, bool $quoted, bool $last): string {
+	private function windowsValue(string $mark, ?int $option, bool $quoted): string {
 		$this->placed++;
 
 		$value = $this->windowsText($mark);
@@ -1479,11 +1535,6 @@ class TholdCommand {
 		}
 
 		$value = $option === null ? $value : $this->withSpace($value, $option);
-
-		if (!$quoted || $last) {
-			// A backslash in front of the closing quote would escape it for the program
-			$value .= str_repeat('\\', strlen($value) - strlen(rtrim($value, '\\')));
-		}
 
 		return $quoted ? $value : '"' . $value . '"';
 	}

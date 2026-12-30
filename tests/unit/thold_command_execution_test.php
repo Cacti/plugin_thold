@@ -506,7 +506,7 @@ it('on Windows a value is not read as an option', function (string $command, str
 })->with([
 	'dash'             => ['b.exe <X> "<X> c" "a <X>"', '-f', 'b.exe " -f" " -f c" "a -f"'],
 	'slash'            => ['b.exe <X>', '/f', 'b.exe " /f"'],
-	'removed quote'    => ['b.exe <X>', '"-f', 'b.exe " -f"'],
+	'removed quote'    => ['b.exe <X>', '"-f', 'b.exe "_-f"'],
 	'number'           => ['b.exe <X>', '-5.5', 'b.exe "-5.5"'],
 	'joined'           => ['b.exe -t<X>', '-f', 'b.exe -t"-f"'],
 	'echo'             => ['echo <X>', '-f', 'echo "-f"'],
@@ -1085,7 +1085,7 @@ it('a value in the arguments of printf arrives unchanged', function (string $com
 		'with an escaped sign'   => ['printf "%d%% %s" 5 "<DESCRIPTION>" > FILE', '5% 100%n %d \n'],
 ]);
 
-it('on Windows the text goes into double quotes without the characters they do not protect', function (string $command, string $value, string $expected) {
+it('on Windows the text goes into double quotes with only safe characters', function (string $command, string $value, string $expected) {
 		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => $value], true);
 
 		expect($bound->problem())->toBe('');
@@ -1093,15 +1093,20 @@ it('on Windows the text goes into double quotes without the characters they do n
 		expect($bound->environment())->toBe([]);
 
 })->with([
-		'argument'            => ['C:\a\b.exe <X> z', 'a & "b" | %PATH% > c', 'C:\a\b.exe "a & b | PATH > c" z'],
-		'double quotes'       => ['"C:\Program Files\b.exe" "Port <X> down"', 'a" & b%', '"C:\Program Files\b.exe" "Port a & b down"'],
-		'single quotes'       => ["b.exe 'Port <X>'", 'a & b', "b.exe 'Port \"a & b\"'"],
-		'backslash at end'    => ['b.exe <X> "<X>" "<X> c"', 'a\\', 'b.exe "a\\\\" "a\\\\" "a\ c"'],
-		'escaped quote'       => ['b.exe ^"<X>', 'a & b', 'b.exe ^""a & b"'],
-		'empty'               => ['b.exe <X> "<X>"', '"%', 'b.exe  ""'],
+		'argument'            => ['C:\a\b.exe <X> z', 'a & "b" | %PATH% > c', 'C:\a\b.exe "a _ _b_ _ _PATH_ _ c" z'],
+		'double quotes'       => ['"C:\Program Files\b.exe" "Port <X> down"', 'a" & b%', '"C:\Program Files\b.exe" "Port a_ _ b_ down"'],
+		'single quotes'       => ["b.exe 'Port <X>'", 'a & b', "b.exe 'Port \"a _ b\"'"],
+		'backslash at end'    => ['b.exe <X> "<X>" "<X> c"', 'a\\', 'b.exe "a_" "a_" "a_ c"'],
+		'empty'               => ['b.exe <X> "<X>"', '', 'b.exe  ""'],
+		'usual text'          => ['b.exe "<X>"', 'user@host-1.example:80/a_b #2, +5', 'b.exe "user@host-1.example:80/a_b #2, +5"'],
+		'letters'             => ['b.exe "<X>"', "B\u{FC}ro \u{6771}\u{4EAC}", "b.exe \"B\u{FC}ro \u{6771}\u{4EAC}\""],
+		'other signs'         => ['b.exe "<X>"', "a\u{FF02}b\u{2BA}c\u{A5}", 'b.exe "a_b_c_"'],
+		'not UTF-8'           => ['b.exe "<X>"', "a\xFFb", 'b.exe "a_b"'],
+		'empty quotes'        => ['b.exe "" "<X>"', 'a', 'b.exe "" "a"'],
+		'two backslashes'     => ['b.exe "C:\d\\\\" <X>', 'a b', 'b.exe "C:\d\\\\" "a b"'],
 		'second command'      => ['a.exe & b.exe <X>', "a\r\nb", 'a.exe & b.exe "ab"'],
-		'script of php'       => ['"C:\php\php.exe" C:\s.php <X>', 'a & b', '"C:\php\php.exe" C:\s.php "a & b"'],
-		'script of a shell'   => ['powershell -File s.ps1 "<X>"', 'a & b', 'powershell -File s.ps1 "a & b"'],
+		'script of php'       => ['"C:\php\php.exe" C:\s.php <X>', 'a & b', '"C:\php\php.exe" C:\s.php "a _ b"'],
+		'script of a shell'   => ['powershell -File s.ps1 "<X>"', 'a & b', 'powershell -File s.ps1 "a _ b"'],
 ]);
 
 it('on Windows a command that cannot pass the text is refused', function (string $command, string $problem) {
@@ -1125,6 +1130,17 @@ it('on Windows a command that cannot pass the text is refused', function (string
 		'cmd with /c'    => ['cmd.exe/c "echo <DESCRIPTION>"', 'code'],
 		'call'           => ['@call x.bat "<DESCRIPTION>"', 'code'],
 		'behind ^'       => ['b.exe ^<DESCRIPTION>', 'position'],
+		'escaped quotes'        => ['b.exe "a \\"<DESCRIPTION>\\" b"', 'quotes'],
+		'quotes in JSON'        => ['b.exe -d "{\\"text\\":\\"<DESCRIPTION>\\"}"', 'quotes'],
+		'directory in quotes'   => ['b.exe "C:\d\\" <DESCRIPTION>', 'quotes'],
+		'quote behind ^'        => ['b.exe ^"<DESCRIPTION>', 'quotes'],
+		'two quotes'            => ['b.exe "a""<DESCRIPTION>"', 'quotes'],
+		'joined to quotes'      => ['b.exe "a"<DESCRIPTION>', 'quotes'],
+		'in front of quotes'    => ['b.exe <DESCRIPTION>"a"', 'quotes'],
+		'two tags'              => ['b.exe <DESCRIPTION><HOSTNAME>', 'quotes'],
+		'behind a backslash'    => ['b.exe C:\\<DESCRIPTION>', 'quotes'],
+		'backslash behind ^'    => ['b.exe ^\\<DESCRIPTION>', 'quotes'],
+		'open quote'            => ['b.exe "<DESCRIPTION>', 'quotes'],
 		'variable'       => ['b.exe "%THOLD_DESCRIPTION%"', 'variable'],
 		'database'       => ['C:\db\MySQL.exe -e "<DESCRIPTION>"', 'code'],
 		'input of psql'  => ['echo <DESCRIPTION> | psql.exe', 'code'],
