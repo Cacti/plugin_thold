@@ -294,9 +294,9 @@ whether the value stays text:
 The form does not save such a command.  A tag that another plugin adds is checked
 when the command runs.  Thold does not run a command that was saved by an earlier
 version either; the Cacti log then has a line with the Threshold's number and the
-reason.  Put the code in a script and give it the tag as an argument, or read the
-`THOLD_` variable in the script:
-
+reason.  After an upgrade the poller also logs once which Thresholds and Threshold
+Templates have such a command.  Put the code in a script and give it the tag as an
+argument, or read the `THOLD_` variable in the script:
 ```
 sh -c 'logger "Device $1 is down"' sh <HOSTNAME>
 sh -c 'logger "Device $THOLD_HOSTNAME is down"'

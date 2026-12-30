@@ -735,6 +735,58 @@ function thold_log_command_problem(array $thold, string $column, string $problem
 }
 
 /**
+ * Logs once which Thresholds and Threshold Templates have a trigger command that will not be run,
+ * so that an administrator can change it before the next alert. It names the reason, not the command.
+ *
+ * @return void
+ */
+function thold_report_refused_commands(): void {
+	if (read_config_option('thold_commands_checked') == 'on') {
+		return;
+	}
+
+	$rows = [];
+
+	foreach (['thold_data' => 'Thresholds TH', 'thold_template' => 'Threshold Templates TT'] as $table => $name) {
+		$rows[$name] = db_fetch_assoc('SELECT id, trigger_cmd_high, trigger_cmd_low, trigger_cmd_norm
+			FROM ' . $table . '
+			WHERE trigger_cmd_high != ""
+			OR trigger_cmd_low != ""
+			OR trigger_cmd_norm != ""
+			ORDER BY id');
+
+		if (!is_array($rows[$name])) {
+			return;
+		}
+	}
+
+	$problems = [];
+
+	foreach ($rows as $name => $commands) {
+		$refused = [];
+
+		foreach ($commands as $row) {
+			foreach (['trigger_cmd_high', 'trigger_cmd_low', 'trigger_cmd_norm'] as $column) {
+				// The Thresholds of a template share its commands
+				$problem = $problems[$row[$column]] ??= thold_check_command($row[$column])->problem();
+
+				if ($problem !== '') {
+					$refused[$problem][$row['id']] = $row['id'];
+				}
+			}
+		}
+
+		foreach ($refused as $problem => $ids) {
+			foreach (array_chunk($ids, 100) as $part) {
+				cacti_log('WARNING: A trigger command of the ' . $name . '[' . implode(', ', $part) . '] will not be run: ' . thold_command_problem_text($problem), false, 'THOLD');
+			}
+		}
+	}
+
+	set_config_option('thold_commands_checked', 'on');
+}
+
+/**
  * thold_command_execution - runs (or, when the notification queue is enabled, enqueues) the
  * threshold's configured high/low/normal trigger command for the breach direction that occurred,
  * expanding its token placeholders and environment variables first.

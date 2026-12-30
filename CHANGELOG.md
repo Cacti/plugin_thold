@@ -28,6 +28,7 @@
 * issue#1056: Exercise the acknowledgment prompt from the CLI and verify device counts and host status restoration
 * issue#1066: Report Threshold unavailable when an Acknowledge, Suspend or Resume Notifications action is not allowed, and show percentage baseline deviations without the data source's units
 * issue#1074: Put a space in front of a replacement value that starts with a dash and is no number, where a trigger command could read it as an option
+* issue#1074: Log once after an upgrade which Thresholds and Threshold Templates have a trigger command that will not be run, with the reason
 * issue#1074: Refuse a replacement tag in a trigger command where curl could read its text as the name of a file, write brackets and spaces of a value in an address for curl as %5B and %20, and know more programs that read code, such as jq, ansible-playbook and smbclient
 * issue#1074: On Windows, write a _ for each character of a replacement value that is not known to be safe in a trigger command, and refuse a command whose quotes cmd.exe and the program read in different ways
 * issue#1074: Refuse a replacement tag or a THOLD_ variable in the format of printf, in the name of a file behind > or <, and where the shell reads its text a second time; write %s in the format and give the tag to a script that makes the file name

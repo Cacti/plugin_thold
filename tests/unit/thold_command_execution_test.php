@@ -1198,6 +1198,63 @@ it('a THOLD_ variable cannot name the program', function (string $command) {
 		'behind if'  => ['if "/opt/$THOLD_HOSTNAME"; then true; fi'],
 ]);
 
+it('the log names once what has a command that will not run', function () {
+		$row = ['trigger_cmd_high' => '', 'trigger_cmd_low' => '', 'trigger_cmd_norm' => ''];
+
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', [
+			['id' => 3, 'trigger_cmd_high' => 'sh -c "x <DESCRIPTION>"'] + $row,
+			['id' => 4, 'trigger_cmd_low' => 'logger <DESCRIPTION>', 'trigger_cmd_norm' => 'eval "$THOLD_NOTES"'] + $row,
+			['id' => 5, 'trigger_cmd_high' => 'logger "<DESCRIPTION>"'] + $row,
+			['id' => 6, 'trigger_cmd_high' => 'logger secret-word > "/tmp/<DESCRIPTION>"'] + $row
+		]);
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_template', [
+			['id' => 2, 'trigger_cmd_high' => 'sh -c "x <DESCRIPTION>"', 'trigger_cmd_low' => 'eval <NOTES>'] + $row
+		]);
+
+		thold_report_refused_commands();
+
+		expect(CactiStubs::$log)->toBe([
+			'WARNING: A trigger command of the Thresholds TH[3, 4] will not be run: ' . thold_command_problem_text('code'),
+			'WARNING: A trigger command of the Thresholds TH[6] will not be run: ' . thold_command_problem_text('position'),
+			'WARNING: A trigger command of the Threshold Templates TT[2] will not be run: ' . thold_command_problem_text('code'),
+		]);
+		expect(read_config_option('thold_commands_checked'))->toBe('on');
+
+		thold_report_refused_commands();
+
+		expect(CactiStubs::$log)->toHaveCount(3);
+		expect(CactiStubs::callsTo('db_fetch_assoc'))->toHaveCount(2);
+});
+
+it('the commands are checked again when they could not be read', function () {
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', false);
+
+		thold_report_refused_commands();
+
+		expect(CactiStubs::$log)->toBe([]);
+		expect((string) read_config_option('thold_commands_checked'))->toBe('');
+});
+
+it('a long list of thresholds is split over lines', function () {
+		$rows = array_map(static fn (int $id): array => ['id' => $id, 'trigger_cmd_high' => 'eval <NOTES>', 'trigger_cmd_low' => '', 'trigger_cmd_norm' => ''], range(1, 250));
+
+		CactiStubs::willReturnFor('db_fetch_assoc', 'FROM thold_data', $rows);
+
+		thold_report_refused_commands();
+
+		expect(CactiStubs::$log)->toHaveCount(3);
+		expect(CactiStubs::$log[2])->toContain('TH[201, 202,');
+});
+
+it('the poller reports refused commands before it checks thresholds', function () {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/poller_thold.php');
+		$report = strpos($source, 'thold_report_refused_commands();');
+
+		expect($report)->toBeInt();
+		expect($report)->toBeLessThan((int) strpos($source, 'thold_check_all_thresholds();'));
+		expect($report)->toBeGreaterThan((int) strpos($source, 'thold_upgrade_blocked_by_legacy($installed)'));
+});
+
 it('on Windows the text goes into double quotes with only safe characters', function (string $command, string $value, string $expected) {
 		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => $value], true);
 
