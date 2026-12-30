@@ -624,7 +624,7 @@ it('queued commands start from a cleared environment', function () {
 				'event_data' => json_encode([
 					'environment' => ['THOLD_EXTERNAL_ID=INC-7'],
 					'command'     => 'true',
-					'data'        => ['id' => 7],
+					'data'        => ['id' => 7, 'trigger_cmd_high' => 'true'],
 				]),
 			]]);
 
@@ -713,7 +713,7 @@ it('non device command completes with its environment', function () {
 			'event_data' => json_encode([
 				'environment' => ['THOLD_COMMAND_TEST=1'],
 				'command'     => "printf '%0130d' 0",
-				'data'        => ['id' => 8],
+				'data'        => ['id' => 8, 'trigger_cmd_high' => "printf '%0130d' 0"],
 			]),
 		]]);
 

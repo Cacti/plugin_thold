@@ -19,7 +19,7 @@
  *
  * The command is assembled from an admin-configured template, so the point of
  * these tests is which template is chosen for which breach direction, and that
- * the values spliced into it cannot extend the command line.
+ * the text a tag stands for reaches the program unchanged.
  */
 
 function thold_test_thold_command_execution_threshold(array $overrides = []) {
@@ -61,6 +61,24 @@ function thold_test_thold_command_execution_device(array $overrides = []) {
 
 }
 
+function thold_test_thold_command_execution_queuedEvent(): array {
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			foreach ($call['params'] as $param) {
+				if (is_string($param) && strpos($param, '"command"') !== false) {
+					return json_decode($param, true);
+				}
+			}
+		}
+
+		return [];
+
+}
+
+function thold_test_thold_command_execution_queuedEnvironment(): array {
+		return thold_test_thold_command_execution_queuedEvent()['environment'] ?? [];
+
+}
+
 function thold_test_thold_command_execution_queuedCommand() {
 		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
 			foreach ($call['params'] as $param) {
@@ -94,7 +112,8 @@ it('each breach direction runs its own command', function ($column, array $breac
 
 		thold_command_execution($thold, $device, $breaches[0], $breaches[1], $breaches[2]);
 
-		expect(thold_test_thold_command_execution_queuedCommand())->toBe("/usr/bin/alert '10.0.0.1'");
+		expect(thold_test_thold_command_execution_queuedCommand())->toBe('/usr/bin/alert "${THOLD_VALUE_1}"');
+		expect(thold_test_thold_command_execution_queuedEnvironment())->toContain('THOLD_VALUE_1=10.0.0.1');
 	
 })->with(function () {
 		return [
@@ -105,13 +124,14 @@ it('each breach direction runs its own command', function ($column, array $breac
 	
 });
 
-it('shell metacharacters in device data are quoted', function ($column, array $breaches) {
+it('text from a device goes into the environment, not into the command', function ($column, array $breaches) {
 		$thold  = thold_test_thold_command_execution_threshold([$column => '/usr/bin/alert <DESCRIPTION>']);
-		$device = thold_test_thold_command_execution_device(['description' => '; touch /tmp/pwned']);
+		$device = thold_test_thold_command_execution_device(['description' => 'rack 4; row 2']);
 
 		thold_command_execution($thold, $device, $breaches[0], $breaches[1], $breaches[2]);
 
-		expect(thold_test_thold_command_execution_queuedCommand())->toBe("/usr/bin/alert '; touch /tmp/pwned'");
+		expect(thold_test_thold_command_execution_queuedCommand())->toBe('/usr/bin/alert "${THOLD_VALUE_1}"');
+		expect(thold_test_thold_command_execution_queuedEnvironment())->toContain('THOLD_VALUE_1=rack 4; row 2');
 	
 })->with(function () {
 		return [
@@ -123,13 +143,13 @@ it('shell metacharacters in device data are quoted', function ($column, array $b
 });
 
 it('a device value containing a pipe token is not re expanded as a host token', function () {
-		$malicious = "'; touch /tmp/pwned; echo '";
 		$thold     = thold_test_thold_command_execution_threshold(['trigger_cmd_high' => '/usr/bin/alert <DESCRIPTION>']);
-		$device    = thold_test_thold_command_execution_device(['description' => '|host_hostname|', 'hostname' => $malicious]);
+		$device    = thold_test_thold_command_execution_device(['description' => '|host_hostname|', 'hostname' => 'other']);
 
 		thold_command_execution($thold, $device, true, false, false);
 
-		expect(thold_test_thold_command_execution_queuedCommand())->toBe('/usr/bin/alert ' . escapeshellarg('|host_hostname|'));
+		expect(thold_test_thold_command_execution_queuedCommand())->toBe('/usr/bin/alert "${THOLD_VALUE_1}"');
+		expect(thold_test_thold_command_execution_queuedEnvironment())->toContain('THOLD_VALUE_1=|host_hostname|');
 	
 });
 
@@ -210,3 +230,479 @@ it('inline execution logs the exit status', function ($command, $level) {
 		];
 	
 });
+
+/*
+ * The text below holds characters that a shell treats specially. A program that
+ * prints the text must print exactly this.
+ */
+const THOLD_TEST_COMMAND_TEXT = 'It\'s 5" & <b>$(printf no)</b> `printf no` ${HOME} $HOME \\ \\\\ * ; #1 |x| !! %PATH% \' "';
+
+function thold_test_thold_command_execution_run(string $command, array $device = [], string $queue = '', array $threshold = []): string {
+		CactiStubs::$configOptions['thold_notification_queue'] = $queue;
+
+		$file   = tempnam(sys_get_temp_dir(), 'thold-command-');
+		$thold  = thold_test_thold_command_execution_threshold(['trigger_cmd_high' => str_replace('FILE', $file, $command)] + $threshold);
+		$device = thold_test_thold_command_execution_device($device + ['description' => THOLD_TEST_COMMAND_TEXT]);
+
+		thold_command_execution($thold, $device, true, false, false);
+
+		if ($queue == 'on') {
+			$event = thold_test_thold_command_execution_queuedEvent();
+
+			if ($event !== []) {
+				thold_notification_run_command(['id' => 9, 'event_data' => json_encode($event)], 1, 'thold_cmd', microtime(true));
+			}
+		}
+
+		$text = (string) file_get_contents($file);
+
+		unlink($file);
+		thold_clear_environ();
+
+		return $text;
+
+}
+
+dataset('places of a tag', [
+		'argument'                              => ['printf %s <DESCRIPTION> > FILE', '%s'],
+		'part of an argument'                   => ['printf %s name=<DESCRIPTION>, > FILE', 'name=%s,'],
+		'double quotes'                         => ['printf %s "Device <DESCRIPTION> is \\"down\\"" > FILE', 'Device %s is "down"'],
+		'single quotes'                         => ["printf %s 'Device <DESCRIPTION> is \"down\"' > FILE", 'Device %s is "down"'],
+		'twice, in different quotes'            => ["printf %s \"a <DESCRIPTION>\"' b <DESCRIPTION>' > FILE", 'a %s b %s'],
+		'command substitution'                  => ['printf %s "$(printf %s <DESCRIPTION>)" > FILE', '%s'],
+		'quotes in a command substitution'      => ['printf %s "$(printf %s "<DESCRIPTION>")" > FILE', '%s'],
+		'backticks'                             => ['x=`printf %s <DESCRIPTION>`; printf %s "$x" > FILE', '%s'],
+		'quotes in backticks'                   => ["x=`printf %s 'a <DESCRIPTION>'`; printf %s \"\$x\" > FILE", 'a %s'],
+		'backticks in double quotes'            => ['printf %s "`printf %s <DESCRIPTION>`" > FILE', '%s'],
+		'escaped quotes in quoted backticks'    => ['printf %s "`printf %s \\"a <DESCRIPTION>\\"`" > FILE', 'a %s'],
+		'here-document'                         => ["cat > FILE <<EOT\nDevice \"<DESCRIPTION>\"\nEOT\n", "Device \"%s\"\n"],
+		'here-document with tabs'               => ["cat <<-EOT > FILE\n\tDevice <DESCRIPTION>\n\tEOT\ntrue", "Device %s\n"],
+		'command substitution in here-document' => ["cat > FILE <<EOT\n\$(printf %s <DESCRIPTION>)\nEOT", "%s\n"],
+		'variable'                              => ['X=<DESCRIPTION> Y="b <DESCRIPTION>"; printf %s "$X$Y" > FILE', '%sb %s'],
+		'subshell and list'                     => ['true && (false || printf %s <DESCRIPTION>) > FILE', '%s'],
+		'if'                                    => ['if [ -n "<DESCRIPTION>" ]; then printf %s <DESCRIPTION> > FILE; fi', '%s'],
+		'case'                                  => ["case <DESCRIPTION> in It*) printf %s '<DESCRIPTION>' > FILE;; esac", '%s'],
+		'loop'                                  => ['for i in <DESCRIPTION>; do printf %s "$i" > FILE; done', '%s'],
+		'pipe'                                  => ['printf %s "<DESCRIPTION>" | cat 2>&1 > FILE', '%s'],
+		'script given to sh as a file'          => ["cat > FILE.s <<'EOT'\nprintf %s \"\$1\"\nEOT\nsh -u FILE.s <DESCRIPTION> > FILE; rm FILE.s", '%s'],
+		'argument behind sh -c'                 => ["sh -c 'printf %s \"\$1\"' sh <DESCRIPTION> > FILE", '%s'],
+		'behind another program'                => ['env A=1 timeout -k 5 9 nice -n 5 printf %s <DESCRIPTION> > FILE', '%s'],
+		'behind find -exec'                     => ['find /dev/null -exec printf %s "<DESCRIPTION>" \\; > FILE', '%s'],
+		'read by a command of sh -c'            => ["printf %s '<DESCRIPTION>' | sh -c 'cat' > FILE", '%s'],
+		'awk variable'                          => ["awk -v 'a=x' 'END { printf \"%s\", ARGV[1] }' /dev/null > FILE; printf %s <DESCRIPTION> >> FILE", '/dev/null%s'],
+		'value of awk -v'                       => ["awk -F , -v 'a=b' -v b=\"\" 'BEGIN { printf \"%s\", a }' <DESCRIPTION> > FILE; printf %s <DESCRIPTION> >> FILE", 'b%s'],
+		'file behind sed -e'                    => ["printf x > FILE; sed -n -e 's/x/y/' -- <DESCRIPTION> 2> /dev/null; printf %s <DESCRIPTION> >> FILE", 'x%s'],
+		'beside other expansions'               => ["Y=1; printf '\x01%s%s%s' <DESCRIPTION> `printf 2` \"\${X:-a (b)}\" > FILE", "\x01%s2a (b)"],
+		'line breaks from a form'               => ["cat > FILE <<EOT\r\nDevice <DESCRIPTION>\r\nEOT\r\nprintf %s <DESCRIPTION> \\\r\n >> FILE", "Device %s\n%s"],
+		'group and its output'                  => ['{ printf %s "<DESCRIPTION>"; (printf b); } > FILE', '%sb'],
+		'variable copied to another'            => ['X=<DESCRIPTION>; Y=$X; printf %s "$Y" > FILE', '%s'],
+		'variable with its end cut off'         => ['X=box.example; printf "%s %s" "${X%%.*}" <DESCRIPTION> > FILE', 'box %s'],
+		'time limit with a default'             => ['timeout ${LIMIT:-5} printf %s <DESCRIPTION> > FILE', '%s'],
+		'calculation with own variable'         => ['N=1; printf "%s %s" $((N+1)) <DESCRIPTION> > FILE', '2 %s'],
+		'arguments passed on'                   => ['sh -c \'printf %s "$@"\' sh <DESCRIPTION> > FILE', '%s'],
+		'text kept in a variable'               => ['M="Device <DESCRIPTION>"; printf %s "$M" > FILE', 'Device %s'],
+		'variable of one command'               => ['X=<DESCRIPTION> sh -c \'printf %s "$X"\' > FILE', '%s'],
+		'arguments of the shell'                => ['set -- <DESCRIPTION>; printf %s "$1" > FILE', '%s'],
+		'calculation with numbers'              => ['printf "%s%s" $((1 + 2)) "<DESCRIPTION>" > FILE', '3%s'],
+		'words that are also names of programs' => ['timeout 10 printf %s%s%s at . "<DESCRIPTION>" > FILE', 'at.%s'],
+		'name that find looks for'              => ['find /dev/null -name "<DESCRIPTION>.log" -delete; printf %s <DESCRIPTION> > FILE', '%s'],
+		'env with a dash'                       => ['env - printf %s <DESCRIPTION> > FILE', '%s'],
+		'printf without arguments'              => ['printf 2>/dev/null; printf %s <DESCRIPTION> > FILE', '%s'],
+		'where a program is'                    => ['command -v <DESCRIPTION>; printf %s <DESCRIPTION> > FILE', '%s'],
+		'code of sh -c that has no tag'         => ['if [ -n "<DESCRIPTION>" ]; then sh -c "printf a"; printf %s <DESCRIPTION>; fi > FILE', 'a%s'],
+		'options of other programs'             => ['env -i -u X stdbuf -oL nice -5 setsid -w flock -x FILE.l printf %s <DESCRIPTION> > FILE; rm FILE.l', '%s'],
+		'comment behind the command'            => ['printf %s <DESCRIPTION> > FILE # not for "<DESCRIPTION>', '%s'],
+]);
+
+it('the text of a tag arrives unchanged wherever the tag stands', function (string $command, string $expected) {
+		$expected = str_replace('%s', THOLD_TEST_COMMAND_TEXT, $expected);
+
+		expect(thold_test_thold_command_execution_run($command))->toBe($expected);
+		expect(thold_test_thold_command_execution_run($command, [], 'on'))->toBe($expected);
+
+})->with('places of a tag');
+
+it('a number in front of a redirection stays an argument', function () {
+		expect(thold_test_thold_command_execution_run('printf %s <CURRENTVALUE>>FILE'))->toBe('95');
+		expect(thold_test_thold_command_execution_run('printf %s "<b><CURRENTVALUE></b>" $((<CURRENTVALUE> + 1)) > FILE'))->toBe('<b>95</b>96');
+
+});
+
+it('a command of another program can have a tag as data', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+	'variable of a container' => ['docker exec -e X=<DESCRIPTION> box /x.sh'],
+	'program in a container'  => ['docker exec -u nobody box /x.sh <DESCRIPTION>'],
+	'file name behind --'     => ['tar -cf /x.tar -- <DESCRIPTION>'],
+	'message of git'          => ['git commit -m "<DESCRIPTION>"'],
+	'option of a script'      => ['/x.sh --type mysql -m "<DESCRIPTION>"'],
+	'name of an author'       => ['GIT_AUTHOR_NAME=<DESCRIPTION> /x.sh'],
+]);
+
+it('time is read as a word of the shell or as a program', function () {
+		expect(thold_check_command('time -p printf %s <DESCRIPTION>')->problem())->toBe('');
+		expect(thold_check_command('time -p <DESCRIPTION>')->problem())->toBe('program');
+
+});
+
+it('every shell that can be /bin/sh reads the command the same way', function (string $command, string $expected) {
+		$ran = 0;
+
+		foreach (['/bin/dash', '/bin/bash', '/bin/zsh', '/bin/ksh', '/bin/busybox'] as $shell) {
+			if (!is_executable($shell)) {
+				continue;
+			}
+
+			$file  = tempnam(sys_get_temp_dir(), 'thold-command-');
+			$bound = new TholdCommand(str_replace(['FILE', '<DESCRIPTION>'], [$file, "\x01TAG\x01"], $command), ["\x01TAG\x01" => THOLD_TEST_COMMAND_TEXT]);
+			$env   = ['PATH' => getenv('PATH')];
+
+			foreach ($bound->environment() as $pair) {
+				[$name, $value] = explode('=', $pair, 2);
+				$env[$name]     = $value;
+			}
+
+			$arguments = basename($shell) == 'busybox' ? [$shell, 'sh', '-c', $bound->text()] : [$shell, '-c', $bound->text()];
+			$process   = proc_open($arguments, [], $pipes, null, $env);
+
+			proc_close($process);
+
+			expect($bound->problem())->toBe('');
+			expect(file_get_contents($file))->toBe(str_replace('%s', THOLD_TEST_COMMAND_TEXT, $expected), $shell);
+
+			unlink($file);
+			$ran++;
+		}
+
+		expect($ran)->toBeGreaterThan(0);
+
+})->with('places of a tag');
+
+it('a command that cannot pass the text of a tag is not run, and the log says why', function (string $command, string $problem) {
+		foreach (['', 'on'] as $queue) {
+			CactiStubs::$log = [];
+
+			expect(thold_test_thold_command_execution_run($command, [], $queue))->toBe('');
+			expect(thold_test_thold_command_execution_queuedCommand())->toBeNull();
+			expect(CactiStubs::$log)->toHaveCount(1);
+			expect(CactiStubs::$log[0])->toContain('The High Trigger Command of TH[3] was not run: ');
+			expect(CactiStubs::$log[0])->toContain(thold_command_problem_text($problem));
+		}
+
+		expect(thold_check_command($command)->problem())->toBe($problem);
+
+})->with([
+		'program'                          => ['<DESCRIPTION> > FILE', 'program'],
+		'program in quotes'                => ['"/opt/<DESCRIPTION>" > FILE', 'program'],
+		'program behind a variable'        => ['A=1 <DESCRIPTION> > FILE', 'program'],
+		'program behind a list'            => ['true; if true; then <DESCRIPTION> > FILE; fi', 'program'],
+		'program behind another program'   => ['nice -n 5 env A=1 <DESCRIPTION> > FILE', 'program'],
+		'program behind timeout'           => ['timeout 5 <DESCRIPTION> > FILE', 'program'],
+		'program behind find -exec'        => ['find /dev/null -exec <DESCRIPTION> \\; > FILE', 'program'],
+		'program from a substitution'      => ['$(printf %s <DESCRIPTION>) > FILE', 'position'],
+		'sh -c in single quotes'           => ["sh -c 'printf %s \"<DESCRIPTION>\"' > FILE", 'code'],
+		'sh -c in double quotes'           => ['/bin/bash -o pipefail -ec "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'sh -c with a substitution'        => ['sh -c "$(printf %s <DESCRIPTION>)" > FILE', 'code'],
+		'sh -c behind sudo'                => ['sudo -u nobody sh -c "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'sh -c with a later option'        => ['bash -c -u "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'sh -c with a variable'            => ['sh -c "printf %s $THOLD_DESCRIPTION" > FILE', 'code'],
+		'script name'                      => ['sh <DESCRIPTION> > FILE', 'code'],
+		'process substitution'             => ['bash <(printf %s <DESCRIPTION>) > FILE', 'code'],
+		'eval'                             => ['eval printf %s "<DESCRIPTION>" > FILE', 'code'],
+		'ssh'                              => ['ssh host "logger <DESCRIPTION>" > FILE', 'code'],
+		'su'                               => ['su - nobody -c "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'perl'                             => ["perl -we'print \"<DESCRIPTION>\"' > FILE", 'code'],
+		'mysql'                            => ["mysql -u x db -e \"insert into t values ('<DESCRIPTION>')\" > FILE", 'code'],
+		'awk program'                      => ["awk -F: 'BEGIN { print \"<DESCRIPTION>\" }' > FILE", 'code'],
+		'sed expression'                   => ['sed -n -e "s/x/<DESCRIPTION>/" /dev/null > FILE', 'code'],
+		'variable name'                    => ['unset <DESCRIPTION>; true > FILE', 'code'],
+		'test -v'                          => ['[ -v <DESCRIPTION> ]; true > FILE', 'position'],
+		'second code of perl'              => ["perl -e 'print 1;' -e 'print \"<DESCRIPTION>\"' > FILE", 'code'],
+		'code of php behind other options' => ["php -d memory_limit=1G -c /etc -r 'echo \"<DESCRIPTION>\";' > FILE", 'code'],
+		'code of php without a space'      => ["php8.4 -r'echo \"<DESCRIPTION>\";' > FILE", 'code'],
+		'argument of php that is an option' => ["php -r 'echo 1;' <DESCRIPTION> > FILE", 'code'],
+		'option of perl'                   => ['perl -M<DESCRIPTION> /x.pl > FILE', 'code'],
+		'long option of an interpreter'    => ['node --eval="<DESCRIPTION>" > FILE', 'code'],
+		'long option and its value'        => ['ruby --eval "<DESCRIPTION>" > FILE', 'code'],
+		'later code of sh'                 => ['bash --norc -o pipefail +e -c "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'python with a version'            => ['python3.11 -W ignore -c "print(\'<DESCRIPTION>\')" > FILE', 'code'],
+		'unknown option of sudo'           => ['sudo --made-up x printf %s <DESCRIPTION> > FILE', 'unknown'],
+		'unknown option of env'            => ['env -S "printf <DESCRIPTION>" > FILE', 'unknown'],
+		'variable as the program'          => ['$X printf %s <DESCRIPTION> > FILE', 'unknown'],
+		'program behind long options'      => ['timeout --signal KILL 5 <DESCRIPTION> > FILE', 'program'],
+		'time limit'                       => ['timeout <DESCRIPTION> 5 true > FILE', 'program'],
+		'flock with code'                  => ['flock -w 5 FILE.l -c "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'code in another program'          => ['docker exec box sh -c "printf %s <DESCRIPTION>" > FILE', 'code'],
+		'ssh in another program'           => ['sshpass -e ssh host "logger <DESCRIPTION>" > FILE', 'code'],
+		'ssh without a command'            => ['printf %s <DESCRIPTION> | ssh -o BatchMode=yes host > FILE', 'code'],
+		'runuser'                          => ['runuser nobody --command="printf <DESCRIPTION>" > FILE', 'code'],
+		'user name of su'                  => ['su <DESCRIPTION> -c true > FILE', 'code'],
+		'input of su'                      => ['printf %s <DESCRIPTION> | su nobody > FILE', 'code'],
+		'input of mysql'                   => ['printf %s <DESCRIPTION> | mysql -u x db > FILE', 'code'],
+		'statement behind --execute'       => ['mysql --execute "select 1" -D <DESCRIPTION> > FILE', 'code'],
+		'program from awk -f'              => ['awk -f <DESCRIPTION> /dev/null > FILE', 'code'],
+		'file of awk -f'                   => ['awk -f /x.awk <DESCRIPTION> > FILE', 'code'],
+		'sed file that can be an option'   => ['sed --expression="s/x/y/" --file=/x.sed /dev/null <DESCRIPTION> > FILE', 'code'],
+		'script from standard input'       => ['printf %s <DESCRIPTION> | sh -- /dev/stdin > FILE', 'code'],
+		'script made by a command'         => ['. "$(printf %s <DESCRIPTION>)" > FILE', 'code'],
+		'script named by a variable'       => ['X=<DESCRIPTION>; . "$X" > FILE', 'code'],
+		'sourced file'                     => ['. <DESCRIPTION> > FILE', 'code'],
+		'format of printf that is a value' => ['printf <DESCRIPTION> > FILE', 'code'],
+		'printf -v'                        => ['printf -v <DESCRIPTION> x; true > FILE', 'stored'],
+		'integer variable'                 => ['declare -i x=<DESCRIPTION>; true > FILE', 'stored'],
+		'PATH'                             => ['PATH=<DESCRIPTION> true > FILE', 'program'],
+		'exported PATH'                    => ['export PATH=<DESCRIPTION>; true > FILE', 'program'],
+		'variable in sh -c'                => ['X="<DESCRIPTION>"; sh -c "printf %s $X" > FILE', 'code'],
+		'variable in eval'                 => ['for i in "<DESCRIPTION>"; do eval "$i"; done > FILE', 'code'],
+		'argument used as code in sh -c'   => ["sh -c 'eval \"\$1\"' sh <DESCRIPTION> > FILE", 'code'],
+		'argument used in a calculation'   => ["sh -c 'echo \$((\$1 / 2))' sh <DESCRIPTION> > FILE", 'position'],
+		'variable in a calculation'        => ['X=<DESCRIPTION>; printf %s $((X / 2)) > FILE', 'position'],
+		'variable in a conditional'        => ['X=<DESCRIPTION>; [[ -n a && 1 -eq $X ]]; true > FILE', 'position'],
+		'variable in a loop head'          => ['X=<DESCRIPTION>; for ((i = X; i < 1; i++)); do true; done > FILE', 'position'],
+		'function'                         => ['f() { printf %s "$1"; }; f <DESCRIPTION> > FILE', 'stored'],
+		'function with its keyword'        => ['function f { printf %s "$1"; }; f <DESCRIPTION> > FILE', 'stored'],
+		'loop over the arguments'          => ["sh -c 'for i do printf %s \"\$i\"; done' sh <DESCRIPTION> > FILE", 'stored'],
+		'loop with a special name'         => ['for RANDOM in <DESCRIPTION>; do true; done > FILE', 'code'],
+		'variable read before it is set'   => ['for i in 1 2; do $X; X=<DESCRIPTION>; done > FILE', 'position'],
+		'argument as the program'          => ["sh -c '\$1' sh <DESCRIPTION> > FILE", 'position'],
+		'variable in $[ ]'                 => ['X=<DESCRIPTION>; printf %s $[X] > FILE', 'position'],
+		'variable as an offset'            => ['X=<DESCRIPTION>; printf %s "${HOME:0+X}" > FILE', 'position'],
+		'variable named by a variable'     => ['X=<DESCRIPTION>; printf %s "${!X}" > FILE', 'position'],
+		'last argument'                    => ['printf %s <DESCRIPTION>; $_ > FILE', 'position'],
+		'case pattern'                     => ['case a in <DESCRIPTION>) true;; esac > FILE; case a in b) true;; <DESCRIPTION>) true;; esac', 'position'],
+		'directory of a program'           => ['cd <DESCRIPTION> && ./x > FILE', 'program'],
+		'program name from a pattern'      => ['/bin/s[h] -c "printf <DESCRIPTION>" > FILE', 'unknown'],
+		'option value that can be empty'   => ['env -u <DESCRIPTION> true > FILE', 'code'],
+		'time limit from a variable'       => ['timeout $LIMIT true <DESCRIPTION> > FILE', 'unknown'],
+		'files read by perl -n'            => ["perl -ne 'print' <DESCRIPTION> > FILE", 'code'],
+		'module of python'                 => ['python3 -m timeit <DESCRIPTION> > FILE', 'code'],
+		'path of find'                     => ['find <DESCRIPTION> -name x > FILE', 'code'],
+		'value on both sides of a test'    => ['[ <DESCRIPTION> <LOCATION> ]; true > FILE', 'position'],
+		'option of git with a command'     => ['git -c core.pager=<DESCRIPTION> log > FILE', 'code'],
+		'program in a container'           => ['docker exec <DESCRIPTION> true > FILE', 'program'],
+		'THOLD_ variable in $[ ]'          => ['printf %s $[THOLD_HOSTNAME] > FILE', 'position'],
+		'bracket behind a backslash'       => ['printf %s "${X:-a\}b}" <DESCRIPTION> > FILE', 'position'],
+		'option value from a variable'     => ['env -u $NAME true <DESCRIPTION> > FILE', 'unknown'],
+		'value joined to a long option'    => ['env --unset=<DESCRIPTION> true > FILE', 'code'],
+		'value joined to an option'        => ['env -u<DESCRIPTION> true > FILE', 'code'],
+		'file descriptor in a variable'    => ['printf %s {fd}</dev/null <DESCRIPTION> > FILE', 'position'],
+		'shell of chroot'                  => ["chroot / > FILE <<EOT\n<DESCRIPTION>\nEOT", 'code'],
+		'awk in a container'               => ['docker exec box awk "<DESCRIPTION>" > FILE', 'code'],
+		'variable in a container'          => ['docker exec box $SHELL -c "<DESCRIPTION>" > FILE', 'unknown'],
+		'sftp commands'                    => ['printf %s <DESCRIPTION> | sftp host > FILE', 'code'],
+		'variable without quotes'          => ['X=<DESCRIPTION>; printf %s $X > FILE', 'position'],
+		'substitution without quotes'      => ['printf %s $(printf %s <DESCRIPTION>) > FILE', 'position'],
+		'argument without quotes'          => ["sh -c 'printf %s \$1' sh <DESCRIPTION> > FILE", 'position'],
+		'exported without quotes'          => ['X=<DESCRIPTION>; export Y=$X; true > FILE', 'position'],
+		'case in a nested loop'            => ['printf %s "$(for i in a; do case $i in a) printf <DESCRIPTION>;; esac; done)" > FILE', 'position'],
+		'name of a variable in a variable' => ['X=<DESCRIPTION>; Y=X; printf %s $((Y)) > FILE', 'position'],
+		'conditional with such a name'     => ['X=<DESCRIPTION>; Y=X; [[ $Y -gt 1 ]]; true > FILE', 'position'],
+		'last argument in a calculation'   => ['true <DESCRIPTION>; printf %s $((_)) > FILE', 'position'],
+		'element named in a test'          => ['X=<DESCRIPTION>; [ -v "a[X]" ]; true > FILE', 'position'],
+		'loop without a list'              => ["sh -c 'for i; do printf %s \"\$i\"; done' sh <DESCRIPTION> > FILE", 'stored'],
+		'declared array'                   => ['declare -a X="<DESCRIPTION>"; true > FILE', 'stored'],
+		'format that starts with a tag'    => ['printf "<DESCRIPTION> [x]" > FILE', 'code'],
+		'two opening brackets'             => ['((true); true); printf %s <DESCRIPTION> > FILE', 'position'],
+		'calculation with a subshell'      => ['printf %s $((true) ; true) <DESCRIPTION> > FILE', 'position'],
+		'list in braces'                   => ['printf {%s,%s} <DESCRIPTION> > FILE', 'unknown'],
+		'function with a line break'       => ["f(\\\n) { true; }; f <DESCRIPTION> > FILE", 'stored'],
+		'earlier directory'                => ['OLDPWD=<DESCRIPTION>; cd - > FILE', 'program'],
+		'option that can have no value'    => ['sh -c \'env -u "$@" printf %s\' sh <DESCRIPTION> > FILE', 'code'],
+		'file name that can be an option'  => ['tar -cf FILE /etc/hostname <DESCRIPTION>', 'code'],
+		'program behind --'                => ['kubectl exec box -- <DESCRIPTION> > FILE', 'program'],
+		'name of a container'              => ['docker exec <DESCRIPTION> true > FILE', 'program'],
+		'wrapper with an unknown option'   => ['prlimit --nofile=99 printf %s <DESCRIPTION> > FILE', 'unknown'],
+		'conditional with brackets'         => ['[[ -n a && ( a == <DESCRIPTION> ) ]]; true > FILE', 'position'],
+		'array'                            => ['X=(<DESCRIPTION>); true > FILE', 'stored'],
+		'quotes in a parameter expansion'  => ['printf %s ${X:-"}"} "<DESCRIPTION>" > FILE', 'position'],
+		'behind &>'                        => ['printf %s &>/dev/null <DESCRIPTION> > FILE', 'program'],
+		'document that does not end'       => ["cat > FILE <<EOT\n<DESCRIPTION>\n", 'syntax'],
+		'here-document of a group'         => ["{ sh; } > FILE <<EOT\nprintf %s <DESCRIPTION>\nEOT", 'code'],
+		'lines read as code'               => ["while read l; do eval \"\$l\"; done > FILE <<EOT\n<DESCRIPTION>\nEOT", 'stored'],
+		'variable in the input of a shell' => ["sh > FILE <<EOT\nprintf %s \$THOLD_DESCRIPTION\nEOT", 'code'],
+		'process substitution as input'    => ['bash < <(printf %s <DESCRIPTION>) > FILE', 'code'],
+		'piped to a shell'                 => ['printf %s "<DESCRIPTION>" | sh > FILE', 'code'],
+		'piped to a shell on the next line' => ["printf %s \"<DESCRIPTION>\" |\n sh -s > FILE", 'code'],
+		'piped to a group'                 => ['printf %s "<DESCRIPTION>" | { true; sh; } > FILE', 'code'],
+		'piped to a subshell'              => ['printf %s "<DESCRIPTION>" |& (sh) > FILE', 'code'],
+		'piped to a shell in sh -c'        => ["printf %s '<DESCRIPTION>' | sh -c 'true; sh' > FILE", 'code'],
+		'piped to xargs sh'                => ['printf %s "<DESCRIPTION>" | xargs -I{} sh -c "echo {}" > FILE', 'code'],
+		'here-document of a shell'         => ["sh > FILE <<EOT\nprintf %s <DESCRIPTION>\nEOT", 'code'],
+		'here-document piped to a shell'   => ["cat <<EOT | sh > FILE\nprintf %s <DESCRIPTION>\nEOT", 'code'],
+		'here-string of a shell'           => ['bash > FILE <<< "printf %s <DESCRIPTION>"', 'code'],
+		'quoted here-document'             => ["cat > FILE <<'EOT'\n<DESCRIPTION>\nEOT", 'document'],
+		'arithmetic'                       => ['printf %s $((<DESCRIPTION> + 1)) > FILE', 'position'],
+		'arithmetic command'               => ['((x = <DESCRIPTION>)); true > FILE', 'position'],
+		'parameter expansion'              => ['printf %s "${X:-<DESCRIPTION>}" > FILE', 'position'],
+		'conditional expression'           => ['[[ <DESCRIPTION> -gt 1 ]]; true > FILE', 'position'],
+		'behind a backslash'               => ['printf %s \\<DESCRIPTION> > FILE', 'position'],
+		'behind a backslash in quotes'     => ['printf %s "\\<DESCRIPTION>" > FILE', 'position'],
+		'$ in front of single quotes'      => ["printf %s \$'<DESCRIPTION>' > FILE", 'position'],
+		'nested backticks'                 => ['printf %s `printf %s \\`printf %s <DESCRIPTION>\\`` > FILE', 'position'],
+		'escaped quote in a document'      => ["cat > FILE <<EOT\n`printf %s \\\"<DESCRIPTION>\\\"`\nEOT", 'position'],
+		'case in a substitution'           => ['printf %s $(case <DESCRIPTION> in a) true;; esac) > FILE', 'position'],
+		'here-document named by a tag'     => ["cat > FILE <<x<DESCRIPTION>\nx\n", 'position'],
+		'open double quote'                => ['printf %s "<DESCRIPTION> > FILE', 'syntax'],
+		'open single quote'                => ["printf %s <DESCRIPTION> ' > FILE", 'syntax'],
+		'open substitution'                => ['printf %s $(printf %s <DESCRIPTION> > FILE', 'syntax'],
+		'open backtick'                    => ['printf %s <DESCRIPTION> ` > FILE', 'syntax'],
+		'open bracket'                     => ['printf %s <DESCRIPTION> ${X > FILE', 'syntax'],
+		'open document'                    => ['printf %s $(cat <<EOT <DESCRIPTION>) > FILE', 'syntax'],
+]);
+
+it('a command without a tag is run as it is', function (string $command) {
+		$bound = new TholdCommand($command, []);
+
+		expect($bound->text())->toBe($command);
+		expect($bound->problem())->toBe('');
+		expect($bound->environment())->toBe([]);
+
+})->with([
+		'quotes'           => ["/bin/sh -c 'echo \"oops\"; exit 1'"],
+		'open quote'       => ["echo it's"],
+		'ansi quotes'      => ["printf \$'\\'' \$THOLD_HOSTNAME `a \\` b`"],
+		'variable in sh'   => ["sh -c 'echo \"\$THOLD_NOTES\"'"],
+		'number in sh'     => ['sh -c "echo $THOLD_ID ${THOLD_HI}"'],
+		'arithmetic'       => ['echo $(($THOLD_ID + 1)) "${THOLD_NOTES:-none}" $THOLD_NOTES'],
+		'document'         => ["sh <<'EOT'\necho \"\$THOLD_NOTES\"\nEOT\necho \"`echo \$THOLD_NOTES`\""],
+]);
+
+it('numbers and labels of Thold go into the command as they are', function () {
+		$command = 'printf %s "$((<THOLD_ID> + <HI>)) <CURRENTVALUE> <THOLDTYPE>" > FILE';
+
+		$GLOBALS['thold_types'] = [0 => 'High / Low'];
+
+		expect(thold_test_thold_command_execution_run($command))->toBe('93 95 High / Low');
+
+		// Anything else in the same place is text
+		expect(thold_test_thold_command_execution_run('printf %s "<CURRENTVALUE>" > FILE', [], '', ['lastread' => THOLD_TEST_COMMAND_TEXT]))->toBe(THOLD_TEST_COMMAND_TEXT);
+		expect(thold_test_thold_command_execution_run($command, [], '', ['lastread' => 'x', 'thold_hi' => 'x']))->toBe('');
+
+});
+
+it('line breaks and NUL bytes are left out, other bytes arrive as they are', function () {
+		$text = "caf\xc3\xa9 \xff\xfe \t end";
+
+		expect(thold_test_thold_command_execution_run('printf %s "<DESCRIPTION>" > FILE', ['description' => $text]))->toBe($text);
+		expect(thold_test_thold_command_execution_run("printf %s '<DESCRIPTION>' > FILE", ['description' => "a\r\nb\0c"]))->toBe('abc');
+		expect(thold_test_thold_command_execution_run('printf %s "$THOLD_DESCRIPTION" > FILE', ['description' => "a\nb\0c"]))->toBe("a\nbc");
+
+});
+
+it('a queued command with bytes that JSON or the environment cannot hold is still run', function (string $command, string $text, string $expected) {
+		expect(thold_test_thold_command_execution_run($command, ['description' => $text], 'on'))->toBe($expected);
+
+})->with([
+		'not UTF-8' => ['printf %s "<DESCRIPTION>" > FILE', "up \xff", "up \u{FFFD}"],
+		'NUL'       => ['printf %s "$THOLD_DESCRIPTION" > FILE', "a\nb\0c", "a\nbc"],
+]);
+
+it('an empty value leaves out an argument of its own', function () {
+		expect(thold_test_thold_command_execution_run('printf "[%s]" a <NOTES> "<NOTES>" b > FILE'))->toBe('[a][][b]');
+
+});
+
+it('a value of one command does not reach the next one', function () {
+		CactiStubs::$configOptions['thold_notification_queue'] = '';
+
+		$device = thold_test_thold_command_execution_device();
+		$first  = thold_test_thold_command_execution_threshold(['trigger_cmd_high' => 'true <DESCRIPTION>']);
+		$second = thold_test_thold_command_execution_threshold(['trigger_cmd_high' => 'true']);
+
+		thold_command_execution($first, $device, true, false, false);
+		expect(getenv('THOLD_VALUE_1'))->toBe('router1');
+
+		thold_command_execution($second, $device, true, false, false);
+		expect(getenv('THOLD_VALUE_1'))->toBeFalse();
+
+		thold_clear_environ();
+
+});
+
+it('a value that a plugin puts in place of its own tag is text too', function () {
+		CactiStubs::$hooks['thold_replacement_text'] = function (array $data): array {
+			$data['text'] = str_replace('<RACK NAME>', THOLD_TEST_COMMAND_TEXT, $data['text']);
+
+			return $data;
+		};
+
+		expect(thold_test_thold_command_execution_run('printf %s "in <RACK NAME>" > FILE'))->toBe('in ' . THOLD_TEST_COMMAND_TEXT);
+
+});
+
+it('a command queued by an earlier version runs only when its tags are plain arguments', function (array $commands, bool $runs) {
+		$file  = tempnam(sys_get_temp_dir(), 'thold-command-');
+		$event = [
+			'command'     => "printf %s 'router1' > " . $file,
+			'data'        => $commands + ['id' => 3],
+			'environment' => ['THOLD_ID=3']
+		];
+
+		thold_notification_run_command(['id' => 9, 'event_data' => json_encode($event)], 1, 'thold_cmd', microtime(true));
+
+		expect(file_get_contents($file))->toBe($runs ? 'router1' : '');
+		unlink($file);
+
+		$updates = CactiStubs::callsTo('db_execute_prepared');
+
+		expect($updates[0]['params'][0])->toBe($runs ? 0 : 1);
+
+		if (!$runs) {
+			expect(CactiStubs::$log[0])->toContain('Trigger Command of TH[3] was not run: ');
+		}
+
+})->with([
+		'no tag'              => [['trigger_cmd_high' => 'printf "%s"'], true],
+		'plain argument'      => [['trigger_cmd_high' => 'printf %s <DESCRIPTION>', 'trigger_cmd_low' => ''], true],
+		'in double quotes'    => [['trigger_cmd_high' => 'printf %s "<DESCRIPTION>"'], false],
+		'in single quotes'    => [['trigger_cmd_low' => "printf %s '|query_ifAlias|'"], false],
+		'in backticks'        => [['trigger_cmd_norm' => 'printf %s `printf %s |custom_a b|`'], false],
+		'in sh -c'            => [['trigger_cmd_norm' => 'sh -c <DESCRIPTION>'], false],
+		'plugin tag'          => [['trigger_cmd_high' => 'printf %s <RACK>'], true],
+		'quoted plugin tag'   => [['trigger_cmd_high' => 'printf %s "<RACK>"'], false],
+		'no command'          => [['trigger_cmd_high' => ''], false],
+]);
+
+it('on Windows the text goes into double quotes without the characters they do not protect', function (string $command, string $value, string $expected) {
+		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => $value], true);
+
+		expect($bound->problem())->toBe('');
+		expect($bound->text())->toBe($expected);
+		expect($bound->environment())->toBe([]);
+
+})->with([
+		'argument'            => ['C:\a\b.exe <X> z', 'a & "b" | %PATH% > c', 'C:\a\b.exe "a & b | PATH > c" z'],
+		'double quotes'       => ['"C:\Program Files\b.exe" "Port <X> down"', 'a" & b%', '"C:\Program Files\b.exe" "Port a & b down"'],
+		'single quotes'       => ["b.exe 'Port <X>'", 'a & b', "b.exe 'Port \"a & b\"'"],
+		'backslash at end'    => ['b.exe <X> "<X>" "<X> c"', 'a\\', 'b.exe "a\\\\" "a\\\\" "a\ c"'],
+		'escaped quote'       => ['b.exe ^"<X>', 'a & b', 'b.exe ^""a & b"'],
+		'empty'               => ['b.exe <X> "<X>"', '"%', 'b.exe  ""'],
+		'second command'      => ['a.exe & b.exe <X>', "a\r\nb", 'a.exe & b.exe "ab"'],
+		'script of php'       => ['"C:\php\php.exe" C:\s.php <X>', 'a & b', '"C:\php\php.exe" C:\s.php "a & b"'],
+		'script of a shell'   => ['powershell -File s.ps1 "<X>"', 'a & b', 'powershell -File s.ps1 "a & b"'],
+]);
+
+it('on Windows a command that cannot pass the text is refused', function (string $command, string $problem) {
+		$GLOBALS['config']['cacti_server_os'] = 'win32';
+
+		try {
+			expect(thold_check_command($command)->problem())->toBe($problem);
+			expect(thold_check_command('b.exe <DESCRIPTION>')->isPlain())->toBeFalse();
+		} finally {
+			$GLOBALS['config']['cacti_server_os'] = 'unix';
+		}
+
+})->with([
+		'program'        => ['<DESCRIPTION> a', 'program'],
+		'second program' => ['a.exe b && <DESCRIPTION>', 'program'],
+		'cmd'            => ['C:\Windows\cmd.exe /c "echo <DESCRIPTION>"', 'code'],
+		'powershell'     => ['"C:\x y\PowerShell.exe" -Command "<DESCRIPTION>"', 'code'],
+		'behind if'      => ['if 1==1 powershell -Command "<DESCRIPTION>"', 'code'],
+		'input'          => ['echo <DESCRIPTION> | powershell -Command -', 'code'],
+		'input of php'   => ['echo <DESCRIPTION> | php', 'code'],
+		'cmd with /c'    => ['cmd.exe/c "echo <DESCRIPTION>"', 'code'],
+		'call'           => ['@call x.bat "<DESCRIPTION>"', 'code'],
+		'behind ^'       => ['b.exe ^<DESCRIPTION>', 'position'],
+		'variable'       => ['b.exe "%THOLD_DESCRIPTION%"', 'variable'],
+]);

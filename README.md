@@ -205,6 +205,78 @@ other Data Sources in the Cacti graph in addition to the selected Data Source.
 It follows closely RRDtool's RPN logic, and most RRDtool RPN functions are
 supported.
 
+### Trigger commands
+
+When 'Enable Command Execution' is on, a Threshold can run a command when it
+breaches and when it returns to normal.  The command can use replacement tags
+such as `<DESCRIPTION>` or `|query_ifAlias|`.  Thold passes the value of a tag to
+the program as text, whatever characters it holds, and it does not matter
+whether the tag stands in double quotes, in single quotes or without quotes:
+
+```
+/opt/scripts/alert.sh <HOSTNAME> "Port |query_ifAlias| is at <CURRENTVALUE>"
+```
+
+Without quotes, the value of a tag is one argument, except for dates,
+durations and `<THOLDTYPE>`, which can have spaces.  An empty value then leaves the argument out; put the
+tag in double quotes to keep it.  Line breaks are removed
+from the value.  A value can start with a `-` or hold a `/`, so put `--` in front
+of the tag if the program takes options, and do not use a tag as a file name
+unless you control the value.
+
+Most of this information is also in the environment of the command, in variables
+that start with `THOLD_`, for example `THOLD_HOSTNAME`.  This is the best way to
+pass longer text, and the only way for the 'Status Change Command' of a Device,
+which takes no arguments.
+
+A tag cannot stand in these places, because its value would not stay text there:
+
+- as the name of the program or script, or as the directory in `cd`;
+- in text that another program reads as code, for example the text behind
+  `sh -c`, `eval`, `ssh` or `mysql -e`, a program for `awk` or `sed`, or the
+  format of `printf` when it starts with the tag;
+- in `${ }`, `$(( ))`, `[[ ]]`, `(( ))`, a pattern of `case` or an array, directly behind a
+  backslash, or in a here-document with a quoted delimiter.  Tags for numbers, such
+  as `<CURRENTVALUE>`, can stand in `$(( ))`.
+
+You can keep the value in a shell variable, as in `M="Down: <HOSTNAME>"; logger
+"$M"`.  The variable then follows the same rules as the tag, and it needs double
+quotes: the shell splits `$M` or `$(command)` without them at its spaces.  Put
+double quotes around a `THOLD_` variable as well.
+
+A command with a tag also cannot do the following, because Thold could not tell
+whether the value stays text:
+
+- start a shell, a database client or another program that reads code from its
+  input;
+- define a function, or use `read`, `let`, `alias` and similar shell commands;
+- use another variable in the text behind `sh -c` or `eval`, or as the name of the
+  program;
+- use `sudo`, `env`, `timeout` and similar commands with an option that Thold does
+  not know or whose value can be empty, or `${ }` with more than a name and a plain default.
+
+The form does not save such a command.  A tag that another plugin adds is checked
+when the command runs.  Thold does not run a command that was saved by an earlier
+version either; the Cacti log then has a line with the Threshold's number and the
+reason.  Put the code in a script and give it the tag as an argument, or read the
+`THOLD_` variable in the script:
+
+```
+sh -c 'logger "Device $1 is down"' sh <HOSTNAME>
+sh -c 'logger "Device $THOLD_HOSTNAME is down"'
+```
+
+This protects the shell command itself.  Thold knows the usual programs that read
+code by name, but not all of them, and it cannot check your own scripts or a script
+that the command writes and then runs.  If a script passes an argument on to a
+program that reads code, the script must quote it.
+
+On Windows the value stands in double quotes, and the characters `"` and `%` are
+removed from it.  Use a tag instead of `%THOLD_HOSTNAME%` on the command line
+there; in a script, use the variable.
+
+### Threshold Daemon and command line scripts
+
 If you plan on using the Threshold Daemon to increase the scalability of your
 thresholds, note that you must modify and install the thold_daemon.service file
 into your systemd configuration, and then start and test the service.  If you

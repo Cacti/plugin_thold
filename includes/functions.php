@@ -33,6 +33,8 @@ include_once(__DIR__ . '/queries.php');
 include_once(__DIR__ . '/expression.php');
 include_once(__DIR__ . '/sampling.php');
 include_once(__DIR__ . '/baseline.php');
+include_once(__DIR__ . '/TholdCommand.php');
+include_once(__DIR__ . '/TholdCommandPolicy.php');
 include_once(__DIR__ . '/notify.php');
 include_once(__DIR__ . '/task_lock.php');
 include_once(__DIR__ . '/notify_queue.php');

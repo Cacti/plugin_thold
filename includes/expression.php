@@ -1057,8 +1057,7 @@ function thold_substitute_data_source_description(?string $string, int|string $l
  *
  * Used to defer inserting an already-quoted, device/operator-controlled
  * value until every phase that scans for token syntax has run; only then is
- * it safe to reveal the value without a later phase re-scanning it and
- * breaking out of its quoting.
+ * it safe to reveal the value without a later phase re-scanning it.
  *
  * @return string
  */
@@ -1070,6 +1069,49 @@ function thold_defer_placeholder(): string {
 }
 
 /**
+ * Quotes deferred values as shell arguments, for a caller that did not ask for the values
+ * themselves. Correct only where each value stands outside quotes; thold_command_execution()
+ * uses TholdCommand instead.
+ *
+ * @param array<string, mixed> $deferred Placeholder => value.
+ *
+ * @return array<string, string> Placeholder => quoted value.
+ */
+function thold_shell_quote_values(array $deferred): array {
+	return array_map(static function (mixed $value): string {
+		return cacti_escapeshellarg(str_replace("\0", '', (string) $value));
+	}, $deferred);
+}
+
+/**
+ * Lets a plugin hook replace its own tags in a command. The hook gets one tag at a time, so what
+ * it returns is known to be a value, and is deferred like every other value.
+ *
+ * @param string               $text     The command.
+ * @param callable             $hook     Takes a text and returns it with the plugins' tags replaced.
+ * @param array<string, mixed> $deferred Placeholder => value map that receives the values.
+ *
+ * @return string The command with a placeholder for each tag that a plugin replaced.
+ */
+function thold_hook_command_tags(string $text, callable $hook, array &$deferred): string {
+	$replacements = [];
+
+	preg_match_all(TholdCommand::PLUGIN_TAG, $text, $tags);
+
+	foreach (array_unique($tags[0]) as $tag) {
+		$value = $hook($tag);
+
+		if ($value !== $tag) {
+			$placeholder            = thold_defer_placeholder();
+			$deferred[$placeholder] = $value;
+			$replacements[$tag]     = $placeholder;
+		}
+	}
+
+	return strtr($text, $replacements);
+}
+
+/**
  * thold_substitute_host_data - resolves `|host_<field>|` tokens (and the special
  * `|host_management_ip|` alias) in a string against the target device's cached host row.
  *
@@ -1077,9 +1119,9 @@ function thold_defer_placeholder(): string {
  * @param string $l_escape_string The left delimiter used around each token.
  * @param string $r_escape_string The right delimiter used around each token.
  * @param int|string $device_id The device (host) id to resolve field values against.
- * @param bool $shell When true, substituted values are shell-escaped and deferred via
+ * @param bool $shell When true, $string is a command: substituted values are deferred via
  *   thold_defer_placeholder() until every substitution phase has run.
- * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
+ * @param array<string, mixed>|null &$deferred Shared placeholder => value map; pass null to have
  *   this call resolve its own placeholders before returning.
  *
  * @param-out array<string, mixed> $deferred
@@ -1122,26 +1164,31 @@ function thold_substitute_host_data(string $string, string $l_escape_string, str
 		}
 
 		$placeholder             = thold_defer_placeholder();
-		$deferred[$placeholder] = cacti_escapeshellarg((string) $field_value);
+		$deferred[$placeholder] = (string) $field_value;
 
-		return $defer_internally ? $deferred[$placeholder] : $placeholder;
+		return $defer_internally ? strtr($placeholder, thold_shell_quote_values($deferred)) : $placeholder;
 	}
 
 	$hostname = $_SESSION['sess_host_cache_array'][$device_id]['hostname'] ?? '';
 
 	if ($shell) {
 		$placeholder             = thold_defer_placeholder();
-		$deferred[$placeholder] = cacti_escapeshellarg((string) $hostname);
+		$deferred[$placeholder] = (string) $hostname;
 		$string                  = str_replace($l_escape_string . 'host_management_ip' . $r_escape_string, $placeholder, $string);
 	} else {
 		$string = str_replace($l_escape_string . 'host_management_ip' . $r_escape_string, $hostname, $string);
 	}
 
-	$temp     = api_plugin_hook_function('substitute_host_data', ['string' => $string, 'l_escape_string' => $l_escape_string, 'r_escape_string' => $r_escape_string, 'host_id' => $device_id]);
-	$string   = $temp['string'];
+	$hook = function (string $text) use ($l_escape_string, $r_escape_string, $device_id): string {
+		$temp = api_plugin_hook_function('substitute_host_data', ['string' => $text, 'l_escape_string' => $l_escape_string, 'r_escape_string' => $r_escape_string, 'host_id' => $device_id]);
+
+		return (string) $temp['string'];
+	};
+
+	$string = $shell ? thold_hook_command_tags($string, $hook, $deferred) : $hook($string);
 
 	if ($defer_internally) {
-		$string = strtr($string, $deferred);
+		$string = strtr($string, thold_shell_quote_values($deferred));
 	}
 
 	return $string;
@@ -1154,7 +1201,7 @@ function thold_substitute_host_data(string $string, string $l_escape_string, str
  * @param string           $l_escape      The character used to escape each variable on the left side.
  * @param string           $r_escape      The character used to escape each variable on the right side.
  * @param int|string|array<int|string>|null $local_data_id The local_data_id, or list of them, to match.
- * @param bool             $shell         Whether to shell-escape each substituted value.
+ * @param bool             $shell         Whether $string is a command, whose values are deferred.
  * @param array<string, mixed>|null $deferred When given, collects placeholder => value pairs for the
  *                                        caller to resolve instead of substituting them here.
  *
@@ -1236,7 +1283,7 @@ function thold_substitute_custom_data(string $string, string $l_escape, string $
 
 					if ($shell) {
 						$placeholder             = thold_defer_placeholder();
-						$deferred[$placeholder] = cacti_escapeshellarg((string) $custom_data['value']);
+						$deferred[$placeholder] = (string) $custom_data['value'];
 						$replacements[$token]    = $placeholder;
 					} else {
 						$replacements[$token] = $custom_data['value'];
@@ -1253,7 +1300,7 @@ function thold_substitute_custom_data(string $string, string $l_escape, string $
 	}
 
 	if ($defer_internally) {
-		$string = strtr($string, $deferred);
+		$string = strtr($string, thold_shell_quote_values($deferred));
 	}
 
 	return $string;

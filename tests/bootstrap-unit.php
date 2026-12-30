@@ -563,7 +563,7 @@ if (!function_exists('api_plugin_hook_function')) {
 	function api_plugin_hook_function($name, $data = '') {
 		CactiStubs::record('api_plugin_hook_function', $name, is_array($data) ? $data : []);
 
-		return $data;
+		return isset(CactiStubs::$hooks[$name]) ? CactiStubs::$hooks[$name]($data) : $data;
 	}
 }
 

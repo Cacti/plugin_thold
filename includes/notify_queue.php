@@ -1238,6 +1238,40 @@ function thold_notification_record_deliveries(array $records, int|string $pid, m
 }
 
 /**
+ * Checks a command that was queued before replacement values went into its environment. Its values
+ * are quoted for a plain argument and are already part of the command, so it is safe only when every
+ * tag of the threshold's commands is one. The entry does not say which of them it holds, or which
+ * plugin tags it had.
+ *
+ * @param array $thold The threshold row stored with the command.
+ *
+ * @return string The problem, as TholdCommand::problem() gives it, or ''.
+ */
+function thold_queued_command_problem(array $thold): string {
+	$known = false;
+
+	foreach (thold_command_columns() as $column) {
+		$text  = (string) ($thold[$column] ?? '');
+		$known = $known || $text !== '';
+
+		// Both ways: what looks like a plugin tag can also be a part of the command
+		foreach ([false, true] as $plugins) {
+			$command = thold_check_command($text, $plugins);
+
+			if ($command->problem() != '') {
+				return $command->problem();
+			}
+
+			if (!$command->isPlain()) {
+				return 'queued';
+			}
+		}
+	}
+
+	return $known ? '' : 'queued';
+}
+
+/**
  * thold_notification_run_command - runs a claimed command notification with only the THOLD_*
  * environment queued with it, clearing the variables an earlier command set, then records the
  * command's output and marks the entry processed.
@@ -1272,6 +1306,16 @@ function thold_notification_run_command(array $r, int|string $pid, string $topic
 		}
 	}
 
+	if ($valid && $topic == 'thold_cmd' && ($event['values'] ?? '') !== 'environment') {
+		$problem = thold_queued_command_problem($data);
+
+		if ($problem != '') {
+			thold_log_command_problem($data, '', $problem);
+
+			$valid = false;
+		}
+	}
+
 	if ($valid) {
 		foreach ($environment as $e) {
 			putenv($e);
@@ -1280,7 +1324,7 @@ function thold_notification_run_command(array $r, int|string $pid, string $topic
 		$output = [];
 		$return = 0;
 
-		exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; $command is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+		exec($command, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured notification command; TholdCommand passes the replaced values in the environment
 
 		thold_process_command_output($output, $return, $topic, $data, $command);
 	} else {

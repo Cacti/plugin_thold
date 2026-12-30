@@ -1,0 +1,997 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ |                                                                         |
+ | This program is distributed in the hope that it will be useful,         |
+ | but WITHOUT ANY WARRANTY; without even the implied warranty of          |
+ | MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the           |
+ | GNU General Public License for more details.                            |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | This code is designed, written, and maintained by the Cacti Group. See  |
+ | about.php and/or the AUTHORS file for specific developer information.   |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+/**
+ * Decides whether the programs of a trigger command read a replacement value as code.
+ *
+ * It knows the options of the usual shells, interpreters and of commands such as sudo that start
+ * another program. An option it does not know counts as a problem, because the program or the code
+ * could then stand somewhere else.
+ *
+ * A word is an array: text, the word without its quotes and with "\x01" for a value; tag, whether a
+ * value stands in it; variable, whether it uses a THOLD_ variable that holds text; expands, whether
+ * the shell expands something in it; vanishes, whether it is no word at all when what it expands is
+ * empty.
+ *
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool}
+ */
+class TholdCommandPolicy {
+	private const RESERVED_WORDS = ['if', 'then', 'elif', 'else', 'fi', 'do', 'done', 'while', 'until', 'esac', '!', '{', '}', 'time'];
+
+	/** Variables that change which code runs, or that the shell calculates with. */
+	private const CODE_VARIABLES = '/^(?:PATH|CDPATH|HOME|PWD|OLDPWD|ENV|IFS|PS4|SHELL|SHELLOPTS|RANDOM|SECONDS|LINENO|OPTIND|HISTCMD|SRANDOM|EPOCH\w+|PROMPT_COMMAND|BASH\w*|LD_\w+|DYLD_\w+|PERL\w+|PYTHON\w+|RUBY\w+|GEM_\w+|NODE_\w+|LUA_\w+|R_(?:PROFILE|ENVIRON|HOME|LIBS|DEFAULT)\w*|PHPRC|PHP_INI_SCAN_DIR|JAVA_(?:TOOL_OPTIONS|OPTS|HOME)|_JAVA_\w+|JDK_\w+|GIT_(?:SSH|EDITOR|SEQUENCE|PAGER|ASKPASS|EXTERNAL|PROXY|CONFIG|EXEC|DIR|WORK|TEMPLATE|COMMON)\w*|SSH_ASKPASS\w*|TAR_OPTIONS|RSYNC_\w+|LESS\w*|PAGER|MANPAGER|EDITOR|VISUAL|BROWSER|AWK\w+|GREP_\w+|MAILRC|MAILX\w*)\+?=/';
+
+	/** Shell commands that store text, start a function or run something later. */
+	private const STORING_COMMANDS = [
+		'read', 'mapfile', 'readarray', 'getopts', 'function', 'coproc', 'select', 'alias', 'let', 'compgen', 'complete', 'bind', 'enable', 'jobs', 'fc', 'hash'
+	];
+
+	/** Commands that start a program somewhere else, often a shell that they find in their arguments. */
+	private const LAUNCHERS = ['docker', 'podman', 'nerdctl', 'kubectl', 'oc', 'lxc', 'lxc-attach', 'systemd-run', 'machinectl', 'ip', 'strace', 'ltrace', 'unbuffer', 'sshpass', 'caffeinate', 'firejail', 'proot', 'fakeroot'];
+
+	/** Modules of Python that take code as an argument. */
+	private const CODE_MODULES = ['timeit', 'pdb', 'trace', 'cProfile', 'profile', 'code', 'IPython'];
+
+	/** Options of other programs that are followed by a command. */
+	private const COMMAND_OPTIONS = [
+		'rsync' => '/^(?:-\w*e|--rsh|--rsync-path)/', 'scp' => '/^-[oSF]/', 'sftp' => '/^-[oSFbD]/', 'git' => '/^(?:-c|-O|--(?:config-env|exec|upload-pack|receive-pack|open-files-in-pager))/', 'mutt' => '/^-\w*[eF]/', 'zip' => '/^(?:-TT|--unzip-command)/', 'nc' => '/^-\w*[ce]/', 'ncat' => '/^(?:-\w*[ce]|--)/',
+		'tar'   => '/^(?:-\w*[IF]|--(?:checkpoint-action|use-compress-program|to-command|rsh-command|rmt-command|info-script|new-volume-script))/'
+	];
+
+	/** Commands that only print, send or compare their arguments. */
+	private const PLAIN_COMMANDS = [
+		'echo', 'logger', 'mail', 'mailx', 'sendmail', 'cat', 'tee', 'touch', 'true', 'false', 'grep', 'curl', 'wget',
+		'snmptrap', 'for', 'case', 'select', 'set', 'cd'
+	];
+
+	/** Commands that read every argument as code. */
+	private const CODE_COMMANDS = [
+		'eval', 'trap', 'rsh', 'remsh', 'watch', 'parallel', 'sqlite', 'script', 'sg', 'newgrp', 'tmux', 'screen', 'socat', 'plink', 'pdsh',
+		'clush', 'pssh', 'dsh', 'mosh', 'autossh', 'salt', 'ansible', 'start-stop-daemon', 'xterm', 'deno', 'bun', 'julia', 'groovy', 'ts-node', 'emacs', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'gnuplot', 'pwsh', 'powershell', 'mongo', 'mongosh', 'telnet', 'ftp', 'lftp', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'osascript', 'make', 'm4'
+	];
+
+	/** The ones among them, and others, that read their input as code. */
+	private const INPUT_COMMANDS = ['redis-cli', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'nsenter', 'unshare', 'crontab', 'ftp', 'lftp', 'sftp', 'gnuplot', 'pwsh', 'powershell', 'mongo', 'mongosh', 'parallel', 'sqlite', 'at', 'batch', 'xargs', 'newgrp', 'sg', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'm4'];
+
+	/** Shell commands that read a variable name, which can hold an expression, from an argument. */
+	private const NAME_COMMANDS = ['declare', 'typeset', 'local', 'export', 'readonly', 'unset', 'wait'];
+
+	private const SHELL_OPTIONS = [
+		'flags' => 'abefhiklmnprtuvxBCDEHPT', 'values' => 'oO', 'code' => 'c', 'input' => 's', 'signs' => '-+',
+		'long'  => ['login', 'noprofile', 'norc', 'posix', 'restricted', 'verbose'], 'last' => true
+	];
+
+	/**
+	 * Interpreters. flags are the options without a value, values the ones with a value, code the ones
+	 * followed by code, file the ones followed by a script, input the ones that make the program read
+	 * code from its input. With last, nothing behind the code is an option.
+	 */
+	private const INTERPRETERS = [
+		'sh'      => self::SHELL_OPTIONS, 'bash' => self::SHELL_OPTIONS, 'rbash' => self::SHELL_OPTIONS,
+		'dash'    => self::SHELL_OPTIONS, 'ash' => self::SHELL_OPTIONS, 'ksh' => self::SHELL_OPTIONS,
+		'mksh'    => self::SHELL_OPTIONS, 'zsh' => self::SHELL_OPTIONS, 'csh' => self::SHELL_OPTIONS,
+		'tcsh'    => self::SHELL_OPTIONS, 'fish' => self::SHELL_OPTIONS, 'lksh' => self::SHELL_OPTIONS,
+		'yash'    => self::SHELL_OPTIONS, 'posh' => self::SHELL_OPTIONS, 'bash-static' => self::SHELL_OPTIONS,
+		'php'     => ['flags' => 'CHnqe', 'values' => 'cd', 'code' => 'rBRE', 'file' => 'fF'],
+		'python'  => ['flags' => 'bBdEIOqsSuvx', 'values' => 'WX', 'code' => 'c', 'file' => 'm', 'last' => true],
+		'perl'    => ['flags' => 'acglnpsStTuUwWX0123456789', 'values' => 'I', 'attached' => 'MmFi', 'code' => 'eE'],
+		'ruby'    => ['flags' => 'alnpsSwW0123456789', 'values' => 'Ir', 'attached' => 'FKi', 'code' => 'e'],
+		'lua'     => ['flags' => 'E', 'values' => 'l', 'code' => 'e'],
+		'node'    => ['flags' => '', 'values' => 'r', 'code' => 'ep', 'long' => ['no-warnings', 'no-deprecation']],
+		'nodejs'  => ['flags' => '', 'values' => 'r', 'code' => 'ep', 'long' => ['no-warnings', 'no-deprecation']],
+		'Rscript' => ['flags' => '', 'code' => 'e', 'long' => ['vanilla', 'no-save', 'no-restore', 'no-init-file', 'slave', 'verbose']]
+	];
+
+	private const SHELLS = ['sh', 'bash', 'rbash', 'dash', 'ash', 'ksh', 'mksh', 'zsh', 'csh', 'tcsh', 'fish', 'lksh', 'yash', 'posh', 'bash-static'];
+
+	/**
+	 * Commands that start the command in their arguments. skip is the number of arguments in front of it.
+	 */
+	private const WRAPPERS = [
+		'sudo'     => [
+			'flags'       => 'AbEHknPS', 'values' => 'aCcDghpRrtTUu',
+			'long'        => ['non-interactive', 'set-home', 'stdin', 'background', 'preserve-env', 'reset-timestamp'],
+			'long_values' => ['user', 'group', 'host', 'prompt', 'chdir', 'chroot', 'role', 'type', 'close-from', 'command-timeout']
+		],
+		'doas'     => ['flags' => 'nL', 'values' => 'uCa'],
+		'env'      => ['flags' => 'i0v', 'values' => 'uC', 'long' => ['ignore-environment', 'null', 'debug'], 'long_values' => ['unset', 'chdir']],
+		'nohup'    => [],
+		'nice'     => ['flags' => '0123456789', 'values' => 'n', 'long_values' => ['adjustment']],
+		'ionice'   => ['flags' => 't', 'values' => 'cn', 'long' => ['ignore'], 'long_values' => ['class', 'classdata']],
+		'time'     => ['flags' => 'pvaq', 'values' => 'fo', 'long' => ['portability', 'verbose', 'append', 'quiet'], 'long_values' => ['format', 'output']],
+		'timeout'  => ['flags' => 'fpv', 'values' => 'ks', 'long' => ['foreground', 'preserve-status', 'verbose'], 'long_values' => ['kill-after', 'signal'], 'skip' => 1],
+		'setsid'   => ['flags' => 'cfw', 'long' => ['ctty', 'fork', 'wait']],
+		'exec'     => ['flags' => 'cl', 'values' => 'a'],
+		'command'  => ['flags' => 'p'],
+		'builtin'  => [],
+		'busybox'  => [],
+		'stdbuf'   => ['values' => 'ioe', 'long_values' => ['input', 'output', 'error']],
+		'chroot'   => ['long' => ['skip-chdir'], 'long_values' => ['userspec', 'groups'], 'skip' => 1],
+		'flock'    => [
+			'flags'       => 'sxenoFuv', 'values' => 'wE', 'skip' => 1,
+			'long'        => ['shared', 'exclusive', 'nonblock', 'nb', 'no-fork', 'close', 'verbose', 'unlock'],
+			'long_values' => ['timeout', 'wait', 'conflict-exit-code']
+		],
+		'taskset'  => ['flags' => 'ac', 'long' => ['all-tasks', 'cpu-list'], 'skip' => 1],
+		'chrt'     => ['flags' => 'abfior', 'long' => ['all-tasks', 'batch', 'fifo', 'idle', 'other', 'rr'], 'skip' => 1],
+		'setpriv'  => ['long' => ['no-new-privs', 'clear-groups', 'init-groups', 'keep-groups', 'reset-env']],
+		'setarch'  => ['skip' => 1],
+		'linux32'  => [],
+		'linux64'  => [],
+		'prlimit'  => [],
+		'choom'    => ['values' => 'n'],
+		'logsave'  => ['flags' => 'asv', 'skip' => 1],
+		'xvfb-run' => ['flags' => 'a'],
+		'chpst'    => ['flags' => 'v012P', 'values' => 'ubedonlLmpfcrt'],
+		'cpulimit' => ['flags' => 'zfv', 'values' => 'l'],
+		'runuser'  => ['values' => 'ugG', 'long_values' => ['user', 'group', 'supp-group']]
+	];
+
+	private const SSH_OPTIONS = ['flags' => '46AaCfgKkMnqTtVvXxYy', 'values' => 'BbcDEeFIiJLlmOoPpRSWw', 'skip' => 1];
+
+	private const FILTERS = [
+		'awk' => ['flags' => '', 'values' => 'vF', 'text_values' => true, 'code' => 'e', 'file' => 'f', 'long_values' => ['assign', 'field-separator']],
+		'sed' => ['flags' => 'nErsuz', 'values' => 'l', 'attached' => 'i', 'code' => 'e', 'file' => 'f', 'long' => ['quiet', 'silent', 'regexp-extended', 'null-data', 'in-place']]
+	];
+
+	private const DATABASES = ['mysql' => '/^(?:-[ABNrstvfnqEH]*e|--execute)/', 'mariadb' => '/^(?:-[ABNrstvfnqEH]*e|--execute)/', 'psql' => '/^(?:-[AtXqxae]*c|--command)/'];
+
+	private const CODE_LONG_OPTIONS = ['command', 'eval', 'execute', 'expression', 'print', 'run', 'source'];
+
+	private string $problem = '';
+
+	private bool $reads_input = false;
+
+	/**
+	 * @param bool    $tagged Whether a value stands anywhere in the whole command.
+	 * @param Closure $scan   Checks shell code that a program is given: takes the code, returns its problem or ''.
+	 */
+	public function __construct(private bool $tagged, private Closure $scan) {
+	}
+
+	/** @return string The first problem, one of thold_command_problem_text()'s keys, or ''. */
+	public function problem(): string {
+		return $this->problem;
+	}
+
+	/** @return bool True when a program of the command reads its input as code. */
+	public function readsInput(): bool {
+		return $this->reads_input;
+	}
+
+	/**
+	 * Reports whether a word sets a variable.
+	 *
+	 * @param string $word The word.
+	 *
+	 * @return bool True for NAME=value.
+	 */
+	public static function isAssignment(string $word): bool {
+		return (bool) preg_match('/^[A-Za-z_][A-Za-z0-9_]*\+?=/', $word);
+	}
+
+	/**
+	 * Checks one simple command.
+	 *
+	 * @param array<int, Word> $words Its words, without redirections.
+	 *
+	 * @return void
+	 */
+	public function check(array $words): void {
+		while ($words !== [] && !$words[0]['tag'] && in_array($words[0]['text'], self::RESERVED_WORDS, true)) {
+			$last = array_shift($words)['text'];
+		}
+
+		$words = $this->skipAssignments($words);
+
+		if ($words === []) {
+			return;
+		}
+
+		if (($last ?? '') === 'time' && preg_match('/^-/', $words[0]['text'])) {
+			// The program of that name, or the option -p of the shell
+			$this->checkWrapper('time', $words);
+
+			return;
+		}
+
+		$program = array_shift($words);
+
+		if ($program['tag'] || $program['variable']) {
+			$this->fail('program');
+
+			return;
+		}
+
+		$name = $this->name($program['text']);
+
+		if ($name === '') {
+			// The program is known only when the command runs, and an empty variable makes the next word the program
+			$this->failUnknown();
+		} elseif (in_array($name, self::STORING_COMMANDS, true)) {
+			if ($this->tagged) {
+				$this->fail('stored');
+			}
+		} elseif ($name === 'for') {
+			if (preg_match(self::CODE_VARIABLES, ($words[0]['text'] ?? '') . '=')) {
+				$this->checkCode($words);
+			}
+
+			if ($this->tagged && ($words[1]['text'] ?? '') !== 'in') {
+				$this->fail('stored');
+			}
+		} elseif (in_array($name, ['cd', 'chdir', 'pushd'], true)) {
+			foreach ($words as $word) {
+				if ($word['tag'] || $word['variable']) {
+					$this->fail('program');
+				}
+			}
+		} elseif ($name === 'command' && preg_match('/^-[vV]/', $words[0]['text'] ?? '')) {
+			// It only prints where the program is
+			return;
+		} elseif ($name === 'runuser' && !preg_grep('/^(?:-u|--user)/', array_column($words, 'text'))) {
+			$this->checkSwitchUser($words);
+		} elseif (isset(self::WRAPPERS[$name])) {
+			$this->checkWrapper($name, $words);
+		} elseif ($name === 'find') {
+			$this->checkFind($words);
+		} elseif ($name === 'ssh' || $name === 'slogin') {
+			$this->checkSsh($words);
+		} elseif ($name === 'su') {
+			$this->checkSwitchUser($words);
+		} elseif (isset(self::INTERPRETERS[$name])) {
+			$this->checkInterpreter($name, self::INTERPRETERS[$name], $words);
+		} elseif (isset(self::FILTERS[$name])) {
+			$this->checkFilter($name, $words);
+		} elseif (isset(self::DATABASES[$name])) {
+			$this->checkDatabase(self::DATABASES[$name], $words);
+		} elseif (isset(self::COMMAND_OPTIONS[$name])) {
+			$this->checkCommandOptions(self::COMMAND_OPTIONS[$name], $words);
+
+			if ($name === 'sftp') {
+				$this->readInput();
+			}
+
+			if (in_array($name, ['tar', 'rsync', 'scp', 'zip'], true)) {
+				$this->checkFileNames($words);
+			}
+		} elseif ($name === '.' || $name === 'source') {
+			$this->checkScript($words[0] ?? null);
+		} elseif (in_array($name, self::NAME_COMMANDS, true)) {
+			$this->checkNames($words);
+		} elseif (in_array($name, ['test', '['], true)) {
+			$this->checkTest($words);
+		} elseif ($name === 'printf') {
+			$this->checkPrintf($words);
+		} else {
+			if (in_array($name, self::INPUT_COMMANDS, true)) {
+				$this->readInput();
+			}
+
+			if (in_array($name, self::CODE_COMMANDS, true)) {
+				$this->checkCode($words, true);
+			} elseif (!in_array($name, self::PLAIN_COMMANDS, true)) {
+				$this->checkUnknown($name, $words);
+			}
+		}
+	}
+
+	/**
+	 * Checks a shell command that takes names of variables. A name can hold an expression, and the
+	 * options -i, -n, -a and -A make the shell read the value as one, as another name or as a list.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkNames(array $words): void {
+		if ($this->tagged && preg_grep('/^-[A-Za-z]*[aAin]/', array_column($words, 'text'))) {
+			$this->fail('stored');
+		}
+
+		foreach ($words as $word) {
+			if (!self::isAssignment($word['text'])) {
+				$this->checkCode([$word]);
+			} elseif ($word['tag'] && preg_match(self::CODE_VARIABLES, $word['text'])) {
+				$this->fail('program');
+			}
+		}
+	}
+
+	/**
+	 * Keeps the first problem that is found.
+	 *
+	 * @param string $problem A key of thold_command_problem_text().
+	 *
+	 * @return void
+	 */
+	private function fail(string $problem): void {
+		if ($this->problem === '') {
+			$this->problem = $problem;
+		}
+	}
+
+	/**
+	 * Notes that a program reads its input as code. With a value anywhere in the command, the value
+	 * could reach that input.
+	 *
+	 * @return void
+	 */
+	private function readInput(): void {
+		$this->reads_input = true;
+
+		if ($this->tagged) {
+			$this->fail('code');
+		}
+	}
+
+	/**
+	 * Refuses a command whose program is not clear, when there is a value in the command.
+	 *
+	 * @return void
+	 */
+	private function failUnknown(): void {
+		if ($this->tagged) {
+			$this->fail('unknown');
+		}
+	}
+
+	/**
+	 * @param string $word The program as the command names it.
+	 *
+	 * @return string Its name without directory and version, or '' when the shell expands the name.
+	 */
+	private function name(string $word): string {
+		if ($word === '.' || $word === '[') {
+			return $word;
+		}
+
+		$name = basename($word);
+
+		// The shell makes the name from the rest: a variable, a pattern, a list in braces or an element of an array
+		if (preg_match('/[$`\x01*?\[{(]/', $name)) {
+			return '';
+		}
+
+		$name = (string) preg_replace('/(?<=[a-z])[-.]?\d+(?:\.\d+)*$/', '', $name);
+
+		$name = (string) preg_replace('/\d*-(?:dbg|cli|cgi)$/', '', $name);
+
+		return ['pypy' => 'python', 'ipython' => 'python', 'gawk' => 'awk', 'mawk' => 'awk', 'nawk' => 'awk', 'gsed' => 'sed'][$name] ?? $name;
+	}
+
+	/**
+	 * @param array<int, Word> $words The words of a command.
+	 *
+	 * @return array<int, Word> The words from the program on.
+	 */
+	private function skipAssignments(array $words): array {
+		while ($words !== [] && self::isAssignment($words[0]['text'])) {
+			if ($words[0]['tag'] && preg_match(self::CODE_VARIABLES, $words[0]['text'])) {
+				$this->fail('program');
+			}
+
+			array_shift($words);
+		}
+
+		return $words;
+	}
+
+	/**
+	 * Checks words that are read as code.
+	 *
+	 * @param array<int, Word> $words The words.
+	 * @param bool             $shell Whether a shell reads them.
+	 *
+	 * @return void
+	 */
+	private function checkCode(array $words, bool $shell = false): void {
+		foreach ($words as $word) {
+			if ($word['tag'] || $word['variable'] || ($this->tagged && $word['expands'])) {
+				$this->fail('code');
+			}
+		}
+
+		if ($shell && $this->tagged && $this->problem === '') {
+			$problem = ($this->scan)(implode(' ', array_column($words, 'text')));
+
+			if ($problem !== '') {
+				$this->fail($problem);
+			}
+		}
+	}
+
+	/**
+	 * Checks the name of a script. A name that is made when the command runs, or that stands for the
+	 * input or an open file, can lead to a value.
+	 *
+	 * @param Word|null $word The name.
+	 *
+	 * @return void
+	 */
+	private function checkScript(?array $word): void {
+		if ($word === null) {
+			return;
+		}
+
+		if ($word['tag'] || $word['variable']) {
+			$this->fail('code');
+		} elseif (preg_match('/^(?:-$|\/dev\/|\/proc\/)|\.\.\/|(?:^|\/)stdin$|[<>]\(|\$\(|`/', $word['text']) || ($word['expands'] && !str_contains($word['text'], '/'))) {
+			$this->readInput();
+		}
+	}
+
+	/**
+	 * Reads the options of a program.
+	 *
+	 * @param array<string, mixed> $known The options it has, see INTERPRETERS and WRAPPERS.
+	 * @param array<int, Word>     $words Its arguments.
+	 *
+	 * @return array{code: array<int, Word>, file: Word|null, input: bool, rest: array<int, Word>, closed: bool, flags: string} The code and the script given with an option, whether an option names the input,
+	 *                                                                                                                          the arguments behind the options, whether -- closed them, and the letters of the options without a value.
+	 */
+	private function readOptions(array $known, array $words): array {
+		$found = ['code' => [], 'file' => null, 'input' => false, 'rest' => [], 'closed' => false, 'flags' => ''];
+		$wait  = false; // code follows, behind the options
+
+		// Takes the value of an option. An empty value leaves the word out, and the next one takes its place.
+		$take = function () use (&$words, $known): void {
+			$value = array_shift($words);
+
+			if ($value !== null && ($value['tag'] || $value['variable']) && !($known['text_values'] ?? false)) {
+				$this->fail('code');
+			} elseif ($value !== null && $value['vanishes']) {
+				$this->failUnknown();
+			}
+		};
+
+		while ($words !== []) {
+			$word = $words[0];
+			$text = $word['text'];
+
+			if ($word['vanishes']) {
+				if ($word['tag']) {
+					$this->fail(isset($known['code']) ? 'code' : 'program');
+				}
+
+				$this->failUnknown();
+			}
+
+			if ($text === '' || !str_contains($known['signs'] ?? '-', $text[0]) || $text === '-') {
+				break;
+			}
+
+			array_shift($words);
+
+			if ($text === '--') {
+				$found['closed'] = true;
+
+				break;
+			}
+
+			if (str_starts_with($text, '--')) {
+				[$option, $value] = explode('=', substr($text, 2), 2) + [1 => null];
+
+				if (in_array($option, self::CODE_LONG_OPTIONS, true) && isset($known['code'])) {
+					$code = $value === null ? array_shift($words) : ['text' => $value] + $word;
+
+					if ($code !== null) {
+						$found['code'][] = $code;
+					}
+				} elseif ($option === 'file' && isset($known['file'])) {
+					$found['file'] = $value === null ? array_shift($words) : ['text' => $value] + $word;
+				} elseif (in_array($option, $known['long_values'] ?? [], true)) {
+					if ($value === null) {
+						$take();
+					} elseif (($word['tag'] || $word['variable']) && !($known['text_values'] ?? false)) {
+						$this->fail('code');
+					}
+				} elseif (!in_array($option, $known['long'] ?? [], true)) {
+					$this->failUnknown();
+				}
+
+				continue;
+			}
+
+			for ($i = 1; $i < strlen($text); $i++) {
+				$letter = $text[$i];
+				$value  = substr($text, $i + 1);
+
+				if (str_contains($known['flags'] ?? '', $letter)) {
+					$found['flags'] .= $letter;
+
+					continue;
+				}
+
+				if (str_contains($known['input'] ?? '', $letter)) {
+					$found['input'] = true;
+				} elseif ($letter === ($known['code'] ?? '') && ($known['signs'] ?? '') !== '') {
+					// A shell reads the rest as further options, and the code behind all of them
+					$wait = true;
+				} elseif (str_contains($known['code'] ?? '', $letter) || str_contains($known['file'] ?? '', $letter)) {
+					$next = $value !== '' ? ['text' => $value] + $word : array_shift($words);
+
+					if ($next !== null && str_contains($known['code'] ?? '', $letter)) {
+						$found['code'][] = $next;
+
+						if ($known['last'] ?? false) {
+							$found['closed'] = true;
+
+							break 2;
+						}
+					} elseif ($next !== null) {
+						$found['file'] = $next;
+
+						if ($known['last'] ?? false) {
+							$found['closed'] = true;
+
+							break 2;
+						}
+					}
+
+					break;
+				} elseif (str_contains($known['values'] ?? '', $letter)) {
+					if ($value === '' || ($known['signs'] ?? '') !== '') {
+						$take();
+					} elseif (($word['tag'] || $word['variable']) && !($known['text_values'] ?? false)) {
+						$this->fail('code');
+					}
+
+					if (($known['signs'] ?? '') === '') {
+						break;
+					}
+				} elseif (str_contains($known['attached'] ?? '', $letter)) {
+					if ($word['tag'] || ($this->tagged && $word['expands'])) {
+						$this->fail('code');
+					}
+
+					break;
+				} else {
+					$this->failUnknown();
+
+					break;
+				}
+			}
+		}
+
+		if ($wait && $words !== []) {
+			$found['code'][] = array_shift($words);
+			$found['closed'] = true;
+		}
+
+		$found['rest'] = $words;
+
+		return $found;
+	}
+
+	/**
+	 * Checks a shell or an interpreter.
+	 *
+	 * @param string               $name  Its name.
+	 * @param array<string, mixed> $known Its options.
+	 * @param array<int, Word>     $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkInterpreter(string $name, array $known, array $words): void {
+		$found = $this->readOptions($known, $words);
+		$shell = in_array($name, self::SHELLS, true);
+
+		if ($found['file'] !== null && in_array($found['file']['text'], self::CODE_MODULES, true) && $name === 'python') {
+			$this->checkCode($found['rest']);
+		}
+
+		if ($name === 'perl' && ($found['code'] !== [] || strpbrk($found['flags'], 'np') !== false)) {
+			// Perl runs a file name that ends in | as a command when it reads the files itself
+			$this->checkCode($found['rest']);
+		}
+
+		foreach ($found['code'] as $code) {
+			$this->checkCode([$code], $shell);
+		}
+
+		$this->checkScript($found['file']);
+
+		if ($found['input']) {
+			$this->readInput();
+		} elseif ($found['code'] === [] && $found['file'] === null) {
+			if ($found['rest'] === []) {
+				$this->readInput();
+			} else {
+				$this->checkScript($found['rest'][0]);
+			}
+		} elseif (!$found['closed']) {
+			$this->checkOptionPlace($found['rest'][0] ?? null);
+		}
+	}
+
+	/**
+	 * Refuses a value that the program would read as an option if it starts with a dash, where an
+	 * option can hold code.
+	 *
+	 * @param Word|null $word The argument.
+	 *
+	 * @return void
+	 */
+	private function checkOptionPlace(?array $word): void {
+		// A variable that the command does not set comes from the administrator
+		if ($word !== null && !$word['tag'] && !$word['variable'] && preg_match('/^\$(?:[A-Za-z]\w*|\{[A-Za-z]\w*(?::?-[^}]*)?\})$/', $word['text'])) {
+			return;
+		}
+
+		if ($word !== null && ($word['tag'] || ($this->tagged && $word['expands'])) && preg_match('/^[\x01$`]/', $word['text'])) {
+			$this->fail('code');
+		}
+	}
+
+	/**
+	 * Checks awk and sed, whose first argument is a program when no option gives one.
+	 *
+	 * @param string           $name  awk or sed.
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkFilter(string $name, array $words): void {
+		$found = $this->readOptions(self::FILTERS[$name], $words);
+		$rest  = $found['rest'];
+
+		$this->checkCode($found['code']);
+		$this->checkScript($found['file']);
+
+		if ($found['code'] === [] && $found['file'] === null) {
+			$this->checkCode(array_slice($rest, 0, 1));
+
+			$rest = $name === 'sed' ? array_slice($rest, 1) : [];
+		} elseif ($name === 'awk') {
+			$rest = array_slice($rest, 0, 1);
+		}
+
+		// sed looks for options behind its files as well
+		if (!$found['closed']) {
+			foreach ($rest as $word) {
+				$this->checkOptionPlace($word);
+			}
+		}
+	}
+
+	/**
+	 * Checks a database client. It reads statements from its input unless an option gives one.
+	 *
+	 * @param string           $option Pattern of that option.
+	 * @param array<int, Word> $words  Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkDatabase(string $option, array $words): void {
+		$statement = false;
+
+		foreach ($words as $word) {
+			if ($word['tag'] || $statement) {
+				$this->checkCode([$word]);
+			}
+
+			$statement = (bool) preg_match($option, $word['text']);
+
+			if ($statement) {
+				$this->checkCode([$word]);
+			}
+		}
+
+		if (!preg_grep($option, array_column($words, 'text'))) {
+			$this->readInput();
+		}
+	}
+
+	/**
+	 * Checks a command that starts another one.
+	 *
+	 * @param string           $name  Its name.
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkWrapper(string $name, array $words): void {
+		$found = $this->readOptions(self::WRAPPERS[$name], $words);
+		$rest  = $found['rest'];
+
+		for ($i = 0; $i < (self::WRAPPERS[$name]['skip'] ?? 0); $i++) {
+			$skipped = array_shift($rest);
+
+			if ($skipped !== null && $skipped['vanishes']) {
+				$this->failUnknown();
+			}
+
+			// Without --, a value that starts with a dash is an option and moves the program
+			if (!$found['closed']) {
+				$this->checkOptionPlace($skipped);
+			}
+		}
+
+		if ($name === 'env' && ($rest[0]['text'] ?? '') === '-') {
+			array_shift($rest);
+		}
+
+		if ($name === 'flock' && preg_match('/^(?:-c|--command)$/', $rest[0]['text'] ?? '')) {
+			$this->checkCode(array_slice($rest, 1), true);
+
+			return;
+		}
+
+		if ($name === 'chroot' && $rest === []) {
+			// It starts a shell
+			$this->readInput();
+		}
+
+		$this->check($rest);
+	}
+
+	/**
+	 * Checks the commands that find starts.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkFind(array $words): void {
+		$command = null;
+		$option  = '';
+
+		foreach ($words as $word) {
+			if ($command === null) {
+				if (!str_starts_with($option, '-')) {
+					// A path that starts with a dash is an action, such as -delete
+					$this->checkOptionPlace($word);
+				}
+
+				$option  = $word['text'];
+				$command = preg_match('/^-(?:exec|ok)(?:dir)?$/', $word['text']) ? [] : null;
+			} elseif ($word['text'] === ';' || $word['text'] === '+') {
+				$this->check($command);
+
+				$command = null;
+			} else {
+				$command[] = $word;
+			}
+		}
+
+		$this->check($command ?? []);
+	}
+
+	/**
+	 * Checks ssh, which gives its arguments to a shell on the other side.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkSsh(array $words): void {
+		$found = $this->readOptions(self::SSH_OPTIONS, $words);
+		$code  = array_slice($found['rest'], 1);
+
+		// An option and the name of the host can hold a command as well
+		foreach ($words as $word) {
+			if ($word['tag'] || $word['variable']) {
+				$this->fail('code');
+			}
+		}
+
+		if ($code === []) {
+			$this->readInput();
+		} else {
+			$this->checkCode($code, true);
+		}
+	}
+
+	/**
+	 * Checks su and runuser, which give their arguments to a shell.
+	 *
+	 * @param array<int, Word> $words Their arguments.
+	 *
+	 * @return void
+	 */
+	private function checkSwitchUser(array $words): void {
+		$code = null;
+
+		foreach ($words as $key => $word) {
+			if (preg_match('/^(?:-[flmpP]*c|--command)(?:=(.*))?$/s', $word['text'], $match)) {
+				$code = isset($match[1]) ? ['text' => $match[1]] + $word : ($words[$key + 1] ?? null);
+			} elseif ($word['tag'] || $word['variable']) {
+				$this->fail('code');
+			}
+		}
+
+		if ($code === null) {
+			$this->readInput();
+		} else {
+			$this->checkCode([$code], true);
+		}
+	}
+
+	/**
+	 * Checks test and [. Some shells calculate with the numbers, and -v reads the name of a variable.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkTest(array $words): void {
+		foreach ($words as $key => $word) {
+			$next = $words[$key + 1] ?? null;
+
+			if ($word['tag'] && $next !== null && $next['tag']) {
+				// The first one could be -v
+				$this->fail('position');
+			}
+
+			if ($this->tagged && $word['text'] === '-v' && $next !== null && ($next['expands'] || str_contains($next['text'], '['))) {
+				// The name of an element holds a calculation
+				$this->fail('position');
+			}
+
+			if (preg_match('/^-(?:eq|ne|lt|le|gt|ge|v|R)$/', $word['text'])) {
+				foreach ([$words[$key - 1] ?? null, $next] as $number) {
+					if ($number !== null && ($number['tag'] || $number['variable'])) {
+						$this->fail('position');
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * Checks a program with an option that is followed by a command.
+	 *
+	 * @param string           $option Pattern of that option.
+	 * @param array<int, Word> $words  Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkCommandOptions(string $option, array $words): void {
+		foreach ($words as $key => $word) {
+			if (preg_match($option, $word['text'])) {
+				$this->checkCode(array_slice($words, $key, 2));
+			}
+		}
+	}
+
+	/**
+	 * Checks a program that looks for options behind its file names as well. Behind --, a value is
+	 * always a file name.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkFileNames(array $words): void {
+		foreach ($words as $key => $word) {
+			if ($word['text'] === '--') {
+				return;
+			}
+
+			if (!str_starts_with($words[$key - 1]['text'] ?? '', '-')) {
+				$this->checkOptionPlace($word);
+			}
+		}
+	}
+
+	/**
+	 * Checks printf, whose option -v takes the name of a variable.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkPrintf(array $words): void {
+		$first = $words[0] ?? null;
+
+		if ($first === null) {
+			return;
+		}
+
+		if (str_starts_with($first['text'], '-v')) {
+			if ($this->tagged) {
+				$this->fail('stored');
+			}
+		} elseif (preg_match('/^[\x01$`]/', $first['text'])) {
+			// The value could be -v with a name
+			$this->checkCode([$first]);
+		}
+	}
+
+	/**
+	 * Checks a program that is not known. It may start a shell or an interpreter from its arguments, as
+	 * docker exec does.
+	 *
+	 * @param string           $program Its name.
+	 * @param array<int, Word> $words   Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkUnknown(string $program, array $words): void {
+		$launcher = in_array($program, self::LAUNCHERS, true);
+
+		if ($launcher) {
+			$this->checkLaunched($words);
+		}
+
+		foreach ($words as $key => $word) {
+			$name = $word['tag'] || $word['expands'] ? '' : $this->name($word['text']);
+			$rest = array_slice($words, $key + 1);
+			$next = $rest[0]['text'] ?? '-';
+
+			// Such a word can also be plain text, so it counts only with an option behind it, or where a command is expected
+			$starts = (isset(self::INTERPRETERS[$name]) || isset(self::DATABASES[$name]) || isset(self::FILTERS[$name]) || $name === 'su') &&
+				preg_match('/^[-+]/', $next);
+
+			if ($starts && !$launcher && $key > 0 && str_starts_with($words[$key - 1]['text'], '-')) {
+				// The value of an option, as in --type mysql, unless code follows
+				$starts = preg_grep('/^(?:-\w*[ceErBR]|--(?:' . implode('|', self::CODE_LONG_OPTIONS) . '))/', array_column($rest, 'text')) !== [];
+			}
+
+			$starts = $starts || ($launcher && (isset(self::DATABASES[$name]) || isset(self::FILTERS[$name]) || (isset(self::WRAPPERS[$name]) && $name !== 'exec') ||
+				in_array($name, self::CODE_COMMANDS, true)));
+
+			if ($starts || ($name === 'ssh' && cacti_sizeof($rest) > 1)) {
+				$this->check(array_slice($words, $key));
+			}
+
+			if ($launcher && $word['expands'] && !$word['tag'] && preg_match('/^[-+]/', $next)) {
+				$this->failUnknown();
+			}
+		}
+	}
+
+	/**
+	 * Refuses a value in the place of the program that docker exec, kubectl exec and the like start:
+	 * behind --, or the second word behind exec or run that is no option.
+	 *
+	 * @param array<int, Word> $words The arguments.
+	 *
+	 * @return void
+	 */
+	private function checkLaunched(array $words): void {
+		$place = null;
+
+		for ($key = 0; $key < cacti_sizeof($words); $key++) {
+			$text = $words[$key]['text'];
+
+			if ($text === '--') {
+				$place = 1;
+			} elseif ($place === null) {
+				$place = in_array($text, ['exec', 'run'], true) ? 2 : null;
+			} elseif (preg_match('/^(?:-\w*[euwvpn]|--(?:env|user|workdir|volume|publish|name|network|namespace|entrypoint|env-file))$/', $text)) {
+				$key++;
+			} elseif (!str_starts_with($text, '-')) {
+				// Even the name of a container can move the program when it starts with a dash
+				if ($words[$key]['tag'] || $words[$key]['variable']) {
+					$this->fail('program');
+				}
+
+				if (--$place === 0) {
+					return;
+				}
+			}
+		}
+	}
+}

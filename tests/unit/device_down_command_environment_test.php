@@ -79,6 +79,69 @@ it('down command environment carries the previous state duration', function () {
 	
 });
 
+it('text from a device reaches the device command unchanged', function (string $queue) {
+		$text    = 'It\'s "5" $(printf no) `printf no` $HOME \\ * ; | %PATH%';
+		$command = tempnam(sys_get_temp_dir(), 'thold_down_cmd_');
+		$output  = $command . '.txt';
+
+		file_put_contents($command, "#!/bin/sh\nprintf '%s,%s,%s' \"\$THOLD_DESCRIPTION\" \"\$THOLD_MESSAGE\" \"\$THOLD_NOTES\" > " . $output . "\n");
+		chmod($command, 0700);
+
+		CactiStubs::$configOptions['alert_deadnotify']         = 'on';
+		CactiStubs::$configOptions['thold_notification_queue'] = $queue;
+		CactiStubs::$configOptions['thold_device_command']     = $command;
+
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'SELECT id, status, hostname', []);
+		CactiStubs::willReturnFor('db_fetch_assoc_prepared', 'status_event_count', [[
+			'id'                => 77,
+			'hostname'          => 'dev77',
+			'description'       => $text,
+			'status'            => HOST_DOWN,
+			'site_id'           => 0,
+			'location'          => '',
+			'notes'             => "a\nb\0c",
+			'status_fail_date'  => '0000-00-00 00:00:00',
+			'status_rec_date'   => '0000-00-00 00:00:00',
+			'status_last_error' => $text,
+			'availability'      => 99.5,
+			'cur_time'          => 1.5,
+			'avg_time'          => 1.25,
+			'total_polls'       => 10,
+			'failed_polls'      => 1,
+			'thold_send_email'  => '0',
+			'thold_host_email'  => 0,
+			'snmp_sysName'      => '',
+			'snmp_sysLocation'  => '',
+			'snmp_sysContact'   => '',
+		]]);
+
+		ob_start();
+
+		try {
+			thold_update_host_status();
+		} finally {
+			ob_end_clean();
+		}
+
+		foreach (CactiStubs::callsTo('db_execute_prepared') as $call) {
+			if (($call['params'][0] ?? '') === 'thold_dhost_cmd') {
+				thold_notification_run_command(['id' => 9, 'event_data' => $call['params'][7]], 1, 'thold_dhost_cmd', microtime(true));
+			}
+		}
+
+		$result = file_get_contents($output);
+
+		unlink($output);
+		unlink($command);
+		thold_clear_environ();
+
+		expect($result)->toBe($text . ',' . $text . ",a\nbc");
+
+})->with([
+		'run at once' => [''],
+		'queued'      => ['on'],
+]);
+
 it('each queued down command holds only its own device', function () {
 		$command = tempnam(sys_get_temp_dir(), 'thold_down_cmd_');
 		chmod($command, 0700);
