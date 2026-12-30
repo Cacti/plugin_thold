@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-26 12:23+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/thold/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:55-0500\nPO-Revision-Date: 2026-12-30 16:23+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/thold/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/arrays.php
 msgid "Indefinitely"
@@ -795,7 +795,7 @@ msgstr "Ned eller Fel"
 
 #: includes/dashboard.php
 msgid "the Device Status tab filters a single Site, so the tiles list all Sites"
-msgstr "Fliken 'Enhetens status' filtrerar en enda plats, så kassorna visar alla platser."
+msgstr "Fliken Enhetsstatus filtrerar en enda plats, så rutorna visar alla platser"
 
 #: includes/dashboard.php
 msgid "Main Poller"
@@ -1223,7 +1223,7 @@ msgstr "Endast loggning, underhållsenhet"
 #: includes/intropage.php
 #, php-format
 msgid "The %s card of the Threshold Dashboard."
-msgstr "Kortet %s i tröskeldemon"
+msgstr "Kortet %s på tröskelpanelen."
 
 #: includes/intropage.php
 msgid "This Threshold panel is no longer available."
@@ -1510,7 +1510,7 @@ msgstr "Senaste tiden"
 
 #: includes/settings.php
 msgid "How long a Threshold that has restored stays marked as Recovered on the Threshold Status page, and is kept in the 'Breached, Triggered or Recovered' filter."
-msgstr "Hur länge en tröskel som har återställt markeras som återställt på tröskelstatussidan och behålls i filteret 'Överskridet, Aktiverat eller Återställt'"
+msgstr "Hur länge en tröskel som har återgått till normalt läge ska vara markerad som återställd på sidan för tröskelstatus och finnas kvar i filtret ”Överskridet, utlöst eller återställt”."
 
 #: includes/settings.php
 msgid "Empty ifHighSpeed Default"
@@ -3753,7 +3753,7 @@ msgstr "Alla användare valda"
 
 #: thold_graph.php
 msgid "The Threshold has been Acknowledged."
-msgstr "bekräftats"
+msgstr "Tröskeln har bekräftats."
 
 #: thold_graph.php
 msgid "The Threshold will no longer generate Alerts, Notifications, or execute commands."
