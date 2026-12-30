@@ -1062,6 +1062,58 @@ it('a THOLD_ variable can stand where the shell reads its text once', function (
 		'code with eval'      => ['sh -c \'eval "$1"\' sh "echo x"'],
 ]);
 
+it('an argument of the shell is followed like a variable with a value', function (string $body, string $problem = 'position') {
+		foreach (['set -- "$THOLD_NOTES"; @', 'f() { @; }; f "$THOLD_NOTES"', 'function f { @; }; f "$THOLD_NOTES"', 'sh -c \'@\' x "$THOLD_NOTES"', 'bash -c \'@\' x "$THOLD_NOTES"'] as $way) {
+			$command = str_replace('@', $body, $way);
+
+			// A program on the same line as the word function is refused as part of the function
+			expect(thold_check_command($command)->problem())->toBeIn([$problem, 'stored'], $command);
+		}
+
+})->with([
+		'offset'                      => ['echo "${HOME:$1}"'],
+		'length'                      => ['echo "${HOME:0:${1}}"'],
+		'index'                       => ['echo "${x[$1]}"'],
+		'prompt'                      => ['echo "${1@P}"'],
+		'prompt of all arguments'     => ['echo "${@@P}"'],
+		'variable named by it'        => ['echo "${!1}"'],
+		'place in the arguments'      => ['echo "${@:$1}"'],
+		'place by name'               => ['echo "${@:THOLD_NOTES}"'],
+		'$[ ]'                        => ['echo $[$1]'],
+		'$[ ] with braces'            => ['echo $[${10}]'],
+		'$(( ))'                      => ['echo $(($1))'],
+		'$(( )) with braces'          => ['echo $((${1} + 1))'],
+		'$(( )) with all arguments'   => ['echo $(($*))'],
+		'element that is set'         => ['x[$1]=1'],
+		'command in a default'        => ['echo "${x:-$(echo $1)}"'],
+		'loop without a list'         => ['for i; do echo "${HOME:i}"; done'],
+		'loop with do'                => ['for i do eval "$i"; done', 'code'],
+		'option with a value'         => ['while getopts a: o; do eval "$OPTARG"; done', 'code'],
+		'option in a calculation'     => ['while getopts a: o; do echo "${HOME:OPTARG}"; done'],
+]);
+
+it('an argument of the shell can stand where its text is read once', function (string $body) {
+		foreach (['set -- "$THOLD_NOTES"; @', 'f() { @; }; f "$THOLD_NOTES"', 'sh -c \'@\' x "$THOLD_NOTES"', 'sh -c \'@\' x <DESCRIPTION>'] as $way) {
+			$command = str_replace('@', $body, $way);
+
+			expect([$command, thold_check_command($command)->problem()])->toBe([$command, '']);
+		}
+
+})->with([
+		'argument'              => ['logger -- "$1"'],
+		'all arguments'         => ['logger -- "$@"'],
+		'text of printf'        => ['printf "%s\n" "$1"'],
+		'default'               => ['logger -- "${1:-none}"'],
+		'number of arguments'   => ['[ $# -gt 1 ] || logger -- "$1"'],
+		'calculation'           => ['echo $((60 * 5)); logger -- "$1"'],
+		'loop over them'        => ['for i in "$@"; do logger -- "$i"; done'],
+		'numbered loop'         => ['for i in 1 2; do logger -- "$1"; done'],
+]);
+
+it('a part of an argument can be used in a command without a tag', function () {
+		expect(thold_check_command('sh -c \'logger -- "${1:0:20}" "${HOME:1:2}"; shift; for i; do logger -- "$i"; done\' x "$THOLD_NOTES"')->problem())->toBe('');
+});
+
 it('a value cannot stand in the format of printf', function (string $command, string $problem = 'format') {
 		expect(thold_check_command($command)->problem())->toBe($problem);
 

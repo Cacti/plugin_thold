@@ -923,9 +923,14 @@ class TholdCommand {
 			($this->arguments && preg_match('/\$\{?[0-9@*]/', $text)));
 	}
 
-	/** @return string A pattern that matches the name of a variable that holds a value, with or without a $. */
+	/**
+	 * @return string A pattern that matches the name of a variable that holds a value, with or without a $, and
+	 *                an argument of the shell that does. An argument without a $ is a number, but not in ${1} or ${!1}.
+	 */
 	private function valuePattern(): string {
-		return '(?<![A-Za-z0-9_])(?:' . self::TEXT_VARIABLES . '|' . $this->namePattern() . ')\b';
+		$names = '(?<![A-Za-z0-9_])(?:' . self::TEXT_VARIABLES . '|' . $this->namePattern() . ')\b';
+
+		return $this->arguments ? '(?:' . $names . '|\$\{?[!#]?[\d@*]|(?<=^\{|^\{!)(?:\d+|[@*]))' : $names;
 	}
 
 	/** @return string A pattern that matches the names of the shell variables that hold a value. */
@@ -961,7 +966,7 @@ class TholdCommand {
 			$text = (string) preg_replace('/\$?\b(?:' . implode('|', $numbers) . ')\b/', '', $text);
 		}
 
-		return ($this->arguments || cacti_sizeof($this->names) > 1 || preg_match('/\b_\b/', $text)) && preg_match('/[A-Za-z_@*]|\$\d/', $text);
+		return ($this->arguments || cacti_sizeof($this->names) > 1 || preg_match('/\b_\b/', $text)) && preg_match('/[A-Za-z_]|\$\{?[!#]?[\d@*]/', $text);
 	}
 
 	/**
@@ -1177,7 +1182,7 @@ class TholdCommand {
 	private function checkExpansion(string $text): void {
 		$value = $this->valuePattern();
 
-		if ($this->follows && preg_match('/^\{(?:!' . $value . '|\(.*' . $value . '|' . $value . '@P|[!#]?\w*(?:\[|:(?![-=?+])).*' . $value . '|(?=.*' . $value . ').*(?:`|\$[(\[]|\$\{\w*[^\w}]))/s', $text)) {
+		if ($this->follows && preg_match('/^\{(?:!' . $value . '|\(.*' . $value . '|' . $value . '@P|[!#]?(?:\w*|[@*])(?:\[|:(?![-=?+])).*' . $value . '|(?=.*' . $value . ').*(?:`|\$[(\[]|\$\{\w*[^\w}]))/s', $text)) {
 			$this->fail('position');
 		}
 	}
@@ -1217,6 +1222,8 @@ class TholdCommand {
 			return;
 		}
 
+		$program = 0;
+
 		foreach ($words as $key => $word) {
 			if (preg_match('/^(\w+)\+?=(.*)$/s', $word['text'], $match)) {
 				$this->noteVariable($match[1], $match[2], $word);
@@ -1230,8 +1237,19 @@ class TholdCommand {
 				$this->fail('position');
 			}
 
-			if ($this->follows && in_array($word['text'], ['read', 'mapfile', 'readarray', 'printf', 'function'], true)) {
+			if ($this->follows && in_array($word['text'], ['read', 'mapfile', 'readarray', 'getopts', 'printf', 'function'], true)) {
 				$this->noteInput($word['text'], array_slice($words, $key + 1));
+			}
+
+			if (in_array($word['text'], ['for', 'select'], true) && ($words[$key + 2]['text'] ?? '') !== 'in') {
+				if ($this->arguments && preg_match('/^\w+$/', $words[$key + 1]['text'] ?? '')) {
+					// Without a list the loop takes the arguments of the shell
+					$this->names[$words[$key + 1]['text']] ??= false;
+				}
+
+				if (($words[$key + 2]['text'] ?? '') === 'do') {
+					$program = $key + 3;
+				}
 			}
 
 			$list = $key > 2 && preg_grep('/^for$/', array_column(array_slice($words, 0, $key - 2), 'text')) !== [];
@@ -1258,6 +1276,11 @@ class TholdCommand {
 		$policy = new TholdCommandPolicy($this->tagged, $this->codeProblem(...));
 
 		$policy->check($words);
+
+		if ($program > 0) {
+			// In "for NAME do PROGRAM" the program is not the first word
+			$policy->check(array_slice($words, $program));
+		}
 
 		if ($policy->problem() !== '') {
 			$this->fail($policy->problem());
@@ -1286,8 +1309,8 @@ class TholdCommand {
 	}
 
 	/**
-	 * Notes the variables that read or printf -v fills with text that can hold a value, and that a
-	 * function has arguments.
+	 * Notes the variables that read, getopts or printf -v fills with text that can hold a value, and
+	 * that a function has arguments.
 	 *
 	 * @param string           $name  The command.
 	 * @param array<int, Word> $words Its arguments.
@@ -1300,6 +1323,8 @@ class TholdCommand {
 		if ($name === 'function') {
 			$this->arguments = true;
 			$names           = [];
+		} elseif ($name === 'getopts') {
+			$names = $this->arguments ? ['OPTARG'] : [];
 		} elseif ($name === 'printf') {
 			$names = preg_match('/^-v(.*)$/', $words[0]['text'] ?? '', $match) ? [$match[1] !== '' ? $match[1] : ($words[1]['text'] ?? '')] : [];
 		}
