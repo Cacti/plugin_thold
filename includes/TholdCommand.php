@@ -570,11 +570,10 @@ class TholdCommand {
 					// An array, or a function
 					$this->failWithTags('stored');
 
-					if ($word === null) {
-						$this->arguments = $this->arguments || $this->follows;
-					} elseif ($this->follows) {
+					if ($word !== null && str_contains($word['text'], '=')) {
 						$this->names[(string) preg_replace('/\W.*/s', '', $word['text'])] = true;
-						$this->arguments                                                  = $this->arguments || !str_contains($word['text'], '=');
+					} else {
+						$this->arguments = $this->follows;
 					}
 				}
 

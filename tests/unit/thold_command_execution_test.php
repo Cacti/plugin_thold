@@ -1023,6 +1023,7 @@ it('a value cannot stand where the shell reads its text a second time', function
 		'array'                        => ['a=(1 "$THOLD_NOTES"); eval "${a[1]}"', 'code'],
 		'text of printf -v'            => ['printf -v m "%s" "$THOLD_NOTES"; eval "$m"', 'code'],
 		'argument of a function'       => ['f() { eval "$1"; }; f "$THOLD_NOTES"', 'code'],
+		'function with a space'        => ['f () { eval "$1"; }; f "$THOLD_NOTES"', 'code'],
 		'function with its keyword'    => ['function f { eval "$1"; }; f "$THOLD_NOTES"', 'stored'],
 		'exit code by name'            => ['X=$THOLD_NOTES; exit X'],
 		'number for printf by name'    => ['X=$THOLD_NOTES; printf %d X'],
@@ -1253,6 +1254,10 @@ it('the poller reports refused commands before it checks thresholds', function (
 		expect($report)->toBeInt();
 		expect($report)->toBeLessThan((int) strpos($source, 'thold_check_all_thresholds();'));
 		expect($report)->toBeGreaterThan((int) strpos($source, 'thold_upgrade_blocked_by_legacy($installed)'));
+});
+
+it('a command with only a number keeps its backticks', function () {
+		expect(thold_test_thold_command_execution_run('printf "%s %s" `printf a` <CURRENTVALUE> > FILE'))->toBe('a 95');
 });
 
 it('on Windows the text goes into double quotes with only safe characters', function (string $command, string $value, string $expected) {
