@@ -31,9 +31,10 @@
  * A word is an array: text, the word without its quotes and with "\x01" for a value; tag, whether a
  * value stands in it; variable, whether it uses a THOLD_ variable that holds text; expands, whether
  * the shell expands something in it; vanishes, whether it is no word at all when what it expands is
- * empty.
+ * empty; brace, whether a list in braces makes more words of it; leads, the values that can stand at
+ * its start, or behind the = of NAME=; raw, whether text can stand there whose start is not known.
  *
- * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool}
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>}
  */
 class TholdCommandPolicy {
 	private const RESERVED_WORDS = ['if', 'then', 'elif', 'else', 'fi', 'do', 'done', 'while', 'until', 'esac', '!', '{', '}', 'time'];
@@ -47,7 +48,14 @@ class TholdCommandPolicy {
 	];
 
 	/** Commands that start a program somewhere else, often a shell that they find in their arguments. */
-	private const LAUNCHERS = ['docker', 'podman', 'nerdctl', 'kubectl', 'oc', 'lxc', 'lxc-attach', 'systemd-run', 'machinectl', 'ip', 'strace', 'ltrace', 'unbuffer', 'sshpass', 'caffeinate', 'firejail', 'proot', 'fakeroot'];
+	private const LAUNCHERS = ['docker', 'podman', 'nerdctl', 'kubectl', 'oc', 'lxc', 'lxc-attach', 'machinectl', 'ip', 'docker-compose', 'podman-compose', ...self::DIRECT_LAUNCHERS];
+
+	/** The ones among them that take the program as their first argument. */
+	private const DIRECT_LAUNCHERS = ['systemd-run', 'strace', 'ltrace', 'unbuffer', 'sshpass', 'caffeinate', 'firejail', 'proot', 'fakeroot'];
+
+	/** Options of these commands without a value, and with one in the next word. */
+	private const LAUNCHER_FLAGS  = '/^(?:-[ditqPTfS]+|--[\w-]+=.*|--(?:rm|detach|interactive|stdin|tty|privileged|init|read-only|quiet|no-healthcheck|no-deps|scope|collect|pty|pipe|wait|no-block))$/s';
+	private const LAUNCHER_VALUES = '/^(?:-[dit]*[euwvpnhmlaco]|--(?:env|user|workdir|volume|publish|name|network|namespace|entrypoint|env-file|hostname|memory|cpus|label|restart|platform|mount|device|add-host|dns|shm-size|tmpfs|ulimit|cap-add|cap-drop|security-opt|log-driver|log-opt|pull|container|context|image|unit|property|uid|gid|file))$/';
 
 	/** Modules of Python that take code as an argument. */
 	private const CODE_MODULES = ['timeit', 'pdb', 'trace', 'cProfile', 'profile', 'code', 'IPython'];
@@ -61,17 +69,17 @@ class TholdCommandPolicy {
 		'rsync'    => ['code' => '/^(?:-\w*e|--rsh|--rsync-path)/', 'values' => '--(?:exclude|include)', 'dashes' => true],
 		'scp'      => ['code' => '/^-[oSF]/', 'dashes' => true],
 		'sftp'     => ['code' => '/^-[oSFbD]/', 'dashes' => true],
-		'git'      => ['code' => '/^(?:-c|-O|--(?:config-env|exec|upload-pack|receive-pack|open-files-in-pager))/', 'values' => '-a?m|--(?:message|grep|author|date|since|until)', 'dashes' => true],
+		'git'      => ['code' => '/^(?:-c|-O|--(?:config-env|exec|upload-pack|receive-pack|open-files-in-pager))/', 'values' => '-[aqsSnv]*m|-[bB]|--(?:message|grep|author|date|since|until)', 'dashes' => true],
 		'mutt'     => ['code' => '/^-\w*[eF]/', 'values' => '-[sbc]', 'dashes' => true],
 		'zip'      => ['code' => '/^(?:-TT|--unzip-command)/', 'dashes' => true],
 		'nc'       => ['code' => '/^-\w*[ce]/', 'dashes' => true],
 		'ncat'     => ['code' => '/^(?:-\w*[ce]|--(?:exec|sh-exec|lua-exec))/', 'dashes' => true],
-		'tar'      => ['code' => '/^(?:-\w*[IF]|--(?:checkpoint-action|use-compress-program|to-command|rsh-command|rmt-command|info-script|new-volume-script))/', 'dashes' => true],
+		'tar'      => ['code' => '/^(?:-\w*[IF]|--(?:checkpoint-action|use-compress-program|to-command|rsh-command|rmt-command|info-script|new-volume-script))/', 'values' => '-C|--(?:exclude|directory)', 'dashes' => true],
 		// These read or write a file that an option names. Data that starts with @ and a form field name a file as well.
 		'curl'     => ['code' => '/^(?:-\w*K|--config)/', 'values' => '-[fgikLnNsSv]*[AeuXm]|--(?:user-agent|referer|user|request|max-time|data-raw|form-string)', 'fields' => '-\w*F|--form', 'dashes' => true],
 		'wget'     => ['code' => '/^(?:-\w*e|--execute|--config|--use-askpass)/', 'values' => '-[cnqvSN]*U|--(?:user-agent|post-data|header|referer)', 'dashes' => true],
-		'mail'     => ['values' => '-[sbc]'],
-		'mailx'    => ['values' => '-[sbc]'],
+		'mail'     => ['values' => '-[Evni]*[sbc]'],
+		'mailx'    => ['values' => '-[Evni]*[sbc]'],
 		'sendmail' => ['values' => '-[fF]']
 	];
 
@@ -109,7 +117,7 @@ class TholdCommandPolicy {
 		'tcsh'    => self::SHELL_OPTIONS, 'fish' => self::SHELL_OPTIONS, 'lksh' => self::SHELL_OPTIONS,
 		'yash'    => self::SHELL_OPTIONS, 'posh' => self::SHELL_OPTIONS, 'bash-static' => self::SHELL_OPTIONS,
 		'php'     => ['flags' => 'CHnqe', 'values' => 'cd', 'code' => 'rBRE', 'file' => 'fF'],
-		'python'  => ['flags' => 'bBdEIOqsSuvx', 'values' => 'WX', 'code' => 'c', 'file' => 'm', 'last' => true],
+		'python'  => ['flags' => 'bBdEIOqsSuvx23', 'values' => 'WX', 'code' => 'c', 'file' => 'm', 'last' => true],
 		'perl'    => ['flags' => 'acglnpsStTuUwWX0123456789', 'values' => 'I', 'attached' => 'MmFi', 'code' => 'eE'],
 		'ruby'    => ['flags' => 'alnpsSwW0123456789', 'values' => 'Ir', 'attached' => 'FKi', 'code' => 'e'],
 		'lua'     => ['flags' => 'E', 'values' => 'l', 'code' => 'e'],
@@ -154,6 +162,8 @@ class TholdCommandPolicy {
 		'setarch'  => ['skip' => 1],
 		'linux32'  => [],
 		'linux64'  => [],
+		'i386'     => [],
+		'x86_64'   => [],
 		'prlimit'  => [],
 		'choom'    => ['values' => 'n'],
 		'logsave'  => ['flags' => 'asv', 'skip' => 1],
@@ -174,7 +184,13 @@ class TholdCommandPolicy {
 
 	private const CODE_LONG_OPTIONS = ['command', 'eval', 'execute', 'expression', 'print', 'run', 'source'];
 
+	/** Commands that only print or compare text, so that nothing is lost when a value looks like an option. */
+	private const TEXT_COMMANDS = ['echo', 'case', 'true', 'false'];
+
 	private string $problem = '';
+
+	/** @var array<int, int> See spaces(). */
+	private array $spaces = [];
 
 	private bool $reads_input = false;
 
@@ -189,6 +205,11 @@ class TholdCommandPolicy {
 	/** @return string The first problem, one of thold_command_problem_text()'s keys, or ''. */
 	public function problem(): string {
 		return $this->problem;
+	}
+
+	/** @return array<int, int> The leads of the words where a program looks for options. */
+	public function spaces(): array {
+		return $this->spaces;
 	}
 
 	/** @return bool True when a program of the command reads its input as code. */
@@ -242,6 +263,13 @@ class TholdCommandPolicy {
 
 		$name = $this->name($program['text']);
 
+		foreach ($words as $word) {
+			// A list in braces can turn into options, and into no word at all
+			if ($word['brace'] && ($word['tag'] || $word['variable'] || $this->isListed($name))) {
+				$this->failUnknown();
+			}
+		}
+
 		if ($name === '') {
 			// The program is known only when the command runs, and an empty variable makes the next word the program
 			$this->failUnknown();
@@ -261,6 +289,11 @@ class TholdCommandPolicy {
 
 			if ($this->tagged && ($words[1]['text'] ?? '') !== 'in') {
 				$this->fail('stored');
+			}
+
+			foreach (array_slice($words, 2) as $word) {
+				// The text is used later, as an argument of another command
+				$this->spaces += $word['leads'];
 			}
 		} elseif (in_array($name, ['cd', 'chdir', 'pushd'], true)) {
 			foreach ($words as $word) {
@@ -295,6 +328,7 @@ class TholdCommandPolicy {
 			}
 		} elseif ($name === '.' || $name === 'source') {
 			$this->checkScript($words[0] ?? null);
+			$this->keepArguments($words, false);
 		} elseif (in_array($name, self::NAME_COMMANDS, true)) {
 			$this->checkNames($words);
 		} elseif (in_array($name, ['test', '['], true)) {
@@ -311,6 +345,51 @@ class TholdCommandPolicy {
 			} elseif (!in_array($name, self::PLAIN_COMMANDS, true)) {
 				$this->checkUnknown($name, $words);
 			}
+
+			if (!in_array($name, self::TEXT_COMMANDS, true)) {
+				$this->keepArguments($words, $name !== 'set' && !$this->windows && !in_array($name, self::LAUNCHERS, true), $name === 'grep' ? '/^-\w*e$/' : '/(?!)/', $name === 'set');
+			}
+		}
+	}
+
+	/**
+	 * Reports whether the place of a word matters for a program, or the text that its options take.
+	 *
+	 * @param string $name The program.
+	 *
+	 * @return bool True when it does.
+	 */
+	private function isListed(string $name): bool {
+		return isset(self::WRAPPERS[$name]) || isset(self::INTERPRETERS[$name]) || isset(self::FILTERS[$name]) || isset(self::DATABASES[$name]) || isset(self::COMMAND_OPTIONS[$name]) ||
+			in_array($name, [...self::LAUNCHERS, ...self::CODE_COMMANDS, ...self::NAME_COMMANDS, 'find', 'ssh', 'slogin', 'su', 'runuser', 'printf', 'test', '[', '.', 'source', 'set', 'powershell', 'pwsh'], true);
+	}
+
+	/**
+	 * Notes the arguments of a program that could be read as options.
+	 *
+	 * @param array<int, Word> $words  The arguments.
+	 * @param bool             $dashes Whether the program reads no options behind --.
+	 * @param string           $texts  Pattern of the options that take any text.
+	 * @param bool             $names  Whether text behind NAME= counts as the start of an argument.
+	 *
+	 * @return void
+	 */
+	private function keepArguments(array $words, bool $dashes, string $texts = '/(?!)/', bool $names = false): void {
+		$before = '';
+		$closed = false; // directly behind --, where a word cannot be another program with its own options
+
+		foreach ($words as $word) {
+			$closed = $dashes && ($word['text'] === '--' || ($closed && ($word['leads'] !== [] || $word['raw'])));
+
+			if (!$closed && !preg_match($texts, $before) && ($names || !self::isAssignment($word['text']))) {
+				$this->spaces += $word['leads'];
+
+				if ($word['raw']) {
+					$this->fail('option');
+				}
+			}
+
+			$before = $word['text'];
 		}
 	}
 
@@ -328,8 +407,15 @@ class TholdCommandPolicy {
 		}
 
 		foreach ($words as $word) {
+			$this->spaces += self::isAssignment($word['text']) ? $word['leads'] : [];
+
 			if (!self::isAssignment($word['text'])) {
 				$this->checkCode([$word]);
+
+				if ($this->tagged && str_contains($word['text'], '[')) {
+					// The name of an element holds a calculation
+					$this->fail('position');
+				}
 			} elseif ($word['tag'] && preg_match(self::CODE_VARIABLES, $word['text'])) {
 				$this->fail('program');
 			}
@@ -387,7 +473,11 @@ class TholdCommandPolicy {
 		if ($this->windows) {
 			// cmd.exe takes an option without a space in front of it, as in cmd.exe/c
 			$word = str_replace('\\', '/', strtolower(ltrim($word, '@')));
-			$word = (string) preg_replace('/((?:^|\/)cmd|\.(?:exe|com|cmd|bat))\/.*$/', '$1', $word);
+			$word = (string) preg_replace('/((?:^|\/)cmd|\.(?:exe|com|cmd|bat))[\/;,=].*$/', '$1', $word);
+
+			if (str_contains($word, '%')) {
+				return '';
+			}
 		}
 
 		$name = basename($word);
@@ -417,6 +507,8 @@ class TholdCommandPolicy {
 	 */
 	private function skipAssignments(array $words): array {
 		while ($words !== [] && self::isAssignment($words[0]['text'])) {
+			$this->spaces += $words[0]['leads'];
+
 			if ($words[0]['tag'] && preg_match(self::CODE_VARIABLES, $words[0]['text'])) {
 				$this->fail('program');
 			}
@@ -627,6 +719,9 @@ class TholdCommandPolicy {
 		$found = $this->readOptions($known, $words);
 		$shell = in_array($name, self::SHELLS, true);
 
+		// The code of a shell can use its arguments anywhere
+		$this->keepArguments($found['rest'], false);
+
 		if ($found['file'] !== null && in_array($found['file']['text'], self::CODE_MODULES, true) && $name === 'python') {
 			$this->checkCode($found['rest']);
 		}
@@ -768,7 +863,7 @@ class TholdCommandPolicy {
 			return;
 		}
 
-		if ($name === 'chroot' && $rest === []) {
+		if (in_array($name, ['chroot', 'setarch', 'linux32', 'linux64', 'i386', 'x86_64'], true) && $rest === []) {
 			// It starts a shell
 			$this->readInput();
 		}
@@ -874,6 +969,10 @@ class TholdCommandPolicy {
 				$this->fail('position');
 			}
 
+			if ($this->tagged && $word['expands'] && $next !== null && preg_match('/^\w+\[/', $next['text'])) {
+				$this->fail('position');
+			}
+
 			if ($this->tagged && $word['text'] === '-v' && $next !== null && ($next['expands'] || str_contains($next['text'], '['))) {
 				// The name of an element holds a calculation
 				$this->fail('position');
@@ -906,16 +1005,20 @@ class TholdCommandPolicy {
 		foreach ($words as $key => $word) {
 			$text = $word['text'];
 
+			// A tag or an expansion at the start, or behind a character that means a file or an option
+			$start = preg_match('/^[-@<+]*[\x01$`]/', $text);
+
 			if (!$closed && isset($known['code']) && preg_match($known['code'], $text)) {
 				$this->checkCode(array_slice($words, $key, 2));
 			}
 
 			if ($closed || (!$word['tag'] && !$word['variable'])) {
 				$closed = $closed || ($text === '--' && ($known['dashes'] ?? false));
-			} elseif (preg_match('/^\W*[\x01$`]/', $text) ? !preg_match('/^' . $values . '$/', $before) :
+			} elseif ($start ? !preg_match('/^' . $values . '$/', $before) :
 				(preg_match('/^(-\w+|--[\w-]+=)[\x01$`]/', $text, $match) && !preg_match('/^' . $values . '=?$/', $match[1]))) {
 				$this->fail('option');
-			} elseif (preg_match('/^' . $fields . '.*=[\x01$`]/', $text) || (preg_match('/^' . $fields . '$/', $before) && preg_match('/=[\x01$`]/', $text))) {
+			} elseif (preg_match('/^' . $fields . '/', $text) || preg_match('/^' . $fields . '$/', $before)) {
+				// Behind the text of a field, a semicolon starts the name of a file and other settings
 				$this->fail('option');
 			}
 
@@ -931,6 +1034,10 @@ class TholdCommandPolicy {
 	 * @return void
 	 */
 	private function checkPowerShell(array $words): void {
+		while ($words !== [] && preg_match('/^-(?:noprofile|noninteractive|nologo|(executionpolicy|ep|ex))$/i', $words[0]['text'], $match)) {
+			$words = array_slice($words, isset($match[1]) && !($words[1]['tag'] ?? true) && !$words[1]['expands'] ? 2 : 1);
+		}
+
 		if ($words !== [] && preg_match('/^-file$/i', $words[0]['text'])) {
 			array_shift($words);
 		}
@@ -938,6 +1045,8 @@ class TholdCommandPolicy {
 		if ($words === [] || $words[0]['tag'] || $words[0]['expands'] || !preg_match('/^[^-\/].*\.ps1$/i', $words[0]['text'])) {
 			$this->checkCode($words);
 			$this->readInput();
+		} else {
+			$this->keepArguments($words, false);
 		}
 	}
 
@@ -999,7 +1108,7 @@ class TholdCommandPolicy {
 		$launcher = in_array($program, self::LAUNCHERS, true);
 
 		if ($launcher) {
-			$this->checkLaunched($words);
+			$this->checkLaunched($words, in_array($program, self::DIRECT_LAUNCHERS, true));
 		}
 
 		foreach ($words as $key => $word) {
@@ -1033,12 +1142,13 @@ class TholdCommandPolicy {
 	 * Refuses a value in the place of the program that docker exec, kubectl exec and the like start:
 	 * behind --, or the second word behind exec or run that is no option.
 	 *
-	 * @param array<int, Word> $words The arguments.
+	 * @param array<int, Word> $words  The arguments.
+	 * @param bool             $direct Whether the program is the first argument that is no option.
 	 *
 	 * @return void
 	 */
-	private function checkLaunched(array $words): void {
-		$place = null;
+	private function checkLaunched(array $words, bool $direct): void {
+		$place = $direct ? 1 : null;
 
 		for ($key = 0; $key < cacti_sizeof($words); $key++) {
 			$text = $words[$key]['text'];
@@ -1047,9 +1157,14 @@ class TholdCommandPolicy {
 				$place = 1;
 			} elseif ($place === null) {
 				$place = in_array($text, ['exec', 'run'], true) ? 2 : null;
-			} elseif (preg_match('/^(?:-\w*[euwvpn]|--(?:env|user|workdir|volume|publish|name|network|namespace|entrypoint|env-file))$/', $text)) {
+			} elseif (preg_match(self::LAUNCHER_VALUES, $text)) {
 				$key++;
-			} elseif (!str_starts_with($text, '-')) {
+			} elseif (str_starts_with($text, '-')) {
+				if (!preg_match(self::LAUNCHER_FLAGS, $text)) {
+					// Its value, if it has one, would count as the program
+					$this->failUnknown();
+				}
+			} else {
 				// Even the name of a container can move the program when it starts with a dash
 				if ($words[$key]['tag'] || $words[$key]['variable']) {
 					$this->fail('program');
@@ -1059,6 +1174,11 @@ class TholdCommandPolicy {
 					return;
 				}
 			}
+		}
+
+		if ($direct) {
+			// Without a program most of them start a shell
+			$this->readInput();
 		}
 	}
 }

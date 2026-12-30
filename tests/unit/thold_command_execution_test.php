@@ -375,6 +375,231 @@ it('a tag cannot stand where the program could read its text as an option', func
 	'sendmail'                => ['sendmail <DESCRIPTION>'],
 ]);
 
+/** Runs a command with a value for each tag and returns what it wrote to FILE. */
+function thold_test_thold_command_execution_option(string $command, array $values, string $shell = 'sh'): string {
+		$file  = tempnam(sys_get_temp_dir(), 'thold-command-');
+		$marks = [];
+
+		foreach ($values as $tag => $value) {
+			$command = str_replace("<$tag>", "\x01$tag\x01", $command);
+
+			$marks["\x01$tag\x01"] = $value;
+		}
+
+		$bound = new TholdCommand(str_replace(['FILE', 'ARGS'], [$file, "sh -c 'printf [%s] \"\$@\"' sh"], $command), $marks);
+
+		expect($bound->problem())->toBe('');
+
+		$environment = ['PATH' => getenv('PATH')];
+
+		foreach ($bound->environment() as $pair) {
+			[$name, $value] = explode('=', $pair, 2);
+
+			$environment[$name] = $value;
+		}
+
+		$process = proc_open([$shell, '-c', $bound->text()], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, null, $environment);
+		proc_close($process);
+
+		$text = (string) file_get_contents($file);
+		unlink($file);
+
+		return $text;
+}
+
+it('a value that starts with a dash is not read as an option', function (string $command, array $values, string $expected) {
+		foreach (['/bin/sh', '/bin/bash'] as $shell) {
+			expect(thold_test_thold_command_execution_option($command, $values, $shell))->toBe($expected, $shell);
+		}
+
+})->with([
+	'argument'                    => ['ARGS <A> > FILE', ['A' => '-f'], '[ -f]'],
+	'argument in quotes'          => ['ARGS "<A> down" > FILE', ['A' => '--file=x'], '[ --file=x down]'],
+	'argument in single quotes'   => ["ARGS '<A>' > FILE", ['A' => '-f'], '[ -f]'],
+	'dash alone'                  => ['ARGS <A> > FILE', ['A' => '-'], '[ -]'],
+	'other text'                  => ['ARGS <A> "x <A>" -t<B> > FILE', ['A' => 'core-1', 'B' => '-f'], '[core-1][x core-1][-t-f]'],
+	'negative number'             => ['ARGS <A> "<B>%" > FILE', ['A' => '-5', 'B' => '-12.5'], '[-5][-12.5%]'],
+	'number and more text'        => ['ARGS <A> > FILE', ['A' => '-5f'], '[ -5f]'],
+	'split over two tags'         => ['ARGS <A><B> > FILE', ['A' => '-', 'B' => 'f'], '[ -f]'],
+	'number split off'            => ['ARGS <A><B> > FILE', ['A' => '-5', 'B' => 'f'], '[ -5f]'],
+	'behind an empty tag'         => ['ARGS "<A><B>" > FILE', ['A' => '', 'B' => '-f'], '[ -f]'],
+	'behind a line break'         => ['ARGS <A> > FILE', ['A' => "\n-f"], '[ -f]'],
+	'behind an empty variable'    => ['ARGS "$NONE<A>" > FILE', ['A' => '-f'], '[ -f]'],
+	'behind a substitution'       => ['ARGS "$(true)<A>" "$(echo x) <A>" > FILE', ['A' => '-f'], '[ -f][x -f]'],
+	'behind a number'             => ["ARGS \"-5\x02<A>\" > FILE", ['A' => 'f'], '[-5 f]'],
+	'behind a number, in quotes'  => ["ARGS '-5\x02<A>' > FILE", ['A' => 'f'], '[-5 f]'],
+	'number of its own'           => ["ARGS -5\x02 \"-5\x02 on <A>\" > FILE", ['A' => 'f'], '[-5][-5 on f]'],
+	'in a variable'               => ['X=<A>; ARGS "$X" > FILE', ['A' => '-f'], '[ -f]'],
+	'in the environment'          => ['X=<A> sh -c \'printf %s "$X"\' > FILE', ['A' => '-f'], ' -f'],
+	'exported'                    => ['export X=<A>; ARGS "$X" > FILE', ['A' => '-f'], '[ -f]'],
+	'in a variable of env'        => ['env X=<A> sh -c \'printf %s "$X"\' > FILE', ['A' => '-f'], ' -f'],
+	'in a loop'                   => ['for i in <A>; do ARGS "$i"; done > FILE', ['A' => '-f'], '[ -f]'],
+	'as an argument of the shell' => ['set -- <A>; ARGS "$1" > FILE', ['A' => '-f'], '[ -f]'],
+	'behind another program'      => ['timeout 5 ARGS <A> > FILE', ['A' => '-f'], '[ -f]'],
+	'in backticks'                => ['ARGS "x`ARGS <A>`" > FILE', ['A' => '-f'], '[x[ -f]]'],
+	'echo and printf'             => ['echo "<A>" > FILE; printf "%s" <A> >> FILE', ['A' => '-f'], "-f\n-f"],
+	'comparison'                  => ['[ <A> = "-f" ] && echo same > FILE', ['A' => '-f'], "same\n"],
+	'subject'                     => ['mail -s "<A>" a@b; printf x > FILE', ['A' => '-f'], 'x'],
+	'behind -- and a program'     => ['env -- ARGS <A> > FILE', ['A' => '-f'], '[ -f]'],
+	'behind --'                   => ['printf "a -f\\nb" | grep -- <A> > FILE', ['A' => '-f'], "a -f\n"],
+	'pattern of grep'             => ['printf "a -f\\nb" | grep -e <A> > FILE', ['A' => '-f'], "a -f\n"],
+	'grep without --'             => ['printf "a -v\\nb" | grep <A> > FILE', ['A' => '-v'], "a -v\n"],
+]);
+
+it('every source of text is kept from being an option', function (string $tag, array $device, array $threshold) {
+		expect(thold_test_thold_command_execution_run('sh -c \'printf %s "$1"\' sh "' . $tag . '" > FILE', $device, '', $threshold))->toBe(' -f/x');
+
+})->with([
+	'device'    => ['<DESCRIPTION>', ['description' => '-f/x'], []],
+	'host name' => ['<HOSTNAME>', ['hostname' => '-f/x'], []],
+	'location'  => ['<LOCATION>', ['location' => '-f/x'], []],
+	'notes'     => ['<DNOTES>', [], ['dnotes' => '-f/x']],
+	'name'      => ['<THRESHOLDNAME>', [], ['name_cache' => '-f/x', 'name' => '-f/x']],
+	'external'  => ['<EXTERNALID>', [], ['external_id' => '-f/x']],
+	'threshold' => ['<NOTES>', [], ['notes' => '-f/x']],
+]);
+
+it('the -- of a program that starts another one does not count', function () {
+		$bound = new TholdCommand("kubectl exec p -- /x.sh \x01A\x01; docker run img x -- \x01A\x01; foo -- x.sh \x01A\x01", ["\x01A\x01" => '-f']);
+
+		expect($bound->problem())->toBe('');
+		expect($bound->environment())->toBe(['THOLD_VALUE_1= -f', 'THOLD_VALUE_2= -f', 'THOLD_VALUE_3= -f']);
+
+});
+
+it('text whose start is not known cannot stand where an option can', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('option');
+
+})->with([
+	'substitution'                 => ['logger "$(echo <DESCRIPTION> | cut -c2-)"'],
+	'backticks'                    => ['logger "`echo <DESCRIPTION> | cut -c2-`"'],
+	'variable from a substitution' => ['X="$(echo <DESCRIPTION> | cut -c2-)"; logger "$X"'],
+	'copy of such a variable'      => ['X="$(echo <DESCRIPTION>)"; Y="$X"; logger "$Y"'],
+	'two variables'                => ['X=<DESCRIPTION>; Y=<HOSTNAME>; logger "$X$Y"'],
+	'variable and a tag'           => ['X=<DESCRIPTION>; logger "$X<HOSTNAME>"'],
+	'names of files'               => ['touch <DESCRIPTION>; for f in *; do logger "$f"; done'],
+	'start cut off'                => ['X=<DESCRIPTION>; logger "${X#?}"'],
+	'last argument'                => ['echo <DESCRIPTION>; logger "$_"'],
+	'argument of a script'         => ['/x.sh "$(basename "<DESCRIPTION>")"'],
+]);
+
+it('text behind words of the command can come from anywhere', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+	'substitution' => ['logger "Port $(echo <DESCRIPTION> | tr a-z A-Z)"'],
+	'variable'     => ['X="$(echo <DESCRIPTION>)"; logger "Port $X"'],
+	'behind --'    => ['logger -- "$(echo <DESCRIPTION>)"'],
+	'printf'       => ['printf "%s" "$(echo <DESCRIPTION>)"'],
+	'trap'         => ['snmptrap -v2c -c public h "" .1.3.6.1 .1.3.6.1.1 s "<DESCRIPTION>" i <CURRENTVALUE>'],
+]);
+
+it('on Windows a value is not read as an option', function (string $command, string $value, string $expected) {
+		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => $value], true);
+
+		expect($bound->problem())->toBe('');
+		expect($bound->text())->toBe($expected);
+
+})->with([
+	'dash'             => ['b.exe <X> "<X> c" "a <X>"', '-f', 'b.exe " -f" " -f c" "a -f"'],
+	'slash'            => ['b.exe <X>', '/f', 'b.exe " /f"'],
+	'removed quote'    => ['b.exe <X>', '"-f', 'b.exe " -f"'],
+	'number'           => ['b.exe <X>', '-5.5', 'b.exe "-5.5"'],
+	'joined'           => ['b.exe -t<X>', '-f', 'b.exe -t"-f"'],
+	'echo'             => ['echo <X>', '-f', 'echo "-f"'],
+	'behind a program' => ['c.exe | b.exe x <X>', '-f', 'c.exe | b.exe x " -f"'],
+]);
+
+it('text that comes back by way of a program is not split into more arguments', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('position');
+
+})->with([
+	'file'               => ['echo <DESCRIPTION> > /tmp/x; ls $(cat /tmp/x)'],
+	'file in backticks'  => ['echo <DESCRIPTION> > /tmp/x; ls `cat /tmp/x`'],
+	'variable'           => ['echo <DESCRIPTION> > /tmp/x; N=$(cat /tmp/x); ls $N'],
+	'open file'          => ['ls $(cat /proc/self/environ) <DESCRIPTION>'],
+	'copied file'        => ['echo <DESCRIPTION> | tee /tmp/x; ls $(cat /tmp/x)'],
+	'environment'        => ['export V=<DESCRIPTION>; ls -d $(printenv V)'],
+	'test'               => ['echo <DESCRIPTION> > /tmp/x; [ $(cat /tmp/x) = x ]'],
+	'element'            => ['V=<DESCRIPTION>; declare "x[V]=1"'],
+	'element of unset'   => ['V=<DESCRIPTION>; unset "x[V]"'],
+	'element in a test'  => ['V=<DESCRIPTION>; [ $O "x[V]" ]'],
+	'names of files'     => ['touch <DESCRIPTION>; for f in *; do echo $((f)); done'],
+	'name of a variable' => ['V=<DESCRIPTION>; y=V; echo $((y))'],
+]);
+
+it('a command that starts a shell when no program follows does not get a tag as input', function (string $command) {
+		expect(thold_check_command('echo <DESCRIPTION> | ' . $command)->problem())->toBe('code');
+		expect(thold_check_command($command . ' echo <DESCRIPTION>')->problem())->toBe('');
+
+})->with(['linux64', 'linux32', 'x86_64', 'i386', 'setarch x86_64', 'fakeroot', 'firejail', 'proot', 'systemd-run --pty']);
+
+it('a command does not replace the variables that Thold sets', function () {
+		expect(thold_check_command('THOLD_HOSTNAME=x; logger "<DESCRIPTION>"')->problem())->toBe('stored');
+
+});
+
+it('a command keeps its own lists, dates and counters beside a tag', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+	'date'               => ['logger $(date +%F) "<DESCRIPTION>"'],
+	'date in a variable' => ['D=`date +%s`; /x.sh $D "<DESCRIPTION>"'],
+	'number of a process' => ['kill -9 $(cat /tmp/p) > /dev/null 2>&1; /y.sh <DESCRIPTION>'],
+	'directory'          => ['cd $(dirname /opt/x.sh); /y.sh <DESCRIPTION>'],
+	'count in a test'    => ['[ `pgrep -c x` -eq 0 ] && /x.sh <DESCRIPTION>'],
+	'quoted output'      => ['/x.sh "$(cat /etc/hostname)" "<DESCRIPTION>"'],
+	'list in braces'     => ['cp /x/{a,b} /y; logger "<DESCRIPTION>"'],
+	'files of a directory' => ['for f in /etc/x/*; do /x.sh "$f" "<DESCRIPTION>"; done'],
+	'counter'            => ['M=<DESCRIPTION>; i=1; i=$((i+1)); logger "$M"'],
+	'docker exec'        => ['docker exec -it -u root web /x.sh <DESCRIPTION>'],
+	'docker run'         => ['docker run --rm -m 1g -h h img /x.sh <DESCRIPTION>'],
+	'kubectl'            => ['kubectl exec -n a pod -c b -- /x.sh <DESCRIPTION>'],
+	'strace'             => ['strace -f /x.sh <DESCRIPTION>'],
+	'form text'          => ['curl --form-string "text=<DESCRIPTION>" https://example.com/'],
+	'commit'             => ['git commit -qm "<DESCRIPTION>"'],
+	'exclude'            => ['tar -C /x --exclude=<DESCRIPTION> -cf /y.tar .'],
+	'own text'           => ['curl -d "*<DESCRIPTION>* is down" https://example.com/'],
+]);
+
+it('a program that starts another one does not take it from a tag', function (string $command, string $problem) {
+		expect(thold_check_command($command)->problem())->toBe($problem);
+
+})->with([
+	'docker run'     => ['docker run -h h img <DESCRIPTION>', 'program'],
+	'memory'         => ['docker run -m 1g img <DESCRIPTION>', 'program'],
+	'docker-compose' => ['docker-compose exec s <DESCRIPTION>', 'program'],
+	'systemd-run'    => ['systemd-run <DESCRIPTION>', 'program'],
+	'strace'         => ['strace <DESCRIPTION>', 'program'],
+	'fakeroot'       => ['fakeroot <DESCRIPTION>', 'program'],
+	'sshpass'        => ['sshpass -p x <DESCRIPTION>', 'program'],
+	'unknown option' => ['docker run --unknown x img <DESCRIPTION>', 'unknown'],
+	'list in braces' => ['bash {-c,} <DESCRIPTION>', 'unknown'],
+	'form'           => ['curl -F "text=Down <DESCRIPTION>" https://example.com/', 'option'],
+]);
+
+it('on Windows cmd.exe is found by each of its names', function (string $command) {
+		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => 'x'], true);
+
+		expect($bound->problem())->not->toBe('');
+
+})->with([
+	'behind a redirection' => ['2>nul cmd /c <X>'],
+	'variable'             => ['%COMSPEC% /c <X>'],
+	'variable in a pipe'   => ['echo <X> | %COMSPEC%'],
+	'semicolon'            => ['cmd;/c <X>'],
+]);
+
+it('on Windows a script can take a tag as its argument', function (string $command) {
+		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => 'x'], true);
+
+		expect($bound->problem())->toBe('');
+
+})->with([
+	'PowerShell' => ['powershell -NoProfile -ExecutionPolicy Bypass -File x.ps1 <X>'],
+	'Python'     => ['py -3 x.py <X>'],
+]);
+
 it('time is read as a word of the shell or as a program', function () {
 		expect(thold_check_command('time -p printf %s <DESCRIPTION>')->problem())->toBe('');
 		expect(thold_check_command('time -p <DESCRIPTION>')->problem())->toBe('program');

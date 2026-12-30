@@ -220,9 +220,16 @@ whether the tag stands in double quotes, in single quotes or without quotes:
 Without quotes, the value of a tag is one argument, except for dates,
 durations and `<THOLDTYPE>`, which can have spaces.  An empty value then leaves the argument out; put the
 tag in double quotes to keep it.  Line breaks are removed
-from the value.  A value can start with a `-` or hold a `/`, so put `--` in front
-of the tag if the program takes options, and do not use a tag as a file name
-unless you control the value.
+from the value.  A value can hold a `/`, so do not use a tag as a file name unless
+you control the value.
+
+If a value starts with a `-` and is not a plain number, Thold puts one space in
+front of it, so that the program does not read it as an option.  It does this where
+the tag stands at the start of an argument or of a shell variable, but not behind
+`--`, and not in `echo`, `printf`, `test` and `case`.  On Windows it does the same for a
+value that starts with a `/`, also behind `--`.  The output of a command such as
+`"$(echo <HOSTNAME> | cut -c2-)"` cannot stand at the start of an argument; put
+`--` or some text in front of it.
 
 Most of this information is also in the environment of the command, in variables
 that start with `THOLD_`, for example `THOLD_HOSTNAME`.  This is the best way to
@@ -242,19 +249,27 @@ A tag cannot stand in these places, because its value would not stay text there:
   `nc`, `rsync`, `scp`, `tar` or `zip`, where the program could read it as an
   option or as the name of a file.  Put `--` in front of it, as in
   `nc -z -- <HOSTNAME> 80`, or your own text, as in `curl -d "text=<HOSTNAME>"`.
-  `mail` and `sendmail` do not know `--`.  A tag can stand directly behind an
-  option that takes any text, such as `mail -s`.
+  Text that starts with `-`, `@`, `+` or `<` does not count.  `mail` and `sendmail` do
+  not know `--`.  A tag can stand directly behind the usual options for text, such
+  as `mail -s`, `git commit -m` or `tar --exclude=`;
+- in a form field of `curl -F`.  Use `--form-string` instead;
+- in a list in braces, such as `{a,b}`.
 
 You can keep the value in a shell variable, as in `M="Down: <HOSTNAME>"; logger
 "$M"`.  The variable then follows the same rules as the tag, and it needs double
 quotes: the shell splits `$M` or `$(command)` without them at its spaces.  Put
-double quotes around a `THOLD_` variable as well.
+double quotes around a `THOLD_` variable as well, and `--` or some text in front
+of it: Thold does not change the value of these variables, so it can start with a
+`-`.  In a command with a tag, `$(command)` without double quotes can only run
+a simple program such as `date`, `hostname`, `dirname` or `pgrep`, or `cat` if the command
+writes no file.
 
 A command with a tag also cannot do the following, because Thold could not tell
 whether the value stays text:
 
 - start a shell, a database client or another program that reads code from its
   input;
+- calculate with `(( ))` or `for (( ))`;
 - define a function, or use `read`, `let`, `alias` and similar shell commands;
 - use another variable in the text behind `sh -c` or `eval`, or as the name of the
   program;

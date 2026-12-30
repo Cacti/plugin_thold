@@ -47,7 +47,7 @@
  * cannot know what a script does with its arguments, or what a variable that the
  * administrator uses as the name of a program holds.
  *
- * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool}
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>}
  */
 class TholdCommand {
 	/** Pattern of what a plugin can use as a replacement tag: <NAME> or |name|. */
@@ -73,6 +73,15 @@ class TholdCommand {
 
 	private string $text;
 
+	/** @var array<int, int|null> For each tag in the order of the command, its place in the environment, null when it has no text. */
+	private array $order = [];
+
+	/** @var array<int, int> The tags, by their place in $order, whose value must not look like an option. See withSpace(). */
+	private array $spaces = [];
+
+	/** @var array<string, bool> The names of the shell variables that the command sets, true while only to numbers. */
+	private array $numbers = [];
+
 	/** Number of tags placed so far. */
 	private int $placed = 0;
 
@@ -87,8 +96,14 @@ class TholdCommand {
 	/** True when the arguments of the shell ($1, $@) hold values, as in the code behind sh -c. */
 	private bool $arguments = false;
 
-	/** @var array<string, bool> The names of the shell variables that hold a value. bash keeps the last argument in $_. */
+	/**
+	 * @var array<string, bool> The names of the shell variables that hold a value, true when its start is not known.
+	 *                          bash keeps the last argument in $_.
+	 */
 	private array $names = ['_' => true];
+
+	/** @var array<string, bool> The names of the shell variables that hold the output of a program. */
+	private array $outputs = [];
 
 	/** True when a program reads its input as code. */
 	private bool $reads_input = false;
@@ -227,8 +242,12 @@ class TholdCommand {
 		$value = $this->values[$mark];
 
 		if ($value === null || $value === '') {
+			$this->order[] = null;
+
 			return '';
 		}
+
+		$this->order[] = cacti_sizeof($this->environment);
 
 		$name = 'THOLD_VALUE_' . (cacti_sizeof($this->environment) + 1);
 
@@ -247,9 +266,11 @@ class TholdCommand {
 	 */
 	private function scanAll(string $s): string {
 		do {
-			$known = [$this->names, $this->arguments];
+			$known = [$this->names, $this->arguments, $this->outputs, $this->numbers];
 
 			$this->environment = [];
+			$this->order       = [];
+			$this->spaces      = [];
 			$this->problem     = '';
 			$this->placed      = 0;
 			$this->quoted      = false;
@@ -257,7 +278,17 @@ class TholdCommand {
 
 			$position = 0;
 			$text     = $this->scanCommand($s, $position, '');
-		} while ($known !== [$this->names, $this->arguments]);
+		} while ($known !== [$this->names, $this->arguments, $this->outputs, $this->numbers]);
+
+		foreach ($this->spaces as $place => $mode) {
+			$place = $this->order[$place] ?? null;
+
+			if ($place !== null) {
+				[$name, $value] = explode('=', $this->environment[$place], 2);
+
+				$this->environment[$place] = $name . '=' . $this->withSpace($value, $mode);
+			}
+		}
 
 		return $text;
 	}
@@ -281,11 +312,13 @@ class TholdCommand {
 		$split       = false; // behind &>, where some shells start a new command
 		$splits      = false; // a value stands in the current word where the shell splits it into words
 		$brace       = false; // behind a { in the current word, where a list becomes more words
+		$number      = 0;     // the length of a number that Thold wrote at the start of the current word
+		$from        = 0;     // the first tag of the current word
 		$documents   = [];
 
 		// Adds text to the current word
 		$add = function (string $text, bool $tag = false, bool $expands = false) use (&$word): void {
-			$word ??= ['text' => '', 'tag' => false, 'variable' => false, 'expands' => false, 'vanishes' => true];
+			$word ??= ['text' => '', 'tag' => false, 'variable' => false, 'expands' => false, 'vanishes' => true, 'brace' => false, 'raw' => false, 'leads' => []];
 
 			$word['text'] .= $text;
 			$word['tag']      = $word['tag'] || $tag;
@@ -294,7 +327,7 @@ class TholdCommand {
 			$word['vanishes'] = $word['vanishes'] && $expands && !preg_match('/^\$\{\w+:-[^}]+\}$/', $text);
 		};
 
-		$end_word = function () use (&$words, &$word, &$target, &$conditional, &$splits, &$brace): void {
+		$end_word = function () use (&$words, &$word, &$target, &$conditional, &$splits, &$brace, &$number, &$from): void {
 			if ($word === null) {
 				return;
 			}
@@ -305,8 +338,11 @@ class TholdCommand {
 				$this->fail('position');
 			}
 
+			[$word['leads'], $word['raw']] = $this->readStart($word['text'], $from, $number);
+
 			$splits = false;
 			$brace  = false;
+			$number = 0;
 
 			if ($target !== '') {
 				// bash calculates nothing here, and a file name is only a name
@@ -347,6 +383,10 @@ class TholdCommand {
 			$c    = $s[$i];
 			$mark = $c === "\x01" ? $this->tagAt($s, $i) : '';
 
+			if ($word === null) {
+				$from = cacti_sizeof($this->order);
+			}
+
 			if ($mark !== '') {
 				$out .= $this->reference($mark, '"', '"');
 				$add("\x01", true, true);
@@ -355,6 +395,8 @@ class TholdCommand {
 				if (preg_match('/[<>]/', substr($s, $i + 1, 1))) {
 					$end_word();
 					$out .= ' ';
+				} elseif ($number === 0 && preg_match('/^-[\d.]+$/', $word['text'] ?? '')) {
+					$number = strlen($word['text']);
 				}
 
 				$i++;
@@ -389,13 +431,23 @@ class TholdCommand {
 				$literal = substr($s, $i + 1, $close - $i - 1);
 				$i       = $close + 1;
 
+				if ($number === 0 && $word === null && preg_match('/^(-[\d.]+)' . self::NUMBER_END . '/', $literal, $match)) {
+					$number = strlen($match[1]);
+				}
+
 				$out .= "'" . $this->replaceTags($literal, '\'"', '"\'') . "'";
-				$add($this->plainMarks($literal), $this->hasTag($literal));
+				$add($this->plainMarks(str_replace(self::NUMBER_END, '', $literal)), $this->hasTag($literal));
 			} elseif ($c === '"') {
 				$i++;
 				$start = $i;
 				$out .= '"' . $this->scanText($s, $i, '"') . '"';
 				$text  = substr($s, $start, $i - $start - 1);
+
+				if ($number === 0 && $word === null && preg_match('/^(-[\d.]+)' . self::NUMBER_END . '/', $text, $match)) {
+					$number = strlen($match[1]);
+				}
+
+				$text = str_replace(self::NUMBER_END, '', $text);
 
 				$add($this->plainMarks((string) preg_replace('/\\\\([\\\\"`$])/', '$1', $text)), $this->hasTag($text) || $this->hasArgument($text));
 
@@ -418,13 +470,17 @@ class TholdCommand {
 				$text = substr($s, $start, $i - $start);
 
 				$holds  = $this->hasTag($text) || $this->hasArgument($text);
-				$splits = $splits || $holds;
+				$splits = $splits || $holds || ($this->tagged && $this->isOutput($text));
 
 				$add($this->plainMarks($text), $holds, true);
 			} elseif ($c === '#' && $word === null) {
 				$stop = strpos($s, "\n", $i);
 				$stop = $stop === false ? $length : $stop;
-				$out .= strtr(substr($s, $i, $stop - $i), array_fill_keys(array_keys($this->values), ''));
+				$text = substr($s, $i, $stop - $i);
+				$out .= strtr($text, array_fill_keys(array_keys($this->values), ''));
+
+				$this->order = array_pad($this->order, cacti_sizeof($this->order) + substr_count($this->plainMarks($text), "\x01"), null);
+
 				$i    = $stop;
 			} elseif (preg_match('/\G[<>]\(/', $s, $match, 0, $i)) {
 				$start = $i;
@@ -530,13 +586,12 @@ class TholdCommand {
 					$this->failWithTags('position');
 				}
 			} else {
-				if ($brace && preg_match('/\G(?:,|\.\.)/', $s, $match, 0, $i)) {
-					$this->failWithTags('unknown');
-				}
+				$add($c);
+
+				$word['brace'] = $word['brace'] || ($brace && preg_match('/\G(?:,|\.\.)/', $s, $match, 0, $i));
 
 				$brace = $brace || $c === '{';
 
-				$add($c);
 				$out .= $c;
 				$i++;
 			}
@@ -853,7 +908,113 @@ class TholdCommand {
 	 * @return bool True when it can.
 	 */
 	private function calculates(string $text): bool {
-		return ($this->arguments || cacti_sizeof($this->names) > 1 || preg_match('/\b_\b/', $text)) && preg_match('/[A-Za-z_@*]|\$\d/', $this->withoutNumbers($text));
+		$numbers = array_map('strval', array_keys(array_filter($this->numbers)));
+		$text    = $this->withoutNumbers($text);
+
+		if ($numbers !== []) {
+			$text = (string) preg_replace('/\$?\b(?:' . implode('|', $numbers) . ')\b/', '', $text);
+		}
+
+		return ($this->arguments || cacti_sizeof($this->names) > 1 || preg_match('/\b_\b/', $text)) && preg_match('/[A-Za-z_@*]|\$\d/', $text);
+	}
+
+	/**
+	 * Reads how an argument starts: which tags can stand at its start, and whether text whose start is
+	 * not known can. What is in front of them may be empty when the command runs.
+	 *
+	 * @param string $text   The word, with "\x01" for each tag. The name of a variable that it sets does not count.
+	 * @param int    $place  The place of its first tag in $order.
+	 * @param int    $number The length of a number that Thold wrote at its start.
+	 *
+	 * @return array{0: array<int, int>, 1: bool} For the place of each of those tags in $order the mode of withSpace(), and the answer.
+	 */
+	private function readStart(string $text, int $place, int $number): array {
+		$leads  = [];
+		$holds  = false; // a variable with a value stands in front, which can be a number
+		$length = strlen($text);
+		$start  = preg_match('/^\w+\+?=/', $text, $match) ? strlen($match[0]) : $number;
+
+		for ($i = $start; $i < $length;) {
+			if ($text[$i] === "\x01") {
+				if ($holds) {
+					return [$leads, true];
+				}
+
+				$leads[$place++] = $number > 0 ? 2 : (int) !preg_match($this->windows ? '/[\x01%]/' : '/[\x01$`]/', substr($text, $i + 1));
+
+				if (isset($this->order[$place - 1])) {
+					break;
+				}
+
+				$i++;
+
+				continue;
+			}
+
+			if ($this->windows ? !preg_match('/\G%[^%]+%/', $text, $match, 0, $i) :
+				!preg_match('/\G(?:`[^`]*`|\$(\((?:[^()]|(?1))*\))|\$\{[^}]*\}|\$(?:\w+|[@*?#!$-]))/', $text, $match, 0, $i)) {
+				break;
+			}
+
+			$part   = $match[0];
+			$place += substr_count($part, "\x01");
+			$i     += strlen($part);
+
+			if (preg_match('/^(?:`|\$\()/', $part) ? ($this->hasArgument($part) || str_contains($part, "\x01")) : ($this->hasArgument($part) &&
+				((preg_match('/^\$\{?(\w+)/', $part, $match) && ($this->names[$match[1]] ?? false)) || preg_match('/^\$\{\w+#/', $part)))) {
+				return [$leads, true];
+			}
+
+			if ($this->hasArgument($part)) {
+				if ($holds || str_contains($part, "\x01")) {
+					return [$leads, true];
+				}
+
+				$holds = true;
+			}
+		}
+
+		return [$leads, false];
+	}
+
+	/**
+	 * Puts a space in front of a value that a program could read as an option.
+	 *
+	 * @param string $value The value.
+	 * @param int    $mode  0 for a value with a dash, 1 for the same but no negative number, because no
+	 *                      other value follows, 2 for each value, because it stands behind a negative number.
+	 *
+	 * @return string The value.
+	 */
+	private function withSpace(string $value, int $mode): string {
+		if ($mode !== 2 && (!preg_match($this->windows ? '/^[-\/]/' : '/^-/', $value) || ($mode === 1 && preg_match('/^-\d+(?:\.\d+)?$/D', $value)))) {
+			return $value;
+		}
+
+		return ' ' . $value;
+	}
+
+	/**
+	 * Reports whether an expansion gives the output of a program, which can lead to a value by way of a
+	 * file or the environment. The usual programs that print a date, a name or a number cannot.
+	 *
+	 * @param string $text The expansion.
+	 *
+	 * @return bool True when it does.
+	 */
+	private function isOutput(string $text): bool {
+		if (preg_match('/^(?:`|\$\((?!\())/', $text)) {
+			$names = 'date|echo|printf|hostname|uname|id|whoami|pwd|nproc|seq|dirname|basename|pgrep|pidof|which';
+
+			if (!preg_match('/>(?!\s*(?:&|\/dev\/null\b))|\b(?:tee|touch|cp|mv|ln|dd|sponge|install|mkdir|tar|curl|wget|rsync|sed|awk|sort)\b/', $this->command)) {
+				// The command writes no file, so a file cannot hold the value
+				$names .= '|cat|head|tail';
+			}
+
+			return !preg_match('/^(?:`|\$\()\s*(?:(?:\/usr)?\/bin\/)?(?:' . $names . ')(?:\s(?!.*\/(?:proc|dev)\/)[^$`;|&<>()*?\[]*)?[`)]$/', $text);
+		}
+
+		return preg_match('/^\$\{?(\w+)/', $text, $match) && isset($this->outputs[$match[1]]);
 	}
 
 	/**
@@ -940,17 +1101,29 @@ class TholdCommand {
 		}
 
 		foreach ($words as $key => $word) {
+			if (preg_match('/^(\w+)\+?=(.*)$/s', $word['text'], $match)) {
+				$this->noteVariable($match[1], $match[2], $word);
+
+				if ($this->tagged && str_starts_with($match[1], 'THOLD_')) {
+					$this->fail('stored');
+				}
+			}
+
+			$list = $key > 2 && preg_grep('/^for$/', array_column(array_slice($words, 0, $key - 2), 'text')) !== [];
+
+			if ($list && preg_match('/[*?\[]/', $word['text'])) {
+				// The name of a file can be a value as well
+				$word['tag'] = true;
+				$word['raw'] = (bool) preg_match('/^[*?\[]/', $word['text']);
+			}
+
 			if (!$word['tag'] && !$word['variable']) {
 				continue;
 			}
 
-			if (preg_match('/^(\w+)\+?=/', $word['text'], $match)) {
-				$this->names[$match[1]] = true;
-			}
-
 			for ($start = 0; $start < $key; $start++) {
 				if ($words[$start]['text'] === 'for' && preg_match('/^\w+$/', $words[$start + 1]['text'])) {
-					$this->names[$words[$start + 1]['text']] = true;
+					$this->noteVariable($words[$start + 1]['text'], '', $word);
 				} elseif ($words[$start]['text'] === 'set') {
 					$this->arguments = true;
 				}
@@ -973,7 +1146,30 @@ class TholdCommand {
 			$this->fail($policy->problem());
 		}
 
+		$this->spaces += $policy->spaces();
+
 		$this->reads_input = $this->reads_input || $policy->readsInput();
+	}
+
+	/**
+	 * Notes what a variable of the shell holds.
+	 *
+	 * @param string $name  Its name.
+	 * @param string $value The text that the command gives it.
+	 * @param Word   $word  The word with that text.
+	 *
+	 * @return void
+	 */
+	private function noteVariable(string $name, string $value, array $word): void {
+		if ($word['tag'] || $word['variable']) {
+			$this->names[$name] = ($this->names[$name] ?? false) || $word['raw'];
+		}
+
+		if ($this->isOutput($value)) {
+			$this->outputs[$name] = true;
+		}
+
+		$this->numbers[$name] = ($this->numbers[$name] ?? true) && !$word['tag'] && preg_match('/^(?:-?\d+|\$\(\(.*\)\))$/', $value) === 1;
 	}
 
 	/**
@@ -989,11 +1185,13 @@ class TholdCommand {
 			$this->fail('variable');
 		}
 
+		$s = (string) preg_replace('/' . self::NUMBER_END . '(?=[<>])/', ' ', $s);
+
 		if ($this->tagged) {
 			$this->checkWindowsPrograms($s);
 		}
 
-		$s = (string) preg_replace('/' . self::NUMBER_END . '(?=[<>])/', ' ', $s);
+		$place  = 0;
 
 		$out    = '';
 		$quoted = false;
@@ -1012,7 +1210,7 @@ class TholdCommand {
 					$this->fail('program');
 				}
 
-				$out .= $this->windowsValue((string) $this->values[$mark], $quoted, substr($s, $i, 1) === '"');
+				$out .= $this->windowsValue($mark, $this->spaces[$place++] ?? null, $quoted, substr($s, $i, 1) === '"');
 
 				continue;
 			}
@@ -1048,10 +1246,22 @@ class TholdCommand {
 	 * @return void
 	 */
 	private function checkWindowsPrograms(string $s): void {
-		preg_match_all('/((?:"[^"]*(?:"|$)|\^.|[^\s"^|&()<>])+)|([|&()\r\n])|[<>]/s', $s, $match, PREG_SET_ORDER);
+		preg_match_all('/\d(?=[<>])|((?:"[^"]*(?:"|$)|\^.|[^\s"^|&()<>])+?(?=\d?[<>]|[\s|&()]|$))|([|&()\r\n])|[<>]/s', $s, $match, PREG_SET_ORDER);
 
 		$commands = [[]];
 		$target   = false; // the next word is the file of a redirection
+		$place    = 0;
+
+		foreach ($this->values as $mark => $value) {
+			$texts[$mark] = $this->windowsText($mark);
+		}
+
+		// The marks in the order in which they stand in the command
+		preg_match_all('/\x01[A-Z0-9_]+\x01/', $s, $marks);
+
+		foreach ($marks[0] as $mark) {
+			$this->order[] = ($texts[$mark] ?? '') === '' ? null : 0;
+		}
 
 		foreach ($match as $token) {
 			$text = $token[1] ?? '';
@@ -1066,14 +1276,21 @@ class TholdCommand {
 				continue;
 			}
 
-			$word = str_replace('"', '', $this->plainMarks((string) preg_replace('/\^(.)/', '$1', $text)));
+			$word = str_replace(['"', self::NUMBER_END], '', $this->plainMarks((string) preg_replace('/\^(.)/', '$1', $text)));
+
+			[$leads, $raw] = $this->readStart($word, $place, preg_match('/^"?(-[\d.]+)' . self::NUMBER_END . '/', $text, $match) ? strlen($match[1]) : 0);
+
+			$place += substr_count($word, "\x01");
 
 			$commands[array_key_last($commands)][] = [
 				'text'     => $word,
 				'tag'      => str_contains($word, "\x01"),
 				'variable' => false,
 				'expands'  => (bool) preg_match('/%[^%]+%/', $word),
-				'vanishes' => (bool) preg_match('/^(?:%[^%]+%|\x01)$/', $text)
+				'vanishes' => (bool) preg_match('/^(?:%[^%]+%|\x01)$/', $text),
+				'brace'    => false,
+				'raw'      => $raw,
+				'leads'    => $leads
 			];
 		}
 
@@ -1085,24 +1302,38 @@ class TholdCommand {
 			if ($policy->problem() !== '') {
 				$this->fail($policy->problem());
 			}
+
+			$this->spaces += $policy->spaces();
 		}
 	}
 
 	/**
-	 * @param string $value  The value of a tag.
-	 * @param bool   $quoted Whether the tag stands inside double quotes.
-	 * @param bool   $last   Whether a double quote follows the tag.
+	 * @param string $mark The mark of a tag.
+	 *
+	 * @return string Its value without the characters that double quotes do not protect.
+	 */
+	private function windowsText(string $mark): string {
+		return str_replace(['"', '%'], '', (string) $this->values[$mark]);
+	}
+
+	/**
+	 * @param string   $mark   The mark of a tag.
+	 * @param int|null $option See withSpace(), null when the value cannot be an option.
+	 * @param bool     $quoted Whether the tag stands inside double quotes.
+	 * @param bool     $last   Whether a double quote follows the tag.
 	 *
 	 * @return string The value as cmd.exe text.
 	 */
-	private function windowsValue(string $value, bool $quoted, bool $last): string {
+	private function windowsValue(string $mark, ?int $option, bool $quoted, bool $last): string {
 		$this->placed++;
 
-		$value = str_replace(['"', '%'], '', $value);
+		$value = $this->windowsText($mark);
 
 		if ($value === '') {
 			return '';
 		}
+
+		$value = $option === null ? $value : $this->withSpace($value, $option);
 
 		if (!$quoted || $last) {
 			// A backslash in front of the closing quote would escape it for the program
