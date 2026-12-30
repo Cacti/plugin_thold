@@ -56,7 +56,7 @@ it('associating changes only the thresholds the user may view', function () {
 		]);
 
 		$lookup = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
-		expect(preg_replace('/\s+/', ' ', $lookup['sql']))->toContain('WHERE td.host_id = ? AND (tt.notify_templated = "" OR tt.notify_templated IS NULL)');
+		expect(preg_replace('/\s+/', ' ', $lookup['sql']))->toContain('WHERE (td.host_id = ? AND (tt.notify_templated = "" OR tt.notify_templated IS NULL))');
 		expect($lookup['params'])->toBe([4]);
 
 		$hosts = array_column(CactiStubs::callsTo('db_execute_prepared'), 'params');
