@@ -1117,6 +1117,63 @@ it('a part of an argument can be used in a command without a tag', function () {
 		expect(thold_check_command('sh -c \'logger -- "${1:0:20}" "${HOME:1:2}"; shift; for i; do logger -- "$i"; done\' x "$THOLD_NOTES"')->problem())->toBe('');
 });
 
+it('a form that is seldom used is refused as well', function (string $command, string $problem) {
+		expect(thold_check_command($command)->problem())->toBe($problem);
+
+})->with([
+		'name with a backslash'       => ['s\h -c "<DESCRIPTION>"', 'code'],
+		'arguments that can be empty' => ['timeout "$@" /x.sh "<DESCRIPTION>"', 'unknown'],
+		'time that can be empty'      => ['timeout -- <DESCRIPTION> /x.sh', 'unknown'],
+		'format behind a target'      => ['printf 2>/dev/null "<DESCRIPTION>"', 'format'],
+		'format in a variable'        => ['printf $X "<DESCRIPTION>"', 'code'],
+		'brace behind a backslash'    => ['echo "${x#\{}" "<DESCRIPTION>"', 'position'],
+		'variable in a document'      => ["sh <<'E'\neval \"\$THOLD_NOTES\"\nE", 'code'],
+		'output of a program'         => ['X=$(curl http://h/); logger $X "<DESCRIPTION>"', 'position'],
+		'files of perl'               => ['perl -n /x.pl "<DESCRIPTION>"', 'code'],
+		'shell that reads its input'  => ['sh -s a "<DESCRIPTION>"', 'code'],
+		'place of an option of php'   => ['php -r "echo 1;" "<DESCRIPTION>"', 'code'],
+		'env with a dash'             => ['env - "<DESCRIPTION>"', 'program'],
+		'second program of find'      => ['find / -exec logger x \; -exec sh \; "<DESCRIPTION>"', 'code'],
+		'host of ssh'                 => ['ssh "<HOSTNAME>" uptime', 'code'],
+		'variable in a test'          => ['[ -v "$X" ] && logger "<DESCRIPTION>"', 'position'],
+]);
+
+it('a form that is seldom used can stand beside a tag', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+		'test with &&'             => ['[[ -n x && x == y ]] && logger "<DESCRIPTION>"'],
+		'calculation and set'      => ['set -- a; echo $((1+x)) "<DESCRIPTION>"'],
+		'calculation and printf'   => ['printf %s a; echo $((x)) "<DESCRIPTION>"'],
+		'printf without arguments' => ['printf; logger "<DESCRIPTION>"'],
+		'document that ends in sh' => ["cat <<sh\n<DESCRIPTION>\nsh\nlogger \"<DESCRIPTION>\""],
+		'code of python'           => ['python3 -c "print(1)" "<DESCRIPTION>"'],
+		'module of python'         => ['python3 -m mymod "<DESCRIPTION>"'],
+		'files of awk'             => ['awk -f /x.awk /y "<DESCRIPTION>"'],
+		'su with a command'        => ['su -c /x.sh u; logger "<DESCRIPTION>"'],
+		'data for curl'            => ['curl -dx=<DESCRIPTION> http://h/'],
+]);
+
+it('a space is put in front of a dash only where an option can stand', function (string $command, array $environment) {
+		$bound = new TholdCommand(str_replace(['<A>', '<B>', '<N>'], ["\x01A\x01", "\x01B\x01", TholdCommand::NUMBER_END], $command), ["\x01A\x01" => '-x', "\x01B\x01" => '-y'], false);
+
+		expect($bound->problem())->toBe('');
+		expect($bound->environment())->toBe($environment);
+
+})->with([
+		'two tags'            => ['logger <A><B>', ['THOLD_VALUE_1= -x', 'THOLD_VALUE_2=-y']],
+		'behind a number'     => ['logger -5<N><A>', ['THOLD_VALUE_1= -x']],
+		'behind a test'       => ['[[ 1 -eq 1 ]]&&logger "<A>"', ['THOLD_VALUE_1=-x']],
+		'behind -exec with ;' => ['find / -exec logger x \; -name "<A>"', ['THOLD_VALUE_1=-x']],
+		'behind -exec with +' => ['find / -exec logger x {} + -name "<A>"', ['THOLD_VALUE_1=-x']],
+]);
+
+it('a number in front of a target is kept apart from it', function () {
+		$bound = new TholdCommand('logger 5' . TholdCommand::NUMBER_END . ">FILE \"\x01A\x01\"", ["\x01A\x01" => 'a'], false);
+
+		expect($bound->text())->toBe('logger 5 >FILE "${THOLD_VALUE_1}"');
+});
+
 it('the log shows how to write the format of printf', function () {
 		expect(thold_command_problem_text('format'))->toContain('Write %s there,');
 });
@@ -1390,6 +1447,9 @@ it('on Windows a command that cannot pass the text is refused', function (string
 		'py'             => ['py -c "<DESCRIPTION>"', 'code'],
 		'if not'         => ['if not exist a.txt tclsh.exe "<DESCRIPTION>"', 'code'],
 		'option'         => ['curl.exe "<DESCRIPTION>"', 'option'],
+		'file behind the name'        => ['b.exe<<DESCRIPTION>', 'program'],
+		'file behind the second name' => ['a.exe & b.exe<<DESCRIPTION>', 'program'],
+		'quotes behind ^'             => ['b.exe ^"<DESCRIPTION>"', 'quotes'],
 		'redirection'    => ['>>c:\x.log perl -e "<DESCRIPTION>"', 'code'],
 		'quoted |'       => ['b.exe "a | b" & perl -e "<DESCRIPTION>"', 'code'],
 ]);
