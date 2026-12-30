@@ -38,10 +38,12 @@ beforeAll(function () {
  * @param int                  $alerts        Alert breaches logged in the alert window.
  * @param int                  $warnings      Warning breaches logged in the warning window.
  * @param int|false            $lastemailtime Time of the last alert or warning notification.
+ * @param array<int, int>      $sent          The statuses logged for the current breach, newest first; an
+ *                                            alert when there is a $lastemailtime.
  *
  * @return ThresholdScenario
  */
-function bdd_time(array $overrides = [], $alerts = 0, $warnings = 0, $lastemailtime = false) {
+function bdd_time(array $overrides = [], $alerts = 0, $warnings = 0, $lastemailtime = false, array $sent = []) {
 	$scenario = ThresholdScenario::threshold($overrides + [
 		'thold_type'       => 2,
 		'time_hi'          => 90,
@@ -59,8 +61,16 @@ function bdd_time(array $overrides = [], $alerts = 0, $warnings = 0, $lastemailt
 
 	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT time FROM plugin_thold_log', $lastemailtime);
 
-	// A logged alert belongs to the current breach
-	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_thold_log AS tl', $lastemailtime === false ? 0 : 1);
+	if ($sent === [] && $lastemailtime !== false) {
+		$sent = [ST_NOTIFYAL];
+	}
+
+	// As the database: the newest logged status among the ones the query names, or false
+	CactiStubs::willReturnFor('db_fetch_cell_prepared', 'FROM plugin_thold_log AS tl', function ($sql) use ($sent) {
+		preg_match('/tl\.status IN \(([\d, ]+)\)/', $sql, $match);
+
+		return current(array_intersect($sent, explode(', ', $match[1])));
+	});
 
 	return $scenario;
 }
@@ -139,18 +149,19 @@ describe('Feature: a Time Based threshold counts breaches within its window', fu
 			->and($window['warning_failures'])->toBe(5);
 	});
 
-	test('a re-alert is due only after the repeat interval since the last notification', function ($failures, $trigger, $repeat, $last, $interval, $due) {
+	test('a re-alert is due only after the repeat interval since the last notification', function ($notified, $failures, $trigger, $repeat, $last, $interval, $due) {
 		// Given the window failures, the trigger and when the last notification went out
 		// When the re-alert rule is applied at time 10000
 		// Then a re-alert is due only in the expected cases
-		expect(thold_time_realert_due($failures, $trigger, $repeat, $last, $interval, 10000))->toBe($due);
+		expect(thold_time_realert_due($notified, $failures, $trigger, $repeat, $last, $interval, 10000))->toBe($due);
 	})->with([
-		'past the trigger and the interval has passed'       => [3, 2, 2, 9000, 600, true],
-		'past the trigger and exactly at the interval'       => [3, 2, 2, 9400, 600, true],
-		'past the trigger but notified too recently'         => [3, 2, 2, 9500, 600, false],
-		'at the trigger is a first alert not a re-alert'     => [2, 2, 2, 9000, 600, false],
-		'with re-alerts turned off'                          => [3, 2, 0, 9000, 600, false],
-		'with no earlier notification on record'             => [3, 2, 2, false, 600, false],
+		'past the trigger and the interval has passed'       => [true, 3, 2, 2, 9000, 600, true],
+		'past the trigger and exactly at the interval'       => [true, 3, 2, 2, 9400, 600, true],
+		'past the trigger but notified too recently'         => [true, 3, 2, 2, 9500, 600, false],
+		'at the trigger when this breach has alerted'        => [true, 2, 2, 2, 9000, 600, true],
+		'at the trigger is a first alert not a re-alert'     => [false, 2, 2, 2, 9000, 600, false],
+		'with re-alerts turned off'                          => [true, 3, 2, 0, 9000, 600, false],
+		'with no earlier notification on record'             => [true, 3, 2, 2, false, 600, false],
 	]);
 });
 
@@ -223,6 +234,78 @@ describe('Feature: a Time Based threshold alerts on a breach that lasted through
 		// When the device leaves maintenance and the breach continues, the alert is sent
 		expect($outcome->logStatuses())->toBe([ST_NOTIFYAL])
 			->and($outcome->mailCount())->toBe(1);
+	});
+});
+
+describe('Feature: a Time Based threshold notifies a breach once and then only re-alerts', function () {
+	test('a breach that alerted does not alert again while the window holds exactly the trigger', function ($last, $status, $mail) {
+		// Given a window no longer than the trigger, so that it holds two earlier breaches in every poll, and an alert already sent for this breach
+		$outcome = bdd_time(['lastread' => 95, 'time_fail_trigger' => 3, 'time_fail_length' => 3, 'repeat_alert' => 4, 'thold_alert' => STAT_HI], 2, 0, $last)->poll();
+
+		// Then the breach is only logged until the repeat interval has passed
+		expect($outcome->logStatuses())->toBe([$status])
+			->and($outcome->mailCount())->toBe($mail);
+	})->with([
+		'one step after the alert'        => [time() - 300, ST_TRIGGERA, 0],
+		'after the interval has passed'   => [time() - 1000, ST_NOTIFYRA, 1],
+	]);
+
+	test('a breach that alerted does not alert again when re-alerts are off', function () {
+		$outcome = bdd_time(['lastread' => 95, 'time_fail_trigger' => 1, 'time_fail_length' => 1, 'repeat_alert' => 0, 'thold_alert' => STAT_HI], 0, 0, time() - 86400)->poll();
+
+		expect($outcome->logStatuses())->toBe([ST_TRIGGERA])
+			->and($outcome->mailCount())->toBe(0);
+	});
+
+	test('an alert that eased to a warning alerts again', function () {
+		// Given a breach whose alert was followed by a logged change to warning
+		$outcome = bdd_time(['lastread' => 95, 'time_fail_trigger' => 2, 'thold_alert' => STAT_HI], 1, 0, time() - 300, [ST_NOTIFYAW, ST_NOTIFYAL])->poll();
+
+		expect($outcome->logStatuses())->toBe([ST_NOTIFYAL])
+			->and($outcome->mailCount())->toBe(1);
+	});
+
+	test('a warning that was sent is not sent again while the window holds exactly the trigger', function ($last, $status) {
+		$outcome = bdd_time(['lastread' => 85, 'time_warning_fail_trigger' => 2, 'time_warning_fail_length' => 2, 'repeat_alert' => 4, 'thold_alert' => STAT_HI], 0, 1, $last, [ST_NOTIFYWA])->poll();
+
+		expect($outcome->logStatuses())->toBe([$status]);
+	})->with([
+		'one step after the warning'      => [time() - 300, ST_TRIGGERW],
+		'after the interval has passed'   => [time() - 1000, ST_NOTIFYRAW],
+	]);
+
+	test('a warning after maintenance is sent when the window already holds more than the trigger', function () {
+		$outcome = bdd_time(['lastread' => 85, 'time_warning_fail_trigger' => 2, 'notify_warning_extra' => 'noc@example.org'], 0, 4)->poll();
+
+		expect($outcome->logStatuses())->toBe([ST_NOTIFYWA])
+			->and($outcome->mailCount())->toBe(1);
+	});
+
+	test('an alert is restored after its breaches have left the window', function (array $sent, $recipient) {
+		// Given a notification for this breach and one breach left in the window
+		$outcome = bdd_time(['lastread' => 50, 'time_fail_trigger' => 3, 'time_warning_fail_trigger' => 3, 'thold_alert' => STAT_HI, 'notify_warning_extra' => 'noc@example.org'], 1, 0, time() - 900, $sent)->poll();
+
+		// Then the people who were told about it get the restoral
+		expect($outcome->logStatuses())->toBe([ST_NOTIFYRS])
+			->and($outcome->recipients()[0])->toStartWith($recipient);
+	})->with([
+		'an alert'   => [[ST_NOTIFYAL], 'ops@example.org'],
+		'a warning'  => [[ST_NOTIFYWA], 'noc@example.org'],
+	]);
+
+	test('the warning recipients get the text of the alert when there are no alert recipients', function () {
+		// Given a threshold whose only address is on its warning list
+		CactiStubs::$configOptions['thold_alert_text'] = 'the body';
+		CactiStubs::$configOptions['thold_notify_alerts_to_warning_recipients'] = 'on';
+
+		$scenario = bdd_time(['lastread' => 95, 'time_fail_trigger' => 1, 'notify_warning' => 2]);
+		// bdd_time() adds an alert contact, and the first answer that matches is used
+		array_unshift(CactiStubs::$matchedReturns['db_fetch_assoc_prepared'], ['FROM plugin_thold_contacts', []]);
+		CactiStubs::willReturnFor('db_fetch_cell_prepared', 'SELECT emails', 'noc@example.org');
+		$outcome = $scenario->poll();
+
+		expect($outcome->recipients())->toBe(['noc@example.org'])
+			->and(CactiStubs::$mail[0]['body'])->toContain('the body');
 	});
 });
 

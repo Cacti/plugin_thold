@@ -727,6 +727,7 @@ if (!function_exists('mailer')) {
 			'to'          => is_array($to) ? implode(',', $to) : (string) $to,
 			'bcc'         => is_array($bcc) ? implode(',', $bcc) : (string) $bcc,
 			'subject'     => (string) $subject,
+			'body'        => (string) $body,
 			'attachments' => $attachments,
 		];
 

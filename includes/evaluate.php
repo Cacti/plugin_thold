@@ -55,9 +55,8 @@ function thold_datasource_required(?string $name, ?string $data_source): bool {
  *
  * The eighteen send sites in thold_check_threshold() all resolve the list's
  * format file, then mail the list unless it is empty. The message body is
- * built inside that guard rather than by the caller, because building it
- * queries and an empty recipient list should not pay for a message nobody
- * receives.
+ * built even when the list is empty, because the caller sends the returned
+ * message to the warning list as well.
  *
  * Nothing here looks at the acknowledgment flag: acknowledgment = "on" means
  * the breach is still waiting for the operator, suspending re-alerts once
@@ -75,14 +74,10 @@ function thold_datasource_required(?string $name, ?string $data_source): bool {
  * @param array                $h          Device row.
  * @param int|string           $timespan   Graph timespan for the attachment.
  *
- * @return string The message that was sent, or '' when nothing was.
+ * @return string The message, whether or not this list has recipients.
  */
 function thold_mail_notification(string $recipients, string $bcc, string $subject, string $text_type, int|string|null $list_id, array $file_array, array &$thold_data, array &$h, int|string $timespan = 7): string {
 	$format_file = thold_get_thold_notification_format_file($thold_data['id'], $list_id);
-
-	if (trim($recipients) == '') {
-		return '';
-	}
 
 	switch ($text_type) {
 		case 'alert':
@@ -99,7 +94,9 @@ function thold_mail_notification(string $recipients, string $bcc, string $subjec
 			break;
 	}
 
-	thold_mail($recipients, $bcc, '', $subject, $message, $file_array, [], $list_id, $h, $format_file, $timespan);
+	if (trim($recipients) != '') {
+		thold_mail($recipients, $bcc, '', $subject, $message, $file_array, [], $list_id, $h, $format_file, $timespan);
+	}
 
 	return $message;
 }
@@ -438,7 +435,7 @@ function thold_realert_suspended(bool $ra, array $thold_data): bool {
  * @return void
  */
 function thold_mark_new_breach(array $thold_data): void {
-	// The PHP clock, as the log rows of the same poll use it: thold_time_breach_alerted() compares them.
+	// The PHP clock, as the log rows of the same poll use it: thold_time_last_notice() compares them.
 	db_execute_prepared('UPDATE thold_data
 		SET lastchanged = FROM_UNIXTIME(?)
 		WHERE id = ?',

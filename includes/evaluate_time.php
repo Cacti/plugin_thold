@@ -136,11 +136,15 @@ function thold_time_window_counts(array $thold_data): array {
 }
 
 /**
- * thold_time_realert_due - whether a Time Based threshold past its trigger is due a re-alert: it
- * repeats, it has notified before, and the repeat interval has passed since that notification.
- * Pure.
+ * thold_time_realert_due - whether a Time Based threshold is due a re-alert: it repeats, it has
+ * notified this breach, its window still holds the trigger count, and the repeat interval has
+ * passed since the last notification. Pure.
  *
- * @param mixed $failures      The breaches logged in the window.
+ * The window can hold exactly the trigger count for as long as a breach lasts, when the window is
+ * no longer than the trigger, so the count alone cannot tell a re-alert from a first alert.
+ *
+ * @param bool  $notified      Whether a notification was sent for the current breach.
+ * @param mixed $failures      The breaches in the window, this one included.
  * @param mixed $trigger       The breach count that triggers the first notification.
  * @param mixed $repeat_alert  Re-alert every this many steps; 0 never.
  * @param mixed $lastemailtime When the last notification was logged (Unix time), or empty.
@@ -149,8 +153,8 @@ function thold_time_window_counts(array $thold_data): array {
  *
  * @return bool
  */
-function thold_time_realert_due(mixed $failures, mixed $trigger, mixed $repeat_alert, mixed $lastemailtime, int|float $realerttime, int $now): bool {
-	return ($failures > $trigger && $repeat_alert && !empty($lastemailtime) && ($lastemailtime + $realerttime <= $now));
+function thold_time_realert_due(bool $notified, mixed $failures, mixed $trigger, mixed $repeat_alert, mixed $lastemailtime, int|float $realerttime, int $now): bool {
+	return ($notified && $failures >= $trigger && $repeat_alert && !empty($lastemailtime) && ($lastemailtime + $realerttime <= $now));
 }
 
 /**
@@ -206,15 +210,17 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 		LIMIT 1',
 		[$thold_data['id'], ST_NOTIFYRA, ST_NOTIFYAL]);
 
-	$ra = thold_time_realert_due($failures, $trigger, $thold_data['repeat_alert'], $lastemailtime, $realerttime, time());
-
 	if (!$maint_dev) {
 		$failures++;
 	}
 
+	// An alert that eased to a warning is over: the next breach that reaches the trigger is a new one
+	$alerted = in_array(thold_time_last_notice($thold_data, [ST_NOTIFYAL, ST_NOTIFYRA, ST_NOTIFYAW]), [ST_NOTIFYAL, ST_NOTIFYRA], true);
+	$ra      = thold_time_realert_due($alerted, $failures, $trigger, $thold_data['repeat_alert'], $lastemailtime, $realerttime, time());
+
 	thold_debug("Alert Time:'$time', Alert Trigger:'$trigger', Alert Failures:'$failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
-	$notify = ($failures == $trigger || $ra || ($failures > $trigger && !$maint_dev && !thold_time_breach_alerted($thold_data))) && !$maint_dev;
+	$notify = ($ra || ($failures >= $trigger && !$alerted)) && !$maint_dev;
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
@@ -282,24 +288,29 @@ function thold_time_alert(array &$thold_data, array $context, array $h, bool $ma
 }
 
 /**
- * thold_time_breach_alerted - whether an alert was sent for the current breach of a Time Based
- * threshold, that is since the threshold last changed state. Breaches logged during maintenance
- * count towards the window but send nothing, so a breach that lasts past maintenance can be over
- * its trigger before its first alert.
+ * thold_time_last_notice - the latest of the given log statuses for the current breach of a Time
+ * Based threshold, that is since the threshold last changed state. The number of breaches in the
+ * window does not tell whether a notification was sent: breaches logged during maintenance count
+ * but send nothing, and older breaches leave the window while the breach lasts.
  *
- * @param array $thold_data The threshold row.
+ * @param array<string, mixed> $thold_data The threshold row.
+ * @param array<int, int>      $statuses   The ST_* statuses to look for.
  *
- * @return bool
+ * @return int|null The latest status, or null when none was logged for this breach.
  */
-function thold_time_breach_alerted(array $thold_data): bool {
-	return (int) db_fetch_cell_prepared('SELECT COUNT(*)
+function thold_time_last_notice(array $thold_data, array $statuses): ?int {
+	$status = db_fetch_cell_prepared('SELECT tl.status
 		FROM plugin_thold_log AS tl
 		INNER JOIN thold_data AS td
 		ON td.id = tl.threshold_id
 		WHERE tl.threshold_id = ?
-		AND tl.status IN (?, ?)
-		AND tl.time >= UNIX_TIMESTAMP(td.lastchanged)',
-		[$thold_data['id'], ST_NOTIFYAL, ST_NOTIFYRA]) > 0;
+		AND tl.status IN (' . implode(', ', array_map('intval', $statuses)) . ')
+		AND tl.time >= UNIX_TIMESTAMP(td.lastchanged)
+		ORDER BY tl.time DESC, tl.id DESC
+		LIMIT 1',
+		[$thold_data['id']]);
+
+	return is_numeric($status) ? (int) $status : null;
 }
 
 /**
@@ -355,15 +366,18 @@ function thold_time_warning(array &$thold_data, array $context, array $h, bool $
 		LIMIT 1',
 		[$thold_data['id'], ST_NOTIFYRAW, ST_NOTIFYWA]);
 
-	$ra = thold_time_realert_due($warning_failures, $warning_trigger, $thold_data['repeat_alert'], $lastemailtime, $realerttime, time());
-
 	if (!$maint_dev) {
 		$warning_failures++;
 	}
 
+	$warned = thold_time_last_notice($thold_data, [ST_NOTIFYWA, ST_NOTIFYRAW]) !== null;
+	$ra     = thold_time_realert_due($warned, $warning_failures, $warning_trigger, $thold_data['repeat_alert'], $lastemailtime, $realerttime, time());
+
 	thold_debug("Warn Time:'$warning_time', Warn Trigger:'$warning_trigger', Warn Failures:'$warning_failures', RealertTime:'$realerttime', LastTime:'$lastemailtime', RA:'$ra', Diff:'" . ($realerttime + (int) $lastemailtime) . "'<'" . time() . "'");
 
-	$notify = ($warning_failures == $warning_trigger || $ra) && !$maint_dev;
+	// After an alert for this breach, a warning is due only when the count reaches its trigger again
+	$notify = !$maint_dev && ($ra || (!$warned && ($warning_failures == $warning_trigger ||
+		($warning_failures > $warning_trigger && thold_time_last_notice($thold_data, [ST_NOTIFYAL, ST_NOTIFYRA]) === null))));
 
 	if ($notify && !$ra) {
 		thold_mark_new_breach($thold_data);
@@ -456,18 +470,20 @@ function thold_time_normal(array &$thold_data, array $context, array $h, bool $m
 
 	thold_debug('Threshold Time Based check is Normal HI:' . $thold_data['time_hi'] . ' LOW:' . $thold_data['time_low'] . ' VALUE:' . $thold_data['lastread']);
 
-	$subject = get_email_subject('NORMAL', false, $lastread, false, false, $thold_data);
+	$subject  = get_email_subject('NORMAL', false, $lastread, false, false, $thold_data);
+	$restores = $alertstat != 0 && $thold_data['restored_alert'] != 'on';
 
+	// The oldest breaches may have left the window by now, so a notification that was sent also counts.
 	// The alert restoral is tested first: the warning count includes alert breaches, so an alert that met its trigger also meets the warning one.
-	if ($alertstat != 0 && $failures >= $trigger && $thold_data['restored_alert'] != 'on') {
+	if ($restores && ($failures >= $trigger || thold_time_last_notice($thold_data, [ST_NOTIFYAL, ST_NOTIFYRA]) !== null)) {
 		thold_time_restoral_from_alert($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
-	} elseif ($alertstat != 0 && $warning_failures >= $warning_trigger && $thold_data['restored_alert'] != 'on') {
+	} elseif ($restores && ($warning_failures >= $warning_trigger || thold_time_last_notice($thold_data, [ST_NOTIFYWA, ST_NOTIFYRAW]) !== null)) {
 		thold_time_restoral_from_warning($thold_data, $context, $h, $maint_dev, $overwrite, $breach, $window, $subject);
 	} elseif ($alertstat != 0) {
 		/*
-		 * Neither the warning nor the alert failure counts reached
-		 * their trigger, but the threshold was alerting last poll
-		 * and is normal now: log the restoral so it is visible in
+		 * No notification was sent and neither the warning nor the
+		 * alert failure counts reached their trigger, but the
+		 * threshold was alerting last poll and is normal now: log the restoral so it is visible in
 		 * the log, without re-sending a notification for a state
 		 * transition that never crossed its own trigger. With
 		 * "Disable Restoration Email" on, the state still resets,
