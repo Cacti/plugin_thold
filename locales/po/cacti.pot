@@ -1316,7 +1316,7 @@ msgstr ""
 
 #: includes/notify.php
 #, php-format
-msgid "a replacement tag or a THOLD_ variable stands in the format of printf.  Write %%s there, and put the tag behind the format."
+msgid "a replacement tag or a THOLD_ variable stands in the format of printf.  Write %s there, and put the tag behind the format."
 msgstr ""
 
 #: includes/notify.php
