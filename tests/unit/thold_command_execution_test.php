@@ -1135,6 +1135,11 @@ it('a form that is seldom used is refused as well', function (string $command, s
 		'env with a dash'             => ['env - "<DESCRIPTION>"', 'program'],
 		'second program of find'      => ['find / -exec logger x \; -exec sh \; "<DESCRIPTION>"', 'code'],
 		'host of ssh'                 => ['ssh "<HOSTNAME>" uptime', 'code'],
+		'program behind &>'           => ['/x.sh &> /y logger "<DESCRIPTION>"', 'position'],
+		'open backtick in backticks'  => ['echo "`echo \`date`" "<DESCRIPTION>"', 'syntax'],
+		'time in a variable'          => ['timeout "$THOLD_NOTES" /x.sh "<DESCRIPTION>"', 'code'],
+		'joined statement'            => ['mysql --execute="$THOLD_NOTES"', 'code'],
+		'short joined statement'      => ['mysql -e"$THOLD_NOTES"', 'code'],
 		'variable in a test'          => ['[ -v "$X" ] && logger "<DESCRIPTION>"', 'position'],
 ]);
 
