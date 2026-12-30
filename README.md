@@ -210,7 +210,7 @@ supported.
 When 'Enable Command Execution' is on, a Threshold can run a command when it
 breaches and when it returns to normal.  The command can use replacement tags
 such as `<DESCRIPTION>` or `|query_ifAlias|`.  Thold passes the value of a tag to
-the program as text, whatever characters it holds, and it does not matter
+the program as text: the shell does not read it as code, and it does not matter
 whether the tag stands in double quotes, in single quotes or without quotes:
 
 ```
@@ -220,8 +220,10 @@ whether the tag stands in double quotes, in single quotes or without quotes:
 Without quotes, the value of a tag is one argument, except for dates,
 durations and `<THOLDTYPE>`, which can have spaces.  An empty value then leaves the argument out; put the
 tag in double quotes to keep it.  Line breaks are removed
-from the value.  A value can hold a `/`, so do not use a tag as a file name unless
-you control the value.
+from the value.  The program itself can still change the text: `echo` of `dash`, for
+example, turns `\n` in a value into a line break.  Use `printf '%s\n' <NOTES>` where
+that matters.  A value can hold a `/`, so do not use a tag as a file name unless you
+control the value.
 
 If a value starts with a `-` and is not a plain number, Thold puts one space in
 front of it, so that the program does not read it as an option.  It does this where
@@ -241,8 +243,12 @@ A tag cannot stand in these places, because its value would not stay text there:
 
 - as the name of the program or script, or as the directory in `cd`;
 - in text that another program reads as code, for example the text behind
-  `sh -c`, `eval`, `ssh` or `mysql -e`, a program for `awk` or `sed`, or the
-  format of `printf` when it starts with the tag;
+  `sh -c`, `eval`, `ssh` or `mysql -e`, or a program for `awk` or `sed`;
+- in the format of `printf`.  Write `printf 'Device %s is down\n' <HOSTNAME>`;
+- in the name of a file behind `>`, `>>`, `<` or `>&`.  Use a tag for a number, as in
+  `> /tmp/<THOLD_ID>.log`, or let a script make the name;
+- where the shell expects a number, as in `exit`, `shift`, `test -t` or `%d` of
+  `printf`, or in a variable that the shell uses itself, such as `COLUMNS`;
 - in `${ }`, `$(( ))`, `[[ ]]`, `(( ))`, a pattern of `case` or an array, directly behind a
   backslash, or in a here-document with a quoted delimiter.  Tags for numbers, such
   as `<CURRENTVALUE>`, can stand in `$(( ))`;
@@ -261,7 +267,9 @@ You can keep the value in a shell variable, as in `M="Down: <HOSTNAME>"; logger
 quotes: the shell splits `$M` or `$(command)` without them at its spaces.  Put
 double quotes around a `THOLD_` variable as well, and `--` or some text in front
 of it: Thold does not change the value of these variables, so it can start with a
-`-`.  In a command with a tag, `$(command)` without double quotes can only run
+`-`.  A `THOLD_` variable that holds text, and a variable that gets its value from
+one, cannot stand in the places above where the shell or `printf` would read the
+text again.  In a command with a tag, `$(command)` without double quotes can only run
 one simple program such as `date`, `hostname`, `dirname`, `pgrep` or `cat`, without a
 variable or a pipe in it.
 

@@ -32,15 +32,17 @@
  * value stands in it; variable, whether it uses a THOLD_ variable that holds text; expands, whether
  * the shell expands something in it; vanishes, whether it is no word at all when what it expands is
  * empty; brace, whether a list in braces makes more words of it; leads, the values that can stand at
- * its start, or behind the = of NAME=; raw, whether text can stand there whose start is not known.
+ * its start, or behind the = of NAME=; raw, whether text can stand there whose start is not known;
+ * split, whether the shell splits a THOLD_ variable in it into words; named, whether it has the name
+ * of a variable that holds a value.
  *
- * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>}
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>, split: bool, named: bool}
  */
 class TholdCommandPolicy {
 	private const RESERVED_WORDS = ['if', 'then', 'elif', 'else', 'fi', 'do', 'done', 'while', 'until', 'esac', '!', '{', '}', 'time'];
 
 	/** Variables that change which code runs, or that the shell calculates with. */
-	private const CODE_VARIABLES = '/^(?:PATH|CDPATH|HOME|PWD|OLDPWD|ENV|IFS|PS4|SHELL|SHELLOPTS|RANDOM|SECONDS|LINENO|OPTIND|HISTCMD|SRANDOM|EPOCH\w+|PROMPT_COMMAND|BASH\w*|LD_\w+|DYLD_\w+|PERL\w+|PYTHON\w+|RUBY\w+|GEM_\w+|NODE_\w+|LUA_\w+|R_(?:PROFILE|ENVIRON|HOME|LIBS|DEFAULT)\w*|PHPRC|PHP_INI_SCAN_DIR|JAVA_(?:TOOL_OPTIONS|OPTS|HOME)|_JAVA_\w+|JDK_\w+|GIT_(?:SSH|EDITOR|SEQUENCE|PAGER|ASKPASS|EXTERNAL|PROXY|CONFIG|EXEC|DIR|WORK|TEMPLATE|COMMON)\w*|SSH_ASKPASS\w*|TAR_OPTIONS|RSYNC_\w+|LESS\w*|PAGER|MANPAGER|EDITOR|VISUAL|BROWSER|AWK\w+|GREP_\w+|MAILRC|MAILX\w*)\+?=/';
+	private const CODE_VARIABLES = '/^(?:PATH|CDPATH|HOME|PWD|OLDPWD|ENV|IFS|PS4|SHELL|SHELLOPTS|RANDOM|SECONDS|LINENO|OPTIND|HISTCMD|SRANDOM|EPOCH\w+|PROMPT_COMMAND|BASH\w*|LD_\w+|DYLD_\w+|PERL\w+|PYTHON\w+|RUBY\w+|GEM_\w+|NODE_\w+|LUA_\w+|R_(?:PROFILE|ENVIRON|HOME|LIBS|DEFAULT)\w*|PHPRC|PHP_INI_SCAN_DIR|JAVA_(?:TOOL_OPTIONS|OPTS|HOME)|_JAVA_\w+|JDK_\w+|GIT_(?:SSH|EDITOR|SEQUENCE|PAGER|ASKPASS|EXTERNAL|PROXY|CONFIG|EXEC|DIR|WORK|TEMPLATE|COMMON)\w*|SSH_ASKPASS\w*|TAR_OPTIONS|RSYNC_\w+|COLUMNS|LINES|TMOUT|P?PID|E?[UG]ID|KSH\w+|USER_ID|PGRP|JOBMAX|FUNCNEST|HISTSIZE|SAVEHIST|KEYTIMEOUT|LISTMAX|MAILCHECK|SHLVL|ERRNO|TTYIDLE|TRY_BLOCK_\w+|LESS\w*|PAGER|MANPAGER|EDITOR|VISUAL|BROWSER|AWK\w+|GREP_\w+|MAILRC|MAILX\w*)\+?=/';
 
 	/** Shell commands that store text, start a function or run something later. */
 	private const STORING_COMMANDS = [
@@ -99,6 +101,9 @@ class TholdCommandPolicy {
 
 	/** Shell commands that read a variable name, which can hold an expression, from an argument. */
 	private const NAME_COMMANDS = ['declare', 'typeset', 'local', 'export', 'readonly', 'unset', 'wait'];
+
+	/** Shell commands that calculate with their arguments in some shells. */
+	private const NUMBER_COMMANDS = ['exit', 'bye', 'logout', 'return', 'break', 'continue', 'shift', 'repeat', 'limit', 'ulimit', 'integer', 'float', 'nameref'];
 
 	private const SHELL_OPTIONS = [
 		'flags' => 'abefhiklmnprtuvxBCDEHPT', 'values' => 'oO', 'code' => 'c', 'input' => 's', 'signs' => '-+',
@@ -274,7 +279,7 @@ class TholdCommandPolicy {
 			// The program is known only when the command runs, and an empty variable makes the next word the program
 			$this->failUnknown();
 		} elseif (in_array($name, self::STORING_COMMANDS, true)) {
-			if ($this->tagged) {
+			if ($this->tagged || $this->hasValue($words) || ($name === 'let' && $this->hasName($words))) {
 				$this->fail('stored');
 			}
 		} elseif ($this->windows && in_array($name, ['for', 'start', 'call'], true)) {
@@ -335,6 +340,12 @@ class TholdCommandPolicy {
 			$this->checkTest($words);
 		} elseif ($name === 'printf') {
 			$this->checkPrintf($words);
+		} elseif ($name === 'print') {
+			$this->checkPrint($words);
+		} elseif (in_array($name, self::NUMBER_COMMANDS, true)) {
+			if ($this->hasValue($words) || $this->hasName($words)) {
+				$this->fail('position');
+			}
 		} else {
 			if (in_array($name, self::INPUT_COMMANDS, true)) {
 				$this->readInput();
@@ -402,7 +413,7 @@ class TholdCommandPolicy {
 	 * @return void
 	 */
 	private function checkNames(array $words): void {
-		if ($this->tagged && preg_grep('/^-[A-Za-z]*[aAin]/', array_column($words, 'text'))) {
+		if (($this->tagged || $this->hasValue($words) || $this->hasName($words)) && preg_grep('/^-[A-Za-z]*[aAin]/', array_column($words, 'text'))) {
 			$this->fail('stored');
 		}
 
@@ -412,14 +423,32 @@ class TholdCommandPolicy {
 			if (!self::isAssignment($word['text'])) {
 				$this->checkCode([$word]);
 
-				if ($this->tagged && str_contains($word['text'], '[')) {
+				if (($this->tagged || $word['named']) && str_contains($word['text'], '[')) {
 					// The name of an element holds a calculation
 					$this->fail('position');
 				}
-			} elseif ($word['tag'] && preg_match(self::CODE_VARIABLES, $word['text'])) {
+			} elseif (($word['tag'] || $word['variable'] || $word['named']) && preg_match(self::CODE_VARIABLES, $word['text'])) {
 				$this->fail('program');
 			}
 		}
+	}
+
+	/**
+	 * @param array<int, Word> $words Words of a command.
+	 *
+	 * @return bool True when a value stands in one of them.
+	 */
+	private function hasValue(array $words): bool {
+		return array_filter($words, static fn (array $word): bool => $word['tag'] || $word['variable']) !== [];
+	}
+
+	/**
+	 * @param array<int, Word> $words Words of a command.
+	 *
+	 * @return bool True when one of them has the name of a variable that holds a value.
+	 */
+	private function hasName(array $words): bool {
+		return in_array(true, array_column($words, 'named'), true);
 	}
 
 	/**
@@ -509,7 +538,7 @@ class TholdCommandPolicy {
 		while ($words !== [] && self::isAssignment($words[0]['text'])) {
 			$this->spaces += $words[0]['leads'];
 
-			if ($words[0]['tag'] && preg_match(self::CODE_VARIABLES, $words[0]['text'])) {
+			if (($words[0]['tag'] || $words[0]['variable'] || $words[0]['named']) && preg_match(self::CODE_VARIABLES, $words[0]['text'])) {
 				$this->fail('program');
 			}
 
@@ -534,7 +563,7 @@ class TholdCommandPolicy {
 			}
 		}
 
-		if ($shell && $this->tagged && $this->problem === '') {
+		if ($shell && $this->problem === '') {
 			$problem = ($this->scan)(implode(' ', array_column($words, 'text')));
 
 			if ($problem !== '') {
@@ -978,9 +1007,14 @@ class TholdCommandPolicy {
 				$this->fail('position');
 			}
 
-			if (preg_match('/^-(?:eq|ne|lt|le|gt|ge|v|R)$/', $word['text'])) {
+			if ($word['split']) {
+				// More words can hold an operator
+				$this->fail('position');
+			}
+
+			if (preg_match('/^-(?:eq|ne|lt|le|gt|ge|v|R|t)$/', $word['text'])) {
 				foreach ([$words[$key - 1] ?? null, $next] as $number) {
-					if ($number !== null && ($number['tag'] || $number['variable'])) {
+					if ($number !== null && ($number['tag'] || $number['variable'] || $number['named'])) {
 						$this->fail('position');
 					}
 				}
@@ -1085,27 +1119,83 @@ class TholdCommandPolicy {
 	}
 
 	/**
-	 * Checks printf, whose option -v takes the name of a variable.
+	 * Checks printf. It reads its first argument as a format, some shells calculate the numbers, and
+	 * the option -v takes the name of a variable.
 	 *
 	 * @param array<int, Word> $words Its arguments.
 	 *
 	 * @return void
 	 */
 	private function checkPrintf(array $words): void {
-		$first = $words[0] ?? null;
+		if (str_starts_with($words[0]['text'] ?? '', '-v')) {
+			$names = array_splice($words, 0, $words[0]['text'] === '-v' ? 2 : 1);
 
-		if ($first === null) {
+			if ($this->tagged || $this->hasValue($names)) {
+				$this->fail('stored');
+			}
+		}
+
+		if (($words[0]['text'] ?? '') === '--') {
+			array_shift($words);
+		}
+
+		$format = array_shift($words);
+
+		if ($format === null) {
 			return;
 		}
 
-		if (str_starts_with($first['text'], '-v')) {
-			if ($this->tagged) {
-				$this->fail('stored');
-			}
-		} elseif (preg_match('/^[\x01$`]/', $first['text'])) {
+		if ($format['tag'] || $format['variable']) {
+			$this->fail('format');
+		} elseif (preg_match('/^[$`]/', $format['text'])) {
 			// The value could be -v with a name
-			$this->checkCode([$first]);
+			$this->checkCode([$format]);
 		}
+
+		preg_match_all('/%([^%A-Za-z(]*)(?:\([^)]*\))?([A-Za-z])/', str_replace('%%', '', $format['text']), $match);
+
+		$numbers = array_map(static fn (string $width, string $type): bool => str_contains($width, '*') || !str_contains('sbqQc', $type), $match[1], $match[2]);
+		$any     = in_array(true, $numbers, true);
+		$moves   = str_contains(implode('', $match[1]), '*'); // whether it is not known which argument a value is
+
+		foreach ($words as $key => $word) {
+			$moves = $moves || $word['split'];
+
+			if ($any && ($word['tag'] || $word['variable'] || $word['named']) && ($moves || $numbers[$key % cacti_sizeof($numbers)])) {
+				$this->fail('position');
+			}
+
+			$moves = $moves || $word['vanishes'];
+		}
+	}
+
+	/**
+	 * Checks print of ksh and zsh, which has options that store or expand the text.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkPrint(array $words): void {
+		foreach ($words as $word) {
+			if ($word['text'] === '--') {
+				break;
+			}
+
+			if (!str_starts_with($word['text'], '-')) {
+				if ($word['variable'] && preg_match('/^[$`]/', $word['text'])) {
+					$this->fail('option');
+				}
+
+				break;
+			}
+
+			if ($this->hasValue($words) && !preg_match('/^-[nrsl]+$/', $word['text'])) {
+				$this->fail('position');
+			}
+		}
+
+		$this->keepArguments($words, true);
 	}
 
 	/**

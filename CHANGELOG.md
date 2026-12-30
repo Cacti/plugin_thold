@@ -28,6 +28,7 @@
 * issue#1056: Exercise the acknowledgment prompt from the CLI and verify device counts and host status restoration
 * issue#1066: Report Threshold unavailable when an Acknowledge, Suspend or Resume Notifications action is not allowed, and show percentage baseline deviations without the data source's units
 * issue#1074: Put a space in front of a replacement value that starts with a dash and is no number, where a trigger command could read it as an option
+* issue#1074: Refuse a replacement tag or a THOLD_ variable in the format of printf, in the name of a file behind > or <, and where the shell reads its text a second time; write %s in the format and give the tag to a script that makes the file name
 * issue#1074: Treat replacement values as data wherever a tag stands in a trigger command, and do not save or run a command in which a tag stands where its value cannot be passed as text; the form and the Cacti log say what to change. A plugin that replaces its own tags in a command now gets one tag at a time
 * feature#1037: Add cli/replay_threshold.php and the TholdThreshold class, which show the alerts, warnings and restorals a Hi / Low threshold would send for a series of past readings, with its own or proposed limits, triggers and re-alert cycle
 

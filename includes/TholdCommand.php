@@ -47,7 +47,7 @@
  * cannot know what a script does with its arguments, or what a variable that the
  * administrator uses as the name of a program holds.
  *
- * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>}
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>, split: bool, named: bool}
  */
 class TholdCommand {
 	/** Pattern of what a plugin can use as a replacement tag: <NAME> or |name|. */
@@ -93,6 +93,9 @@ class TholdCommand {
 	/** True when a value stands anywhere in the command, or can reach it. */
 	private bool $tagged;
 
+	/** True when the command has a tag, or a THOLD_ variable that holds text. */
+	private bool $follows;
+
 	/** True when the arguments of the shell ($1, $@) hold values, as in the code behind sh -c. */
 	private bool $arguments = false;
 
@@ -123,7 +126,8 @@ class TholdCommand {
 			$this->values[$mark] = $value === null ? null : str_replace(["\0", "\r", "\n"], '', (string) $value);
 		}
 
-		$this->tagged = $this->hasTag($command);
+		$this->tagged  = $this->hasTag($command);
+		$this->follows = $this->tagged || preg_match('/' . self::TEXT_VARIABLES . '\b/', $command);
 
 		if (!$this->tagged && !str_contains($command, 'THOLD_') && !str_contains($command, self::NUMBER_END)) {
 			$this->text = $command;
@@ -318,7 +322,7 @@ class TholdCommand {
 
 		// Adds text to the current word
 		$add = function (string $text, bool $tag = false, bool $expands = false) use (&$word): void {
-			$word ??= ['text' => '', 'tag' => false, 'variable' => false, 'expands' => false, 'vanishes' => true, 'brace' => false, 'raw' => false, 'leads' => []];
+			$word ??= ['text' => '', 'tag' => false, 'variable' => false, 'expands' => false, 'vanishes' => true, 'brace' => false, 'raw' => false, 'leads' => [], 'split' => false, 'named' => false];
 
 			$word['text'] .= $text;
 			$word['tag']      = $word['tag'] || $tag;
@@ -340,20 +344,23 @@ class TholdCommand {
 
 			[$word['leads'], $word['raw']] = $this->readStart($word['text'], $from, $number);
 
+			$word['named'] = $this->follows && preg_match('/' . $this->valuePattern() . '/', $word['text']);
+
 			$splits = false;
 			$brace  = false;
 			$number = 0;
 
 			if ($target !== '') {
-				// bash calculates nothing here, and a file name is only a name
 				$this->reads_input = $this->reads_input || ($target === '<' && str_contains($word['text'], '<(') && $word['tag']);
+
+				$this->checkTarget($target, $word);
 
 				$target = '';
 			} else {
 				$conditional = $conditional || ($word['text'] === '[[' && $this->startsCommand($words));
 
 				if ($conditional) {
-					$this->checkConditional($word);
+					$this->checkConditional($word, $words[array_key_last($words) ?? -1] ?? null);
 				}
 
 				$conditional = $conditional && $word['text'] !== ']]';
@@ -473,6 +480,8 @@ class TholdCommand {
 				$splits = $splits || $holds || ($this->tagged && $this->isOutput($text));
 
 				$add($this->plainMarks($text), $holds, true);
+
+				$word['split'] = $word['split'] || $this->hasVariable($text);
 			} elseif ($c === '#' && $word === null) {
 				$stop = strpos($s, "\n", $i);
 				$stop = $stop === false ? $length : $stop;
@@ -542,6 +551,13 @@ class TholdCommand {
 				if (($word !== null && TholdCommandPolicy::isAssignment($word['text'])) || preg_match('/\G\(\s*\)/', $s, $match, 0, $i)) {
 					// An array, or a function
 					$this->failWithTags('stored');
+
+					if ($word === null) {
+						$this->arguments = $this->arguments || $this->follows;
+					} elseif ($this->follows) {
+						$this->names[(string) preg_replace('/\W.*/s', '', $word['text'])] = true;
+						$this->arguments                                                  = $this->arguments || !str_contains($word['text'], '=');
+					}
 				}
 
 				$i++;
@@ -680,7 +696,7 @@ class TholdCommand {
 			// Another way to write $(( ))
 			$this->failWithTags('position');
 
-			if (preg_match('/\G\$\[[^\]]*' . self::TEXT_VARIABLES . '\b/', $s, $match, 0, $i)) {
+			if ($this->follows && preg_match('/\G\$\[[^\]]*' . $this->valuePattern() . '/', $s, $match, 0, $i)) {
 				$this->fail('position');
 			}
 		}
@@ -740,9 +756,11 @@ class TholdCommand {
 			if (!preg_match('/^\{(?:#?\w+|[@*?#!-]|\w+(?::?[-+?=]|%%?|##?)[^$`\'"\\\\{}\[]*)\}$/', $text)) {
 				$this->failWithTags('position');
 			}
-		} elseif (preg_match('/(?<![A-Za-z0-9_])' . self::TEXT_VARIABLES . '\b/', $text)) {
+
+			$this->checkExpansion($text);
+		} elseif ($this->follows && (preg_match('/' . $this->valuePattern() . '/', $text) || $this->calculates($text))) {
 			$this->fail('position');
-		} elseif ($this->calculates($text) || !str_ends_with($text, '))')) {
+		} elseif (!str_ends_with($text, '))')) {
 			$this->failWithTags('position');
 		}
 
@@ -771,7 +789,7 @@ class TholdCommand {
 		$i   += strlen($match[0]);
 		$body = $match[1];
 
-		if (!$this->tagged && !$this->hasVariable($body)) {
+		if (!$this->follows) {
 			return $match[0];
 		}
 
@@ -779,7 +797,7 @@ class TholdCommand {
 		$escaped = preg_match('/\\\\[\\\\`$]/', $body) === 1;
 
 		if (($escaped && ($this->hasTag($body) || $this->hasVariable($body))) || ($where === 'document' && str_contains($body, '\\"'))) {
-			$this->failWithTags('position');
+			$this->fail('position');
 
 			return $match[0];
 		}
@@ -832,6 +850,10 @@ class TholdCommand {
 			if ($has_tag) {
 				$this->fail('document');
 			}
+
+			if ($this->reads_input && $this->follows) {
+				$this->fail($this->codeProblem($body));
+			}
 		} else {
 			if ($this->reads_input && $this->hasVariable($body)) {
 				$this->fail('code');
@@ -872,14 +894,21 @@ class TholdCommand {
 	}
 
 	/**
-	 * Reports whether a text uses a THOLD_ variable that holds text from a device or a user.
+	 * Reports whether a text uses a THOLD_ variable that holds text from a device or a user, or a
+	 * variable or an argument of the shell that got its value from one.
 	 *
 	 * @param string $text The text.
 	 *
 	 * @return bool True when it does.
 	 */
 	private function hasVariable(string $text): bool {
-		return (bool) preg_match('/\$\{?' . self::TEXT_VARIABLES . '\b/', $text);
+		return $this->follows && (preg_match('/\$\{?[!#]?(?:' . self::TEXT_VARIABLES . '|' . $this->namePattern() . ')\b/', $text) ||
+			($this->arguments && preg_match('/\$\{?[0-9@*]/', $text)));
+	}
+
+	/** @return string A pattern that matches the name of a variable that holds a value, with or without a $. */
+	private function valuePattern(): string {
+		return '(?<![A-Za-z0-9_])(?:' . self::TEXT_VARIABLES . '|' . $this->namePattern() . ')\b';
 	}
 
 	/** @return string A pattern that matches the names of the shell variables that hold a value. */
@@ -1100,13 +1129,58 @@ class TholdCommand {
 	}
 
 	/**
-	 * Checks a word of a [[ ]] expression, where some operators calculate and others match patterns.
+	 * Checks the target of a redirection. A value can hold a path, and bash expands the word behind
+	 * >& a second time. Text behind <<< is only text.
 	 *
-	 * @param Word $word The word.
+	 * @param string $target The redirection.
+	 * @param Word   $word   The word behind it.
 	 *
 	 * @return void
 	 */
-	private function checkConditional(array $word): void {
+	private function checkTarget(string $target, array $word): void {
+		$copies = str_contains($target, '&');
+
+		if ($target === '<<<' || (!$copies && preg_match('/^[<>]\(/', $word['text']))) {
+			return;
+		}
+
+		if ($word['tag'] || $word['variable'] || ($copies && $this->tagged && ($word['raw'] || $this->isOutput($word['text'])))) {
+			$this->fail('position');
+		}
+	}
+
+	/**
+	 * Checks an expansion in braces, where an index and an offset are calculated, and where some
+	 * operators expand the value again.
+	 *
+	 * @param string $text The expansion, from its opening bracket on.
+	 *
+	 * @return void
+	 */
+	private function checkExpansion(string $text): void {
+		$value = $this->valuePattern();
+
+		if ($this->follows && preg_match('/^\{(?:!' . $value . '|\(.*' . $value . '|' . $value . '@P|[!#]?\w*(?:\[|:(?![-=?+])).*' . $value . '|(?=.*' . $value . ').*(?:`|\$[(\[]|\$\{\w*[^\w}]))/s', $text)) {
+			$this->fail('position');
+		}
+	}
+
+	/**
+	 * Checks a word of a [[ ]] expression, where some operators calculate and others match patterns.
+	 *
+	 * @param Word      $word The word.
+	 * @param Word|null $last The word in front of it.
+	 *
+	 * @return void
+	 */
+	private function checkConditional(array $word, ?array $last): void {
+		$numbers = '/^-(?:eq|ne|lt|le|gt|ge|v|R|t)$/';
+
+		if (($last !== null && preg_match($numbers, $word['text']) && ($last['variable'] || $last['named'])) ||
+			(preg_match($numbers, $last['text'] ?? '') && ($word['variable'] || $word['named']))) {
+			$this->fail('position');
+		}
+
 		if ($word['tag'] || ($this->tagged && ($word['variable'] || isset($this->names[$word['text']])))) {
 			$this->fail('position');
 		} elseif (preg_match('/^-(?:eq|ne|lt|le|gt|ge|v|R)$/', $word['text']) && $this->calculates('x')) {
@@ -1135,6 +1209,14 @@ class TholdCommand {
 				}
 			}
 
+			if ($this->follows && preg_match('/^\w+\[([^\]]*)\]\+?=/', $word['text'], $match) && preg_match('/' . $this->valuePattern() . '/', $match[1])) {
+				$this->fail('position');
+			}
+
+			if ($this->follows && in_array($word['text'], ['read', 'mapfile', 'readarray', 'printf', 'function'], true)) {
+				$this->noteInput($word['text'], array_slice($words, $key + 1));
+			}
+
 			$list = $key > 2 && preg_grep('/^for$/', array_column(array_slice($words, 0, $key - 2), 'text')) !== [];
 
 			if ($list && preg_match('/[*?\[]/', $word['text'])) {
@@ -1143,28 +1225,20 @@ class TholdCommand {
 				$word['raw'] = (bool) preg_match('/^[*?\[]/', $word['text']);
 			}
 
-			if (!$word['tag'] && !$word['variable']) {
+			if (!$word['tag'] && !$word['variable'] && ($this->tagged || !$word['named'])) {
 				continue;
 			}
 
 			for ($start = 0; $start < $key; $start++) {
 				if ($words[$start]['text'] === 'for' && preg_match('/^\w+$/', $words[$start + 1]['text'])) {
-					$this->noteVariable($words[$start + 1]['text'], '', $word);
+					$this->noteVariable($words[$start + 1]['text'], $word['text'], $word);
 				} elseif ($words[$start]['text'] === 'set') {
 					$this->arguments = true;
 				}
 			}
 		}
 
-		$policy = new TholdCommandPolicy($this->tagged, function (string $code): string {
-			$inner            = clone $this;
-			$inner->tagged    = true;
-			$inner->arguments = true;
-
-			$inner->scanAll($code);
-
-			return $inner->problem;
-		});
+		$policy = new TholdCommandPolicy($this->tagged, $this->codeProblem(...));
 
 		$policy->check($words);
 
@@ -1178,6 +1252,48 @@ class TholdCommand {
 	}
 
 	/**
+	 * Checks code that another shell of the command runs, with values in its arguments.
+	 *
+	 * @param string $code The code.
+	 *
+	 * @return string Its problem, or ''.
+	 */
+	private function codeProblem(string $code): string {
+		$inner            = clone $this;
+		$inner->arguments = $this->follows;
+
+		$inner->scanAll($code);
+
+		return $inner->problem;
+	}
+
+	/**
+	 * Notes the variables that read or printf -v fills with text that can hold a value, and that a
+	 * function has arguments.
+	 *
+	 * @param string           $name  The command.
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function noteInput(string $name, array $words): void {
+		$names = ['REPLY', 'MAPFILE', ...array_column($words, 'text')];
+
+		if ($name === 'function') {
+			$this->arguments = true;
+			$names           = [];
+		} elseif ($name === 'printf') {
+			$names = preg_match('/^-v(.*)$/', $words[0]['text'] ?? '', $match) ? [$match[1] !== '' ? $match[1] : ($words[1]['text'] ?? '')] : [];
+		}
+
+		foreach ($names as $variable) {
+			if (preg_match('/^[A-Za-z_]\w*$/', $variable)) {
+				$this->names[$variable] = true;
+			}
+		}
+	}
+
+	/**
 	 * Notes what a variable of the shell holds.
 	 *
 	 * @param string $name  Its name.
@@ -1187,7 +1303,8 @@ class TholdCommand {
 	 * @return void
 	 */
 	private function noteVariable(string $name, string $value, array $word): void {
-		if ($word['tag'] || $word['variable'] || ($this->tagged && $word['raw'])) {
+		// The name of such a variable is enough where the shell calculates
+		if ($word['tag'] || $word['variable'] || ($this->tagged ? $word['raw'] : $this->follows && preg_match('/' . $this->valuePattern() . '/', $value))) {
 			$this->names[$name] = ($this->names[$name] ?? false) || $word['raw'];
 		}
 
@@ -1316,7 +1433,9 @@ class TholdCommand {
 				'vanishes' => (bool) preg_match('/^(?:%[^%]+%|\x01)$/', $text),
 				'brace'    => false,
 				'raw'      => $raw,
-				'leads'    => $leads
+				'leads'    => $leads,
+				'split'    => false,
+				'named'    => false
 			];
 		}
 
