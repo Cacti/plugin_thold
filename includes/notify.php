@@ -703,6 +703,7 @@ function thold_command_problem_text(string $problem): string {
 		'syntax'   => __('a quote or a bracket is not closed.', 'thold'),
 		'unknown'  => __('it is not clear which program runs, because a variable stands in its place or a command such as sudo has an option that Thold does not know.', 'thold'),
 		'queued'   => __('it was queued by an earlier version of Thold, with a replacement tag inside quotes.  The next one will run.', 'thold'),
+		'brackets' => __('the address for curl has a variable with the text of a tag, and curl reads brackets in it as a list.  Use the option -g, or put the tag itself in the address.', 'thold'),
 		'quotes'   => __('cmd.exe and the program do not agree on where a quote ends.  Put the whole argument with the tag in one pair of double quotes, without \\", ^" or "" in the command.', 'thold'),
 		'variable' => __('a THOLD_ variable stands between percent signs.  Use the replacement tag instead.', 'thold'),
 	];

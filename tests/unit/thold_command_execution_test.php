@@ -1085,6 +1085,119 @@ it('a value in the arguments of printf arrives unchanged', function (string $com
 		'with an escaped sign'   => ['printf "%d%% %s" 5 "<DESCRIPTION>" > FILE', '5% 100%n %d \n'],
 ]);
 
+it('curl does not read a value as the name of a file', function (string $command, string $problem = 'option') {
+		expect(thold_check_command($command)->problem())->toBe($problem);
+
+})->with([
+		'encoded data without ='     => ['curl --data-urlencode "Device <DESCRIPTION> is down" https://example.com/'],
+		'encoded data, = behind it'  => ['curl --data-urlencode "a<DESCRIPTION>=b" https://example.com/'],
+		'query without ='            => ['curl --url-query "a <DESCRIPTION>" https://example.com/'],
+		'cookie without ='           => ['curl -b "sid<DESCRIPTION>" https://example.com/'],
+		'cookie file'                => ['curl -b "@a=<DESCRIPTION>" https://example.com/'],
+		'joined cookie'              => ['curl -sb"sid<DESCRIPTION>" https://example.com/'],
+		'data file'                  => ['curl -d "@/tmp/<DESCRIPTION>" https://example.com/'],
+		'binary data'                => ['curl --data-binary "<DESCRIPTION>" https://example.com/'],
+		'JSON'                       => ['curl --json "<DESCRIPTION>" https://example.com/'],
+		'header'                     => ['curl -H "<DESCRIPTION>" https://example.com/'],
+		'header file'                => ['curl -H "@/tmp/<DESCRIPTION>" https://example.com/'],
+		'format of the output'       => ['curl -w "x <DESCRIPTION>" https://example.com/'],
+		'output'                     => ['curl -o "/tmp/<DESCRIPTION>" https://example.com/'],
+		'joined output'              => ['curl -so"/tmp/<DESCRIPTION>" https://example.com/'],
+		'upload'                     => ['curl -T "/tmp/<DESCRIPTION>" https://example.com/'],
+		'certificate'                => ['curl --cacert "/tmp/<DESCRIPTION>" https://example.com/'],
+		'option that is not known'   => ['curl --new-option "a<DESCRIPTION>" https://example.com/'],
+		'THOLD_ variable'            => ['curl --data-urlencode "a $THOLD_NOTES" https://example.com/'],
+		'long option with ='         => ['curl --data="a=<DESCRIPTION>" https://example.com/'],
+		'letter without a value'     => ['curl "-s<DESCRIPTION>" https://example.com/'],
+		'address'                    => ['curl --url "<DESCRIPTION>"'],
+		'settings'                   => ['curl -K "/tmp/<DESCRIPTION>"', 'code'],
+		'settings from the input'    => ['echo "url=<DESCRIPTION>" | curl -K -', 'code'],
+		'copy in the address'        => ['X=<DESCRIPTION>; curl "https://example.com/$X"', 'brackets'],
+		'variable in the address'    => ['curl -- "https://example.com/?t=$THOLD_NOTES"', 'brackets'],
+		'output in the address'      => ['curl "https://example.com/$(echo <DESCRIPTION>)"', 'brackets'],
+]);
+
+it('curl can take a value as text', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+		'encoded data'       => ['curl -s --data-urlencode "text=Device <DESCRIPTION>" https://example.com/'],
+		'encoded query'      => ['curl --url-query "text=<DESCRIPTION>" https://example.com/'],
+		'cookie'             => ['curl -b "sid=<DESCRIPTION>" https://example.com/'],
+		'header'             => ['curl -sH "X-Title: <DESCRIPTION>" -XPOST -d"text=<DESCRIPTION>" https://example.com/'],
+		'JSON'               => ["curl -fsS --json '{\"text\":\"<DESCRIPTION>\"}' https://example.com/"],
+		'user and agent'     => ['curl -u "<HOSTNAME>:x" -A "<DESCRIPTION>" -m 5 https://example.com/'],
+		'proxy, then text'   => ['curl --proxy h:80 --compressed "https://example.com/?h=<HOSTNAME>"'],
+		'host'               => ['curl --max-time 5 -o /dev/null "http://<HOSTNAME>/"'],
+		'mail'               => ['curl --mail-from a@b --mail-rcpt c@d -T - "smtp://example.com/<HOSTNAME>"'],
+		'variable of sender' => ['curl "https://$SERVER/?h=<HOSTNAME>"'],
+		'without lists'      => ['X=<DESCRIPTION>; curl -sg "https://example.com/$X" --url "https://example.com/$THOLD_NOTES"'],
+		'long form of it'    => ['curl --globoff "https://example.com/$THOLD_NOTES"'],
+]);
+
+it('a value in an address for curl keeps its brackets out of the lists of curl', function (string $command, array $expected) {
+		$bound = new TholdCommand(str_replace(['<A>', '<B>'], ["\x01A\x01", "\x01B\x01"], $command), ["\x01A\x01" => 'x [1-9] {a,b}/ü%', "\x01B\x01" => '']);
+
+		expect($bound->problem())->toBe('');
+		expect($bound->environment())->toBe($expected);
+
+})->with([
+		'address'       => ['curl "https://example.com/<A>"', ['THOLD_VALUE_1=x%20%5B1-9%5D%20%7Ba,b%7D/%C3%BC%']],
+		'with -g'       => ['curl -g "https://example.com/<A>"', ['THOLD_VALUE_1=x [1-9] {a,b}/ü%']],
+		'and as data'   => ['curl -d "t=<A>" "https://example.com/<B><A>" -A "<A>"', ['THOLD_VALUE_1=x [1-9] {a,b}/ü%', 'THOLD_VALUE_2=x%20%5B1-9%5D%20%7Ba,b%7D/%C3%BC%', 'THOLD_VALUE_3=x [1-9] {a,b}/ü%']],
+		'other program' => ['wget "https://example.com/<A>"', ['THOLD_VALUE_1=x [1-9] {a,b}/ü%']],
+]);
+
+it('more programs that read code are known', function (string $command, string $problem = 'code') {
+		expect(thold_check_command($command)->problem())->toBe($problem);
+
+})->with([
+		'variables of ansible'     => ['ansible-playbook site.yml -e "target=<DESCRIPTION>"'],
+		'smbclient'                => ['smbclient //h/s -c "put /tmp/x <DESCRIPTION>"'],
+		'input of smbclient'       => ['echo <DESCRIPTION> | smbclient //h/s'],
+		'filter of jq'             => ['jq -n "{text: \"<DESCRIPTION>\"}"'],
+		'filter behind --arg'      => ['jq -n --arg t x "<DESCRIPTION>"'],
+		'joined options of jq'     => ['jq -nr ".<DESCRIPTION>"'],
+		'name for jq'              => ['jq -n --arg "<DESCRIPTION>" x "$t"'],
+		'isql'                     => ['echo "insert <DESCRIPTION>" | isql DSN'],
+		'clickhouse-client'        => ['clickhouse-client -q "insert <DESCRIPTION>"'],
+		'input of clickhouse'      => ['echo "insert <DESCRIPTION>" | clickhouse-client'],
+		'nsupdate'                 => ['echo "<DESCRIPTION>" | nsupdate'],
+		'rrdtool'                  => ['echo "x <DESCRIPTION>" | rrdtool -'],
+		'luajit'                   => ['luajit -e "print(\'<DESCRIPTION>\')"'],
+		'octave'                   => ['octave --eval "<DESCRIPTION>"'],
+		'influx'                   => ['influx -execute "x <DESCRIPTION>"'],
+		'winexe'                   => ['winexe //h "cmd /c x <DESCRIPTION>"'],
+		'pkexec'                   => ['pkexec <DESCRIPTION>', 'program'],
+		'gosu'                     => ['gosu u <DESCRIPTION>', 'program'],
+		'commands of mail'         => ['echo "<DESCRIPTION>" | mail -~ -s x a@b'],
+]);
+
+it('jq can take a value as an argument', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+		'argument'     => ["jq -n --arg t \"<DESCRIPTION>\" '{text:\$t}'"],
+		'two of them'  => ["jq -cn --arg t \"<DESCRIPTION>\" --arg h '<HOSTNAME>' '{text:\$t,host:\$h}' | curl -d @- https://example.com/"],
+		'message'      => ['echo "<DESCRIPTION>" | smbclient -M PC'],
+		'plain jq'     => ["echo \"<DESCRIPTION>\" | jq -R '{text:.}'"],
+		'list of text' => ["jq -n '\$ARGS' --args \"<DESCRIPTION>\""],
+]);
+
+it('a value behind a number stays a value', function () {
+		expect(thold_check_command('N=$((1))"<DESCRIPTION>"$((1)); echo $((N))')->problem())->toBe('position');
+		expect(thold_check_command('N=$((1))$((1)); logger <DESCRIPTION> $((N))')->problem())->toBe('');
+});
+
+it('a THOLD_ variable cannot name the program', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('program');
+
+})->with([
+		'whole name' => ['"$THOLD_NOTES" x'],
+		'directory'  => ['/opt/$THOLD_HOSTNAME x'],
+		'behind if'  => ['if "/opt/$THOLD_HOSTNAME"; then true; fi'],
+]);
+
 it('on Windows the text goes into double quotes with only safe characters', function (string $command, string $value, string $expected) {
 		$bound = new TholdCommand(str_replace('<X>', "\x01X\x01", $command), ["\x01X\x01" => $value], true);
 

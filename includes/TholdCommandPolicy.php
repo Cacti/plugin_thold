@@ -34,9 +34,9 @@
  * empty; brace, whether a list in braces makes more words of it; leads, the values that can stand at
  * its start, or behind the = of NAME=; raw, whether text can stand there whose start is not known;
  * split, whether the shell splits a THOLD_ variable in it into words; named, whether it has the name
- * of a variable that holds a value.
+ * of a variable that holds a value; place, the number of values in front of it in the command.
  *
- * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>, split: bool, named: bool}
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>, split: bool, named: bool, place: int}
  */
 class TholdCommandPolicy {
 	private const RESERVED_WORDS = ['if', 'then', 'elif', 'else', 'fi', 'do', 'done', 'while', 'until', 'esac', '!', '{', '}', 'time'];
@@ -77,13 +77,25 @@ class TholdCommandPolicy {
 		'nc'       => ['code' => '/^-\w*[ce]/', 'dashes' => true],
 		'ncat'     => ['code' => '/^(?:-\w*[ce]|--(?:exec|sh-exec|lua-exec))/', 'dashes' => true],
 		'tar'      => ['code' => '/^(?:-\w*[IF]|--(?:checkpoint-action|use-compress-program|to-command|rsh-command|rmt-command|info-script|new-volume-script))/', 'values' => '-C|--(?:exclude|directory)', 'dashes' => true],
-		// These read or write a file that an option names. Data that starts with @ and a form field name a file as well.
-		'curl'     => ['code' => '/^(?:-\w*K|--config)/', 'values' => '-[fgikLnNsSv]*[AeuXm]|--(?:user-agent|referer|user|request|max-time|data-raw|form-string)', 'fields' => '-\w*F|--form', 'dashes' => true],
 		'wget'     => ['code' => '/^(?:-\w*e|--execute|--config|--use-askpass)/', 'values' => '-[cnqvSN]*U|--(?:user-agent|post-data|header|referer)', 'dashes' => true],
 		'mail'     => ['values' => '-[Evni]*[sbc]'],
 		'mailx'    => ['values' => '-[Evni]*[sbc]'],
 		'sendmail' => ['values' => '-[fF]']
 	];
+
+	/**
+	 * The options of curl that take text: any text, text that names a file when it starts with @, and
+	 * text that names a file when it has no =. The others name a file, or are not known.
+	 */
+	private const CURL_TEXTS = [
+		'any'    => ['A', 'e', 'm', 'r', 'u', 'U', 'X', 'user-agent', 'referer', 'max-time', 'connect-timeout', 'retry', 'range', 'user', 'proxy-user', 'oauth2-bearer', 'request', 'data-raw', 'form-string', 'mail-from', 'mail-rcpt', 'resolve', 'connect-to'],
+		'data'   => ['d', 'H', 'data', 'data-ascii', 'data-binary', 'json', 'header', 'proxy-header'],
+		'equals' => ['b', 'cookie', 'data-urlencode', 'url-query', 'variable']
+	];
+
+	/** The letters of curl with a value, and the usual long options without one. */
+	private const CURL_VALUES = 'AbcCdDeEFhHKmoPQrtTuUwxXyYz';
+	private const CURL_FLAGS  = ['anyauth', 'basic', 'compressed', 'digest', 'fail', 'fail-with-body', 'get', 'globoff', 'head', 'include', 'insecure', 'ipv4', 'ipv6', 'location', 'negotiate', 'no-buffer', 'no-keepalive', 'no-progress-meter', 'ntlm', 'path-as-is', 'retry-all-errors', 'retry-connrefused', 'show-error', 'silent', 'ssl', 'ssl-reqd', 'tlsv1.2', 'tlsv1.3', 'http1.1', 'http2', 'verbose'];
 
 	/** Commands that only print, send or compare their arguments. */
 	private const PLAIN_COMMANDS = [
@@ -93,11 +105,12 @@ class TholdCommandPolicy {
 	/** Commands that read every argument as code. */
 	private const CODE_COMMANDS = [
 		'eval', 'trap', 'rsh', 'remsh', 'watch', 'parallel', 'sqlite', 'script', 'sg', 'newgrp', 'tmux', 'screen', 'socat', 'plink', 'pdsh',
-		'cmd', 'wsl', 'forfiles', 'mshta', 'wmic', 'cscript', 'wscript', 'clush', 'pssh', 'dsh', 'mosh', 'autossh', 'salt', 'ansible', 'start-stop-daemon', 'xterm', 'deno', 'bun', 'julia', 'groovy', 'ts-node', 'emacs', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'gnuplot', 'mongo', 'mongosh', 'telnet', 'ftp', 'lftp', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'osascript', 'make', 'm4'
+		'cmd', 'wsl', 'forfiles', 'mshta', 'wmic', 'cscript', 'wscript', 'clush', 'pssh', 'dsh', 'mosh', 'autossh', 'salt', 'ansible', 'start-stop-daemon', 'xterm', 'deno', 'bun', 'julia', 'groovy', 'ts-node', 'emacs', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'gnuplot', 'mongo', 'mongosh', 'telnet', 'ftp', 'lftp', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'osascript', 'make', 'm4',
+		'ansible-playbook', 'ansible-console', 'influx', 'isql', 'octave', 'winexe'
 	];
 
 	/** The ones among them, and others, that read their input as code. */
-	private const INPUT_COMMANDS = ['cmd', 'wsl', 'redis-cli', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'nsenter', 'unshare', 'crontab', 'ftp', 'lftp', 'sftp', 'gnuplot', 'mongo', 'mongosh', 'parallel', 'sqlite', 'at', 'batch', 'xargs', 'newgrp', 'sg', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'm4'];
+	private const INPUT_COMMANDS = ['cmd', 'wsl', 'redis-cli', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'nsenter', 'unshare', 'crontab', 'ftp', 'lftp', 'sftp', 'gnuplot', 'mongo', 'mongosh', 'parallel', 'sqlite', 'at', 'batch', 'xargs', 'newgrp', 'sg', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'm4', 'influx', 'isql', 'nsupdate', 'octave', 'vtysh'];
 
 	/** Shell commands that read a variable name, which can hold an expression, from an argument. */
 	private const NAME_COMMANDS = ['declare', 'typeset', 'local', 'export', 'readonly', 'unset', 'wait'];
@@ -126,6 +139,7 @@ class TholdCommandPolicy {
 		'perl'    => ['flags' => 'acglnpsStTuUwWX0123456789', 'values' => 'I', 'attached' => 'MmFi', 'code' => 'eE'],
 		'ruby'    => ['flags' => 'alnpsSwW0123456789', 'values' => 'Ir', 'attached' => 'FKi', 'code' => 'e'],
 		'lua'     => ['flags' => 'E', 'values' => 'l', 'code' => 'e'],
+		'luajit'  => ['flags' => 'E', 'values' => 'ljO', 'code' => 'e'],
 		'node'    => ['flags' => '', 'values' => 'r', 'code' => 'ep', 'long' => ['no-warnings', 'no-deprecation']],
 		'nodejs'  => ['flags' => '', 'values' => 'r', 'code' => 'ep', 'long' => ['no-warnings', 'no-deprecation']],
 		'Rscript' => ['flags' => '', 'code' => 'e', 'long' => ['vanilla', 'no-save', 'no-restore', 'no-init-file', 'slave', 'verbose']]
@@ -144,6 +158,9 @@ class TholdCommandPolicy {
 		],
 		'doas'     => ['flags' => 'nL', 'values' => 'uCa'],
 		'env'      => ['flags' => 'i0v', 'values' => 'uC', 'long' => ['ignore-environment', 'null', 'debug'], 'long_values' => ['unset', 'chdir']],
+		'pkexec'   => ['long' => ['disable-internal-agent'], 'long_values' => ['user']],
+		'gosu'     => ['skip' => 1],
+		'su-exec'  => ['skip' => 1],
 		'nohup'    => [],
 		'nice'     => ['flags' => '0123456789', 'values' => 'n', 'long_values' => ['adjustment']],
 		'ionice'   => ['flags' => 't', 'values' => 'cn', 'long' => ['ignore'], 'long_values' => ['class', 'classdata']],
@@ -185,7 +202,8 @@ class TholdCommandPolicy {
 		'sed' => ['flags' => 'nErsuz', 'values' => 'l', 'attached' => 'i', 'code' => 'e', 'file' => 'f', 'long' => ['quiet', 'silent', 'regexp-extended', 'null-data', 'in-place']]
 	];
 
-	private const DATABASES = ['mysql' => '/^(?:-[ABNrstvfnqEH]*e|--execute)/', 'mariadb' => '/^(?:-[ABNrstvfnqEH]*e|--execute)/', 'psql' => '/^(?:-[AtXqxae]*c|--command)/'];
+	private const DATABASES = ['mysql' => '/^(?:-[ABNrstvfnqEH]*e|--execute)/', 'mariadb' => '/^(?:-[ABNrstvfnqEH]*e|--execute)/', 'psql' => '/^(?:-[AtXqxae]*c|--command)/',
+		'smbclient'                       => '/^(?:-\w*[cM]|--(?:command|message))/', 'clickhouse-client' => '/^(?:-n?q|--query)/', 'clickhouse' => '/^(?:-n?q|--query)/'];
 
 	private const CODE_LONG_OPTIONS = ['command', 'eval', 'execute', 'expression', 'print', 'run', 'source'];
 
@@ -196,6 +214,9 @@ class TholdCommandPolicy {
 
 	/** @var array<int, int> See spaces(). */
 	private array $spaces = [];
+
+	/** @var array<int, true> See addresses(). */
+	private array $addresses = [];
 
 	private bool $reads_input = false;
 
@@ -215,6 +236,11 @@ class TholdCommandPolicy {
 	/** @return array<int, int> The leads of the words where a program looks for options. */
 	public function spaces(): array {
 		return $this->spaces;
+	}
+
+	/** @return array<int, true> The places of the values in an address where brackets are a list. */
+	public function addresses(): array {
+		return $this->addresses;
 	}
 
 	/** @return bool True when a program of the command reads its input as code. */
@@ -328,9 +354,13 @@ class TholdCommandPolicy {
 		} elseif (isset(self::COMMAND_OPTIONS[$name])) {
 			$this->checkCommandOptions(self::COMMAND_OPTIONS[$name], $words);
 
-			if ($name === 'sftp') {
+			if ($name === 'sftp' || (in_array($name, ['mail', 'mailx'], true) && preg_grep('/^-\w*~/', array_column($words, 'text')))) {
 				$this->readInput();
 			}
+		} elseif ($name === 'curl') {
+			$this->checkCurl($words);
+		} elseif ($name === 'jq') {
+			$this->checkJq($words);
 		} elseif ($name === '.' || $name === 'source') {
 			$this->checkScript($words[0] ?? null);
 			$this->keepArguments($words, false);
@@ -347,7 +377,7 @@ class TholdCommandPolicy {
 				$this->fail('position');
 			}
 		} else {
-			if (in_array($name, self::INPUT_COMMANDS, true)) {
+			if (in_array($name, self::INPUT_COMMANDS, true) || ($name === 'rrdtool' && ($words[0]['text'] ?? '') === '-')) {
 				$this->readInput();
 			}
 
@@ -371,7 +401,7 @@ class TholdCommandPolicy {
 	 * @return bool True when it does.
 	 */
 	private function isListed(string $name): bool {
-		return isset(self::WRAPPERS[$name]) || isset(self::INTERPRETERS[$name]) || isset(self::FILTERS[$name]) || isset(self::DATABASES[$name]) || isset(self::COMMAND_OPTIONS[$name]) ||
+		return isset(self::WRAPPERS[$name]) || isset(self::INTERPRETERS[$name]) || isset(self::FILTERS[$name]) || isset(self::DATABASES[$name]) || isset(self::COMMAND_OPTIONS[$name]) || in_array($name, ['curl', 'jq'], true) ||
 			in_array($name, [...self::LAUNCHERS, ...self::CODE_COMMANDS, ...self::NAME_COMMANDS, 'find', 'ssh', 'slogin', 'su', 'runuser', 'printf', 'test', '[', '.', 'source', 'set', 'powershell', 'pwsh'], true);
 	}
 
@@ -1032,7 +1062,6 @@ class TholdCommandPolicy {
 	 */
 	private function checkCommandOptions(array $known, array $words): void {
 		$values = '(?:' . ($known['values'] ?? '(?!)') . ')';
-		$fields = '(?:' . ($known['fields'] ?? '(?!)') . ')';
 		$before = '';
 		$closed = false;
 
@@ -1051,12 +1080,143 @@ class TholdCommandPolicy {
 			} elseif ($start ? !preg_match('/^' . $values . '$/', $before) :
 				(preg_match('/^(-\w+|--[\w-]+=)[\x01$`]/', $text, $match) && !preg_match('/^' . $values . '=?$/', $match[1]))) {
 				$this->fail('option');
-			} elseif (preg_match('/^' . $fields . '/', $text) || preg_match('/^' . $fields . '$/', $before)) {
-				// Behind the text of a field, a semicolon starts the name of a file and other settings
-				$this->fail('option');
 			}
 
 			$before = $text;
+		}
+	}
+
+	/**
+	 * Checks curl, which reads or writes a file for many of its options.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkCurl(array $words): void {
+		$texts  = array_column($words, 'text');
+		$lists  = !preg_grep('/^(?:-[^-' . self::CURL_VALUES . ']*g|--globoff$)/', $texts);
+		$option = '';    // the option that takes the next word
+		$closed = false; // behind --
+
+		foreach ($words as $word) {
+			$text = $word['text'];
+
+			if ($option !== '' && (strlen($option) === 1 || !str_starts_with($text, '-'))) {
+				$this->checkCurlText($option, $text, $word, $lists);
+
+				$option = '';
+			} elseif ($closed || !str_starts_with($text, '-')) {
+				$this->checkCurlText($closed ? '--' : 'url', $text, $word, $lists);
+			} elseif ($text === '--') {
+				$closed = true;
+			} elseif (str_starts_with($text, '--')) {
+				$option = in_array(substr($text, 2), self::CURL_FLAGS, true) ? '' : substr($text, 2);
+
+				if ($this->hasValue([$word])) {
+					$this->fail('option');
+				}
+			} else {
+				$flags  = strcspn($text, self::CURL_VALUES, 1) + 1;
+				$option = substr($text, $flags, 1);
+				$rest   = substr($text, $flags + 1);
+
+				if ($rest !== '') {
+					$this->checkCurlText($option, $rest, $word, $lists);
+
+					$option = '';
+				} elseif ($this->hasValue([$word])) {
+					$this->fail('option');
+				}
+			}
+		}
+	}
+
+	/**
+	 * Checks the text of an option of curl, or an address.
+	 *
+	 * @param string $option The option without its dashes, url for an address, -- for one behind --.
+	 * @param string $text   The text.
+	 * @param Word   $word   The word in which it stands.
+	 * @param bool   $lists  Whether brackets in an address are a list.
+	 *
+	 * @return void
+	 */
+	private function checkCurlText(string $option, string $text, array $word, bool $lists): void {
+		if ($option === 'K' || $option === 'config') {
+			$this->checkCode([$word]);
+
+			if (preg_match('/^(?:-$|\/dev\/|\/proc\/)/', $text)) {
+				$this->readInput();
+			}
+		}
+
+		if (!$this->hasValue([$word])) {
+			return;
+		}
+
+		$start = substr($text, 0, strcspn($text, "\x01$`"));
+
+		// Behind an option that is not known, only an address is sure
+		$address = $option === '--' || ($option === 'url' ? $start !== '' && $start[0] !== '@' : preg_match('/^[a-z][a-z0-9+.-]*:\/\//i', $start) && strlen($option) > 1);
+
+		if (in_array($option, self::CURL_TEXTS['any'], true)) {
+			return;
+		}
+
+		if (in_array($option, self::CURL_TEXTS['data'], true)) {
+			$known = $start !== '' && $start[0] !== '@';
+		} elseif (in_array($option, self::CURL_TEXTS['equals'], true)) {
+			$known = str_contains($start, '=') && $start[0] !== '@';
+		} else {
+			$known = $address;
+
+			if ($known && $lists && !$this->windows) {
+				if ($word['variable'] || preg_match("/(?:\\$\\(|`)[^)`]*\x01/", $text)) {
+					$this->fail('brackets');
+				}
+
+				for ($i = 0; $i < substr_count($word['text'], "\x01"); $i++) {
+					$this->addresses[$word['place'] + $i] = true;
+				}
+			}
+		}
+
+		if (!$known) {
+			$this->fail('option');
+		}
+	}
+
+	/**
+	 * Checks jq, whose first argument is a program. A value can stand behind --arg and --args.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkJq(array $words): void {
+		$program = false; // whether the program was given
+		$values  = false; // behind --args
+		$count   = cacti_sizeof($words);
+
+		for ($i = 0; $i < $count; $i++) {
+			$text = $words[$i]['text'];
+
+			if ($text === '--arg' || $text === '--argjson') {
+				if ($this->hasValue(array_slice($words, $i + 1, 1))) {
+					$this->fail('code');
+				}
+
+				$i += 2;
+			} elseif ($text === '--args' || $text === '--jsonargs') {
+				$values = true;
+			} elseif ($program && $values) {
+				$this->keepArguments([$words[$i]], false);
+			} elseif ($this->hasValue([$words[$i]])) {
+				$this->fail('code');
+			} elseif (preg_match('/^(?:-\w*f|--from-file)$/', $text) || !str_starts_with($text, '-')) {
+				$program = true;
+			}
 		}
 	}
 

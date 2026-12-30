@@ -49,7 +49,7 @@
  * cannot know what a script does with its arguments, or what a variable that the
  * administrator uses as the name of a program holds.
  *
- * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>, split: bool, named: bool}
+ * @phpstan-type Word array{text: string, tag: bool, variable: bool, expands: bool, vanishes: bool, brace: bool, raw: bool, leads: array<int, int>, split: bool, named: bool, place: int}
  */
 class TholdCommand {
 	/** Pattern of what a plugin can use as a replacement tag: <NAME> or |name|. */
@@ -80,6 +80,9 @@ class TholdCommand {
 
 	/** @var array<int, int> The tags, by their place in $order, whose value must not look like an option. See withSpace(). */
 	private array $spaces = [];
+
+	/** @var array<int, true> The tags, by their place in $order, that stand in an address. */
+	private array $addresses = [];
 
 	/** @var array<string, bool> The names of the shell variables that the command sets, true while only to numbers. */
 	private array $numbers = [];
@@ -277,6 +280,7 @@ class TholdCommand {
 			$this->environment = [];
 			$this->order       = [];
 			$this->spaces      = [];
+			$this->addresses   = [];
 			$this->problem     = '';
 			$this->placed      = 0;
 			$this->quoted      = false;
@@ -293,6 +297,17 @@ class TholdCommand {
 				[$name, $value] = explode('=', $this->environment[$place], 2);
 
 				$this->environment[$place] = $name . '=' . $this->withSpace($value, $mode);
+			}
+		}
+
+		foreach (array_keys($this->addresses) as $place) {
+			$place = $this->order[$place] ?? null;
+
+			if ($place !== null) {
+				// Characters that no address can hold, among them the ones that curl reads as a list
+				[$name, $value] = explode('=', $this->environment[$place], 2);
+
+				$this->environment[$place] = $name . '=' . preg_replace_callback('/[^A-Za-z0-9._~:\/?#@!$&\'()*+,;=%-]/', static fn (array $match): string => rawurlencode($match[0]), $value);
 			}
 		}
 
@@ -324,7 +339,7 @@ class TholdCommand {
 
 		// Adds text to the current word
 		$add = function (string $text, bool $tag = false, bool $expands = false) use (&$word): void {
-			$word ??= ['text' => '', 'tag' => false, 'variable' => false, 'expands' => false, 'vanishes' => true, 'brace' => false, 'raw' => false, 'leads' => [], 'split' => false, 'named' => false];
+			$word ??= ['text' => '', 'tag' => false, 'variable' => false, 'expands' => false, 'vanishes' => true, 'brace' => false, 'raw' => false, 'leads' => [], 'split' => false, 'named' => false, 'place' => 0];
 
 			$word['text'] .= $text;
 			$word['tag']      = $word['tag'] || $tag;
@@ -346,6 +361,7 @@ class TholdCommand {
 
 			[$word['leads'], $word['raw']] = $this->readStart($word['text'], $from, $number);
 
+			$word['place'] = $from;
 			$word['named'] = $this->follows && preg_match('/' . $this->valuePattern() . '/', $word['text']);
 
 			$splits = false;
@@ -1248,7 +1264,8 @@ class TholdCommand {
 			$this->fail($policy->problem());
 		}
 
-		$this->spaces += $policy->spaces();
+		$this->spaces    += $policy->spaces();
+		$this->addresses += $policy->addresses();
 
 		$this->reads_input = $this->reads_input || $policy->readsInput();
 	}
@@ -1438,7 +1455,8 @@ class TholdCommand {
 				'raw'      => $raw,
 				'leads'    => $leads,
 				'split'    => false,
-				'named'    => false
+				'named'    => false,
+				'place'    => 0
 			];
 		}
 

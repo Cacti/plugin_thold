@@ -259,7 +259,13 @@ A tag cannot stand in these places, because its value would not stay text there:
   Text that starts with `-`, `@`, `+` or `<` does not count.  `mail` and `sendmail` do
   not know `--`.  A tag can stand directly behind the usual options for text, such
   as `mail -s`, `git commit -m` or `tar --exclude=`;
-- in a form field of `curl -F`.  Use `--form-string` instead;
+- in an option of `curl` that can name a file.  Use `--form-string` instead of `-F`,
+  and put the name of the field in front of the tag, as in
+  `curl --data-urlencode "text=<HOSTNAME>"` or `-b "id=<HOSTNAME>"`.  In an address
+  for `curl`, Thold writes characters such as a space, `[` and `{` in the value as
+  `%20`, `%5B` and `%7B`, unless you use `-g`.  A variable that holds a value needs
+  `-g` there;
+- in the program of `jq`.  Use `jq -n --arg t <HOSTNAME> '{text: $t}'`;
 - in a list in braces, such as `{a,b}`.
 
 You can keep the value in a shell variable, as in `M="Down: <HOSTNAME>"; logger
