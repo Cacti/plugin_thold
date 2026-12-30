@@ -52,26 +52,42 @@ class TholdCommandPolicy {
 	/** Modules of Python that take code as an argument. */
 	private const CODE_MODULES = ['timeit', 'pdb', 'trace', 'cProfile', 'profile', 'code', 'IPython'];
 
-	/** Options of other programs that are followed by a command. */
+	/**
+	 * Programs with an option that is followed by a command or the name of a file with settings: code.
+	 * They also look for options behind their other arguments, so a value must not stand at the start
+	 * of one, except behind an option in values, which takes any text, or behind -- when dashes is set.
+	 */
 	private const COMMAND_OPTIONS = [
-		'rsync' => '/^(?:-\w*e|--rsh|--rsync-path)/', 'scp' => '/^-[oSF]/', 'sftp' => '/^-[oSFbD]/', 'git' => '/^(?:-c|-O|--(?:config-env|exec|upload-pack|receive-pack|open-files-in-pager))/', 'mutt' => '/^-\w*[eF]/', 'zip' => '/^(?:-TT|--unzip-command)/', 'nc' => '/^-\w*[ce]/', 'ncat' => '/^(?:-\w*[ce]|--)/',
-		'tar'   => '/^(?:-\w*[IF]|--(?:checkpoint-action|use-compress-program|to-command|rsh-command|rmt-command|info-script|new-volume-script))/'
+		'rsync'    => ['code' => '/^(?:-\w*e|--rsh|--rsync-path)/', 'values' => '--(?:exclude|include)', 'dashes' => true],
+		'scp'      => ['code' => '/^-[oSF]/', 'dashes' => true],
+		'sftp'     => ['code' => '/^-[oSFbD]/', 'dashes' => true],
+		'git'      => ['code' => '/^(?:-c|-O|--(?:config-env|exec|upload-pack|receive-pack|open-files-in-pager))/', 'values' => '-a?m|--(?:message|grep|author|date|since|until)', 'dashes' => true],
+		'mutt'     => ['code' => '/^-\w*[eF]/', 'values' => '-[sbc]', 'dashes' => true],
+		'zip'      => ['code' => '/^(?:-TT|--unzip-command)/', 'dashes' => true],
+		'nc'       => ['code' => '/^-\w*[ce]/', 'dashes' => true],
+		'ncat'     => ['code' => '/^(?:-\w*[ce]|--(?:exec|sh-exec|lua-exec))/', 'dashes' => true],
+		'tar'      => ['code' => '/^(?:-\w*[IF]|--(?:checkpoint-action|use-compress-program|to-command|rsh-command|rmt-command|info-script|new-volume-script))/', 'dashes' => true],
+		// These read or write a file that an option names. Data that starts with @ and a form field name a file as well.
+		'curl'     => ['code' => '/^(?:-\w*K|--config)/', 'values' => '-[fgikLnNsSv]*[AeuXm]|--(?:user-agent|referer|user|request|max-time|data-raw|form-string)', 'fields' => '-\w*F|--form', 'dashes' => true],
+		'wget'     => ['code' => '/^(?:-\w*e|--execute|--config|--use-askpass)/', 'values' => '-[cnqvSN]*U|--(?:user-agent|post-data|header|referer)', 'dashes' => true],
+		'mail'     => ['values' => '-[sbc]'],
+		'mailx'    => ['values' => '-[sbc]'],
+		'sendmail' => ['values' => '-[fF]']
 	];
 
 	/** Commands that only print, send or compare their arguments. */
 	private const PLAIN_COMMANDS = [
-		'echo', 'logger', 'mail', 'mailx', 'sendmail', 'cat', 'tee', 'touch', 'true', 'false', 'grep', 'curl', 'wget',
-		'snmptrap', 'for', 'case', 'select', 'set', 'cd'
+		'echo', 'logger', 'cat', 'tee', 'touch', 'true', 'false', 'grep', 'snmptrap', 'for', 'case', 'select', 'set', 'cd'
 	];
 
 	/** Commands that read every argument as code. */
 	private const CODE_COMMANDS = [
 		'eval', 'trap', 'rsh', 'remsh', 'watch', 'parallel', 'sqlite', 'script', 'sg', 'newgrp', 'tmux', 'screen', 'socat', 'plink', 'pdsh',
-		'clush', 'pssh', 'dsh', 'mosh', 'autossh', 'salt', 'ansible', 'start-stop-daemon', 'xterm', 'deno', 'bun', 'julia', 'groovy', 'ts-node', 'emacs', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'gnuplot', 'pwsh', 'powershell', 'mongo', 'mongosh', 'telnet', 'ftp', 'lftp', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'osascript', 'make', 'm4'
+		'cmd', 'wsl', 'forfiles', 'mshta', 'wmic', 'cscript', 'wscript', 'clush', 'pssh', 'dsh', 'mosh', 'autossh', 'salt', 'ansible', 'start-stop-daemon', 'xterm', 'deno', 'bun', 'julia', 'groovy', 'ts-node', 'emacs', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'gnuplot', 'mongo', 'mongosh', 'telnet', 'ftp', 'lftp', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'osascript', 'make', 'm4'
 	];
 
 	/** The ones among them, and others, that read their input as code. */
-	private const INPUT_COMMANDS = ['redis-cli', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'nsenter', 'unshare', 'crontab', 'ftp', 'lftp', 'sftp', 'gnuplot', 'pwsh', 'powershell', 'mongo', 'mongosh', 'parallel', 'sqlite', 'at', 'batch', 'xargs', 'newgrp', 'sg', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'm4'];
+	private const INPUT_COMMANDS = ['cmd', 'wsl', 'redis-cli', 'sqlplus', 'sqlcmd', 'cqlsh', 'mysqlsh', 'nsenter', 'unshare', 'crontab', 'ftp', 'lftp', 'sftp', 'gnuplot', 'mongo', 'mongosh', 'parallel', 'sqlite', 'at', 'batch', 'xargs', 'newgrp', 'sg', 'dc', 'bc', 'ed', 'ex', 'vi', 'vim', 'gdb', 'expect', 'tclsh', 'm4'];
 
 	/** Shell commands that read a variable name, which can hold an expression, from an argument. */
 	private const NAME_COMMANDS = ['declare', 'typeset', 'local', 'export', 'readonly', 'unset', 'wait'];
@@ -163,10 +179,11 @@ class TholdCommandPolicy {
 	private bool $reads_input = false;
 
 	/**
-	 * @param bool    $tagged Whether a value stands anywhere in the whole command.
-	 * @param Closure $scan   Checks shell code that a program is given: takes the code, returns its problem or ''.
+	 * @param bool    $tagged  Whether a value stands anywhere in the whole command.
+	 * @param Closure $scan    Checks shell code that a program is given: takes the code, returns its problem or ''.
+	 * @param bool    $windows Whether cmd.exe runs the command.
 	 */
-	public function __construct(private bool $tagged, private Closure $scan) {
+	public function __construct(private bool $tagged, private Closure $scan, private bool $windows = false) {
 	}
 
 	/** @return string The first problem, one of thold_command_problem_text()'s keys, or ''. */
@@ -202,7 +219,7 @@ class TholdCommandPolicy {
 			$last = array_shift($words)['text'];
 		}
 
-		$words = $this->skipAssignments($words);
+		$words = $this->windows ? $this->skipConditions($words, $last ?? '') : $this->skipAssignments($words);
 
 		if ($words === []) {
 			return;
@@ -232,6 +249,11 @@ class TholdCommandPolicy {
 			if ($this->tagged) {
 				$this->fail('stored');
 			}
+		} elseif ($this->windows && in_array($name, ['for', 'start', 'call'], true)) {
+			// cmd.exe reads the rest a second time
+			$this->checkCode($words);
+		} elseif ($name === 'powershell' || $name === 'pwsh') {
+			$this->checkPowerShell($words);
 		} elseif ($name === 'for') {
 			if (preg_match(self::CODE_VARIABLES, ($words[0]['text'] ?? '') . '=')) {
 				$this->checkCode($words);
@@ -270,10 +292,6 @@ class TholdCommandPolicy {
 
 			if ($name === 'sftp') {
 				$this->readInput();
-			}
-
-			if (in_array($name, ['tar', 'rsync', 'scp', 'zip'], true)) {
-				$this->checkFileNames($words);
 			}
 		} elseif ($name === '.' || $name === 'source') {
 			$this->checkScript($words[0] ?? null);
@@ -366,18 +384,30 @@ class TholdCommandPolicy {
 			return $word;
 		}
 
+		if ($this->windows) {
+			// cmd.exe takes an option without a space in front of it, as in cmd.exe/c
+			$word = str_replace('\\', '/', strtolower(ltrim($word, '@')));
+			$word = (string) preg_replace('/((?:^|\/)cmd|\.(?:exe|com|cmd|bat))\/.*$/', '$1', $word);
+		}
+
 		$name = basename($word);
+		$name = (string) preg_replace('/\.(?:exe|com|cmd|bat)$/i', '', $name);
 
 		// The shell makes the name from the rest: a variable, a pattern, a list in braces or an element of an array
 		if (preg_match('/[$`\x01*?\[{(]/', $name)) {
 			return '';
 		}
 
+		if (in_array($name, self::CODE_COMMANDS, true) || isset(self::WRAPPERS[$name])) {
+			// Such as m4 and linux64, where the number is no version
+			return $name;
+		}
+
 		$name = (string) preg_replace('/(?<=[a-z])[-.]?\d+(?:\.\d+)*$/', '', $name);
 
 		$name = (string) preg_replace('/\d*-(?:dbg|cli|cgi)$/', '', $name);
 
-		return ['pypy' => 'python', 'ipython' => 'python', 'gawk' => 'awk', 'mawk' => 'awk', 'nawk' => 'awk', 'gsed' => 'sed'][$name] ?? $name;
+		return ['py' => 'python', 'rscript' => 'Rscript', 'pypy' => 'python', 'ipython' => 'python', 'gawk' => 'awk', 'mawk' => 'awk', 'nawk' => 'awk', 'gsed' => 'sed'][$name] ?? $name;
 	}
 
 	/**
@@ -860,39 +890,76 @@ class TholdCommandPolicy {
 	}
 
 	/**
-	 * Checks a program with an option that is followed by a command.
+	 * Checks a program that looks for options in all of its arguments.
 	 *
-	 * @param string           $option Pattern of that option.
-	 * @param array<int, Word> $words  Its arguments.
+	 * @param array<string, mixed> $known See COMMAND_OPTIONS.
+	 * @param array<int, Word>     $words Its arguments.
 	 *
 	 * @return void
 	 */
-	private function checkCommandOptions(string $option, array $words): void {
+	private function checkCommandOptions(array $known, array $words): void {
+		$values = '(?:' . ($known['values'] ?? '(?!)') . ')';
+		$fields = '(?:' . ($known['fields'] ?? '(?!)') . ')';
+		$before = '';
+		$closed = false;
+
 		foreach ($words as $key => $word) {
-			if (preg_match($option, $word['text'])) {
+			$text = $word['text'];
+
+			if (!$closed && isset($known['code']) && preg_match($known['code'], $text)) {
 				$this->checkCode(array_slice($words, $key, 2));
 			}
+
+			if ($closed || (!$word['tag'] && !$word['variable'])) {
+				$closed = $closed || ($text === '--' && ($known['dashes'] ?? false));
+			} elseif (preg_match('/^\W*[\x01$`]/', $text) ? !preg_match('/^' . $values . '$/', $before) :
+				(preg_match('/^(-\w+|--[\w-]+=)[\x01$`]/', $text, $match) && !preg_match('/^' . $values . '=?$/', $match[1]))) {
+				$this->fail('option');
+			} elseif (preg_match('/^' . $fields . '.*=[\x01$`]/', $text) || (preg_match('/^' . $fields . '$/', $before) && preg_match('/=[\x01$`]/', $text))) {
+				$this->fail('option');
+			}
+
+			$before = $text;
 		}
 	}
 
 	/**
-	 * Checks a program that looks for options behind its file names as well. Behind --, a value is
-	 * always a file name.
+	 * Checks PowerShell. Only a script takes the rest of the command line as arguments.
 	 *
 	 * @param array<int, Word> $words Its arguments.
 	 *
 	 * @return void
 	 */
-	private function checkFileNames(array $words): void {
-		foreach ($words as $key => $word) {
-			if ($word['text'] === '--') {
-				return;
+	private function checkPowerShell(array $words): void {
+		if ($words !== [] && preg_match('/^-file$/i', $words[0]['text'])) {
+			array_shift($words);
+		}
+
+		if ($words === [] || $words[0]['tag'] || $words[0]['expands'] || !preg_match('/^[^-\/].*\.ps1$/i', $words[0]['text'])) {
+			$this->checkCode($words);
+			$this->readInput();
+		}
+	}
+
+	/**
+	 * Leaves out the condition of if on Windows.
+	 *
+	 * @param array<int, Word> $words The words behind if.
+	 * @param string           $last  The word in front of them.
+	 *
+	 * @return array<int, Word> The words from the program on.
+	 */
+	private function skipConditions(array $words, string $last): array {
+		if ($last === 'if') {
+			while ($words !== [] && preg_match('/^(?:\/i|not)$/i', $words[0]['text'])) {
+				array_shift($words);
 			}
 
-			if (!str_starts_with($words[$key - 1]['text'] ?? '', '-')) {
-				$this->checkOptionPlace($word);
-			}
+			$first = strtolower($words[0]['text'] ?? '');
+			$words = array_slice($words, str_contains($first, '==') ? 1 : (in_array($first, ['exist', 'defined', 'errorlevel'], true) ? 2 : 3));
 		}
+
+		return $words;
 	}
 
 	/**

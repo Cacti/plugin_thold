@@ -697,6 +697,7 @@ function thold_command_problem_text(string $problem): string {
 		'code'     => __('a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk.', 'thold'),
 		'document' => __('a replacement tag stands in a here-document whose delimiter is quoted.', 'thold'),
 		'position' => __('a replacement tag stands where it cannot be passed as text, for example in ${ }, $(( )) or [[ ]], behind a backslash, or in a variable or $( ) without double quotes around it.', 'thold'),
+		'option'   => __('a replacement tag stands where the program could read its text as an option or as the name of a file.  Put -- in front of it if the program supports that, or some text of your own.', 'thold'),
 		'stored'   => __('it has a replacement tag and also a function, an array, or a shell command such as read, let or alias.', 'thold'),
 		'syntax'   => __('a quote or a bracket is not closed.', 'thold'),
 		'unknown'  => __('it is not clear which program runs, because a variable stands in its place or a command such as sudo has an option that Thold does not know.', 'thold'),

@@ -237,7 +237,13 @@ A tag cannot stand in these places, because its value would not stay text there:
   format of `printf` when it starts with the tag;
 - in `${ }`, `$(( ))`, `[[ ]]`, `(( ))`, a pattern of `case` or an array, directly behind a
   backslash, or in a here-document with a quoted delimiter.  Tags for numbers, such
-  as `<CURRENTVALUE>`, can stand in `$(( ))`.
+  as `<CURRENTVALUE>`, can stand in `$(( ))`;
+- at the start of an argument of `curl`, `wget`, `git`, `mail`, `sendmail`, `mutt`,
+  `nc`, `rsync`, `scp`, `tar` or `zip`, where the program could read it as an
+  option or as the name of a file.  Put `--` in front of it, as in
+  `nc -z -- <HOSTNAME> 80`, or your own text, as in `curl -d "text=<HOSTNAME>"`.
+  `mail` and `sendmail` do not know `--`.  A tag can stand directly behind an
+  option that takes any text, such as `mail -s`.
 
 You can keep the value in a shell variable, as in `M="Down: <HOSTNAME>"; logger
 "$M"`.  The variable then follows the same rules as the tag, and it needs double

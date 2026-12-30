@@ -300,6 +300,8 @@ dataset('places of a tag', [
 		'time limit with a default'             => ['timeout ${LIMIT:-5} printf %s <DESCRIPTION> > FILE', '%s'],
 		'calculation with own variable'         => ['N=1; printf "%s %s" $((N+1)) <DESCRIPTION> > FILE', '2 %s'],
 		'arguments passed on'                   => ['sh -c \'printf %s "$@"\' sh <DESCRIPTION> > FILE', '%s'],
+		'escape character in backticks'         => ['X=`printf "a b" | awk \'{print \$2}\'`; printf "%s %s" "$X" <DESCRIPTION> > FILE', 'b %s'],
+		'variable in backticks'                 => ['X=<DESCRIPTION>; printf %s "`printf %s "$X"`" > FILE', '%s'],
 		'text kept in a variable'               => ['M="Device <DESCRIPTION>"; printf %s "$M" > FILE', 'Device %s'],
 		'variable of one command'               => ['X=<DESCRIPTION> sh -c \'printf %s "$X"\' > FILE', '%s'],
 		'arguments of the shell'                => ['set -- <DESCRIPTION>; printf %s "$1" > FILE', '%s'],
@@ -338,6 +340,39 @@ it('a command of another program can have a tag as data', function (string $comm
 	'message of git'          => ['git commit -m "<DESCRIPTION>"'],
 	'option of a script'      => ['/x.sh --type mysql -m "<DESCRIPTION>"'],
 	'name of an author'       => ['GIT_AUTHOR_NAME=<DESCRIPTION> /x.sh'],
+	'path of git behind --'   => ['git log --grep="<DESCRIPTION>" -- <DESCRIPTION>'],
+	'address behind --'       => ['curl -s -A "<DESCRIPTION>" -- "<DESCRIPTION>"'],
+	'data of curl'            => ['curl -s -d "text=<DESCRIPTION>" --data-raw "<DESCRIPTION>" https://example.com/'],
+	'subject of a mail'       => ['echo "<DESCRIPTION>" | mail -s "<DESCRIPTION>" noc@example.com'],
+	'subject of mutt'         => ['echo x | mutt -s "<DESCRIPTION>" -- noc@example.com'],
+	'host behind --'          => ['nc -z -- <HOSTNAME> 80'],
+	'pattern of rsync'        => ['rsync -a --exclude="<DESCRIPTION>" -- <DESCRIPTION> /x'],
+	'data of wget'            => ['wget -q --post-data "<DESCRIPTION>" https://example.com/'],
+]);
+
+it('a tag cannot stand where the program could read its text as an option', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('option');
+
+})->with([
+	'git'                     => ['git log <DESCRIPTION>'],
+	'git with a pattern'      => ['git grep "<DESCRIPTION>" x'],
+	'nc'                      => ['nc -z <HOSTNAME> 80'],
+	'ncat'                    => ['ncat "<HOSTNAME>" 80'],
+	'mutt'                    => ['mutt -s x "<DESCRIPTION>"'],
+	'rsync'                   => ['rsync -a <DESCRIPTION> /x'],
+	'scp'                     => ['scp -q <DESCRIPTION> box:/x'],
+	'tar'                     => ['tar -v <DESCRIPTION>'],
+	'zip'                     => ['zip -q <DESCRIPTION> x'],
+	'curl'                    => ['curl -s "<DESCRIPTION>"'],
+	'variable'                => ['X=<DESCRIPTION>; curl -s "$X"'],
+	'data that can be a file' => ['curl -d "<DESCRIPTION>" https://example.com/'],
+	'joined to its option'    => ['curl -d"<DESCRIPTION>" https://example.com/'],
+	'form that can be a file' => ['curl -F "text=<DESCRIPTION>" https://example.com/'],
+	'joined to a long option' => ['curl --form="text=<DESCRIPTION>" https://example.com/'],
+	'wget'                    => ['wget -q <DESCRIPTION>'],
+	'mail'                    => ['mail <DESCRIPTION>'],
+	'mail behind --'          => ['mail -s x noc@example.com -- <DESCRIPTION>'],
+	'sendmail'                => ['sendmail <DESCRIPTION>'],
 ]);
 
 it('time is read as a word of the shell or as a program', function () {
@@ -481,6 +516,7 @@ it('a command that cannot pass the text of a tag is not run, and the log says wh
 		'value on both sides of a test'    => ['[ <DESCRIPTION> <LOCATION> ]; true > FILE', 'position'],
 		'option of git with a command'     => ['git -c core.pager=<DESCRIPTION> log > FILE', 'code'],
 		'program in a container'           => ['docker exec <DESCRIPTION> true > FILE', 'program'],
+		'THOLD_ variable in $(( ))'        => ['printf %s $((THOLD_HOSTNAME)) > FILE', 'position'],
 		'THOLD_ variable in $[ ]'          => ['printf %s $[THOLD_HOSTNAME] > FILE', 'position'],
 		'bracket behind a backslash'       => ['printf %s "${X:-a\}b}" <DESCRIPTION> > FILE', 'position'],
 		'option value from a variable'     => ['env -u $NAME true <DESCRIPTION> > FILE', 'unknown'],
@@ -509,10 +545,18 @@ it('a command that cannot pass the text of a tag is not run, and the log says wh
 		'function with a line break'       => ["f(\\\n) { true; }; f <DESCRIPTION> > FILE", 'stored'],
 		'earlier directory'                => ['OLDPWD=<DESCRIPTION>; cd - > FILE', 'program'],
 		'option that can have no value'    => ['sh -c \'env -u "$@" printf %s\' sh <DESCRIPTION> > FILE', 'code'],
-		'file name that can be an option'  => ['tar -cf FILE /etc/hostname <DESCRIPTION>', 'code'],
+		'file name that can be an option'  => ['tar -cf FILE /etc/hostname <DESCRIPTION>', 'option'],
 		'program behind --'                => ['kubectl exec box -- <DESCRIPTION> > FILE', 'program'],
 		'name of a container'              => ['docker exec <DESCRIPTION> true > FILE', 'program'],
 		'wrapper with an unknown option'   => ['prlimit --nofile=99 printf %s <DESCRIPTION> > FILE', 'unknown'],
+		'variable in backticks'            => ['X=<DESCRIPTION>; printf %s "`eval "$X"`" > FILE', 'code'],
+		'set from backticks'               => ['X=<DESCRIPTION>; Y=`eval "$X"`; true > FILE', 'code'],
+		'argument in backticks'            => ["sh -c 'printf %s \"`eval \"\$1\"`\"' sh <DESCRIPTION> > FILE", 'code'],
+		'backticks in a document'          => ["X=<DESCRIPTION>; cat > FILE <<EOT\n`eval \"\$X\"`\nEOT", 'code'],
+		'backticks in backticks'           => ['X=<DESCRIPTION>; Y=`printf %s \\`eval "$X"\\``; true > FILE', 'code'],
+		'backticks in a substitution'      => ['X=<DESCRIPTION>; printf %s "$(printf %s "`eval "$X"`")" > FILE', 'code'],
+		'substitution in backticks'        => ['X=<DESCRIPTION>; printf %s "`printf %s $(eval "$X")`" > FILE', 'code'],
+		'input of a shell in backticks'    => ['printf %s <DESCRIPTION> | printf %s "`sh`" > FILE', 'code'],
 		'conditional with brackets'         => ['[[ -n a && ( a == <DESCRIPTION> ) ]]; true > FILE', 'position'],
 		'array'                            => ['X=(<DESCRIPTION>); true > FILE', 'stored'],
 		'quotes in a parameter expansion'  => ['printf %s ${X:-"}"} "<DESCRIPTION>" > FILE', 'position'],
@@ -563,6 +607,7 @@ it('a command without a tag is run as it is', function (string $command) {
 		'open quote'       => ["echo it's"],
 		'ansi quotes'      => ["printf \$'\\'' \$THOLD_HOSTNAME `a \\` b`"],
 		'variable in sh'   => ["sh -c 'echo \"\$THOLD_NOTES\"'"],
+		'other backticks'  => ['echo "`date \"+%H\"` $THOLD_NOTES"'],
 		'number in sh'     => ['sh -c "echo $THOLD_ID ${THOLD_HI}"'],
 		'arithmetic'       => ['echo $(($THOLD_ID + 1)) "${THOLD_NOTES:-none}" $THOLD_NOTES'],
 		'document'         => ["sh <<'EOT'\necho \"\$THOLD_NOTES\"\nEOT\necho \"`echo \$THOLD_NOTES`\""],
@@ -705,4 +750,50 @@ it('on Windows a command that cannot pass the text is refused', function (string
 		'call'           => ['@call x.bat "<DESCRIPTION>"', 'code'],
 		'behind ^'       => ['b.exe ^<DESCRIPTION>', 'position'],
 		'variable'       => ['b.exe "%THOLD_DESCRIPTION%"', 'variable'],
+		'database'       => ['C:\db\MySQL.exe -e "<DESCRIPTION>"', 'code'],
+		'input of psql'  => ['echo <DESCRIPTION> | psql.exe', 'code'],
+		'sqlite'         => ['sqlite3.exe a.db "<DESCRIPTION>"', 'code'],
+		'plink'          => ['plink.exe h "<DESCRIPTION>"', 'code'],
+		'awk'            => ['gawk.exe "<DESCRIPTION>" f', 'code'],
+		'git'            => ['git.exe -c a.b=<DESCRIPTION> log', 'code'],
+		'container'      => ['docker.exe exec box perl -e "<DESCRIPTION>"', 'code'],
+		'with a version' => ['lua54.exe -e "<DESCRIPTION>"', 'code'],
+		'.cmd'           => ['Node.CMD -e "<DESCRIPTION>"', 'code'],
+		'.bat'           => ['perl.bat -e "<DESCRIPTION>"', 'code'],
+		'wrapper'        => ['env.exe perl.exe -e "<DESCRIPTION>"', 'code'],
+		'py'             => ['py -c "<DESCRIPTION>"', 'code'],
+		'if not'         => ['if not exist a.txt tclsh.exe "<DESCRIPTION>"', 'code'],
+		'option'         => ['curl.exe "<DESCRIPTION>"', 'option'],
+		'redirection'    => ['>>c:\x.log perl -e "<DESCRIPTION>"', 'code'],
+		'quoted |'       => ['b.exe "a | b" & perl -e "<DESCRIPTION>"', 'code'],
 ]);
+
+it('every program that reads code is known on Windows as well', function () {
+		$policy = new ReflectionClass(TholdCommandPolicy::class);
+		$names  = array_merge($policy->getConstant('CODE_COMMANDS'), array_keys($policy->getConstant('DATABASES')));
+
+		foreach ($names as $name) {
+			$bound = new TholdCommand('C:\\x\\' . strtoupper($name) . ".EXE -e \"\x01X\x01\"", ["\x01X\x01" => null], true);
+
+			expect($bound->problem())->toBe('code', $name);
+		}
+});
+
+it('every program in the lists is found by its name', function () {
+		$policy = new ReflectionClass(TholdCommandPolicy::class);
+
+		foreach (array_merge($policy->getConstant('CODE_COMMANDS'), array_keys($policy->getConstant('DATABASES'))) as $name) {
+			expect(thold_check_command('/usr/bin/' . $name . ' -e "<DESCRIPTION>"')->problem())->toBe('code', $name);
+		}
+
+		foreach ($policy->getConstant('WRAPPERS') as $name => $known) {
+			$command = $name . str_repeat(' 1', $known['skip'] ?? 0) . ($name === 'runuser' ? ' -u nobody' : '');
+
+			expect(thold_check_command($command . ' <DESCRIPTION>')->problem())->toBe('program', $name);
+			expect(thold_check_command($command . ' printf %s <DESCRIPTION>')->problem())->toBe('', $name);
+		}
+
+		foreach (array_keys($policy->getConstant('COMMAND_OPTIONS')) as $name) {
+			expect(thold_check_command($name . ' <DESCRIPTION>')->problem())->toBe('option', $name);
+		}
+});

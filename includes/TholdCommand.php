@@ -59,12 +59,6 @@ class TholdCommand {
 	/** The THOLD_ variables that hold text from a device or a user. */
 	private const TEXT_VARIABLES = 'THOLD_(?:DESCRIPTION|HOSTNAME|THRESHOLDNAME|DSNAME|NOTES|DEVICENOTE|EXTERNAL_ID|HOST_LAST_ERROR|VALUE_\d+)';
 
-	/** Programs that read their command line a second time on Windows, wherever they stand. */
-	private const WINDOWS_CODE_COMMANDS = ['cmd', 'wsl', 'forfiles', 'mshta', 'wmic', 'sh', 'bash', 'ssh'];
-
-	/** Interpreters on Windows, with their options that are followed by code. */
-	private const WINDOWS_INTERPRETERS = '/^(?:powershell|pwsh|perl|python|py|php|ruby|node)$/';
-
 	private string $command;
 
 	private bool $windows;
@@ -722,15 +716,21 @@ class TholdCommand {
 		$i   += strlen($match[0]);
 		$body = $match[1];
 
-		if (!$this->hasTag($body) && !$this->hasVariable($body)) {
+		if (!$this->tagged && !$this->hasVariable($body)) {
 			return $match[0];
 		}
 
 		// The shell removes these backslashes before it reads the command
-		if (preg_match('/\\\\[\\\\`$]/', $body) || ($where === 'document' && str_contains($body, '\\"'))) {
+		$escaped = preg_match('/\\\\[\\\\`$]/', $body) === 1;
+
+		if (($escaped && ($this->hasTag($body) || $this->hasVariable($body))) || ($where === 'document' && str_contains($body, '\\"'))) {
 			$this->failWithTags('position');
 
 			return $match[0];
+		}
+
+		if ($escaped) {
+			$body = (string) preg_replace('/\\\\([\\\\`$])/', '$1', $body);
 		}
 
 		if ($where === 'string') {
@@ -745,7 +745,8 @@ class TholdCommand {
 
 		$this->ticks--;
 
-		return '`' . $text . '`';
+		// Without a tag in it there is nothing to replace, and the text above has lost its backslashes
+		return $escaped ? (string) preg_replace('/' . self::NUMBER_END . '(?=[<>])/', ' ', $match[0]) : '`' . $text . '`';
 	}
 
 	/**
@@ -1047,32 +1048,42 @@ class TholdCommand {
 	 * @return void
 	 */
 	private function checkWindowsPrograms(string $s): void {
-		foreach ((array) preg_split('/[|&()\r\n]+/', $s) as $command) {
-			preg_match_all('/"[^"]*"|[^\s"<>]+/', (string) $command, $match);
+		preg_match_all('/((?:"[^"]*(?:"|$)|\^.|[^\s"^|&()<>])+)|([|&()\r\n])|[<>]/s', $s, $match, PREG_SET_ORDER);
 
-			$interpreter = false;
-			$script      = false;
+		$commands = [[]];
+		$target   = false; // the next word is the file of a redirection
 
-			foreach ($match[0] as $key => $word) {
-				$word = strtolower(trim($word, '"@'));
-				$name = (string) preg_replace('/(?:(?<=[a-z])[\d.]+)?(?:\.exe|\.com)?(?:\/.*)?$/', '', (string) preg_replace('/^.*\\\\/', '', $word));
+		foreach ($match as $token) {
+			$text = $token[1] ?? '';
 
-				if (in_array($name, self::WINDOWS_CODE_COMMANDS, true) || ($key === 0 && in_array($name, ['for', 'start', 'call'], true))) {
-					$this->fail('code');
-				} elseif (!$interpreter) {
-					$interpreter = (bool) preg_match(self::WINDOWS_INTERPRETERS, $name);
-				} elseif (!$script) {
-					// Only a script directly behind the program, or behind -File, takes the rest as arguments
-					$script = !preg_match('/^[-\/\x01]/', $word);
+			if ($text === '' || $target) {
+				$target = $text === '' && !isset($token[2]);
 
-					if (!$script && $word !== '-file') {
-						$this->fail('code');
-					}
+				if (isset($token[2])) {
+					$commands[] = [];
 				}
+
+				continue;
 			}
 
-			if ($interpreter && !$script) {
-				$this->fail('code');
+			$word = str_replace('"', '', $this->plainMarks((string) preg_replace('/\^(.)/', '$1', $text)));
+
+			$commands[array_key_last($commands)][] = [
+				'text'     => $word,
+				'tag'      => str_contains($word, "\x01"),
+				'variable' => false,
+				'expands'  => (bool) preg_match('/%[^%]+%/', $word),
+				'vanishes' => (bool) preg_match('/^(?:%[^%]+%|\x01)$/', $text)
+			];
+		}
+
+		foreach ($commands as $words) {
+			$policy = new TholdCommandPolicy(true, fn (string $code): string => 'code', true);
+
+			$policy->check($words);
+
+			if ($policy->problem() !== '') {
+				$this->fail($policy->problem());
 			}
 		}
 	}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thold 2.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-29 20:09-0800\n"
+"POT-Creation-Date: 2026-12-29 20:14-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1316,6 +1316,10 @@ msgstr ""
 
 #: includes/notify.php
 msgid "a replacement tag stands where it cannot be passed as text, for example in ${ }, $(( )) or [[ ]], behind a backslash, or in a variable or $( ) without double quotes around it."
+msgstr ""
+
+#: includes/notify.php
+msgid "a replacement tag stands where the program could read its text as an option or as the name of a file.  Put -- in front of it if the program supports that, or some text of your own."
 msgstr ""
 
 #: includes/notify.php
