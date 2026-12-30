@@ -225,11 +225,12 @@ you control the value.
 
 If a value starts with a `-` and is not a plain number, Thold puts one space in
 front of it, so that the program does not read it as an option.  It does this where
-the tag stands at the start of an argument or of a shell variable, but not behind
-`--`, and not in `echo`, `printf`, `test` and `case`.  On Windows it does the same for a
-value that starts with a `/`, also behind `--`.  The output of a command such as
-`"$(echo <HOSTNAME> | cut -c2-)"` cannot stand at the start of an argument; put
-`--` or some text in front of it.
+the tag stands at the start of an argument or of a shell variable, but not directly
+behind `--`, and not in `echo`, `printf`, `test` and `case`.  On Windows it does the same for a
+value that starts with a `/`, also behind `--`.  The output of a command that
+gets the value, such as `"$(echo <HOSTNAME> | cut -c2-)"`, or that prints a file the
+command names twice, cannot stand at the start of an argument; put `--` or some
+text in front of it.  Do not use `*` where a file can have the name of a value.
 
 Most of this information is also in the environment of the command, in variables
 that start with `THOLD_`, for example `THOLD_HOSTNAME`.  This is the best way to
@@ -261,8 +262,8 @@ quotes: the shell splits `$M` or `$(command)` without them at its spaces.  Put
 double quotes around a `THOLD_` variable as well, and `--` or some text in front
 of it: Thold does not change the value of these variables, so it can start with a
 `-`.  In a command with a tag, `$(command)` without double quotes can only run
-a simple program such as `date`, `hostname`, `dirname` or `pgrep`, or `cat` if the command
-writes no file.
+one simple program such as `date`, `hostname`, `dirname`, `pgrep` or `cat`, without a
+variable or a pipe in it.
 
 A command with a tag also cannot do the following, because Thold could not tell
 whether the value stays text:

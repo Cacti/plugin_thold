@@ -478,6 +478,9 @@ it('text whose start is not known cannot stand where an option can', function (s
 	'two variables'                => ['X=<DESCRIPTION>; Y=<HOSTNAME>; logger "$X$Y"'],
 	'variable and a tag'           => ['X=<DESCRIPTION>; logger "$X<HOSTNAME>"'],
 	'names of files'               => ['touch <DESCRIPTION>; for f in *; do logger "$f"; done'],
+	'file with the text'           => ['echo <DESCRIPTION> > /tmp/x; logger "$(cat /tmp/x)"'],
+	'variable from a file'         => ['F=/tmp/x; echo <DESCRIPTION> > $F; M="$(cat $F)"; logger "$M"'],
+	'empty text of bash'           => ['logger $""<DESCRIPTION>'],
 	'start cut off'                => ['X=<DESCRIPTION>; logger "${X#?}"'],
 	'last argument'                => ['echo <DESCRIPTION>; logger "$_"'],
 	'argument of a script'         => ['/x.sh "$(basename "<DESCRIPTION>")"'],
@@ -539,6 +542,11 @@ it('a command does not replace the variables that Thold sets', function () {
 
 });
 
+it('a variable with the name of a value cannot be calculated with', function () {
+		expect(thold_check_command('y=THOLD_VALUE_1; echo <DESCRIPTION> $((y))')->problem())->toBe('stored');
+
+});
+
 it('a command keeps its own lists, dates and counters beside a tag', function (string $command) {
 		expect(thold_check_command($command)->problem())->toBe('');
 
@@ -548,6 +556,10 @@ it('a command keeps its own lists, dates and counters beside a tag', function (s
 	'number of a process' => ['kill -9 $(cat /tmp/p) > /dev/null 2>&1; /y.sh <DESCRIPTION>'],
 	'directory'          => ['cd $(dirname /opt/x.sh); /y.sh <DESCRIPTION>'],
 	'count in a test'    => ['[ `pgrep -c x` -eq 0 ] && /x.sh <DESCRIPTION>'],
+	'temporary file'     => ['F=$(mktemp); echo <DESCRIPTION> > "$F"; rm $F'],
+	'number and a log'   => ['kill -HUP $(cat /run/x.pid) && echo "<DESCRIPTION>" >> /tmp/log'],
+	'docker network'     => ['docker run --net host --gpus all img /x.sh <DESCRIPTION>'],
+	'file of its own'    => ['/x.sh "$(cat /etc/token)" "<DESCRIPTION>" >> /tmp/log'],
 	'quoted output'      => ['/x.sh "$(cat /etc/hostname)" "<DESCRIPTION>"'],
 	'list in braces'     => ['cp /x/{a,b} /y; logger "<DESCRIPTION>"'],
 	'files of a directory' => ['for f in /etc/x/*; do /x.sh "$f" "<DESCRIPTION>"; done'],
@@ -588,6 +600,11 @@ it('on Windows cmd.exe is found by each of its names', function (string $command
 	'variable'             => ['%COMSPEC% /c <X>'],
 	'variable in a pipe'   => ['echo <X> | %COMSPEC%'],
 	'semicolon'            => ['cmd;/c <X>'],
+	'condition'            => ['if a==b cmd /c <X>'],
+	'space behind =='      => ['if a== b cmd /c <X>'],
+	'space in front of ==' => ['if /i not a ==b cmd /c <X>'],
+	'spaces around =='     => ['if a == b cmd /c <X>'],
+	'empty text'           => ['if a=="" cmd /c <X>'],
 ]);
 
 it('on Windows a script can take a tag as its argument', function (string $command) {
@@ -598,6 +615,8 @@ it('on Windows a script can take a tag as its argument', function (string $comma
 })->with([
 	'PowerShell' => ['powershell -NoProfile -ExecutionPolicy Bypass -File x.ps1 <X>'],
 	'Python'     => ['py -3 x.py <X>'],
+	'directory'  => ['"%PROGRAMFILES%\\x\\x.exe" <X>'],
+	'condition'  => ['if a== b x.exe <X>'],
 ]);
 
 it('time is read as a word of the shell or as a program', function () {

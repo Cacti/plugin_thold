@@ -953,6 +953,11 @@ class TholdCommand {
 
 			if ($this->windows ? !preg_match('/\G%[^%]+%/', $text, $match, 0, $i) :
 				!preg_match('/\G(?:`[^`]*`|\$(\((?:[^()]|(?1))*\))|\$\{[^}]*\}|\$(?:\w+|[@*?#!$-]))/', $text, $match, 0, $i)) {
+				if (substr($text, $i, 2) === "$\x01") {
+					// $"" or $'' of bash, or a $ of its own
+					return [$leads, true];
+				}
+
 				break;
 			}
 
@@ -960,7 +965,7 @@ class TholdCommand {
 			$place += substr_count($part, "\x01");
 			$i     += strlen($part);
 
-			if (preg_match('/^(?:`|\$\()/', $part) ? ($this->hasArgument($part) || str_contains($part, "\x01")) : ($this->hasArgument($part) &&
+			if (preg_match('/^(?:`|\$\()/', $part) ? ($this->readsWrittenFile($part) || $this->hasArgument($part) || str_contains($part, "\x01")) : ($this->hasArgument($part) &&
 				((preg_match('/^\$\{?(\w+)/', $part, $match) && ($this->names[$match[1]] ?? false)) || preg_match('/^\$\{\w+#/', $part)))) {
 				return [$leads, true];
 			}
@@ -995,6 +1000,28 @@ class TholdCommand {
 	}
 
 	/**
+	 * Reports whether an expansion prints a file that the command names in another place too, or by a
+	 * variable. The command can have written the value to that file.
+	 *
+	 * @param string $text The expansion.
+	 *
+	 * @return bool True when it does.
+	 */
+	private function readsWrittenFile(string $text): bool {
+		if (!preg_match('/^(?:`|\$\()\s*(?:(?:\/usr)?\/bin\/)?(?:cat|head|tail)\s(.*)[`)]$/s', $text, $match)) {
+			return false;
+		}
+
+		foreach (preg_split('/[\s"\']+/', $match[1], -1, PREG_SPLIT_NO_EMPTY) as $file) {
+			if (str_contains($file, '$') || (!str_starts_with($file, '-') && preg_match_all('/(?<![\w.-])' . preg_quote(basename($file), '/') . '(?![\w.-])/', $this->command) > 1)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Reports whether an expansion gives the output of a program, which can lead to a value by way of a
 	 * file or the environment. The usual programs that print a date, a name or a number cannot.
 	 *
@@ -1004,10 +1031,9 @@ class TholdCommand {
 	 */
 	private function isOutput(string $text): bool {
 		if (preg_match('/^(?:`|\$\((?!\())/', $text)) {
-			$names = 'date|echo|printf|hostname|uname|id|whoami|pwd|nproc|seq|dirname|basename|pgrep|pidof|which';
+			$names = 'date|echo|printf|hostname|uname|id|whoami|pwd|nproc|seq|dirname|basename|pgrep|pidof|which|mktemp';
 
-			if (!preg_match('/>(?!\s*(?:&|\/dev\/null\b))|\b(?:tee|touch|cp|mv|ln|dd|sponge|install|mkdir|tar|curl|wget|rsync|sed|awk|sort)\b/', $this->command)) {
-				// The command writes no file, so a file cannot hold the value
+			if (!$this->readsWrittenFile($text)) {
 				$names .= '|cat|head|tail';
 			}
 
@@ -1104,7 +1130,7 @@ class TholdCommand {
 			if (preg_match('/^(\w+)\+?=(.*)$/s', $word['text'], $match)) {
 				$this->noteVariable($match[1], $match[2], $word);
 
-				if ($this->tagged && str_starts_with($match[1], 'THOLD_')) {
+				if ($this->tagged && preg_match('/^(?:THOLD_|\w+\+?=THOLD_)/', $word['text'])) {
 					$this->fail('stored');
 				}
 			}
@@ -1161,7 +1187,7 @@ class TholdCommand {
 	 * @return void
 	 */
 	private function noteVariable(string $name, string $value, array $word): void {
-		if ($word['tag'] || $word['variable']) {
+		if ($word['tag'] || $word['variable'] || ($this->tagged && $word['raw'])) {
 			$this->names[$name] = ($this->names[$name] ?? false) || $word['raw'];
 		}
 

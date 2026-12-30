@@ -55,7 +55,7 @@ class TholdCommandPolicy {
 
 	/** Options of these commands without a value, and with one in the next word. */
 	private const LAUNCHER_FLAGS  = '/^(?:-[ditqPTfS]+|--[\w-]+=.*|--(?:rm|detach|interactive|stdin|tty|privileged|init|read-only|quiet|no-healthcheck|no-deps|scope|collect|pty|pipe|wait|no-block))$/s';
-	private const LAUNCHER_VALUES = '/^(?:-[dit]*[euwvpnhmlaco]|--(?:env|user|workdir|volume|publish|name|network|namespace|entrypoint|env-file|hostname|memory|cpus|label|restart|platform|mount|device|add-host|dns|shm-size|tmpfs|ulimit|cap-add|cap-drop|security-opt|log-driver|log-opt|pull|container|context|image|unit|property|uid|gid|file))$/';
+	private const LAUNCHER_VALUES = '/^(?:-[dit]*[euwvpnhmlaco]|--(?:env|user|workdir|volume|publish|name|network|namespace|entrypoint|env-file|hostname|memory|cpus|label|restart|platform|mount|device|add-host|dns|net|gpus|shm-size|tmpfs|ulimit|cap-add|cap-drop|security-opt|log-driver|log-opt|pull|container|context|image|unit|property|uid|gid|file))$/';
 
 	/** Modules of Python that take code as an argument. */
 	private const CODE_MODULES = ['timeit', 'pdb', 'trace', 'cProfile', 'profile', 'code', 'IPython'];
@@ -474,14 +474,14 @@ class TholdCommandPolicy {
 			// cmd.exe takes an option without a space in front of it, as in cmd.exe/c
 			$word = str_replace('\\', '/', strtolower(ltrim($word, '@')));
 			$word = (string) preg_replace('/((?:^|\/)cmd|\.(?:exe|com|cmd|bat))[\/;,=].*$/', '$1', $word);
-
-			if (str_contains($word, '%')) {
-				return '';
-			}
 		}
 
 		$name = basename($word);
 		$name = (string) preg_replace('/\.(?:exe|com|cmd|bat)$/i', '', $name);
+
+		if ($this->windows && str_contains($name, '%')) {
+			return '';
+		}
 
 		// The shell makes the name from the rest: a variable, a pattern, a list in braces or an element of an array
 		if (preg_match('/[$`\x01*?\[{(]/', $name)) {
@@ -1065,7 +1065,20 @@ class TholdCommandPolicy {
 			}
 
 			$first = strtolower($words[0]['text'] ?? '');
-			$words = array_slice($words, str_contains($first, '==') ? 1 : (in_array($first, ['exist', 'defined', 'errorlevel'], true) ? 2 : 3));
+			$next  = $words[1]['text'] ?? '';
+
+			if (str_ends_with($first, '==')) {
+				// The text to compare with is empty, or it is the next word
+				$this->check(array_slice($words, 1));
+			}
+
+			if (str_contains($first, '==') && !str_ends_with($first, '==')) {
+				$words = array_slice($words, 1);
+			} elseif (str_contains($first, '==') || in_array($first, ['exist', 'defined', 'errorlevel'], true) || preg_match('/^==./', $next)) {
+				$words = array_slice($words, 2);
+			} else {
+				$words = array_slice($words, 3);
+			}
 		}
 
 		return $words;
