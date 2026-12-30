@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thold 2.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-29 22:17-0800\n"
+"POT-Creation-Date: 2026-12-29 22:49-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1320,7 +1320,7 @@ msgid "a replacement tag or a THOLD_ variable stands in the format of printf.  W
 msgstr ""
 
 #: includes/notify.php
-msgid "a replacement tag or a THOLD_ variable stands where it cannot be passed as text, for example in the name of a file behind > or <, in ${ }, $(( )) or [[ ]], where the shell expects a number, behind a backslash, or in a variable or $( ) without double quotes around it."
+msgid "a replacement tag or a THOLD_ variable stands where it cannot be passed as text, for example in the name of a file behind > or <, in ${ }, $(( )) or [[ ]], where the shell expects a number, behind a backslash, or in a variable or $( ) without double quotes around it; or the command has an expansion, a calculation or a list of the shell that Thold does not follow, such as ${!NAME}."
 msgstr ""
 
 #: includes/notify.php
@@ -1328,7 +1328,7 @@ msgid "a replacement tag stands where the program could read its text as an opti
 msgstr ""
 
 #: includes/notify.php
-msgid "it has a replacement tag and also a function, an array, or a shell command such as read, let or alias."
+msgid "it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow."
 msgstr ""
 
 #: includes/notify.php

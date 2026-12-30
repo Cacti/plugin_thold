@@ -291,6 +291,20 @@ whether the value stays text:
 - use `sudo`, `env`, `timeout` and similar commands with an option that Thold does
   not know or whose value can be empty, or `${ }` with more than a name and a plain default.
 
+A command with a `THOLD_` variable that holds text can do more, but only what Thold
+can follow.  It can use `${THOLD_NOTES:0:50}`, `%%`, `##`, `/` and `:-` in `${ }`, an array,
+`read`, a function written as `name() { }`, and `$(( ))` with numbers, signs and
+variables that hold no value.  Thold refuses, also when the command would be harmless:
+
+- `${!NAME}` and any other `${ }`, `BASH_ARGV`, `FUNCNAME` and similar lists of the
+  shell, and `$(( ))` with an element of an array or the output of a program other
+  than `date`, `cat`, `stat -c %Y` and similar;
+- the words `function`, `select`, `coproc`, `let` and `alias`, and `for NAME do` on one
+  line.  Write `name() { }`, `N=$((N + 1))` and `for NAME in "$@"; do`;
+- a shell, a database client or another program that reads code from its input,
+  unless its input is a here-document, a file that the command only names there, or the text of
+  `echo` or `printf` without a value.
+
 The form does not save such a command.  A tag that another plugin adds is checked
 when the command runs.  Thold does not run a command that was saved by an earlier
 version either; the Cacti log then has a line with the Threshold's number and the

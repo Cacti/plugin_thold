@@ -849,7 +849,7 @@ it('a command without a tag is run as it is', function (string $command) {
 })->with([
 		'quotes'           => ["/bin/sh -c 'echo \"oops\"; exit 1'"],
 		'open quote'       => ["echo it's"],
-		'ansi quotes'      => ["printf \$'\\'' \$THOLD_HOSTNAME `a \\` b`"],
+		'ansi quotes'      => ["printf \$'\\'' \$THOLD_ID `a \\` b`"],
 		'variable in sh'   => ["sh -c 'echo \"\$THOLD_NOTES\"'"],
 		'other backticks'  => ['echo "`date \"+%H\"` $THOLD_NOTES"'],
 		'number in sh'     => ['sh -c "echo $THOLD_ID ${THOLD_HI}"'],
@@ -1178,6 +1178,139 @@ it('a number in front of a target is kept apart from it', function () {
 
 		expect($bound->text())->toBe('logger 5 >FILE "${THOLD_VALUE_1}"');
 });
+
+/**
+ * The constructs of the bash and dash manuals that can read text again, or that Thold does not follow. V stands for
+ * a value: a tag, a THOLD_ variable, a copy of it or an argument of the shell.
+ *
+ * @return array<string, array{0: string}>
+ */
+function thold_test_thold_command_execution_constructs(): array {
+		$forms = [
+			// Parameter expansion
+			'${!X}', '${!X*}', '${!X@}', '${!X[@]}', '${!X[*]}', '${!#}', '${!1}', '${!@}', '${!*}', '${!?}', '${!-}', '${!X:-a}', '${!#:-a}', '${!X:0:1}', '${!X@P}',
+			'${X@P}', '${X@E}', '${X@A}', '${X@a}', '${X@K}', '${X@k}', '${@@P}', '${1@P}', '${X[@]@P}',
+			'${X:Y}', '${X:Y:1}', '${X:0:Y}', '${X: -Y}', '${X:$#:Y}', '${@:Y}', '${@:1:Y}', '${*:Y}', '${X[Y]}', '${#X[Y]}', '${X[Y]:-a}', '${X[$Y]}', '${X[${!Y}]}',
+			'${X:-${!Y}}', '${X:=${!#}}', '${X:+${Y@P}}', '${X#${!Y}}', '${X/a/${!Y}}', '${X:-$(eval "$Y")}', '${X:-`eval "$Y"`}', '${X:-$((Y[0]))}', '${X:-$[Y]}',
+			'${(e)X}', '${(P)X}', '${=X}', '${~X}', '${^X}', '${${X}}', '${ echo a; }', '${|REPLY=a; }', '${.sh.command}', '$X[Y[0]]',
+			// Calculation
+			'$((${!#}))', '$((${!X}))', '$((${!X[0]}))', '$((X[0]))', '$((X[Y]))', '$((${X[0]}))', '$((${X:-a}))', '$((${X:0:1}))', '$(($(printenv X)))', '$((`printenv X`))', '$((X=Y[0]))', "$(('a'))", '$(("X"))', '$((${#X[@]}))',
+			'$[${!#}]', '$[X[0]]', '$[$(printenv X)]',
+			// Arrays of the shell that hold a command or its arguments
+			'$BASH_ARGV', '${BASH_ARGV}', '${BASH_ARGV[0]}', '${BASH_ARGV[@]}', '${BASH_ARGC[0]}', '$BASH_COMMAND', '$BASH_EXECUTION_STRING', '${BASH_SOURCE[0]}', '${BASH_LINENO[0]}', '${BASH_ALIASES[a]}', '${BASH_CMDS[a]}', '${BASH_REMATCH[1]}', '${BASH_ARGV0}', '$FUNCNAME', '${FUNCNAME[0]}', '${DIRSTACK[0]}', '$COMP_LINE', '${COMP_WORDS[0]}', '$READLINE_LINE', '${COPROC[0]}', '$argv', '${argv[1]}', '$funcstack',
+			// Quotes that shells do not end in the same place
+			"\$'\\''",
+		];
+
+		$commands = [
+			'function f { true; }', 'function f() { true; }', 'function f (( 1 ))', 'function f [[ a ]]', 'function f case a in a) true;; esac', 'function f if true; then true; fi', 'function f while false; do true; done', 'function f for i in a; do true; done', 'function f ( true )', "function f\n{ true; }",
+			'for X do true; done', 'for X do [[ a ]]; done', 'for X do [[ X[0] -eq 1 ]]; done', 'for X do case a in a) true;; esac; done', 'for X do (( 1 )); done', 'for X do if true; then true; fi; done', 'for X do { true; }; done', 'for X do for i in a; do true; done; done',
+			'select X in a; do true; done', 'coproc true', 'coproc [[ a ]]', 'coproc X { true; }', 'time coproc true', '! function f { true; }', '{ function f { true; }; }', '( function f { true; } )', 'if true; then function f { true; }; fi',
+			'let 1', 'let X=1', 'builtin let 1', 'command let 1', 'alias a=true', 'compgen -W a', 'complete -W a b', 'bind a', 'enable -n a', 'hash a', 'fc -l', 'jobs -x true',
+			'declare -i X', 'declare -n X=Y', 'local -i X', 'typeset -i X', 'export -n X',
+			'((X[0]))', '((${!#}))', '(( $(printenv X) ))', 'for ((i = X[0]; i < 1; i++)); do true; done', 'for ((i = ${!#}; i < 1; i++)); do true; done',
+			'X[Y[0]]=1', 'X[${!#}]=1', 'X[$(printenv Y)]=1', '[[ X[0] -eq 1 ]]', '[[ ${!#} -eq 1 ]]', '[[ -v X[0] ]]', '[[ -v ${!#} ]]', 'echo a [[ b', 'true @(a|b)', 'true {X}> /dev/null',
+			'eval "$(printenv X)"', 'sh -c "$(printenv X)"', '{eval,"$X"}', '$(printenv X) a', '`printenv X` a', '${X[0]} a', '${!X} a', 'foreach X (a) true; end', 'repeat 1 true', 'nocorrect true', 'noglob true', 'emulate sh -c true',
+			"echo 'a", 'echo "a', 'echo `a', 'echo $(a', 'echo ${a', 'echo $((1',
+		];
+
+		foreach ($forms as $form) {
+			$commands[] = 'echo ' . $form;
+
+			if (!str_contains($form, "'")) {
+				$commands[] = 'echo "' . $form . '"';
+				$commands[] = 'cat <<E' . "\n" . $form . "\nE";
+				$commands[] = 'sh -c \'echo "' . $form . '"\' x a';
+			}
+		}
+
+		return array_map(static fn (string $command): array => [$command], array_combine($commands, $commands));
+}
+
+it('what Thold does not follow in a shell is refused beside a value', function (string $command) {
+		$shown = [];
+
+		foreach (['logger "<DESCRIPTION>"', 'logger "$THOLD_NOTES"', 'X="$THOLD_NOTES"', 'set -- "$THOLD_NOTES"'] as $value) {
+			if (thold_check_command($value . "\n" . $command)->problem() === '') {
+				$shown[] = $value;
+			}
+		}
+
+		expect($shown)->toBe([]);
+		expect(thold_check_command($command)->problem())->toBe('');
+		expect(thold_check_command($command . "\nlogger \"\$THOLD_ID\"")->problem())->toBe('');
+
+})->with(thold_test_thold_command_execution_constructs());
+
+it('a value that comes back as the output of a program stays a value', function (string $set) {
+		foreach (['eval "$Y"', 'sh -c "$Y"', 'echo $((Y))', 'echo "${HOME:Y}"', 'echo "$HOME[$Y]"', '[[ Y -eq 1 ]]', '[ "$Y" -eq 1 ]', 'true >& "$Y"', 'read "$Y"', 'printf -v "$Y" x', 'print -v "$Y"', 'printf "$Y"', 'echo "$Y" | sh', 'sh <<< "$Y"', 'echo "$Y" > >(sh)', 'exit "$Y"', 'export "$Y"'] as $use) {
+			expect([$use, thold_check_command($set . '; ' . $use)->problem()])->not->toBe([$use, '']);
+			expect([$use, thold_check_command(substr($set, 0, (int) strrpos($set, 'Y=')) . str_replace(['"$Y"', '(Y)', ':Y', '[$Y]', '[[ Y'], ['"' . substr($set, (int) strrpos($set, 'Y=') + 2) . '"', '(' . substr($set, (int) strrpos($set, 'Y=') + 2) . ')', ':$THOLD_NOTES', '[$THOLD_NOTES]', '[[ THOLD_NOTES'], $use))->problem()])->not->toBe([$use, '']);
+		}
+
+		expect(thold_check_command($set . '; logger -- "$Y"')->problem())->toBe('');
+		expect(thold_check_command($set . '; logger -- "<DESCRIPTION>"; echo $((Y))')->problem())->toBe('position');
+
+})->with([
+		'printenv'           => ['logger "$THOLD_NOTES"; Y=$(printenv THOLD_NOTES)'],
+		'printenv, no name'  => ['logger "$THOLD_NOTES"; Y=$(printenv | tail -1)'],
+		'env'                => ['logger "$THOLD_NOTES"; Y=$(env | tail -1)'],
+		'env in backticks'   => ['logger "$THOLD_NOTES"; Y=`env`'],
+		'/proc'              => ['logger "$THOLD_NOTES"; Y=$(cat /proc/self/environ)'],
+		'export -p'          => ['logger "$THOLD_NOTES"; Y=$(export -p)'],
+		'set'                => ['logger "$THOLD_NOTES"; Y=$(set)'],
+		'file it wrote'      => ['echo "$THOLD_NOTES" > /tmp/f; Y=$(cat /tmp/f)'],
+		'file in a variable' => ['echo "$THOLD_NOTES" > "$F"; Y=$(cat "$F")'],
+		'file by tee'        => ['echo "$THOLD_NOTES" | tee /tmp/f; Y=$(head -1 /tmp/f)'],
+]);
+
+it('a program that reads its input as code does not get a value as its input', function (string $program) {
+		foreach (['<DESCRIPTION>', '$THOLD_NOTES', '$X', '$1'] as $value) {
+			foreach (['echo "@" | %', 'printf "%s\n" "@" | %', '% <<< "@"', '{ echo a; echo "@"; } | %', '(echo "@") | %', 'echo "@" | cat | %', 'echo "@" | { %; }', 'echo a | tee "x@" | %', "% <<E\n@\nE", 'for i in "@"; do echo "$i"; done | %', '% < <(echo "@")', 'echo "@" > >(%)', 'printenv THOLD_NOTES | %', 'env | %; logger "@"', '% <<< "$(printenv THOLD_NOTES)"'] as $way) {
+				$command = 'set -- "$THOLD_NOTES"; X="$THOLD_NOTES"; ' . str_replace(['%s', '%', "\2", '@'], ["\2", $program, '%s', $value], $way);
+
+				expect([$command, thold_check_command($command)->problem()])->not->toBe([$command, '']);
+			}
+		}
+
+})->with(['sh', 'bash -s', 'dash', 'sh -', 'sh /dev/stdin', 'mysql db', 'psql', 'python3 -', 'python3', 'php', 'perl', 'ruby', 'node', 'ssh h', 'su u', 'sudo sh', 'env bash', 'at now', 'crontab -', 'bc', 'xargs sh -c', 'xargs -I{} sh -c "{}"', 'xargs -n 1 eval', 'xargs -I % sh -c %', 'sh -c "mysql db"', 'sh -c sh', 'awk -f -', '. /dev/stdin', 'sqlite3 a.db', 'parallel']);
+
+it('a THOLD_ variable can stand beside what Thold follows', function (string $command) {
+		expect(thold_check_command($command)->problem())->toBe('');
+
+})->with([
+		'calculation'               => ['logger "$THOLD_NOTES $((THOLD_ID * 8)) $(( $THOLD_ID + 1 ))"'],
+		'counter in a file'         => ['C=$(cat /tmp/c); C=$((C + 1)); echo $C > /tmp/c; logger "$THOLD_NOTES"'],
+		'calculation with the time' => ['logger "$(( $(date +%s) - 60 )) $THOLD_NOTES"'],
+		'number with a base'        => ['H=$(date +%H); [ $((10#$H)) -gt 8 ] && logger "$THOLD_NOTES"'],
+		'number of arguments'       => ['logger "$THOLD_NOTES" $(($# + $?))'],
+		'numbered loop'             => ['for ((i = 0; i < 3; i++)); do logger "$THOLD_NOTES"; done'],
+		'part of the text'          => ['logger "${THOLD_NOTES:0:50} ${THOLD_HOSTNAME%%.*} ${THOLD_NOTES//a/b} ${#THOLD_NOTES} ${THOLD_NOTES:-none} ${THOLD_NOTES^^}"'],
+		'default in quotes'         => ['logger "${THOLD_NOTES:-"no notes"}"'],
+		'line break'                => ["printf '%s' \"\$THOLD_NOTES\"\$'\\n'"],
+		'element of an array'       => ['a=(1 "$THOLD_NOTES"); logger -- "${a[1]}" "${a[@]}"'],
+		'exit code of a pipe'       => ['logger "$THOLD_NOTES" | cat; exit ${PIPESTATUS[0]}'],
+		'text in brackets'          => ['logger "$THOLD_HOSTNAME [$THOLD_NOTES]"'],
+		'number in brackets'        => ['logger "$THOLD_HOSTNAME[$THOLD_ID]"'],
+		'case'                      => ['case "$THOLD_NOTES" in *a*) logger x;; esac'],
+		'numbers for bc'            => ['X=$(echo "$THOLD_ID * 8" | bc); logger "$THOLD_NOTES $X"'],
+		'document for a shell'      => ["sh <<'E'\nlogger -- \"\$THOLD_NOTES\"\nE"],
+		'xargs'                     => ['echo "$THOLD_HOSTNAME" | xargs -r -n 1 /opt/x.sh'],
+		'program in a variable'     => ['S=/opt/x.sh; $S "$THOLD_NOTES"; "${S}" "$THOLD_NOTES"'],
+		'quotes for a value'        => ['logger "${THOLD_NOTES@Q}"'],
+		'default in a calculation'  => ['C=$(cat /tmp/c); C=$((${C:-0} + 1)); echo $C > /tmp/c; logger "$THOLD_NOTES"'],
+		'age of a file'             => ['N=$(( $(date +%s) - $(stat -c %Y /tmp/f) )); [ $N -gt 60 ] && logger "$THOLD_NOTES"'],
+		'xargs with a place'        => ['echo "$THOLD_HOSTNAME" | xargs -I{} /opt/x.sh {}'],
+		'file for a database'       => ['mysql db < /opt/x.sql; logger "$THOLD_NOTES"'],
+		'date for a database'       => ['echo "insert into t values ($THOLD_ID, \'$(date)\')" | mysql db; logger "$THOLD_NOTES"'],
+		'list of cron'              => ['crontab -l | grep x; logger "$THOLD_NOTES"'],
+		'program found by which'    => ['$(which logger) "$THOLD_NOTES"'],
+		'other variable in sh -c'   => ['sh -c "/opt/x.sh $HOME"; logger "$THOLD_NOTES"'],
+		'array with names'          => ['declare -A m; m[a]=b; logger "$THOLD_NOTES"'],
+		'no input at all'           => ['vtysh -c "show x"; logger "$THOLD_NOTES"'],
+		'read'                      => ['echo "$THOLD_NOTES" | while IFS= read -r l; do logger -- "$l"; done'],
+		'document for mail'         => ["cat <<E | sendmail -t\nSubject: \$THOLD_HOSTNAME\n\n\$THOLD_NOTES\nE"],
+]);
 
 it('the log shows how to write the format of printf', function () {
 		expect(thold_command_problem_text('format'))->toContain('Write %s there,');

@@ -46,7 +46,13 @@ class TholdCommandPolicy {
 
 	/** Shell commands that store text, start a function or run something later. */
 	private const STORING_COMMANDS = [
-		'read', 'mapfile', 'readarray', 'getopts', 'function', 'coproc', 'select', 'alias', 'let', 'compgen', 'complete', 'bind', 'enable', 'jobs', 'fc', 'hash'
+		'read', 'mapfile', 'readarray', 'getopts', ...self::UNFOLLOWED_COMMANDS
+	];
+
+	/** The ones among them that Thold does not follow with any value, among them words of zsh and ksh. */
+	private const UNFOLLOWED_COMMANDS = [
+		'function', 'coproc', 'select', 'alias', 'let', 'compgen', 'complete', 'bind', 'enable', 'jobs', 'fc', 'hash',
+		'foreach', 'repeat', 'nocorrect', 'noglob', 'emulate', 'functions', 'autoload', 'vared', 'sched', 'zle', 'zmodload', 'zparseopts', 'zformat', 'zstyle', 'zpty', 'enum', 'namespace'
 	];
 
 	/** Commands that start a program somewhere else, often a shell that they find in their arguments. */
@@ -221,11 +227,13 @@ class TholdCommandPolicy {
 	private bool $reads_input = false;
 
 	/**
-	 * @param bool    $tagged  Whether a value stands anywhere in the whole command.
+	 * @param bool    $tagged  Whether a tag stands anywhere in the whole command.
 	 * @param Closure $scan    Checks shell code that a program is given: takes the code, returns its problem or ''.
 	 * @param bool    $windows Whether cmd.exe runs the command.
+	 * @param bool    $follows Whether the whole command has a value or a THOLD_ variable that holds text.
+	 * @param bool    $known   Whether the input of this command is a here-document or text without a value.
 	 */
-	public function __construct(private bool $tagged, private Closure $scan, private bool $windows = false) {
+	public function __construct(private bool $tagged, private Closure $scan, private bool $windows = false, private bool $follows = true, private bool $known = false) {
 	}
 
 	/** @return string The first problem, one of thold_command_problem_text()'s keys, or ''. */
@@ -301,11 +309,20 @@ class TholdCommandPolicy {
 			}
 		}
 
+		if (!$this->tagged && $words === [] && preg_match('/^\w+\[\w+\]\+?=/', $program['text'])) {
+			// It sets an element of an array
+			return;
+		}
+
+		if ($this->follows && ($program['brace'] || ($name === '' && !preg_match('/^(?:\$(?:\w+|\{\w+\})|(?:\$\(|`)(?:which|command -v) [\w.\/-]+[)`])$/', $program['text'])))) {
+			$this->fail('unknown');
+		}
+
 		if ($name === '') {
 			// The program is known only when the command runs, and an empty variable makes the next word the program
 			$this->failUnknown();
 		} elseif (in_array($name, self::STORING_COMMANDS, true)) {
-			if ($this->tagged || $this->hasValue($words) || ($name === 'let' && $this->hasName($words))) {
+			if ($this->tagged || $this->hasValue($words) || ($this->follows && in_array($name, self::UNFOLLOWED_COMMANDS, true))) {
 				$this->fail('stored');
 			}
 		} elseif ($this->windows && in_array($name, ['for', 'start', 'call'], true)) {
@@ -377,7 +394,9 @@ class TholdCommandPolicy {
 				$this->fail('position');
 			}
 		} else {
-			if (in_array($name, self::INPUT_COMMANDS, true) || ($name === 'rrdtool' && ($words[0]['text'] ?? '') === '-')) {
+			if ($name === 'xargs') {
+				$this->checkXargs($words);
+			} elseif ((in_array($name, self::INPUT_COMMANDS, true) && ($name !== 'crontab' || ($words[0]['text'] ?? '') !== '-l')) || ($name === 'rrdtool' && ($words[0]['text'] ?? '') === '-')) {
 				$this->readInput();
 			}
 
@@ -443,7 +462,9 @@ class TholdCommandPolicy {
 	 * @return void
 	 */
 	private function checkNames(array $words): void {
-		if (($this->tagged || $this->hasValue($words) || $this->hasName($words)) && preg_grep('/^-[A-Za-z]*[aAin]/', array_column($words, 'text'))) {
+		$options = $this->tagged || $this->hasValue($words) || $this->hasName($words) ? 'aAin' : 'in';
+
+		if ($this->follows && preg_grep('/^-[A-Za-z]*[' . $options . ']/', array_column($words, 'text'))) {
 			$this->fail('stored');
 		}
 
@@ -453,7 +474,7 @@ class TholdCommandPolicy {
 			if (!self::isAssignment($word['text'])) {
 				$this->checkCode([$word]);
 
-				if (($this->tagged || $word['named']) && str_contains($word['text'], '[')) {
+				if ($this->follows && str_contains($word['text'], '[')) {
 					// The name of an element holds a calculation
 					$this->fail('position');
 				}
@@ -503,8 +524,31 @@ class TholdCommandPolicy {
 	private function readInput(): void {
 		$this->reads_input = true;
 
-		if ($this->tagged) {
+		if ($this->follows && !$this->known) {
 			$this->fail('code');
+		}
+	}
+
+	/**
+	 * Checks xargs, which makes arguments of its input. That is safe only for a program that takes no code.
+	 *
+	 * @param array<int, Word> $words Its arguments.
+	 *
+	 * @return void
+	 */
+	private function checkXargs(array $words): void {
+		while (preg_match('/^-(?:[0rtx]+|[nLPsdI])$|^-[nLPs]\d+$|^-I[{}%@]+$/', $words[0]['text'] ?? '')) {
+			$option = array_shift($words)['text'];
+
+			if (preg_match('/^-[nLPsdI]$/', $option)) {
+				array_shift($words);
+			}
+		}
+
+		$name = $this->name($words[0]['text'] ?? 'echo');
+
+		if ($this->tagged || $name === '' || str_starts_with($name, '-') || $this->isListed($name) || in_array($name, [...self::STORING_COMMANDS, ...self::INPUT_COMMANDS], true)) {
+			$this->readInput();
 		}
 	}
 
@@ -588,7 +632,7 @@ class TholdCommandPolicy {
 	 */
 	private function checkCode(array $words, bool $shell = false): void {
 		foreach ($words as $word) {
-			if ($word['tag'] || $word['variable'] || ($this->tagged && $word['expands'])) {
+			if ($word['tag'] || $word['variable'] || ($this->follows && $word['expands'])) {
 				$this->fail('code');
 			}
 		}
@@ -742,7 +786,7 @@ class TholdCommandPolicy {
 						break;
 					}
 				} elseif (str_contains($known['attached'] ?? '', $letter)) {
-					if ($word['tag'] || ($this->tagged && $word['expands'])) {
+					if ($word['tag'] || ($this->follows && $word['expands'])) {
 						$this->fail('code');
 					}
 
@@ -823,7 +867,7 @@ class TholdCommandPolicy {
 			return;
 		}
 
-		if ($word !== null && ($word['tag'] || ($this->tagged && $word['expands'])) && preg_match('/^[\x01$`]/', $word['text'])) {
+		if ($word !== null && ($word['tag'] || ($this->follows && $word['expands'])) && preg_match('/^[\x01$`]/', $word['text'])) {
 			$this->fail('code');
 		}
 	}
@@ -1028,11 +1072,11 @@ class TholdCommandPolicy {
 				$this->fail('position');
 			}
 
-			if ($this->tagged && $word['expands'] && $next !== null && preg_match('/^\w+\[/', $next['text'])) {
+			if ($this->follows && $word['expands'] && $next !== null && preg_match('/^\w+\[/', $next['text'])) {
 				$this->fail('position');
 			}
 
-			if ($this->tagged && $word['text'] === '-v' && $next !== null && ($next['expands'] || str_contains($next['text'], '['))) {
+			if ($this->follows && $word['text'] === '-v' && $next !== null && ($next['expands'] || str_contains($next['text'], '['))) {
 				// The name of an element holds a calculation
 				$this->fail('position');
 			}

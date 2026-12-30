@@ -27,6 +27,7 @@
 * issue#1039: Bound synchronous poller sample queries and evaluation batches, and log skipped launches and poller overruns
 * issue#1056: Exercise the acknowledgment prompt from the CLI and verify device counts and host status restoration
 * issue#1066: Report Threshold unavailable when an Acknowledge, Suspend or Resume Notifications action is not allowed, and show percentage baseline deviations without the data source's units
+* issue#1074: Do not save or run a trigger command with a replacement tag or a THOLD_ variable that holds text when it also has shell syntax that Thold does not follow, such as ${!NAME}, the word function, or a calculation with an element of an array, or when it gives such a variable to a program that reads its input as code
 * issue#1074: Put a space in front of a replacement value that starts with a dash and is no number, where a trigger command could read it as an option
 * issue#1074: Log once after an upgrade which Thresholds and Threshold Templates have a trigger command that will not be run, with the reason
 * issue#1074: Refuse a replacement tag in a trigger command where curl could read its text as the name of a file, write brackets and spaces of a value in an address for curl as %5B and %20, and know more programs that read code, such as jq, ansible-playbook and smbclient
