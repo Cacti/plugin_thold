@@ -4,6 +4,7 @@
 
 * issue#1072: Notify a Time Based breach once and then only at the re-alert interval, also when the window is no longer than the trigger, and send the restoral after the breaches have left the window
 * issue#1072: Send the warning list the text of a Time Based or Baseline alert when the alert has no recipients of its own
+* issue#1072: Let running Threshold Daemon workers pick up changed settings such as Disable All Thresholds
 * issue#1070: Keep the State filter of a notification list's Thresholds tab beside the other filters and the user's graph permissions
 * Restore Linklight state styles, improve status and notification-list contrast, and use the same state styles for row pills and legends
 * Restore readable graph-side lists in Paper Plane and Graph Data labels in Paper Plane and Sunrise

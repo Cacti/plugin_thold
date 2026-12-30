@@ -120,6 +120,8 @@ $cnn_id = thold_db_reconnect($cnn_id);
 
 while (true) {
 	if (thold_db_connection()) {
+		thold_daemon_forget_settings();
+
 		// Prime the 'thold_daemon_debug' value
 		$daemon_debug = read_config_option('thold_daemon_debug', true);
 
