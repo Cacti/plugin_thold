@@ -70,7 +70,7 @@ it('caller parameters are bound before the graph id parameter', function ($funct
 		$call = CactiStubs::callsTo('db_fetch_assoc_prepared')[0];
 
 		expect($call['params'])->toBe([3, 7]);
-		expect($call['sql'])->toContain('td.thold_type = ? AND  gl.id = ?');
+		expect($call['sql'])->toContain('(td.thold_type = ?) AND  gl.id = ?');
 	
 })->with(function () {
 		return [
@@ -214,5 +214,63 @@ it('policy where is applied when permissions are not simple', function ($functio
 			'thresholds' => ['get_allowed_thresholds'],
 			'logs'       => ['get_allowed_threshold_logs'],
 		];
+	
+});
+
+it('a condition with an OR stays beside the graph and permission conditions', function ($function) {
+		CactiStubs::$configOptions['auth_method'] = 1;
+		CactiStubs::willReturn('get_simple_graph_perms', false);
+		$_SESSION['sess_user_id'] = 9;
+
+		$total = 0;
+		$function('td.thold_alert > 0 OR td.bl_alert > 0', 'td.name', '', $total, 0, 42);
+
+		unset($_SESSION['sess_user_id']);
+
+		expect(CactiStubs::callsTo('get_policy_where')[0]['sql'])
+			->toMatch('/^WHERE \(td\.thold_alert > 0 OR td\.bl_alert > 0\) AND\s+gl\.id = \?$/');
+	
+})->with(function () {
+		return [
+			'thresholds' => ['get_allowed_thresholds'],
+			'logs'       => ['get_allowed_threshold_logs'],
+		];
+	
+});
+
+it('a device condition with an OR stays beside the other conditions', function () {
+		CactiStubs::$configOptions['auth_method'] = 1;
+		CactiStubs::willReturn('get_simple_device_perms', false);
+		$_SESSION['sess_user_id'] = 9;
+
+		$total = 0;
+		thold_get_allowed_devices('h.id = 1 OR h.id = 2', 'description', '', $total, 0, 7);
+
+		unset($_SESSION['sess_user_id']);
+
+		expect(CactiStubs::callsTo('get_policy_where')[0]['sql'])
+			->toMatch('/^WHERE \(h\.id = 1 OR h\.id = 2\) AND\s+h\.id = 7$/');
+	
+});
+
+it('each state filter of a notification list is one condition', function (string $state, string $condition) {
+		expect(thold_notify_list_state_filter($state))->toBe($condition);
+	
+})->with(function () {
+		return [
+			'all'       => ['-1', ''],
+			'unknown'   => ['x', ''],
+			'disabled'  => ['0', "td.thold_enabled = 'off'"],
+			'breached'  => ['1', '(td.thold_alert != 0 OR td.bl_alert > 0)'],
+			'enabled'   => ['2', "td.thold_enabled = 'on'"],
+			'triggered' => ['3', '((td.thold_alert != 0 AND td.thold_fail_count >= td.thold_fail_trigger) OR (td.bl_alert > 0 AND td.bl_fail_count >= td.bl_fail_trigger))'],
+		];
+	
+});
+
+it('the Thresholds tab of a notification list uses the state filter', function () {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/notify_lists.php');
+
+		expect($source)->toContain("thold_notify_list_state_filter(get_request_var('state'))");
 	
 });

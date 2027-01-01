@@ -304,7 +304,7 @@ it('site clause matches sites and devices without one', function () {
 it('where applies the graph permissions of the dashboard user', function () {
 		[$where, $params] = thold_dash_where([2], 'tl.time > ?', [9]);
 
-		expect($where)->toBe('WHERE (h.site_id IN (?)) AND tl.time > ?');
+		expect($where)->toBe('WHERE ((h.site_id IN (?)) AND tl.time > ?)');
 		expect($params)->toBe([2, 9]);
 		expect(thold_dash_where([]))->toBe(['WHERE 1 = 1', []]);
 
@@ -1181,7 +1181,7 @@ it('recent card labels every event', function () {
 		expect($html)->toContain('<td class="tholdDashName" title="m">m</td>');
 
 		// The per-poll Baseline and Time Based breach samples are not events
-		expect(CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql'])->toContain('WHERE tl.status NOT IN (1, 6) AND tl.time BETWEEN ? AND ?');
+		expect(CactiStubs::callsTo('db_fetch_assoc_prepared')[0]['sql'])->toContain('WHERE (tl.status NOT IN (1, 6) AND tl.time BETWEEN ? AND ?');
 
 		$labels = [];
 

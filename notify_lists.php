@@ -1445,21 +1445,7 @@ function thold_notify_list_tholds(string $header_label): void {
 
 	thold_request_validation();
 
-	$statefilter = '';
-
-	if (isset_request_var('state')) {
-		if (get_request_var('state') == '-1') {
-			$statefilter = '';
-		} elseif (get_request_var('state') == '0') {
-			$statefilter = "td.thold_enabled = 'off'";
-		} elseif (get_request_var('state') == '2') {
-			$statefilter = "td.thold_enabled = 'on'";
-		} elseif (get_request_var('state') == '1') {
-			$statefilter = '(td.thold_alert != 0 OR td.bl_alert > 0)';
-		} elseif (get_request_var('state') == '3') {
-			$statefilter = '(td.thold_alert != 0 AND td.thold_fail_count >= td.thold_fail_trigger) OR (td.bl_alert > 0 AND td.bl_fail_count >= td.bl_fail_trigger)';
-		}
-	}
+	$statefilter = thold_notify_list_state_filter(get_request_var('state'));
 
 	// if the number of rows is -1, set it to the default
 	if (get_request_var('rows') <= 0) {

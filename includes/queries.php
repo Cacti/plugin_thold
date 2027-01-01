@@ -202,6 +202,11 @@ function thold_get_order_by(array $allowed, string $default_column, string $defa
  *   resolved user id, or false when authentication is on and no user could be resolved.
  */
 function thold_allowed_sql_clauses(string $sql_where, string $order_by, int|string $sql_limit, int|string $user_id, int $graph_id, array $sql_params): array|false {
+	// The caller's condition may hold an OR; every condition added below must hold as well.
+	if ($sql_where != '') {
+		$sql_where = "($sql_where)";
+	}
+
 	if ($sql_limit != '') {
 		$sql_limit = "LIMIT $sql_limit";
 	}
@@ -441,6 +446,30 @@ function thold_get_state_filter(int|string|null $state): string {
 	}
 
 	return $statefilter;
+}
+
+/**
+ * thold_notify_list_state_filter - SQL condition (on thold_data aliased td) for the State filter of
+ * a notification list's Thresholds tab. It stands beside other conditions, so an OR in it needs
+ * parentheses of its own.
+ *
+ * @param int|string|null $state The state filter value.
+ *
+ * @return string The condition, or an empty string when every state is shown.
+ */
+function thold_notify_list_state_filter(int|string|null $state): string {
+	switch ((string) $state) {
+		case '0':
+			return "td.thold_enabled = 'off'";
+		case '1':
+			return '(td.thold_alert != 0 OR td.bl_alert > 0)';
+		case '2':
+			return "td.thold_enabled = 'on'";
+		case '3':
+			return '((td.thold_alert != 0 AND td.thold_fail_count >= td.thold_fail_trigger) OR (td.bl_alert > 0 AND td.bl_fail_count >= td.bl_fail_trigger))';
+		default:
+			return '';
+	}
 }
 
 /**
@@ -780,6 +809,11 @@ function thold_get_allowed_devices(string $sql_where = '', string $order_by = 'd
 
 	if ($order_by != '') {
 		$order_by = "ORDER BY $order_by";
+	}
+
+	// The caller's condition may hold an OR; every condition added below must hold as well.
+	if ($sql_where != '') {
+		$sql_where = "($sql_where)";
 	}
 
 	if (read_user_setting('hide_disabled') == 'on') {

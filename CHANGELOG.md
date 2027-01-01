@@ -2,6 +2,7 @@
 
 --- 2.1 ---
 
+* issue#1070: Keep the State filter of a notification list's Thresholds tab beside the other filters and the user's graph permissions
 * Restore Linklight state styles, improve status and notification-list contrast, and use the same state styles for row pills and legends
 * Restore readable graph-side lists in Paper Plane and Graph Data labels in Paper Plane and Sunrise
 
