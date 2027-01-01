@@ -3,7 +3,7 @@
 # Pinned to PHP 8.1 because that is the oldest interpreter the CI matrix
 # covers; what passes here passes on 8.2-8.4.  pcov rather than Xdebug: line
 # coverage is the only debug feature the suite needs and pcov is far cheaper.
-FROM php:8.1-cli-alpine@sha256:7949370448b0b4d9787776dc5968e0fd8d48763292344b5fbf21539441228a98
+FROM php:8.6-cli-alpine@sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a
 
 # git is needed by the changed-line coverage gate, which diffs against the
 # base branch.
