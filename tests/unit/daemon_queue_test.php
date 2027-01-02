@@ -385,3 +385,12 @@ it('remote startup and orphan removal stay on one collector', function () {
 		expect(thold_test_daemon_queue_lastCall('db_execute')['sql'])->toBe('TRUNCATE TABLE plugin_thold_daemon_data');
 	
 });
+
+it('each daemon cycle reads the settings again', function () {
+		$GLOBALS['config']['config_options_array'] = ['thold_disable_all' => ''];
+
+		thold_daemon_forget_settings();
+
+		expect($GLOBALS['config']['config_options_array'])->toBe([]);
+		expect(file_get_contents(dirname(__DIR__, 2) . '/thold_process.php'))->toMatch('/while \(true\) \{\s+if \(thold_db_connection\(\)\) \{\s+thold_daemon_forget_settings\(\);/');
+});

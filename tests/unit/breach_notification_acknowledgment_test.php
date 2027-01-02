@@ -46,7 +46,8 @@ function thold_test_breach_notification_acknowledgment_copiedToWarningList(Thres
 function thold_test_breach_notification_acknowledgment_timeBasedHistory($failures, $lastAlert) {
 		array_unshift(CactiStubs::$matchedReturns['db_fetch_cell_prepared'],
 			['SELECT COUNT(id)', $failures],
-			['SELECT time', $lastAlert ? time() - $lastAlert : false]
+			['SELECT time', $lastAlert ? time() - $lastAlert : false],
+			['SELECT tl.status', $lastAlert ? ST_NOTIFYAL : false]
 		);
 
 }

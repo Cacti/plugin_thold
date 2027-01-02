@@ -370,6 +370,19 @@ function thold_daemon_task_name(string $role): string {
 }
 
 /**
+ * thold_daemon_forget_settings - clears Cacti's cache of settings, which a command line process
+ * keeps until it ends. A daemon calls this in each cycle, so that a setting that is changed while
+ * it runs takes effect.
+ *
+ * @return void
+ */
+function thold_daemon_forget_settings(): void {
+	global $config;
+
+	$config['config_options_array'] = [];
+}
+
+/**
  * Register the long-lived process. Cacti handles stale registrations and concurrent starts.
  *
  * @param string $role Parent or child.

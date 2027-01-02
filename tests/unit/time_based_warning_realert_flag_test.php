@@ -37,7 +37,8 @@ function thold_test_time_based_warning_realert_flag_poll($lastWarning) {
 	
 		array_unshift(CactiStubs::$matchedReturns['db_fetch_cell_prepared'],
 			['SELECT COUNT(id)', 1],
-			['SELECT time', $lastWarning ? time() - $lastWarning : false]
+			['SELECT time', $lastWarning ? time() - $lastWarning : false],
+			['SELECT tl.status', ST_NOTIFYWA]
 		);
 	
 		return $scenario->poll();

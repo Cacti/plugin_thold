@@ -61,15 +61,17 @@ it('counts every logged breach in each window, alert breaches included in the wa
 		->and($counts[1]['params'])->toBe([7, ST_NOTIFYWA, ST_TRIGGERW, ST_NOTIFYRAW, $window['warning_time']]);
 });
 
-it('is due a re-alert only past the trigger, when it repeats, has notified and the interval has passed', function () {
+it('is due a re-alert only at or past the trigger, when it repeats, has notified this breach and the interval has passed', function () {
 	$now = 10000;
 
-	expect(thold_time_realert_due(4, 3, 2, 9000, 600, $now))->toBeTrue();
-	expect(thold_time_realert_due(4, 3, 2, 9000, 1000, $now))->toBeTrue();
-	expect(thold_time_realert_due(4, 3, 2, 9500, 600, $now))->toBeFalse();
-	expect(thold_time_realert_due(3, 3, 2, 9000, 600, $now))->toBeFalse();
-	expect(thold_time_realert_due(4, 3, 0, 9000, 600, $now))->toBeFalse();
-	expect(thold_time_realert_due(4, 3, 2, '', 600, $now))->toBeFalse();
+	expect(thold_time_realert_due(true, 4, 3, 2, 9000, 600, $now))->toBeTrue();
+	expect(thold_time_realert_due(true, 4, 3, 2, 9000, 1000, $now))->toBeTrue();
+	expect(thold_time_realert_due(true, 3, 3, 2, 9000, 600, $now))->toBeTrue();
+	expect(thold_time_realert_due(true, 4, 3, 2, 9500, 600, $now))->toBeFalse();
+	expect(thold_time_realert_due(true, 2, 3, 2, 9000, 600, $now))->toBeFalse();
+	expect(thold_time_realert_due(false, 4, 3, 2, 9000, 600, $now))->toBeFalse();
+	expect(thold_time_realert_due(true, 4, 3, 0, 9000, 600, $now))->toBeFalse();
+	expect(thold_time_realert_due(true, 4, 3, 2, '', 600, $now))->toBeFalse();
 });
 
 it('counts the windows when the step and fail lengths are missing (#979)', function () {

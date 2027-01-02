@@ -77,7 +77,7 @@ it('recipients receive the notification', function () {
 });
 
 it('nothing is sent without recipients', function ($recipients) {
-		expect(thold_test_thold_mail_notification_deliver($recipients))->toBe('');
+		expect(thold_test_thold_mail_notification_deliver($recipients))->not->toBe('');
 		expect(CactiStubs::$mail)->toBe([]);
 	
 })->with(function () {
@@ -100,15 +100,11 @@ it('restoral awaiting acknowledgment is mailed', function () {
 	
 });
 
-it('no message is built when there is no one to mail', function () {
-		thold_test_thold_mail_notification_deliver('');
+it('the message is returned for the other list when this one has no recipients', function () {
+		CactiStubs::$configOptions['thold_alert_text'] = 'the body';
 
-		// Composing a body resolves the device's site; skipping it must not.
-		$site_lookups = array_filter(CactiStubs::$calls, static function ($call) {
-			return strpos($call['sql'], 'FROM sites') !== false;
-		});
-
-		expect(array_values($site_lookups))->toBe([]);
+		expect(thold_test_thold_mail_notification_deliver(''))->toBe('the body');
+		expect(CactiStubs::$mail)->toBe([]);
 	
 });
 

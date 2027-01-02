@@ -589,6 +589,19 @@ function thold_update_host_status(): int {
 			FROM plugin_thold_host_failed');
 	}
 
+	// Devices whose DOWN notice waits for the end of their maintenance window. The column arrives with
+	// the upgrade; without it, a notice that falls into a window is only logged.
+	$can_withhold = db_column_exists('plugin_thold_host_failed', 'withheld');
+	$withheld     = [];
+
+	if (cacti_sizeof($failed)) {
+		foreach ($failed as $fh) {
+			if (($fh['withheld'] ?? '') == 'on') {
+				$withheld[$fh['host_id']] = true;
+			}
+		}
+	}
+
 	if (cacti_sizeof($failed)) {
 		foreach ($failed as $fh) {
 			$alert_email = read_config_option('alert_email');
@@ -857,23 +870,32 @@ function thold_update_host_status(): int {
 	}
 
 	// Lets find hosts that are down
+	$count_reached = 'status_event_count = IF(thold_failure_count > 0, thold_failure_count, ?)';
+	$count_params  = [$ping_failure_count];
+
+	if ($withheld !== []) {
+		$count_reached = '(' . $count_reached . ' OR (status_event_count > IF(thold_failure_count > 0, thold_failure_count, ?)
+				AND id IN (' . implode(', ', array_map('intval', array_keys($withheld))) . ')))';
+		$count_params[] = $ping_failure_count;
+	}
+
 	if (read_config_option('remote_storage_method') == 1) {
 		$hosts = db_fetch_assoc_prepared('SELECT *
 			FROM host
 			WHERE disabled = ""
 			AND availability_method > 0
 			AND status = ?
-			AND status_event_count = IF(thold_failure_count > 0, thold_failure_count, ?)
+			AND ' . $count_reached . '
 			AND poller_id = ?',
-			[HOST_DOWN, $ping_failure_count, $config['poller_id']]);
+			[HOST_DOWN, ...$count_params, $config['poller_id']]);
 	} else {
 		$hosts = db_fetch_assoc_prepared('SELECT *
 			FROM host
 			WHERE disabled = ""
 			AND availability_method > 0
 			AND status = ?
-			AND status_event_count = IF(thold_failure_count > 0, thold_failure_count, ?)',
-			[HOST_DOWN, $ping_failure_count]);
+			AND ' . $count_reached,
+			[HOST_DOWN, ...$count_params]);
 	}
 
 	$total_hosts = cacti_sizeof($hosts);
@@ -885,8 +907,14 @@ function thold_update_host_status(): int {
 			$alert_email = read_config_option('alert_email');
 
 			if (api_plugin_is_enabled('maint') && function_exists('plugin_maint_check_cacti_host') && plugin_maint_check_cacti_host($host['id'])) {
-				cacti_log('WARNING: Device[' . $host['id'] . '] Hostname[' . $host['hostname'] . '] is DOWN. Only logging, maint device', true, 'THOLD');
+				if (!isset($withheld[$host['id']])) {
+					cacti_log('WARNING: Device[' . $host['id'] . '] Hostname[' . $host['hostname'] . '] is DOWN. Only logging, maint device', true, 'THOLD');
+				}
+
+				$withheld[$host['id']] = true;
 			} else {
+				unset($withheld[$host['id']]);
+
 				if (strtotime($host['status_fail_date']) > 192800 || strtotime($host['status_rec_date']) > 192800) {
 					$down_sec = db_fetch_cell_prepared('SELECT unix_timestamp(status_rec_date)-unix_timestamp(status_fail_date)
 						FROM host WHERE id = ?',
@@ -1088,7 +1116,8 @@ function thold_update_host_status(): int {
 		foreach ($hosts as $host) {
 			// hosts in recovery status record only if they was in failed status
 			if (($host['status'] != HOST_RECOVERING) || ($host['status'] == HOST_RECOVERING && (is_array($failed) && array_search($host['id'], array_column($failed, 'host_id'), true) !== false))) {
-				$failed_ids .= ($failed_ids != '' ? '), (' : '(') . (int) $config['poller_id'] . ', ' . (int) $host['id'];
+				$failed_ids .= ($failed_ids != '' ? '), (' : '(') . (int) $config['poller_id'] . ', ' . (int) $host['id'] .
+					($can_withhold ? ', "' . (isset($withheld[$host['id']]) ? 'on' : '') . '"' : '');
 			}
 		}
 
@@ -1101,7 +1130,7 @@ function thold_update_host_status(): int {
 			 * written by any other poller were never matched again.
 			 */
 			db_execute("INSERT INTO plugin_thold_host_failed
-				(poller_id, host_id)
+				(poller_id, host_id" . ($can_withhold ? ', withheld' : '') . ")
 				VALUES $failed_ids");
 
 			set_config_option('time_last_change_thold_device', time());
