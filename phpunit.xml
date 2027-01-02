@@ -37,6 +37,8 @@
 	-->
 	<source>
 		<include>
+			<file>includes/TholdCommand.php</file>
+			<file>includes/TholdCommandPolicy.php</file>
 			<file>includes/TholdThreshold.php</file>
 			<file>includes/arrays.php</file>
 			<file>includes/baseline.php</file>

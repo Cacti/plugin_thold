@@ -205,6 +205,134 @@ other Data Sources in the Cacti graph in addition to the selected Data Source.
 It follows closely RRDtool's RPN logic, and most RRDtool RPN functions are
 supported.
 
+### Trigger commands
+
+When 'Enable Command Execution' is on, a Threshold can run a command when it
+breaches and when it returns to normal.  The command can use replacement tags
+such as `<DESCRIPTION>` or `|query_ifAlias|`.  Thold passes the value of a tag to
+the program as text: the shell does not read it as code, and it does not matter
+whether the tag stands in double quotes, in single quotes or without quotes:
+
+```
+/opt/scripts/alert.sh <HOSTNAME> "Port |query_ifAlias| is at <CURRENTVALUE>"
+```
+
+Without quotes, the value of a tag is one argument, except for dates,
+durations and `<THOLDTYPE>`, which can have spaces.  An empty value then leaves the argument out; put the
+tag in double quotes to keep it.  Line breaks are removed
+from the value.  The program itself can still change the text: `echo` of `dash`, for
+example, turns `\n` in a value into a line break.  Use `printf '%s\n' <NOTES>` where
+that matters.  A value can hold a `/`, so do not use a tag as a file name unless you
+control the value.
+
+If a value starts with a `-` and is not a plain number, Thold puts one space in
+front of it, so that the program does not read it as an option.  It does this where
+the tag stands at the start of an argument or of a shell variable, but not directly
+behind `--`, and not in `echo`, `printf`, `test` and `case`.  On Windows it does the same for a
+value that starts with a `/`, also behind `--`.  The output of a command that
+gets the value, such as `"$(echo <HOSTNAME> | cut -c2-)"`, or that prints a file the
+command names twice, cannot stand at the start of an argument; put `--` or some
+text in front of it.  Do not use `*` where a file can have the name of a value.
+
+Most of this information is also in the environment of the command, in variables
+that start with `THOLD_`, for example `THOLD_HOSTNAME`.  This is the best way to
+pass longer text, and the only way for the 'Status Change Command' of a Device,
+which takes no arguments.
+
+A tag cannot stand in these places, because its value would not stay text there:
+
+- as the name of the program or script, or as the directory in `cd`;
+- in text that another program reads as code, for example the text behind
+  `sh -c`, `eval`, `ssh` or `mysql -e`, or a program for `awk` or `sed`;
+- in the format of `printf`.  Write `printf 'Device %s is down\n' <HOSTNAME>`;
+- in the name of a file behind `>`, `>>`, `<` or `>&`.  Use a tag for a number, as in
+  `> /tmp/<THOLD_ID>.log`, or let a script make the name;
+- where the shell expects a number, as in `exit`, `shift`, `test -t` or `%d` of
+  `printf`, or in a variable that the shell uses itself, such as `COLUMNS`;
+- in `${ }`, `$(( ))`, `[[ ]]`, `(( ))`, a pattern of `case` or an array, directly behind a
+  backslash, or in a here-document with a quoted delimiter.  Tags for numbers, such
+  as `<CURRENTVALUE>`, can stand in `$(( ))`;
+- at the start of an argument of `curl`, `wget`, `git`, `mail`, `sendmail`, `mutt`,
+  `nc`, `rsync`, `scp`, `tar` or `zip`, where the program could read it as an
+  option or as the name of a file.  Put `--` in front of it, as in
+  `nc -z -- <HOSTNAME> 80`, or your own text, as in `curl -d "text=<HOSTNAME>"`.
+  Text that starts with `-`, `@`, `+` or `<` does not count.  `mail` and `sendmail` do
+  not know `--`.  A tag can stand directly behind the usual options for text, such
+  as `mail -s`, `git commit -m` or `tar --exclude=`;
+- in an option of `curl` that can name a file.  Use `--form-string` instead of `-F`,
+  and put the name of the field in front of the tag, as in
+  `curl --data-urlencode "text=<HOSTNAME>"` or `-b "id=<HOSTNAME>"`.  In an address
+  for `curl`, Thold writes characters such as a space, `[` and `{` in the value as
+  `%20`, `%5B` and `%7B`, unless you use `-g`.  A variable that holds a value needs
+  `-g` there;
+- in the program of `jq`.  Use `jq -n --arg t <HOSTNAME> '{text: $t}'`;
+- in a list in braces, such as `{a,b}`.
+
+You can keep the value in a shell variable, as in `M="Down: <HOSTNAME>"; logger
+"$M"`.  The variable then follows the same rules as the tag, and it needs double
+quotes: the shell splits `$M` or `$(command)` without them at its spaces.  Put
+double quotes around a `THOLD_` variable as well, and `--` or some text in front
+of it: Thold does not change the value of these variables, so it can start with a
+`-`.  A `THOLD_` variable that holds text, and a variable that gets its value from
+one, cannot stand in the places above where the shell or `printf` would read the
+text again.  In a command with a tag, `$(command)` without double quotes can only run
+one simple program such as `date`, `hostname`, `dirname`, `pgrep` or `cat`, without a
+variable or a pipe in it.
+
+A command with a tag also cannot do the following, because Thold could not tell
+whether the value stays text:
+
+- start a shell, a database client or another program that reads code from its
+  input;
+- calculate with `(( ))` or `for (( ))`;
+- define a function, or use `read`, `let`, `alias` and similar shell commands;
+- use another variable in the text behind `sh -c` or `eval`, or as the name of the
+  program;
+- use `sudo`, `env`, `timeout` and similar commands with an option that Thold does
+  not know or whose value can be empty, or `${ }` with more than a name and a plain default.
+
+A command with a `THOLD_` variable that holds text can do more, but only what Thold
+can follow.  It can use `${THOLD_NOTES:0:50}`, `%%`, `##`, `/` and `:-` in `${ }`, an array,
+`read`, a function written as `name() { }`, and `$(( ))` with numbers, signs and
+variables that hold no value.  Thold refuses, also when the command would be harmless:
+
+- `${!NAME}` and any other `${ }`, `BASH_ARGV`, `FUNCNAME` and similar lists of the
+  shell, and `$(( ))` with an element of an array or the output of a program other
+  than `date`, `cat`, `stat -c %Y` and similar;
+- the words `function`, `select`, `coproc`, `let` and `alias`, and `for NAME do` on one
+  line.  Write `name() { ...; }` in place of `function name() { ...; }`,
+  `N=$((N + 1))` in place of `let N=N+1`, and `for NAME in "$@"; do`;
+- a shell, a database client or another program that reads code from its input,
+  unless its input is a here-document, a file that the command only names there, or the text of
+  `echo` or `printf` without a value.  In place of
+  `/opt/gen.sh "$THOLD_HOSTNAME" | mysql db`, put the whole pipe into a script and
+  call that with the variable as an argument: `/opt/load.sh "$THOLD_HOSTNAME"`.
+
+The form does not save such a command.  A tag that another plugin adds is checked
+when the command runs.  Thold does not run a command that was saved by an earlier
+version either; the Cacti log then has a line with the Threshold's number and the
+reason.  After an upgrade the poller also logs once which Thresholds and Threshold
+Templates have such a command.  Put the code in a script and give it the tag as an
+argument, or read the `THOLD_` variable in the script:
+```
+sh -c 'logger "Device $1 is down"' sh <HOSTNAME>
+sh -c 'logger "Device $THOLD_HOSTNAME is down"'
+```
+
+This protects the shell command itself.  Thold knows the usual programs that read
+code by name, but not all of them, and it cannot check your own scripts or a script
+that the command writes and then runs.  If a script passes an argument on to a
+program that reads code, the script must quote it.
+
+On Windows the value stands in double quotes, and each character of it that is not a
+letter, a digit, a space or one of `. _ : / @ + - # ,` becomes a `_`.  The `THOLD_`
+variables keep the full text.  A command with a tag must not have `\"`, `^"` or `""`
+inside an argument, and no `\` directly in front of a closing quote or a tag: cmd.exe
+and the program do not agree on where such an argument ends.  Use a tag instead of `%THOLD_HOSTNAME%` on the command line
+there; in a script, use the variable.
+
+### Threshold Daemon and command line scripts
+
 If you plan on using the Threshold Daemon to increase the scalability of your
 thresholds, note that you must modify and install the thold_daemon.service file
 into your systemd configuration, and then start and test the service.  If you

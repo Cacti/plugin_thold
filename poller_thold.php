@@ -190,6 +190,11 @@ function perform_thold_processes(): void {
 		thold_debug('Not upgrading Thold database.');
 	}
 
+	// Before the first alert, name the commands that an earlier version ran and this one does not
+	if ($config['poller_id'] == 1) {
+		thold_report_refused_commands();
+	}
+
 	// handle changes in deadnotify
 	thold_debug('Pruning stale dead host notifications.');
 

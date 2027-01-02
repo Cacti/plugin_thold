@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thold 2.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-16 14:55-0500\n"
+"POT-Creation-Date: 2026-12-29 22:53-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1104,12 +1104,12 @@ msgid "Template %d"
 msgstr ""
 
 #: includes/database.php
-msgid "Another Thold upgrade is running. Try again when it has finished."
+#, php-format
+msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
 msgstr ""
 
 #: includes/database.php
-#, php-format
-msgid "This Thold install is older than %s and cannot be upgraded automatically.  Run 'php plugins/thold/cli/upgrade_legacy.php' from the Cacti directory, then reload this page."
+msgid "Another Thold upgrade is running. Try again when it has finished."
 msgstr ""
 
 #: includes/display.php
@@ -1228,6 +1228,22 @@ msgstr ""
 msgid "Apply this CDEF before returning the data."
 msgstr ""
 
+#: includes/display.php
+msgid "Deviation UP"
+msgstr ""
+
+#: includes/display.php
+msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
+
+#: includes/display.php
+msgid "Deviation DOWN"
+msgstr ""
+
+#: includes/display.php
+msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
+msgstr ""
+
 #: includes/evaluate.php
 msgid "Only logging, maint device"
 msgstr ""
@@ -1280,6 +1296,67 @@ msgstr ""
 
 #: includes/logging.php
 msgid "Pages:"
+msgstr ""
+
+#: includes/notify.php
+msgid "The value of a tag is always passed as text, with or without quotes around the tag.  A tag cannot be the name of the program, and cannot stand in text that another program reads as code, for example after sh -c, eval, ssh or awk.  Such a command is not saved and not run; use the THOLD_ variables in a script instead."
+msgstr ""
+
+#: includes/notify.php
+msgid "a replacement tag stands where the name of a program or script belongs."
+msgstr ""
+
+#: includes/notify.php
+msgid "a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk, or in the output that goes by | or <<< to a program such as mysql or sh.  Put the whole pipe into a script, and call the script with the tag or the variable as an argument."
+msgstr ""
+
+#: includes/notify.php
+msgid "a replacement tag stands in a here-document whose delimiter is quoted."
+msgstr ""
+
+#: includes/notify.php
+#, php-format
+msgid "a replacement tag or a THOLD_ variable stands in the format of printf.  Write %s there, and put the tag behind the format."
+msgstr ""
+
+#: includes/notify.php
+msgid "a replacement tag or a THOLD_ variable stands where it cannot be passed as text, for example in the name of a file behind > or <, in ${ }, $(( )) or [[ ]], where the shell expects a number, behind a backslash, or in a variable or $( ) without double quotes around it; or the command has an expansion, a calculation or a list of the shell that Thold does not follow, such as ${!NAME}."
+msgstr ""
+
+#: includes/notify.php
+msgid "a replacement tag stands where the program could read its text as an option or as the name of a file.  Put -- in front of it if the program supports that, or some text of your own."
+msgstr ""
+
+#: includes/notify.php
+msgid "it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow.  Without a tag, beside a THOLD_ variable, write NAME() { ...; } in place of function NAME() { ...; }."
+msgstr ""
+
+#: includes/notify.php
+msgid "a quote or a bracket is not closed."
+msgstr ""
+
+#: includes/notify.php
+msgid "it is not clear which program runs, because a variable stands in its place or a command such as sudo has an option that Thold does not know."
+msgstr ""
+
+#: includes/notify.php
+msgid "it was queued by an earlier version of Thold, with a replacement tag inside quotes.  The next one will run."
+msgstr ""
+
+#: includes/notify.php
+msgid "the address for curl has a variable with the text of a tag, and curl reads brackets in it as a list.  Use the option -g, or put the tag itself in the address."
+msgstr ""
+
+#: includes/notify.php
+msgid "cmd.exe and the program do not agree on where a quote ends.  Put the whole argument with the tag in one pair of double quotes, without \\\", ^\" or \"\" in the command."
+msgstr ""
+
+#: includes/notify.php
+msgid "a THOLD_ variable stands between percent signs.  Use the replacement tag instead."
+msgstr ""
+
+#: includes/notify.php
+msgid "Give the tag to the script as an argument of its own, or read the THOLD_ variable in the script."
 msgstr ""
 
 #: includes/notify.php
@@ -2015,6 +2092,11 @@ msgstr ""
 msgid "Threshold Template Subordinate Data Source Not Found!"
 msgstr ""
 
+#: includes/templates.php includes/threshold_api.php
+#, php-format
+msgid "The command '%s' was not saved: %s"
+msgstr ""
+
 #: includes/templates.php
 #, php-format
 msgid "The commands of Threshold Template '%s' were not imported.  Only a user who can change Settings may import commands, and Command Execution must be enabled."
@@ -2083,16 +2165,16 @@ msgid "Threshold was Autocreated due to Device Template mapping"
 msgstr ""
 
 #: includes/threshold_api.php
+msgid "The Threshold could not be saved"
+msgstr ""
+
+#: includes/threshold_api.php
 msgid "Record Updated"
 msgstr ""
 
 #: includes/threshold_api.php
 #, php-format
 msgid "Failed to find linked Graph Template Item '%d' on Threshold '%d'"
-msgstr ""
-
-#: includes/threshold_api.php
-msgid "The Threshold could not be saved"
 msgstr ""
 
 #: includes/threshold_api.php
@@ -3045,11 +3127,11 @@ msgid "Disable Threshold(s)"
 msgstr ""
 
 #: thold.php
-msgid "Click 'Continue' to reapply Suggested Name(s) to the following Threshold(s)."
+msgid "Apply Suggestion"
 msgstr ""
 
 #: thold.php
-msgid "Apply Suggestion"
+msgid "Click 'Continue' to reapply Suggested Name(s) to the following Threshold(s)."
 msgstr ""
 
 #: thold.php
@@ -3471,22 +3553,6 @@ msgstr ""
 
 #: thold.php thold_templates.php
 msgid "Specifies the point in the past (based on rrd resolution) that will be used as a reference or the duration to use for the Floating Average when using the Floating Average type Threshold"
-msgstr ""
-
-#: thold.php thold_templates.php
-msgid "Deviation UP"
-msgstr ""
-
-#: includes/display.php
-msgid "Allowed deviation above the baseline. Leave blank to skip the upper bound check. Use an absolute value or a percentage according to the baseline type."
-msgstr ""
-
-#: thold.php thold_templates.php
-msgid "Deviation DOWN"
-msgstr ""
-
-#: includes/display.php
-msgid "Allowed deviation below the baseline. Leave blank to skip the lower bound check. Use an absolute value or a percentage according to the baseline type."
 msgstr ""
 
 #: thold.php thold_templates.php

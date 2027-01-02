@@ -99,6 +99,13 @@ final class CactiStubs {
 	public static $allowedGraphs = null;
 
 	/**
+	 * Plugin hooks answered by api_plugin_hook_function(), keyed by hook name.
+	 *
+	 * @var array<string, callable>
+	 */
+	public static $hooks = [];
+
+	/**
 	 * Clear all recorded and programmed state.
 	 *
 	 * @return void
@@ -114,6 +121,7 @@ final class CactiStubs {
 		self::$log            = [];
 		self::$mail           = [];
 		self::$allowedGraphs  = null;
+		self::$hooks          = [];
 	}
 
 	/**

@@ -74,7 +74,7 @@ function thold_update_contacts(): void {
  * thold_get_thold_notification_format_file - resolves the notification format file to use for a
  * threshold, preferring the notification list's own format file over the threshold's own.
  *
- * @param int|string $thold_id The threshold id to look up a fallback format file for.
+ * @param int|string      $thold_id    The threshold id to look up a fallback format file for.
  * @param int|string|null $notify_list The notification list id to prefer a format file from, if set.
  *
  * @return string The resolved format file name, or an empty string when neither is set.
@@ -109,8 +109,8 @@ function thold_get_thold_notification_format_file(int|string $thold_id, int|stri
  * thold_get_device_notification_format_file - resolves the notification format file to use for a
  * device-status event, preferring the notification list's own format file.
  *
- * @param int|string $host_id Unused directly (reserved for a future per-device format file); kept for
- *   call-site symmetry with thold_get_thold_notification_format_file().
+ * @param int|string      $host_id     Unused directly (reserved for a future per-device format file); kept for
+ *                                     call-site symmetry with thold_get_thold_notification_format_file().
  * @param int|string|null $notify_list The notification list id to look up a format file from, if set.
  *
  * @return string The resolved format file name, or an empty string when none is set.
@@ -142,14 +142,14 @@ function thold_get_device_notification_format_file(int|string $host_id, int|stri
  * threshold, either from its built-in default wording or from its configured per-phase custom
  * subject template (with `<PHASE>`/`<THRESHOLDVALUE>`/`<CURRENTVALUE>`/etc. tokens substituted).
  *
- * @param string $phase The notification phase: 'ALERT', 'WARNING', 'ALERT > WARNING', or 'NORMAL'.
- * @param bool $trigger Whether this is a repeat/re-alert ('TRIGGER' wording) rather than the
- *   initial transition.
- * @param mixed $lastread The threshold's current sample value.
- * @param bool $ra Whether the threshold is still in a breached state (re-alert) rather than newly
- *   transitioning.
- * @param bool $breach_up Whether the breach is above (true) or below (false) the bound.
- * @param array &$thold_data The threshold row being notified about.
+ * @param string $phase       The notification phase: 'ALERT', 'WARNING', 'ALERT > WARNING', or 'NORMAL'.
+ * @param bool   $trigger     Whether this is a repeat/re-alert ('TRIGGER' wording) rather than the
+ *                            initial transition.
+ * @param mixed  $lastread    The threshold's current sample value.
+ * @param bool   $ra          Whether the threshold is still in a breached state (re-alert) rather than newly
+ *                            transitioning.
+ * @param bool   $breach_up   Whether the breach is above (true) or below (false) the bound.
+ * @param array  &$thold_data The threshold row being notified about.
  *
  * @return string The composed subject line.
  */
@@ -383,9 +383,9 @@ function get_email_subject(string $phase, bool $trigger, mixed $lastread, bool $
  * event description expanded) used to send an SNMP trap for a threshold event.
  *
  * @param string $data_source_name The data source name the event pertains to.
- * @param array $thold The threshold row the event is for.
- * @param array $h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
+ * @param array  $thold            The threshold row the event is for.
+ * @param array  $h                The device row the threshold belongs to.
+ * @param mixed  $currentval       The threshold's current sample value.
  *
  * @global array $thold_types Threshold-type code => display label map, used to validate the
  *   threshold's configured type.
@@ -446,13 +446,13 @@ function get_thold_snmp_data(string $data_source_name, array $thold, array $h, m
  * `|custom_*|`) in a string, falling back to the threshold template's or the default suggested
  * name when given an empty string.
  *
- * @param array $thold_data The threshold row providing the substitution context.
- * @param string|false|null $string The raw string containing tokens to resolve (a failed
- *   name lookup may pass false, which is treated like an empty string).
- * @param bool $shell When true, substituted values are shell-escaped and deferred via
- *   thold_defer_placeholder() until every substitution phase has run.
- * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
- *   this call resolve its own placeholders before returning.
+ * @param array                     $thold_data The threshold row providing the substitution context.
+ * @param string|false|null         $string     The raw string containing tokens to resolve (a failed
+ *                                              name lookup may pass false, which is treated like an empty string).
+ * @param bool                      $shell      When true, the text is a command: substituted values are deferred via
+ *                                              thold_defer_placeholder() until every substitution phase has run.
+ * @param array<string, mixed>|null &$deferred  Shared placeholder => value map; pass null to have
+ *                                              this call resolve its own placeholders before returning.
  *
  * @param-out array<string, mixed> $deferred
  *
@@ -473,20 +473,18 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 
 	// Values substituted below (data source names/descriptions, graph
 	// titles, and host/data-query fields sourced from the polled device
-	// itself) are not admin-controlled, so in $shell mode they must be
-	// quoted before landing on a command line, same as
-	// thold_replace_threshold_tags()'s $q(). The quoted value is deferred
-	// behind an opaque placeholder rather than inserted immediately, so a
-	// later phase's token scan (or a caller chaining another substitution
-	// pass afterward) can never mistake it for real token syntax and
-	// re-substitute inside its quoting.
+	// itself) are not admin-controlled, so in $shell mode they must stay
+	// data, same as thold_replace_threshold_tags()'s $q(). The value is
+	// deferred behind an opaque placeholder rather than inserted
+	// immediately: TholdCommand decides how it reaches the command, and a
+	// later phase's token scan can never mistake it for real token syntax.
 	$q = function (mixed $value) use ($shell, &$deferred): mixed {
 		if (!$shell) {
 			return $value;
 		}
 
 		$placeholder             = thold_defer_placeholder();
-		$deferred[$placeholder] = cacti_escapeshellarg((string) $value);
+		$deferred[$placeholder]  = (string) $value;
 
 		return $placeholder;
 	};
@@ -545,7 +543,7 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 				// them can be set by the polled device itself. Resolve each
 				// token in isolation through the same core helpers so the
 				// substituted value matches what expand_title() would have
-				// produced, but escape it before it lands in the command.
+				// produced, but defer it.
 				preg_match_all('/\|(?:host|query)_[A-Za-z0-9_]+\|/', $str, $host_query_tokens);
 
 				$host_query_replacements = [];
@@ -569,7 +567,7 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 				// A single strtr() pass replaces against the original string only and
 				// never re-scans inserted values, so a resolved host/query value that
 				// happens to contain another token's literal text can't be substituted
-				// a second time outside of its own quoting.
+				// a second time.
 				$str = strtr($str, $host_query_replacements);
 				$str = null_out_substitutions($str);
 			} else {
@@ -578,17 +576,19 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 
 			$str = thold_substitute_custom_data($str, '|', '|', $thold_data['local_data_id'], $shell, $deferred);
 
-			$data = [
-				'str'         => $str,
-				'thold_data'  => $thold_data,
-				'local_graph' => $lg
-			];
+			$hook = function (string $text) use ($thold_data, $lg): string {
+				$data = [
+					'str'         => $text,
+					'thold_data'  => $thold_data,
+					'local_graph' => $lg
+				];
 
-			$data = api_plugin_hook_function('thold_substitute_custom_data', $data);
+				$data = api_plugin_hook_function('thold_substitute_custom_data', $data);
 
-			if (isset($data['str'])) {
-				$str = $data['str'];
-			}
+				return isset($data['str']) ? (string) $data['str'] : $text;
+			};
+
+			$str = $shell ? thold_hook_command_tags($str, $hook, $deferred) : $hook($str);
 
 			if (strpos($str, '|query_') !== false) {
 				cacti_log("WARNING: Expression Replacement for '$str' in THold '" . $thold_data['name'] . "' Failed, A Reindex may be required!");
@@ -629,10 +629,161 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
 	}
 
 	if ($defer_internally) {
-		$str = strtr($str, $deferred);
+		$str = strtr($str, thold_shell_quote_values($deferred));
 	}
 
 	return trim($str);
+}
+
+/**
+ * Reports whether cmd.exe runs the commands on this server.
+ *
+ * @global array $config Cacti's global configuration array.
+ *
+ * @return bool True on Windows.
+ */
+function thold_is_windows(): bool {
+	global $config;
+
+	return ($config['cacti_server_os'] ?? 'unix') == 'win32';
+}
+
+/**
+ * Puts a mark in place of every replacement tag that stands for text from a device or a user, so
+ * that a command can be checked before there are values.
+ *
+ * @param string $command The command as the administrator wrote it.
+ * @param bool   $plugins Whether everything that looks like a tag counts, because a plugin can add tags.
+ *
+ * @return TholdCommand The command. Only its problem() and isPlain() are of use.
+ */
+function thold_check_command(string $command, bool $plugins = false): TholdCommand {
+	$marks = [];
+
+	$command = (string) preg_replace_callback(
+		$plugins ? TholdCommand::PLUGIN_TAG : '/<(?:DESCRIPTION|HOSTNAME|LOCATION|SITE|THRESHOLDNAME|DSNAME|NOTES|DNOTES|DEVICENOTE|EXTERNALID|URL)>' .
+		'|\|(?:host|query)_[A-Za-z0-9_]+\||\|custom_[^|]+\||\|(?:graph_title|data_source_description|data_source_name)\|/',
+		static function () use (&$marks): string {
+			$mark         = thold_defer_placeholder();
+			$marks[$mark] = null;
+
+			return $mark;
+		},
+		$command
+	);
+
+	return new TholdCommand($command, $marks, thold_is_windows());
+}
+
+/**
+ * Describes, for the trigger command fields, where a replacement tag can stand.
+ *
+ * @return string The description.
+ */
+function thold_command_help(): string {
+	return __('The value of a tag is always passed as text, with or without quotes around the tag.  A tag cannot be the name of the program, and cannot stand in text that another program reads as code, for example after sh -c, eval, ssh or awk.  Such a command is not saved and not run; use the THOLD_ variables in a script instead.', 'thold');
+}
+
+/**
+ * Explains why a command is not run, and what to change.
+ *
+ * @param string $problem The problem, from TholdCommand::problem().
+ *
+ * @return string The explanation.
+ */
+function thold_command_problem_text(string $problem): string {
+	$reasons = [
+		'program'  => __('a replacement tag stands where the name of a program or script belongs.', 'thold'),
+		'code'     => __('a replacement tag or a THOLD_ variable stands in text that another program reads as code, for example after sh -c, eval, ssh or awk, or in the output that goes by | or <<< to a program such as mysql or sh.  Put the whole pipe into a script, and call the script with the tag or the variable as an argument.', 'thold'),
+		'document' => __('a replacement tag stands in a here-document whose delimiter is quoted.', 'thold'),
+		'format'   => __('a replacement tag or a THOLD_ variable stands in the format of printf.  Write %s there, and put the tag behind the format.', '%s', 'thold'),
+		'position' => __('a replacement tag or a THOLD_ variable stands where it cannot be passed as text, for example in the name of a file behind > or <, in ${ }, $(( )) or [[ ]], where the shell expects a number, behind a backslash, or in a variable or $( ) without double quotes around it; or the command has an expansion, a calculation or a list of the shell that Thold does not follow, such as ${!NAME}.', 'thold'),
+		'option'   => __('a replacement tag stands where the program could read its text as an option or as the name of a file.  Put -- in front of it if the program supports that, or some text of your own.', 'thold'),
+		'stored'   => __('it has a replacement tag or a THOLD_ variable, and also a function, an array, or a shell command such as function, let or alias that Thold does not follow.  Without a tag, beside a THOLD_ variable, write NAME() { ...; } in place of function NAME() { ...; }.', 'thold'),
+		'syntax'   => __('a quote or a bracket is not closed.', 'thold'),
+		'unknown'  => __('it is not clear which program runs, because a variable stands in its place or a command such as sudo has an option that Thold does not know.', 'thold'),
+		'queued'   => __('it was queued by an earlier version of Thold, with a replacement tag inside quotes.  The next one will run.', 'thold'),
+		'brackets' => __('the address for curl has a variable with the text of a tag, and curl reads brackets in it as a list.  Use the option -g, or put the tag itself in the address.', 'thold'),
+		'quotes'   => __('cmd.exe and the program do not agree on where a quote ends.  Put the whole argument with the tag in one pair of double quotes, without \\", ^" or "" in the command.', 'thold'),
+		'variable' => __('a THOLD_ variable stands between percent signs.  Use the replacement tag instead.', 'thold'),
+	];
+
+	if ($problem == 'queued') {
+		return $reasons[$problem];
+	}
+
+	return ($reasons[$problem] ?? $problem) . '  ' . __('Give the tag to the script as an argument of its own, or read the THOLD_ variable in the script.', 'thold');
+}
+
+/**
+ * Logs that a threshold's command was not run.
+ *
+ * @param array  $thold   The threshold row.
+ * @param string $column  The column that holds the command, or '' when it is not known.
+ * @param string $problem The problem, from TholdCommand::problem().
+ *
+ * @return void
+ */
+function thold_log_command_problem(array $thold, string $column, string $problem): void {
+	$names = [
+		'trigger_cmd_high' => 'High Trigger Command',
+		'trigger_cmd_low'  => 'Low Trigger Command',
+		'trigger_cmd_norm' => 'Norm Trigger Command'
+	];
+
+	cacti_log('WARNING: The ' . ($names[$column] ?? 'Trigger Command') . ' of TH[' . ($thold['id'] ?? 0) . '] was not run: ' . thold_command_problem_text($problem), false, 'THOLD');
+}
+
+/**
+ * Logs once which Thresholds and Threshold Templates have a trigger command that will not be run,
+ * so that an administrator can change it before the next alert. It names the reason, not the command.
+ *
+ * @return void
+ */
+function thold_report_refused_commands(): void {
+	if (read_config_option('thold_commands_checked') == 'on') {
+		return;
+	}
+
+	$rows = [];
+
+	foreach (['thold_data' => 'Thresholds TH', 'thold_template' => 'Threshold Templates TT'] as $table => $name) {
+		$rows[$name] = db_fetch_assoc('SELECT id, trigger_cmd_high, trigger_cmd_low, trigger_cmd_norm
+			FROM ' . $table . '
+			WHERE trigger_cmd_high != ""
+			OR trigger_cmd_low != ""
+			OR trigger_cmd_norm != ""
+			ORDER BY id');
+
+		if (!is_array($rows[$name])) {
+			return;
+		}
+	}
+
+	$problems = [];
+
+	foreach ($rows as $name => $commands) {
+		$refused = [];
+
+		foreach ($commands as $row) {
+			foreach (['trigger_cmd_high', 'trigger_cmd_low', 'trigger_cmd_norm'] as $column) {
+				// The Thresholds of a template share its commands
+				$problem = $problems[$row[$column]] ??= thold_check_command($row[$column])->problem();
+
+				if ($problem !== '') {
+					$refused[$problem][$row['id']] = $row['id'];
+				}
+			}
+		}
+
+		foreach ($refused as $problem => $ids) {
+			foreach (array_chunk($ids, 100) as $part) {
+				cacti_log('WARNING: A trigger command of the ' . $name . '[' . implode(', ', $part) . '] will not be run: ' . thold_command_problem_text($problem), false, 'THOLD');
+			}
+		}
+	}
+
+	set_config_option('thold_commands_checked', 'on');
 }
 
 /**
@@ -641,10 +792,10 @@ function thold_expand_string(array $thold_data, string|false|null $string, bool 
  * expanding its token placeholders and environment variables first.
  *
  * @param array &$thold_data The threshold row, including its trigger_cmd_high/low/norm commands.
- * @param array &$h The device row the threshold belongs to.
- * @param bool $breach_up Whether the threshold breached above its high bound.
- * @param bool $breach_down Whether the threshold breached below its low bound.
- * @param bool $breach_norm Whether the threshold returned to normal.
+ * @param array &$h          The device row the threshold belongs to.
+ * @param bool  $breach_up   Whether the threshold breached above its high bound.
+ * @param bool  $breach_down Whether the threshold breached below its low bound.
+ * @param bool  $breach_norm Whether the threshold returned to normal.
  *
  * @return void
  */
@@ -672,25 +823,35 @@ function thold_command_execution(array &$thold_data, array &$h, bool $breach_up,
 			$cmd = thold_expand_string($thold_data, $thold_data[$column], true, $deferred);
 			$cmd = thold_replace_threshold_tags($cmd, $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id'], $data_source_name, true, $deferred);
 
-			// Both calls above deferred their quoted values behind opaque
-			// placeholders instead of inserting them immediately, so neither
-			// one's value could be re-scanned (and have its quoting broken) by
-			// the other's token substitution. Resolve every placeholder now
-			// that no further token scanning will happen.
-			$cmd = strtr($cmd, $deferred);
+			// Both calls above left a placeholder for each value, so that neither
+			// one could take a value for one of its tags. TholdCommand hands the
+			// values to the command as data, whatever stands around the tag.
+			$command = new TholdCommand($cmd, $deferred, thold_is_windows());
+			$cmd     = $command->text();
+
+			if ($command->problem() != '') {
+				thold_log_command_problem($thold_data, $column, $command->problem());
+
+				return;
+			}
 
 			$environment = thold_set_environ($thold_data[$column], $thold_data, $h, $thold_data['lastread'], $thold_data['local_graph_id'], $data_source_name);
+
+			foreach ($command->environment() as $variable) {
+				$environment = thold_putenv($variable);
+			}
 
 			if ($queue == 'on') {
 				$data = [
 					'command'     => $cmd,
 					'data'        => $thold_data,
-					'environment' => $environment
+					'environment' => $environment,
+					'values'      => 'environment'
 				];
 
 				thold_notification_add('thold_cmd', $data, 'id', 0, $h);
 			} else {
-				exec($cmd, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured alert command; $cmd is built from thold_replace_threshold_tags + thold_expand_string with cacti_escapeshellarg protection
+				exec($cmd, $output, $return); // nosemgrep: php.lang.security.exec-use.exec-use -- admin-configured alert command; TholdCommand passes the replaced values in the environment
 			}
 
 			$command_executed = true;
@@ -707,12 +868,12 @@ function thold_command_execution(array &$thold_data, array &$h, bool $breach_up,
  * device-down command, or a device-up command, at a verbosity matching whether it exited
  * successfully.
  *
- * @param array &$output The command's captured output lines.
- * @param int $return The command's exit status.
- * @param string $topic Which command type this is: 'thold_cmd', 'thold_dhost_cmd', or
- *   'thold_uhost_cmd'.
- * @param TData &$data The threshold or device row the command was run for (used for its id in
- *   the log line); '' when a queued command carried no row.
+ * @param array  &$output The command's captured output lines.
+ * @param int    $return  The command's exit status.
+ * @param string $topic   Which command type this is: 'thold_cmd', 'thold_dhost_cmd', or
+ *                        'thold_uhost_cmd'.
+ * @param TData  &$data   The threshold or device row the command was run for (used for its id in
+ *                        the log line); '' when a queued command carried no row.
  * @param string $command The command string, used only in the device up/down log lines.
  *
  * @template TData of array|string
@@ -754,14 +915,16 @@ function thold_process_command_output(array &$output, int $return, string $topic
  * later application when the notification queue is enabled.
  *
  * @param string $name_value_pair The `NAME=value` pair to set/queue.
- * @param bool $reset When true, clears the queued environment variables before adding this one.
+ * @param bool   $reset           When true, clears the queued environment variables before adding this one.
  *
  * @return array The current queued environment variable list.
  */
 function thold_putenv(string $name_value_pair, bool $reset = false): array {
 	static $env_queue = [];
 
-	$queue = read_config_option('thold_notification_queue');
+	// The environment cannot hold a NUL
+	$name_value_pair = str_replace("\0", '', $name_value_pair);
+	$queue           = read_config_option('thold_notification_queue');
 
 	if ($reset == true) {
 		$env_queue = [];
@@ -804,12 +967,12 @@ function thold_clear_environ(): void {
  * info, current value, threshold name/type, notes, hi/lo/time bounds, etc.) a trigger command can
  * reference, via thold_putenv().
  *
- * @param string|null $text The threshold's notes text, expanded via thold_replace_threshold_tags().
- * @param array &$thold The threshold row providing most of the environment values.
- * @param array &$h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
- * @param int|string $local_graph_id The local graph id the threshold is attached to.
- * @param string $data_source_name The data source name the threshold monitors.
+ * @param string|null $text             The threshold's notes text, expanded via thold_replace_threshold_tags().
+ * @param array       &$thold           The threshold row providing most of the environment values.
+ * @param array       &$h               The device row the threshold belongs to.
+ * @param mixed       $currentval       The threshold's current sample value.
+ * @param int|string  $local_graph_id   The local graph id the threshold is attached to.
+ * @param string      $data_source_name The data source name the threshold monitors.
  *
  * @global array $thold_types Threshold-type code => display label map.
  *
@@ -889,18 +1052,18 @@ function thold_set_environ(?string $text, array &$thold, array &$h, mixed $curre
  * hostname, location, site, current value, threshold name/notes/bounds, URL, date, etc.) used in
  * threshold notification text, notes, and trigger commands.
  *
- * @param string $text The raw text containing `<TAG>` placeholders to resolve.
- * @param array &$thold The threshold row providing most of the replacement values.
- * @param array &$h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
- * @param int|string $local_graph_id The local graph id the threshold is attached to.
- * @param string $data_source_name The data source name the threshold monitors.
- * @param bool $shell When true, substituted values are shell-escaped and deferred via
- *   thold_defer_placeholder() until every substitution phase has run.
- * @param array<string, mixed>|null &$deferred Shared placeholder => shell-escaped-value map; pass null to have
- *   this call resolve its own placeholders before returning.
- * @param bool $html When true (and $shell is false), substituted values are HTML-escaped
- *   because $text is the body of an HTML email. The <URL> link is markup and is left as is.
+ * @param string                    $text             The raw text containing `<TAG>` placeholders to resolve.
+ * @param array                     &$thold           The threshold row providing most of the replacement values.
+ * @param array                     &$h               The device row the threshold belongs to.
+ * @param mixed                     $currentval       The threshold's current sample value.
+ * @param int|string                $local_graph_id   The local graph id the threshold is attached to.
+ * @param string                    $data_source_name The data source name the threshold monitors.
+ * @param bool                      $shell            When true, the text is a command: substituted values are deferred via
+ *                                                    thold_defer_placeholder() until every substitution phase has run.
+ * @param array<string, mixed>|null &$deferred        Shared placeholder => value map; pass null to have
+ *                                                    this call resolve its own placeholders before returning.
+ * @param bool                      $html             When true (and $shell is false), substituted values are HTML-escaped
+ *                                                    because $text is the body of an HTML email. The <URL> link is markup and is left as is.
  *
  * @global array $thold_types Threshold-type code => display label map.
  *
@@ -939,21 +1102,34 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 	}
 
 	// Device and threshold free-text values are admin/user editable. When $text
-	// is a trigger command template ($shell), quote them so they cannot
-	// terminate the command and start another. The quoted value is deferred
-	// behind an opaque placeholder rather than inserted immediately, so a
-	// caller chaining another substitution pass afterward (thold_expand_string())
-	// can never mistake it for real token syntax and re-substitute inside its
-	// quoting.
+	// is a trigger command template ($shell), they must stay data. The value is
+	// deferred behind an opaque placeholder rather than inserted immediately:
+	// TholdCommand decides how it reaches the command, and a caller chaining
+	// another substitution pass afterward (thold_expand_string()) can never
+	// mistake it for real token syntax.
 	$q = function (mixed $value) use ($shell, &$deferred): mixed {
 		if (!$shell) {
 			return $value;
 		}
 
 		$placeholder             = thold_defer_placeholder();
-		$deferred[$placeholder] = cacti_escapeshellarg((string) $value);
+		$deferred[$placeholder]  = (string) $value;
 
 		return $placeholder;
+	};
+
+	// Numbers, and labels that Thold itself writes, go into the command as they
+	// are, so that they also work in arithmetic. Anything else is a value.
+	$number = static function (mixed $value) use ($shell, $q): mixed {
+		if ($shell && preg_match('/^[-+]?[0-9.]*(?:[eE][-+]?[0-9]+)?$/D', (string) $value)) {
+			return $value . TholdCommand::NUMBER_END;
+		}
+
+		return $q($value);
+	};
+
+	$label = function (mixed $value) use ($shell, $q): mixed {
+		return !$shell || preg_match('/^[A-Za-z0-9 .:,\/_-]*$/D', (string) $value) ? $value : $q($value);
 	};
 
 	// Do some replacement of variables. Every tag/value pair is collected up
@@ -961,15 +1137,15 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 	// the original text only and never re-scans inserted values, so a value
 	// that happens to contain another tag's literal placeholder (for example
 	// a <DESCRIPTION> of "<HOSTNAME>") can't be substituted a second time
-	// outside of $q()'s quoting.
+	// outside of $q().
 	$replacements = [
 		'<DESCRIPTION>'   => $q($h['description']),
 		'<HOSTNAME>'      => $q($h['hostname']),
 		'<LOCATION>'      => $q($h['location']),
 		'<SITE>'          => $q($site),
-		'<GRAPHID>'       => $local_graph_id,
-		'<THOLD_ID>'      => $thold['id'],
-		'<CURRENTVALUE>'  => $q($currentval),
+		'<GRAPHID>'       => $number($local_graph_id),
+		'<THOLD_ID>'      => $number($thold['id']),
+		'<CURRENTVALUE>'  => $number($currentval),
 		'<THRESHOLDNAME>' => $q($thold['name_cache']),
 		'<DSNAME>'        => $q($data_source_name),
 		'<NOTES>'         => $q($thold['notes']),
@@ -983,19 +1159,19 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 	];
 
 	if (isset($thold_types[$thold['thold_type']])) {
-		$replacements['<THOLDTYPE>'] = $thold_types[$thold['thold_type']];
+		$replacements['<THOLDTYPE>'] = $label($thold_types[$thold['thold_type']]);
 	}
 
 	if ($thold['thold_type'] == 0) {
-		$replacements['<HI>']       = $thold['thold_hi'];
-		$replacements['<LOW>']      = $thold['thold_low'];
-		$replacements['<TRIGGER>']  = $thold['thold_fail_trigger'];
+		$replacements['<HI>']       = $number($thold['thold_hi']);
+		$replacements['<LOW>']      = $number($thold['thold_low']);
+		$replacements['<TRIGGER>']  = $number($thold['thold_fail_trigger']);
 		$replacements['<DURATION>'] = '';
 	} elseif ($thold['thold_type'] == 2) {
-		$replacements['<HI>']       = $thold['time_hi'];
-		$replacements['<LOW>']      = $thold['time_low'];
-		$replacements['<TRIGGER>']  = $thold['time_fail_trigger'];
-		$replacements['<DURATION>'] = plugin_thold_duration_convert($thold['local_data_id'], $thold['time_fail_length'], 'time');
+		$replacements['<HI>']       = $number($thold['time_hi']);
+		$replacements['<LOW>']      = $number($thold['time_low']);
+		$replacements['<TRIGGER>']  = $number($thold['time_fail_trigger']);
+		$replacements['<DURATION>'] = $label(plugin_thold_duration_convert($thold['local_data_id'], $thold['time_fail_length'], 'time'));
 	} else {
 		$replacements['<HI>']       = '';
 		$replacements['<LOW>']      = '';
@@ -1017,19 +1193,21 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
 		return (string) ($value ?? '');
 	}, $replacements));
 
-	$data = [
-		'thold_data' => $thold,
-		'text'       => $text
-	];
+	$hook = function (string $text) use ($thold): string {
+		$data = [
+			'thold_data' => $thold,
+			'text'       => $text
+		];
 
-	$data = api_plugin_hook_function('thold_replacement_text', $data);
+		$data = api_plugin_hook_function('thold_replacement_text', $data);
 
-	if (isset($data['text'])) {
-		$text = $data['text'];
-	}
+		return isset($data['text']) ? (string) $data['text'] : $text;
+	};
+
+	$text = $shell ? thold_hook_command_tags($text, $hook, $deferred) : $hook($text);
 
 	if ($defer_internally) {
-		$text = strtr($text, $deferred);
+		$text = str_replace(TholdCommand::NUMBER_END, '', strtr($text, thold_shell_quote_values($deferred)));
 	}
 
 	return $text;
@@ -1040,12 +1218,12 @@ function thold_replace_threshold_tags(string $text, array &$thold, array &$h, mi
  * HTML-escaping every substituted device and threshold value. The threshold notes have their
  * literal text escaped, their own tags expanded, and are then inserted for `<NOTES>`.
  *
- * @param string $text The HTML email body template.
- * @param array $thold The threshold row.
- * @param array $h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
- * @param int|string $local_graph_id The local graph id the threshold is attached to.
- * @param string $data_source_name The data source name the threshold monitors.
+ * @param string     $text             The HTML email body template.
+ * @param array      $thold            The threshold row.
+ * @param array      $h                The device row the threshold belongs to.
+ * @param mixed      $currentval       The threshold's current sample value.
+ * @param int|string $local_graph_id   The local graph id the threshold is attached to.
+ * @param string     $data_source_name The data source name the threshold monitors.
  *
  * @return string The resolved HTML email body.
  */
@@ -1074,11 +1252,11 @@ function thold_html_notification_body(string $text, array $thold, array $h, mixe
  * body (when per-threshold bodies are enabled) or the global default, with `<TAG>` placeholders
  * resolved via thold_replace_threshold_tags().
  *
- * @param string $data_source_name The data source name the threshold monitors.
- * @param array $thold The threshold row.
- * @param array $h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
- * @param int|string $local_graph_id The local graph id the threshold is attached to.
+ * @param string     $data_source_name The data source name the threshold monitors.
+ * @param array      $thold            The threshold row.
+ * @param array      $h                The device row the threshold belongs to.
+ * @param mixed      $currentval       The threshold's current sample value.
+ * @param int|string $local_graph_id   The local graph id the threshold is attached to.
  *
  * @return string The resolved alert notification body.
  */
@@ -1104,11 +1282,11 @@ function get_thold_alert_text(string $data_source_name, array $thold, array $h, 
  * body (when per-threshold bodies are enabled) or the global default, with `<TAG>` placeholders
  * resolved via thold_replace_threshold_tags().
  *
- * @param string $data_source_name The data source name the threshold monitors.
- * @param array $thold The threshold row.
- * @param array $h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
- * @param int|string $local_graph_id The local graph id the threshold is attached to.
+ * @param string     $data_source_name The data source name the threshold monitors.
+ * @param array      $thold            The threshold row.
+ * @param array      $h                The device row the threshold belongs to.
+ * @param mixed      $currentval       The threshold's current sample value.
+ * @param int|string $local_graph_id   The local graph id the threshold is attached to.
  *
  * @return string The resolved warning notification body.
  */
@@ -1134,11 +1312,11 @@ function get_thold_warning_text(string $data_source_name, array $thold, array $h
  * custom body (when per-threshold bodies are enabled) or the global default, with `<TAG>`
  * placeholders resolved via thold_replace_threshold_tags().
  *
- * @param string $data_source_name The data source name the threshold monitors.
- * @param array $thold The threshold row.
- * @param array $h The device row the threshold belongs to.
- * @param mixed $currentval The threshold's current sample value.
- * @param int|string $local_graph_id The local graph id the threshold is attached to.
+ * @param string     $data_source_name The data source name the threshold monitors.
+ * @param array      $thold            The threshold row.
+ * @param array      $h                The device row the threshold belongs to.
+ * @param mixed      $currentval       The threshold's current sample value.
+ * @param int|string $local_graph_id   The local graph id the threshold is attached to.
  *
  * @return string The resolved restoral notification body.
  */
@@ -1295,25 +1473,25 @@ function thold_dispatch_mail(array|string $from, string $to, string $cc, string 
  * notification email, attaching graph images referenced by `<GRAPH>` in the message body and
  * applying any configured report format file.
  *
- * @param string $to_email Comma-separated recipient addresses.
- * @param string $bcc_email Comma-separated blind-copy addresses.
- * @param string $from_email Sender address; falls back to the 'thold_from_email' setting (or a
- *   generated cacti@hostname address) when empty.
- * @param string $subject The message subject line.
- * @param string $message The message body (may contain a `<GRAPH>`/`<SUBJECT>` token).
- * @param array|string $filename Graph attachment descriptor(s) (local_graph_id/local_data_id), or a
- *   single descriptor array; an empty string means no attachment.
- * @param array|string $headers Additional mail headers to merge in; a non-array value is ignored.
+ * @param string          $to_email       Comma-separated recipient addresses.
+ * @param string          $bcc_email      Comma-separated blind-copy addresses.
+ * @param string          $from_email     Sender address; falls back to the 'thold_from_email' setting (or a
+ *                                        generated cacti@hostname address) when empty.
+ * @param string          $subject        The message subject line.
+ * @param string          $message        The message body (may contain a `<GRAPH>`/`<SUBJECT>` token).
+ * @param array|string    $filename       Graph attachment descriptor(s) (local_graph_id/local_data_id), or a
+ *                                        single descriptor array; an empty string means no attachment.
+ * @param array|string    $headers        Additional mail headers to merge in; a non-array value is ignored.
  * @param int|string|null $notify_list_id The notification list id this send belongs to, when queuing.
- * @param array &$host The device row associated with this notification.
- * @param string $format_file Optional report format file to wrap the message body in.
- * @param int|string $graph_timespan The graph attachment's timespan, in days.
- * @param string $topic The notification_queue topic to use when queuing.
+ * @param array           &$host          The device row associated with this notification.
+ * @param string          $format_file    Optional report format file to wrap the message body in.
+ * @param int|string      $graph_timespan The graph attachment's timespan, in days.
+ * @param string          $topic          The notification_queue topic to use when queuing.
  *
  * @global array $config Cacti's global configuration array.
  *
  * @return string An empty string on success (or successful queuing), or the mailer/validation
- *   error message on failure.
+ *                error message on failure.
  */
 function thold_mail(string $to_email, string $bcc_email, string $from_email, string $subject, string $message, array|string $filename, array|string $headers = [], int|string|null $notify_list_id = 0, array &$host = [], string $format_file = '', int|string $graph_timespan = 7, string $topic = 'thold_mail'): string {
 	thold_debug('Preparing to send email');
@@ -1570,11 +1748,11 @@ function thold_mail(string $to_email, string $bcc_email, string $from_email, str
  * thold_notification_add - enqueues one notification (email/command/etc.) into the notification_queue
  * table for deferred delivery, resolving a display name and originating device from the payload.
  *
- * @param string $topic The notification_queue topic identifying the delivery type.
- * @param array &$data The notification payload to persist (JSON-encoded).
- * @param string $id The key within $data['data'] holding the source object's id.
+ * @param string          $topic   The notification_queue topic identifying the delivery type.
+ * @param array           &$data   The notification payload to persist (JSON-encoded).
+ * @param string          $id      The key within $data['data'] holding the source object's id.
  * @param int|string|null $list_id The notification list id this entry belongs to; null is stored as 0 (no list).
- * @param array &$host The originating device row, if any.
+ * @param array           &$host   The originating device row, if any.
  *
  * @return void
  */
@@ -1620,7 +1798,7 @@ function thold_notification_add(string $topic, array &$data, string $id = 'id', 
 	db_execute_prepared('INSERT INTO notification_queue
 		(topic, notification_list_id, object_id, object_name, host_id, hostname, event_time, event_data) VALUES
 		(?, ?, ?, ?, ?, ?, ?, ?)',
-		[$topic, (int) $list_id, $id, $name, $host_id, $hostname, $now, json_encode($data, JSON_PRETTY_PRINT)]);
+		[$topic, (int) $list_id, $id, $name, $host_id, $hostname, $now, json_encode($data, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE)]);
 }
 
 /**
@@ -1628,9 +1806,9 @@ function thold_notification_add(string $topic, array &$data, string $id = 'id', 
  * warning notification, combining its legacy per-threshold contacts/extra addresses with its
  * assigned notification list's addresses.
  *
- * @param array $thold The threshold row, including notify_alert/notify_warning list ids and
- *   notify_extra/notify_warning_extra legacy addresses.
- * @param string $class Which notification phase to resolve addresses for: 'alert' or 'warning'.
+ * @param array  $thold     The threshold row, including notify_alert/notify_warning list ids and
+ *                          notify_extra/notify_warning_extra legacy addresses.
+ * @param string $class     Which notification phase to resolve addresses for: 'alert' or 'warning'.
  * @param string $recipient Which address type to resolve: 'to' or 'bcc'.
  *
  * @return string The comma-separated resolved address list.
@@ -1680,8 +1858,8 @@ function get_thold_emails(array $thold, string $class = 'alert', string $recipie
  * get_thold_notification_emails - resolves a notification list's to/bcc address list, when the
  * list is enabled.
  *
- * @param int|string|null $id The notification list id to look up.
- * @param string $recipient Which address column to resolve: 'to' or 'bcc'.
+ * @param int|string|null $id        The notification list id to look up.
+ * @param string          $recipient Which address column to resolve: 'to' or 'bcc'.
  *
  * @return string The resolved address list, or an empty string when unset or the list is disabled.
  */
@@ -1716,7 +1894,7 @@ function get_thold_notification_emails(int|string|null $id = '', string $recipie
  * list's enabled state for the current request or daemon batch.
  *
  * @param int|string $list_id The notification list id to check, or zero to skip the lookup.
- * @param bool $refresh Discard the previous batch's list flags before the next lookup.
+ * @param bool       $refresh Discard the previous batch's list flags before the next lookup.
  *
  * @return bool True when the list is enabled, or when the list id isn't found (fails open).
  */
@@ -1750,9 +1928,9 @@ function thold_notification_list_enabled(int|string $list_id, bool $refresh = fa
  * thold_snmptrap - sends a CACTI-THOLD-MIB SNMP notification for a threshold event, when the
  * Cacti SNMPAgent plugin is active.
  *
- * @param array $varbinds The event varbind data (see get_thold_snmp_data()), with `<HOSTIP>`
- *   resolved into the event description when present.
- * @param int $severity The SNMPAgent event severity to send at.
+ * @param array      $varbinds  The event varbind data (see get_thold_snmp_data()), with `<HOSTIP>`
+ *                              resolved into the event description when present.
+ * @param int        $severity  The SNMPAgent event severity to send at.
  * @param array|bool $overwrite Manager settings to override, such as snmp_engine_id, passed through to snmpagent_notification(); false for none.
  *
  * @return void

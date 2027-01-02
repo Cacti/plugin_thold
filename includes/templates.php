@@ -887,6 +887,16 @@ function thold_template_import(string|false $xml_data): array {
 									break;
 								}
 
+								if (in_array($name, thold_command_columns(), true)) {
+									$problem = thold_check_command((string) $value)->problem();
+
+									if ($problem != '') {
+										$debug_data['errors'][] = __esc('The command \'%s\' was not saved: %s', $value, thold_command_problem_text($problem), 'thold');
+
+										break;
+									}
+								}
+
 								if (db_column_exists('thold_template', $name)) {
 									$save[$name] = $value;
 								}

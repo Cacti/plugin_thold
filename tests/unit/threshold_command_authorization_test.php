@@ -190,6 +190,68 @@ it('an authorized or command line import keeps the commands', function () {
 	
 });
 
+it('a command that cannot pass the text of a tag is not saved', function (string $table) {
+		CactiStubs::$requestVars = [
+			'trigger_cmd_high' => '/opt/alert.sh "<HOSTNAME> is high"',
+			'trigger_cmd_low'  => 'sh -c "echo <HOSTNAME>"',
+			'trigger_cmd_norm' => '',
+		];
+		CactiStubs::willReturnFor('db_fetch_row_prepared', 'SELECT trigger_cmd_high', [
+			'trigger_cmd_high' => 'old high',
+			'trigger_cmd_low'  => 'old low',
+			'trigger_cmd_norm' => 'old norm',
+		]);
+
+		$save = thold_apply_command_columns(['id' => 5], $table);
+
+		expect($save['trigger_cmd_high'])->toBe('/opt/alert.sh "<HOSTNAME> is high"');
+		expect($save['trigger_cmd_low'])->toBe('old low');
+		expect($save['trigger_cmd_norm'])->toBe('');
+
+		$messages = CactiStubs::callsTo('raise_message');
+
+		expect($messages)->toHaveCount(1);
+		expect($messages[0]['sql'])->toBe('thold_trigger_cmd_low');
+		expect($messages[0]['params'][0])->toContain('sh -c &quot;echo &lt;HOSTNAME&gt;&quot;');
+		expect($messages[0]['params'][0])->toContain('for example after sh -c');
+		expect($messages[0]['params'][1])->toBe(MESSAGE_LEVEL_ERROR);
+
+})->with(function () {
+		return [
+			'threshold' => ['thold_data'],
+			'template'  => ['thold_template'],
+		];
+
+});
+
+it('an import leaves out a command that cannot pass the text of a tag', function () {
+		$template = thold_test_threshold_command_authorization_importedTemplate();
+
+		$template['tmpl1']['trigger_cmd_low'] = 'eval echo |query_ifAlias|';
+
+		CactiStubs::willReturn('xml2array', $template);
+
+		$result = thold_template_import('<xml/>');
+		$saved  = CactiStubs::callsTo('sql_save')[0]['params'];
+
+		expect($saved)->toHaveKey('trigger_cmd_high');
+		expect($saved)->toHaveKey('trigger_cmd_norm');
+		expect($saved)->not->toHaveKey('trigger_cmd_low');
+		expect($result['errors'])->toHaveCount(1);
+		expect($result['errors'][0])->toContain('eval echo |query_ifAlias|');
+		expect($result['success'])->toHaveCount(1);
+
+});
+
+it('the command fields say where a tag can stand', function () {
+		expect(thold_command_help())->toContain('sh -c');
+
+		foreach (['thold.php', 'thold_templates.php'] as $file) {
+			expect(substr_count((string) file_get_contents(dirname(__DIR__, 2) . '/' . $file), 'thold_command_help()'))->toBe(3);
+		}
+
+});
+
 it('save paths and forms use the command check', function () {
 		$plugin = dirname(__DIR__, 2);
 

@@ -1360,7 +1360,8 @@ function thold_user_can_manage_commands(): bool {
  * thold_apply_command_columns - sets the command columns of a threshold or threshold template
  * being saved. A user who may manage commands saves the submitted commands; for anyone else the
  * submitted commands are ignored, an existing row keeps its stored commands, and a new row keeps
- * the commands it was seeded with (from its template), or none.
+ * the commands it was seeded with (from its template), or none. The same holds for a submitted
+ * command that has a replacement tag where its value cannot be passed as text.
  *
  * @param array  $save  The row being saved, with its 'id' (0 or empty for a new row).
  * @param string $table The table being saved: 'thold_data' or 'thold_template'.
@@ -1369,13 +1370,27 @@ function thold_user_can_manage_commands(): bool {
  */
 function thold_apply_command_columns(array $save, string $table): array {
 	$columns = thold_command_columns();
+	$refused = [];
 
 	if (thold_user_can_manage_commands()) {
 		foreach ($columns as $column) {
-			$save[$column] = get_nfilter_request_var($column);
+			$command = (string) get_nfilter_request_var($column);
+			$problem = thold_check_command($command)->problem();
+
+			if ($problem == '') {
+				$save[$column] = $command;
+			} else {
+				$refused[] = $column;
+
+				raise_message('thold_' . $column, __esc('The command \'%s\' was not saved: %s', $command, thold_command_problem_text($problem), 'thold'), MESSAGE_LEVEL_ERROR);
+			}
 		}
 
-		return $save;
+		if (!cacti_sizeof($refused)) {
+			return $save;
+		}
+
+		$columns = $refused;
 	}
 
 	$stored = [];

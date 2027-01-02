@@ -454,8 +454,13 @@ if (!function_exists('__')) {
 	function __($text) {
 		$args = array_slice(func_get_args(), 1);
 
-		// Cacti's __() accepts sprintf arguments after the format string.
-		return $args === [] ? $text : vsprintf($text, $args);
+		// As Cacti's __(): the arguments, with the text domain among them, go to sprintf() when the
+		// text has a conversion, and otherwise only %% is replaced.
+		if ($args !== [] && preg_match('/%(?:[0-9]+\$)?[-+]?[0-9]*(?:[.][0-9]+)?[bcdeEfFgGosuxXhH]/', str_replace('%%', '', $text))) {
+			return sprintf($text, ...$args);
+		}
+
+		return str_replace('%%', '%', $text);
 	}
 }
 
@@ -563,7 +568,7 @@ if (!function_exists('api_plugin_hook_function')) {
 	function api_plugin_hook_function($name, $data = '') {
 		CactiStubs::record('api_plugin_hook_function', $name, is_array($data) ? $data : []);
 
-		return $data;
+		return isset(CactiStubs::$hooks[$name]) ? CactiStubs::$hooks[$name]($data) : $data;
 	}
 }
 

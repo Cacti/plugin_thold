@@ -28,7 +28,7 @@ When generating code for this repository:
 ```
 thold/                                      # Repository root (install to plugins/thold/ in Cacti)
 ├── cli/                                    # Non-polling CLI tools: thresholds.php, import.php, apply_realms.php, upgrade.php, upgrade_legacy.php, replay_threshold.php
-├── includes/                               # functions.php (loads the function library, split by function: evaluate, expression, sampling, baseline, notify, notify_queue, queries, display, logging, templates, threshold_api, constants), webapi.php (web API), polling.php (poller hooks), settings.php (config UI), tab.php
+├── includes/                               # functions.php (loads the function library, split by function: evaluate, expression, sampling, baseline, notify, TholdCommand (puts tag values into trigger commands) and TholdCommandPolicy (which programs read them as code), notify_queue, queries, display, logging, templates, threshold_api, constants), webapi.php (web API), polling.php (poller hooks), settings.php (config UI), tab.php
 ├── service/                                # systemd unit for thold_daemon
 ├── tests/                                  # Test suite (phpunit.xml)
 ├── css/                                    # CSS theme overlays, the Threshold Dashboard rules and the bundled Card API stylesheets
